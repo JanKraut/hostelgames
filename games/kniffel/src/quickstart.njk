@@ -65,6 +65,8 @@ eleventyComputed:
     </div>
   </section>
 
+  {% include "quiz.njk" %}
+
   {{ nextSteps([
     [k.ctaSheetH, k.ctaSheetP, lang.path + "scoresheet/", t.rules.setupCtaBtn],
     [k.ctaStratH, k.ctaStratP, lang.path + "strategy/", k.ctaStratBtn]
