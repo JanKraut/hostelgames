@@ -39,6 +39,7 @@ import legal from "./data/legal.js";
 import tracking from "./data/tracking.js";
 import { createNav } from "./lib/nav.js";
 import { fontFiles, fontsCss } from "./lib/fonts-css.js";
+import { buildManifest } from "./lib/manifest.js";
 import { sitemapFiles } from "./lib/sitemap.js";
 
 const CORE = dirname(fileURLToPath(import.meta.url));
@@ -70,10 +71,11 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   const srcDir = dirname(assets);
+  const customManifest = existsSync(join(srcDir, "manifest.webmanifest"));
   const siteFiles = {
     faviconIco: existsSync(join(srcDir, "favicon.ico")),
     appleTouchIcon: existsSync(join(assets, "apple-touch-icon.png")),
-    manifest: existsSync(join(srcDir, "manifest.webmanifest")),
+    manifest: Boolean(site.game) || customManifest,
     ogImage: existsSync(join(assets, "og-image.png")) ? "assets/og-image.png" : null,
     siteScript: existsSync(join(assets, "site.js")),
   };
@@ -88,10 +90,10 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
     eleventyConfig.addPassthroughCopy({ [relative(process.cwd(), source)]: `assets/core/fonts/${file}` });
   }
   if (site.game) {
-    // Optional files a game may provide at its site root: classic favicon, web manifest, and
+    // Optional files a game may provide at its site root: classic favicon, web manifest override, and
     // Apache config (.htaccess, only for the game's own domain, never below hostelgames.com/<slug>/).
     if (siteFiles.faviconIco) eleventyConfig.addPassthroughCopy({ [join(srcDir, "favicon.ico")]: "favicon.ico" });
-    if (siteFiles.manifest) eleventyConfig.addPassthroughCopy({ [join(srcDir, "manifest.webmanifest")]: "manifest.webmanifest" });
+    if (customManifest) eleventyConfig.addPassthroughCopy({ [join(srcDir, "manifest.webmanifest")]: "manifest.webmanifest" });
     if (site.ownDomain && existsSync(join(srcDir, ".htaccess"))) eleventyConfig.addPassthroughCopy({ [join(srcDir, ".htaccess")]: ".htaccess" });
   }
   eleventyConfig.addWatchTarget(CORE_ASSETS);
@@ -126,6 +128,15 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
     for (const [file, text] of Object.entries(sitemapFiles(site, languages))) {
       eleventyConfig.addTemplate(`hostelgames-${file}.11ty.js`, () => text, { permalink: `/${file}`, eleventyExcludeFromCollections: true });
     }
+  }
+
+  // ---------- manifest.webmanifest of a game (unless the game provides its own) ----------
+  if (site.game && !customManifest) {
+    const manifestJson = JSON.stringify(buildManifest(site.game, assets), null, 2) + "\n";
+    eleventyConfig.addTemplate("hostelgames-manifest.11ty.js", () => manifestJson, {
+      permalink: "/manifest.webmanifest",
+      eleventyExcludeFromCollections: true,
+    });
   }
 
   // ---------- 404 page of a game ----------
