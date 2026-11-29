@@ -193,6 +193,239 @@ export function siteTests({ languages, site, quiz = [], redirects }) {
     });
   }
 
+  test("language menu shows a drawn flag for every language", async ({ page }) => {
+    const lang = languages.find((l) => l.code === "de") ?? languages[0];
+    await open(page, lang);
+    await expect(page.locator(".langmenu summary .flag svg.flagsvg")).toHaveCount(1);
+    await expect(page.locator(".langmenu li .flag svg.flagsvg")).toHaveCount(languages.length);
+    for (const svg of await page.locator(".langmenu li .flagsvg").all()) {
+      expect(await svg.locator("rect, path, circle").count()).toBeGreaterThan(0);
+    }
+  });
+
+  test("every external link opens in a new tab", async ({ page }) => {
+    const lang = languages.find((l) => l.code === "de") ?? languages[0];
+    for (const { sub } of pages) {
+      await open(page, lang, sub);
+      for (const link of await page.locator('a[href^="http"]').all()) {
+        const href = await link.getAttribute("href");
+        if (href.includes("jankraut.github.io") || href.startsWith("https://hostelgames.com") || href.startsWith(new URL(page.url()).origin)) continue;
+        await expect(link, href).toHaveAttribute("target", "_blank");
+      }
+    }
+  });
+
+  test("CSS and scripts carry a version, so browsers never keep old ones", async ({ page }) => {
+    const lang = languages.find((l) => l.code === "de") ?? languages[0];
+    await open(page, lang);
+    const urls = await page.evaluate(() => [
+      ...[...document.querySelectorAll('link[rel="stylesheet"]')].map((el) => el.getAttribute("href")),
+      ...[...document.querySelectorAll("script[src]")].map((el) => el.getAttribute("src")),
+    ]);
+    const own = urls.filter((url) => url.includes("/assets/"));
+    expect(own.length).toBeGreaterThan(3);
+    for (const url of own) expect(url, url).toMatch(/\?v=[0-9a-f]{10}$/);
+  });
+
+  test("QR button at the top opens the share box as a popup", async ({ page }) => {
+    const lang = languages.find((l) => l.code === "de") ?? languages[0];
+    const target = content.find((p) => p.name === "strategy") ?? content[0];
+    await open(page, lang, target.sub);
+    const popup = page.locator(".qrpop");
+    await expect(popup).toBeHidden();
+
+    await page.locator(".qrbtn").click();
+    await expect(popup).toBeVisible();
+    await expect(popup.locator("h2")).toHaveText(lang.t.shH);
+    await expect(popup.locator(".qr svg")).toBeVisible();
+    await expect(popup.locator(".shurl a")).toHaveAttribute("href", lang.url + target.sub);
+    await page.keyboard.press("Escape");
+    await expect(popup).toBeHidden();
+
+    await page.locator(".qrbtn").click();
+    await popup.locator(".qrclose").click();
+    await expect(popup).toBeHidden();
+
+    const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+    const before = await theme();
+    if (await page.locator(".toptheme .themeswitch").isHidden()) await page.locator(".navmenu summary").click();
+    await page.locator(".themeswitch:visible").click();
+    expect(await theme()).not.toBe(before);
+    await expect(popup).toBeHidden();
+  });
+
+  test.describe("header menu", () => {
+    test("“All games” opens the menu, links to the hub and places the theme switch", async ({ page }, info) => {
+      const lang = languages.find((l) => l.code === "de") ?? languages[0];
+      await open(page, lang);
+      const menu = page.locator(".navmenu");
+      const panel = menu.locator(".navpanel");
+      await expect(panel).toBeHidden();
+      await menu.locator("summary").click();
+      await expect(panel).toBeVisible();
+      expect(await panel.locator(".navcap").count()).toBeGreaterThanOrEqual(3);
+      await expect(panel.locator(".navhub")).toHaveAttribute("href", /^https:\/\/(hostelgames\.com|jankraut\.github\.io\/hostelgames)\/de\/$/);
+      await expect(panel.locator(".navsearch")).toBeHidden();
+      await expect(page.locator(".searchbtn")).toBeHidden();
+      const inMenu = info.project.name === "mobile";
+      await expect(panel.locator(".themeswitch")).toBeVisible({ visible: inMenu });
+      await expect(page.locator(".toptheme .themeswitch")).toBeVisible({ visible: !inMenu });
+      await page.keyboard.press("Escape");
+      await expect(panel).toBeHidden();
+    });
+
+    test("only one menu is open at a time, an outside click closes it", async ({ page }) => {
+      const lang = languages.find((l) => l.code === "de") ?? languages[0];
+      await open(page, lang);
+      await page.locator(".navmenu summary").click();
+      await page.locator(".langmenu summary").click();
+      await expect(page.locator(".langmenu ul")).toBeVisible();
+      await expect(page.locator(".navpanel")).toBeHidden();
+      await page.mouse.click(2, 2);
+      await expect(page.locator(".langmenu ul")).toBeHidden();
+    });
+
+    test("random game leads to another game", async ({ page }) => {
+      const lang = languages.find((l) => l.code === "de") ?? languages[0];
+      await open(page, lang);
+      const gamesList = JSON.parse(await page.locator(".js-random").getAttribute("data-games"));
+      expect(gamesList.length).toBeGreaterThan(0);
+      expect(gamesList.some((url) => url.includes(`/${game.path}/`))).toBe(false);
+    });
+  });
+
+  test.describe("footer", () => {
+    test("copyright, mut-im-rucksack link and hub links on every page", async ({ page }) => {
+      const lang = languages.find((l) => l.code === "de") ?? languages[0];
+      const hub = /^https:\/\/(hostelgames\.com|jankraut\.github\.io\/hostelgames)\/de\/$/;
+      for (const { sub } of pages) {
+        await open(page, lang, sub);
+        const footer = page.locator("footer .copyright");
+        await expect(footer).toContainText("Copyright © 2026");
+        await expect(footer).toContainText("by Jan Kraut");
+        await expect(footer.locator("a")).toHaveAttribute("href", "https://mut-im-rucksack.de/");
+        await expect(footer.locator("a")).toHaveAttribute("target", "_blank");
+        await expect(footer.locator("a")).toHaveAttribute("rel", /noopener/);
+        await expect(footer.locator("svg.heart")).toBeVisible();
+        await expect(page.locator(".poweredby a")).toContainText("powered by Hostelgames.com");
+        await expect(page.locator(".poweredby a")).toHaveAttribute("href", hub);
+      }
+      await open(page, lang);
+      await expect(page.locator(".hero .gamename")).toHaveText(game.name);
+      await expect(page.locator(".hero .gamelogo")).toBeVisible();
+      await expect(page.locator(".hero .gamelogo")).toHaveAttribute("href", hub);
+    });
+  });
+
+  test.describe("self-contained", () => {
+    const sample = [languages[0], ...languages.filter((l) => ["de", "pl"].includes(l.code))];
+    for (const lang of sample) {
+      test(`${lang.code} loads nothing from other servers and every file exists`, async ({ page, baseURL }) => {
+        const origin = new URL(baseURL).origin;
+        const foreign = [];
+        const broken = [];
+        page.on("request", (request) => {
+          if (!request.url().startsWith(origin)) foreign.push(request.url());
+        });
+        page.on("response", (response) => {
+          if (response.status() >= 400) broken.push(`${response.status()} ${response.url()}`);
+        });
+
+        await open(page, lang);
+        await page.evaluate(() => document.fonts.ready);
+
+        expect(foreign, "requests to other servers").toEqual([]);
+        expect(broken, "missing files").toEqual([]);
+        const failedFonts = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error").length);
+        expect(failedFonts, "fonts that failed to load").toBe(0);
+      });
+    }
+
+    test("icons and manifest (when present) exist", async ({ page, request }) => {
+      await open(page, languages[0]);
+      const links = page.locator('link[rel="icon"], link[rel="apple-touch-icon"]');
+      expect(await links.count()).toBeGreaterThanOrEqual(1);
+      for (const href of await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")))) {
+        const response = await request.get(new URL(href, page.url()).href);
+        expect(response.ok(), href).toBe(true);
+      }
+      const manifestLink = page.locator('link[rel="manifest"]');
+      if (await manifestLink.count()) {
+        const manifestUrl = new URL(await manifestLink.getAttribute("href"), page.url()).href;
+        const manifest = await (await request.get(manifestUrl)).json();
+        expect(manifest.start_url).toBe("./");
+        expect(manifest.display).toBe("standalone");
+        for (const icon of manifest.icons) {
+          const response = await request.get(new URL(icon.src, manifestUrl).href);
+          expect(response.ok(), icon.src).toBe(true);
+        }
+      }
+    });
+  });
+
+  test.describe("offline", () => {
+    async function installed(page) {
+      await page.evaluate(async () => {
+        await navigator.serviceWorker.ready;
+        if (!navigator.serviceWorker.controller) {
+          await new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
+        }
+      });
+    }
+
+    test("after one visit the site works without network", async ({ page, context }) => {
+      const start = languages[0];
+      const other = languages.find((l) => l.code === "pl") ?? languages.find((l) => l.code === "de") ?? start;
+      await page.goto(pathOf(start));
+      await installed(page);
+      await context.setOffline(true);
+
+      await page.reload();
+      await expect(page.locator("main h2").first()).toBeVisible();
+      await expect(page.locator("#qr svg")).toBeVisible();
+
+      if (other.code !== start.code) {
+        await page.locator(".langmenu summary").click();
+        await page.locator(`.langmenu a[data-lang="${other.code}"]`).click();
+        await expect(page.locator("html")).toHaveAttribute("lang", other.htmlLang);
+        await page.evaluate(() => document.fonts.ready);
+        const failedFonts = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error").length);
+        expect(failedFonts, "fonts that failed to load offline").toBe(0);
+      }
+      if (quiz.includes("rules")) {
+        await page.locator("#btns .yes").click();
+        await expect(page.locator("#fb span")).toBeVisible();
+      }
+    });
+  });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("the rules are readable and the language menu works", async ({ page }) => {
+      const de = languages.find((l) => l.code === "de") ?? languages[0];
+      const other = languages.find((l) => l.code === "pl") ?? languages[0];
+      await page.goto(pathOf(de));
+      await expect(page.locator("h1")).not.toBeEmpty();
+      await expect(page.locator("#shurl")).toHaveText(de.url.replace(/^https?:\/\//, ""));
+      await expect(page.locator("#shCopy")).toBeHidden();
+      if (quiz.includes("rules")) await expect(page.locator("#practice")).toBeHidden();
+
+      await page.locator(".langmenu summary").click();
+      await page.locator(`.langmenu a[data-lang="${other.code}"]`).click();
+      await expect(page.locator("html")).toHaveAttribute("lang", other.htmlLang);
+    });
+
+    test("the start page stays English", async ({ browser, baseURL }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false, locale: "de-DE" });
+      const page = await context.newPage();
+      await page.goto(baseURL);
+      await expect(page).toHaveURL(baseURL);
+      await expect(page.locator("html")).toHaveAttribute("lang", "en");
+      await context.close();
+    });
+  });
+
   // The same markup in every language, so German (or English) is enough.
   test("FAQ answers open on tap", async ({ page }) => {
     const lang = languages.find((l) => l.code === "de") ?? languages[0];
@@ -206,6 +439,27 @@ export function siteTests({ languages, site, quiz = [], redirects }) {
     }
   });
 
+  test("browser language does not redirect; picking a language in the menu is remembered", async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ locale: "de-DE" });
+    const page = await context.newPage();
+    await page.goto(baseURL);
+    await expect(page).toHaveURL(baseURL);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+    await page.locator(".langmenu summary").click();
+    await page.locator('.langmenu a[data-lang="de"]').click();
+    await expect(page).toHaveURL(/\/de\/$/);
+
+    await page.goto(baseURL);
+    await expect(page).toHaveURL(/\/de\/$/);
+
+    await page.locator(".langmenu summary").click();
+    await page.locator('.langmenu a[data-lang="en"]').click();
+    await page.goto(baseURL);
+    await expect(page).toHaveURL(baseURL);
+    await context.close();
+  });
+
   for (const sub of redirects ?? pages.map((p) => p.sub || "./")) {
     const name = sub === "./" ? "start page" : `${sub.replace(/\/$/, "")} page`;
     test(`the English ${name} sends visitors to their saved language`, async ({ page }) => {
@@ -215,9 +469,42 @@ export function siteTests({ languages, site, quiz = [], redirects }) {
     });
   }
 
-  test("unknown addresses get the 404 page", async ({ page }) => {
-    await page.goto("404.html");
-    await expect(page.locator("h1")).toHaveText(languages[0].t.nfH);
+  test.describe("404 page", () => {
+    test("is English, not indexed, and its links work", async ({ page, request }) => {
+      await page.goto("404.html");
+      await expect(page.locator("h1")).toHaveText(languages[0].t.nfH);
+      await expect(page.locator("html")).toHaveAttribute("lang", "en");
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+      for (const href of await page.locator(".nf-btns a").evaluateAll((all) => all.map((a) => a.getAttribute("href")))) {
+        const response = await request.get(new URL(href, page.url()).href);
+        expect(response.ok(), href).toBe(true);
+      }
+    });
+
+    test("does not send visitors to their saved language", async ({ page }) => {
+      await page.goto("de/");
+      await page.evaluate(() => localStorage.setItem("lang", "de"));
+      await page.goto("404.html");
+      await expect(page).toHaveURL(/404\.html$/);
+    });
+  });
+
+  test("structured data: one WebSite block, only on the English start page", async ({ page }) => {
+    await page.goto("./");
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(blocks).toHaveLength(1);
+    const data = JSON.parse(blocks[0]);
+    expect(data["@type"]).toBe("WebSite");
+    expect(data.name).toBe(game.name);
+    if (game.alternateName) expect(data.alternateName).toEqual(game.alternateName);
+    expect(data.inLanguage).toContain("de");
+    await page.goto("de/");
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+    if (pages.length > 1) {
+      await page.goto(pages[1].sub);
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+    }
   });
 
   if (quiz.length) quizTests({ languages, pages: pages.filter((p) => quiz.includes(p.name)) });
