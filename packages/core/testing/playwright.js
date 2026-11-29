@@ -341,24 +341,24 @@ export function siteTests({ languages, site, quiz = [], redirects }) {
       });
     }
 
-    test("icons and manifest (when present) exist", async ({ page, request }) => {
+    test("icons and manifest exist", async ({ page, request }) => {
       await open(page, languages[0]);
       const links = page.locator('link[rel="icon"], link[rel="apple-touch-icon"]');
-      expect(await links.count()).toBeGreaterThanOrEqual(1);
+      await expect(links).toHaveCount(3);
       for (const href of await links.evaluateAll((all) => all.map((link) => link.getAttribute("href")))) {
         const response = await request.get(new URL(href, page.url()).href);
         expect(response.ok(), href).toBe(true);
       }
       const manifestLink = page.locator('link[rel="manifest"]');
-      if (await manifestLink.count()) {
-        const manifestUrl = new URL(await manifestLink.getAttribute("href"), page.url()).href;
-        const manifest = await (await request.get(manifestUrl)).json();
-        expect(manifest.start_url).toBe("./");
-        expect(manifest.display).toBe("standalone");
-        for (const icon of manifest.icons) {
-          const response = await request.get(new URL(icon.src, manifestUrl).href);
-          expect(response.ok(), icon.src).toBe(true);
-        }
+      await expect(manifestLink).toHaveCount(1);
+      const manifestUrl = new URL(await manifestLink.getAttribute("href"), page.url()).href;
+      const manifest = await (await request.get(manifestUrl)).json();
+      expect(manifest.start_url).toBe("./");
+      expect(manifest.display).toBe("standalone");
+      expect(manifest.icons.length).toBeGreaterThanOrEqual(4);
+      for (const icon of manifest.icons) {
+        const response = await request.get(new URL(icon.src, manifestUrl).href);
+        expect(response.ok(), icon.src).toBe(true);
       }
     });
   });

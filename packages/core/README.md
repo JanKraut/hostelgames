@@ -19,6 +19,7 @@ seinem eigenen `_includes/` anlegt.
 | `assets/quiz.js` | Ablauf des Übungsquiz (veröffentlicht als `assets/core/quiz.js`): Buttons, Rückmeldung, nächste Frage, Punktestand, dazu `cardHTML`, `pick`, `fill`, `RANKS`, `SUITS`. Das Spiel liefert in seinem `assets/quiz.js` nur `deal` (neue Frage) und `judge` (richtig?) und ruft `startQuiz({ deal, judge })` auf, Beispiel: Shithead |
 | `assets/share.js` | Auf jeder Seite: QR-Popup oben, Teilen-Box: QR-Code (mit `qrcode-generator`, veröffentlicht als `assets/core/qrcode.js`), Link kopieren, Teilen |
 | `lib/sitemap.js` | `sitemap.xml` und `robots.txt` nur für den Hub (inkl. Live-Spiele ohne eigene Domain, `createSitemap` in `hub/src/sitemap.11ty.js`) und Live-Spiele mit eigener Domain (fügt das Plugin selbst hinzu) |
+| `lib/manifest.js` | Erzeugt `/manifest.webmanifest` automatisch aus `game.json` und vorhandenen App-Icons (`scripts/generate-icons.js`), sofern das Spiel kein eigenes `src/manifest.webmanifest` anlegt |
 | `lib/game.js` | `@hostelgames/core/game`: `site` und `languages` des Spiels im aktuellen Ordner (aus `game.json` und `src/_data/i18n/`), für Konfiguration, check-i18n und Tests |
 | `config/eleventy.js`, `config/playwright.js` | Konfiguration jedes Spiels; `eleventy.config.js` und `playwright.config.js` eines Spiels sind je eine Zeile (`export … from "@hostelgames/core/config/…"`). Braucht ein Spiel mehr, schreibt es eine eigene und ruft `gameConfig` auf |
 | `data/fonts.js` | Schrift (Manrope, selbst gehostet), Schnitte und Zeichensätze |
