@@ -1665,6 +1665,13 @@ footer .heart {
   text-transform: uppercase;
 }
 
+.fs-similar a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
 .fs-gear {
   display: flex;
   flex-wrap: wrap;

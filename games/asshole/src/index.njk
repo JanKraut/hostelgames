@@ -10,7 +10,7 @@ eleventyComputed:
   pageTitle: "{{ lang.t.seo.rulesT }}"
   pageDescription: "{{ lang.t.seo.rulesD }}"
 ---
-{%- from "blocks.njk" import secnav, steps, variants, faq -%}
+{%- from "blocks.njk" import secnav, steps, variants, faq, nextSteps -%}
 {#- Rules page, one per language. Texts in src/_data/i18n/*.json (keys under "rules"),
     playing cards from the core macros in card.njk. -#}
 {%- from "card.njk" import card, back, cardRow -%}
@@ -157,6 +157,11 @@ eleventyComputed:
   {{ variants(r) }}
 
   {{ faq(r) }}
+
+  {{ nextSteps([
+    [t.strategy.ctaQuickH, t.strategy.ctaQuickP, lang.path + "quickstart/", t.strategy.ctaQuickBtn],
+    [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn]
+  ]) }}
 
   {% include "share.njk" %}
 </main>

@@ -10,7 +10,7 @@ eleventyComputed:
   pageTitle: "{{ lang.t.seo.rulesT }}"
   pageDescription: "{{ lang.t.seo.rulesD }}"
 ---
-{%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta -%}
+{%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta, nextSteps -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Oberer Block, Unterer Block, Punkte & Ende, Varianten, FAQ, Teilen. -#}
 {%- from "dice.njk" import die, dice -%}
@@ -122,6 +122,11 @@ eleventyComputed:
   {{ variants(r) }}
 
   {{ faq(r) }}
+
+  {{ nextSteps([
+    [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn],
+    [t.strategy.ctaSheetH, t.strategy.ctaSheetP, lang.path + "scoresheet/", t.strategy.ctaSheetBtn]
+  ]) }}
 
   {% include "share.njk" %}
 </main>

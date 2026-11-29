@@ -77,3 +77,30 @@ test("preview: every game, on GitHub Pages", () => {
   assert.equal(links.play, "https://jankraut.github.io/hostelgames/");
   assert.deepEqual(links.random, ["https://jankraut.github.io/hostelgames/a/", "https://jankraut.github.io/hostelgames/b/"]);
 });
+
+test("similar games in factsheet: links visible games (incl. localized h1), leaves external names as text", () => {
+  const PRESIDENT = new URL("../../../games/president/game.json", import.meta.url);
+  const preview = withEnv({ SITE_ORIGIN: undefined, SITE_PATH_PREFIX: undefined }, () => createSite(PRESIDENT));
+  const itemsDe = createNav(preview).similar("de", "Arschloch, Shithead, Big Two");
+  assert.deepEqual(itemsDe, [
+    { name: "Arschloch", href: "https://jankraut.github.io/hostelgames/assholegame/de/" },
+    { name: "Shithead", href: "https://jankraut.github.io/hostelgames/shitheadgame/de/" },
+    { name: "Big Two", href: null },
+  ]);
+
+  // Live: only live games are linked; drafts (asshole) remain plain text.
+  const live = withEnv({ SITE_ORIGIN: "https://presidentsgame.de", SITE_PATH_PREFIX: "/" }, () => createSite(PRESIDENT));
+  const liveDe = createNav(live).similar("de", "Arschloch, Shithead, Big Two");
+  assert.deepEqual(liveDe, [
+    { name: "Arschloch", href: null },
+    { name: "Shithead", href: "https://shitheadgame.de/de/" },
+    { name: "Big Two", href: null },
+  ]);
+
+  // Related slugs not named in info.similar are appended when visible.
+  const extra = createNav(preview).similar("en", "Big Two");
+  assert.deepEqual(extra, [
+    { name: "Big Two", href: null },
+    { name: "Asshole", href: "https://jankraut.github.io/hostelgames/assholegame/" },
+  ]);
+});

@@ -227,6 +227,9 @@
       "<strong>Not counting 2s and aces.</strong> If you don’t notice all four 2s have been played, you’ll hold back your ace too long instead of taking the lead at the right moment.",
       "<strong>Getting stuck with a low singleton at the end.</strong> Playing your high cards first and leaving a lone 3 or 4 as your last card forces you to pass until everyone else goes out – always clear weak cards while you still have a high card to win the lead."
     ],
+    "ctaQuickH": "At the table?",
+    "ctaQuickP": "Card order, ranks and card swap on one screen.",
+    "ctaQuickBtn": "Open quick start",
     "ctaRulesH": "New to the game?",
     "ctaRulesP": "Read the rules first.",
     "ctaRulesBtn": "Go to the rules"
