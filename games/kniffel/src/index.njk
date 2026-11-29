@@ -25,7 +25,8 @@ eleventyComputed:
   ["lower", r.nLower],
   ["scoring", r.nScoring],
   ["variants", r.nVar],
-  ["faq", r.nFaq]
+  ["faq", r.nFaq],
+  ["practice", r.nPractice, "js-only"]
 ]) }}
 
 <main class="wrap">
@@ -122,6 +123,8 @@ eleventyComputed:
   {{ variants(r) }}
 
   {{ faq(r) }}
+
+  {% include "quiz.njk" %}
 
   {{ nextSteps([
     [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn],
