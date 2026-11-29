@@ -25,7 +25,7 @@ seinem eigenen `_includes/` anlegt.
 | `data/fonts.js` | Schrift (Manrope, selbst gehostet), Schnitte und Zeichensätze |
 | `data/tracking.js` | Tracking per Umgebungsvariablen, siehe Root-README |
 | `data/legal.js` | Links zu Impressum und Datenschutz (mut-im-rucksack.de), Texte des Einwilligungsbanners |
-| `lib/nav.js` | Texte (`i18n/<sprache>.json`, Rest Englisch) und Ziele des Menüs „Alle Spiele“; `POPULAR` (Liste „Beliebt“), `SEARCH` (Suche ein-/ausschalten, Grundgerüst ist da) |
+| `lib/nav.js` | Texte (`i18n/<sprache>.json`, Rest Englisch) und Ziele des Menüs „Alle Spiele“; `POPULAR` (Liste „Beliebt“), `SEARCH` (Suche ein-/ausschalten, Grundgerüst ist da), `similar()` (verlinkt sichtbare Hostelgames-Spiele im Steckbrief) |
 | `i18n/` | Texte des Kopfes und Menüs, eine Datei pro Sprache (es-419 und pt-br nur Abweichungen), in allen Sprachen vollständig |
 | `i18n/standard/` | Standardtexte aller Seiten: Teilen-Box (`sh…`), Online-Block (`sheet.…`: Spielerliste, Letzte Spiele, Endstand, Runden, Setup-Felder), Seitennamen (`pgLabel`, `pgRules`, `pgStrategy`, `pgQuick`, `pgSheet`), `navLabel`, Hell/Dunkel (`themeSwitch`), 404 (`nf…`), Quiz (`qYes`, `qNo`, `quiz.right`, `quiz.wrong`, `quiz.yes`, `quiz.no`, `quiz.score`), Beschriftungen des Steckbriefs (`info.…`). `createLanguages` legt sie unter die Texte der Seite, die Seite gewinnt. Alle 15 Sprachen vollständig (`es-419` und `pt-br` nur Abweichungen) |
 | `lib/site.js` | `createSite(game.json)`: Adresse und Pfad-Präfix aus `SITE_ORIGIN` / `SITE_PATH_PREFIX` |

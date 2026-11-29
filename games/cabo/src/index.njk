@@ -10,7 +10,7 @@ eleventyComputed:
   pageTitle: "{{ lang.t.seo.rulesT }}"
   pageDescription: "{{ lang.t.seo.rulesD }}"
 ---
-{%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta -%}
+{%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta, nextSteps -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Kartenwerte,
     Spielzug, Fähigkeiten, „Cabo“ ansagen, Punkte, Varianten, FAQ, Teilen. -#}
 {%- from "card.njk" import card, back, cardRow -%}
@@ -155,6 +155,11 @@ eleventyComputed:
   {{ variants(r) }}
 
   {{ faq(r) }}
+
+  {{ nextSteps([
+    [t.strategy.ctaQuickH, t.strategy.ctaQuickP, lang.path + "quickstart/", t.strategy.ctaQuickBtn],
+    [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn]
+  ]) }}
 
   {% include "share.njk" %}
 </main>

@@ -102,6 +102,8 @@ export function siteTests({ languages, site, quiz = [], redirects }) {
           for (const href of await page.locator('.secnav a[href^="#"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")))) {
             await expect(page.locator(`section${href}`), href).toHaveCount(1);
           }
+          // Every content page ends with next-step CTA cards (#next-steps or #play-bots).
+          await expect(page.locator("#next-steps .cta a, #play-bots .cta a").first()).toBeVisible();
           // No game against bots unless game.json has it, a quiz only where it is announced.
           if (!hasPlay) {
             await expect(page.locator('a[href*="play/"]')).toHaveCount(0);
@@ -183,6 +185,9 @@ export function siteTests({ languages, site, quiz = [], redirects }) {
           await expect(sheet.locator(".fs-scale")).toHaveCount(game.factsheet.scales.length);
           await expect(sheet.locator(".fs-group")).toHaveCount(2);
           await expect(sheet.locator(".fs-similar li")).toHaveCount(lang.t.info.similar.split(", ").length);
+          if (!site.indexable && game.related?.length) {
+            expect(await sheet.locator(".fs-similar a").count()).toBeGreaterThanOrEqual(game.related.length);
+          }
           await expect(sheet.locator(".fs-intro p")).toHaveText(lang.t.info.intro);
           for (const { sub } of pages.filter((p) => p.name !== "rules")) {
             await page.goto(pathOf(lang) + sub);

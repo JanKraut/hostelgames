@@ -36,8 +36,8 @@
       <div>
         <h2>{{ i.similarH }}</h2>
         <ul class="fs-similar">
-          {%- for name in i.similar.split(", ") %}
-          <li>{{ name }}</li>
+          {%- for item in nav.similar(lang.code, i.similar) %}
+          <li>{% if item.href %}<a href="{{ item.href }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</li>
           {%- endfor %}
         </ul>
       </div>
