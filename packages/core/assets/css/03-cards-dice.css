@@ -1,0 +1,148 @@
+/* ---------- Playing cards ---------- */
+
+.card {
+  --w: 96px;
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: calc(var(--w) * 1.4);
+  border-radius: calc(var(--w) * 0.1);
+  background: var(--paper);
+  color: var(--card-ink);
+  font-family: var(--font-cards);
+  font-weight: var(--font-cards-weight);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.card.r {
+  color: var(--card-red);
+}
+
+.card.sm {
+  --w: 58px;
+}
+
+.card.xs {
+  --w: 44px;
+}
+
+.card.gold {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.card.back {
+  border: calc(var(--w) * 0.06) solid var(--paper);
+  background: repeating-linear-gradient(45deg, var(--card-red) 0 6px, var(--card-red-dark) 6px 12px);
+}
+
+/* Index corner: rank with the suit below */
+.card .c {
+  position: absolute;
+  top: 6%;
+  left: 9%;
+  font-size: calc(var(--w) * 0.24);
+  line-height: 0.95;
+  text-align: center;
+}
+
+.card .c span {
+  display: block;
+  font-size: 0.8em;
+}
+
+/* Big suit in the middle */
+.card .pip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--w) * 0.5);
+}
+
+/* A row of cards */
+.row {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Face-down card with a face-up card on top */
+.stack {
+  position: relative;
+  width: 58px;
+  height: 81px;
+}
+
+.stack .card {
+  position: absolute;
+  inset: 0;
+}
+
+.stack .card + .card {
+  transform: translateY(-10px) rotate(-3deg);
+}
+
+/* Wooden table */
+.wood {
+  border-radius: 16px;
+  padding: 1.4rem 1rem 1.1rem;
+  color: var(--wood-text);
+  background:
+    repeating-linear-gradient(0deg, rgba(60, 32, 12, 0.28) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(255, 235, 200, 0.06) 0 2px, rgba(70, 40, 15, 0.07) 2px 4px, transparent 4px 9px, rgba(70, 40, 15, 0.05) 9px 10px, transparent 10px 15px),
+    radial-gradient(ellipse 45% 7% at 28% 30%, rgba(80, 45, 15, 0.32), transparent 70%),
+    radial-gradient(ellipse 35% 5% at 72% 62%, rgba(80, 45, 15, 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 6% at 40% 88%, rgba(80, 45, 15, 0.22), transparent 70%),
+    linear-gradient(180deg, var(--wood-a), var(--wood-b));
+  box-shadow: inset 0 0 0 2px rgba(60, 32, 12, 0.35), 0 5px 0 var(--wood-edge), 0 10px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Dice (includes/dice.njk) ---------- */
+
+.die {
+  --d: 52px;
+  display: inline-grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  flex: none;
+  width: var(--d);
+  height: var(--d);
+  padding: calc(var(--d) * 0.14);
+  border-radius: calc(var(--d) * 0.2);
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 5px 12px rgba(0, 0, 0, 0.25);
+}
+
+.die i {
+  display: block;
+  place-self: center;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.die i.p {
+  background: var(--card-ink);
+}
+
+.die.sm {
+  --d: 40px;
+}
+
+.die.xs {
+  --d: 30px;
+}
+
+/* Beiseitegelegt bzw. zählt für das Feld */
+.die.held {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.dicerow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 5px;
+}

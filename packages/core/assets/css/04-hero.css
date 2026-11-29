@@ -1,0 +1,45 @@
+/* ---------- Header ---------- */
+
+.hero {
+  overflow-x: clip;
+  padding: 1rem 0 2.6rem;
+  background: radial-gradient(120% 90% at 50% 0%, var(--head-bg-2) 0%, var(--head-bg) 100%);
+  color: var(--felt-text);
+}
+
+/* Text colours inside the header and the section bar come from --head-*. */
+.hero,
+.secnav {
+  --felt-text: var(--head-text);
+  --felt-soft: var(--head-soft);
+  --highlight: var(--head-accent);
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 13vw, 4.6rem);
+  letter-spacing: -0.01em;
+}
+
+/* Rules page: "Shithead card game" big, "rules & how to play" as a smaller second line */
+.hero h1 .h1-sub {
+  display: block;
+  margin: 0.35rem 0 0.5rem;
+  font-size: 0.42em;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+.hero p {
+  max-width: 30rem;
+  color: var(--felt-soft);
+  font-size: 1.15rem;
+}
+
+/* Smaller header for the subpages */
+.hero-small {
+  padding-bottom: 1.6rem;
+}
+
+.hero-small h1 {
+  font-size: clamp(2rem, 9vw, 3.2rem);
+}

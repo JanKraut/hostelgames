@@ -8,7 +8,7 @@
 //
 // It provides
 //   - root-relative links (/de/, /assets/…) prefixed with site.pathPrefix (HtmlBasePlugin)
-//   - assets/core/: core.css (shared design), core.js (light / dark, language menu, offline),
+//   - assets/core/: core.css (shared design, from assets/css/NN-*.css), sheet.css (online score sheet only), core.js (light / dark, language menu, offline),
 //     fonts.css and the self-hosted font files listed in data/fonts.js
 //   - global data site and languages (if passed), nav (lib/nav.js: texts and links of the header, sitehead.njk),
 //     tracking (data/tracking.js), legal (data/legal.js: privacy policy,
@@ -31,7 +31,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import fonts from "./data/fonts.js";
@@ -46,8 +46,19 @@ const CORE = dirname(fileURLToPath(import.meta.url));
 const CORE_ASSETS = join(CORE, "assets");
 const INCLUDES = join(CORE, "includes");
 const require = createRequire(import.meta.url);
-// Files of assets/ that are published as they are; sw.js is a template.
-const PUBLISHED = ["core.css", "core.js", "share.js", "quiz.js", "scoresheet.js", "scoresheet-rounds.js"];
+// Files of assets/ that are published as they are (to assets/core/<name>); sw.js is a template.
+const PUBLISHED = ["core.js", "share.js", "quiz.js", "scoresheet.js", "scoresheet-rounds.js", "css/sheet.css"];
+// core.css is put together from assets/css/NN-*.css (in name order) after each build.
+const CSS_DIR = join(CORE_ASSETS, "css");
+
+/** core.css: all assets/css/NN-*.css files in name order, one blank line between them. */
+export function coreCss() {
+  return readdirSync(CSS_DIR)
+    .filter((file) => /^\d\d-.+\.css$/.test(file))
+    .sort()
+    .map((file) => readFileSync(join(CSS_DIR, file), "utf8"))
+    .join("\n");
+}
 
 /** Hash over the contents of every file in the given folders. */
 function hashFiles(dirs) {
@@ -82,7 +93,8 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
 
   // ---------- Assets ----------
   for (const file of PUBLISHED) {
-    eleventyConfig.addPassthroughCopy({ [relative(process.cwd(), join(CORE_ASSETS, file))]: `assets/core/${file}` });
+    if (file === "css/sheet.css" && !site.game?.pages?.includes("scoresheet")) continue;
+    eleventyConfig.addPassthroughCopy({ [relative(process.cwd(), join(CORE_ASSETS, file))]: `assets/core/${basename(file)}` });
   }
   // QR code library (MIT) for the share box → /assets/core/qrcode.js
   eleventyConfig.addPassthroughCopy({ [relative(process.cwd(), require.resolve("qrcode-generator/qrcode.js"))]: "assets/core/qrcode.js" });
@@ -161,6 +173,7 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
     // fonts.css, from the @font-face rules of @fontsource
     mkdirSync(join(output, "assets/core"), { recursive: true });
     writeFileSync(join(output, "assets/core/fonts.css"), fontsCss(fonts));
+    writeFileSync(join(output, "assets/core/core.css"), coreCss());
 
     if (!serviceWorker) return;
     // Service worker with the list of all files and a hash over their contents,
