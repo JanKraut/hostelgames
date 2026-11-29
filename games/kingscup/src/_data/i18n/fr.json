@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Règles du jeu à boire et signification de chaque carte",
-    "nSetup": "Mise en place",
     "nTurn": "Ton tour",
     "nCards": "Les cartes",
     "nKings": "Les rois",
     "nSafe": "Prudence",
-    "nVar": "Variantes",
-    "nFaq": "FAQ",
-    "setupH": "Mise en place",
     "setupLead": "Deux minutes et vous êtes prêts.",
     "setup1": "<strong>Un jeu standard</strong> de 52 cartes, sans jokers.",
     "setup2": "<strong>Un grand gobelet vide</strong> au milieu de la table – le King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Personne n’est obligé de boire d’alcool.</strong> Eau, sodas et bière sans alcool comptent tout autant – y compris dans le King’s Cup.",
     "safe4": "<strong>Rien de dégoûtant dans le gobelet.</strong> Ne versez que des boissons qui vont ensemble, et ne mélangez jamais quelque chose à l’insu des autres.",
     "safe5": "<strong>Gardez de l’eau sur la table</strong>, faites des pauses et ne conduisez jamais après avoir joué. Si quelqu’un en a assez, il arrête – sans discussion.",
-    "varH": "Variantes",
     "varLead": "Le King’s Cup se joue différemment à chaque table. Mettez-vous d’accord avant la première carte sur les règles choisies :",
     "var1": "<strong>5 et 6 non genrés :</strong> le 5 devient <em>Maître du pouce</em> (pose ton pouce sur la table à tout moment, le dernier à t’imiter boit une gorgée), le 6 devient <em>Je n’ai jamais</em>.",
     "var2": "<strong>4 = Santé :</strong> au lieu de toucher le sol, tout le monde lève son verre et boit ensemble.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Valet = Je n’ai jamais :</strong> tout le monde lève trois doigts ; quiconque a déjà fait ce que tu dis baisse un doigt et boit une gorgée.",
     "var6": "<strong>Cercle cassé, gobelet bu :</strong> celui qui crée un trou doit boire le King’s Cup immédiatement, même avant le quatrième roi.",
     "var7": "<strong>Sans alcool :</strong> à la place des gorgées, on compte des points ou on fait de petits gages ; le quatrième roi doit chanter une chanson ou raconter une anecdote gênante.",
-    "faqH": "FAQ",
     "faq1q": "Le King’s Cup est-il le même jeu que Ring of Fire et Circle of Death ?",
     "faq1a": "Oui. C’est le même jeu sous différents noms – selon les pays et les groupes, on l’appelle aussi simplement « Kings ». Seules les règles de certaines cartes changent.",
     "faq2q": "Combien de joueurs faut-il ?",
@@ -130,13 +124,10 @@
     "h1": "Stratégie King’s Cup",
     "h1sub": "",
     "sub": "King’s Cup, c’est surtout de la chance. Mais ta façon de piocher, de gérer les cartes délicates et de doser ton rythme décide si tu t’amuses encore au quatrième roi.",
-    "principleNav": "Principe",
     "ringNav": "Le cercle",
     "cardsNav": "Cartes délicates",
     "kingsNav": "Les rois",
     "paceNav": "Rythme",
-    "mistakesNav": "Erreurs",
-    "principleH": "Le principe de base",
     "principle": "Tu ne choisis pas la carte que tu tires – mais tu choisis <strong>Comment tu réagis</strong>. Des réflexes rapides, une bonne mémoire des règles en jeu et un rythme raisonnable font la différence.",
     "principleItems": [
       "<strong>Fixez les règles avant la première carte.</strong> Passez en revue les treize cartes et vos variantes, pour que personne ne discute en pleine partie.",
@@ -177,7 +168,6 @@
     ],
     "paceWarn": "<strong>Celui ou celle qui en a assez arrête – sans discussion.</strong> Ne pousse jamais personne à boire et ne conduis jamais après avoir joué.",
     "paceWarnLink": "Jouer de manière responsable",
-    "mistakesH": "Erreurs fréquentes",
     "mistakes": [
       "<strong>Commencer sans s’être mis d’accord sur les règles.</strong> Dix minutes de débat sur le sens du 7 cassent l’ambiance.",
       "<strong>Attraper une carte à la va-vite.</strong> Une pioche précipitée casse le cercle – et te coûte une gorgée.",
@@ -186,10 +176,7 @@
       "<strong>Remplir le gobelet à ras bord.</strong> Quelqu’un devra le boire au quatrième roi – peut-être toi.",
       "<strong>Boire à grandes lampées.</strong> La partie est longue et les cartes continuent : des gorgées, pas des lampées."
     ],
-    "ctaQuickH": "Déjà à table ?",
     "ctaQuickP": "Les treize cartes et les quatre rois sur un seul écran.",
-    "ctaQuickBtn": "Ouvrir l’aide-mémoire",
-    "ctaRulesH": "Nouveau dans le jeu ?",
     "ctaRulesP": "Lis d’abord toutes les règles, les variantes et la FAQ.",
     "ctaRulesBtn": "Voir les règles"
   },
@@ -218,11 +205,7 @@
       "<strong>De l’eau sur la table</strong>, les pauses sont permises, jamais de volant après.",
       "<strong>Tu en as assez ?</strong> Alors tu arrêtes – sans discussion."
     ],
-    "ctaStratH": "Mieux jouer",
     "ctaStratP": "Piocher sans risque, cartes délicates, les rois et ton rythme.",
-    "ctaStratBtn": "Voir la stratégie",
-    "ctaRulesH": "Toutes les règles",
-    "ctaRulesP": "Chaque carte en détail, variantes et FAQ.",
-    "ctaRulesBtn": "Voir les règles"
+    "ctaRulesP": "Chaque carte en détail, variantes et FAQ."
   }
 }

@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Juomapelin säännöt & kaikkien korttien merkitykset",
-    "nSetup": "Valmistelu",
     "nTurn": "Vuorosi",
     "nCards": "Kortit",
     "nKings": "Kuninkaat",
     "nSafe": "Pelaa fiksusti",
-    "nVar": "Muunnelmat",
-    "nFaq": "UKK",
-    "setupH": "Valmistelu",
     "setupLead": "Kaksi minuuttia ja pääsette alkuun.",
     "setup1": "<strong>Tavallinen korttipakka</strong>, 52 korttia ilman jokereita.",
     "setup2": "<strong>Iso tyhjä muki</strong> keskellä pöytää – King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Kenenkään ei tarvitse juoda alkoholia.</strong> Vesi, limsat ja alkoholiton olut käyvät aivan yhtä hyvin – myös King’s Cupiin.",
     "safe4": "<strong>Ei mitään ällöttävää mukiin.</strong> Kaatakaa vain yhteen sopivia juomia, älkääkä koskaan sekoittako joukkoon mitään muiden tietämättä.",
     "safe5": "<strong>Pitäkää vettä pöydällä</strong>, pitäkää taukoja älkääkä koskaan ajako pelin jälkeen. Jos joku on saanut tarpeekseen, hän lopettaa – ilman keskustelua.",
-    "varH": "Muunnelmat",
     "varLead": "King’s Cupia pelataan joka pöydässä hieman eri tavoin. Sopikaa ennen ensimmäistä korttia, mitkä näistä säännöistä ovat käytössä:",
     "var1": "<strong>Sukupuolineutraalit 5 ja 6:</strong> 5:stä tulee <em>Peukalomestari</em> (laita peukalosi pöydälle milloin tahansa, viimeinen perässä tekijä ottaa hörpyn), 6:sta tulee <em>En ole koskaan</em>.",
     "var2": "<strong>4 = Kippis:</strong> Lattian koskettamisen sijaan kaikki kohottavat lasinsa ja ottavat hörpyn yhdessä.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Jätkä = En ole koskaan:</strong> Kaikki nostavat kolme sormea pystyyn; jokainen, joka on tehnyt mainitsemasi asian, laskee yhden sormen ja ottaa hörpyn.",
     "var6": "<strong>Riko kehä, juo muki:</strong> Jos jättää kehään aukon, joutuu juomaan King’s Cupin heti, jo ennen neljättä kuningasta.",
     "var7": "<strong>Ilman alkoholia:</strong> Hörppyjen sijaan kerätään pisteitä tai tehdään pieniä tehtäviä; neljäs kuningas laulaa laulun tai kertoo nolostuttavan tarinan.",
-    "faqH": "Usein kysyttyä",
     "faq1q": "Onko King’s Cup sama peli kuin Ring of Fire ja Circle of Death?",
     "faq1a": "Kyllä. Se on sama peli eri nimillä – maasta ja porukasta riippuen myös pelkkä ”Kings”. Vain yksittäisten korttien säännöt vaihtelevat.",
     "faq2q": "Kuinka monta pelaajaa tarvitaan?",
@@ -135,8 +129,6 @@
     "cardsNav": "Hankalat kortit",
     "kingsNav": "Kuninkaat",
     "paceNav": "Tahti",
-    "mistakesNav": "Virheet",
-    "principleH": "Perusperiaate",
     "principle": "Et voi valita, minkä kortin saat – mutta voit valita, <strong>miten hyvin reagoit</strong>. Nopeat refleksit, hyvä muisti pöydän säännöille ja järkevä tahti tekevät eron.",
     "principleItems": [
       "<strong>Sopikaa säännöt ennen ensimmäistä korttia.</strong> Käykää kaikki kolmetoista korttia ja omat muunnelmanne läpi etukäteen, ettei kukaan väittele kesken pelin.",
@@ -186,10 +178,7 @@
       "<strong>Kupin täyttäminen piripintaan.</strong> Neljännen kuninkaan kohdalla jonkun on juotava se – ehkä sinun.",
       "<strong>Isot kulaukset.</strong> Peli on pitkä ja kortteja tulee koko ajan: hörppyjä, ei kulauksia."
     ],
-    "ctaQuickH": "Istutteko jo pöydässä?",
     "ctaQuickP": "Kaikki kolmetoista korttia ja neljä kuningasta yhdellä näytöllä.",
-    "ctaQuickBtn": "Avaa lunttilappu",
-    "ctaRulesH": "Uusi pelissä?",
     "ctaRulesP": "Lue ensin kaikki säännöt, muunnelmat ja UKK.",
     "ctaRulesBtn": "Sääntöihin"
   },
@@ -218,11 +207,7 @@
       "<strong>Vettä pöytään</strong>, taukoja saa pitää, autoa ei koskaan ajeta jälkeenpäin.",
       "<strong>Riittää?</strong> Sitten lopetat – ei keskustelua."
     ],
-    "ctaStratH": "Pelaa paremmin",
     "ctaStratP": "Turvallinen nosto, hankalat kortit, kuninkaat ja oma tahti.",
-    "ctaStratBtn": "Strategiaan",
-    "ctaRulesH": "Kaikki säännöt",
-    "ctaRulesP": "Jokainen kortti tarkemmin, muunnelmat ja UKK.",
-    "ctaRulesBtn": "Sääntöihin"
+    "ctaRulesP": "Jokainen kortti tarkemmin, muunnelmat ja UKK."
   }
 }

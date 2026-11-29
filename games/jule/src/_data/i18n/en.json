@@ -3,14 +3,10 @@
   "rules": {
     "h1": "Jule",
     "h1sub": "Dice game rules & Silent Jule",
-    "nSetup": "Setup",
     "nTurn": "Your turn",
     "nBack": "Way back",
     "nWin": "Winning",
     "nSilent": "Silent Jule",
-    "nVar": "Variants",
-    "nFaq": "FAQ",
-    "setupH": "Setup",
     "setupLead": "Jule works with any number of players from two upwards. All you need:",
     "setup1": "<strong>One die</strong> – a dice cup is nice but not required.",
     "setup2": "<strong>Paper and a pen</strong> for each player, or one sheet with a column for every name.",
@@ -52,7 +48,6 @@
     "silent2": "Whoever makes a sound loses everything on their sheet and <strong>starts again at the 1</strong>.",
     "silent3": "Gestures, grimaces and pointing are allowed. Trying to make the others laugh is very much part of the game.",
     "silentP": "Silent Jule is a favourite with parents and grandparents whenever the room gets too loud – and it turns a simple luck game into a real test of nerves.",
-    "varH": "Variants",
     "varLead": "Agree on the rules before the first roll. Common house rules:",
     "var1": "<strong>Three rolls:</strong> everyone gets up to three rolls per turn and stops at the first hit. Makes the game much faster with many players.",
     "var2": "<strong>Keep rolling:</strong> after a hit you may roll again straight away, as long as you keep hitting.",
@@ -60,7 +55,6 @@
     "var4": "<strong>Gentle silence:</strong> in Silent Jule a sound only costs you your last number instead of the whole sheet.",
     "var5": "<strong>Two dice, 2 to 12:</strong> roll two dice and count their sum. You need 2, 3, 4 … up to 12 and back. Takes longer – the 2 and the 12 are rare.",
     "var6": "<strong>Lagging player starts:</strong> whoever is furthest behind at the end of a round starts the next one, giving them a slight head start.",
-    "faqH": "FAQ",
     "faq1q": "Does a higher number count, for example a 5 when I need a 3?",
     "faq1a": "No. Only exactly the number you need counts. Everything else is a miss and the die moves on.",
     "faq2q": "How long does a game take?",
@@ -98,12 +92,9 @@
   "strategy": {
     "h1": "Jule strategy",
     "sub": "Honest truth first: standard Jule with one die is pure luck. Where you can actually gain an edge – and make every round better – is understanding the odds, choosing the right variant and winning Silent Jule.",
-    "principleNav": "Principle",
     "oddsNav": "Odds",
     "silentNav": "Silent Jule",
     "varNav": "Variants",
-    "mistakesNav": "Mistakes",
-    "principleH": "The basic principle",
     "principle": "In classic Jule you roll one die and take whatever lands – there is <strong>no hidden dice trick</strong>. Real skill only enters when you play <strong>Silent Jule</strong>, where nerve, timing and silent comedy decide the game.",
     "principleItems": [
       "<strong>Every number has the exact same odds.</strong> Waiting ten rolls for a 1 feels cursed, yet mathematically the die has no memory – the next roll is still 1 in 6.",
@@ -145,7 +136,6 @@
       "<strong>Hostel or party table:</strong> play <strong>Silent Jule</strong> – use <strong>gentle silence</strong> (lose only your last number) if you want laughs without endless restarts.",
       "<strong>Long evening challenge:</strong> try <strong>two dice (2 to 12)</strong> when you have time for dramatic swings on the 2 and 12."
     ],
-    "mistakesH": "Common mistakes",
     "mistakes": [
       "<strong>Counting the turnaround 6 twice.</strong> Writing down the 6 finishes the way there – you still need to roll a fresh 6 to start the way back.",
       "<strong>Cheering out loud on your winning 1 in Silent Jule.</strong> Strike off the 1 and put the pen down before you make a single sound.",
@@ -153,12 +143,8 @@
       "<strong>Striking off in the wrong direction.</strong> On the way back you go from 6 down to 1, not from 1 up to 6 again.",
       "<strong>Trying too hard to make others laugh and cracking yourself.</strong> Going over the top usually gets the prankster reset to 1 first."
     ],
-    "ctaQuickH": "At the table right now?",
     "ctaQuickP": "Way there, way back and Silent Jule on one phone screen.",
-    "ctaQuickBtn": "Open quick start",
-    "ctaRulesH": "New to the game?",
-    "ctaRulesP": "Read all rules, sample round and variants first.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "Read all rules, sample round and variants first."
   },
   "quick": {
     "h": "Jule at a glance",
@@ -171,9 +157,6 @@
     "silent": "Exact same game, <strong>no sounds at all</strong>. Talk, laugh or cheer and you lose your whole sheet and <strong>restart at 1</strong>. Gestures and grimaces allowed!",
     "ctaStratH": "Odds & tactics",
     "ctaStratP": "Real dice odds, Silent Jule tricks and picking variants.",
-    "ctaStratBtn": "Go to the strategy",
-    "ctaRulesH": "Full rules",
-    "ctaRulesP": "Sample round, scoring, variants and FAQ in detail.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "Sample round, scoring, variants and FAQ in detail."
   }
 }

@@ -25,13 +25,9 @@
   "rules": {
     "h1": "Bridge-Kartenspiel",
     "h1sub": "Regeln & Spielablauf",
-    "nSetup": "Aufbau",
     "nBid": "Reizen",
     "nPlay": "Spielablauf",
     "nScore": "Wertung",
-    "nVar": "Varianten",
-    "nFaq": "FAQ",
-    "setupH": "Aufbau",
     "setupLead": "Bridge spielen <strong>genau vier Leute</strong> in <strong>zwei festen Paaren</strong>: Nord–Süd gegen Ost–West. Partner sitzen sich direkt gegenüber.",
     "tableAlt": "Bridge-Tisch: Nord und Süd sitzen sich als Paar 1 gegenüber, Ost und West als Paar 2, mit je 13 Karten.",
     "seatN": "Nord",
@@ -46,7 +42,6 @@
     "rankAlt": "Kartenrangfolge von niedrig nach hoch: 2, 3, 4, 5, 6, 7, 8, 9, 10, Bube (J), Dame (Q), König (K), Ass (A).",
     "rankLow": "← niedrigste",
     "rankHigh": "höchste →",
-    "dealH": "Austeilen",
     "dealP": "Der Geber mischt, lässt rechts abheben und teilt alle Karten einzeln im Uhrzeigersinn aus, beginnend links von sich. Jeder hält <strong>13 Karten</strong>. Nach jedem Spiel wandert das Geben einen Platz im Uhrzeigersinn weiter.",
     "bidH": "Reizen (die Reizung)",
     "bidLead": "Vor der ersten Karte handeln beide Paare in der Reizung zwei Dinge aus: <strong>welche Farbe Trumpf ist</strong> (oder Sans Atout ohne Trumpf) und <strong>wie viele Stiche</strong> das Gewinnerpaar holen muss. Die fünf Stufen von niedrig nach hoch:",
@@ -115,14 +110,12 @@
     "vulP": "Hat ein Paar bereits ein Vollspiel im Rubber gewonnen, ist es <strong>in Gefahr</strong>. Seine Schlemmprämien steigen auf <strong>750</strong> (Kleinschlemm) und <strong>1500</strong> (Großschlemm), gleichzeitig verdoppeln sich ungedoppelte Faller von 50 auf <strong>100 pro Stich</strong>. Bei <strong>Kontra</strong> zählen die Stichpunkte unter dem Strich doppelt (dazu +50 Prämie über dem Strich bei Erfüllung, +100 bei Rekontra), während Überstiche und Faller deutlich teurer werden.",
     "scExH": "Rechenbeispiel",
     "scExP": "Nord–Süd reizen <strong>4♥</strong> (nicht in Gefahr) und machen <strong>11 Stiche</strong>. Sie schreiben 4 × 30 = <strong>120 unter dem Strich</strong> (sofort ein Vollspiel!) plus <strong>30 über dem Strich</strong> für den einen Überstich. Hätten sie nur 9 Stiche geschafft (1 Faller), schreiben Nord–Süd nichts und Ost–West bekommen <strong>50 Punkte über dem Strich</strong>.",
-    "varH": "Varianten",
     "varLead": "Bridge wird im Verein, im Wohnzimmer und unterwegs gespielt. Für kürzere Abende oder einen leichten Einstieg eignen sich diese Varianten:",
     "var1": "<strong>Chicago (Vier-Spiele-Bridge):</strong> Genau vier Spiele statt eines ganzen Rubbers – dauert rund 20 Minuten. Spiel 1 niemand in Gefahr, Spiel 2 und 3 nur die Seite des Gebers, Spiel 4 beide Paare. Teilkontrakte werden nicht angesammelt; ein Vollspiel bringt direkt +300 (nicht in Gefahr) oder +500 (in Gefahr).",
     "var2": "<strong>Turnierbridge (Duplicate):</strong> Das Vereins- und Wettkampfformat. Mehrere Tische spielen exakt dieselben Verteilungen aus Boards und vergleichen die Ergebnisse – Kartenglück spielt so kaum noch eine Rolle.",
     "var3": "<strong>Mini-Bridge:</strong> Ideal für absolute Einsteiger. Ohne Reizung: Alle nennen ihre Figurenpunkte (A=4, K=3, D=2, B=1), das stärkere Paar sieht beide Hände und der Punktstärkere wählt einfach Trumpf (oder SA) sowie Teilkontrakt oder Vollspiel.",
     "var4": "<strong>Honneurs (Rubber):</strong> Wer allein 4 der 5 höchsten Trumpfkarten (A, K, D, B, 10) auf der Hand hält, schreibt 100 über dem Strich; alle 5 (oder alle 4 Asse im SA) bringen 150.",
     "var5": "<strong>Zu fünft oder sechst (Aussetzen):</strong> Alle ziehen eine Karte; die ein oder zwei Niedrigsten setzen im ersten Rubber aus. Nach jedem fertigen Rubber wechseln die Wartenden an den Tisch.",
-    "faqH": "FAQ",
     "faq1q": "Was bedeutet „das Buch“ beim Bridge?",
     "faq1a": "Die ersten 6 Stiche des Alleinspielerpaars. Gebote zählen erst ab dem 7. Stich: <strong>1♣</strong> verpflichtet zu 7 Stichen (6 + 1), <strong>3SA</strong> zu 9 Stichen (6 + 3) – siehe <a href=\"#bidding\">Reizen</a>.",
     "faq2q": "Spielt immer derjenige, der das letzte Gebot abgegeben hat?",
@@ -143,13 +136,10 @@
   "strategy": {
     "h1": "Bridge-Strategie",
     "sub": "Beim Bridge schlägt ein guter Plan fast immer das bloße Kartenglück. Zähle deine Punkte, sprich in der Reizung klar mit deinem Partner – und mach vor dem ersten Stich zehn Sekunden Pause.",
-    "principleNav": "Grundprinzip",
     "evalNav": "Hand bewerten",
     "biddingNav": "Reizen",
     "declarerNav": "Alleinspiel",
     "defenseNav": "Gegenspiel",
-    "mistakesNav": "Fehler",
-    "principleH": "Das Grundprinzip",
     "principle": "Bridge besteht aus zwei verzahnten Fähigkeiten: <strong>Reizen findet den passenden Kontrakt</strong>, und <strong>das Kartenspiel holt das Maximum aus ihm heraus</strong>. Gute Spieler brauchen keine hundert Konventionen – ein paar feste Gewohnheiten reichen weit.",
     "principleItems": [
       "<strong>Reizen ist ein Gespräch mit dem Partner.</strong> Du bietest nicht allein für dein Blatt, sondern beschreibst Stärke und Verteilung, damit ihr gemeinsam Fit und richtige Stufe findet.",
@@ -208,7 +198,6 @@
       "<strong>Partners Farbe zurückspielen.</strong> Kommst du zu Stich, spielst du meist die Farbe zurück, die dein Partner im 1. Stich eröffnet hat – er hatte einen Grund dafür.",
       "<strong>Den Dummy lesen.</strong> Der Dummy liegt offen vor dir: Spiele <em>durch</em> starke Farben des Dummys (wenn der Dummy links von dir sitzt) und <em>in</em> seine Schwächen (wenn er rechts von dir sitzt)."
     ],
-    "mistakesH": "Typische Fehler",
     "mistakes": [
       "<strong>Im 1. Stich reflexartig vom Dummy spielen.</strong> Wer loslegt, ohne Gewinner oder Verlierer zu zählen, verschenkt machbare Kontrakte.",
       "<strong>Trümpfe nicht ziehen.</strong> Bleiben gegnerische Trümpfe draußen, stechen sie dir deine besten Asse und Könige weg.",
@@ -219,10 +208,8 @@
     ],
     "ctaQuickH": "Direkt am Tisch?",
     "ctaQuickP": "Farbrangfolge, Figurenpunkte und Rubber-Wertung auf einen Blick.",
-    "ctaQuickBtn": "Zum Quickstart",
     "ctaRulesH": "Regeln nachschlagen",
-    "ctaRulesP": "Reizung, Dummy, Rubber-Wertung und Varianten im Detail.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Reizung, Dummy, Rubber-Wertung und Varianten im Detail."
   },
   "quick": {
     "h": "Bridge auf einen Blick",
@@ -246,11 +233,7 @@
     ],
     "rankH": "Kartenfolge & Stiche",
     "rankNote": "Ausgespielte Farbe <strong>bedienen</strong>, wenn möglich. Nicht bedienen können? Frei stechen oder abwerfen – kein Stich- oder Überstichzwang.",
-    "ctaRulesH": "Alle Regeln",
     "ctaRulesP": "Beispiel-Reizung, Beispielstich, Gefahrenlage und Varianten.",
-    "ctaRulesBtn": "Zu den Regeln",
-    "ctaStratH": "Besser spielen",
-    "ctaStratP": "Natürliche Reizung, Schnitt, Spielplan und Gegenspiel.",
-    "ctaStratBtn": "Zur Strategie"
+    "ctaStratP": "Natürliche Reizung, Schnitt, Spielplan und Gegenspiel."
   }
 }

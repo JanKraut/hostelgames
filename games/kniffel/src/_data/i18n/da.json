@@ -3,14 +3,10 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Terningespil – regler & vejledning",
-    "nSetup": "Opstilling",
     "nTurn": "Din tur",
     "nUpper": "Øverste del",
     "nLower": "Nederste del",
     "nScoring": "Optælling",
-    "nVar": "Varianter",
-    "nFaq": "FAQ",
-    "setupH": "Opstilling",
     "setupLead": "I behøver ikke meget, og et spil med venner tager cirka en halv time.",
     "setup1": "<strong>5 terninger</strong> – gerne med et raflebæger.",
     "setup2": "<strong>En pointblok per spiller</strong> med de 13 felter fra denne side (et stykke papir er nok) og en kuglepen.",
@@ -73,7 +69,6 @@
     "sum4v": "flest vinder",
     "endH": "Hvem vinder?",
     "endP": "Efter 13 runder har alle udfyldt samtlige felter. Spilleren med flest point i alt vinder. Uafgjort? Så del sejren – eller tag et hurtigt omkast: ét kast hver, højeste sum vinder.",
-    "varH": "Varianter",
     "varLead": "Kniffel spilles lidt forskelligt fra bord til bord. Aftal før første kast, hvilke af disse regler I bruger:",
     "var1": "<strong>Ekstra Kniffel:</strong> Slår du endnu en Kniffel, når Kniffel-feltet allerede står på 50, får du 50 bonuspoint hver gang.",
     "var2": "<strong>Jokerregel:</strong> En ekstra Kniffel kan bruges som joker til Fuldt hus, Lille eller Stor straight og giver fuldt pointtal der – men kun hvis det tilsvarende felt i øverste del allerede er udfyldt.",
@@ -82,7 +77,6 @@
     "var5": "<strong>Tredobbelt Kniffel:</strong> Hver spiller har tre kolonner; den anden tæller dobbelt, den tredje tredobbelt. 39 runder – til lange aftener.",
     "var6": "<strong>Gemte kast:</strong> Kast du ikke bruger, kan gemmes til en senere tur (højst 3 i alt).",
     "var7": "<strong>Yatzy-regler:</strong> Den skandinaviske udgave har også Et par og To par, Lille straight er kun 1‑2‑3‑4‑5 (15 point), Stor straight kun 2‑3‑4‑5‑6 (20), og bonussen øverst er 50.",
-    "faqH": "FAQ",
     "faq1q": "Skal jeg slå tre gange?",
     "faq1a": "Nej. Du må stoppe efter første eller andet kast og skrive dit resultat ind med det samme.",
     "faq2q": "Må jeg tage terninger op igen, som jeg allerede har lagt til side?",
@@ -126,14 +120,11 @@
   "strategy": {
     "h1": "Kniffel strategi",
     "sub": "Held afgør hvert kast – men ikke hvad du får ud af det. Med disse tips rammer du oftere bonussen, vælger bedre felter og spilder færre point.",
-    "principleNav": "Grundprincip",
     "bonusNav": "Bonus",
     "keepNav": "Beholde",
     "boxesNav": "Vælg felt",
     "strikeNav": "Strege",
     "endNav": "Slutspil",
-    "mistakesNav": "Fejl",
-    "principleH": "Grundprincippet",
     "principle": "Du har 13 ture til 13 felter. Hvert kast stiller ét spørgsmål: <strong>Hvor er dette kast mest værd – nu og for resten af spillet?</strong>",
     "principleItems": [
       "<strong>Bonussen afgør de fleste spil.</strong> Du får 35 point for en helt almindelig øverste del – mere end for et Fuldt hus.",
@@ -194,7 +185,6 @@
       "<strong>Bagud? Tag chancer.</strong> En Kniffel eller Stor straight kan vende spillet – små sikre point kan ikke.",
       "<strong>Foran? Spil sikkert.</strong> Tag faste point med, og hold Chance åben til det sidste."
     ],
-    "mistakesH": "Typiske fejl",
     "mistakes": [
       "<strong>At bruge Chance på første tur</strong> – så er sikkerhedsnettet væk.",
       "<strong>At skrive to 6’ere under Seksere</strong> – det er allerede 6 point under målet.",
@@ -206,8 +196,7 @@
     "ctaSheetP": "Online-pointblokken viser dig, hvor langt du er fra bonussen.",
     "ctaSheetBtn": "Åbn pointblokken",
     "ctaRulesH": "Læs reglerne",
-    "ctaRulesP": "Alle felter, point og varianter i detaljer.",
-    "ctaRulesBtn": "Til reglerne"
+    "ctaRulesP": "Alle felter, point og varianter i detaljer."
   },
   "quick": {
     "h": "Kniffel på ét blik",
@@ -218,12 +207,9 @@
     "strike": "Passer intet, skriver du 0 i et frit felt.",
     "ctaSheetH": "Ingen blok ved hånden?",
     "ctaSheetP": "Online-pointblokken lægger det hele sammen for dig.",
-    "ctaStratH": "Spil bedre",
-    "ctaStratP": "Hent bonussen, gem de rigtige terninger, streg klogt.",
-    "ctaStratBtn": "Til strategien"
+    "ctaStratP": "Hent bonussen, gem de rigtige terninger, streg klogt."
   },
   "sheet": {
-    "h1": "Online pointblok",
     "sub": "Kniffel-pointblokken i din browser, til 1 til 8 spillere. Summer og bonus regnes ud for dig.",
     "running": "I gang · runde {round} af 13",
     "round": "Runde {round} af 13",

@@ -86,6 +86,33 @@
     "optLimit": "Peli päättyy rajan ylittyessä (pisteet)",
     "optPenalty": "Rangaistuspisteet, jos huutajalla ei ole pienin pistemäärä",
     "optReset": "Tasan rajaan osuminen puolittaa pisteet (kerran per pelaaja)",
-    "over": "{names} ylitti {limit} pistettä. Peli on ohi – napauta ”Lopputulos”."
+    "over": "{names} ylitti {limit} pistettä. Peli on ohi – napauta ”Lopputulos”.",
+    "h1": "Pistelappu netissä"
+  },
+  "rules": {
+    "nSetup": "Valmistelu",
+    "setupH": "Valmistelu",
+    "dealH": "Jakaminen",
+    "nVar": "Muunnelmat",
+    "varH": "Muunnelmat",
+    "nFaq": "UKK",
+    "faqH": "Usein kysyttyä",
+    "sheetCtaBtn": "Avaa pistelappu"
+  },
+  "strategy": {
+    "principleNav": "Perusperiaate",
+    "principleH": "Perusperiaate",
+    "mistakesNav": "Virheet",
+    "mistakesH": "Yleiset virheet",
+    "ctaRulesH": "Uusi pelissä?",
+    "ctaRulesBtn": "Siirry sääntöihin",
+    "ctaQuickH": "Istutteko jo pöydässä?",
+    "ctaQuickBtn": "Avaa lunttilappu"
+  },
+  "quick": {
+    "ctaStratH": "Pelaa paremmin",
+    "ctaStratBtn": "Strategiaan",
+    "ctaRulesH": "Kaikki säännöt",
+    "ctaRulesBtn": "Sääntöihin"
   }
 }

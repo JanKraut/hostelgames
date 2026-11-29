@@ -3,20 +3,16 @@
   "rules": {
     "h1": "President",
     "h1sub": "card game: rules & how to play",
-    "nSetup": "Setup",
     "nPlay": "How to play",
     "nEnd": "End of round",
     "nSwap": "Card swap",
     "nVar": "House rules",
-    "nFaq": "FAQ",
-    "setupH": "Setup",
     "setupLead": "One normal deck of 52 cards, no jokers, and 4 to 7 players. Three players work too; from about 8 players, shuffle two decks together.",
     "rankH": "Card order",
     "rankLead": "Suits don't matter, only the rank counts. The 3 is the lowest card – and the <strong>2 is the highest</strong>, even above the ace.",
     "rankAlt": "Card order from lowest to highest: 3, 4, 5, 6, 7, 8, 9, 10, jack, queen, king, ace, 2",
     "rankLow": "← lowest",
     "rankHigh": "highest →",
-    "dealH": "Dealing",
     "dealP": "Shuffle and deal the whole deck clockwise, one card at a time. Some players may get one card more than others – that's fine. Everyone picks up and sorts their hand.",
     "playH": "How to play",
     "leadH": "Starting a trick",
@@ -75,7 +71,6 @@
     "var5": "<strong>No going out on a 2:</strong> whoever plays a 2 as their last card automatically becomes the Scum.",
     "var6": "<strong>Jokers:</strong> two jokers in the deck rank above the 2. Some groups use them as wild cards instead.",
     "var7": "<strong>The Scum leads:</strong> instead of the President, the Scum starts the first trick – a small consolation after the swap.",
-    "faqH": "FAQ",
     "faq1q": "Do I have to play if I can?",
     "faq1a": "No. Passing is always allowed, even with a good card in your hand. Keeping a pair of aces for later is often the better move.",
     "faq2q": "Can I break up a pair?",
@@ -117,7 +112,6 @@
   "strategy": {
     "h1": "Become President – and stay there",
     "sub": "The President strategy guide. The rules take two minutes to learn, but knowing when to pass, what to swap and how to keep the lead makes all the difference.",
-    "principleH": "The basic principle",
     "principle": "President is a game of <strong>control</strong>. High cards don’t just beat a trick – they buy you the lead, and the lead is how you get rid of weak cards. Count what’s left, save your top cards for the moments that matter and never let low single cards trap you at the end.",
     "principleNav": "Basic principle",
     "swapH": "Before the round: the card swap",
@@ -217,8 +211,6 @@
         "p": "Clears four cards in one shot and can only be beaten by a higher four. Playing with the <strong>Revolution</strong> house rule? Four of a kind flips the card order so 3s become the best cards – hold it if you have low cards ready to take over."
       }
     ],
-    "mistakesH": "Common mistakes",
-    "mistakesNav": "Mistakes",
     "mistakes": [
       "<strong>Giving the Scum a pair in the swap.</strong> Returning two 4s instead of a 4 and a 6 hands the Scum a free combo. Always give back mismatched single cards when you can.",
       "<strong>Breaking pairs for small tricks.</strong> Splitting a pair of 10s just to beat a single 8 leaves you with an awkward single card and gives up a pair that could have won a trick later.",
@@ -229,10 +221,7 @@
     ],
     "ctaQuickH": "At the table?",
     "ctaQuickP": "Card order, ranks and card swap on one screen.",
-    "ctaQuickBtn": "Open quick start",
-    "ctaRulesH": "New to the game?",
-    "ctaRulesP": "Read the rules first.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "Read the rules first."
   },
   "quick": {
     "h": "President at a glance",
@@ -243,11 +232,7 @@
     "swap1": "<strong>President ↔ Scum:</strong> Scum deals and gives <strong>2 highest</strong>; President returns any 2.",
     "swap2": "<strong>Vice-President ↔ Vice-Scum:</strong> Vice-Scum gives <strong>1 highest</strong>; Vice-President returns any 1.",
     "swap3": "<strong>Citizens:</strong> everyone in the middle – no swap.",
-    "ctaStratH": "Play better",
     "ctaStratP": "Smart swaps, card counting and winning the endgame.",
-    "ctaStratBtn": "Go to the strategy",
-    "ctaRulesH": "Full rules",
-    "ctaRulesP": "All details, examples, house rules and FAQ.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "All details, examples, house rules and FAQ."
   }
 }

@@ -24,13 +24,9 @@
   "rules": {
     "h1": "Arschloch-Kartenspiel",
     "h1sub": "Regeln & Anleitung",
-    "nSetup": "Aufbau",
     "nPlay": "Spielen",
     "nRanks": "Ränge",
     "nSwap": "Kartentausch",
-    "nVar": "Varianten",
-    "nFaq": "FAQ",
-    "setupH": "Aufbau",
     "setupLead": "Du brauchst ein normales Kartenspiel ohne Joker und 3 bis 8 Leute. Am meisten Spaß macht es zu viert bis zu sechst. In Deutschland spielt man meist mit 32 Skatkarten.",
     "deck1n": "3–5 Spieler",
     "deck1": "32 Karten (7 bis Ass)",
@@ -101,7 +97,6 @@
     "s4h": "Losspielen",
     "s4p": "Bürger tauschen nicht. Das Arschloch spielt den ersten Stich aus, danach geht es weiter wie gehabt.",
     "swWhy": "Zu dritt tauschen nur König und Arschloch, je 1 Karte. Tipp fürs Arschloch: Du spielst als Erstes aus, also leg zuerst deine niedrigsten Karten, solange alle noch drüber können.",
-    "varH": "Varianten",
     "varLead": "Kaum ein Kartenspiel hat so viele Hausregeln wie Arschloch. Sprecht sie vor dem Start ab. Ein paar verbreitete:",
     "var1": "<strong>10 hoch:</strong> Die 10 steht zwischen König und Ass, die Reihenfolge ist also 7, 8, 9, B, D, K, 10, A. In manchen Gegenden mit Skatkarten üblich.",
     "var2": "<strong>Die 2 ist die höchste Karte:</strong> Im englischsprachigen Raum geht die Reihenfolge mit 52 Karten oft von 3 bis Ass und danach kommt die 2 ganz oben.",
@@ -114,7 +109,6 @@
     "var9": "<strong>Neue Sitzordnung:</strong> Nach jeder Runde setzen sich alle nach Rang hin. Der König bleibt sitzen, links von ihm der Vize-König und so weiter bis zum Arschloch rechts vom König.",
     "var10": "<strong>Mit Joker:</strong> Joker schlagen jede andere Karte, manchmal dürfen sie auch für jeden beliebigen Wert stehen.",
     "var11": "<strong>Asse behalten:</strong> Asse sind beim Kartentausch geschützt – das Arschloch darf sie behalten und gibt stattdessen die nächsthöheren Karten ab.",
-    "faqH": "FAQ",
     "faq1q": "Darf ich mehr Karten legen als mein Vorgänger?",
     "faq1a": "Nein. Du legst immer genau so viele Karten, wie ausgespielt wurden. Hast du drei Buben und es liegt ein Paar, darfst du zwei davon legen und den dritten behalten.",
     "faq2q": "Muss ich legen, wenn ich kann?",
@@ -133,9 +127,7 @@
   "strategy": {
     "h1": "König werden – und oben bleiben",
     "sub": "Der Arschloch-Strategie-Guide. Mit nur 32 Karten entscheiden Paare und Drillinge das Spiel – wer klug drückt, richtig passt und Asse mitzählt, bleibt dauerhaft oben.",
-    "principleH": "Das Grundprinzip",
     "principle": "Bei Arschloch dreht sich alles um <strong>Tempo und Kontrolle</strong>. In einem 32er-Skatblatt gibt es nur acht Werte, deshalb fallen ständig Paare und Drillinge. Hohe Karten kaufen dir das Ausspiel – und nur mit dem Ausspiel wirst du niedrige Einzelkarten los, bevor sie dich im Endspiel festnageln.",
-    "principleNav": "Grundprinzip",
     "swapH": "Vor der Runde: Das Drücken",
     "swapLead": "Das Arschloch hat keine Wahl und muss seine zwei höchsten Karten abgeben. Als König oder Vize-König ist die Wahl deiner Rückgabe dagegen der wichtigste Zug der ganzen Runde.",
     "swapNav": "Kartentausch",
@@ -233,8 +225,6 @@
         "p": "Räumt vier Karten auf einmal ab und wird nur von höheren vier Gleichen geschlagen. Spielt ihr mit der Variante <strong>Bombe</strong> oder <strong>Revolution</strong>? Heb vier Gleiche auf, bis deine 7er und 8er nach dem Umdrehen abräumen können."
       }
     ],
-    "mistakesH": "Typische Fehler",
-    "mistakesNav": "Fehler",
     "mistakes": [
       "<strong>Dem Arschloch beim Drücken ein Paar schenken.</strong> Zwei 7er statt einer 7 und einer 9 zurückzugeben schenkt dem Arschloch eine fertige Kombi direkt fürs erste Ausspiel.",
       "<strong>Paare für kleine Stiche zerschießen.</strong> Ein Paar 10er zu teilen, nur um eine einzelne 8 zu schlagen, lässt dich mit einer losen Karte zurück und verschenkt ein starkes Paar.",
@@ -243,12 +233,8 @@
       "<strong>Asse und Könige nicht mitzählen.</strong> Im 32er-Blatt gibt es nur acht Top-Karten insgesamt. Wer sie mitzählt, merkt sofort, wann König oder Dame unschlagbar sind.",
       "<strong>Am Ende auf einer einzelnen 7 sitzenbleiben.</strong> Wer zuerst die hohen Karten spielt und am Schluss eine einzelne 7 behält, schaut nur noch zu – werde niedrige Karten los, solange du das Ausspiel noch holen kannst."
     ],
-    "ctaQuickH": "Schon am Tisch?",
     "ctaQuickP": "Kartenfolge, Ränge und Kartentausch auf einem Handybildschirm.",
-    "ctaQuickBtn": "Zum Quickstart",
-    "ctaRulesH": "Neu im Spiel?",
-    "ctaRulesP": "Lies zuerst alle Regeln, Beispiele und Varianten.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Lies zuerst alle Regeln, Beispiele und Varianten."
   },
   "quick": {
     "h": "Arschloch auf einen Blick",
@@ -259,11 +245,7 @@
     "swap1": "<strong>König ↔ Arschloch:</strong> Arschloch teilt aus, gibt <strong>2 höchste</strong>, bekommt 2 beliebige zurück – und spielt zuerst aus.",
     "swap2": "<strong>Vize-König ↔ Vize-Arschloch:</strong> Vize-Arschloch gibt <strong>1 höchste</strong>; Vize-König gibt 1 beliebige zurück.",
     "swap3": "<strong>Bürger:</strong> alle dazwischen – kein Tausch.",
-    "ctaStratH": "Besser spielen",
     "ctaStratP": "Klug drücken, Asse mitzählen und das Endspiel gewinnen.",
-    "ctaStratBtn": "Zur Strategie",
-    "ctaRulesH": "Alle Regeln",
-    "ctaRulesP": "Alle Details, Beispiel-Stich, Varianten und FAQ.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Alle Details, Beispiel-Stich, Varianten und FAQ."
   }
 }

@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Regole del gioco alcolico e significato di tutte le carte",
-    "nSetup": "Preparazione",
     "nTurn": "Il tuo turno",
     "nCards": "Le carte",
     "nKings": "I re",
     "nSafe": "Gioca sicuro",
-    "nVar": "Varianti",
-    "nFaq": "FAQ",
-    "setupH": "Preparazione",
     "setupLead": "Due minuti e siete pronti a partire.",
     "setup1": "<strong>Un mazzo standard</strong> da 52 carte, senza jolly.",
     "setup2": "<strong>Un grande bicchiere vuoto</strong> al centro del tavolo – il King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Nessuno deve bere alcolici.</strong> Acqua, bibite e birra analcolica valgono esattamente allo stesso modo – anche nel King’s Cup.",
     "safe4": "<strong>Niente di disgustoso nel bicchiere.</strong> Versate solo bevande che stiano bene insieme e non aggiungete mai nulla all’insaputa degli altri.",
     "safe5": "<strong>Tenete dell’acqua sul tavolo</strong>, fate delle pause e non guidate mai dopo aver giocato. Se qualcuno ne ha abbastanza, smette – senza discussioni.",
-    "varH": "Varianti",
     "varLead": "A ogni tavolo King’s Cup si gioca in modo diverso. Chiarite prima della prima carta quali di queste regole usate:",
     "var1": "<strong>5 e 6 per tutti:</strong> il 5 diventa <em>Maestro del pollice</em> (appoggia il pollice sul tavolo in qualsiasi momento, l’ultimo a copiarti beve un sorso), il 6 diventa <em>Non ho mai</em>.",
     "var2": "<strong>4 = Brindisi:</strong> invece di toccare terra, tutti alzano il bicchiere e bevono insieme.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Fante = Non ho mai:</strong> tutti tengono su tre dita; chi ha già fatto quello che nomini ne abbassa uno e beve un sorso.",
     "var6": "<strong>Anello rotto, bicchiere bevuto:</strong> chi apre un varco deve bere subito il King’s Cup, anche prima del quarto re.",
     "var7": "<strong>Senza alcol:</strong> invece dei sorsi si raccolgono punti o si fanno piccole penitenze; il quarto re deve cantare una canzone o raccontare un aneddoto imbarazzante.",
-    "faqH": "FAQ",
     "faq1q": "King’s Cup è uguale a Ring of Fire e Circle of Death?",
     "faq1a": "Sì. È lo stesso gioco con nomi diversi – a seconda del paese e del gruppo anche semplicemente “Kings”. Cambiano solo le regole delle singole carte.",
     "faq2q": "Quanti giocatori servono?",
@@ -130,13 +124,10 @@
     "h1": "Strategia King’s Cup",
     "h1sub": "",
     "sub": "King’s Cup è soprattutto fortuna. Ma come peschi, come gestisci le carte difficili e che ritmo tieni decide se al quarto re ti stai ancora divertendo.",
-    "principleNav": "Principio",
     "ringNav": "L’anello",
     "cardsNav": "Carte difficili",
     "kingsNav": "I re",
     "paceNav": "Ritmo",
-    "mistakesNav": "Errori",
-    "principleH": "Il principio di base",
     "principle": "Non puoi scegliere quale carta ti capita, ma puoi scegliere <strong>Come reagisci</strong>. Riflessi pronti, buona memoria per le regole in gioco e un ritmo sensato fanno la differenza.",
     "principleItems": [
       "<strong>Decidete le regole prima della prima carta.</strong> Ripassate tutte e tredici le carte e le vostre varianti, così nessuno discute a metà partita.",
@@ -177,7 +168,6 @@
     ],
     "paceWarn": "<strong>Chi ne ha abbastanza è fuori – senza discussioni.</strong> Non spingere mai nessuno a bere e non guidare mai dopo aver giocato.",
     "paceWarnLink": "Gioca responsabilmente",
-    "mistakesH": "Errori tipici",
     "mistakes": [
       "<strong>Iniziare senza aver deciso le regole.</strong> Dieci minuti di discussione su cosa significa il 7 uccidono l’atmosfera.",
       "<strong>Afferrare una carta di fretta.</strong> Una pescata frettolosa rompe l’anello – e ti costa un sorso.",
@@ -186,12 +176,8 @@
       "<strong>Riempire il bicchiere fino all’orlo.</strong> Qualcuno dovrà berlo al quarto re – magari tu.",
       "<strong>Bere a grandi sorsate.</strong> La partita è lunga e le carte continuano: sorsi, non sorsate."
     ],
-    "ctaQuickH": "Siete già al tavolo?",
     "ctaQuickP": "Tutte e tredici le carte e i quattro re in una schermata.",
-    "ctaQuickBtn": "Apri la guida rapida",
-    "ctaRulesH": "Nuovo del gioco?",
-    "ctaRulesP": "Leggi prima tutte le regole, le varianti e le FAQ.",
-    "ctaRulesBtn": "Vai alle regole"
+    "ctaRulesP": "Leggi prima tutte le regole, le varianti e le FAQ."
   },
   "quick": {
     "h": "King’s Cup a colpo d’occhio",
@@ -218,11 +204,7 @@
       "<strong>Acqua sul tavolo</strong>, pause permesse, mai guidare dopo.",
       "<strong>Ne hai abbastanza?</strong> Allora sei fuori – senza discussioni."
     ],
-    "ctaStratH": "Gioca meglio",
     "ctaStratP": "Pescare in sicurezza, carte difficili, i re e il tuo ritmo.",
-    "ctaStratBtn": "Vai alla strategia",
-    "ctaRulesH": "Tutte le regole",
-    "ctaRulesP": "Ogni carta nel dettaglio, varianti e FAQ.",
-    "ctaRulesBtn": "Vai alle regole"
+    "ctaRulesP": "Ogni carta nel dettaglio, varianti e FAQ."
   }
 }

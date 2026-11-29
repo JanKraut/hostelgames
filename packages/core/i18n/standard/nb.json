@@ -86,6 +86,33 @@
     "optLimit": "Spillet slutter over (poeng)",
     "optPenalty": "Straff hvis den som meldte ikke har lavest poengsum",
     "optReset": "Treffer du grensen nøyaktig, halveres poengsummen (én gang per spiller)",
-    "over": "{names} gikk over {limit} poeng. Spillet er over – trykk på «Resultat»."
+    "over": "{names} gikk over {limit} poeng. Spillet er over – trykk på «Resultat».",
+    "h1": "Poengblokk på nett"
+  },
+  "rules": {
+    "nSetup": "Oppsett",
+    "setupH": "Oppsett",
+    "dealH": "Dele ut",
+    "nVar": "Varianter",
+    "varH": "Varianter",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Åpne poengblokken"
+  },
+  "strategy": {
+    "principleNav": "Grunnprinsipp",
+    "principleH": "Grunnprinsippet",
+    "mistakesNav": "Feil",
+    "mistakesH": "Vanlige feil",
+    "ctaRulesH": "Ny i spillet?",
+    "ctaRulesBtn": "Til reglene",
+    "ctaQuickH": "Sitter dere allerede ved bordet?",
+    "ctaQuickBtn": "Åpne juksearket"
+  },
+  "quick": {
+    "ctaStratH": "Spill bedre",
+    "ctaStratBtn": "Til strategien",
+    "ctaRulesH": "Alle regler",
+    "ctaRulesBtn": "Til reglene"
   }
 }

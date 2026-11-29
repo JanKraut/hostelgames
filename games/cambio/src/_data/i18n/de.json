@@ -3,17 +3,13 @@
   "rules": {
     "h1": "Cambio",
     "h1sub": "Kartenspiel: Regeln & Anleitung",
-    "nSetup": "Aufbau",
     "nValues": "Kartenwerte",
     "nTurn": "Spielzug",
     "nPowers": "Fähigkeiten",
     "nStacking": "Abwerfen",
     "nCambio": "Cambio!",
     "nScoring": "Punkte",
-    "nVar": "Varianten",
-    "nFaq": "FAQ",
     "nShare": "Teilen",
-    "setupH": "Aufbau",
     "setupLead": "Du brauchst ein normales Kartenspiel mit 52 Karten plus den zwei Jokern und 2 bis 6 Leute. Seid ihr mehr, mischt ein zweites Deck dazu.",
     "setupAlt": "Vier Karten liegen verdeckt im Quadrat. Die zwei Karten, die dem Spieler am nächsten liegen, schaut er einmal an.",
     "setupFar": "<b>2 hinten</b>vorerst unbekannt",
@@ -82,7 +78,6 @@
     "scoringAlt": "Beispiel: Ass, 3, roter König und 7 ergeben 1 + 3 − 1 + 7 = 10 Punkte.",
     "scoringPoints": "Punkte",
     "scoringP": "Spielt so viele Runden, wie ihr wollt, oder bis jemand über 100 Punkte kommt. Dann gewinnt, wer insgesamt die wenigsten Punkte hat. Für ein kurzes Spiel reicht eine einzige Runde.",
-    "varH": "Varianten",
     "varLead": "Cambio wird mündlich weitergegeben, deshalb spielt es jeder Tisch ein bisschen anders. Sprecht diese Punkte vor dem Start ab:",
     "var1": "<strong>Vom Ablagestapel nehmen:</strong> Manche Gruppen erlauben, statt zu ziehen die oberste offene Karte zu nehmen. Die musst du dann in dein Quadrat tauschen, und sie hat nie eine Fähigkeit.",
     "var2": "<strong>Andere Fähigkeiten:</strong> Manchmal tauscht nur der Bube blind und die Dame darf vorher anschauen, oder jeder König ist „anschauen und tauschen“. Manche spielen Bube und Dame ganz ohne Fähigkeit.",
@@ -107,8 +102,7 @@
     "faq7a": "Ja, zu Beginn jedes deiner Züge. Frühes Ansagen ist mutig, denn du kennst nur zwei deiner Karten.",
     "faq8q": "Was ist der Unterschied zwischen Cambio und Cabo?",
     "faq8a": "Die beiden sind eng verwandt. Cabo gibt es mit eigenen Karten von 0 bis 13 zu kaufen; Cambio spielt man mit einem normalen Kartenspiel, mit dem roten König als bester Karte und meist mit Abwerfen.",
-    "sheetCta": "Punkte zählen geht mit dem kostenlosen Online-Block: Er addiert die Runden und zeigt, wer über 100 liegt.",
-    "sheetCtaBtn": "Block öffnen"
+    "sheetCta": "Punkte zählen geht mit dem kostenlosen Online-Block: Er addiert die Runden und zeigt, wer über 100 liegt."
   },
   "sub": "Vier Karten verdeckt, ein kurzer Blick, danach zählt nur dein Gedächtnis. Ein Hostel-Klassiker, den du in zwei Minuten lernst.",
   "goal": "<strong>Das Ziel:</strong> Am Ende der Runde die niedrigste Summe in deinen Karten haben. Du siehst sie fast nie – also merk dir, was du angeschaut hast, tausch hohe Karten aus und behalte die anderen im Blick.",
@@ -136,13 +130,10 @@
   "strategy": {
     "h1": "Cambio-Strategie",
     "sub": "Schnelle Augen, gutes Gedächtnis und gnadenloses Abwerfen. Cambio belohnt alle, die ihre Auslage früh verkleinern, 10er an andere abschieben und ihren Stand mit „Cambio!“ rechtzeitig sperren.",
-    "principleNav": "Grundprinzip",
     "memNav": "Merken",
     "powNav": "Fähigkeiten",
     "stackNav": "Abwerfen",
     "callNav": "Cambio!",
-    "mistakesNav": "Fehler",
-    "principleH": "Das Grundprinzip",
     "principle": "Cambio gewinnst du über <strong>Kartenanzahl und Tempo</strong>. Tauschen spart ein paar Punkte pro Zug – Abwerfen streicht ganze Karten aus deinem Quadrat und drückt deine schlechtesten Karten den anderen auf.",
     "principleItems": [
       "<strong>Jede abgeworfene Karte bleibt weg.</strong> Von vier auf zwei oder eine Karte zu schrumpfen schlägt fast jede Vier-Karten-Hand.",
@@ -190,7 +181,6 @@
       "<strong>Keine Karten mehr? Sofort rufen.</strong> Mit 0 Punkten und null Karten schlägt dich nur noch ein roter König (−1) – abwarten schenkt den anderen nur Extra-Züge.",
       "<strong>Achte darauf, was gerade abgeworfen wurde.</strong> Nach Runden, in denen Gegner hohe Karten wegwerfen statt niedrige zu behalten, haben sie im letzten Zug weniger gefährliche Karten liegen."
     ],
-    "mistakesH": "Typische Fehler",
     "mistakes": [
       "<strong>Einen roten König (−1) abwerfen.</strong> Eine −1 wegzulegen erhöht deine Summe um 1 Punkt – behalte rote Könige immer.",
       "<strong>Beim Abwerfen raten.</strong> Ein einziger Fehlgriff bringt eine verdeckte Strafkarte und macht zwei gute Züge zunichte.",
@@ -199,12 +189,8 @@
       "<strong>Zu lange mit „Cambio!“ warten.</strong> Wer eine 1-Punkte-Hand noch zwei Runden liegen lässt, gibt den anderen Zeit für blinde Tausche oder eigene Abwürfe.",
       "<strong>Die Gleichstandsregel vergessen.</strong> Bei 4 Punkten anzusagen, wenn neben dir jemand nur noch eine Karte hat, endet oft im Gleichstand – und der geht gegen den Ansager."
     ],
-    "ctaQuickH": "Schon am Tisch?",
     "ctaQuickP": "Kartenwerte, Fähigkeiten, Abwerfen und Cambio-Regeln auf einem Bildschirm.",
-    "ctaQuickBtn": "Zum Quickstart",
-    "ctaRulesH": "Neu im Spiel?",
-    "ctaRulesP": "Lies zuerst alle Regeln, Beispiele und Varianten.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Lies zuerst alle Regeln, Beispiele und Varianten."
   },
   "quick": {
     "h": "Cambio auf einen Blick",
@@ -219,15 +205,10 @@
     "stackOwn": "<strong>Eigene Karte abwerfen:</strong> gleicher Wert auf dem Stapel? Jederzeit draufwerfen → 1 Karte weniger!",
     "stackOther": "<strong>Fremde Karte abwerfen:</strong> fremde drauf &amp; 1 eigene verdeckt rübergeben. Falsch = zurück + <strong>1 Strafkarte</strong>.",
     "cambio": "<strong>„Cambio!“ rufen:</strong> statt zu ziehen → deine Karten sind <strong>gesperrt</strong>, jeder noch 1 Zug. <strong>Gleichstand: der andere gewinnt.</strong>",
-    "ctaStratH": "Besser spielen",
     "ctaStratP": "Fremdes Abwerfen, schwarzer König und perfektes Cambio-Timing.",
-    "ctaStratBtn": "Zur Strategie",
-    "ctaRulesH": "Alle Regeln",
-    "ctaRulesP": "Alle Details, Rechenbeispiel, Varianten und FAQ.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Alle Details, Rechenbeispiel, Varianten und FAQ."
   },
   "sheet": {
-    "h1": "Online-Block",
     "sub": "Der Cambio-Block im Browser, für 2 bis 6 Spieler. Trag nach jeder Runde die Kartensummen ein – Gesamtstand und Spielende rechnet er für dich.",
     "who": "Wer hat „Cambio“ gesagt?",
     "calledBy": "{name} hat Cambio gesagt"

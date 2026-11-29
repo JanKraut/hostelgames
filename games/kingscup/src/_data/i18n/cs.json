@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Pravidla pitné hry a význam všech karet",
-    "nSetup": "Příprava",
     "nTurn": "Tvůj tah",
     "nCards": "Karty",
     "nKings": "Králové",
     "nSafe": "Hraj s mírou",
-    "nVar": "Varianty",
-    "nFaq": "FAQ",
-    "setupH": "Příprava",
     "setupLead": "Dvě minuty a můžete začít.",
     "setup1": "<strong>Jeden běžný balíček</strong> 52 karet bez žolíků.",
     "setup2": "<strong>Velký prázdný kelímek</strong> doprostřed stolu – King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Nikdo nemusí pít alkohol.</strong> Voda, limonáda i nealko pivo se počítají úplně stejně – i do King’s Cupu.",
     "safe4": "<strong>Nic nechutného do kelímku.</strong> Přilévejte jen nápoje, které k sobě sedí, a nikdy do nich nepřimíchávejte nic, o čem ostatní nevědí.",
     "safe5": "<strong>Mějte na stole vodu</strong>, dělejte pauzy a po hře nikdy neřiďte. Když má někdo dost, končí – bez řečí.",
-    "varH": "Varianty",
     "varLead": "King’s Cup se u každého stolu hraje trochu jinak. Před první kartou se domluvte, která z těchto pravidel použijete:",
     "var1": "<strong>Neutrální 5 a 6:</strong> z 5 se stane <em>Mistr palce</em> (kdykoli polož palec na stůl, kdo tě napodobí jako poslední, dá si doušek), ze 6 <em>Nikdy jsem</em>.",
     "var2": "<strong>4 = Na zdraví:</strong> místo dotyku země všichni zvednou sklenici a napijí se společně.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Kluk = Nikdy jsem:</strong> všichni zvednou tři prsty; kdo už udělal to, co řekneš, jeden prst sklopí a dá si doušek.",
     "var6": "<strong>Protrhneš kruh, piješ kelímek:</strong> kdo udělá mezeru, musí vypít King’s Cup okamžitě, i před čtvrtým králem.",
     "var7": "<strong>Bez alkoholu:</strong> místo doušků hráči sbírají body nebo plní drobné úkoly; čtvrtý král zazpívá písničku nebo řekne trapnou historku.",
-    "faqH": "FAQ",
     "faq1q": "Je King’s Cup totéž co Ring of Fire a Circle of Death?",
     "faq1a": "Ano. Je to ta samá hra pod různými názvy – podle země a party také prostě „Kings“. Liší se jen pravidla pro jednotlivé karty.",
     "faq2q": "Kolik hráčů je potřeba?",
@@ -130,13 +124,10 @@
     "h1": "Strategie King’s Cup",
     "h1sub": "",
     "sub": "King’s Cup je hlavně o štěstí. Ale jak taháš, jak zvládáš záludné karty a jaké tempo držíš, rozhoduje, jestli se u čtvrtého krále pořád bavíš.",
-    "principleNav": "Princip",
     "ringNav": "Kruh",
     "cardsNav": "Záludné karty",
     "kingsNav": "Králové",
     "paceNav": "Tempo",
-    "mistakesNav": "Chyby",
-    "principleH": "Základní princip",
     "principle": "Jakou kartu dostaneš, neovlivníš – ale můžeš ovlivnit, <strong>jak dobře zareaguješ</strong>. Rychlé reflexy, dobrá paměť na pravidla ve hře a rozumné tempo dělají rozdíl.",
     "principleItems": [
       "<strong>Domluvte si pravidla před první kartou.</strong> Projděte všech třináct karet a vaše varianty, ať se nikdo nehádá uprostřed hry.",
@@ -186,10 +177,7 @@
       "<strong>Nalít kelímek po okraj.</strong> U čtvrtého krále ho někdo musí vypít – třeba ty.",
       "<strong>Pít velkými loky.</strong> Hra je dlouhá a karty pořád chodí: doušky, ne loky."
     ],
-    "ctaQuickH": "Už sedíte u stolu?",
     "ctaQuickP": "Všech třináct karet a čtyři králové na jedné obrazovce.",
-    "ctaQuickBtn": "Otevřít tahák",
-    "ctaRulesH": "Hraješ poprvé?",
     "ctaRulesP": "Nejdřív si přečti všechna pravidla, varianty a FAQ.",
     "ctaRulesBtn": "Na pravidla"
   },
@@ -218,11 +206,7 @@
       "<strong>Voda na stole</strong>, pauzy jsou v pohodě, po hře nikdy za volant.",
       "<strong>Máš dost?</strong> Tak končíš – bez diskuze."
     ],
-    "ctaStratH": "Hraj líp",
     "ctaStratP": "Bezpečné tahání, záludné karty, králové a vlastní tempo.",
-    "ctaStratBtn": "Na strategii",
-    "ctaRulesH": "Všechna pravidla",
-    "ctaRulesP": "Každá karta podrobně, varianty a FAQ.",
-    "ctaRulesBtn": "Na pravidla"
+    "ctaRulesP": "Každá karta podrobně, varianty a FAQ."
   }
 }

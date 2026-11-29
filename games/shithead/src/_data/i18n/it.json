@@ -6,14 +6,11 @@
     "h1": "Gioco di carte Shithead",
     "h1sub": "Regole e istruzioni",
     "bnFree": "Puoi farlo anche volontariamente, anche se avessi una carta adatta.",
-    "nVar": "Varianti",
     "varH": "Numero di giocatori e varianti",
     "varLead": "Shithead è estremamente flessibile e si adatta a gruppi di ogni dimensione:",
     "var1": "<strong>4 giocatori:</strong> è il numero ideale per la migliore dinamica, la strategia e la giusta dose di fortuna.",
     "var2": "<strong>6 giocatori:</strong> qui si gioca con solo due carte coperte/scoperte invece di tre, così il mazzo basta.",
     "var3": "<strong>7+ giocatori:</strong> è ora di un secondo mazzo! Le regole restano le stesse, e anche la regola “four of a kind” vale su entrambi i mazzi.",
-    "nFaq": "FAQ",
-    "faqH": "FAQ",
     "faq1q": "Posso giocare più carte contemporaneamente?",
     "faq1a": "Sì! Se hai due, tre o anche quattro carte dello stesso valore (per es. tre donne), puoi giocarle tutte in un solo turno. È perfetto per completare un Four of a Kind Burn.",
     "faq2q": "Cosa succede quando prendo la pila?",
@@ -30,15 +27,12 @@
     "faq7a": "La maggior parte delle partite dura circa 10–15 minuti. Di solito i nuovi giocatori capiscono come funziona già dopo un giro.",
     "faq8q": "Con quali altri nomi è conosciuto il gioco?",
     "faq8a": "Shithead ha tanti nomi. I più diffusi sono <strong>Palace</strong>, <strong>Karma</strong> e <strong>Shed</strong>, ma si sente anche <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> o <strong>Zweeds pesten</strong>. L’idea di base è la stessa ovunque, cambiano solo le regole della casa – vedi <a href=\"#variants\">Varianti</a>.",
-    "nSetup": "Preparazione",
     "nSwap": "Scambio",
     "nPlay": "Giocare",
     "nSpecial": "Carte speciali",
     "nEnd": "Più avanti",
     "nPractice": "Allenati",
-    "setupH": "Preparazione",
     "setupLead": "Si gioca con un mazzo standard da 52 carte, senza jolly. Il gioco si impara facilmente, ma il mix di fortuna e tattica gli dà una profondità sorprendente.",
-    "dealH": "Distribuire",
     "dealP": "Ognuno riceve 9 carte in tre strati.",
     "setupAlt": "Davanti a ogni giocatore ci sono tre mucchietti, ognuno con una carta coperta e una scoperta, più tre carte in mano.",
     "lgDown": "<b>3 coperte</b>sul tavolo",
@@ -227,7 +221,6 @@
   "strategy": {
     "h1": "Don’t be the Shithead",
     "sub": "La guida strategica definitiva di Shithead. Il gioco si impara facilmente, ma il mix di fortuna e strategia gli dà una profondità sorprendente.",
-    "principleH": "Il principio di base",
     "principle": "A Shithead non si tratta di vincere. Si tratta di <strong>non perdere</strong>. Gioca in modo tattico per te stesso, perché alla fine vuoi una cosa sola: non essere lo Shithead.",
     "principleNav": "Principio di base",
     "swapH": "Prima della partita: lo scambio",
@@ -327,7 +320,6 @@
       }
     ],
     "mistakesH": "Errori frequenti",
-    "mistakesNav": "Errori",
     "mistakes": [
       "<strong>Ignorare le carte scoperte degli avversari.</strong> Se hanno tutti solo carte basse scoperte, tieni alta la pila e costringili a prenderla. Soprattutto con il 7 puoi giocare in modo tattico. Se un avversario ha per esempio un re scoperto, sai che il tuo Four of a Kind Burn con i re adesso non funziona.",
       "<strong>Non contare.</strong> Quando tutti e quattro i 2 sono stati giocati, nessuno può più fare reset, e questo cambia tutta la partita. Ricorda anche quali carte gli avversari prendono dalla pila. Soprattutto le carte speciali!",
@@ -339,9 +331,7 @@
     "ctaPlayH": "Pronto a giocare?",
     "ctaPlayP": "Inizia una partita e metti in pratica queste strategie.",
     "ctaPlayBtn": "Gioca contro i bot",
-    "ctaRulesH": "Nuovo del gioco?",
-    "ctaRulesP": "Leggi prima le regole.",
-    "ctaRulesBtn": "Vai alle regole"
+    "ctaRulesP": "Leggi prima le regole."
   },
   "seo": {
     "rulesT": "Regole di Shithead – il gioco di carte spiegato",

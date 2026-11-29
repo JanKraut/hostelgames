@@ -24,20 +24,15 @@
   "rules": {
     "h1": "Mau-Mau Card Game",
     "h1sub": "Rules & how to play",
-    "nSetup": "Setup",
     "nPlay": "Playing",
     "nSpecial": "Special cards",
     "nMau": "Mau!",
     "nScore": "Scoring",
-    "nVar": "Variants",
-    "nFaq": "FAQ",
-    "setupH": "Setup",
     "setupLead": "Mau-Mau is usually played with a 32-card Skat pack (7 to ace in four suits) and 2 to 6 players. Ranks don't beat each other – what counts is whether a card <strong>fits</strong>.",
     "deck1n": "2–5 players",
     "deck1": "32 cards (7 to ace)",
     "deck2n": "6 or more",
     "deck2": "two packs or 52 cards",
-    "dealH": "Dealing",
     "dealP": "Shuffle and deal <strong>5 cards</strong> to everyone, one at a time. The rest go face down in the middle as the <strong>draw pile</strong>. Turn over the top card and put it next to it: that's the start of the <strong>discard pile</strong>.",
     "tableAlt": "The draw pile face down, next to it the nine of spades face up as the first card.",
     "tableDraw": "draw pile",
@@ -78,7 +73,6 @@
     "scH": "Scoring",
     "scLead": "Whoever has played their last card wins the round. If you play several rounds, the others count the cards still in their hand:",
     "scP": "Write down the points after each round. Whoever reaches an agreed limit first – 100 points, say – loses the game, and the player with the fewest points wins. Simpler: count only the rounds won.",
-    "varH": "Variants",
     "varLead": "Mau-Mau has endless house rules – from region to region and from table to table. Agree on them before the first card. The most common ones:",
     "var1": "<strong>Ace instead of 8:</strong> in many places the ace is the skip card and the 8 is a normal card.",
     "var2": "<strong>9 turns:</strong> a 9 reverses the direction of play.",
@@ -89,7 +83,6 @@
     "var7": "<strong>10 with a twist:</strong> after a 10 the next player has to play the same suit or a 10 – no jack.",
     "var8": "<strong>6 cards:</strong> deal 6 cards each instead of 5 for a longer round.",
     "var9": "<strong>Pass on the 7s:</strong> whoever has to draw for a 7 may also counter with an 8 (usually of the same suit) and pass the cards on to the next player.",
-    "faqH": "FAQ",
     "faq1q": "May I draw even though I could play?",
     "faq1a": "Yes, in most groups you may. Sometimes it's clever to keep a jack or a 7 for later.",
     "faq2q": "What happens if the first card turned over is a special card?",
@@ -108,13 +101,10 @@
   "strategy": {
     "h1": "Mau-Mau strategy",
     "sub": "Anyone can drop the first card that fits. Keeping suit options open, holding your 7 and jack for the right moment and reading what the others draw wins far more rounds.",
-    "principleNav": "Principle",
     "handNav": "Hand order",
     "spNav": "Special cards",
     "wishNav": "Wishing",
     "endNav": "Endgame",
-    "mistakesNav": "Mistakes",
-    "principleH": "The basic principle",
     "principle": "Good Mau-Mau is about <strong>flexibility and timing</strong>. Every ordinary card you play should either shed high penalty points, keep your suits balanced or steer the table away from the next player’s strength.",
     "principleItems": [
       "<strong>Keep suit variety early.</strong> Holding three or four different suits means you rarely have to draw.",
@@ -157,7 +147,6 @@
       "<strong>Slow down for “Mau!” and “Mau-Mau!”.</strong> More rounds are lost to a forgotten call than to bad luck. Say “Mau!” as you lay down your second-to-last card and “Mau-Mau!” on your last.",
       "<strong>Switch to damage control when playing for points.</strong> The second another player calls “Mau!” and you can’t stop them with a 7 or 8, drop your jack (20), ace (11) or 10 (10) immediately."
     ],
-    "mistakesH": "Common mistakes",
     "mistakes": [
       "<strong>Burning a jack on turn one.</strong> Playing a jack when a normal card fits throws away your best escape hatch for nothing.",
       "<strong>Dropping your only 7 with no threat.</strong> Sending out a lone 7 early leaves you defenseless when a +2 chain comes back around the table.",
@@ -166,12 +155,8 @@
       "<strong>Forgetting to say “Mau!” or “Mau-Mau!”.</strong> One penalty card on your winning play can hand the whole round to the next player.",
       "<strong>Holding a jack as your last card under strict house rules.</strong> If “No jack at the end” is active, finishing on a jack costs you a penalty card instead of winning."
     ],
-    "ctaQuickH": "At the table right now?",
     "ctaQuickP": "Special cards, Mau calls and card points on one screen.",
-    "ctaQuickBtn": "Open quick start",
-    "ctaRulesH": "New to the game?",
-    "ctaRulesP": "Read all rules, examples and variants first.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "Read all rules, examples and variants first."
   },
   "quick": {
     "h": "Mau-Mau at a glance",
@@ -182,11 +167,7 @@
     "spJ": "<strong>Make a wish:</strong> fits any card (not an open 7) – choose the next suit",
     "mau1": "<strong>“Mau!”</strong> – say it on your second-to-last card (forgot = penalty card)",
     "mau2": "<strong>“Mau-Mau!”</strong> – say it on your last card to win the round",
-    "ctaStratH": "Play better",
     "ctaStratP": "Card order, saving 7s and jacks and wishing smart suits.",
-    "ctaStratBtn": "Go to the strategy",
-    "ctaRulesH": "Full rules",
-    "ctaRulesP": "All details, examples, variants and FAQ.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "All details, examples, variants and FAQ."
   }
 }

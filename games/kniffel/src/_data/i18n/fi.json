@@ -3,14 +3,10 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Noppapelin säännöt & peliohjeet",
-    "nSetup": "Valmistelu",
     "nTurn": "Vuorosi",
     "nUpper": "Yläosa",
     "nLower": "Alaosa",
     "nScoring": "Pistelasku",
-    "nVar": "Muunnelmat",
-    "nFaq": "UKK",
-    "setupH": "Valmistelu",
     "setupLead": "Et tarvitse paljoa, ja yksi peli kavereiden kanssa kestää noin puoli tuntia.",
     "setup1": "<strong>5 noppaa</strong> – mieluiten noppakupin kanssa.",
     "setup2": "<strong>Yksi pistelappu per pelaaja</strong>, jossa on tämän sivun 13 ruutua (tavallinen paperikin käy), sekä kynä.",
@@ -73,7 +69,6 @@
     "sum4v": "eniten voittaa",
     "endH": "Kuka voittaa?",
     "endP": "13 kierroksen jälkeen jokainen on täyttänyt kaikki ruudut. Suurimman kokonaispistemäärän saanut voittaa. Tasapeli? Jakakaa voitto – tai ratkaiskaa yhdellä heitolla: jokainen heittää kerran, suurin summa voittaa.",
-    "varH": "Muunnelmat",
     "varLead": "Kniffeliä pelataan joka pöydässä hieman eri tavoin. Sopikaa ennen ensimmäistä heittoa, mitkä näistä säännöistä ovat käytössä:",
     "var1": "<strong>Lisä-Kniffelit:</strong> Jos heität uuden Kniffelin, kun Kniffel-ruudussa on jo 50, saat joka kerta 50 bonuspistettä.",
     "var2": "<strong>Jokerisääntö:</strong> Lisä-Kniffelin voi käyttää jokerina Täyskäteen, Pieneen tai Isoon suoraan ja saada täydet pisteet – mutta vain, jos vastaava yläosan ruutu on jo täytetty.",
@@ -82,7 +77,6 @@
     "var5": "<strong>Kolmois-Kniffel:</strong> Jokaisella on kolme saraketta; toinen lasketaan tuplana, kolmas triplana. 39 kierrosta – pitkille illoille.",
     "var6": "<strong>Säästetyt heitot:</strong> Käyttämättä jääneet heitot voi säästää myöhemmälle vuorolle (yhteensä enintään 3).",
     "var7": "<strong>Yatzy-säännöt:</strong> Pohjoismaisessa versiossa on mukana myös Yksi pari ja Kaksi paria, Pieni suora on vain 1‑2‑3‑4‑5 (15 pistettä), Iso suora vain 2‑3‑4‑5‑6 (20) ja yläosan bonus on 50.",
-    "faqH": "Usein kysyttyä",
     "faq1q": "Onko pakko heittää kolme kertaa?",
     "faq1a": "Ei. Voit lopettaa ensimmäisen tai toisen heiton jälkeen ja kirjata pisteesi heti.",
     "faq2q": "Saanko ottaa sivuun laitetut nopat takaisin heittoon?",
@@ -126,14 +120,11 @@
   "strategy": {
     "h1": "Kniffel-strategia",
     "sub": "Tuuri ratkaisee jokaisen heiton – mutta ei sitä, mitä sillä teet. Näillä vinkeillä saat bonuksen useammin, valitset fiksummat ruudut ja hukkaat vähemmän pisteitä.",
-    "principleNav": "Perusperiaate",
     "bonusNav": "Bonus",
     "keepNav": "Säästäminen",
     "boxesNav": "Ruudut",
     "strikeNav": "Yliviivaus",
     "endNav": "Loppupeli",
-    "mistakesNav": "Virheet",
-    "principleH": "Perusperiaate",
     "principle": "Sinulla on 13 vuoroa 13 ruudulle. Jokainen heitto herättää yhden kysymyksen: <strong>Missä tämä heitto on arvokkain – nyt ja loppupelin kannalta?</strong>",
     "principleItems": [
       "<strong>Bonus ratkaisee useimmat pelit.</strong> Saat 35 pistettä aivan tavallisesta yläosasta – enemmän kuin Täyskädestä.",
@@ -194,7 +185,6 @@
       "<strong>Jäljessä? Ota riskejä.</strong> Kniffel tai Iso suora voi kääntää pelin – pienet varmat pisteet eivät.",
       "<strong>Johdossa? Pelaa varmasti.</strong> Ota kiinteät pisteet talteen ja pidä Sattuma vapaana loppuun asti."
     ],
-    "mistakesH": "Yleiset virheet",
     "mistakes": [
       "<strong>Sattuman käyttäminen ensimmäisellä vuorolla</strong> – silloin turvaverkko katoaa.",
       "<strong>Kahden kutosen kirjaaminen Kuutosiin</strong> – se on jo 6 pistettä alle tavoitteen.",
@@ -206,8 +196,7 @@
     "ctaSheetP": "Netin pistelappu näyttää, kuinka paljon bonuksesta vielä puuttuu.",
     "ctaSheetBtn": "Avaa pistelappu",
     "ctaRulesH": "Lue säännöt",
-    "ctaRulesP": "Kaikki ruudut, pisteet ja muunnelmat tarkemmin.",
-    "ctaRulesBtn": "Siirry sääntöihin"
+    "ctaRulesP": "Kaikki ruudut, pisteet ja muunnelmat tarkemmin."
   },
   "quick": {
     "h": "Kniffel yhdellä silmäyksellä",
@@ -218,12 +207,10 @@
     "strike": "Jos mikään ei sovi, merkitse 0 mihin tahansa tyhjään ruutuun.",
     "ctaSheetH": "Ei pistelappua?",
     "ctaSheetP": "Netin pistelappu laskee kaiken puolestasi.",
-    "ctaStratH": "Pelaa paremmin",
     "ctaStratP": "Nappaa bonus, säästä oikeat nopat, yliviivaa fiksusti.",
     "ctaStratBtn": "Siirry strategiaan"
   },
   "sheet": {
-    "h1": "Pistelappu netissä",
     "sub": "Kniffel-pistelappu selaimessasi 1–8 pelaajalle. Summat ja bonus lasketaan puolestasi.",
     "running": "Käynnissä · kierros {round}/13",
     "round": "Kierros {round} / 13",

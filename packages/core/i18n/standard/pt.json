@@ -86,6 +86,33 @@
     "optLimit": "O jogo termina acima de (pontos)",
     "optPenalty": "Penalização se quem anunciou não tiver a pontuação mais baixa",
     "optReset": "Atingir exatamente o limite reduz a tua pontuação a metade (uma vez por jogador)",
-    "over": "{names}: acima de {limit} pontos. O jogo terminou – toca em “Pontuação final”."
+    "over": "{names}: acima de {limit} pontos. O jogo terminou – toca em “Pontuação final”.",
+    "h1": "Folha de pontuação online"
+  },
+  "rules": {
+    "nSetup": "Preparação",
+    "setupH": "Preparação",
+    "dealH": "Dar as cartas",
+    "nVar": "Variantes",
+    "varH": "Variantes",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Abrir folha de pontos"
+  },
+  "strategy": {
+    "principleNav": "Princípio",
+    "principleH": "O princípio básico",
+    "mistakesNav": "Erros",
+    "mistakesH": "Erros comuns",
+    "ctaRulesH": "Novo no jogo?",
+    "ctaRulesBtn": "Ir para as regras",
+    "ctaQuickH": "Já estão à mesa?",
+    "ctaQuickBtn": "Abrir o guia rápido"
+  },
+  "quick": {
+    "ctaStratH": "Joga melhor",
+    "ctaStratBtn": "Ir para a estratégia",
+    "ctaRulesH": "Todas as regras",
+    "ctaRulesBtn": "Ir para as regras"
   }
 }

@@ -86,6 +86,33 @@
     "optLimit": "Game ends above (points)",
     "optPenalty": "Penalty if the caller is not the lowest",
     "optReset": "Landing exactly on the limit halves your score (once per player)",
-    "over": "{names} went over {limit} points. The game is over – tap “Final score”."
+    "over": "{names} went over {limit} points. The game is over – tap “Final score”.",
+    "h1": "Online score sheet"
+  },
+  "rules": {
+    "nSetup": "Setup",
+    "setupH": "Setup",
+    "dealH": "Dealing",
+    "nVar": "Variants",
+    "varH": "Variants",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Open the score sheet"
+  },
+  "strategy": {
+    "principleNav": "Principle",
+    "principleH": "The basic principle",
+    "mistakesNav": "Mistakes",
+    "mistakesH": "Common mistakes",
+    "ctaRulesH": "New to the game?",
+    "ctaRulesBtn": "Go to the rules",
+    "ctaQuickH": "At the table right now?",
+    "ctaQuickBtn": "Open quick start"
+  },
+  "quick": {
+    "ctaStratH": "Play better",
+    "ctaStratBtn": "Go to the strategy",
+    "ctaRulesH": "Full rules",
+    "ctaRulesBtn": "Go to the rules"
   }
 }

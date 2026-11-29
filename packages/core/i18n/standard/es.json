@@ -86,6 +86,33 @@
     "optLimit": "La partida termina al superar (puntos)",
     "optPenalty": "Penalización si quien canta no tiene la puntuación más baja",
     "optReset": "Llegar exactamente al límite reduce tu puntuación a la mitad (una vez por jugador)",
-    "over": "{names}: más de {limit} puntos. La partida ha terminado – pulsa «Puntuación final»."
+    "over": "{names}: más de {limit} puntos. La partida ha terminado – pulsa «Puntuación final».",
+    "h1": "Hoja de puntuación online"
+  },
+  "rules": {
+    "nSetup": "Preparación",
+    "setupH": "Preparación",
+    "dealH": "Repartir",
+    "nVar": "Variantes",
+    "varH": "Variantes",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Abrir hoja de puntos"
+  },
+  "strategy": {
+    "principleNav": "Principio",
+    "principleH": "El principio básico",
+    "mistakesNav": "Errores",
+    "mistakesH": "Errores frecuentes",
+    "ctaRulesH": "¿Nuevo en el juego?",
+    "ctaRulesBtn": "Ir a las reglas",
+    "ctaQuickH": "¿Ya estáis en la mesa?",
+    "ctaQuickBtn": "Abrir la guía rápida"
+  },
+  "quick": {
+    "ctaStratH": "Juega mejor",
+    "ctaStratBtn": "Ir a la estrategia",
+    "ctaRulesH": "Todas las reglas",
+    "ctaRulesBtn": "Ir a las reglas"
   }
 }

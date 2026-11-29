@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Trinkspiel-Regeln & alle Karten erklärt",
-    "nSetup": "Aufbau",
     "nTurn": "Dein Zug",
     "nCards": "Die Karten",
     "nKings": "Die Könige",
     "nSafe": "Sicher spielen",
-    "nVar": "Varianten",
-    "nFaq": "FAQ",
-    "setupH": "Aufbau",
     "setupLead": "Zwei Minuten, und es kann losgehen.",
     "setup1": "<strong>Ein normales Kartenspiel</strong> mit 52 Karten, ohne Joker.",
     "setup2": "<strong>Ein großer leerer Becher</strong> in der Tischmitte – der King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Niemand muss Alkohol trinken.</strong> Wasser, Softdrinks und alkoholfreies Bier zählen genauso – auch im King’s Cup.",
     "safe4": "<strong>Nichts Ekliges in den Becher.</strong> Nur Getränke hineinschütten, die zusammenpassen, und nie etwas untermischen, von dem die anderen nichts wissen.",
     "safe5": "<strong>Wasser auf den Tisch</strong>, Pausen machen und nach dem Spiel nie Auto fahren. Wer genug hat, steigt aus – ohne Diskussion.",
-    "varH": "Varianten",
     "varLead": "King’s Cup wird an jedem Tisch etwas anders gespielt. Klärt vor der ersten Karte, welche dieser Regeln ihr nutzt:",
     "var1": "<strong>5 und 6 für alle:</strong> Die 5 wird zum <em>Daumenmeister</em> (leg jederzeit deinen Daumen auf den Tisch, wer es als Letztes nachmacht, trinkt einen Schluck), die 6 zu <em>Ich hab noch nie</em>.",
     "var2": "<strong>4 = Prost:</strong> Statt den Boden zu berühren, heben alle das Glas und trinken gemeinsam.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Bube = Ich hab noch nie:</strong> Alle halten drei Finger hoch; wer das Genannte schon getan hat, senkt einen und trinkt einen Schluck.",
     "var6": "<strong>Ring gebrochen, Becher getrunken:</strong> Wer eine Lücke reißt, trinkt sofort den King’s Cup, auch vor dem vierten König.",
     "var7": "<strong>Ohne Alkohol:</strong> Statt Schlucken gibt es Punkte oder kleine Aufgaben; wer den vierten König zieht, singt ein Lied oder erzählt eine peinliche Geschichte.",
-    "faqH": "FAQ",
     "faq1q": "Ist King’s Cup dasselbe wie Ring of Fire und Circle of Death?",
     "faq1a": "Ja. Es ist dasselbe Spiel unter verschiedenen Namen – je nach Land und Runde auch einfach „Kings“. Nur die Regeln einzelner Karten unterscheiden sich.",
     "faq2q": "Wie viele Spieler braucht man?",
@@ -135,8 +129,6 @@
     "cardsNav": "Knifflige Karten",
     "kingsNav": "Die Könige",
     "paceNav": "Tempo",
-    "mistakesNav": "Fehler",
-    "principleH": "Das Grundprinzip",
     "principle": "Welche Karte du bekommst, kannst du nicht beeinflussen – aber <strong>wie gut du reagierst</strong>. Schnelle Reflexe, ein gutes Gedächtnis für die Regeln am Tisch und ein vernünftiges Tempo machen den Unterschied.",
     "principleItems": [
       "<strong>Regeln vor der ersten Karte klären.</strong> Geht alle dreizehn Karten und eure Varianten vorher durch, damit mitten im Spiel niemand diskutiert.",
@@ -177,7 +169,6 @@
     ],
     "paceWarn": "<strong>Wer genug hat, ist raus – ohne Diskussion.</strong> Dräng niemanden zum Trinken und fahr nach dem Spiel nie Auto.",
     "paceWarnLink": "Verantwortungsvoll spielen",
-    "mistakesH": "Typische Fehler",
     "mistakes": [
       "<strong>Ohne geklärte Regeln anfangen.</strong> Zehn Minuten Streit darüber, was die 7 bedeutet, killen die Stimmung.",
       "<strong>Hastig eine Karte greifen.</strong> Wer zu schnell zieht, bricht den Ring – und trinkt einen Schluck.",
@@ -189,9 +180,7 @@
     "ctaQuickH": "Sitzt ihr schon am Tisch?",
     "ctaQuickP": "Alle dreizehn Karten und die vier Könige auf einem Bildschirm.",
     "ctaQuickBtn": "Zur Kurzanleitung",
-    "ctaRulesH": "Neu im Spiel?",
-    "ctaRulesP": "Lies zuerst alle Regeln, Varianten und die FAQ.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Lies zuerst alle Regeln, Varianten und die FAQ."
   },
   "quick": {
     "h": "King’s Cup auf einen Blick",
@@ -218,11 +207,7 @@
       "<strong>Wasser auf den Tisch</strong>, Pausen sind erlaubt, danach nie Auto fahren.",
       "<strong>Genug?</strong> Dann bist du raus – ohne Diskussion."
     ],
-    "ctaStratH": "Besser spielen",
     "ctaStratP": "Sicher ziehen, knifflige Karten, die Könige und das eigene Tempo.",
-    "ctaStratBtn": "Zur Strategie",
-    "ctaRulesH": "Alle Regeln",
-    "ctaRulesP": "Jede Karte im Detail, Varianten und FAQ.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Jede Karte im Detail, Varianten und FAQ."
   }
 }

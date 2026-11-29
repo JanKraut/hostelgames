@@ -6,14 +6,11 @@
     "h1": "Jeu de cartes Shithead",
     "h1sub": "Règles et explications",
     "bnFree": "Tu peux aussi le faire volontairement, même si tu avais une carte qui passe.",
-    "nVar": "Variantes",
     "varH": "Nombre de joueurs et variantes",
     "varLead": "Shithead est extrêmement flexible et s’adapte à toutes les tailles de groupe :",
     "var1": "<strong>4 joueurs :</strong> c’est le nombre idéal pour la meilleure dynamique, la stratégie et la juste dose de chance.",
     "var2": "<strong>6 joueurs :</strong> on joue avec seulement deux cartes cachées/visibles au lieu de trois, pour que le jeu suffise.",
     "var3": "<strong>7 joueurs et plus :</strong> place à un deuxième jeu de cartes ! Les règles restent les mêmes, et la règle « four of a kind » s’applique aussi sur les deux jeux.",
-    "nFaq": "FAQ",
-    "faqH": "FAQ",
     "faq1q": "Puis-je jouer plusieurs cartes à la fois ?",
     "faq1a": "Oui ! Si tu as deux, trois ou même quatre cartes de même valeur (p. ex. trois dames), tu peux toutes les jouer en un seul tour. C’est parfait pour compléter un Four of a Kind Burn.",
     "faq2q": "Que se passe-t-il quand je ramasse la pile ?",
@@ -30,15 +27,12 @@
     "faq7a": "La plupart des parties durent environ 10 à 15 minutes. Les nouveaux joueurs comprennent en général le déroulement après un seul tour.",
     "faq8q": "Sous quels autres noms le jeu est-il connu ?",
     "faq8a": "Le Shithead a beaucoup de noms. Les plus courants sont <strong>Palace</strong>, <strong>Karma</strong> et <strong>Shed</strong>, on entend aussi <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> ou <strong>Zweeds pesten</strong>. Le principe est le même partout, seules les règles maison changent – voir les <a href=\"#variants\">Variantes</a>.",
-    "nSetup": "Mise en place",
     "nSwap": "Échanger",
     "nPlay": "Jouer",
     "nSpecial": "Cartes spéciales",
     "nEnd": "Plus tard",
     "nPractice": "S’entraîner",
-    "setupH": "Mise en place",
     "setupLead": "On joue avec un jeu standard de 52 cartes, sans jokers. Le jeu s’apprend facilement, mais le mélange de chance et de tactique lui donne une profondeur surprenante.",
-    "dealH": "Distribuer",
     "dealP": "Chacun reçoit 9 cartes en trois couches.",
     "setupAlt": "Devant chaque joueur, trois petits tas avec chacun une carte face cachée et une carte face visible, plus trois cartes en main.",
     "lgDown": "<b>3 face cachée</b>sur la table",
@@ -227,7 +221,6 @@
   "strategy": {
     "h1": "Don’t be the Shithead",
     "sub": "Le guide stratégique ultime de Shithead. Le jeu s’apprend facilement, mais le mélange de chance et de stratégie lui donne une profondeur surprenante.",
-    "principleH": "Le principe de base",
     "principle": "À Shithead, il ne s’agit pas de gagner. Il s’agit de <strong>ne pas perdre</strong>. Joue tactiquement pour toi-même, car au final tu ne veux qu’une chose : ne pas être le Shithead.",
     "principleNav": "Principe de base",
     "swapH": "Avant la partie : l’échange",
@@ -326,8 +319,6 @@
         "p": "Quatre cartes identiques à la suite brûlent la pile. Si tu as compté ou si tu sais que les quatre cartes sont dans ta main, ne les joue pas toutes, mais essaie plutôt de brûler avec la dernière carte – c’est ainsi que tu complètes le Four of a Kind Burn exprès."
       }
     ],
-    "mistakesH": "Erreurs fréquentes",
-    "mistakesNav": "Erreurs",
     "mistakes": [
       "<strong>Ignorer les cartes visibles des adversaires.</strong> S’ils n’ont tous que des cartes basses visibles, garde la pile haute et force-les à ramasser. Avec le 7 en particulier, tu peux jouer tactiquement ici. Si un adversaire a par exemple un roi visible, tu sais que ton Four of a Kind Burn avec des rois ne marchera pas pour l’instant.",
       "<strong>Ne pas compter.</strong> Une fois les quatre 2 joués, plus personne ne peut faire de reset, et ça change toute la partie. Retiens aussi quelles cartes tes adversaires ramassent avec la pile. Surtout les cartes spéciales !",
@@ -339,9 +330,7 @@
     "ctaPlayH": "Prêt à jouer ?",
     "ctaPlayP": "Lance une partie et mets ces stratégies en pratique.",
     "ctaPlayBtn": "Jouer contre des bots",
-    "ctaRulesH": "Nouveau dans le jeu ?",
-    "ctaRulesP": "Lis d’abord les règles.",
-    "ctaRulesBtn": "Vers les règles"
+    "ctaRulesP": "Lis d’abord les règles."
   },
   "seo": {
     "rulesT": "Règles du Shithead – le jeu de cartes expliqué",

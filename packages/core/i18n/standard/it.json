@@ -86,6 +86,33 @@
     "optLimit": "La partita termina oltre (punti)",
     "optPenalty": "Penalità se chi dichiara non ha il punteggio più basso",
     "optReset": "Raggiungere esattamente il limite dimezza il punteggio (una volta per giocatore)",
-    "over": "{names}: oltre {limit} punti. La partita è finita – tocca “Punteggio finale”."
+    "over": "{names}: oltre {limit} punti. La partita è finita – tocca “Punteggio finale”.",
+    "h1": "Segnapunti online"
+  },
+  "rules": {
+    "nSetup": "Preparazione",
+    "setupH": "Preparazione",
+    "dealH": "Distribuire",
+    "nVar": "Varianti",
+    "varH": "Varianti",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Apri il segnapunti"
+  },
+  "strategy": {
+    "principleNav": "Principio",
+    "principleH": "Il principio di base",
+    "mistakesNav": "Errori",
+    "mistakesH": "Errori tipici",
+    "ctaRulesH": "Nuovo del gioco?",
+    "ctaRulesBtn": "Vai alle regole",
+    "ctaQuickH": "Siete già al tavolo?",
+    "ctaQuickBtn": "Apri la guida rapida"
+  },
+  "quick": {
+    "ctaStratH": "Gioca meglio",
+    "ctaStratBtn": "Vai alla strategia",
+    "ctaRulesH": "Tutte le regole",
+    "ctaRulesBtn": "Vai alle regole"
   }
 }

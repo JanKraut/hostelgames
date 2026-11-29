@@ -6,14 +6,11 @@
     "h1": "Jogo de cartas Shithead",
     "h1sub": "Regras e instruções",
     "bnFree": "Também o podes fazer voluntariamente, mesmo que tivesses uma carta que servisse.",
-    "nVar": "Variantes",
     "varH": "Número de jogadores e variantes",
     "varLead": "Shithead é extremamente flexível e adapta-se a qualquer tamanho de grupo:",
     "var1": "<strong>4 jogadores:</strong> é o número ideal para a melhor dinâmica, estratégia e a dose certa de sorte.",
     "var2": "<strong>6 jogadores:</strong> aqui joga-se só com duas cartas viradas para baixo/para cima em vez de três, para o baralho chegar.",
     "var3": "<strong>7+ jogadores:</strong> está na hora de um segundo baralho! As regras são as mesmas, e a regra “four of a kind” também vale com os dois baralhos.",
-    "nFaq": "FAQ",
-    "faqH": "FAQ",
     "faq1q": "Posso jogar várias cartas ao mesmo tempo?",
     "faq1a": "Sim! Se tiveres duas, três ou até quatro cartas do mesmo valor (p. ex. três damas), podes jogá-las todas numa só jogada. É ótimo para completar um Four of a Kind Burn.",
     "faq2q": "O que acontece quando apanho o monte?",
@@ -30,15 +27,12 @@
     "faq7a": "A maioria das partidas dura cerca de 10 a 15 minutos. Os jogadores novos costumam perceber o jogo logo depois de uma ronda.",
     "faq8q": "Por que outros nomes é conhecido o jogo?",
     "faq8a": "O Shithead tem muitos nomes. Os mais comuns são <strong>Palace</strong>, <strong>Karma</strong> e <strong>Shed</strong>, mas também se ouve <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> ou <strong>Zweeds pesten</strong>. A ideia base é igual em todo o lado, só mudam as regras da casa – vê as <a href=\"#variants\">Variantes</a>.",
-    "nSetup": "Preparação",
     "nSwap": "Trocar",
     "nPlay": "Jogar",
     "nSpecial": "Cartas especiais",
     "nEnd": "Mais tarde",
     "nPractice": "Praticar",
-    "setupH": "Preparação",
     "setupLead": "Joga-se com um baralho normal de 52 cartas, sem jokers. O jogo aprende-se facilmente, mas a mistura de sorte e tática dá-lhe uma profundidade surpreendente.",
-    "dealH": "Dar as cartas",
     "dealP": "Cada um recebe 9 cartas em três camadas.",
     "setupAlt": "À frente de cada jogador há três montinhos, cada um com uma carta virada para baixo e outra virada para cima, mais três cartas na mão.",
     "lgDown": "<b>3 viradas para baixo</b>na mesa",
@@ -227,7 +221,6 @@
   "strategy": {
     "h1": "Don’t be the Shithead",
     "sub": "O guia de estratégia definitivo de Shithead. O jogo aprende-se facilmente, mas a mistura de sorte e estratégia dá-lhe uma profundidade surpreendente.",
-    "principleH": "O princípio básico",
     "principle": "Em Shithead não se trata de ganhar. Trata-se de <strong>não perder</strong>. Joga taticamente para ti, porque no fim só queres uma coisa: não ser o Shithead.",
     "principleNav": "Princípio básico",
     "swapH": "Antes do jogo: a troca",
@@ -326,8 +319,6 @@
         "p": "Quatro cartas iguais seguidas queimam o monte. Se contaste ou sabes que as quatro cartas estão na tua mão, não as jogues todas, mas tenta antes queimar com a última carta – é assim que completas o Four of a Kind Burn de propósito."
       }
     ],
-    "mistakesH": "Erros comuns",
-    "mistakesNav": "Erros",
     "mistakes": [
       "<strong>Ignorar as cartas viradas para cima dos adversários.</strong> Se todos só tiverem cartas baixas viradas para cima, mantém o monte alto e obriga-os a apanhar. Sobretudo com o 7 podes jogar aqui de forma tática. Se um adversário tiver, por exemplo, um rei virado para cima, sabes que o teu Four of a Kind Burn com reis agora não vai resultar.",
       "<strong>Não contar.</strong> Depois de os quatro 2 serem jogados, já ninguém pode fazer reset, e isso muda o jogo todo. Lembra-te também de que cartas os adversários apanham do monte. Sobretudo as cartas especiais!",
@@ -339,9 +330,7 @@
     "ctaPlayH": "Pronto para jogar?",
     "ctaPlayP": "Começa um jogo e põe estas estratégias em prática.",
     "ctaPlayBtn": "Jogar contra bots",
-    "ctaRulesH": "Novo no jogo?",
-    "ctaRulesP": "Lê primeiro as regras.",
-    "ctaRulesBtn": "Ir para as regras"
+    "ctaRulesP": "Lê primeiro as regras."
   },
   "seo": {
     "rulesT": "Regras do Shithead – o jogo de cartas explicado",

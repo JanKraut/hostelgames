@@ -3,20 +3,16 @@
   "rules": {
     "h1": "President",
     "h1sub": "Kartenspiel: Regeln & Anleitung",
-    "nSetup": "Aufbau",
     "nPlay": "Spielablauf",
     "nEnd": "Rundenende",
     "nSwap": "Kartentausch",
     "nVar": "Hausregeln",
-    "nFaq": "FAQ",
-    "setupH": "Aufbau",
     "setupLead": "Ein normales Kartenspiel mit 52 Karten, ohne Joker, und 4 bis 7 Leute. Zu dritt geht es auch; ab etwa 8 Leuten mischt ihr zwei Decks zusammen.",
     "rankH": "Reihenfolge der Karten",
     "rankLead": "Die Farben sind egal, es zählt nur der Wert. Die 3 ist die niedrigste Karte – und die <strong>2 ist die höchste</strong>, sogar noch über dem Ass.",
     "rankAlt": "Reihenfolge der Karten von niedrig nach hoch: 3, 4, 5, 6, 7, 8, 9, 10, Bube, Dame, König, Ass, 2",
     "rankLow": "← niedrigste",
     "rankHigh": "höchste →",
-    "dealH": "Austeilen",
     "dealP": "Mischen und das ganze Deck im Uhrzeigersinn einzeln austeilen. Manche bekommen vielleicht eine Karte mehr als andere – das ist in Ordnung. Alle nehmen ihre Karten auf und sortieren sie.",
     "playH": "Spielablauf",
     "leadH": "Einen Stich beginnen",
@@ -75,7 +71,6 @@
     "var5": "<strong>Nicht mit einer 2 rausgehen:</strong> Wer als letzte Karte eine 2 spielt, wird automatisch Bettler.",
     "var6": "<strong>Joker:</strong> Zwei Joker im Deck sind höher als die 2. Manche Runden nutzen sie stattdessen als Platzhalter für jeden beliebigen Wert.",
     "var7": "<strong>Der Bettler beginnt:</strong> Statt des Präsidenten beginnt der Bettler den ersten Stich – ein kleiner Trost nach dem Tausch.",
-    "faqH": "FAQ",
     "faq1q": "Muss ich spielen, wenn ich kann?",
     "faq1a": "Nein. Passen ist immer erlaubt, auch mit einer guten Karte auf der Hand. Ein Paar Asse für später aufzuheben ist oft der bessere Zug.",
     "faq2q": "Darf ich ein Paar aufteilen?",
@@ -117,9 +112,7 @@
   "strategy": {
     "h1": "Präsident werden – und bleiben",
     "sub": "Der President-Strategie-Guide. Die Regeln sitzen in zwei Minuten, aber wann du passt, was du tauschst und wie du das Ausspiel hältst, macht den ganzen Unterschied.",
-    "principleH": "Das Grundprinzip",
     "principle": "Bei President dreht sich alles um <strong>Kontrolle</strong>. Hohe Karten schlagen nicht nur einen Stich – sie kaufen dir das Ausspiel, und nur mit dem Ausspiel wirst du schwache Karten sicher los. Zähl mit, heb deine höchsten Karten für entscheidende Momente auf und lass dich am Ende nicht von einzelnen niedrigen Karten ausbremsen.",
-    "principleNav": "Grundprinzip",
     "swapH": "Vor der Runde: Der Kartentausch",
     "swapLead": "Der Bettler hat keine Wahl und muss seine zwei höchsten Karten abgeben. Als Präsident oder Vizepräsident ist die Wahl deiner Rückgabe dagegen die wichtigste Entscheidung, noch bevor die erste Karte fällt.",
     "swapNav": "Kartentausch",
@@ -218,7 +211,6 @@
       }
     ],
     "mistakesH": "Häufige Fehler",
-    "mistakesNav": "Fehler",
     "mistakes": [
       "<strong>Dem Bettler im Tausch ein Paar schenken.</strong> Zwei 4er statt einer 4 und einer 6 abzugeben spart dem Bettler einen ganzen Zug. Gib nach Möglichkeit immer zwei verschiedene Einzelkarten zurück.",
       "<strong>Paare für kleine Stiche auseinanderreißen.</strong> Ein Paar 10er zu teilen, nur um eine einzelne 8 zu schlagen, lässt dich mit einer losen Karte zurück und verschenkt ein starkes Paar für später.",
@@ -230,9 +222,7 @@
     "ctaQuickH": "Direkt am Tisch?",
     "ctaQuickP": "Kartenfolge, Ränge und Kartentausch auf einem Bildschirm.",
     "ctaQuickBtn": "Zum Spickzettel",
-    "ctaRulesH": "Neu im Spiel?",
-    "ctaRulesP": "Lies zuerst die Regeln.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Lies zuerst die Regeln."
   },
   "quick": {
     "h": "President auf einen Blick",
@@ -243,11 +233,7 @@
     "swap1": "<strong>Präsident ↔ Bettler:</strong> Bettler teilt aus und gibt <strong>2 höchste</strong>; Präsident gibt 2 beliebige zurück.",
     "swap2": "<strong>Vizepräsident ↔ Vize-Bettler:</strong> Vize-Bettler gibt <strong>1 höchste</strong>; Vizepräsident gibt 1 beliebige zurück.",
     "swap3": "<strong>Bürger:</strong> alle dazwischen – kein Tausch.",
-    "ctaStratH": "Besser spielen",
     "ctaStratP": "Klug tauschen, Karten mitzählen und im Endspiel gewinnen.",
-    "ctaStratBtn": "Zur Strategie",
-    "ctaRulesH": "Alle Regeln",
-    "ctaRulesP": "Beispiele, Hausregeln und häufige Fragen im Detail.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Beispiele, Hausregeln und häufige Fragen im Detail."
   }
 }

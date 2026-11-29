@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Zasady gry imprezowej i znaczenia kart",
-    "nSetup": "Przygotowanie",
     "nTurn": "Twój ruch",
     "nCards": "Karty",
     "nKings": "Królowie",
     "nSafe": "Graj z głową",
-    "nVar": "Warianty",
-    "nFaq": "FAQ",
-    "setupH": "Przygotowanie",
     "setupLead": "Dwie minuty i możecie zaczynać.",
     "setup1": "<strong>Jedna standardowa talia</strong> 52 kart, bez jokerów.",
     "setup2": "<strong>Duży pusty kubek</strong> na środku stołu – King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Nikt nie musi pić alkoholu.</strong> Woda, napoje gazowane i piwo bezalkoholowe liczą się dokładnie tak samo – również w King’s Cup.",
     "safe4": "<strong>Nic obrzydliwego do kubka.</strong> Dolewajcie tylko pasujące do siebie napoje i nigdy nie mieszajcie czegoś, o czym inni nie wiedzą.",
     "safe5": "<strong>Postawcie na stole wodę</strong>, róbcie przerwy i nigdy nie prowadźcie po grze. Jeśli ktoś ma dość, kończy – bez dyskusji.",
-    "varH": "Warianty",
     "varLead": "Przy każdym stole w King’s Cup gra się trochę inaczej. Ustalcie przed pierwszą kartą, z których zasad korzystacie:",
     "var1": "<strong>5 i 6 dla wszystkich:</strong> 5 to <em>Mistrz kciuka</em> (w dowolnym momencie połóż kciuk na stole – kto zrobi to ostatni, bierze łyk), a 6 to <em>Nigdy przenigdy</em>.",
     "var2": "<strong>4 = Na zdrowie:</strong> zamiast dotykać podłogi, wszyscy podnoszą szklanki i piją razem.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Walet = Nigdy przenigdy:</strong> wszyscy podnoszą trzy palce; kto zrobił to, co powiesz, opuszcza jeden i bierze łyk.",
     "var6": "<strong>Przerwiesz krąg, pijesz kubek:</strong> kto zrobi lukę, musi wypić King’s Cup natychmiast, nawet przed czwartym królem.",
     "var7": "<strong>Bez alkoholu:</strong> zamiast łyków gracze zbierają punkty albo wykonują drobne zadania; czwarty król śpiewa piosenkę albo opowiada zabawną wpadkę.",
-    "faqH": "FAQ",
     "faq1q": "Czy King’s Cup to to samo co Ring of Fire i Circle of Death?",
     "faq1a": "Tak. To ta sama gra pod różnymi nazwami – zależnie od kraju i ekipy także po prostu „Kings”. Różnią się tylko zasady dla pojedynczych kart.",
     "faq2q": "Ilu graczy potrzeba?",
@@ -130,13 +124,10 @@
     "h1": "Strategia King’s Cup",
     "h1sub": "",
     "sub": "King’s Cup to głównie szczęście. Ale to, jak ciągniesz karty, jak radzisz sobie z trudnymi kartami i jakie tempo trzymasz, decyduje, czy przy czwartym Królu nadal dobrze się bawisz.",
-    "principleNav": "Zasada",
     "ringNav": "Krąg",
     "cardsNav": "Trudne karty",
     "kingsNav": "Królowie",
     "paceNav": "Tempo",
-    "mistakesNav": "Błędy",
-    "principleH": "Podstawowa zasada",
     "principle": "Nie wybierasz, jaka karta ci przypadnie – ale wybierasz, <strong>jak dobrze zareagujesz</strong>. Szybki refleks, dobra pamięć do zasad w grze i rozsądne tempo robią różnicę.",
     "principleItems": [
       "<strong>Ustalcie zasady przed pierwszą kartą.</strong> Przejdźcie wszystkie trzynaście kart i wasze warianty, żeby nikt nie kłócił się w połowie gry.",
@@ -186,12 +177,8 @@
       "<strong>Napełnianie kubka po brzegi.</strong> Przy czwartym Królu ktoś musi go wypić – może ty.",
       "<strong>Picie dużymi haustami.</strong> Gra trwa długo, a karty wciąż przychodzą: łyki, nie hausty."
     ],
-    "ctaQuickH": "Siedzicie już przy stole?",
     "ctaQuickP": "Wszystkie trzynaście kart i czterej Królowie na jednym ekranie.",
-    "ctaQuickBtn": "Otwórz ściągę",
-    "ctaRulesH": "Pierwszy raz?",
-    "ctaRulesP": "Przeczytaj najpierw wszystkie zasady, warianty i FAQ.",
-    "ctaRulesBtn": "Do zasad"
+    "ctaRulesP": "Przeczytaj najpierw wszystkie zasady, warianty i FAQ."
   },
   "quick": {
     "h": "King’s Cup w pigułce",
@@ -218,11 +205,7 @@
       "<strong>Woda na stole</strong>, przerwy są ok, po grze nigdy za kierownicę.",
       "<strong>Masz dość?</strong> To odpadasz – bez dyskusji."
     ],
-    "ctaStratH": "Graj lepiej",
     "ctaStratP": "Bezpieczne ciągnięcie, trudne karty, Królowie i własne tempo.",
-    "ctaStratBtn": "Do strategii",
-    "ctaRulesH": "Wszystkie zasady",
-    "ctaRulesP": "Każda karta szczegółowo, warianty i FAQ.",
-    "ctaRulesBtn": "Do zasad"
+    "ctaRulesP": "Każda karta szczegółowo, warianty i FAQ."
   }
 }

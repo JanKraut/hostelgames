@@ -39,3 +39,5 @@ Vor jedem Commit: `npm run check`, `npm run build:<slug>`, Tests des Spiels.
   alle Texte der Regelseite unter `rules` (Navigation `nSetup`, `nPlay` … `nVar`, `nFaq`,
   Abschnitte `setupH`, `setupLead` …, Listen `var1…`, `faq1q/faq1a`; im Template
   `r = t.rules`); weitere Seiten unter `strategy`, `quick`, `sheet`; Quiz `q…`/`quiz`, 404 `nf…`.
+- Standardtexte (Überschriften wie Aufbau, Varianten, FAQ, Fehler, Weiter-Kästen usw.) kommen aus
+  `packages/core/i18n/standard/`. Im Spiel nur eintragen, wenn es etwas anderes sagt.

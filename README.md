@@ -117,7 +117,7 @@ Alles auf `github.io` bekommt `noindex` und keine Sitemap.
    Tests: `import { test, expect, siteTests } from "@hostelgames/core/testing"`,
    `import { languages, site } from "@hostelgames/core/game"` und `siteTests({ languages, site })` für alles, was jedes Spiel braucht (mit Quiz:
    `quiz: ["rules", "quickstart"]`); die eigene Spec testet nur, was das Spiel besonders macht.
-   Standardtexte (Teilen-Box, Seitennamen, Quiz, 404, Hell/Dunkel, Steckbrief-Beschriftungen) kommen aus
+   Standardtexte (Teilen-Box, Seitennamen, Quiz, 404, Hell/Dunkel, Steckbrief-Beschriftungen, Standardüberschriften wie Aufbau/Varianten/FAQ und die Weiter-Kästen) kommen aus
    `packages/core/i18n/standard/`; in die Texte des Spiels gehört nur, was es anders sagt.
 4. `CLAUDE.md` nach [`docs/vorlage-spiel-claude.md`](docs/vorlage-spiel-claude.md) anlegen
    (Spielregeln, Besonderheiten, Begriffe) und ein kurzes `README.md` (Name, eine Zeile, ggf.

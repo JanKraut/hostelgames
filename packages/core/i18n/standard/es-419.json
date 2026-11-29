@@ -10,6 +10,13 @@
     "valueInvalid": "Ingresa un número entero del {min} al {max} para cada jugador.",
     "optPenalty": "Penalización si quien canta no tiene el puntaje más bajo",
     "optReset": "Llegar exactamente al límite reduce tu puntaje a la mitad (una vez por jugador)",
-    "over": "{names}: más de {limit} puntos. La partida terminó – toca “Puntaje final”."
+    "over": "{names}: más de {limit} puntos. La partida terminó – toca “Puntaje final”.",
+    "h1": "Hoja de puntaje online"
+  },
+  "rules": {
+    "sheetCtaBtn": "Abrir hoja de puntaje"
+  },
+  "strategy": {
+    "ctaQuickH": "¿Ya están en la mesa?"
   }
 }

@@ -6,14 +6,11 @@
     "h1": "Karetní hra Shithead",
     "h1sub": "Pravidla a návod",
     "bnFree": "Můžeš to udělat i dobrovolně, i kdybys měl kartu, která sedí.",
-    "nVar": "Varianty",
     "varH": "Počet hráčů a varianty",
     "varLead": "Shithead je mimořádně flexibilní a přizpůsobí se jakékoli velikosti skupiny:",
     "var1": "<strong>4 hráči:</strong> to je ideální počet hráčů pro nejlepší dynamiku, strategii a správnou dávku štěstí.",
     "var2": "<strong>6 hráčů:</strong> hraje se jen se dvěma kartami lícem dolů/nahoru místo tří, aby balíček stačil.",
     "var3": "<strong>7+ hráčů:</strong> čas na druhý balíček! Pravidla zůstávají stejná a pravidlo „four of a kind“ platí i napříč oběma balíčky.",
-    "nFaq": "FAQ",
-    "faqH": "FAQ",
     "faq1q": "Můžu zahrát víc karet najednou?",
     "faq1a": "Ano! Pokud máš dvě, tři nebo dokonce čtyři karty stejné hodnoty (např. tři dámy), můžeš je všechny zahrát v jednom tahu. To se skvěle hodí k dokončení Four of a Kind Burn.",
     "faq2q": "Co se stane, když si vezmu balíček?",
@@ -30,15 +27,12 @@
     "faq7a": "Většina her trvá zhruba 10 až 15 minut. Noví hráči obvykle pochopí průběh hry už po jednom kole.",
     "faq8q": "Pod jakými dalšími názvy hru znají?",
     "faq8a": "Shithead má spoustu jmen. Nejčastěji se mu říká <strong>Palace</strong>, <strong>Karma</strong> nebo <strong>Shed</strong>, občas také <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> nebo <strong>Zweeds pesten</strong>. Základ hry je všude stejný, liší se jen domácí pravidla – víc v části <a href=\"#variants\">Varianty</a>.",
-    "nSetup": "Příprava",
     "nSwap": "Výměna",
     "nPlay": "Hra",
     "nSpecial": "Speciální karty",
     "nEnd": "Později",
     "nPractice": "Procvičení",
-    "setupH": "Příprava",
     "setupLead": "Hraje se se standardním balíčkem 52 karet, bez žolíků. Hru se snadno naučíš, ale kombinace štěstí a taktiky jí dává překvapivou hloubku.",
-    "dealH": "Rozdávání",
     "dealP": "Každý dostane 9 karet ve třech vrstvách.",
     "setupAlt": "Před každým hráčem leží tři hromádky, každá s jednou kartou lícem dolů a jednou lícem nahoru, k tomu tři karty v ruce.",
     "lgDown": "<b>3 lícem dolů</b>na stole",
@@ -227,7 +221,6 @@
   "strategy": {
     "h1": "Don’t be the Shithead",
     "sub": "Nejlepší strategický průvodce Shitheadem. Hru se sice snadno naučíš, ale kombinace štěstí a strategie jí dává překvapivou hloubku.",
-    "principleH": "Základní princip",
     "principle": "V Shitheadu nejde o vítězství. Jde o to <strong>neprohrát</strong>. Hraj takticky sám za sebe, protože nakonec chceš jen jedno: nebýt Shithead.",
     "principleNav": "Základní princip",
     "swapH": "Před hrou: výměna",
@@ -326,8 +319,6 @@
         "p": "Čtyři stejné karty za sebou spálí balíček. Pokud jsi počítal nebo víš, že máš v ruce všechny čtyři karty, nehraj je všechny, ale zkus radši spálit balíček poslední kartou – tak cíleně doplníš Four of a Kind Burn."
       }
     ],
-    "mistakesH": "Časté chyby",
-    "mistakesNav": "Chyby",
     "mistakes": [
       "<strong>Ignorovat karty soupeřů lícem nahoru.</strong> Pokud mají všichni lícem nahoru jen nízké karty, drž balíček vysoko a nuť je brát. Hlavně se sedmičkou tu můžeš hrát takticky. Leží-li soupeři lícem nahoru například král, víš, že tvůj Four of a Kind Burn s králi teď nevyjde.",
       "<strong>Nepočítat.</strong> Když padly všechny čtyři dvojky, nikdo už nemůže resetovat, a to mění celou hru. Pamatuj si také, které karty soupeři berou z balíčku. Hlavně speciální karty!",
@@ -340,8 +331,7 @@
     "ctaPlayP": "Začni hru a vyzkoušej tyto strategie v praxi.",
     "ctaPlayBtn": "Hrát proti botům",
     "ctaRulesH": "Nový ve hře?",
-    "ctaRulesP": "Nejdřív si přečti pravidla.",
-    "ctaRulesBtn": "K pravidlům"
+    "ctaRulesP": "Nejdřív si přečti pravidla."
   },
   "seo": {
     "rulesT": "Shithead pravidla – karetní hra jednoduše",

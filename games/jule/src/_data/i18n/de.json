@@ -3,14 +3,10 @@
   "rules": {
     "h1": "Jule",
     "h1sub": "Würfelspiel-Regeln & Stumme Jule",
-    "nSetup": "Aufbau",
     "nTurn": "Dein Zug",
     "nBack": "Rückweg",
     "nWin": "Gewinnen",
     "nSilent": "Stumme Jule",
-    "nVar": "Varianten",
-    "nFaq": "FAQ",
-    "setupH": "Aufbau",
     "setupLead": "Jule geht mit beliebig vielen Mitspielern ab zwei. Ihr braucht nur:",
     "setup1": "<strong>Einen Würfel</strong> – ein Würfelbecher ist schön, aber kein Muss.",
     "setup2": "<strong>Zettel und Stift</strong> für jeden, oder einen Zettel mit einer Spalte pro Name.",
@@ -52,7 +48,6 @@
     "silent2": "Wer einen Ton macht, verliert alles auf seinem Zettel und <strong>fängt wieder bei der 1 an</strong>.",
     "silent3": "Gesten, Grimassen und Zeigen sind erlaubt. Die anderen zum Lachen zu bringen, gehört ausdrücklich dazu.",
     "silentP": "Die Stumme Jule ist bei Eltern und Großeltern beliebt, wenn es im Zimmer zu laut wird – und macht aus einem einfachen Glücksspiel eine echte Nervenprobe.",
-    "varH": "Varianten",
     "varLead": "Einigt euch vor dem ersten Wurf. Verbreitete Hausregeln:",
     "var1": "<strong>Drei Würfe:</strong> Jeder hat pro Zug bis zu drei Würfe und hört beim ersten Treffer auf. Macht das Spiel mit vielen Mitspielern deutlich schneller.",
     "var2": "<strong>Weiterwürfeln:</strong> Nach einem Treffer darfst du sofort noch einmal würfeln, solange du triffst.",
@@ -60,7 +55,6 @@
     "var4": "<strong>Milde Stille:</strong> Bei der Stummen Jule kostet ein Ton nur die letzte Zahl statt des ganzen Zettels.",
     "var5": "<strong>Zwei Würfel, 2 bis 12:</strong> Gewürfelt wird mit zwei Würfeln, es zählt die Summe. Ihr braucht 2, 3, 4 … bis 12 und zurück. Dauert länger – die 2 und die 12 sind selten.",
     "var6": "<strong>Schlusslicht fängt an:</strong> Wer am Ende einer Runde am weitesten zurückliegt, beginnt die nächste und hat damit einen kleinen Vorsprung.",
-    "faqH": "FAQ",
     "faq1q": "Zählt eine höhere Zahl, zum Beispiel eine 5, wenn ich die 3 brauche?",
     "faq1a": "Nein. Es zählt nur genau die Zahl, die du brauchst. Alles andere ist ein Fehlwurf, und der Würfel geht weiter.",
     "faq2q": "Wie lange dauert ein Spiel?",
@@ -98,12 +92,9 @@
   "strategy": {
     "h1": "Jule-Strategie",
     "sub": "Ganz ehrlich vorweg: Klassisches Jule mit einem Würfel ist reines Glück. Wo du wirklich besser spielen – und jede Runde runder machen – kannst: die echten Chancen kennen, die passende Variante wählen und die Stumme Jule gewinnen.",
-    "principleNav": "Grundprinzip",
     "oddsNav": "Chancen",
     "silentNav": "Stumme Jule",
     "varNav": "Varianten",
-    "mistakesNav": "Fehler",
-    "principleH": "Das Grundprinzip",
     "principle": "Im klassischen Jule würfelst du einmal und nimmst, was fällt – es gibt <strong>keinen geheimen Würfeltrick</strong>. Echtes Können kommt erst bei der <strong>Stummen Jule</strong> ins Spiel, wo Nerven, Timing und stumme Komik die Runde entscheiden.",
     "principleItems": [
       "<strong>Jede Zahl hat exakt dieselbe Chance.</strong> Zehn Würfe auf eine 1 zu warten fühlt sich verhext an, aber der Würfel hat kein Gedächtnis – auch der nächste Wurf steht wieder 1 zu 6.",
@@ -145,7 +136,6 @@
       "<strong>Hostel- oder Partyrunde:</strong> <strong>Stumme Jule</strong> – mit <strong>milder Stille</strong> (nur die letzte Zahl verlieren), wenn ihr lachen wollt ohne endlose Neustarts.",
       "<strong>Langer Spieleabend:</strong> <strong>Zwei Würfel (2 bis 12)</strong> für richtig lange Spannung an der 2 und der 12."
     ],
-    "mistakesH": "Typische Fehler",
     "mistakes": [
       "<strong>Die 6 beim Umdrehen doppelt zählen.</strong> Mit der ersten 6 ist der Hinweg fertig – für den Rückweg musst du noch einmal eine 6 würfeln.",
       "<strong>Bei der Sieger-1 in der Stummen Jule jubeln.</strong> Erst die 1 durchstreichen und den Stift ablegen, bevor ein einziger Ton fällt.",
@@ -153,12 +143,8 @@
       "<strong>Auf dem Rückweg in die falsche Richtung streichen.</strong> Zurück geht es von 6 runter bis 1, nicht noch einmal von 1 bis 6.",
       "<strong>Zu verbissen andere zum Lachen bringen und selbst prusten.</strong> Wer es übertreibt, landet meistens als Erster wieder bei der 1."
     ],
-    "ctaQuickH": "Schon am Tisch?",
     "ctaQuickP": "Hinweg, Rückweg und Stumme Jule auf einem Handybildschirm.",
-    "ctaQuickBtn": "Zum Quickstart",
-    "ctaRulesH": "Neu im Spiel?",
-    "ctaRulesP": "Lies zuerst alle Regeln, Beispielrunde und Varianten.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Lies zuerst alle Regeln, Beispielrunde und Varianten."
   },
   "quick": {
     "h": "Jule auf einen Blick",
@@ -171,9 +157,6 @@
     "silent": "Genau dasselbe Spiel, <strong>kein einziger Ton</strong>. Wer redet, lacht oder jubelt, verliert seinen ganzen Zettel und <strong>fängt wieder bei 1 an</strong>. Gesten und Grimassen erlaubt!",
     "ctaStratH": "Chancen & Taktik",
     "ctaStratP": "Echte Würfelchancen, Stumme-Jule-Tricks und passende Varianten.",
-    "ctaStratBtn": "Zur Strategie",
-    "ctaRulesH": "Alle Regeln",
-    "ctaRulesP": "Beispielrunde, Wertung, Varianten und FAQ im Detail.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Beispielrunde, Wertung, Varianten und FAQ im Detail."
   }
 }

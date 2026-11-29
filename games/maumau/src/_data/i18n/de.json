@@ -24,20 +24,15 @@
   "rules": {
     "h1": "Mau-Mau-Kartenspiel",
     "h1sub": "Regeln & Spielablauf",
-    "nSetup": "Aufbau",
     "nPlay": "Spielablauf",
     "nSpecial": "Sonderkarten",
     "nMau": "Mau!",
     "nScore": "Punkte",
-    "nVar": "Varianten",
-    "nFaq": "FAQ",
-    "setupH": "Aufbau",
     "setupLead": "Mau-Mau wird meist mit einem Skatblatt mit 32 Karten (7 bis Ass in vier Farben) und 2 bis 6 Leuten gespielt. Kein Wert sticht einen anderen – es zählt nur, ob eine Karte <strong>passt</strong>.",
     "deck1n": "2–5 Spieler",
     "deck1": "32 Karten (7 bis Ass)",
     "deck2n": "6 und mehr",
     "deck2": "zwei Blätter oder 52 Karten",
-    "dealH": "Austeilen",
     "dealP": "Mischen und jedem einzeln <strong>5 Karten</strong> geben. Der Rest kommt verdeckt als <strong>Ziehstapel</strong> in die Mitte. Die oberste Karte wird umgedreht und daneben gelegt: Das ist der Anfang des <strong>Ablagestapels</strong>.",
     "tableAlt": "Der Ziehstapel verdeckt, daneben die Pik 9 offen als erste Karte.",
     "tableDraw": "Ziehstapel",
@@ -78,7 +73,6 @@
     "scH": "Punkte zählen",
     "scLead": "Wer seine letzte Karte gelegt hat, gewinnt die Runde. Spielt ihr mehrere Runden, zählen die anderen die Karten, die sie noch auf der Hand haben:",
     "scP": "Schreibt die Punkte nach jeder Runde auf. Wer zuerst eine vereinbarte Grenze erreicht – zum Beispiel 100 Punkte –, verliert das Spiel, und wer die wenigsten Punkte hat, gewinnt. Einfacher: nur die gewonnenen Runden zählen.",
-    "varH": "Varianten",
     "varLead": "Mau-Mau hat unzählige Hausregeln – von Region zu Region und von Tisch zu Tisch. Einigt euch vor der ersten Karte. Die häufigsten:",
     "var1": "<strong>Ass statt 8:</strong> Vielerorts ist das Ass die Aussetz-Karte und die 8 eine normale Karte.",
     "var2": "<strong>9 dreht:</strong> Eine 9 kehrt die Spielrichtung um.",
@@ -89,7 +83,6 @@
     "var7": "<strong>10 mit Zusatz:</strong> Nach einer 10 muss der Nächste die gleiche Farbe oder eine 10 legen – kein Bube.",
     "var8": "<strong>6 Karten:</strong> Jeder bekommt 6 statt 5 Karten, die Runde dauert länger.",
     "var9": "<strong>7er weitergeben:</strong> Wer für eine 7 ziehen müsste, darf auch eine 8 legen (meist in derselben Farbe) und gibt die Karten damit an den Nächsten weiter.",
-    "faqH": "FAQ",
     "faq1q": "Darf ich ziehen, obwohl ich legen könnte?",
     "faq1a": "Ja, in den meisten Runden schon. Manchmal ist es klug, einen Buben oder eine 7 für später aufzuheben.",
     "faq2q": "Was passiert, wenn die erste umgedrehte Karte eine Sonderkarte ist?",
@@ -108,13 +101,10 @@
   "strategy": {
     "h1": "Mau-Mau-Strategie",
     "sub": "Die erste passende Karte legen kann jeder. Wer seine Farben offen hält, 7 und Bube für den richtigen Moment aufhebt und beobachtet, was die anderen ziehen, gewinnt deutlich öfter.",
-    "principleNav": "Grundprinzip",
     "handNav": "Reihenfolge",
     "spNav": "Sonderkarten",
     "wishNav": "Wünschen",
     "endNav": "Endspiel",
-    "mistakesNav": "Fehler",
-    "principleH": "Das Grundprinzip",
     "principle": "Gutes Mau-Mau lebt von <strong>Flexibilität und Timing</strong>. Jede normale Karte, die du spielst, sollte entweder hohe Minuspunkte abbauen, deine Farben ausgewogen halten oder den Tisch weg von der Stärke deines Nachbarn lenken.",
     "principleItems": [
       "<strong>Früh viele Farben behalten.</strong> Wer drei oder vier Farben auf der Hand hat, muss nur selten ziehen.",
@@ -157,7 +147,6 @@
       "<strong>Für „Mau!“ und „Mau-Mau!“ kurz innehalten.</strong> Mehr Runden gehen durch vergessene Ansagen verloren als durch Kartenpech. Sag „Mau!“ bei der vorletzten und „Mau-Mau!“ bei der letzten Karte.",
       "<strong>Bei Punktezählung rechtzeitig Schaden begrenzen.</strong> Ruft jemand „Mau!“ und du kannst ihn weder mit 7 noch 8 stoppen, wirf sofort Bube (20), Ass (11) oder 10 (10) ab."
     ],
-    "mistakesH": "Typische Fehler",
     "mistakes": [
       "<strong>Den Buben im ersten Zug verbrauchen.</strong> Einen Wünscher zu legen, obwohl eine normale Karte passt, verschenkt deinen besten Notausgang.",
       "<strong>Die einzige 7 ohne Not abwerfen.</strong> Wer seine letzte 7 früh wegwirft, steht schutzlos da, sobald die nächste 7er-Kette ankommt.",
@@ -166,12 +155,8 @@
       "<strong>„Mau!“ oder „Mau-Mau!“ vergessen.</strong> Eine Strafkarte auf dem Siegzug schenkt die Runde oft direkt dem Nächsten.",
       "<strong>Mit Buben rausgehen wollen trotz Verbot.</strong> Gilt „Kein Bube zum Schluss“, kostet dich der Bube am Ende eine Strafkarte statt des Sieges."
     ],
-    "ctaQuickH": "Schon am Tisch?",
     "ctaQuickP": "Sonderkarten, Mau-Ansagen und Kartenpunkte auf einem Bildschirm.",
-    "ctaQuickBtn": "Zum Quickstart",
-    "ctaRulesH": "Neu im Spiel?",
-    "ctaRulesP": "Lies zuerst alle Regeln, Beispiele und Varianten.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Lies zuerst alle Regeln, Beispiele und Varianten."
   },
   "quick": {
     "h": "Mau-Mau auf einen Blick",
@@ -182,11 +167,7 @@
     "spJ": "<strong>Wünscher:</strong> passt auf alles (nicht auf offene 7) – neue Farbe wählen",
     "mau1": "<strong>„Mau!“</strong> – bei der vorletzten Karte rufen (vergessen = Strafkarte)",
     "mau2": "<strong>„Mau-Mau!“</strong> – bei der letzten Karte rufen und gewinnen",
-    "ctaStratH": "Besser spielen",
     "ctaStratP": "Reihenfolge, 7er und Buben klug sparen und stark wünschen.",
-    "ctaStratBtn": "Zur Strategie",
-    "ctaRulesH": "Alle Regeln",
-    "ctaRulesP": "Alle Details, Beispiele, Varianten und FAQ.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Alle Details, Beispiele, Varianten und FAQ."
   }
 }

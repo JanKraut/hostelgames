@@ -86,6 +86,33 @@
     "optLimit": "Konec hry nad (bodů)",
     "optPenalty": "Trestné body, když vyvolávající nemá nejnižší skóre",
     "optReset": "Přesně na limitu se skóre sníží na polovinu (jednou za hráče)",
-    "over": "{names}: přes {limit} bodů. Hra končí – klepni na „Vyhodnotit“."
+    "over": "{names}: přes {limit} bodů. Hra končí – klepni na „Vyhodnotit“.",
+    "h1": "Online blok"
+  },
+  "rules": {
+    "nSetup": "Příprava",
+    "setupH": "Příprava",
+    "dealH": "Rozdávání",
+    "nVar": "Varianty",
+    "varH": "Varianty",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Otevřít online blok"
+  },
+  "strategy": {
+    "principleNav": "Princip",
+    "principleH": "Základní princip",
+    "mistakesNav": "Chyby",
+    "mistakesH": "Časté chyby",
+    "ctaRulesH": "Hraješ poprvé?",
+    "ctaRulesBtn": "K pravidlům",
+    "ctaQuickH": "Už sedíte u stolu?",
+    "ctaQuickBtn": "Otevřít tahák"
+  },
+  "quick": {
+    "ctaStratH": "Hraj líp",
+    "ctaStratBtn": "Na strategii",
+    "ctaRulesH": "Všechna pravidla",
+    "ctaRulesBtn": "Na pravidla"
   }
 }

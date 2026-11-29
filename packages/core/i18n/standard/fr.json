@@ -86,6 +86,33 @@
     "optLimit": "Fin de partie au-delà de (points)",
     "optPenalty": "Pénalité si l’annonceur n’a pas le score le plus bas",
     "optReset": "Atteindre exactement la limite divise le score par deux (une fois par joueur)",
-    "over": "{names} : plus de {limit} points. La partie est terminée – appuie sur « Score final »."
+    "over": "{names} : plus de {limit} points. La partie est terminée – appuie sur « Score final ».",
+    "h1": "Feuille de score en ligne"
+  },
+  "rules": {
+    "nSetup": "Mise en place",
+    "setupH": "Mise en place",
+    "dealH": "Distribuer",
+    "nVar": "Variantes",
+    "varH": "Variantes",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Ouvrir la feuille de score"
+  },
+  "strategy": {
+    "principleNav": "Principe",
+    "principleH": "Le principe de base",
+    "mistakesNav": "Erreurs",
+    "mistakesH": "Erreurs fréquentes",
+    "ctaRulesH": "Nouveau dans le jeu ?",
+    "ctaRulesBtn": "Vers les règles",
+    "ctaQuickH": "Déjà à table ?",
+    "ctaQuickBtn": "Ouvrir l’aide-mémoire"
+  },
+  "quick": {
+    "ctaStratH": "Mieux jouer",
+    "ctaStratBtn": "Voir la stratégie",
+    "ctaRulesH": "Toutes les règles",
+    "ctaRulesBtn": "Voir les règles"
   }
 }
