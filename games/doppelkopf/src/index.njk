@@ -1,0 +1,214 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}"
+layout: game
+share: true
+eleventyComputed:
+  pageTitle: "{{ lang.t.seo.rulesT }}"
+  pageDescription: "{{ lang.t.seo.rulesD }}"
+---
+{%- from "blocks.njk" import secnav, steps, variants, faq, nextSteps -%}
+{#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Trümpfe, Augen,
+    Parteien, Spielablauf, Ansagen, Abrechnung, Solos, Varianten, FAQ, Teilen.
+    Texte in src/_data/i18n/*.json (unter "rules"). Karten aus card.njk im Core mit den
+    internationalen Buchstaben (Q = Dame, J = Bube), auch auf Deutsch. -#}
+{%- from "card.njk" import card, cardRow -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{% include "hero.njk" %}
+
+{{ secnav(t.navLabel, [
+  ["setup", r.nSetup],
+  ["trumps", r.nTrumps],
+  ["points", r.nPoints],
+  ["teams", r.nTeams],
+  ["how-to-play", r.nPlay],
+  ["announcements", r.nAnn],
+  ["scoring", r.nScore],
+  ["solos", r.nSolo],
+  ["variants", r.nVar],
+  ["faq", r.nFaq]
+]) }}
+
+<main class="wrap">
+
+  <section id="setup">
+    <h2>{{ r.setupH }}</h2>
+    <p class="lead">{{ r.setupLead | safe }}</p>
+    {#- Die sechs Werte einer Farbe; jede Karte gibt es zweimal. -#}
+    <div class="ranks" role="img" aria-label="{{ r.setupAlt }}">
+      {{ cardRow([["A", "♠"], ["10", "♠"], ["K", "♠"], ["Q", "♠"], ["J", "♠"], ["9", "♠"]]) }}
+    </div>
+    <p>{{ r.setupP | safe }}</p>
+
+    <h3 class="sub">{{ r.dealH }}</h3>
+    <p>{{ r.dealP | safe }}</p>
+  </section>
+
+  <section id="trumps">
+    <h2>{{ r.trH }}</h2>
+    <p class="lead">{{ r.trLead | safe }}</p>
+    {#- Die 13 verschiedenen Trümpfe im Normalspiel, von oben nach unten (jede Karte doppelt = 26). -#}
+    <div class="trumps" role="img" aria-label="{{ r.trAlt }}">
+      <div class="tp-row">
+        <p class="tp-label">{{ r.trDulle }}</p>
+        <div class="tp-cards">{{ cardRow([["10", "♥"]], "sm") }}</div>
+      </div>
+      <div class="tp-row">
+        <p class="tp-label">{{ r.trQueens }}</p>
+        <div class="tp-cards">{{ cardRow([["Q", "♣"], ["Q", "♠"], ["Q", "♥"], ["Q", "♦"]], "sm") }}</div>
+      </div>
+      <div class="tp-row">
+        <p class="tp-label">{{ r.trJacks }}</p>
+        <div class="tp-cards">{{ cardRow([["J", "♣"], ["J", "♠"], ["J", "♥"], ["J", "♦"]], "sm") }}</div>
+      </div>
+      <div class="tp-row">
+        <p class="tp-label">{{ r.trDiamonds }}</p>
+        <div class="tp-cards">{{ cardRow([["A", "♦"], ["10", "♦"], ["K", "♦"], ["9", "♦"]], "sm") }}</div>
+      </div>
+    </div>
+    <div class="rankscale" aria-hidden="true"><span>{{ r.trHigh }}</span><span>{{ r.trLow }}</span></div>
+    <p>{{ r.trP | safe }}</p>
+
+    <h3 class="sub">{{ r.suitH }}</h3>
+    <p>{{ r.suitP | safe }}</p>
+    {#- Fehlfarben: Kreuz und Pik je A, 10, K, 9 – Herz nur A, K, 9 (die Herz-10 ist Trumpf). -#}
+    <div class="plain" role="img" aria-label="{{ r.suitAlt }}">
+      {%- for s in ["♣", "♠", "♥"] %}
+      <div class="pl-row">{{ cardRow([["A", s], ["K", s], ["9", s]] if s == "♥" else [["A", s], ["10", s], ["K", s], ["9", s]], "xs") }}</div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section id="points">
+    <h2>{{ r.ptH }}</h2>
+    <p class="lead">{{ r.ptLead | safe }}</p>
+    <ul class="points">
+      {%- for p in [["A", "♣", "11"], ["10", "♠", "10"], ["K", "♥", "4"], ["Q", "♦", "3"], ["J", "♣", "2"], ["9", "♠", "0"]] %}
+      <li>{{ card(p[0], p[1], "xs", pip=false) }}<b>{{ p[2] }}</b></li>
+      {%- endfor %}
+    </ul>
+    <p>{{ r.ptP | safe }}</p>
+  </section>
+
+  <section id="teams">
+    <h2>{{ r.tmH }}</h2>
+    <p class="lead">{{ r.tmLead | safe }}</p>
+    <div class="rulecards">
+      {%- for g in [["re", "Q", "♣"], ["kontra", "Q", "♠"], ["wedding", "Q", "♣"]] %}
+      <div class="rulecard">
+        {{ card(g[1], g[2], "sm") }}
+        <div>
+          <h3>{{ r["tm_" ~ g[0] ~ "H"] }}</h3>
+          <p>{{ r["tm_" ~ g[0] ~ "P"] | safe }}</p>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+
+    <h3 class="sub">{{ r.resH }}</h3>
+    {{ steps(r, "b") }}
+  </section>
+
+  <section id="how-to-play">
+    <h2>{{ r.playH }}</h2>
+    <p class="lead">{{ r.playLead | safe }}</p>
+    {{ steps(r, "t") }}
+
+    {#- Ein Stich im Normalspiel: Pik-Ass wird angespielt, Ben bedient, Cem hat kein Pik und
+        sticht mit dem Karo-Buben, Dana übersticht mit der Herz-Dame und gewinnt. -#}
+    <h3 class="sub">{{ r.trickH }}</h3>
+    <ol class="trick" aria-label="{{ r.trickAlt }}">
+      {%- for m in [[r.pA, "A", "♠", r.trick1], [r.pB, "10", "♠", r.trick2], [r.pC, "J", "♦", r.trick3], [r.pD, "Q", "♥", r.trick4]] %}
+      <li class="{{ 'tr-win' if loop.last }}">
+        <span class="tr-who">{{ m[0] }}</span>
+        <span class="tr-cards" aria-hidden="true">{{ card(m[1], m[2], "xs", pip=false) }}</span>
+        <span class="tr-say">{{ m[3] }}</span>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="tr-note">{{ r.trickNote | safe }}</p>
+  </section>
+
+  <section id="announcements">
+    <h2>{{ r.anH }}</h2>
+    <p class="lead">{{ r.anLead | safe }}</p>
+    <table class="tariff">
+      <thead>
+        <tr><th scope="col">{{ r.anWhat }}</th><th scope="col">{{ r.anWhen }}</th></tr>
+      </thead>
+      <tbody>
+        {%- for i in range(1, 6) %}
+        <tr><th scope="row">{{ r["an" ~ i] | safe }}</th><td>{{ r["an" ~ i ~ "v"] }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    <p>{{ r.anP | safe }}</p>
+  </section>
+
+  <section id="scoring">
+    <h2>{{ r.scH }}</h2>
+    <p class="lead">{{ r.scLead | safe }}</p>
+    <table class="tariff">
+      <thead>
+        <tr><th scope="col">{{ r.scWhat }}</th><th scope="col">{{ r.scPts }}</th></tr>
+      </thead>
+      <tbody>
+        {%- for i in range(1, 7) %}
+        <tr><th scope="row">{{ r["sc" ~ i] | safe }}</th><td>{{ r["sc" ~ i ~ "v"] }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+
+    <h3 class="sub">{{ r.exH }}</h3>
+    <p>{{ r.exLead | safe }}</p>
+    {#- Sonderpunkte: Doppelkopf, Fuchs gefangen, Karlchen. -#}
+    <div class="rulecards">
+      {%- for g in [["dk", "10", "♥"], ["fox", "A", "♦"], ["charlie", "J", "♣"]] %}
+      <div class="rulecard">
+        {{ card(g[1], g[2], "sm") }}
+        <div>
+          <h3>{{ r["ex_" ~ g[0] ~ "H"] }}</h3>
+          <p>{{ r["ex_" ~ g[0] ~ "P"] | safe }}</p>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+
+    <h3 class="sub">{{ r.payH }}</h3>
+    <p>{{ r.payP | safe }}</p>
+  </section>
+
+  <section id="solos">
+    <h2>{{ r.soH }}</h2>
+    <p class="lead">{{ r.soLead | safe }}</p>
+    <div class="rulecards">
+      {%- for g in [["queen", "Q", "♠"], ["jack", "J", "♠"], ["suit", "A", "♣"], ["none", "A", "♠"]] %}
+      <div class="rulecard">
+        {{ card(g[1], g[2], "sm") }}
+        <div>
+          <h3>{{ r["so_" ~ g[0] ~ "H"] }}</h3>
+          <p>{{ r["so_" ~ g[0] ~ "P"] | safe }}</p>
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    <p>{{ r.soP | safe }}</p>
+  </section>
+
+  {{ variants(r) }}
+
+  {{ faq(r) }}
+
+  {{ nextSteps([
+    [t.strategy.ctaQuickH, t.strategy.ctaQuickP, lang.path + "quickstart/", t.strategy.ctaQuickBtn],
+    [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn]
+  ]) }}
+
+  {% include "share.njk" %}
+</main>
+
+{% include "footer.njk" %}
