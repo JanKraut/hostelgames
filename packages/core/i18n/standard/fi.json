@@ -31,9 +31,9 @@
     "introH": "Johdanto",
     "gearH": "Mitä tarvitaan"
   },
-  "qYes": "Kyllä",
-  "qNo": "Ei",
   "quiz": {
+    "yesBtn": "Kyllä",
+    "noBtn": "Ei",
     "right": "Oikein! ",
     "wrong": "Ei aivan. ",
     "yes": "Kyllä. ",

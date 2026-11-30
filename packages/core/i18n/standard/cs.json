@@ -31,9 +31,9 @@
     "introH": "Úvod",
     "gearH": "Co potřebuješ"
   },
-  "qYes": "Ano",
-  "qNo": "Ne",
   "quiz": {
+    "yesBtn": "Ano",
+    "noBtn": "Ne",
     "right": "Správně! ",
     "wrong": "Ne tak úplně. ",
     "yes": "Ano. ",

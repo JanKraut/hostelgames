@@ -31,9 +31,9 @@
     "introH": "Introducción",
     "gearH": "Qué necesitas"
   },
-  "qYes": "Sí",
-  "qNo": "No",
   "quiz": {
+    "yesBtn": "Sí",
+    "noBtn": "No",
     "right": "¡Correcto! ",
     "wrong": "No del todo. ",
     "yes": "Sí. ",

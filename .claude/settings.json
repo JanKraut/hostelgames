@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./package-lock.json)",
+      "Read(./_site/**)",
+      "Read(./games/*/_site/**)",
+      "Read(./hub/_site/**)",
+      "Read(./packages/core/includes/logomark*.njk)",
+      "Read(./**/*.png)",
+      "Read(./**/*.ico)"
+    ]
+  }
+}

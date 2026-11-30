@@ -31,9 +31,9 @@
     "introH": "Introduktion",
     "gearH": "Det skal du bruge"
   },
-  "qYes": "Ja",
-  "qNo": "Nej",
   "quiz": {
+    "yesBtn": "Ja",
+    "noBtn": "Nej",
     "right": "Rigtigt! ",
     "wrong": "Ikke helt. ",
     "yes": "Ja. ",
