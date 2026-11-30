@@ -1,0 +1,183 @@
+/* ==========================================================================
+   @hostelgames/core – shared design of every Hostel Games site
+   Colours, light / dark mode, base styles, layout, playing cards, wooden table,
+   header with page tabs, language menu with flags, light / dark switch, footer.
+   Loaded before each game's own stylesheet, which adds everything game-specific.
+
+   Source of /assets/core/core.css: the core plugin (eleventy.js, coreCss) joins all
+   assets/css/NN-*.css files in name order. Edit only the file of the part you change:
+     01-tokens            colours (light / dark), fonts, spacing
+     02-base              reset, typography, layout
+     03-cards-dice        playing cards, wooden table, dice
+     04-hero              header of every game page (hero)
+     05-sitehead          top bar, menus, search, luggage tag, language menu, flags
+     06-footer-consent    footer, consent banner
+     07-switch-share-cta  light / dark switch, share box, QR popup, call-to-action buttons
+     08-factsheet         fact sheet
+     09-blocks            building blocks of the game pages (fans, goal, section bar, steps, FAQ …)
+     10-quickstart        next-step boxes, quick start cheat sheet
+     11-quiz              practice quiz
+   sheet.css (online score sheet) is published on its own and only loaded on scoresheet/.
+   ========================================================================== */
+
+/* ---------- Design tokens ---------- */
+
+:root {
+  /* Colours follow mut-im-rucksack.de: warm amber, cream, slate blue.
+     Light is the default; dark mode below. */
+  --felt: #f4cf71;
+  /* Header, section bar, cheat sheet: own colours, so text and buttons on it
+     can be dark or light, whatever the header colour needs. */
+  --head-bg: #f4cf71;
+  --head-bg-2: #f8dc93;
+  --head-text: #202020;
+  --head-soft: #4a3d22;
+  --head-accent: #8a4b00;
+  /* Underline of the current page link in the header */
+  --head-tabline: #202020;
+  --head-chip: rgba(255, 255, 255, 0.45);
+  --head-chip-hover: rgba(255, 255, 255, 0.7);
+  --head-chip-border: rgba(0, 0, 0, 0.15);
+  --head-well: rgba(255, 255, 255, 0.4);
+  --felt-text: #202020;
+  --felt-soft: #4a3d22;
+  --paper: #ffffff;
+  --page: #fdf9ec;
+  --surface: #ffffff;
+  --ink: #202020;
+  /* Headings: same as the surrounding text in light mode */
+  --ink-strong: currentColor;
+  --muted: #666666;
+  --line: #e3d2ad;
+  /* Borders of form controls: at least 3:1 against the page (WCAG 1.4.11) */
+  --control-line: #9a8456;
+  --summary-hover: #fdf3d8;
+  /* Amber: fills (buttons) with dark text … */
+  --gold: #d68400;
+  /* … and lines or symbols on the page background, dark enough to see */
+  --gold-line: #995e00;
+  /* Highlighted text on the blue panels */
+  --highlight: #f4cf71;
+  --red: #c43d2e;
+  --on-red: #ffffff;
+  /* Quiz feedback on the blue panels */
+  --ok: #17613a;
+  --ko: #8f2418;
+  /* Cheat sheet box */
+  /* Buttons on the yellow panels */
+  --felt-btn: #202020;
+  --felt-btn-text: #f4cf71;
+  --felt-chip: rgba(255, 255, 255, 0.45);
+  --felt-chip-hover: rgba(255, 255, 255, 0.75);
+  --cheat-bg: var(--head-bg);
+  --cheat-text: var(--head-text);
+  --cheat-heading: var(--head-text);
+  --cheat-dt: var(--head-accent);
+
+  /* Fixed colours: cards and wood always look the same */
+  --card-ink: #1a1d21;
+  --card-red: #c8243b;
+  --card-red-dark: #a61c30;
+  --card-green: #1f7a4d;
+  --menu-hover: #fff6e3;
+  --menu-current: #fbe7bf;
+  /* Headings, links and lines in the menus (always light, also in dark mode) */
+  --menu-accent: #8a4b00;
+  --menu-line: #e3d2ad;
+  --wood-a: #bc8752;
+  --wood-b: #a46f3c;
+  --wood-edge: #6e4826;
+  --wood-text: #fff4e2;
+  --wood-text-shadow: 0 1px 2px rgba(40, 20, 5, 0.6);
+
+  /* Fonts */
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display-weight: 800;
+  --font-cards: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-cards-weight: 800;
+  --font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+
+  color-scheme: light;
+}
+
+/* Dark mode: slate background (bucketlistly.blog), light grey text with white
+   headings, slate-blue panels and amber accents (mut-im-rucksack.de).
+   Applies when chosen with the switch, or by the system setting when nothing was
+   chosen. Both blocks must stay identical. */
+:root[data-theme="dark"] {
+    --felt: #f4cf71;
+    --head-bg: #171a1f;
+    --head-bg-2: #262a31;
+    --head-text: #ffffff;
+    --head-soft: #c8ccd4;
+    --head-accent: #f4cf71;
+    --head-tabline: #f4cf71;
+    --head-chip: rgba(255, 255, 255, 0.12);
+    --head-chip-hover: rgba(255, 255, 255, 0.2);
+    --head-chip-border: rgba(255, 255, 255, 0.28);
+    --head-well: rgba(0, 0, 0, 0.18);
+    --felt-text: #202020;
+    --felt-soft: #4a3d22;
+    --paper: #f4f2ec;
+    --page: #171a1f;
+    --surface: #22262c;
+    --ink: #c3c3c3;
+    --ink-strong: #ffffff;
+    --muted: #9899ab;
+    --line: #3a404c;
+    --control-line: #767d8b;
+    --summary-hover: #2c3139;
+    --gold: #eeab2d;
+    --gold-line: #eeab2d;
+    --highlight: #f4cf71;
+    --red: #c43d2e;
+    --on-red: #ffffff;
+    --ok: #17613a;
+    --ko: #8f2418;
+    --cheat-bg: var(--surface);
+    --cheat-text: var(--ink);
+    --cheat-heading: var(--ink-strong);
+    --cheat-dt: #f4cf71;
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+      --felt: #f4cf71;
+      --head-bg: #171a1f;
+      --head-bg-2: #262a31;
+      --head-text: #ffffff;
+      --head-soft: #c8ccd4;
+      --head-accent: #f4cf71;
+      --head-tabline: #f4cf71;
+    --head-tabline: #f4cf71;
+      --head-chip: rgba(255, 255, 255, 0.12);
+      --head-chip-hover: rgba(255, 255, 255, 0.2);
+      --head-chip-border: rgba(255, 255, 255, 0.28);
+      --head-well: rgba(0, 0, 0, 0.18);
+      --felt-text: #202020;
+      --felt-soft: #4a3d22;
+      --paper: #f4f2ec;
+      --page: #171a1f;
+      --surface: #22262c;
+      --ink: #c3c3c3;
+      --ink-strong: #ffffff;
+      --muted: #9899ab;
+      --line: #3a404c;
+    --control-line: #767d8b;
+    --summary-hover: #2c3139;
+      --gold: #eeab2d;
+      --gold-line: #eeab2d;
+      --highlight: #f4cf71;
+      --red: #c43d2e;
+      --on-red: #ffffff;
+      --ok: #17613a;
+      --ko: #8f2418;
+      --cheat-bg: var(--surface);
+      --cheat-text: var(--ink);
+      --cheat-heading: var(--ink-strong);
+      --cheat-dt: #f4cf71;
+      color-scheme: dark;
+}
+}

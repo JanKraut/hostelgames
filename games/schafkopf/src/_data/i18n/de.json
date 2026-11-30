@@ -30,15 +30,11 @@
     "rU": "U",
     "rK": "K",
     "rA": "A",
-    "nSetup": "Aufbau",
     "nTrumps": "Trümpfe",
     "nPoints": "Augen",
     "nGames": "Spielarten",
     "nPlay": "Spielablauf",
     "nScore": "Abrechnung",
-    "nVar": "Varianten",
-    "nFaq": "FAQ",
-    "setupH": "Aufbau",
     "setupLead": "Schafkopf spielen <strong>genau vier Leute</strong> mit 32 Karten: 7, 8, 9, 10, Unter, Ober, König und Ass (die <strong>Sau</strong>) in vier Farben. Das bayerische Blatt hat eigene Farben – mit einem französischen Blatt übersetzt ihr einfach:",
     "sEichel": "Eichel",
     "sEichelF": "entspricht Kreuz",
@@ -49,7 +45,6 @@
     "sSchellen": "Schellen",
     "sSchellenF": "entspricht Karo",
     "setupP": "Beim französischen Blatt ist die <strong>Dame der Ober</strong> und der <strong>Bube der Unter</strong>. Auf dieser Seite nutzen wir die französischen Farbsymbole mit bayerischen Buchstaben: O = Ober, U = Unter, A = Sau.",
-    "dealH": "Austeilen",
     "dealP": "Der Geber mischt, lässt rechts abheben und teilt im Uhrzeigersinn <strong>zweimal vier Karten</strong> an jeden aus, also 8 Karten pro Kopf. Wer links vom Geber sitzt, ist die <strong>Vorhand</strong>: Sie sagt zuerst an und spielt zum ersten Stich aus. Nach jedem Spiel wandert das Geben einen Platz nach links.",
     "trH": "Trümpfe",
     "trLead": "Im normalen Spiel, dem <strong>Sauspiel</strong>, gibt es 14 Trümpfe. Jeder Trumpf sticht jede Karte der anderen Farben.",
@@ -119,7 +114,6 @@
     "scP": "Laufende zählen immer zum Spielwert – egal, ob Gewinner oder Verlierer sie hatten, denn sie machen das Spiel nur teurer. Beispiel: Ein Sauspiel, gewonnen mit Schneider und drei Laufenden, ist 1 + 1 + 3 = 5 Punkte wert.",
     "payH": "Wer bekommt was",
     "payP": "Im Sauspiel bekommt jeder Gewinner den Wert von einem der Verlierer: zwei Spieler +5, zwei Spieler −5. Im Wenz oder Solo bekommt der Alleinspieler den Wert von jedem der drei anderen – oder zahlt jedem, wenn er verliert. Im Wirtshaus sind das oft 10 Cent fürs Sauspiel und 50 Cent fürs Solo.",
-    "varH": "Varianten",
     "varLead": "Es gibt offizielle Turnierregeln, aber fast jedes Wirtshaus hat seine eigenen Zusätze. Einigt euch vor dem ersten Geben. Die häufigsten:",
     "var1": "<strong>Ramsch:</strong> Spielt keiner, spielt jeder für sich mit den Trümpfen des Sauspiels. Wer die meisten Augen hat, verliert. Wer alle Stiche holt (<em>Durchmarsch</em>), gewinnt.",
     "var2": "<strong>Kontra und Re:</strong> Vor der ersten Karte darf ein Gegner „Kontra“ sagen und das Spiel verdoppeln. Der Spieler kann mit „Re“ noch einmal verdoppeln.",
@@ -130,7 +124,6 @@
     "var7": "<strong>Bettel:</strong> Der Spieler will keinen einzigen Stich machen. Es gibt keinen Trumpf, und in jeder Farbe gilt: Sau, König, Ober, Unter, 10, 9, 8, 7 (die 10 rutscht unter den Unter).",
     "var8": "<strong>Kurzes Blatt:</strong> Ohne 7er und 8er, 24 Karten, sechs pro Kopf. Schneller und voller Trümpfe.",
     "var9": "<strong>Zu fünft:</strong> Der Geber setzt jedes Spiel aus, und der Platz wandert weiter – so können fünf Leute einen Abend zusammen spielen.",
-    "faqH": "FAQ",
     "faq1q": "Was ist eine Sau?",
     "faq1a": "Das Ass. Der Name stammt von alten bayerischen Karten, auf denen beim Ass eine Sau abgebildet war. Die Gras-Sau ist das Gras-Ass (Pik-Ass).",
     "faq2q": "Ist der Eichel-Ober ein Eichel?",
@@ -147,22 +140,18 @@
     "faq7a": "Ja. Nehmt ein Skatblatt mit 32 Karten: Kreuz für Eichel, Pik für Gras, Herz für Herz und Karo für Schellen, die Damen als Ober und die Buben als Unter – siehe <a href=\"#setup\">Aufbau</a>.",
     "faq8q": "Können auch drei spielen?",
     "faq8a": "Richtiger Schafkopf braucht vier. Zu dritt probiert ihr am besten <strong>Skat</strong>, einen nahen Verwandten mit denselben 32 Karten. Zu fünft <a href=\"#variants\">setzt der Geber aus</a>.",
-    "sheetCta": "Mit dem kostenlosen Online-Block behaltet ihr den Überblick: Spiel eintragen, er rechnet Spielwert und Zahlungen.",
-    "sheetCtaBtn": "Block öffnen"
+    "sheetCta": "Mit dem kostenlosen Online-Block behaltet ihr den Überblick: Spiel eintragen, er rechnet Spielwert und Zahlungen."
   },
   "strategy": {
     "h1": "Schafkopf-Strategie",
     "h1sub": "",
     "sub": "Gute Karten allein gewinnen kein Spiel. Wer seine Hand richtig einschätzt, die passende Sau ruft, mit dem Partner zusammenspielt und die Augen mitzählt, gewinnt am Schafkopftisch deutlich öfter.",
-    "principleNav": "Grundprinzip",
     "handNav": "Hand bewerten",
     "callNav": "Sau rufen",
     "playerNav": "Als Spieler",
     "defNav": "Als Gegenspieler",
     "ptsNav": "Schmieren & Zählen",
     "soloNav": "Wenz & Solo",
-    "mistakesNav": "Fehler",
-    "principleH": "Das Grundprinzip",
     "principle": "Schafkopf gewinnt, wer die <strong>Augen</strong> holt – nicht die meisten Stiche. Die Ober und Unter bringen kaum Augen, aber sie entscheiden, wer die Säue und Zehner bekommt.",
     "principleItems": [
       "<strong>Trümpfe sind Kontrolle.</strong> Wer die meisten hohen Trümpfe hat, bestimmt, wer am Ende die Stiche mit den Säuen und Zehnern macht.",
@@ -220,7 +209,6 @@
     "solo3p": "Zieh sofort Trumpf, bis die Gegner keinen mehr haben. Danach stehen deine Säue sicher. Bei einem Solo mit allen Ober ist das Spiel oft schon nach drei Stichen klar.",
     "solo4h": "Gegen das Solo",
     "solo4p": "Niemals Trumpf anspielen. Spielt Farbe, damit der Spieler seine Trümpfe beim Stechen verbraucht, und schmiert euch gegenseitig die Augen zu.",
-    "mistakesH": "Typische Fehler",
     "mistakes": [
       "<strong>Mit zu wenig Trümpfen spielen.</strong> Drei kleine Herz reichen für kein Sauspiel – der Partner kann nicht alles retten.",
       "<strong>Eine lange Farbe rufen.</strong> Du wirst nie frei und musst jedes Mal bedienen, während die Gegner abstechen.",
@@ -229,12 +217,8 @@
       "<strong>Den Zehner zu früh anspielen.</strong> Solange die Sau der Farbe noch draußen ist, ist er Beute für den Gegner.",
       "<strong>Die Augen nicht mitzählen.</strong> Wer nicht weiß, wo er steht, verliert am Ende mit 60 zu 60."
     ],
-    "ctaQuickH": "Schon am Tisch?",
     "ctaQuickP": "Trümpfe, Augen, Spielarten und Tarif auf einem Bildschirm.",
-    "ctaQuickBtn": "Zum Quickstart",
-    "ctaRulesH": "Neu im Spiel?",
-    "ctaRulesP": "Lies zuerst alle Regeln, das Beispiel und die Varianten.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Lies zuerst alle Regeln, das Beispiel und die Varianten."
   },
   "quick": {
     "h": "Schafkopf auf einen Blick",
@@ -251,15 +235,10 @@
     "scSchneider": "<strong>Schneider:</strong> Verlierer unter 31 Augen",
     "scSchwarz": "<strong>Schwarz:</strong> Verlierer ohne Stich",
     "scLauf": "<strong>Laufende:</strong> je höchster Trumpf in Folge, ab 3 (Wenz ab 2)",
-    "ctaStratH": "Besser spielen",
     "ctaStratP": "Hand bewerten, die richtige Sau rufen, schmieren und Augen zählen.",
-    "ctaStratBtn": "Zur Strategie",
-    "ctaRulesH": "Alle Regeln",
-    "ctaRulesP": "Alle Details, Beispielstich, Varianten und FAQ.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Alle Details, Beispielstich, Varianten und FAQ."
   },
   "sheet": {
-    "h1": "Online-Block",
     "sub": "Der Schafkopf-Block für euren Tisch, für vier Spieler. Trag jedes Spiel ein – Spielwert und wer wem zahlt rechnet er für euch.",
     "optSau": "Sauspiel (Wert)",
     "optSolo": "Wenz und Solo (Wert)",

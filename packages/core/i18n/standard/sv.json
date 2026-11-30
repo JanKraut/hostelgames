@@ -31,9 +31,9 @@
     "introH": "Introduktion",
     "gearH": "Det som behövs"
   },
-  "qYes": "Ja",
-  "qNo": "Nej",
   "quiz": {
+    "yesBtn": "Ja",
+    "noBtn": "Nej",
     "right": "Rätt! ",
     "wrong": "Inte riktigt. ",
     "yes": "Ja. ",
@@ -86,6 +86,33 @@
     "optLimit": "Spelet slutar över (poäng)",
     "optPenalty": "Straffpoäng om den som ropade inte har lägst poäng",
     "optReset": "Hamnar du exakt på gränsen halveras din poäng (en gång per spelare)",
-    "over": "{names} gick över {limit} poäng. Spelet är slut – tryck på ”Resultat”."
+    "over": "{names} gick över {limit} poäng. Spelet är slut – tryck på ”Resultat”.",
+    "h1": "Poängblock online"
+  },
+  "rules": {
+    "nSetup": "Förberedelse",
+    "setupH": "Förberedelse",
+    "dealH": "Dela ut",
+    "nVar": "Varianter",
+    "varH": "Varianter",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Öppna poängblocket"
+  },
+  "strategy": {
+    "principleNav": "Grundprincip",
+    "principleH": "Grundprincipen",
+    "mistakesNav": "Misstag",
+    "mistakesH": "Vanliga misstag",
+    "ctaRulesH": "Ny i spelet?",
+    "ctaRulesBtn": "Till reglerna",
+    "ctaQuickH": "Sitter ni redan vid bordet?",
+    "ctaQuickBtn": "Öppna fusklappen"
+  },
+  "quick": {
+    "ctaStratH": "Spela bättre",
+    "ctaStratBtn": "Till strategin",
+    "ctaRulesH": "Alla regler",
+    "ctaRulesBtn": "Till reglerna"
   }
 }

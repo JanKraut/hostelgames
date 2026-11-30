@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Regras do jogo de beber e significado de cada carta",
-    "nSetup": "Preparação",
     "nTurn": "Sua vez",
     "nCards": "As cartas",
     "nKings": "Os reis",
     "nSafe": "Jogue seguro",
-    "nVar": "Variantes",
-    "nFaq": "FAQ",
-    "setupH": "Preparação",
     "setupLead": "Dois minutos e está tudo pronto.",
     "setup1": "<strong>Um baralho padrão</strong> de 52 cartas, sem coringas.",
     "setup2": "<strong>Um copo grande vazio</strong> no meio da mesa – o King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Ninguém precisa beber álcool.</strong> Água, refrigerante e cerveja sem álcool valem exatamente igual – inclusive no King’s Cup.",
     "safe4": "<strong>Nada nojento no copo.</strong> Coloquem só bebidas que combinem entre si e nunca misturem nada sem que os outros saibam.",
     "safe5": "<strong>Tenham água na mesa</strong>, façam pausas e nunca dirija depois de jogar. Se alguém já chegou no limite, está fora – sem discussão.",
-    "varH": "Variantes",
     "varLead": "King’s Cup é jogado diferente em cada mesa. Combinem antes da primeira carta quais destas regras vocês vão usar:",
     "var1": "<strong>5 e 6 para todos:</strong> o 5 vira <em>Mestre do polegar</em> (coloque o polegar na mesa a qualquer momento; quem copiar por último toma um gole) e o 6 vira <em>Eu nunca</em>.",
     "var2": "<strong>4 = Brinde:</strong> Em vez de tocar o chão, todo mundo levanta o copo e bebe junto.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Valete = Eu nunca:</strong> Todo mundo levanta três dedos; quem já tiver feito o que você disser abaixa um e toma um gole.",
     "var6": "<strong>Quebrou o círculo, bebe o copo:</strong> Quem abrir um espaço precisa beber o King’s Cup na hora, mesmo antes do quarto rei.",
     "var7": "<strong>Sem álcool:</strong> Em vez de goles, os jogadores somam pontos ou cumprem pequenos desafios; quem puxar o quarto rei canta uma música ou conta uma história vergonhosa.",
-    "faqH": "FAQ",
     "faq1q": "King’s Cup é igual a Ring of Fire e Circle of Death?",
     "faq1a": "Sim. É o mesmo jogo com nomes diferentes – dependendo do país e do grupo, também só “Kings”. Apenas as regras de algumas cartas mudam.",
     "faq2q": "De quantos jogadores precisa?",
@@ -130,13 +124,10 @@
     "h1": "Estratégia de King’s Cup",
     "h1sub": "",
     "sub": "King’s Cup é principalmente sorte. Mas o jeito como você puxa as cartas, lida com as cartas difíceis e controla seu ritmo decide se você ainda está se divertindo no quarto rei.",
-    "principleNav": "Princípio",
     "ringNav": "O círculo",
     "cardsNav": "Cartas difíceis",
     "kingsNav": "Os reis",
     "paceNav": "Ritmo",
-    "mistakesNav": "Erros",
-    "principleH": "O princípio básico",
     "principle": "Você não escolhe a carta que vem – mas escolhe <strong>Como reage</strong>. Reflexos rápidos, boa memória para as regras em jogo e um ritmo sensato fazem a diferença.",
     "principleItems": [
       "<strong>Combinem as regras antes da primeira carta.</strong> Repassem as treze cartas e as variantes de vocês, para ninguém discutir no meio do jogo.",
@@ -186,12 +177,8 @@
       "<strong>Encher o copo até a boca.</strong> Alguém vai ter que beber no quarto rei – talvez você.",
       "<strong>Dar goladas grandes.</strong> O jogo é longo e as cartas não param: goles, não goladas."
     ],
-    "ctaQuickH": "Já estão na mesa?",
     "ctaQuickP": "As treze cartas e os quatro reis em uma tela só.",
-    "ctaQuickBtn": "Abrir o guia rápido",
-    "ctaRulesH": "Novo no jogo?",
-    "ctaRulesP": "Leia primeiro todas as regras, variantes e perguntas frequentes.",
-    "ctaRulesBtn": "Ir para as regras"
+    "ctaRulesP": "Leia primeiro todas as regras, variantes e perguntas frequentes."
   },
   "quick": {
     "h": "King’s Cup num piscar de olhos",
@@ -218,11 +205,7 @@
       "<strong>Água na mesa</strong>, pausas liberadas, nunca dirigir depois.",
       "<strong>Já deu?</strong> Então você sai – sem discussão."
     ],
-    "ctaStratH": "Jogue melhor",
     "ctaStratP": "Puxar com segurança, cartas difíceis, os reis e seu ritmo.",
-    "ctaStratBtn": "Ir para a estratégia",
-    "ctaRulesH": "Todas as regras",
-    "ctaRulesP": "Cada carta em detalhe, variantes e perguntas frequentes.",
-    "ctaRulesBtn": "Ir para as regras"
+    "ctaRulesP": "Cada carta em detalhe, variantes e perguntas frequentes."
   }
 }

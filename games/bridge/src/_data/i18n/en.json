@@ -25,13 +25,9 @@
   "rules": {
     "h1": "Bridge Card Game",
     "h1sub": "Rules & how to play",
-    "nSetup": "Setup",
     "nBid": "Bidding",
     "nPlay": "Playing",
     "nScore": "Scoring",
-    "nVar": "Variants",
-    "nFaq": "FAQ",
-    "setupH": "Setup",
     "setupLead": "Bridge is played by <strong>exactly four players</strong> in <strong>two fixed partnerships</strong>: North–South against East–West. Partners sit directly across from each other.",
     "tableAlt": "Bridge table layout: North and South sit opposite each other as one pair, East and West sit opposite each other as the other pair, with 13 cards each.",
     "seatN": "North",
@@ -46,7 +42,6 @@
     "rankAlt": "Card order from lowest to highest: 2, 3, 4, 5, 6, 7, 8, 9, 10, jack, queen, king, ace.",
     "rankLow": "← lowest",
     "rankHigh": "highest →",
-    "dealH": "Dealing",
     "dealP": "The dealer shuffles, lets the player to their right cut, and deals the entire deck clockwise, one card at a time, starting to their left. Everyone holds <strong>13 cards</strong>. After each deal, the role of dealer moves one seat clockwise.",
     "bidH": "Bidding (the auction)",
     "bidLead": "Before the first card is played, both pairs bid to decide two things: <strong>which suit is trump</strong> (or No Trump) and <strong>how many tricks</strong> the winning pair must take. The five strains rank from lowest to highest:",
@@ -115,14 +110,12 @@
     "vulP": "A pair that has already won one Game in the rubber is <strong>vulnerable</strong>. Their slam bonuses jump to <strong>750</strong> (Small Slam) and <strong>1500</strong> (Grand Slam), while their undoubled undertrick penalties double from 50 to <strong>100 per trick</strong>. If a contract is <strong>doubled</strong>, trick points below the line count double (plus a 50-point bonus above for making it, 100 redoubled), while overtricks and penalties climb steeply.",
     "scExH": "Example score",
     "scExP": "North–South bid <strong>4♥</strong> (non-vulnerable) and take <strong>11 tricks</strong>. They score 4 × 30 = <strong>120 below the line</strong> (winning a Game right away!) plus <strong>30 above the line</strong> for the one overtrick. If they had only managed 9 tricks (down 1), North–South score nothing and East–West enter <strong>50 points above the line</strong>.",
-    "varH": "Variants",
     "varLead": "Bridge is played in clubs, living rooms and hostels around the world. If you want a shorter session or an easier first night, try one of these formats:",
     "var1": "<strong>Chicago (Four-Deal Bridge):</strong> Play exactly four deals instead of a full rubber – about 20 minutes. Deal 1 nobody is vulnerable; Deals 2 and 3 only the dealer's side; Deal 4 both pairs. Part-scores don't carry over between deals; making a Game scores +300 (non-vul) or +500 (vul).",
     "var2": "<strong>Duplicate Bridge:</strong> The tournament and club format. Multiple tables play the exact same pre-dealt hands from card boards and compare scores, removing card luck almost completely.",
     "var3": "<strong>Mini-Bridge:</strong> Perfect for total beginners. Skip the bidding: everyone announces their High Card Points (A=4, K=3, Q=2, J=1), the stronger pair sees both hands, and the partner with more points simply picks trump (or NT) and Part-score or Game.",
     "var4": "<strong>Honors bonus (Rubber):</strong> Holding 4 of the 5 top trump honors (A, K, Q, J, 10) in one hand scores 100 above the line; all 5 in one hand (or all 4 aces in NT) scores 150.",
     "var5": "<strong>Five or six players (cut-in):</strong> Everyone draws a card; the lowest one or two sit out the first rubber. After each completed rubber, waiting players rotate in so the whole group plays together.",
-    "faqH": "FAQ",
     "faq1q": "What does “the book” mean in Bridge?",
     "faq1a": "The first 6 tricks won by Declarer's pair. Bids only count tricks above 6, so a bid of <strong>1♣</strong> commits you to 7 tricks (6 + 1), and <strong>3NT</strong> commits you to 9 tricks (6 + 3) – see <a href=\"#bidding\">Bidding</a>.",
     "faq2q": "Does the person who made the last bid always play the hand?",
@@ -143,13 +136,10 @@
   "strategy": {
     "h1": "Bridge strategy",
     "sub": "Bridge rewards planning far more than lucky cards. Count your points, talk clearly with your partner in the auction, and pause for ten seconds before you play trick one.",
-    "principleNav": "Principle",
     "evalNav": "Hand points",
     "biddingNav": "Bidding",
     "declarerNav": "Declarer play",
     "defenseNav": "Defense",
-    "mistakesNav": "Mistakes",
-    "principleH": "The basic principle",
     "principle": "Bridge is two linked skills: <strong>bidding finds the right contract</strong>, and <strong>card play squeezes every possible trick out of it</strong>. Great players don't memorize a hundred conventions – they master a handful of reliable habits.",
     "principleItems": [
       "<strong>Bidding is a partnership language.</strong> You aren't bidding your own hand in isolation – you are describing your strength and shape so the two of you can find a fit and the right level.",
@@ -208,7 +198,6 @@
       "<strong>Return partner's suit.</strong> When you gain the lead, usually send back the suit your partner led at trick 1 – they chose it for a reason.",
       "<strong>Read the Dummy.</strong> Dummy sits open in front of you: lead <em>through</em> Dummy's strong suits (when Dummy is on your left) and <em>up to</em> Dummy's weak suits (when Dummy is on your right)."
     ],
-    "mistakesH": "Common mistakes",
     "mistakes": [
       "<strong>Playing instantly from Dummy at trick 1.</strong> Rushing the first card without counting winners or losers is the #1 cause of going down in makeable contracts.",
       "<strong>Forgetting to draw trumps.</strong> Leaving opponents with stray trumps lets them ruff your best side-suit aces and kings.",
@@ -219,10 +208,8 @@
     ],
     "ctaQuickH": "At the table?",
     "ctaQuickP": "Keep suits, HCP and Rubber scoring on one phone screen.",
-    "ctaQuickBtn": "Open quick start",
     "ctaRulesH": "Review the rules",
-    "ctaRulesP": "Bidding flow, Dummy rules, Rubber scoring and variants in detail.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "Bidding flow, Dummy rules, Rubber scoring and variants in detail."
   },
   "quick": {
     "h": "Bridge at a glance",
@@ -246,11 +233,7 @@
     ],
     "rankH": "Card order & tricks",
     "rankNote": "Must <strong>follow suit</strong> if able. Can't follow? Ruff with trump or discard freely – no obligation to trump or beat.",
-    "ctaRulesH": "Full rules",
     "ctaRulesP": "Example auction, example trick, vulnerability and variants.",
-    "ctaRulesBtn": "Go to the rules",
-    "ctaStratH": "Play better",
-    "ctaStratP": "Natural bidding, the finesse, declarer plans and defense.",
-    "ctaStratBtn": "Go to the strategy"
+    "ctaStratP": "Natural bidding, the finesse, declarer plans and defense."
   }
 }

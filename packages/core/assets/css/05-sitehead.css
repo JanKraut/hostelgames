@@ -1,0 +1,567 @@
+/* ---------- Top of every page (includes/sitehead.njk) ----------
+   First row on the right: menu "All games", QR button, light / dark switch, language menu.
+   Game pages add a second row: name and hostelgames tag on the left, links to the game's
+   pages on the right. On phones (below 40rem) the tag moves to the top
+   left, name and page links get a row each, and the menu becomes a burger button. */
+
+.sitehead {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.sitehead-game {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "tools tools tools"
+    "name logo tabs";
+  align-items: center;
+  column-gap: 1.1rem;
+  row-gap: 0.8rem;
+  margin-bottom: 1.6rem;
+}
+
+.sitehead-game .gamelogo {
+  grid-area: logo;
+  justify-self: start;
+}
+
+.sitehead-game .gamename {
+  grid-area: name;
+}
+
+.sitehead-game .pagetabs {
+  grid-area: tabs;
+  min-width: 0;
+}
+
+.sitehead-game .sitetools {
+  grid-area: tools;
+  justify-self: end;
+}
+
+.sitetools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* The game's name; the hostelgames tag hangs next to it (below). */
+.gamename {
+  color: var(--head-text);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* Links to the pages of a game: plain words, the current one underlined. If they don't fit,
+   the row scrolls sideways (no scrollbar; core.js scrolls the current link into view). */
+.pagetabs ul {
+  display: flex;
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.pagetabs ul::-webkit-scrollbar {
+  display: none;
+}
+
+/* Right-aligned while they fit, without cutting off the first link when they don't. */
+.pagetabs li:first-child {
+  margin-left: auto;
+}
+
+.pagetabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0 0.4rem;
+  color: var(--felt-soft);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pagetabs a:hover {
+  color: var(--felt-text);
+}
+
+.pagetabs a[aria-current="page"] {
+  color: var(--felt-text);
+  box-shadow: inset 0 -3px 0 var(--head-tabline);
+}
+
+.pagetabs .tab-play {
+  color: var(--felt-text);
+}
+
+/* Buttons of the first row: icons without a frame */
+.themeswitch,
+.topbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--felt-text);
+  cursor: pointer;
+}
+
+.themeswitch svg,
+.topbtn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.themeswitch:hover,
+.topbtn:hover {
+  background: var(--head-chip);
+}
+
+.topbtn[hidden] {
+  display: none;
+}
+
+.toptheme,
+.navtheme {
+  display: inline-flex;
+}
+
+.toolsep {
+  width: 1.5px;
+  height: 1.1rem;
+  margin: 0 0.35rem;
+  background: var(--head-chip-border);
+}
+
+/* Menu "All games": a <details>, works without JavaScript (core.js closes it on outside
+   click or Escape). Wide screens: a dropdown with four columns; phones: the burger menu. */
+.navmenu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  box-sizing: border-box;
+  height: 2.1rem;
+  padding: 0 0.5rem;
+  border-radius: 7px;
+  color: var(--felt-text);
+  font: 800 0.9rem/1 var(--font-body);
+  list-style: none;
+  cursor: pointer;
+}
+
+.navmenu summary::-webkit-details-marker {
+  display: none;
+}
+
+.navmenu summary:hover {
+  background: var(--head-chip);
+}
+
+.navmenu[open] summary {
+  color: var(--head-accent);
+}
+
+.navmenu .chev {
+  transition: transform 0.15s;
+}
+
+.navmenu[open] .chev {
+  transform: rotate(180deg);
+}
+
+.navmenu .burger,
+.navmenu .b-close,
+.navmenu[open] .b-open {
+  display: none;
+}
+
+.navmenu[open] .b-close {
+  display: inline;
+}
+
+.navpanel {
+  position: absolute;
+  top: 2.6rem;
+  right: 0;
+  z-index: 30;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 2.5rem);
+  padding: 0.6rem 0.6rem 0.9rem;
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--card-ink);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  text-align: start;
+}
+
+/* One column per group, as wide as its longest entry */
+.navcols {
+  display: grid;
+  grid-auto-columns: max-content;
+  grid-auto-flow: column;
+  gap: 0.2rem 0.6rem;
+}
+
+.navcap {
+  margin: 0.45rem 0.6rem 0.3rem;
+  color: var(--menu-accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.navcol ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navcol a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: 5px;
+  color: var(--card-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.navcol a:hover {
+  background: var(--menu-hover);
+}
+
+.navcol a[aria-current] {
+  background: var(--menu-current);
+  font-weight: 800;
+}
+
+.navcol svg {
+  flex: none;
+  color: var(--menu-accent);
+}
+
+.navemoji {
+  font-family: var(--font-emoji);
+}
+
+.navsep {
+  height: 1px;
+  margin: 0.3rem 0.6rem;
+  background: var(--menu-line);
+}
+
+.navfoot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.6rem 0.6rem 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--menu-line);
+}
+
+.navhub {
+  color: var(--menu-accent);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.navhub:hover {
+  text-decoration: underline;
+}
+
+/* The light / dark switch inside the menu (phones only) sits on the light menu. */
+.navtheme {
+  display: none;
+  margin-left: auto;
+}
+
+.navtheme .themeswitch {
+  color: var(--card-ink);
+}
+
+.navtheme .themeswitch:hover {
+  background: var(--menu-hover);
+}
+
+/* Search: built in, shown once it works (SEARCH in lib/nav.js). */
+.navsearch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.2rem 0.4rem 0.4rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--control-line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--muted);
+}
+
+.navsearch[hidden] {
+  display: none;
+}
+
+.navsearch input {
+  flex: 1;
+  min-width: 0;
+  height: 2.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--card-ink);
+  font: inherit;
+  outline: none;
+}
+
+@media (max-width: 40rem) {
+  .sitehead-game {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "logo tools"
+      "name name"
+      "tabs tabs";
+    row-gap: 0.7rem;
+  }
+
+  .sitehead-game .pagetabs li:first-child {
+    margin-left: 0;
+  }
+
+  .pagetabs ul {
+    gap: 0.8rem;
+  }
+
+  .pagetabs a {
+    font-size: 0.9rem;
+  }
+
+  /* Order on phones: QR, language, burger; the light / dark switch is inside the menu. */
+  .sitehead-game .toptheme,
+  .sitehead-game .toolsep {
+    display: none;
+  }
+
+  .sitehead-game .navtheme {
+    display: inline-flex;
+  }
+
+  .navmenu {
+    order: 9;
+  }
+
+  .navmenu summary {
+    padding: 0 0.3rem;
+  }
+
+  .navmenu-label,
+  .navmenu .chev {
+    display: none;
+  }
+
+  .navmenu .burger {
+    display: block;
+  }
+
+  .navpanel {
+    top: 3rem;
+    left: 0;
+    width: auto;
+  }
+
+  .navcols {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: row;
+  }
+}
+
+/* The hostelgames luggage tag with the one-line word mark (gamelogo.njk), hanging on a
+   string from the top edge of the page and tipped slightly, as if hooked up there. Its letters
+   are as big as the old text tag's (cap height about 9px). Everything is sized in em of the
+   tag's height (font-size), so "by" and the string scale with it. The tag turns around its
+   hole (x 40 of 922, y 74 of 148 in the SVG); the string is drawn straight up from the hole.
+   The word mark's colours (--lg-*) follow the header; card and die keep their dark edge. */
+.gamelogo {
+  --tag-h: 1.2rem;
+  --tag-tilt: 6deg;
+  --lg-ink: var(--head-text);
+  --lg-gold: var(--gold);
+  --lg-red: #d2452f;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 0.4rem;
+  font-size: var(--tag-h);
+  transform: rotate(var(--tag-tilt));
+  transform-origin: 4.34% 50%;
+  filter: drop-shadow(0 3px 3px rgba(60, 40, 0, 0.18));
+}
+
+.gamelogo::before {
+  content: "";
+  position: absolute;
+  left: calc(4.34% - 1px);
+  bottom: 60%;
+  width: 2px;
+  /* long enough to reach above the top edge of the page */
+  height: 8rem;
+  border-radius: 1px;
+  background: var(--head-text);
+  /* turned back, so the string hangs straight down */
+  transform: rotate(calc(-1 * var(--tag-tilt)));
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.gamelogo .logo {
+  display: block;
+  width: auto;
+  height: 1em;
+}
+
+.gamelogo .logo-tag,
+.gamelogo .logo-hole {
+  fill: var(--head-bg);
+  stroke: var(--head-text);
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+
+/* "by" on the tag's top edge, right of the string: half over the outline, background =
+   header colour. Its em is its own font size (0.62 of the tag's height). */
+.gameby {
+  position: absolute;
+  left: 1.2em;
+  top: -1.05em;
+  padding: 0 0.3em;
+  background: var(--head-bg);
+  color: var(--head-accent);
+  font-family: var(--font-display);
+  font-size: 0.62em;
+  font-weight: 800;
+  line-height: 1.2;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.langmenu {
+  position: relative;
+}
+
+.langmenu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-sizing: border-box;
+  height: 2.1rem;
+  padding: 0 0.45rem;
+  border-radius: 7px;
+  color: var(--felt-text);
+  font: 800 0.88rem/1 var(--font-body);
+  list-style: none;
+  cursor: pointer;
+}
+
+.langmenu summary::-webkit-details-marker {
+  display: none;
+}
+
+.langmenu summary:hover {
+  background: var(--head-chip);
+}
+
+/* Chevron on the menu button */
+.langmenu summary > svg {
+  flex: none;
+  transition: transform 0.15s;
+}
+
+.langmenu[open] summary > svg {
+  transform: rotate(180deg);
+}
+
+/* Smaller flag and chevron in the compact menu button; the list uses the same flag size */
+.langmenu summary .flagsvg,
+.langmenu ul .flagsvg {
+  width: 1.2rem;
+  height: 0.8rem;
+}
+
+.langmenu summary > svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Flags are SVGs (emoji flags don't show on Windows) */
+.langmenu .flag {
+  display: inline-flex;
+  flex: none;
+  line-height: 1;
+}
+
+.flagsvg {
+  display: block;
+  width: 1.5rem;
+  height: 1rem;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.langmenu ul {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 20;
+  width: max-content;
+  max-height: min(70vh, 32rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.35rem;
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--card-ink);
+  font-size: 0.85rem;
+  line-height: 1.2;
+  list-style: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.langmenu a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem 0.45rem 0.55rem;
+  border-radius: 5px;
+  font-weight: 400;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.langmenu a:hover {
+  background: var(--menu-hover);
+}
+
+.langmenu a[aria-current="page"] {
+  background: var(--menu-current);
+  font-weight: 700;
+}

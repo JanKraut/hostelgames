@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Drankspel regels & alle kaartbetekenissen",
-    "nSetup": "Opzet",
     "nTurn": "Jouw beurt",
     "nCards": "De kaarten",
     "nKings": "De heren",
     "nSafe": "Speel veilig",
-    "nVar": "Varianten",
-    "nFaq": "FAQ",
-    "setupH": "Opzet",
     "setupLead": "Twee minuten en je kunt beginnen.",
     "setup1": "<strong>Eén standaard kaartspel</strong> van 52 kaarten, zonder jokers.",
     "setup2": "<strong>Een grote lege beker</strong> in het midden van de tafel – de King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Niemand hoeft alcohol te drinken.</strong> Water, frisdrank en alcoholvrij bier tellen net zo goed mee – ook in de King’s Cup.",
     "safe4": "<strong>Niets vies in de beker.</strong> Schenk alleen drankjes bij elkaar die samengaan, en mix er nooit iets doorheen waar anderen niet van weten.",
     "safe5": "<strong>Zet water op tafel</strong>, neem pauzes en rijd nooit na het spelen. Als iemand genoeg heeft, stopt die – zonder discussie.",
-    "varH": "Varianten",
     "varLead": "King’s Cup wordt aan elke tafel weer anders gespeeld. Spreek voor de eerste kaart af welke van deze regels jullie gebruiken:",
     "var1": "<strong>5 en 6 voor iedereen:</strong> de 5 wordt <em>Duimkoning</em> (leg op elk moment je duim op tafel, wie het laatst meedoet neemt een slok), de 6 wordt <em>Ik heb nog nooit</em>.",
     "var2": "<strong>4 = Proost:</strong> in plaats van de vloer aan te raken heft iedereen het glas en drinken jullie samen.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Boer = Ik heb nog nooit:</strong> iedereen steekt drie vingers op; wie heeft gedaan wat jij noemt, doet er één omlaag en neemt een slok.",
     "var6": "<strong>Cirkel breken, beker drinken:</strong> wie een gat maakt, moet meteen de King’s Cup drinken, ook al vóór de vierde heer.",
     "var7": "<strong>Zonder alcohol:</strong> in plaats van slokken verzamelen spelers punten of doen ze kleine opdrachten; de vierde heer zingt een liedje of vertelt een gênant verhaal.",
-    "faqH": "FAQ",
     "faq1q": "Is King’s Cup hetzelfde als Ring of Fire en Circle of Death?",
     "faq1a": "Ja. Het is hetzelfde spel onder verschillende namen – afhankelijk van land en groep ook simpelweg “Kings”. Alleen de regels voor losse kaarten verschillen.",
     "faq2q": "Hoeveel spelers heb je nodig?",
@@ -130,13 +124,10 @@
     "h1": "King’s Cup strategie",
     "h1sub": "",
     "sub": "King’s Cup is vooral geluk. Maar hoe je trekt, hoe je met de lastige kaarten omgaat en welk tempo je aanhoudt, bepaalt of je bij de vierde heer nog plezier hebt.",
-    "principleNav": "Principe",
     "ringNav": "De cirkel",
     "cardsNav": "Lastige kaarten",
     "kingsNav": "De heren",
     "paceNav": "Tempo",
-    "mistakesNav": "Fouten",
-    "principleH": "Het basisprincipe",
     "principle": "Welke kaart je krijgt, kies je niet – maar wel <strong>Hoe goed je reageert</strong>. Snelle reflexen, een goed geheugen voor de regels op tafel en een verstandig tempo maken het verschil.",
     "principleItems": [
       "<strong>Spreek de regels af voor de eerste kaart.</strong> Loop alle dertien kaarten en jullie varianten vooraf door, zodat niemand halverwege gaat discussiëren.",
@@ -186,12 +177,8 @@
       "<strong>De beker tot de rand vullen.</strong> Bij de vierde heer moet iemand hem leegdrinken – misschien jij.",
       "<strong>Grote teugen nemen.</strong> Het spel duurt lang en de kaarten blijven komen: slokjes, geen teugen."
     ],
-    "ctaQuickH": "Zitten jullie al aan tafel?",
     "ctaQuickP": "Alle dertien kaarten en de vier heren op één scherm.",
-    "ctaQuickBtn": "Naar de spiekbrief",
-    "ctaRulesH": "Nieuw in het spel?",
-    "ctaRulesP": "Lees eerst alle regels, varianten en de FAQ.",
-    "ctaRulesBtn": "Naar de regels"
+    "ctaRulesP": "Lees eerst alle regels, varianten en de FAQ."
   },
   "quick": {
     "h": "King’s Cup in één oogopslag",
@@ -218,11 +205,7 @@
       "<strong>Water op tafel</strong>, pauzes mogen, daarna nooit autorijden.",
       "<strong>Genoeg gehad?</strong> Dan stop je – zonder discussie."
     ],
-    "ctaStratH": "Beter spelen",
     "ctaStratP": "Veilig trekken, lastige kaarten, de heren en je eigen tempo.",
-    "ctaStratBtn": "Naar de strategie",
-    "ctaRulesH": "Alle regels",
-    "ctaRulesP": "Elke kaart in detail, varianten en FAQ.",
-    "ctaRulesBtn": "Naar de regels"
+    "ctaRulesP": "Elke kaart in detail, varianten en FAQ."
   }
 }

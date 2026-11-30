@@ -31,9 +31,9 @@
     "introH": "Introduktion",
     "gearH": "Det skal du bruge"
   },
-  "qYes": "Ja",
-  "qNo": "Nej",
   "quiz": {
+    "yesBtn": "Ja",
+    "noBtn": "Nej",
     "right": "Rigtigt! ",
     "wrong": "Ikke helt. ",
     "yes": "Ja. ",
@@ -86,6 +86,33 @@
     "optLimit": "Spillet slutter over (point)",
     "optPenalty": "Strafpoint, hvis den, der meldte, ikke har færrest",
     "optReset": "Rammer du grænsen præcist, halveres dine point (én gang pr. spiller)",
-    "over": "{names} kom over {limit} point. Spillet er slut – tryk på “Resultat”."
+    "over": "{names} kom over {limit} point. Spillet er slut – tryk på “Resultat”.",
+    "h1": "Online pointblok"
+  },
+  "rules": {
+    "nSetup": "Opstilling",
+    "setupH": "Opstilling",
+    "dealH": "Uddeling",
+    "nVar": "Varianter",
+    "varH": "Varianter",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Åbn pointblokken"
+  },
+  "strategy": {
+    "principleNav": "Grundprincip",
+    "principleH": "Grundprincippet",
+    "mistakesNav": "Fejl",
+    "mistakesH": "Typiske fejl",
+    "ctaRulesH": "Ny i spillet?",
+    "ctaRulesBtn": "Til reglerne",
+    "ctaQuickH": "Sidder I allerede ved bordet?",
+    "ctaQuickBtn": "Åbn snydearket"
+  },
+  "quick": {
+    "ctaStratH": "Spil bedre",
+    "ctaStratBtn": "Til strategien",
+    "ctaRulesH": "Alle regler",
+    "ctaRulesBtn": "Til reglerne"
   }
 }

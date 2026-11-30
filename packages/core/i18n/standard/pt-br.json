@@ -29,5 +29,11 @@
     "optPenalty": "Penalidade se quem anunciou não tiver a menor pontuação",
     "optReset": "Atingir exatamente o limite reduz sua pontuação pela metade (uma vez por jogador)",
     "over": "{names}: acima de {limit} pontos. O jogo acabou – toque em “Pontuação final”."
+  },
+  "strategy": {
+    "ctaQuickH": "Já estão na mesa?"
+  },
+  "quick": {
+    "ctaStratH": "Jogue melhor"
   }
 }

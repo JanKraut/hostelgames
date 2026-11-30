@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Drikkelek – regler & alle kortbetydninger",
-    "nSetup": "Oppsett",
     "nTurn": "Din tur",
     "nCards": "Kortene",
     "nKings": "Kongene",
     "nSafe": "Spill trygt",
-    "nVar": "Varianter",
-    "nFaq": "FAQ",
-    "setupH": "Oppsett",
     "setupLead": "To minutter, så er dere klare til å starte.",
     "setup1": "<strong>En vanlig kortstokk</strong> med 52 kort, uten jokere.",
     "setup2": "<strong>Et stort tomt beger</strong> midt på bordet – selve King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Ingen må drikke alkohol.</strong> Vann, brus og alkoholfritt øl teller akkurat like mye – også i King’s Cup.",
     "safe4": "<strong>Ingenting ekkelt i begeret.</strong> Hell bare i drikke som passer sammen, og bland aldri i noe andre ikke vet om.",
     "safe5": "<strong>Ha vann på bordet</strong>, ta pauser, og kjør aldri bil etter å ha spilt. Har noen fått nok, gir de seg – uten diskusjon.",
-    "varH": "Varianter",
     "varLead": "King’s Cup spilles forskjellig ved hvert bord. Bli enige før første kort om hvilke av disse reglene dere bruker:",
     "var1": "<strong>Kjønnsnøytrale 5 og 6:</strong> 5 blir <em>Tommelmester</em> (legg tommelen på bordet når som helst, den siste som hermer, tar en slurk), 6 blir <em>Jeg har aldri</em>.",
     "var2": "<strong>4 = Skål:</strong> I stedet for å ta på gulvet hever alle glasset og drikker sammen.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Knekt = Jeg har aldri:</strong> Alle holder opp tre fingre; den som har gjort det du nevner, tar ned én finger og tar en slurk.",
     "var6": "<strong>Bryt ringen, drikk begeret:</strong> Den som lager en glippe, må drikke King’s Cup med én gang, også før fjerde konge.",
     "var7": "<strong>Uten alkohol:</strong> I stedet for slurker samler spillerne poeng eller gjør små utfordringer; fjerde konge må synge en sang eller fortelle en flau historie.",
-    "faqH": "FAQ",
     "faq1q": "Er King’s Cup det samme som Ring of Fire og Circle of Death?",
     "faq1a": "Ja. Det er samme spill med ulike navn – avhengig av land og gjeng også bare «Kings». Bare reglene for enkeltkort varierer.",
     "faq2q": "Hvor mange spillere trenger man?",
@@ -135,8 +129,6 @@
     "cardsNav": "Vriene kort",
     "kingsNav": "Kongene",
     "paceNav": "Tempo",
-    "mistakesNav": "Feil",
-    "principleH": "Grunnprinsippet",
     "principle": "Du kan ikke velge hvilket kort du får – men du kan velge <strong>hvor godt du reagerer</strong>. Raske reflekser, god hukommelse for reglene på bordet og et fornuftig tempo utgjør forskjellen.",
     "principleItems": [
       "<strong>Avtal reglene før første kort.</strong> Gå gjennom alle tretten kortene og variantene deres på forhånd, så ingen krangler midt i spillet.",
@@ -186,12 +178,8 @@
       "<strong>Å fylle begeret til randen.</strong> Ved den fjerde kongen må noen drikke det – kanskje deg.",
       "<strong>Å ta store slurker.</strong> Spillet er langt, og kortene fortsetter å komme: små slurker, ikke store."
     ],
-    "ctaQuickH": "Sitter dere allerede ved bordet?",
     "ctaQuickP": "Alle tretten kortene og de fire kongene på én skjerm.",
-    "ctaQuickBtn": "Åpne juksearket",
-    "ctaRulesH": "Ny i spillet?",
-    "ctaRulesP": "Les først alle regler, varianter og FAQ.",
-    "ctaRulesBtn": "Til reglene"
+    "ctaRulesP": "Les først alle regler, varianter og FAQ."
   },
   "quick": {
     "h": "King’s Cup på et blunk",
@@ -218,11 +206,7 @@
       "<strong>Vann på bordet</strong>, pauser er lov, kjør aldri bil etterpå.",
       "<strong>Fått nok?</strong> Da er du ute – ingen diskusjon."
     ],
-    "ctaStratH": "Spill bedre",
     "ctaStratP": "Trygge trekk, vriene kort, kongene og ditt eget tempo.",
-    "ctaStratBtn": "Til strategien",
-    "ctaRulesH": "Alle regler",
-    "ctaRulesP": "Hvert kort i detalj, varianter og FAQ.",
-    "ctaRulesBtn": "Til reglene"
+    "ctaRulesP": "Hvert kort i detalj, varianter og FAQ."
   }
 }

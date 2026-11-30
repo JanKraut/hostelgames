@@ -31,9 +31,9 @@
     "introH": "Introductie",
     "gearH": "Wat je nodig hebt"
   },
-  "qYes": "Ja",
-  "qNo": "Nee",
   "quiz": {
+    "yesBtn": "Ja",
+    "noBtn": "Nee",
     "right": "Goed! ",
     "wrong": "Net niet. ",
     "yes": "Ja. ",
@@ -86,6 +86,33 @@
     "optLimit": "Spel eindigt boven (punten)",
     "optPenalty": "Strafpunten als degene die afroept niet de laagste score heeft",
     "optReset": "Precies op de grens komen halveert je score (één keer per speler)",
-    "over": "{names}: boven de {limit} punten. Het spel is voorbij – tik op “Eindstand”."
+    "over": "{names}: boven de {limit} punten. Het spel is voorbij – tik op “Eindstand”.",
+    "h1": "Online scoreblok"
+  },
+  "rules": {
+    "nSetup": "Opzet",
+    "setupH": "Opzet",
+    "dealH": "Delen",
+    "nVar": "Varianten",
+    "varH": "Varianten",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Scoreblok openen"
+  },
+  "strategy": {
+    "principleNav": "Principe",
+    "principleH": "Het basisprincipe",
+    "mistakesNav": "Fouten",
+    "mistakesH": "Veelgemaakte fouten",
+    "ctaRulesH": "Nieuw in het spel?",
+    "ctaRulesBtn": "Naar de regels",
+    "ctaQuickH": "Zitten jullie al aan tafel?",
+    "ctaQuickBtn": "Naar de spiekbrief"
+  },
+  "quick": {
+    "ctaStratH": "Beter spelen",
+    "ctaStratBtn": "Naar de strategie",
+    "ctaRulesH": "Alle regels",
+    "ctaRulesBtn": "Naar de regels"
   }
 }

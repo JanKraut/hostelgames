@@ -2,7 +2,7 @@
     Pages set: subpath ("" or "strategy/" …), pageTitle, pageDescription, and optionally
     share (true: share box with QR code at the bottom, loads qrcode.js right away), styles, classicScripts and scripts (ES modules) as
     lists of /assets/… paths, notFound (404 page).
-    The game's own /assets/styles.css is always loaded after core.css. Name, languages, pages and
+    The game's own /assets/styles.css is always loaded after core.css (and sheet.css on the page scoresheet/). Name, languages, pages and
     optional alternateName come from game.json (site.game). Optional files detected by the core plugin
     (siteFiles): src/favicon.ico, src/manifest.webmanifest, src/assets/apple-touch-icon.png,
     src/assets/og-image.png and src/assets/site.js. -#}
@@ -74,6 +74,9 @@
 {%- endfor %}
 <link rel="stylesheet" href="/assets/core/fonts.css?v={{ assetVersion }}">
 <link rel="stylesheet" href="/assets/core/core.css?v={{ assetVersion }}">
+{%- if sub == "scoresheet/" %}
+<link rel="stylesheet" href="/assets/core/sheet.css?v={{ assetVersion }}">
+{%- endif %}
 <link rel="stylesheet" href="/assets/styles.css?v={{ assetVersion }}">
 {%- for href in styles %}
 <link rel="stylesheet" href="{{ href }}?v={{ assetVersion }}">

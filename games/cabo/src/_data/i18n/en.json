@@ -3,17 +3,12 @@
   "rules": {
     "h1": "Cabo",
     "h1sub": "Card game rules & how to play",
-    "nSetup": "Setup",
     "nValues": "Card values",
     "nTurn": "Your turn",
     "nPowers": "Powers",
     "nCabo": "Cabo!",
     "nScoring": "Scoring",
-    "nVar": "Variants",
-    "nFaq": "FAQ",
-    "setupH": "Setup",
     "setupLead": "You need a standard 52-card deck without jokers and 2 to 5 players. A round takes only a few minutes.",
-    "dealH": "Dealing",
     "dealP": "Shuffle and deal <strong>4 cards face down</strong> to each player. Without looking, everyone arranges their cards in a square of two rows in front of them.",
     "setupAlt": "In the middle lie the face-down draw pile and the face-up discard pile. In front of the player, four face-down cards in a square; the two nearest ones have been looked at.",
     "lgStock": "Draw pile",
@@ -75,7 +70,6 @@
     "exP": "Mia has 6 points (the red king counts 0), Ben has 12. Mia is lowest, so she scores 0. Had Ben had only 5 points, Mia would have scored 6 + 10 = 16.",
     "endH": "End of the game",
     "endP": "Keep playing rounds until someone goes <strong>over 100 points</strong>. The game ends then, and the player with the lowest total wins. Hit exactly 100? Lucky you: your score drops to 50 – but only once per game.",
-    "varH": "Variants",
     "varLead": "Cabo is played in many ways. Agree before the first round which of these rules you use:",
     "var1": "<strong>Only one king at 0:</strong> Only the king of diamonds (the “one-eyed king”) counts 0; the other three kings count 13.",
     "var2": "<strong>Simpler swap:</strong> With a jack or queen you always swap one of your own cards with a card of another player.",
@@ -85,7 +79,6 @@
     "var6": "<strong>Empty draw pile:</strong> Instead of ending the round, shuffle the discard pile (except its top card) and keep playing.",
     "var7": "<strong>With jokers:</strong> Add the two jokers; they count 0 points and have no power.",
     "var8": "<strong>Kamikaze:</strong> Whoever finishes the round with two queens and two black kings (two 12s and two 13s) scores 0 points – and everyone else scores 50.",
-    "faqH": "FAQ",
     "faq1q": "Can I look at my cards again later?",
     "faq1a": "No. After the start, you only see your own cards with a 7 or 8 – or when you discard them. Everything else you have to remember.",
     "faq2q": "Can I use a power if I take the card from the discard pile?",
@@ -100,8 +93,7 @@
     "faq6a": "They are close relatives. The idea is the same, and the game is also known as <strong>Pablo</strong> or <strong>Cactus</strong>. The details differ from table to table – Cambio, for example, usually lets everyone throw matching cards onto the discard pile at any time (see <a href=\"#variants\">Variants</a>).",
     "faq7q": "Can you buy Cabo?",
     "faq7a": "Yes, Cabo also exists as a commercial card game with its own deck, created in 2010 by Melissa Limes and Mandy Henning. This page explains how to play with a standard deck of cards.",
-    "sheetCta": "Keep score with the free online score sheet: it adds up the rounds and applies the penalty for you.",
-    "sheetCtaBtn": "Open the score sheet"
+    "sheetCta": "Keep score with the free online score sheet: it adds up the rounds and applies the penalty for you."
   },
   "sub": "Peek, swap and remember: a quick memory card game for 2 to 5 players with a standard deck. Read it once, play a round, done.",
   "seo": {
@@ -129,14 +121,11 @@
   "strategy": {
     "h1": "Cabo strategy",
     "sub": "Memory, timing and smart swaps. Cabo is easy to learn, yet knowing when to peek, when to ignore the discard pile and when to call “Cabo” wins far more rounds than lucky draws.",
-    "principleNav": "Principle",
     "memNav": "Memory",
     "drawNav": "Drawing",
     "powNav": "Powers",
     "multiNav": "Multi-swap",
     "callNav": "Calling Cabo",
-    "mistakesNav": "Mistakes",
-    "principleH": "The basic principle",
     "principle": "Cabo is a race for <strong>information and low totals</strong>. Every card you know is an advantage, every unknown card is a hidden risk – and shrinking your hand from four cards to three beats almost any single swap.",
     "principleItems": [
       "<strong>Information first, points second.</strong> Early in the round, turning unknown back-row cards into known low cards matters more than shaving a single point off a card you already know.",
@@ -188,7 +177,6 @@
       "<strong>Ties go to the caller.</strong> You score 0 even if someone ties your lowest total – so if you hold 3–4 points and nobody has multi-swapped down to two cards, call confidently.",
       "<strong>Read the table’s card counts.</strong> If an opponent is already down to two cards, expect a total around 3–6 and only call “Cabo” if you can match or beat it."
     ],
-    "mistakesH": "Common mistakes",
     "mistakes": [
       "<strong>Taking medium cards (4–6) from the discard pile.</strong> You show everyone what you took and give up a blind draw that could be a 0–3 or a useful power.",
       "<strong>Swapping over a known card while unknowns remain.</strong> Putting a 2 on a known 5 leaves your back row blind – replace an unknown card first to learn what was hiding there.",
@@ -197,12 +185,8 @@
       "<strong>Gambling on an uncertain multi-swap.</strong> Adding a fifth penalty card almost guarantees a rough round.",
       "<strong>Calling “Cabo” with an unknown card still face down.</strong> One hidden face card plus the 10-point penalty can swing the score by over 20 points."
     ],
-    "ctaQuickH": "At the table right now?",
     "ctaQuickP": "Card values, powers and calling rules on one screen.",
-    "ctaQuickBtn": "Open quick start",
-    "ctaRulesH": "New to the game?",
-    "ctaRulesP": "Read all rules, examples and variants first.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "Read all rules, examples and variants first."
   },
   "quick": {
     "h": "Cabo at a glance",
@@ -217,15 +201,10 @@
     "multi": "<strong>Multi-swap:</strong> trade 2+ matching own cards for 1 new card (fewer cards!). Wrong = keep all + 1 penalty card.",
     "cabo": "<strong>Call “Cabo”:</strong> instead of drawing; everyone else gets 1 last turn (may still swap yours). Lowest/tie = <strong>0</strong>, beaten = sum <strong>+ 10</strong>.",
     "score": "<strong>Game over:</strong> past 100 points (lowest overall wins). Exact 100 drops to <strong>50</strong> (once).",
-    "ctaStratH": "Play better",
     "ctaStratP": "Memory tricks, smart powers and timing your Cabo call.",
-    "ctaStratBtn": "Go to the strategy",
-    "ctaRulesH": "Full rules",
-    "ctaRulesP": "All details, scoring example, variants and FAQ.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "All details, scoring example, variants and FAQ."
   },
   "sheet": {
-    "h1": "Online score sheet",
     "sub": "The Cabo score sheet in your browser, for 2 to 5 players. Enter the card totals after each round – the caller’s penalty and the 100-point rule are worked out for you.",
     "who": "Who called “Cabo”?",
     "calledBy": "{name} called Cabo"

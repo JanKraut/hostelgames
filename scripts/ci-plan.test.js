@@ -73,5 +73,5 @@ test("plan: only the changed game is tested", () => {
   const result = plan({ files: ["games/cabo/src/index.njk"] });
   assert.deepEqual(result.games, ["cabo"]);
   assert.equal(result.hub, true);
-  assert.equal(plan({ files: ["packages/core/assets/core.css"] }).games.length > 1, true);
+  assert.equal(plan({ files: ["packages/core/assets/css/01-tokens.css"] }).games.length > 1, true);
 });

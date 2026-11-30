@@ -186,7 +186,7 @@ test.describe("practice quiz rules", () => {
     for (const code of ["de", "fr"]) {
       const lang = byCode[code];
       await open(page, lang);
-      await expect(page.locator("#practice h2")).toHaveText(lang.t.qH);
+      await expect(page.locator("#practice h2")).toHaveText(lang.t.quiz.h);
       await page.goto(pathOf(lang) + "quickstart/");
       const quiz = page.locator("#practice");
       await expect(quiz.locator("h2")).toHaveText(lang.t.quick.tryH);
@@ -222,7 +222,7 @@ test.describe("practice quiz rules", () => {
       await page.getByRole("button", { name: answer, exact: true }).click();
       await expect(page.locator("#fb .ok"), `${mine} on ${top}`).toHaveText(lang.t.quiz.right.trim());
       await expect(page.locator("#score")).toHaveText(`${round} of ${round} correct`);
-      await page.getByRole("button", { name: lang.t.qNext }).click();
+      await page.getByRole("button", { name: lang.t.quiz.next }).click();
     }
 
     for (const must of ["top:2", "top:7", "mine:2", "mine:3", "mine:10", "blocked by 7"]) {

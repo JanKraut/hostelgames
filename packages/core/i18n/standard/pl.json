@@ -31,9 +31,9 @@
     "introH": "Wprowadzenie",
     "gearH": "Czego potrzeba"
   },
-  "qYes": "Tak",
-  "qNo": "Nie",
   "quiz": {
+    "yesBtn": "Tak",
+    "noBtn": "Nie",
     "right": "Dobrze! ",
     "wrong": "Niezupełnie. ",
     "yes": "Tak. ",
@@ -86,6 +86,33 @@
     "optLimit": "Koniec gry powyżej (punktów)",
     "optPenalty": "Kara, jeśli zgłaszający nie ma najniższego wyniku",
     "optReset": "Dokładne trafienie w limit zmniejsza wynik o połowę (raz na gracza)",
-    "over": "{names}: powyżej {limit} punktów. Gra zakończona – stuknij „Podsumuj”."
+    "over": "{names}: powyżej {limit} punktów. Gra zakończona – stuknij „Podsumuj”.",
+    "h1": "Arkusz online"
+  },
+  "rules": {
+    "nSetup": "Przygotowanie",
+    "setupH": "Przygotowanie",
+    "dealH": "Rozdawanie",
+    "nVar": "Warianty",
+    "varH": "Warianty",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Otwórz arkusz online"
+  },
+  "strategy": {
+    "principleNav": "Zasada",
+    "principleH": "Podstawowa zasada",
+    "mistakesNav": "Błędy",
+    "mistakesH": "Częste błędy",
+    "ctaRulesH": "Pierwszy raz?",
+    "ctaRulesBtn": "Do zasad",
+    "ctaQuickH": "Siedzicie już przy stole?",
+    "ctaQuickBtn": "Otwórz ściągę"
+  },
+  "quick": {
+    "ctaStratH": "Graj lepiej",
+    "ctaStratBtn": "Do strategii",
+    "ctaRulesH": "Wszystkie zasady",
+    "ctaRulesBtn": "Do zasad"
   }
 }

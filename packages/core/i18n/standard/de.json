@@ -31,9 +31,9 @@
     "introH": "Einführung",
     "gearH": "Was ihr braucht"
   },
-  "qYes": "Ja",
-  "qNo": "Nein",
   "quiz": {
+    "yesBtn": "Ja",
+    "noBtn": "Nein",
     "right": "Richtig! ",
     "wrong": "Nicht ganz. ",
     "yes": "Ja. ",
@@ -86,6 +86,33 @@
     "optLimit": "Spielende ab (Punkte)",
     "optPenalty": "Strafpunkte, wenn der Ansager nicht der Niedrigste ist",
     "optReset": "Genau die Grenze erreicht: Punktestand halbiert sich (einmal pro Spieler)",
-    "over": "{names} liegt über {limit} Punkten. Das Spiel ist zu Ende – tippt auf „Endstand“."
+    "over": "{names} liegt über {limit} Punkten. Das Spiel ist zu Ende – tippt auf „Endstand“.",
+    "h1": "Online-Block"
+  },
+  "rules": {
+    "nSetup": "Aufbau",
+    "setupH": "Aufbau",
+    "dealH": "Austeilen",
+    "nVar": "Varianten",
+    "varH": "Varianten",
+    "nFaq": "FAQ",
+    "faqH": "FAQ",
+    "sheetCtaBtn": "Block öffnen"
+  },
+  "strategy": {
+    "principleNav": "Grundprinzip",
+    "principleH": "Das Grundprinzip",
+    "mistakesNav": "Fehler",
+    "mistakesH": "Typische Fehler",
+    "ctaRulesH": "Neu im Spiel?",
+    "ctaRulesBtn": "Zu den Regeln",
+    "ctaQuickH": "Schon am Tisch?",
+    "ctaQuickBtn": "Zum Quickstart"
+  },
+  "quick": {
+    "ctaStratH": "Besser spielen",
+    "ctaStratBtn": "Zur Strategie",
+    "ctaRulesH": "Alle Regeln",
+    "ctaRulesBtn": "Zu den Regeln"
   }
 }

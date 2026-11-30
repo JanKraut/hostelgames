@@ -3,14 +3,10 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Dobbelspel regels & uitleg",
-    "nSetup": "Opzet",
     "nTurn": "Jouw beurt",
     "nUpper": "Bovenste helft",
     "nLower": "Onderste helft",
     "nScoring": "Telling",
-    "nVar": "Varianten",
-    "nFaq": "FAQ",
-    "setupH": "Opzet",
     "setupLead": "Je hebt niet veel nodig, en een potje met vrienden duurt ongeveer een halfuur.",
     "setup1": "<strong>5 dobbelstenen</strong> – het liefst met een dobbelbeker.",
     "setup2": "<strong>Een scoreblok per speler</strong> met de 13 vakjes van deze pagina (een gewoon blaadje werkt ook) en een pen.",
@@ -73,7 +69,6 @@
     "sum4v": "de meeste winnen",
     "endH": "Wie wint?",
     "endP": "Na 13 rondes heeft iedereen alle vakjes gevuld. De speler met het hoogste eindtotaal wint. Gelijkspel? Deel dan de winst – of gooi een korte beslissing: ieder één worp, het hoogste totaal wint.",
-    "varH": "Varianten",
     "varLead": "Kniffel wordt aan elke tafel weer net iets anders gespeeld. Spreek voor de eerste worp af welke van deze regels gelden:",
     "var1": "<strong>Extra Kniffels:</strong> Gooi je nog een Kniffel terwijl het vakje Kniffel al met 50 gevuld is, dan krijg je elke keer 50 bonuspunten.",
     "var2": "<strong>Jokerregel:</strong> Een extra Kniffel mag als joker gebruikt worden voor Full house, Kleine of Grote straat en levert daar de volle punten op – maar alleen als het bijbehorende vakje in de bovenste helft al vol is.",
@@ -82,7 +77,6 @@
     "var5": "<strong>Driedubbel Kniffel:</strong> Iedereen heeft drie kolommen; de tweede telt dubbel, de derde driedubbel. 39 rondes – voor lange avonden.",
     "var6": "<strong>Worpen opsparen:</strong> Worpen die je niet gebruikt, mag je bewaren voor een latere beurt (maximaal 3 in totaal).",
     "var7": "<strong>Yatzy-regels:</strong> De Scandinavische versie heeft ook Eén paar en Twee paar, de Kleine straat is alleen 1‑2‑3‑4‑5 (15 punten), de Grote alleen 2‑3‑4‑5‑6 (20) en de bovenbonus is 50.",
-    "faqH": "FAQ",
     "faq1q": "Moet ik drie keer gooien?",
     "faq1a": "Nee. Je mag al na de eerste of tweede worp stoppen en je score meteen opschrijven.",
     "faq2q": "Mag ik apart gelegde dobbelstenen weer oppakken?",
@@ -126,14 +120,11 @@
   "strategy": {
     "h1": "Kniffel strategie",
     "sub": "Geluk bepaalt elke worp – maar niet wat je ermee doet. Met deze tips haal je vaker de bonus, kies je slimmere vakjes en verspil je minder punten.",
-    "principleNav": "Principe",
     "bonusNav": "Bonus",
     "keepNav": "Laten liggen",
     "boxesNav": "Vakjes kiezen",
     "strikeNav": "Doorstrepen",
     "endNav": "Eindspel",
-    "mistakesNav": "Fouten",
-    "principleH": "Het basisprincipe",
     "principle": "Je hebt 13 beurten voor 13 vakjes. Elke worp stelt één vraag: <strong>Waar is deze worp het meest waard – nu én voor de rest van het spel?</strong>",
     "principleItems": [
       "<strong>De bonus beslist de meeste potjes.</strong> Je krijgt 35 punten voor een heel gewone bovenste helft – meer dan voor een Full house.",
@@ -194,7 +185,6 @@
       "<strong>Sta je achter? Neem risico.</strong> Een Kniffel of Grote straat kan het spel nog omdraaien – kleine veilige punten niet.",
       "<strong>Sta je voor? Speel op zeker.</strong> Pak vaste punten en hou Kans tot het eind open."
     ],
-    "mistakesH": "Veelgemaakte fouten",
     "mistakes": [
       "<strong>Kans in de eerste beurt gebruiken</strong> – dan is je vangnet meteen weg.",
       "<strong>Twee 6en bij Zessen invullen</strong> – dat is meteen 6 punten onder schema.",
@@ -206,8 +196,7 @@
     "ctaSheetP": "Het online scoreblok laat zien hoeveel je nog nodig hebt voor de bonus.",
     "ctaSheetBtn": "Scoreblok openen",
     "ctaRulesH": "Lees de regels",
-    "ctaRulesP": "Alle vakjes, punten en varianten op een rij.",
-    "ctaRulesBtn": "Naar de regels"
+    "ctaRulesP": "Alle vakjes, punten en varianten op een rij."
   },
   "quick": {
     "h": "Kniffel in één oogopslag",
@@ -218,12 +207,9 @@
     "strike": "Past er niets, vul dan een 0 in een vrij vakje in.",
     "ctaSheetH": "Geen scoreblok?",
     "ctaSheetP": "Het online scoreblok telt alles voor je op.",
-    "ctaStratH": "Beter spelen",
-    "ctaStratP": "Haal de bonus, laat slim stenen liggen, streep handig door.",
-    "ctaStratBtn": "Naar de strategie"
+    "ctaStratP": "Haal de bonus, laat slim stenen liggen, streep handig door."
   },
   "sheet": {
-    "h1": "Online scoreblok",
     "sub": "Het Kniffel-scoreblok in je browser, voor 1 tot 8 spelers. Totalen en de bonus worden voor je uitgerekend.",
     "running": "Bezig · ronde {round} van 13",
     "round": "Ronde {round} van 13",

@@ -3,15 +3,11 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Dice game rules & how to play",
-    "nSetup": "Setup",
     "nTurn": "Your turn",
     "nUpper": "Upper section",
     "nLower": "Lower section",
     "nScoring": "Scoring",
-    "nVar": "Variants",
-    "nFaq": "FAQ",
     "nPractice": "Practice",
-    "setupH": "Setup",
     "setupLead": "You don’t need much, and a round with friends takes about half an hour.",
     "setup1": "<strong>5 dice</strong> – ideally with a dice cup.",
     "setup2": "<strong>One score sheet per player</strong> with the 13 boxes from this page (any piece of paper will do) and a pen.",
@@ -74,7 +70,6 @@
     "sum4v": "the most wins",
     "endH": "Who wins?",
     "endP": "After 13 rounds everyone has filled every box. The player with the highest grand total wins. A tie? Then share the win – or play a quick decider: one roll each, highest total wins.",
-    "varH": "Variants",
     "varLead": "Kniffel is played slightly differently at every table. Agree before the first roll which of these rules you use:",
     "var1": "<strong>Extra Kniffels:</strong> If you roll another Kniffel after the Kniffel box is already filled with 50, you get 50 bonus points each time.",
     "var2": "<strong>Joker rule:</strong> An extra Kniffel can be used as a joker for Full house, Small or Large straight and scores the full points there – but only if the matching box of the upper section is already filled.",
@@ -83,7 +78,6 @@
     "var5": "<strong>Triple Kniffel:</strong> Each player has three columns; the second counts double, the third triple. 39 rounds – for long evenings.",
     "var6": "<strong>Saved rolls:</strong> Rolls you don’t use can be saved for a later turn (at most 3 in total).",
     "var7": "<strong>Yatzy rules:</strong> The Scandinavian version also has One pair and Two pairs, a Small straight is only 1‑2‑3‑4‑5 (15 points), a Large one only 2‑3‑4‑5‑6 (20), and the upper bonus is 50.",
-    "faqH": "FAQ",
     "faq1q": "Do I have to roll three times?",
     "faq1a": "No. You may stop after the first or second roll and write down your score straight away.",
     "faq2q": "Can I pick up dice I already put aside?",
@@ -127,14 +121,11 @@
   "strategy": {
     "h1": "Kniffel strategy",
     "sub": "Luck decides every roll – but not what you make of it. With these tips you’ll get the bonus more often, pick better boxes and waste fewer points.",
-    "principleNav": "Principle",
     "bonusNav": "Bonus",
     "keepNav": "Keeping dice",
     "boxesNav": "Choosing boxes",
     "strikeNav": "Striking",
     "endNav": "Endgame",
-    "mistakesNav": "Mistakes",
-    "principleH": "The basic principle",
     "principle": "You have 13 turns for 13 boxes. Every roll asks one question: <strong>Where is this roll worth the most – now and for the rest of the game?</strong>",
     "principleItems": [
       "<strong>The bonus decides most games.</strong> You get 35 points for a perfectly ordinary upper section – more than for a Full house.",
@@ -195,7 +186,6 @@
       "<strong>Behind? Take risks.</strong> A Kniffel or a Large straight can turn the game around – small safe points can’t.",
       "<strong>Ahead? Play it safe.</strong> Take fixed points and keep Chance open until the end."
     ],
-    "mistakesH": "Common mistakes",
     "mistakes": [
       "<strong>Using Chance on the first turn</strong> – then your safety net is gone.",
       "<strong>Entering two 6s under Sixes</strong> – that’s already 6 points below par.",
@@ -207,8 +197,7 @@
     "ctaSheetP": "The online score sheet shows how far you are from the bonus.",
     "ctaSheetBtn": "Open the score sheet",
     "ctaRulesH": "Read the rules",
-    "ctaRulesP": "All boxes, points and variants in detail.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "All boxes, points and variants in detail."
   },
   "quick": {
     "h": "Kniffel at a glance",
@@ -219,18 +208,16 @@
     "strike": "If nothing fits, enter a 0 in any free box.",
     "ctaSheetH": "No score sheet?",
     "ctaSheetP": "The online score sheet adds everything up for you.",
-    "ctaStratH": "Play better",
     "ctaStratP": "Get the bonus, keep the right dice, strike wisely.",
-    "ctaStratBtn": "Go to the strategy",
     "tryH": "Still unsure? Try it right now!"
   },
-  "qH": "Does this roll count?",
-  "qLead": "Quick test. Five dice and one box from the lower section.",
-  "qRoll": "Five rolled dice",
-  "qBox": "Box",
-  "qQ": "Does this roll count for this box?",
-  "qNext": "Next roll",
   "quiz": {
+    "h": "Does this roll count?",
+    "lead": "Quick test. Five dice and one box from the lower section.",
+    "roll": "Five rolled dice",
+    "box": "Box",
+    "q": "Does this roll count for this box?",
+    "next": "Next roll",
     "threeOk": "At least three dice show the same number – score the sum of all five.",
     "threeMore": "Four or five of a kind also counts – Three of a kind only requires at least three.",
     "threeNo": "A Three of a kind needs at least three dice with the same number.",
@@ -248,7 +235,6 @@
     "kniffelNo": "A Kniffel needs all five dice showing the same number."
   },
   "sheet": {
-    "h1": "Online score sheet",
     "sub": "The Kniffel score sheet in your browser, for 1 to 8 players. Totals and the bonus are worked out for you.",
     "running": "In progress · round {round} of 13",
     "round": "Round {round} of 13",

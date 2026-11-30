@@ -3,14 +3,10 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Tärningsspel – regler & instruktioner",
-    "nSetup": "Förberedelse",
     "nTurn": "Din tur",
     "nUpper": "Övre delen",
     "nLower": "Nedre delen",
     "nScoring": "Poäng",
-    "nVar": "Varianter",
-    "nFaq": "FAQ",
-    "setupH": "Förberedelse",
     "setupLead": "Det behövs inte mycket, och en omgång med vänner tar ungefär en halvtimme.",
     "setup1": "<strong>5 tärningar</strong> – gärna med en tärningsbägare.",
     "setup2": "<strong>Ett poängblock per spelare</strong> med de 13 rutorna från den här sidan (ett vanligt papper räcker) och en penna.",
@@ -73,7 +69,6 @@
     "sum4v": "flest vinner",
     "endH": "Vem vinner?",
     "endP": "Efter 13 rundor har alla fyllt i varje ruta. Spelaren med högst totalpoäng vinner. Oavgjort? Dela på segern – eller avgör snabbt med ett omkast: ett kast var, högsta summan vinner.",
-    "varH": "Varianter",
     "varLead": "Kniffel spelas lite olika vid varje bord. Kom överens före första kastet om vilka av de här reglerna ni använder:",
     "var1": "<strong>Extra Kniffel:</strong> Kastar du ännu en Kniffel när Kniffel-rutan redan är ifylld med 50 får du 50 bonuspoäng varje gång.",
     "var2": "<strong>Jokerregel:</strong> En extra Kniffel får användas som joker för Kåk, Liten eller Stor stege och ger full poäng där – men bara om motsvarande ruta i övre delen redan är ifylld.",
@@ -82,7 +77,6 @@
     "var5": "<strong>Trippel-Kniffel:</strong> Varje spelare har tre kolumner; den andra räknas dubbelt, den tredje tredubbelt. 39 rundor – för långa kvällar.",
     "var6": "<strong>Sparade kast:</strong> Kast du inte använder får sparas till en senare tur (högst 3 totalt).",
     "var7": "<strong>Yatzy-regler:</strong> Den skandinaviska versionen har även Ett par och Två par, Liten stege är bara 1‑2‑3‑4‑5 (15 poäng), Stor stege bara 2‑3‑4‑5‑6 (20) och bonusen upptill är 50.",
-    "faqH": "FAQ",
     "faq1q": "Måste jag kasta tre gånger?",
     "faq1a": "Nej. Du får stanna efter första eller andra kastet och skriva in poängen direkt.",
     "faq2q": "Får jag ta upp tärningar jag redan lagt undan?",
@@ -126,14 +120,11 @@
   "strategy": {
     "h1": "Kniffel strategi",
     "sub": "Turen avgör varje kast – men inte vad du gör av det. Med de här tipsen tar du bonusen oftare, väljer bättre rutor och tappar färre poäng.",
-    "principleNav": "Grundprincip",
     "bonusNav": "Bonus",
     "keepNav": "Behålla",
     "boxesNav": "Välj ruta",
     "strikeNav": "Stryka",
     "endNav": "Slutspel",
-    "mistakesNav": "Misstag",
-    "principleH": "Grundprincipen",
     "principle": "Du har 13 turer för 13 rutor. Varje kast ställer en fråga: <strong>Var är det här kastet värt mest – nu och för resten av spelet?</strong>",
     "principleItems": [
       "<strong>Bonusen avgör de flesta partier.</strong> Du får 35 poäng för en helt vanlig övre del – mer än för en Kåk.",
@@ -194,7 +185,6 @@
       "<strong>Ligger du efter? Ta risker.</strong> En Kniffel eller Stor stege kan vända matchen – små säkra poäng kan det inte.",
       "<strong>Leder du? Spela säkert.</strong> Ta fasta poäng och håll Chans öppen till slutet."
     ],
-    "mistakesH": "Vanliga misstag",
     "mistakes": [
       "<strong>Att använda Chans på första turen</strong> – då är skyddsnätet borta.",
       "<strong>Att skriva in två 6:or under Sexor</strong> – det är redan 6 poäng under målet.",
@@ -206,8 +196,7 @@
     "ctaSheetP": "Poängblocket online visar hur långt du har kvar till bonusen.",
     "ctaSheetBtn": "Öppna poängblocket",
     "ctaRulesH": "Läs reglerna",
-    "ctaRulesP": "Alla rutor, poäng och varianter i detalj.",
-    "ctaRulesBtn": "Till reglerna"
+    "ctaRulesP": "Alla rutor, poäng och varianter i detalj."
   },
   "quick": {
     "h": "Kniffel i en överblick",
@@ -218,12 +207,9 @@
     "strike": "Passar inget skriver du 0 i en valfri ledig ruta.",
     "ctaSheetH": "Inget block till hands?",
     "ctaSheetP": "Poängblocket online räknar ihop allt åt dig.",
-    "ctaStratH": "Spela bättre",
-    "ctaStratP": "Ta bonusen, behåll rätt tärningar, stryk smart.",
-    "ctaStratBtn": "Till strategin"
+    "ctaStratP": "Ta bonusen, behåll rätt tärningar, stryk smart."
   },
   "sheet": {
-    "h1": "Poängblock online",
     "sub": "Kniffel-poängblocket i webbläsaren, för 1 till 8 spelare. Summor och bonus räknas ut åt dig.",
     "running": "Pågår · runda {round} av 13",
     "round": "Runda {round} av 13",

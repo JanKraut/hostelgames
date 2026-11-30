@@ -3,14 +3,10 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Pravidla a návod kostkové hry",
-    "nSetup": "Příprava",
     "nTurn": "Tvůj tah",
     "nUpper": "Horní část",
     "nLower": "Dolní část",
     "nScoring": "Bodování",
-    "nVar": "Varianty",
-    "nFaq": "FAQ",
-    "setupH": "Příprava",
     "setupLead": "Moc toho nepotřebuješ a jedna hra s přáteli zabere zhruba půl hodiny.",
     "setup1": "<strong>5 kostek</strong> – ideálně s kelímkem.",
     "setup2": "<strong>Jeden blok pro každého hráče</strong> se 13 poli z této stránky (stačí obyčejný papír) a tužka.",
@@ -73,7 +69,6 @@
     "sum4v": "nejvíc vyhrává",
     "endH": "Kdo vyhrává?",
     "endP": "Po 13 kolech má každý vyplněná všechna pole. Vyhrává hráč s nejvyšším celkovým součtem. Remíza? Podělte se o výhru – nebo si dejte rychlý rozhoz: každý hodí jednou, nejvyšší součet vyhrává.",
-    "varH": "Varianty",
     "varLead": "Kniffel se u každého stolu hraje trochu jinak. Před prvním hodem se domluvte, která z těchto pravidel platí:",
     "var1": "<strong>Další Kniffely:</strong> Když hodíš další Kniffel poté, co už máš v poli Kniffel zapsáno 50, dostaneš pokaždé 50 bonusových bodů.",
     "var2": "<strong>Pravidlo žolíka:</strong> Další Kniffel můžeš použít jako žolíka pro Full house, Malou nebo Velkou postupku a získat tam plný počet bodů – ale jen když už máš vyplněné odpovídající pole v horní části.",
@@ -82,7 +77,6 @@
     "var5": "<strong>Trojitý Kniffel:</strong> Každý má tři sloupce; druhý se počítá dvakrát, třetí třikrát. 39 kol – na dlouhé večery.",
     "var6": "<strong>Šetření hodů:</strong> Nevyužité hody si můžeš ušetřit na pozdější tah (dohromady maximálně 3).",
     "var7": "<strong>Pravidla Yatzy:</strong> Skandinávská verze má navíc Jeden pár a Dva páry, Malá postupka je jen 1‑2‑3‑4‑5 (15 bodů), Velká jen 2‑3‑4‑5‑6 (20) a horní bonus je 50.",
-    "faqH": "FAQ",
     "faq1q": "Musím házet třikrát?",
     "faq1a": "Ne. Můžeš skončit už po prvním nebo druhém hodu a rovnou zapsat body.",
     "faq2q": "Smím znovu vzít kostky, které jsem už odložil?",
@@ -126,14 +120,11 @@
   "strategy": {
     "h1": "Kniffel strategie",
     "sub": "Štěstí rozhoduje o každém hodu – ale ne o tom, co z něj uděláš. S těmito tipy získáš bonus častěji, vybereš lepší pole a přijdeš o míň bodů.",
-    "principleNav": "Princip",
     "bonusNav": "Bonus",
     "keepNav": "Odkládání",
     "boxesNav": "Výběr polí",
     "strikeNav": "Škrtání",
     "endNav": "Závěr hry",
-    "mistakesNav": "Chyby",
-    "principleH": "Základní princip",
     "principle": "Máš 13 tahů na 13 polí. Každý hod klade jednu otázku: <strong>Kde má tenhle hod největší cenu – teď i pro zbytek hry?</strong>",
     "principleItems": [
       "<strong>Bonus rozhoduje většinu partií.</strong> Za úplně normální horní část dostaneš 35 bodů – víc než za Full house.",
@@ -194,7 +185,6 @@
       "<strong>Prohráváš? Riskuj.</strong> Kniffel nebo Velká postupka dokážou hru otočit – malé jisté body ne.",
       "<strong>Vedeš? Hraj na jistotu.</strong> Ber pevné body a nech si Šanci otevřenou až do konce."
     ],
-    "mistakesH": "Časté chyby",
     "mistakes": [
       "<strong>Vyčerpat Šanci hned v prvním tahu</strong> – pak už nemáš záchrannou síť.",
       "<strong>Zapsat dvě šestky do Šestek</strong> – to je hned 6 bodů pod plánem.",
@@ -206,8 +196,7 @@
     "ctaSheetP": "Online blok ti ukáže, kolik ti ještě chybí do bonusu.",
     "ctaSheetBtn": "Otevřít online blok",
     "ctaRulesH": "Přečti si pravidla",
-    "ctaRulesP": "Všechna pole, body i varianty přehledně a podrobně.",
-    "ctaRulesBtn": "K pravidlům"
+    "ctaRulesP": "Všechna pole, body i varianty přehledně a podrobně."
   },
   "quick": {
     "h": "Kniffel na jeden pohled",
@@ -218,12 +207,10 @@
     "strike": "Když nic nesedí, zapiš 0 do libovolného volného pole.",
     "ctaSheetH": "Nemáš blok?",
     "ctaSheetP": "Online blok všechno sečte za tebe.",
-    "ctaStratH": "Hraj líp",
     "ctaStratP": "Získej bonus, odkládej správné kostky, škrtej chytře.",
     "ctaStratBtn": "Ke strategii"
   },
   "sheet": {
-    "h1": "Online blok",
     "sub": "Zapisovací blok pro Kniffel v prohlížeči pro 1 až 8 hráčů. Součty i bonus se počítají samy.",
     "running": "Rozehráno · {round}. kolo z 13",
     "round": "{round}. kolo z 13",

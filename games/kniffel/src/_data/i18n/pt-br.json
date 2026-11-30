@@ -3,14 +3,10 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Regras do jogo de dados e como jogar",
-    "nSetup": "Preparação",
     "nTurn": "Sua vez",
     "nUpper": "Parte superior",
     "nLower": "Parte inferior",
     "nScoring": "Pontuação",
-    "nVar": "Variantes",
-    "nFaq": "FAQ",
-    "setupH": "Preparação",
     "setupLead": "Você não precisa de muita coisa, e uma partida com amigos leva cerca de meia hora.",
     "setup1": "<strong>5 dados</strong> – de preferência com um copo de dados.",
     "setup2": "<strong>Uma folha de pontuação por jogador</strong> com as 13 casas desta página (qualquer papel serve) e uma caneta.",
@@ -73,7 +69,6 @@
     "sum4v": "quem tiver mais ganha",
     "endH": "Quem ganha?",
     "endP": "Depois de 13 rodadas, todo mundo preencheu todas as casas. Quem tiver o maior total geral ganha. Empatou? Dividam a vitória – ou façam um desempate rápido: uma jogada cada um, a maior soma vence.",
-    "varH": "Variantes",
     "varLead": "Kniffel é jogado um pouco diferente em cada mesa. Combinem antes da primeira jogada quais destas regras vocês vão usar:",
     "var1": "<strong>Kniffels extras:</strong> Se você tirar outro Kniffel depois que a casa Kniffel já estiver preenchida com 50, ganha 50 pontos de bônus toda vez.",
     "var2": "<strong>Regra do coringa:</strong> Um Kniffel extra pode ser usado como coringa para Full house, Sequência pequena ou Sequência grande e vale a pontuação máxima ali – mas só se a casa correspondente da parte superior já estiver preenchida.",
@@ -82,7 +77,6 @@
     "var5": "<strong>Kniffel triplo:</strong> Cada jogador tem três colunas; a segunda vale o dobro e a terceira o triplo. 39 rodadas – para noites longas.",
     "var6": "<strong>Jogadas guardadas:</strong> As jogadas que você não usar podem ser guardadas para um turno futuro (no máximo 3 no total).",
     "var7": "<strong>Regras de Yatzy:</strong> A versão escandinava tem também Um par e Dois pares, a Sequência pequena é só 1‑2‑3‑4‑5 (15 pontos), a grande só 2‑3‑4‑5‑6 (20) e o bônus superior é de 50.",
-    "faqH": "FAQ",
     "faq1q": "Eu tenho que jogar os dados três vezes?",
     "faq1a": "Não. Você pode parar depois da primeira ou da segunda jogada e anotar os pontos na hora.",
     "faq2q": "Posso pegar de volta dados que já separei?",
@@ -126,14 +120,11 @@
   "strategy": {
     "h1": "Estratégia de Kniffel",
     "sub": "A sorte decide cada jogada – mas não o que você faz com ela. Com essas dicas você consegue o bônus com mais frequência, escolhe casas melhores e desperdiça menos pontos.",
-    "principleNav": "Princípio",
     "bonusNav": "Bônus",
     "keepNav": "Separar dados",
     "boxesNav": "Escolher casas",
     "strikeNav": "Riscar",
     "endNav": "Fim de jogo",
-    "mistakesNav": "Erros",
-    "principleH": "O princípio básico",
     "principle": "Você tem 13 turnos para 13 casas. Cada jogada faz uma pergunta: <strong>Onde essa jogada vale mais – agora e para o resto da partida?</strong>",
     "principleItems": [
       "<strong>O bônus decide a maioria das partidas.</strong> Você ganha 35 pontos por uma parte superior perfeitamente normal – mais do que por um Full house.",
@@ -194,7 +185,6 @@
       "<strong>Está atrás? Arrisque.</strong> Um Kniffel ou uma Sequência grande podem virar o jogo – pontos pequenos e seguros, não.",
       "<strong>Está na frente? Jogue seguro.</strong> Garanta pontos fixos e deixe a Chance livre até o final."
     ],
-    "mistakesH": "Erros comuns",
     "mistakes": [
       "<strong>Usar a Chance no primeiro turno</strong> – aí você perde a rede de segurança.",
       "<strong>Anotar dois 6 em Seis</strong> – já são 6 pontos abaixo da meta.",
@@ -206,8 +196,7 @@
     "ctaSheetP": "A folha de pontuação online mostra quanto falta para o bônus.",
     "ctaSheetBtn": "Abrir folha de pontos",
     "ctaRulesH": "Leia as regras",
-    "ctaRulesP": "Todas as casas, pontos e variantes em detalhes.",
-    "ctaRulesBtn": "Ir para as regras"
+    "ctaRulesP": "Todas as casas, pontos e variantes em detalhes."
   },
   "quick": {
     "h": "Kniffel num piscar de olhos",
@@ -218,12 +207,9 @@
     "strike": "Se nada servir, anote 0 em qualquer casa livre.",
     "ctaSheetH": "Sem folha de pontuação?",
     "ctaSheetP": "A folha de pontuação online soma tudo para você.",
-    "ctaStratH": "Jogue melhor",
-    "ctaStratP": "Conquiste o bônus, separe os dados certos e risque com inteligência.",
-    "ctaStratBtn": "Ir para a estratégia"
+    "ctaStratP": "Conquiste o bônus, separe os dados certos e risque com inteligência."
   },
   "sheet": {
-    "h1": "Folha de pontuação online",
     "sub": "A folha de pontuação de Kniffel no seu navegador, para 1 a 8 jogadores. Ela calcula as somas e o bônus para você.",
     "running": "Em andamento · rodada {round} de 13",
     "round": "Rodada {round} de 13",

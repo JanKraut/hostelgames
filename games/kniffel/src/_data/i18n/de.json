@@ -3,15 +3,11 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Würfelspiel-Regeln & Anleitung",
-    "nSetup": "Aufbau",
     "nTurn": "Dein Zug",
     "nUpper": "Oberer Block",
     "nLower": "Unterer Block",
     "nScoring": "Wertung",
-    "nVar": "Varianten",
-    "nFaq": "FAQ",
     "nPractice": "Üben",
-    "setupH": "Aufbau",
     "setupLead": "Ihr braucht nicht viel, und eine Partie mit Freunden dauert etwa eine halbe Stunde.",
     "setup1": "<strong>5 Würfel</strong> – am besten mit Würfelbecher.",
     "setup2": "<strong>Ein Spielblock pro Person</strong> mit den 13 Feldern von dieser Seite (ein Zettel reicht) und ein Stift.",
@@ -74,7 +70,6 @@
     "sum4v": "die meisten gewinnen",
     "endH": "Wer gewinnt?",
     "endP": "Nach 13 Runden hat jeder alle Felder gefüllt. Wer die höchste Endsumme hat, gewinnt. Gleichstand? Dann teilt ihr euch den Sieg – oder würfelt ein Stechen: jeder einmal, die höchste Summe gewinnt.",
-    "varH": "Varianten",
     "varLead": "Kniffel wird an jedem Tisch ein bisschen anders gespielt. Legt vor dem ersten Wurf fest, welche dieser Regeln gelten:",
     "var1": "<strong>Weitere Kniffel:</strong> Wirfst du noch einen Kniffel, wenn das Kniffel-Feld schon mit 50 belegt ist, bekommst du jedes Mal 50 Bonuspunkte.",
     "var2": "<strong>Joker-Regel:</strong> Ein weiterer Kniffel darf als Joker für Full House, Kleine oder Große Straße eingesetzt werden und zählt dort die vollen Punkte – aber nur, wenn das passende Feld im oberen Block schon belegt ist.",
@@ -83,7 +78,6 @@
     "var5": "<strong>Dreifach-Kniffel:</strong> Jeder hat drei Spalten; die zweite zählt doppelt, die dritte dreifach. 39 Runden – für lange Abende.",
     "var6": "<strong>Würfe sparen:</strong> Nicht genutzte Würfe dürfen für einen späteren Zug aufgehoben werden (höchstens 3 insgesamt).",
     "var7": "<strong>Yatzy-Regeln:</strong> Die skandinavische Fassung kennt zusätzlich Ein Paar und Zwei Paare, die Kleine Straße ist nur 1‑2‑3‑4‑5 (15 Punkte), die Große nur 2‑3‑4‑5‑6 (20), und der Bonus oben beträgt 50.",
-    "faqH": "FAQ",
     "faq1q": "Muss ich dreimal würfeln?",
     "faq1a": "Nein. Du darfst nach dem ersten oder zweiten Wurf aufhören und sofort eintragen.",
     "faq2q": "Darf ich beiseitegelegte Würfel wieder aufnehmen?",
@@ -127,14 +121,11 @@
   "strategy": {
     "h1": "Kniffel-Strategie",
     "sub": "Glück entscheidet jeden Wurf – aber nicht, was du daraus machst. Mit diesen Tipps holst du öfter den Bonus, triffst die besseren Felder und verschenkst weniger Punkte.",
-    "principleNav": "Grundprinzip",
     "bonusNav": "Bonus",
     "keepNav": "Liegen lassen",
     "boxesNav": "Felder wählen",
     "strikeNav": "Streichen",
     "endNav": "Endspiel",
-    "mistakesNav": "Fehler",
-    "principleH": "Das Grundprinzip",
     "principle": "Du hast 13 Züge für 13 Felder. Jeder Wurf ist eine Frage: <strong>Wofür ist dieser Wurf am meisten wert – jetzt und für den Rest der Partie?</strong>",
     "principleItems": [
       "<strong>Der Bonus entscheidet die meisten Partien.</strong> 35 Punkte gibt es für einen ganz normalen oberen Block – mehr als für ein Full House.",
@@ -195,7 +186,6 @@
       "<strong>Liegst du hinten, geh ins Risiko.</strong> Ein Kniffel oder eine Große Straße kann die Partie drehen – sichere kleine Punkte nicht.",
       "<strong>Liegst du vorn, spiel sicher.</strong> Nimm feste Punkte mit und lass die Chance bis zum Schluss offen."
     ],
-    "mistakesH": "Typische Fehler",
     "mistakes": [
       "<strong>Die Chance im ersten Zug verbrauchen</strong> – danach fehlt das Rettungsnetz.",
       "<strong>Bei den Sechsern zwei Sechsen eintragen</strong> – das sind schon 6 Punkte unter dem Soll.",
@@ -207,8 +197,7 @@
     "ctaSheetP": "Der Online-Block zeigt dir, wie viel bis zum Bonus fehlt.",
     "ctaSheetBtn": "Zum Online-Block",
     "ctaRulesH": "Regeln nachlesen",
-    "ctaRulesP": "Alle Felder, Punkte und Varianten noch einmal im Detail.",
-    "ctaRulesBtn": "Zu den Regeln"
+    "ctaRulesP": "Alle Felder, Punkte und Varianten noch einmal im Detail."
   },
   "quick": {
     "h": "Kniffel auf einen Blick",
@@ -219,18 +208,16 @@
     "strike": "Passt nichts, trägst du in ein freies Feld eine 0 ein.",
     "ctaSheetH": "Kein Block zur Hand?",
     "ctaSheetP": "Der Online-Block rechnet alles für dich zusammen.",
-    "ctaStratH": "Besser spielen",
     "ctaStratP": "Bonus holen, richtig liegen lassen, klug streichen.",
-    "ctaStratBtn": "Zur Strategie",
     "tryH": "Noch unsicher? Probiere es direkt aus!"
   },
-  "qH": "Zählt dieser Wurf?",
-  "qLead": "Kurzer Test. Fünf Würfel und ein Feld aus dem unteren Teil.",
-  "qRoll": "Fünf geworfene Würfel",
-  "qBox": "Feld",
-  "qQ": "Zählt der Wurf für dieses Feld?",
-  "qNext": "Nächster Wurf",
   "quiz": {
+    "h": "Zählt dieser Wurf?",
+    "lead": "Kurzer Test. Fünf Würfel und ein Feld aus dem unteren Teil.",
+    "roll": "Fünf geworfene Würfel",
+    "box": "Feld",
+    "q": "Zählt der Wurf für dieses Feld?",
+    "next": "Nächster Wurf",
     "threeOk": "Mindestens drei Würfel zeigen die gleiche Zahl – die Summe aller fünf zählt.",
     "threeMore": "Auch vier oder fünf Gleiche zählen – ein Dreierpasch verlangt nur mindestens drei.",
     "threeNo": "Für einen Dreierpasch brauchst du mindestens drei Würfel mit der gleichen Zahl.",
@@ -248,7 +235,6 @@
     "kniffelNo": "Für einen Kniffel müssen alle fünf Würfel die gleiche Zahl zeigen."
   },
   "sheet": {
-    "h1": "Online-Block",
     "sub": "Der Kniffel-Block im Browser, für 1 bis 8 Spieler. Summen und Bonus rechnet er für dich aus.",
     "running": "Läuft · Runde {round} von 13",
     "round": "Runde {round} von 13",

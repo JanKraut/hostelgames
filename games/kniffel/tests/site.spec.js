@@ -89,7 +89,7 @@ test.describe("practice quiz rules", () => {
       await page.getByRole("button", { name: answer, exact: true }).click();
       await expect(page.locator("#fb .ok"), `${dice.join("-")} for ${box}`).toHaveText(lang.t.quiz.right.trim());
       await expect(page.locator("#score")).toHaveText(`${round} of ${round} correct`);
-      await page.getByRole("button", { name: lang.t.qNext }).click();
+      await page.getByRole("button", { name: lang.t.quiz.next }).click();
     }
 
     for (const box of ["three", "four", "full", "small", "large", "kniffel"]) {
@@ -107,7 +107,7 @@ test.describe("practice quiz rules", () => {
   test("German rules & quickstart headings and localized feedback", async ({ page }) => {
     const de = byCode.de;
     await open(page, de);
-    await expect(page.locator("#practice h2")).toHaveText(de.t.qH);
+    await expect(page.locator("#practice h2")).toHaveText(de.t.quiz.h);
     await expect(page.locator("#score")).toHaveText("0 von 0 richtig");
     await page.locator("#btns .yes").click();
     await expect(page.locator("#fb")).toContainText(/Richtig!|Nicht ganz\./);

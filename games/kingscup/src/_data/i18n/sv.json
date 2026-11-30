@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Drickspel – regler & alla kortbetydelser",
-    "nSetup": "Förberedelse",
     "nTurn": "Din tur",
     "nCards": "Korten",
     "nKings": "Kungarna",
     "nSafe": "Spela säkert",
-    "nVar": "Varianter",
-    "nFaq": "FAQ",
-    "setupH": "Förberedelse",
     "setupLead": "Två minuter, sedan är ni redo att köra.",
     "setup1": "<strong>En vanlig kortlek</strong> med 52 kort, utan jokrar.",
     "setup2": "<strong>En stor tom bägare</strong> mitt på bordet – själva King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Ingen behöver dricka alkohol.</strong> Vatten, läsk och alkoholfri öl räknas precis lika mycket – även i King’s Cup.",
     "safe4": "<strong>Inget äckligt i bägaren.</strong> Häll bara i drycker som passar ihop, och blanda aldrig ner något som de andra inte känner till.",
     "safe5": "<strong>Ha vatten på bordet</strong>, ta pauser och kör aldrig bil efteråt. Har någon fått nog kliver hen av – utan diskussion.",
-    "varH": "Varianter",
     "varLead": "King’s Cup spelas olika vid varje bord. Kom överens före första kortet om vilka av de här reglerna ni använder:",
     "var1": "<strong>Könsneutrala 5 och 6:</strong> 5 blir <em>Tummästare</em> (lägg tummen på bordet när som helst, den sista som härmar tar en klunk), 6 blir <em>Jag har aldrig</em>.",
     "var2": "<strong>4 = Skål:</strong> I stället för att röra golvet höjer alla glaset och dricker tillsammans.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Knekt = Jag har aldrig:</strong> Alla håller upp tre fingrar; den som har gjort det du nämner tar ner ett finger och tar en klunk.",
     "var6": "<strong>Bryt ringen, drick bägaren:</strong> Den som öppnar en lucka måste dricka King’s Cup direkt, även före fjärde kungen.",
     "var7": "<strong>Utan alkohol:</strong> I stället för klunkar samlar spelarna poäng eller gör små utmaningar; fjärde kungen får sjunga en sång eller berätta en pinsam historia.",
-    "faqH": "FAQ",
     "faq1q": "Är King’s Cup samma sak som Ring of Fire och Circle of Death?",
     "faq1a": "Ja. Det är samma spel med olika namn – beroende på land och gäng även bara ”Kings”. Bara reglerna för enskilda kort varierar.",
     "faq2q": "Hur många spelare behövs?",
@@ -135,8 +129,6 @@
     "cardsNav": "Kluriga kort",
     "kingsNav": "Kungarna",
     "paceNav": "Tempo",
-    "mistakesNav": "Misstag",
-    "principleH": "Grundprincipen",
     "principle": "Du kan inte välja vilket kort du får – men du kan välja <strong>hur bra du reagerar</strong>. Snabba reflexer, bra minne för reglerna på bordet och ett vettigt tempo gör skillnaden.",
     "principleItems": [
       "<strong>Kom överens om reglerna före första kortet.</strong> Gå igenom alla tretton kort och era varianter i förväg, så att ingen bråkar mitt i spelet.",
@@ -177,7 +169,6 @@
     ],
     "paceWarn": "<strong>Den som har fått nog är ute – ingen diskussion.</strong> Pressa aldrig någon att dricka och kör aldrig bil efter spelet.",
     "paceWarnLink": "Spela ansvarsfullt",
-    "mistakesH": "Vanliga misstag",
     "mistakes": [
       "<strong>Att börja utan överenskomna regler.</strong> Tio minuters bråk om vad sjuan betyder dödar stämningen.",
       "<strong>Att rycka ett kort i farten.</strong> Ett förhastat drag bryter ringen – och kostar en klunk.",
@@ -186,12 +177,8 @@
       "<strong>Att fylla bägaren till brädden.</strong> Vid den fjärde kungen måste någon dricka den – kanske du.",
       "<strong>Att ta stora klunkar.</strong> Spelet är långt och korten fortsätter komma: små klunkar, inte stora."
     ],
-    "ctaQuickH": "Sitter ni redan vid bordet?",
     "ctaQuickP": "Alla tretton kort och de fyra kungarna på en skärm.",
-    "ctaQuickBtn": "Öppna fusklappen",
-    "ctaRulesH": "Ny i spelet?",
-    "ctaRulesP": "Läs först alla regler, varianter och FAQ.",
-    "ctaRulesBtn": "Till reglerna"
+    "ctaRulesP": "Läs först alla regler, varianter och FAQ."
   },
   "quick": {
     "h": "King’s Cup i en blick",
@@ -218,11 +205,7 @@
       "<strong>Vatten på bordet</strong>, pauser är okej, kör aldrig bil efteråt.",
       "<strong>Fått nog?</strong> Då är du ute – ingen diskussion."
     ],
-    "ctaStratH": "Spela bättre",
     "ctaStratP": "Säkra drag, kluriga kort, kungarna och ditt eget tempo.",
-    "ctaStratBtn": "Till strategin",
-    "ctaRulesH": "Alla regler",
-    "ctaRulesP": "Varje kort i detalj, varianter och FAQ.",
-    "ctaRulesBtn": "Till reglerna"
+    "ctaRulesP": "Varje kort i detalj, varianter och FAQ."
   }
 }

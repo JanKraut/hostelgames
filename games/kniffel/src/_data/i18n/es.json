@@ -3,14 +3,10 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Reglas del juego de dados y cómo jugar",
-    "nSetup": "Preparación",
     "nTurn": "Tu turno",
     "nUpper": "Parte superior",
     "nLower": "Parte inferior",
     "nScoring": "Puntuación",
-    "nVar": "Variantes",
-    "nFaq": "FAQ",
-    "setupH": "Preparación",
     "setupLead": "No hace falta mucho, y una partida con amigos dura alrededor de media hora.",
     "setup1": "<strong>5 dados</strong> – idealmente con un cubilete.",
     "setup2": "<strong>Una hoja de puntuación por jugador</strong> con las 13 casillas de esta página (sirve cualquier papel) y un bolígrafo.",
@@ -73,7 +69,6 @@
     "sum4v": "gana el más alto",
     "endH": "¿Quién gana?",
     "endP": "Tras 13 rondas todos han rellenado todas las casillas. Gana quien tenga el total final más alto. ¿Empate? Compartid la victoria o jugad un desempate rápido: una tirada cada uno y gana la suma más alta.",
-    "varH": "Variantes",
     "varLead": "Kniffel se juega de forma ligeramente distinta en cada mesa. Acordad antes de la primera tirada cuáles de estas reglas usáis:",
     "var1": "<strong>Kniffels extra:</strong> Si sacas otro Kniffel cuando la casilla de Kniffel ya tiene 50 puntos, sumas 50 puntos de bonus cada vez.",
     "var2": "<strong>Regla del comodín:</strong> Un Kniffel extra puede usarse como comodín para Full, Escalera pequeña o Escalera grande y da todos los puntos allí, pero solo si la casilla correspondiente de la parte superior ya está llena.",
@@ -82,7 +77,6 @@
     "var5": "<strong>Kniffel triple:</strong> Cada jugador tiene tres columnas; la segunda cuenta doble y la tercera triple. 39 rondas, ideal para tardes largas.",
     "var6": "<strong>Tiradas guardadas:</strong> Las tiradas que no uses puedes guardarlas para un turno posterior (como máximo 3 en total).",
     "var7": "<strong>Reglas de Yatzy:</strong> La versión escandinava incluye también Pareja y Doble pareja, la Escalera pequeña es solo 1‑2‑3‑4‑5 (15 puntos), la grande solo 2‑3‑4‑5‑6 (20) y el bonus superior es de 50.",
-    "faqH": "FAQ",
     "faq1q": "¿Tengo que tirar tres veces?",
     "faq1a": "No. Puedes plantarte tras la primera o la segunda tirada y anotar tus puntos enseguida.",
     "faq2q": "¿Puedo volver a coger dados que ya había apartado?",
@@ -126,14 +120,11 @@
   "strategy": {
     "h1": "Estrategia de Kniffel",
     "sub": "La suerte decide cada tirada, pero no lo que haces con ella. Con estos consejos conseguirás el bonus más a menudo, elegirás mejores casillas y desperdiciarás menos puntos.",
-    "principleNav": "Principio",
     "bonusNav": "Bonus",
     "keepNav": "Apartar dados",
     "boxesNav": "Elegir casilla",
     "strikeNav": "Tachar",
     "endNav": "Final",
-    "mistakesNav": "Errores",
-    "principleH": "El principio básico",
     "principle": "Tienes 13 turnos para 13 casillas. Cada tirada plantea una pregunta: <strong>¿Dónde vale más esta tirada, ahora y para el resto de la partida?</strong>",
     "principleItems": [
       "<strong>El bonus decide la mayoría de las partidas.</strong> Consigues 35 puntos por una parte superior normal y corriente: más que por un Full.",
@@ -194,7 +185,6 @@
       "<strong>¿Vas perdiendo? Arriesga.</strong> Un Kniffel o una Escalera grande pueden dar la vuelta a la partida; unos pocos puntos seguros, no.",
       "<strong>¿Vas ganando? Juega seguro.</strong> Asegura puntos fijos y deja Suerte libre hasta el final."
     ],
-    "mistakesH": "Errores frecuentes",
     "mistakes": [
       "<strong>Gastar Suerte en el primer turno</strong>: luego te quedas sin red de seguridad.",
       "<strong>Anotar dos 6 en Seises</strong>: ya son 6 puntos por debajo del objetivo.",
@@ -206,8 +196,7 @@
     "ctaSheetP": "La hoja de puntuación online te muestra cuánto te falta para el bonus.",
     "ctaSheetBtn": "Abrir hoja de puntos",
     "ctaRulesH": "Lee las reglas",
-    "ctaRulesP": "Todas las casillas, puntos y variantes en detalle.",
-    "ctaRulesBtn": "Ir a las reglas"
+    "ctaRulesP": "Todas las casillas, puntos y variantes en detalle."
   },
   "quick": {
     "h": "Kniffel de un vistazo",
@@ -218,12 +207,9 @@
     "strike": "Si no encaja nada, anota un 0 en cualquier casilla libre.",
     "ctaSheetH": "¿Sin hoja de puntuación?",
     "ctaSheetP": "La hoja de puntuación online lo suma todo por ti.",
-    "ctaStratH": "Juega mejor",
-    "ctaStratP": "Consigue el bonus, aparta los dados adecuados y tacha con cabeza.",
-    "ctaStratBtn": "Ir a la estrategia"
+    "ctaStratP": "Consigue el bonus, aparta los dados adecuados y tacha con cabeza."
   },
   "sheet": {
-    "h1": "Hoja de puntuación online",
     "sub": "La hoja de puntuación de Kniffel en tu navegador, para 1 a 8 jugadores. Calcula los totales y el bonus por ti.",
     "running": "En curso · ronda {round} de 13",
     "round": "Ronda {round} de 13",

@@ -3,14 +3,10 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Drukspil – regler & alle kortbetydninger",
-    "nSetup": "Opstilling",
     "nTurn": "Din tur",
     "nCards": "Kortene",
     "nKings": "Kongerne",
     "nSafe": "Spil sikkert",
-    "nVar": "Varianter",
-    "nFaq": "FAQ",
-    "setupH": "Opstilling",
     "setupLead": "To minutter, så er I klar til at gå i gang.",
     "setup1": "<strong>Et almindeligt kortspil</strong> med 52 kort, uden jokere.",
     "setup2": "<strong>Et stort tomt bæger</strong> midt på bordet – selve King’s Cup.",
@@ -76,7 +72,6 @@
     "safe3": "<strong>Ingen skal drikke alkohol.</strong> Vand, sodavand og alkoholfri øl tæller lige så meget – også i King’s Cup.",
     "safe4": "<strong>Intet ulækkert i bægeret.</strong> Hæld kun drikkevarer i, der passer sammen, og bland aldrig noget i, som de andre ikke kender til.",
     "safe5": "<strong>Sæt vand på bordet</strong>, hold pauser, og kør aldrig bil efter spillet. Har nogen fået nok, er de ude – uden diskussion.",
-    "varH": "Varianter",
     "varLead": "King’s Cup spilles forskelligt ved hvert bord. Aftal før første kort, hvilke af disse regler I bruger:",
     "var1": "<strong>Kønsneutrale 5 og 6:</strong> 5 bliver til <em>Tommelmester</em> (læg når som helst din tommelfinger på bordet, den sidste, der gør det samme, tager en slurk), 6 bliver til <em>Jeg har aldrig</em>.",
     "var2": "<strong>4 = Skål:</strong> I stedet for at røre gulvet løfter alle glasset og drikker sammen.",
@@ -85,7 +80,6 @@
     "var5": "<strong>Knægt = Jeg har aldrig:</strong> Alle holder tre fingre oppe; den, der har prøvet det, du nævner, tager én finger ned og tager en slurk.",
     "var6": "<strong>Bryd ringen, drik bægeret:</strong> Den, der åbner et hul, skal drikke King’s Cup med det samme, også før den fjerde konge.",
     "var7": "<strong>Uden alkohol:</strong> I stedet for slurke samler spillerne point eller laver små udfordringer; den fjerde konge skal synge en sang eller fortælle en pinlig historie.",
-    "faqH": "FAQ",
     "faq1q": "Er King’s Cup det samme som Ring of Fire og Circle of Death?",
     "faq1a": "Ja. Det er det samme spil med forskellige navne – afhængigt af land og gruppe også blot “Kings”. Kun reglerne for de enkelte kort varierer.",
     "faq2q": "Hvor mange spillere skal man være?",
@@ -135,8 +129,6 @@
     "cardsNav": "Drilske kort",
     "kingsNav": "Kongerne",
     "paceNav": "Tempo",
-    "mistakesNav": "Fejl",
-    "principleH": "Grundprincippet",
     "principle": "Du kan ikke vælge, hvilket kort du får – men du kan vælge, <strong>hvor godt du reagerer</strong>. Hurtige reflekser, god hukommelse for reglerne på bordet og et fornuftigt tempo gør forskellen.",
     "principleItems": [
       "<strong>Aftal reglerne før første kort.</strong> Gå alle tretten kort og jeres varianter igennem på forhånd, så ingen diskuterer midt i spillet.",
@@ -177,7 +169,6 @@
     ],
     "paceWarn": "<strong>Har nogen fået nok, er de ude – ingen diskussion.</strong> Pres aldrig nogen til at drikke, og kør aldrig bil efter spillet.",
     "paceWarnLink": "Spil ansvarligt",
-    "mistakesH": "Typiske fejl",
     "mistakes": [
       "<strong>At starte uden aftalte regler.</strong> Ti minutters diskussion om, hvad 7’eren betyder, dræber stemningen.",
       "<strong>At snuppe et kort i hast.</strong> Et forhastet træk bryder ringen – og koster en slurk.",
@@ -186,12 +177,8 @@
       "<strong>At fylde bægeret til randen.</strong> Ved den fjerde konge skal nogen drikke det – måske dig.",
       "<strong>At tage store tåre.</strong> Spillet er langt, og kortene bliver ved: slurke, ikke tåre."
     ],
-    "ctaQuickH": "Sidder I allerede ved bordet?",
     "ctaQuickP": "Alle tretten kort og de fire konger på én skærm.",
-    "ctaQuickBtn": "Åbn snydearket",
-    "ctaRulesH": "Ny i spillet?",
-    "ctaRulesP": "Læs først alle regler, varianter og FAQ.",
-    "ctaRulesBtn": "Til reglerne"
+    "ctaRulesP": "Læs først alle regler, varianter og FAQ."
   },
   "quick": {
     "h": "King’s Cup på et øjeblik",
@@ -218,11 +205,7 @@
       "<strong>Vand på bordet</strong>, pauser er tilladt, kør aldrig bil bagefter.",
       "<strong>Fået nok?</strong> Så er du ude – ingen diskussion."
     ],
-    "ctaStratH": "Spil bedre",
     "ctaStratP": "Sikre træk, drilske kort, kongerne og dit eget tempo.",
-    "ctaStratBtn": "Til strategien",
-    "ctaRulesH": "Alle regler",
-    "ctaRulesP": "Hvert kort i detaljer, varianter og FAQ.",
-    "ctaRulesBtn": "Til reglerne"
+    "ctaRulesP": "Hvert kort i detaljer, varianter og FAQ."
   }
 }

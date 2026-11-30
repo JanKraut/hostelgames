@@ -3,7 +3,7 @@
 Monorepo für Spiel-Webseiten (Eleventy 3, Nunjucks, npm-Workspaces, Node 22).
 Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.md`.
 
-- `packages/core/` Gemeinsames (`@hostelgames/core`): Design (`core.css`), Layout (`layout: game`),
+- `packages/core/` Gemeinsames (`@hostelgames/core`): Design (`assets/css/`, je Bereich eine Datei, wird zu `core.css`), Layout (`layout: game`),
   Konfiguration (`eleventy.config.js`, `playwright.config.js`), `site`/`languages`/Sitemap,
   Hero, Steckbrief, Karten (`card.njk`), Würfel (`dice.njk`), Bausteine (`blocks.njk`), Quiz
   (`quiz.njk`), 404-Seite, Teilen-Box, Sprachmenü, Footer, Tracking, `check-i18n` und `siteTests`.
@@ -18,6 +18,9 @@ Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.m
 - Ordner = Domain ohne Endung (`shitheadgame.de` → `shitheadgame`, ohne Domain: `slug`).
 
 Vor jedem Commit: `npm run check`, `npm run build:<slug>`, Tests des Spiels.
+
+Lesesperre (`.claude/settings.json`): `package-lock.json`, `_site/`, Bilder (`*.png`, `*.ico`) und die
+erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-logo.py`).
 
 ## Feste Regeln
 - **Bei Arbeit an einem Spiel nur Dateien in `games/<slug>/` ändern.** Fehlt etwas im Core, Jan fragen.
@@ -38,4 +41,6 @@ Vor jedem Commit: `npm run check`, `npm run build:<slug>`, Tests des Spiels.
 - Einheitliches Key-Schema in jedem Spiel: oben `h1`, `sub`, `goal`, `seo`, `info`;
   alle Texte der Regelseite unter `rules` (Navigation `nSetup`, `nPlay` … `nVar`, `nFaq`,
   Abschnitte `setupH`, `setupLead` …, Listen `var1…`, `faq1q/faq1a`; im Template
-  `r = t.rules`); weitere Seiten unter `strategy`, `quick`, `sheet`; Quiz `q…`/`quiz`, 404 `nf…`.
+  `r = t.rules`); weitere Seiten unter `strategy`, `quick`, `sheet`; Quiz alles unter `quiz` (`h`, `lead`, `q`, `next` …), 404 `nf…`.
+- Standardtexte (Überschriften wie Aufbau, Varianten, FAQ, Fehler, Weiter-Kästen usw.) kommen aus
+  `packages/core/i18n/standard/`. Im Spiel nur eintragen, wenn es etwas anderes sagt.

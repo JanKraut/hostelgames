@@ -6,14 +6,11 @@
     "h1": "Gra karciana Shithead",
     "h1sub": "Zasady i instrukcja",
     "bnFree": "Możesz to zrobić także dobrowolnie, nawet jeśli masz pasującą kartę.",
-    "nVar": "Warianty",
     "varH": "Liczba graczy i warianty",
     "varLead": "Shithead jest niezwykle elastyczny i dopasowuje się do każdej wielkości grupy:",
     "var1": "<strong>4 graczy:</strong> to optymalna liczba graczy dla najlepszej dynamiki, strategii i odpowiedniej dawki szczęścia.",
     "var2": "<strong>6 graczy:</strong> gra się tylko dwiema zakrytymi/odkrytymi kartami zamiast trzech, żeby talia wystarczyła.",
     "var3": "<strong>7+ graczy:</strong> czas na drugą talię! Zasady zostają te same, a zasada „four of a kind” obowiązuje też dla obu talii.",
-    "nFaq": "FAQ",
-    "faqH": "FAQ",
     "faq1q": "Czy mogę zagrać kilka kart naraz?",
     "faq1a": "Tak! Jeśli masz dwie, trzy albo nawet cztery karty tej samej wartości (np. trzy damy), możesz zagrać je wszystkie w jednym ruchu. To świetny sposób, żeby dokończyć Four of a Kind Burn.",
     "faq2q": "Co się dzieje, gdy biorę stos?",
@@ -30,15 +27,12 @@
     "faq7a": "Większość partii trwa około 10–15 minut. Nowi gracze zwykle rozumieją przebieg gry już po jednej rundzie.",
     "faq8q": "Pod jakimi innymi nazwami znana jest ta gra?",
     "faq8a": "Shithead ma wiele nazw. Najczęściej spotkasz <strong>Palace</strong>, <strong>Karma</strong> i <strong>Shed</strong>, rzadziej <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> albo <strong>Zweeds pesten</strong>. Zasada gry jest wszędzie taka sama, różnią się tylko zasady domowe – zobacz <a href=\"#variants\">Warianty</a>.",
-    "nSetup": "Przygotowanie",
     "nSwap": "Wymiana",
     "nPlay": "Gra",
     "nSpecial": "Karty specjalne",
     "nEnd": "Później",
     "nPractice": "Ćwiczenie",
-    "setupH": "Przygotowanie",
     "setupLead": "Gra się standardową talią 52 kart, bez jokerów. Gry łatwo się nauczyć, ale połączenie szczęścia i taktyki daje jej zaskakującą głębię.",
-    "dealH": "Rozdawanie",
     "dealP": "Każdy dostaje 9 kart w trzech warstwach.",
     "setupAlt": "Przed każdym graczem leżą trzy kupki, każda z jedną kartą zakrytą i jedną odkrytą, do tego trzy karty w ręce.",
     "lgDown": "<b>3 zakryte</b>na stole",
@@ -110,14 +104,14 @@
     "stH": "Strategie",
     "chH": "Ściąga"
   },
-  "qH": "Czy mogę to położyć?",
-  "qLead": "Krótki test. Na wierzchu leży karta, ty masz jedną w ręce.",
-  "qTop": "na wierzchu",
-  "qMine": "twoja karta",
-  "qQ": "Możesz ją położyć?",
-  "qNext": "Następna karta",
   "foot": "Dobrej zabawy przy stole. I pamiętaj: jesteś Shitheadem tylko wtedy, gdy nie umiesz się z tego śmiać.",
   "quiz": {
+    "h": "Czy mogę to położyć?",
+    "lead": "Krótki test. Na wierzchu leży karta, ty masz jedną w ręce.",
+    "top": "na wierzchu",
+    "mine": "twoja karta",
+    "q": "Możesz ją położyć?",
+    "next": "Następna karta",
     "always2": "2 można zagrać zawsze – resetuje stos.",
     "always3": "3 można zagrać zawsze – jest niewidzialna.",
     "always10": "10 można zagrać zawsze – pali stos.",
@@ -227,7 +221,6 @@
   "strategy": {
     "h1": "Don’t be the Shithead",
     "sub": "Najlepszy poradnik strategiczny do Shitheada. Gry łatwo się nauczyć, ale połączenie szczęścia i strategii daje jej zaskakującą głębię.",
-    "principleH": "Podstawowa zasada",
     "principle": "W Shitheadzie nie chodzi o wygraną. Chodzi o to, żeby <strong>nie przegrać</strong>. Graj taktycznie dla siebie, bo na koniec chcesz tylko jednego: nie być Shitheadem.",
     "principleNav": "Podstawowa zasada",
     "swapH": "Przed grą: wymiana",
@@ -326,8 +319,6 @@
         "p": "Cztery takie same karty z rzędu palą stos. Jeśli liczyłeś karty albo wiesz, że wszystkie cztery są w twojej ręce, nie zagrywaj wszystkich, tylko spróbuj raczej spalić stos ostatnią kartą – tak celowo dokończysz Four of a Kind Burn."
       }
     ],
-    "mistakesH": "Częste błędy",
-    "mistakesNav": "Błędy",
     "mistakes": [
       "<strong>Ignorowanie odkrytych kart przeciwników.</strong> Jeśli wszyscy mają odkryte tylko niskie karty, trzymaj stos wysoko i zmuszaj ich do brania. Szczególnie siódemką możesz tu grać taktycznie. Jeśli przeciwnik ma na przykład odkrytego króla, wiesz, że twój Four of a Kind Burn z królami teraz się nie uda.",
       "<strong>Brak liczenia.</strong> Gdy wszystkie cztery dwójki zostały zagrane, nikt nie może już resetować, a to zmienia całą grę. Zapamiętuj też, jakie karty przeciwnicy biorą ze stosu. Zwłaszcza karty specjalne!",
@@ -340,8 +331,7 @@
     "ctaPlayP": "Rozpocznij grę i wypróbuj te strategie.",
     "ctaPlayBtn": "Graj z botami",
     "ctaRulesH": "Nowy w grze?",
-    "ctaRulesP": "Najpierw przeczytaj zasady.",
-    "ctaRulesBtn": "Do zasad"
+    "ctaRulesP": "Najpierw przeczytaj zasady."
   },
   "seo": {
     "rulesT": "Zasady Shithead – gra karciana prosto wyjaśniona",

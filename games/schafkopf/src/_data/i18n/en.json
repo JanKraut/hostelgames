@@ -30,15 +30,11 @@
     "rU": "J",
     "rK": "K",
     "rA": "A",
-    "nSetup": "Setup",
     "nTrumps": "Trumps",
     "nPoints": "Card points",
     "nGames": "Games",
     "nPlay": "Playing",
     "nScore": "Scoring",
-    "nVar": "Variants",
-    "nFaq": "FAQ",
-    "setupH": "Setup",
     "setupLead": "Schafkopf is played by <strong>exactly four players</strong> with 32 cards: 7, 8, 9, 10, Unter, Ober, King and Ace (called the <strong>Sau</strong>) in four suits. The Bavarian pack has its own suits – with a French pack you simply translate:",
     "sEichel": "Eichel",
     "sEichelF": "acorns = clubs",
@@ -49,7 +45,6 @@
     "sSchellen": "Schellen",
     "sSchellenF": "bells = diamonds",
     "setupP": "With a French pack the <strong>queen is the Ober</strong> and the <strong>jack is the Unter</strong>. That's how the cards on this page are drawn: Q = Ober, J = Unter, A = Sau.",
-    "dealH": "Dealing",
     "dealP": "The dealer shuffles, lets the player on their right cut and deals clockwise, <strong>twice four cards</strong> to everyone, so each player holds 8 cards. The player to the dealer's left is called <strong>Vorhand</strong>: they announce first and lead the first trick. After every game the deal moves one seat to the left.",
     "trH": "Trumps",
     "trLead": "In the standard game, the <strong>Sauspiel</strong>, there are 14 trumps. Every trump beats every card of the other suits.",
@@ -119,7 +114,6 @@
     "scP": "Laufende always add to the game value, no matter which side held them – even if the losers had them, they just make the game more expensive. Example: a Sauspiel won with Schneider and three Laufende is worth 1 + 1 + 3 = 5 points.",
     "payH": "Who gets what",
     "payP": "In a Sauspiel each winner gets the value from one of the losers: two players +5, two players −5. In a Wenz or Solo the single player gets the value from each of the three others – or pays each of them if they lose. In a pub this is often 10 cents for a Sauspiel and 50 cents for a Solo.",
-    "varH": "Variants",
     "varLead": "Schafkopf has official tournament rules, but almost every pub has its own extras. Agree on them before the first deal. The most common:",
     "var1": "<strong>Ramsch:</strong> if nobody plays, everyone plays for themselves with the Sauspiel trumps. Whoever takes the most card points loses. Whoever takes every trick (<em>Durchmarsch</em>) wins.",
     "var2": "<strong>Kontra and Re:</strong> before the first card, an opponent may say “Kontra” and double the game. The player can answer with “Re” and double it again.",
@@ -130,7 +124,6 @@
     "var7": "<strong>Bettel:</strong> the player wants to take no trick at all. There are no trumps, and each suit runs ace, king, Ober, Unter, 10, 9, 8, 7 (the 10 drops below the Unter).",
     "var8": "<strong>Short pack:</strong> without the 7s and 8s, 24 cards, six per player. Faster and full of trumps.",
     "var9": "<strong>Five at the table:</strong> the dealer sits out each game and the seat moves on – so five can play one evening together.",
-    "faqH": "FAQ",
     "faq1q": "What is a Sau?",
     "faq1a": "The ace. The name comes from old Bavarian cards that showed a sow on the ace. The Gras-Sau is the ace of leaves (spades).",
     "faq2q": "Is the Eichel-Ober an Eichel (acorn)?",
@@ -147,8 +140,7 @@
     "faq7a": "Yes. Use a 32-card Skat pack: clubs for Eichel, spades for Gras, hearts for Herz and diamonds for Schellen, the queens as Ober and the jacks as Unter – see <a href=\"#setup\">Setup</a>.",
     "faq8q": "Can three people play?",
     "faq8a": "Real Schafkopf needs four. With three, try <strong>Skat</strong>, a close cousin with the same 32 cards. With five, the <a href=\"#variants\">dealer sits out</a>.",
-    "sheetCta": "Keep score with the free online score sheet: enter each game and it works out the value and who pays whom.",
-    "sheetCtaBtn": "Open the score sheet"
+    "sheetCta": "Keep score with the free online score sheet: enter each game and it works out the value and who pays whom."
   },
   "strategy": {
     "h1": "Schafkopf Strategy",
@@ -161,7 +153,6 @@
     "defNav": "Defending",
     "ptsNav": "Smearing & counting",
     "soloNav": "Wenz & Solo",
-    "mistakesNav": "Mistakes",
     "principleH": "The basic idea",
     "principle": "In Schafkopf you win with <strong>card points</strong>, not with the most tricks. The Ober and Unter are worth very little, but they decide who takes the aces and 10s.",
     "principleItems": [
@@ -220,7 +211,6 @@
     "solo3p": "Pull trumps right away until the defenders have none left. After that your aces are safe. A Solo with all the Ober is often decided after three tricks.",
     "solo4h": "Against a Solo",
     "solo4p": "Never lead trumps. Lead suits so the player uses up trumps to win tricks, and smear points to each other.",
-    "mistakesH": "Common mistakes",
     "mistakes": [
       "<strong>Playing with too few trumps.</strong> Three small hearts are not enough for a Sauspiel – your partner can't save everything.",
       "<strong>Calling a long suit.</strong> You never get free of it and have to follow every time while the defenders trump.",
@@ -232,9 +222,7 @@
     "ctaQuickH": "Already at the table?",
     "ctaQuickP": "Trumps, card points, games and tariff on one screen.",
     "ctaQuickBtn": "Go to the quick start",
-    "ctaRulesH": "New to the game?",
-    "ctaRulesP": "Read all the rules, the example trick and the variants first.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "Read all the rules, the example trick and the variants first."
   },
   "quick": {
     "h": "Schafkopf at a glance",
@@ -251,15 +239,11 @@
     "scSchneider": "<strong>Schneider:</strong> the losers have fewer than 31 points",
     "scSchwarz": "<strong>Schwarz:</strong> the losers take no trick",
     "scLauf": "<strong>Laufende:</strong> each top trump in a row, from 3 (Wenz from 2)",
-    "ctaStratH": "Play better",
     "ctaStratP": "Judge your hand, call the right ace, smear points and count.",
-    "ctaStratBtn": "Go to the strategy",
     "ctaRulesH": "All the rules",
-    "ctaRulesP": "All the details, example trick, variants and FAQ.",
-    "ctaRulesBtn": "Go to the rules"
+    "ctaRulesP": "All the details, example trick, variants and FAQ."
   },
   "sheet": {
-    "h1": "Online score sheet",
     "sub": "The Schafkopf score sheet for your table, for four players. Enter each game – the game value and who pays whom are worked out for you.",
     "optSau": "Sauspiel (value)",
     "optSolo": "Wenz and Solo (value)",

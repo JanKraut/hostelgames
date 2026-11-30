@@ -3,14 +3,10 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Zasady i instrukcja gry w kości",
-    "nSetup": "Przygotowanie",
     "nTurn": "Twój ruch",
     "nUpper": "Górna część",
     "nLower": "Dolna część",
     "nScoring": "Punktacja",
-    "nVar": "Warianty",
-    "nFaq": "FAQ",
-    "setupH": "Przygotowanie",
     "setupLead": "Nie potrzeba wiele, a partia ze znajomymi trwa około pół godziny.",
     "setup1": "<strong>5 kostek</strong> – najlepiej z kubkiem do kości.",
     "setup2": "<strong>Jeden arkusz na osobę</strong> z 13 polami z tej strony (wystarczy zwykła kartka) i długopis.",
@@ -73,7 +69,6 @@
     "sum4v": "najwięcej wygrywa",
     "endH": "Kto wygrywa?",
     "endP": "Po 13 rundach każdy ma wypełnione wszystkie pola. Wygrywa osoba z najwyższą sumą końcową. Remis? Podzielcie się wygraną – albo zróbcie szybką dogrywkę: po jednym rzucie, najwyższa suma wygrywa.",
-    "varH": "Warianty",
     "varLead": "Przy każdym stole w Kniffela gra się nieco inaczej. Ustalcie przed pierwszym rzutem, które z tych zasad obowiązują:",
     "var1": "<strong>Dodatkowe Kniffele:</strong> Jeśli wyrzucisz kolejnego Kniffela, gdy w polu Kniffel masz już 50, za każdym razem dostajesz 50 punktów bonusu.",
     "var2": "<strong>Zasada jokera:</strong> Kolejny Kniffel może posłużyć jako joker w polach Full, Mały lub Duży strit i daje tam pełną pulę – ale tylko wtedy, gdy pasujące pole w górnej części jest już zajęte.",
@@ -82,7 +77,6 @@
     "var5": "<strong>Potrójny Kniffel:</strong> Każdy ma trzy kolumny; druga liczy się podwójnie, trzecia potrójnie. 39 rund – na długie wieczory.",
     "var6": "<strong>Oszczędzanie rzutów:</strong> Niewykorzystane rzuty możesz zachować na późniejszą turę (maksymalnie 3 łącznie).",
     "var7": "<strong>Zasady Yatzy:</strong> Skandynawska odmiana ma dodatkowo Parę i Dwie pary, Mały strit to tylko 1‑2‑3‑4‑5 (15 punktów), Duży tylko 2‑3‑4‑5‑6 (20), a górny bonus wynosi 50.",
-    "faqH": "FAQ",
     "faq1q": "Czy muszę rzucać trzy razy?",
     "faq1a": "Nie. Możesz skończyć już po pierwszym albo drugim rzucie i od razu wpisać wynik.",
     "faq2q": "Czy mogę podnieść wcześniej odłożone kostki?",
@@ -126,14 +120,11 @@
   "strategy": {
     "h1": "Strategia Kniffel",
     "sub": "Szczęście decyduje o każdym rzucie – ale nie o tym, co z nim zrobisz. Z tymi wskazówkami częściej zdobędziesz bonus, wybierzesz lepsze pola i stracisz mniej punktów.",
-    "principleNav": "Zasada",
     "bonusNav": "Bonus",
     "keepNav": "Odkładanie",
     "boxesNav": "Wybór pól",
     "strikeNav": "Skreślanie",
     "endNav": "Końcówka",
-    "mistakesNav": "Błędy",
-    "principleH": "Podstawowa zasada",
     "principle": "Masz 13 tur na 13 pól. Każdy rzut stawia jedno pytanie: <strong>Gdzie ten rzut jest najwięcej wart – teraz i dla reszty partii?</strong>",
     "principleItems": [
       "<strong>Bonus rozstrzyga większość gier.</strong> Dostajesz 35 punktów za zupełnie zwykłą górną część – więcej niż za Fulla.",
@@ -194,7 +185,6 @@
       "<strong>Przegrywasz? Ryzykuj.</strong> Kniffel albo Duży strit potrafią odwrócić partię – małe pewne punkty nie.",
       "<strong>Prowadzisz? Graj bezpiecznie.</strong> Bierz stałe punkty i trzymaj Szansę otwartą do samego końca."
     ],
-    "mistakesH": "Częste błędy",
     "mistakes": [
       "<strong>Zużycie Szansy w pierwszej turze</strong> – wtedy tracisz koło ratunkowe.",
       "<strong>Wpisanie dwóch szóstek w Szóstki</strong> – to od razu 6 punktów poniżej planu.",
@@ -206,8 +196,7 @@
     "ctaSheetP": "Arkusz online pokazuje, ile jeszcze brakuje ci do bonusu.",
     "ctaSheetBtn": "Otwórz arkusz online",
     "ctaRulesH": "Przeczytaj zasady",
-    "ctaRulesP": "Wszystkie pola, punkty i warianty dokładnie wyjaśnione.",
-    "ctaRulesBtn": "Do zasad"
+    "ctaRulesP": "Wszystkie pola, punkty i warianty dokładnie wyjaśnione."
   },
   "quick": {
     "h": "Kniffel w pigułce",
@@ -218,12 +207,9 @@
     "strike": "Jeśli nic nie pasuje, wpisz 0 w dowolne wolne pole.",
     "ctaSheetH": "Nie masz arkusza?",
     "ctaSheetP": "Arkusz online wszystko policzy za ciebie.",
-    "ctaStratH": "Graj lepiej",
-    "ctaStratP": "Zdobywaj bonus, mądrze odkładaj kostki i sprytnie skreślaj.",
-    "ctaStratBtn": "Do strategii"
+    "ctaStratP": "Zdobywaj bonus, mądrze odkładaj kostki i sprytnie skreślaj."
   },
   "sheet": {
-    "h1": "Arkusz online",
     "sub": "Arkusz do Kniffela w przeglądarce dla 1 do 8 graczy. Sumy i bonus liczą się automatycznie.",
     "running": "W toku · runda {round} z 13",
     "round": "Runda {round} z 13",
