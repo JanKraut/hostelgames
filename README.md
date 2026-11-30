@@ -55,6 +55,7 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 | [Bridge](games/bridge/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/bridge/) |
 | [Cabo](games/cabo/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cabogame/) (Domain cabogame.de noch nicht aktiv) |
 | [Cambio](games/cambio/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cambiogame/) (Domain cambiogame.de noch nicht aktiv) |
+| [Doppelkopf](games/doppelkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/doppelkopf/) |
 | [Jule](games/jule/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/jule/) |
 | [King’s Cup](games/kingscup/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/kingscup/) |
 | [Kniffel](games/kniffel/) | Live | https://hostelgames.com/kniffel/ |

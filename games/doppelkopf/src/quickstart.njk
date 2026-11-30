@@ -1,0 +1,93 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}quickstart/"
+layout: game
+subpath: "quickstart/"
+share: true
+eleventyComputed:
+  pageTitle: "{{ lang.t.seo.quickT }}"
+  pageDescription: "{{ lang.t.seo.quickD }}"
+---
+{#- Quickstart: kompakter Spickzettel für Doppelkopf – Ziel, die 13 Trümpfe (je doppelt), Augen,
+    Parteien und Ansagen, Wertung mit Sonderpunkten. Texte unter `quick`, Überschriften teils aus
+    `rules`. Karten mit den internationalen Buchstaben (Q = Dame, J = Bube). -#}
+{%- from "blocks.njk" import nextSteps -%}
+{%- set t = lang.t -%}
+{%- set k = t.quick -%}
+{%- set r = t.rules -%}
+{%- macro chcard(rank, suit) -%}
+<span class="ch-card{% if suit == '♥' or suit == '♦' %} r{% endif %}">{{ rank }}<small>{{ suit }}</small></span>
+{%- endmacro -%}
+{% include "hero.njk" %}
+
+<main class="wrap quick">
+  <section id="cheat-sheet">
+    <div class="cheat">
+      <h2>{{ k.h }}</h2>
+
+      <div class="ch-block ch-rule">
+        <div class="ch-icon" aria-hidden="true">121</div>
+        <div><h3>{{ k.ruleH }}</h3><p>{{ k.rule | safe }}</p></div>
+      </div>
+
+      <div class="ch-block">
+        <h3>{{ k.trH }}</h3>
+        {#- Die 13 verschiedenen Trümpfe von hoch nach niedrig, in vier Reihen. -#}
+        <ul class="ch-trumps" role="list" aria-label="{{ r.trAlt }}">
+          <li><b>{{ r.trDulle }}</b><span class="ch-run" aria-hidden="true">{{ chcard("10", "♥") }}</span></li>
+          <li><b>{{ r.trQueens }}</b><span class="ch-run" aria-hidden="true">{% for s in ["♣", "♠", "♥", "♦"] %}{{ chcard("Q", s) }}{% endfor %}</span></li>
+          <li><b>{{ r.trJacks }}</b><span class="ch-run" aria-hidden="true">{% for s in ["♣", "♠", "♥", "♦"] %}{{ chcard("J", s) }}{% endfor %}</span></li>
+          <li><b>{{ r.trDiamonds }}</b><span class="ch-run" aria-hidden="true">{% for rank in ["A", "10", "K", "9"] %}{{ chcard(rank, "♦") }}{% endfor %}</span></li>
+        </ul>
+        <p class="ch-note">{{ k.trSuit | safe }}</p>
+      </div>
+
+      <div class="ch-block">
+        <h3>{{ k.ptH }}</h3>
+        <ul class="ch-vals" role="list">
+          <li class="best">{{ chcard("A", "♣") }}<b>11</b></li>
+          <li class="best">{{ chcard("10", "♠") }}<b>10</b></li>
+          <li>{{ chcard("K", "♥") }}<b>4</b></li>
+          <li>{{ chcard("Q", "♦") }}<b>3</b></li>
+          <li>{{ chcard("J", "♣") }}<b>2</b></li>
+          <li>{{ chcard("9", "♠") }}<b>0</b></li>
+        </ul>
+      </div>
+
+      <div class="ch-block">
+        <h3>{{ k.anH }}</h3>
+        <ul class="ch-rows" role="list">
+          <li><span class="ch-badge" aria-hidden="true">11</span><span>{{ k.an1 | safe }}</span></li>
+          <li><span class="ch-badge" aria-hidden="true">10</span><span>{{ k.an2 | safe }}</span></li>
+          <li><span class="ch-badge" aria-hidden="true">9</span><span>{{ k.an3 | safe }}</span></li>
+          <li><span class="ch-badge" aria-hidden="true">8</span><span>{{ k.an4 | safe }}</span></li>
+          <li><span class="ch-badge" aria-hidden="true">7</span><span>{{ k.an5 | safe }}</span></li>
+        </ul>
+        <p class="ch-note">{{ k.anNote | safe }}</p>
+      </div>
+
+      <div class="ch-block">
+        <h3>{{ k.scH }}</h3>
+        <ul class="ch-rows" role="list">
+          <li><span class="ch-badge" aria-hidden="true">1</span><span>{{ k.scWon | safe }}</span></li>
+          <li><span class="ch-badge" aria-hidden="true">+1</span><span>{{ k.scLevels | safe }}</span></li>
+          <li><span class="ch-badge" aria-hidden="true">+2</span><span>{{ k.scAnn | safe }}</span></li>
+          <li><span class="ch-badge" aria-hidden="true">+1</span><span>{{ k.scExtra | safe }}</span></li>
+          <li><span class="ch-badge" aria-hidden="true">×3</span><span>{{ k.scSolo | safe }}</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {{ nextSteps([
+    [k.ctaStratH, k.ctaStratP, lang.path + "strategy/", k.ctaStratBtn],
+    [k.ctaRulesH, k.ctaRulesP, lang.path, k.ctaRulesBtn]
+  ]) }}
+
+  {% include "share.njk" %}
+</main>
+
+{% include "footer.njk" %}

@@ -1,0 +1,13 @@
+{
+  "slug": "doppelkopf",
+  "name": "Doppelkopf",
+  "tagline": "Germany’s favourite trick-taking game: 48 cards, Re against Kontra, 121 points to win",
+  "category": "cards",
+  "status": "draft",
+  "languages": ["en", "de"],
+  "pages": ["rules", "strategy", "quickstart"],
+  "related": ["schafkopf"],
+  "players": { "min": 4, "max": 5 },
+  "duration": "60–120 min",
+  "factsheet": { "scales": [["luck", "skill", 65], ["easy", "complex", 75], ["kids", "adults", 75]], "people": [2, 3] }
+}
