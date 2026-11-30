@@ -22,6 +22,10 @@
 - Karten zeigen die internationalen Buchstaben aus dem Core (Q = Dame, J = Bube), auch auf Deutsch.
 - Ändern sich Trümpfe oder Augen, die Tests in `tests/site.spec.js` mit anpassen (zählen 26 Trümpfe
   und 240 Augen nach).
+- Spiel gegen Bots (Dateien siehe `README.md`): `engine.js` muss genau die Regeln der Regelseite
+  spielen. Ändert sich eine Regel oder Wertung, Engine, Texte und `tests/engine.spec.js` zusammen
+  ändern. Nicht umgesetzt (wie auf der Regelseite nicht erklärt): Extrapunkte „gegen eine Absage“,
+  Varianten. Nach Änderungen an Engine oder Bots immer `engine`- und `play`-Tests laufen lassen.
 
 ## Begriffe
 - Ohne Übersetzung: Doppelkopf, Re, Kontra, Dulle, Fuchs, Karlchen, Hochzeit, Solo, Vorbehalt.

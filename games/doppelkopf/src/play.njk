@@ -1,0 +1,139 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}play/"
+layout: game
+subpath: "play/"
+eleventyComputed:
+  pageTitle: "{{ lang.t.seo.playT }}"
+  pageDescription: "{{ lang.t.seo.playD }}"
+styles: ["/assets/game/game.css"]
+scripts: ["/assets/game/ui.js"]
+---
+{#- Doppelkopf gegen drei Bots. Regeln in assets/game/engine.js, Bots in bots.js, Oberfläche in
+    ui.js. Texte unter `game`, als JSON für das Skript unten auf der Seite. -#}
+{%- set t = lang.t -%}
+{%- set g = lang.t.game -%}
+
+<header class="hero hero-small">
+  <div class="wrap">
+    {% include "sitehead.njk" %}
+    <p class="backlink"><a href="{{ lang.path }}">← {{ g.back }}</a></p>
+    <h1>{{ g.h1 }}</h1>
+    <p>{{ g.sub }}</p>
+  </div>
+</header>
+
+<main class="wrap game">
+  <!-- 1. Settings -->
+  <section id="setup" class="js-only gamebox">
+    <h2>{{ g.setupH }}</h2>
+    <form id="setup-form">
+      <label class="namefield">
+        <span>{{ g.yourName }}</span>
+        <input type="text" name="player" maxlength="20" autocomplete="given-name" placeholder="{{ g.you }}">
+      </label>
+      <fieldset>
+        <legend>{{ g.games }}</legend>
+        <div class="choices">
+          {%- for n in [4, 8, 12] %}
+          <label><input type="radio" name="games" value="{{ n }}"{% if n == 4 %} checked{% endif %}><span>{{ n }}</span></label>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{{ g.level }}</legend>
+        <div class="choices">
+          <label><input type="radio" name="level" value="easy"><span>{{ g.easy }}</span></label>
+          <label><input type="radio" name="level" value="normal" checked><span>{{ g.normal }}</span></label>
+        </div>
+      </fieldset>
+      <p class="setupnote">{{ g.setupNote | safe }}</p>
+      <button type="submit" class="bigbtn">{{ g.start }}</button>
+    </form>
+    <div class="statsbox" data-stats></div>
+  </section>
+
+  <!-- 2. The table: fills exactly one screen, every area has a fixed size -->
+  <section id="table" class="js-only table" hidden>
+    <div class="topbar">
+      <a href="{{ lang.path }}">← {{ g.back }}</a>
+      <span id="gameno"></span>
+    </div>
+
+    <!-- The three bots: left, across, right (clockwise after you) -->
+    <div id="opponents" class="opponents"></div>
+
+    <div class="center">
+      <p id="contract" class="contract"></p>
+      <div id="trick" class="trickarea" aria-live="off"></div>
+      <!-- Vorbehalt: your choice before the first card -->
+      <div id="reserve" class="reserve" hidden>
+        <p class="reserve-q">{{ g.reserveQ }}</p>
+        <div class="reserve-btns">
+          <button type="button" class="rbtn main" data-choice="healthy">{{ g.healthy }}</button>
+          <button type="button" class="rbtn" data-choice="wedding">{{ g.wedding }}</button>
+          <button type="button" class="rbtn" data-choice="solo:queens">{{ g.soloQueens }}</button>
+          <button type="button" class="rbtn" data-choice="solo:jacks">{{ g.soloJacks }}</button>
+          <button type="button" class="rbtn" data-choice="solo:♣">{{ g.soloClubs }}</button>
+          <button type="button" class="rbtn" data-choice="solo:♠">{{ g.soloSpades }}</button>
+          <button type="button" class="rbtn" data-choice="solo:♥">{{ g.soloHearts }}</button>
+          <button type="button" class="rbtn" data-choice="solo:♦">{{ g.soloDiamonds }}</button>
+          <button type="button" class="rbtn" data-choice="solo:none">{{ g.soloNone }}</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="status" aria-live="polite">
+      <p id="status"></p>
+      <ol id="log" class="log"></ol>
+    </div>
+
+    <div class="me" id="me">
+      <div class="mehead"><span id="myname" class="oppname"></span><span id="mybadge" class="badges"></span><span id="myscore" class="score"></span></div>
+      <div id="my-hand" class="myhand" role="group" aria-label="{{ g.yourHand }}"></div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="btn-announce" class="bigbtn secondary"></button>
+      <button type="button" id="btn-play" class="bigbtn">{{ g.play }}</button>
+    </div>
+  </section>
+
+  <!-- 3. Result of a game, on top of the table -->
+  <section id="result" class="js-only overlay" hidden>
+    <div class="gamebox overbox" role="dialog" aria-modal="true" aria-labelledby="result-h">
+      <h2 id="result-h"></h2>
+      <p id="result-text" class="overtext"></p>
+      <p id="result-eyes" class="eyes"></p>
+      <table class="lines"><tbody id="result-lines"></tbody></table>
+      <table class="scores">
+        <thead><tr><th></th><th scope="col">{{ g.thisGame }}</th><th scope="col">{{ g.total }}</th></tr></thead>
+        <tbody id="result-scores"></tbody>
+      </table>
+      <div class="overbtns">
+        <button type="button" id="btn-next" class="bigbtn"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. End of the series -->
+  <section id="over" class="js-only overlay" hidden>
+    <div class="gamebox overbox" role="dialog" aria-modal="true" aria-labelledby="over-h">
+      <h2 id="over-h">{{ g.overH }}</h2>
+      <p id="over-text" class="overtext"></p>
+      <ol id="ranking" class="ranking"></ol>
+      <div class="overbtns">
+        <button type="button" id="btn-again" class="bigbtn">{{ g.again }}</button>
+        <button type="button" id="btn-settings" class="bigbtn secondary">{{ g.settings }}</button>
+      </div>
+      <div class="statsbox" data-stats></div>
+    </div>
+  </section>
+
+  <script type="application/json" id="game-text">{{ g | dump | safe }}</script>
+</main>
+
+{% include "footer.njk" %}

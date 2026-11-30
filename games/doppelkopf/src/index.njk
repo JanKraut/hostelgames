@@ -203,6 +203,11 @@ eleventyComputed:
 
   {{ faq(r) }}
 
+  {#- Spiel gegen Bots (play/) -#}
+  {{ nextSteps([
+    [t.game.ctaH, t.game.ctaP, lang.path + "play/", t.game.ctaBtn]
+  ], "play-bots") }}
+
   {{ nextSteps([
     [t.strategy.ctaQuickH, t.strategy.ctaQuickP, lang.path + "quickstart/", t.strategy.ctaQuickBtn],
     [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn]
