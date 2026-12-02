@@ -29,12 +29,12 @@ jobs:
       hub: ${{ steps.plan.outputs.hub }}
       playwright: ${{ steps.plan.outputs.playwright }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
       - id: plan
         run: node scripts/ci-plan.js
         env:
@@ -49,10 +49,10 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
       # game.json checks and languages (no browser, a few seconds)
@@ -61,7 +61,7 @@ jobs:
       - run: node --test scripts/ci-plan.test.js
       - run: npm run build
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.plan.outputs.hub == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -82,8 +82,8 @@ jobs:
       run:
         working-directory: games/${{ matrix.slug }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/cache@v4
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
         with:
           path: ~/.npm
           key: npm-${{ hashFiles('package-lock.json') }}
@@ -95,7 +95,7 @@ jobs:
           HOME: /root
       - name: Upload test report
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report-${{ matrix.slug }}-${{ strategy.job-index }}
           path: |
@@ -128,10 +128,10 @@ jobs:
       name: ${{ matrix.game.environment }}
       url: ${{ matrix.game.domain }}/
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
       # Built here, not in "build": the tracking settings are variables of the environment.
@@ -186,7 +186,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # One fixed check for branch protection ("Require status checks to pass" → "CI ok"):
   # the test jobs above are created per game and shard, so their names change.

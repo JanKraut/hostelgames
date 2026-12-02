@@ -13,7 +13,7 @@
     "@hostelgames/core": "*"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.7",
-    "@playwright/test": "1.63.0"
+    "@11ty/eleventy": "3.1.8",
+    "@playwright/test": "1.65.2"
   }
 }
