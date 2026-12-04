@@ -43,7 +43,7 @@
       <nav class="hf-col" aria-labelledby="hf-games">
         <h2 id="hf-games">{{ f.gamesH }}</h2>
         <ul>
-          {%- for cat in menu.categories %}{{ link(m[cat.key]) }}{% endfor %}
+          {%- for cat in menu.categories %}{{ link(m[cat.key], hubpages.url(cat.key, lang)) }}{% endfor %}
           {{ link(findLabel("az"), hubpages.url("az", lang)) }}
           {{ link(m.play, onlineUrl) }}
         </ul>
@@ -60,7 +60,7 @@
         <h2 id="hf-helpers">{{ f.helpersH }}</h2>
         <ul>
           {{ link(m.moreItems.whoStarts, hubpages.url("whoStarts", lang)) }}
-          {{ link(m.moreItems.sheetsOnline) }}
+          {{ link(m.moreItems.sheetsOnline, hubpages.url("sheets", lang)) }}
           {{ link(m.moreItems.offline, hubpages.url("offline", lang)) }}
           {{ link(m.moreItems.print, "", true) }}
           {{ link(m.moreItems.quiz, "", true) }}
