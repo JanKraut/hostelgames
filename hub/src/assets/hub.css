@@ -667,10 +667,35 @@
   text-decoration: none;
 }
 
+.hn-item,
+.hn-game,
+.hn-name,
+.hm-chip {
+  transition: background-color 0.15s;
+}
+
 .hn-item[href]:hover,
 .hn-game[href]:hover,
-.hn-name[href]:hover {
+.hn-name[href]:hover,
+.hm-chip[href]:hover {
   background: var(--summary-hover);
+}
+
+/* Buttons (Play online, All … games, tile buttons): darker, as .ctabtn in the core */
+.hn-play,
+.hn-all,
+.hn-cta {
+  transition: box-shadow 0.15s;
+}
+
+.hn-all[href]:hover,
+.hn-cta[href]:hover {
+  box-shadow: inset 0 0 0 100vmax var(--shade-10), 0 4px 12px var(--shade-20);
+}
+
+/* Dark button: lighter, as .shbtn.primary in the core */
+.hn-play:hover {
+  box-shadow: inset 0 0 0 100vmax var(--light-14), 0 4px 12px var(--shade-20);
 }
 
 .hn-ic {
@@ -807,10 +832,18 @@
 
 
 .hn-line {
-  margin-top: 0.5rem;
-  padding-top: 0.8rem;
+  position: relative;
+  margin-top: 1.1rem;
+}
+
+/* Separating line above it, outside the entry, so the hover stays rounded */
+.hn-line::before {
+  content: "";
+  position: absolute;
+  top: -0.55rem;
+  left: 0;
+  right: 0;
   border-top: 1px solid var(--line);
-  border-radius: 0;
 }
 
 .hn-note {
@@ -1019,8 +1052,20 @@ a.hm-chip:not([href]) {
 .hm-grp > .hn-item + .hn-item,
 .hm-grp > .hn-game + .hn-game,
 .hm-chips + .hn-item {
+  position: relative;
+  margin-top: 1px;
+}
+
+/* Separating line in the 1px gap between entries, so the hover stays rounded */
+.hm-grp > .hn-item + .hn-item::before,
+.hm-grp > .hn-game + .hn-game::before,
+.hm-chips + .hn-item::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
   border-top: 1px solid var(--line);
-  border-radius: 0;
 }
 
 .hm-random {
