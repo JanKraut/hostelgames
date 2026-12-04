@@ -1307,6 +1307,291 @@ a.glink:hover {
   font-size: 0.75rem;
 }
 
+/* ---------- Footer (hubfooter.njk) ---------- */
+/* Same colours as the header (yellow in light mode, dark in dark mode). Logo, a line about
+   the site and the die "Roll for a game"; four columns of links; bottom row with copyright,
+   legal links, cookie settings and the language menu. Columns wrap on narrow screens
+   (two side by side on phones). */
+
+/* Overrides the plain core footer (06-footer-consent.css: centred, padding, narrow paragraphs) */
+.hubfoot {
+  margin-top: 3rem;
+  padding: 0;
+  background: var(--head-bg);
+  color: var(--head-text);
+  font-size: 1rem;
+  text-align: start;
+}
+
+.hubfoot p {
+  max-width: none;
+  margin: 0;
+}
+
+.hf-wrap {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 0;
+}
+
+.hf-top {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1.6fr) repeat(4, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.hf-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 18rem;
+}
+
+.hf-logo {
+  --lg-ink: var(--head-text);
+  --lg-gold: var(--gold);
+  --lg-red: #d2452f;
+  display: block;
+}
+
+.hf-logo svg {
+  display: block;
+  width: 11.5rem;
+  height: auto;
+}
+
+.hf-tagline {
+  margin: 0;
+  color: var(--head-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* The die: dark button in light mode, light button in dark mode */
+.hf-random {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-sizing: border-box;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.85rem;
+  border-radius: 8px;
+  background: var(--head-text);
+  color: var(--head-bg);
+  text-decoration: none;
+}
+
+.hf-random:hover .hf-die {
+  transform: rotate(14deg);
+}
+
+.hf-die {
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  transform: rotate(-8deg);
+  transition: transform 0.25s;
+}
+
+.hf-die rect {
+  fill: var(--head-bg);
+}
+
+.hf-die circle {
+  fill: var(--head-text);
+}
+
+.hf-random-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  line-height: 1.2;
+}
+
+.hf-random-tx b {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.hf-random-tx small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.hf-col h2 {
+  margin: 0 0 1rem;
+  color: var(--head-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hf-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hf-col li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hf-col a {
+  color: var(--head-text);
+  text-decoration: none;
+}
+
+.hf-col a[href]:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--head-accent);
+  text-underline-offset: 0.2em;
+}
+
+.hf-off {
+  color: var(--head-soft);
+}
+
+.hf-col .hn-soon {
+  margin-left: 0;
+  border-color: var(--head-chip-border);
+  background: var(--head-chip);
+  color: var(--head-soft);
+}
+
+.hf-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.75rem;
+  margin-top: 3rem;
+  padding: 1.25rem 0 1.5rem;
+  border-top: 1px solid var(--head-chip-border);
+  color: var(--head-soft);
+  font-size: 0.85rem;
+}
+
+.hf-copy {
+  margin: 0;
+}
+
+.hf-copy a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration-color: var(--head-accent);
+  text-underline-offset: 0.2em;
+}
+
+.hf-copy .heart {
+  width: 0.95em;
+  height: 0.95em;
+  fill: var(--red);
+  vertical-align: -0.12em;
+}
+
+.hf-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.4rem;
+}
+
+.hf-legal > a,
+.hf-legal > button {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hf-legal > a:hover,
+.hf-legal > button:hover {
+  color: var(--head-text);
+  text-decoration: underline;
+  text-decoration-color: var(--head-accent);
+  text-underline-offset: 0.2em;
+}
+
+/* Language menu (core langmenu.njk) as a button; the list opens upwards */
+.hf-lang .langmenu summary {
+  border: 1px solid var(--head-chip-border);
+  background: var(--head-chip);
+  color: var(--head-text);
+}
+
+.hf-lang .langmenu summary:hover {
+  background: var(--head-chip-hover);
+}
+
+.hf-lang .langmenu ul {
+  top: auto;
+  bottom: calc(100% + 0.4rem);
+}
+
+@media (max-width: 64rem) {
+  .hf-top {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hf-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hf-wrap {
+    padding: 2.25rem 1.5rem 0;
+  }
+
+  .hf-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+
+  .hf-brand {
+    max-width: none;
+  }
+
+  .hf-logo svg {
+    width: 9.5rem;
+  }
+
+  .hf-random {
+    align-self: stretch;
+  }
+
+  .hf-col li {
+    min-height: 2.25rem;
+  }
+
+  .hf-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+
+  .hf-lang {
+    order: -1;
+    flex-basis: 100%;
+  }
+}
+
 /* Category pages and empty filter pages (category.njk, filter.njk) */
 .refine-h {
   margin: 1.5rem 0 0;

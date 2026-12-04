@@ -62,7 +62,12 @@ function category(key) {
   };
 }
 
+// Footer column "Popular games": game slugs in this order; { soon } = a game that doesn't exist
+// yet (name: menu.soon.<key>, shown with "soon"). A game the site doesn't show is skipped.
+const FOOTER_POPULAR = ["shithead", "cambio", "president", "cabo", { soon: "bullshit" }, "kingscup"];
+
 export default {
   categories: Object.keys(CONFIG).map(category),
+  footerPopular: FOOTER_POPULAR.map((e) => (typeof e === "string" ? (shown.has(e) ? { game: shown.get(e) } : null) : e)).filter(Boolean),
   art: ART,
 };
