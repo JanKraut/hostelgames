@@ -173,7 +173,7 @@
   gap: 0.45rem;
   padding: 0.75rem 0.8rem;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.35);
+  background: var(--light-35);
 }
 
 .px-lbl {

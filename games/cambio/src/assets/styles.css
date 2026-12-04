@@ -282,7 +282,7 @@
   width: 100%;
   padding: 0.7rem 0.5rem;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.35);
+  background: var(--light-35);
   text-align: center;
 }
 

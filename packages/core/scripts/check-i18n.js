@@ -198,6 +198,15 @@ if (!args.languages && existsSync(RULES_PAGE)) {
   if (missing.length) console.warn(`⚠ src/index.njk: no section ${missing.map((id) => `#${id}`).join(", ")} (standard anchors of the rules page)`);
 }
 
+// ---------- colours only from the core tokens ----------
+
+const STYLES = resolve("src/assets/styles.css");
+if (!args.languages && existsSync(STYLES)) {
+  const css = readFileSync(STYLES, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const colours = css.split("\n").flatMap((line, i) => (/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(/i.test(line) ? [`${i + 1}: ${line.trim()}`] : []));
+  if (colours.length) console.warn(`⚠ src/assets/styles.css: fixed colours – use the core tokens (01-tokens.css, e.g. --shade-18, --light-35):\n  ${colours.join("\n  ")}`);
+}
+
 // Open texts of a new game (scripts/new-game.js): listed, so they are easy to find.
 const todo = Object.entries(texts).flatMap(([code, own]) =>
   Object.entries(flatten(own)).filter(([, text]) => typeof text === "string" && text.startsWith("TODO")).map(([key]) => `${code} › ${key}`),

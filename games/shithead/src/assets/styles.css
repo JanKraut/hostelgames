@@ -40,7 +40,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #7a4520;
+  color: var(--card-brown);
 }
 
 /* Players and decks */
@@ -149,7 +149,7 @@
 
 .dv-fan .card {
   margin: 0 -14px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 4px 10px var(--shade-18);
 }
 
 .dv-fan .card:nth-child(1) {
@@ -255,8 +255,8 @@
 .br .bfree {
   margin-top: 0.7rem;
   padding-top: 0.6rem;
-  border-top: 1px dashed rgba(0, 0, 0, 0.18);
-  color: #55605a;
+  border-top: 1px dashed var(--shade-18);
+  color: var(--decision-note);
   font-size: 0.92rem;
   font-style: italic;
 }
@@ -289,7 +289,7 @@
 }
 
 .pv-cards .card {
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 3px 8px var(--shade-18);
 }
 
 .pv-fan .card {
@@ -392,13 +392,13 @@
 .sp-tag.any,
 .ch-legend .any::before {
   background: var(--card-green);
-  color: #ffffff;
+  color: var(--on-green);
 }
 
 .sp-tag.order,
 .ch-legend .order::before {
   background: var(--gold);
-  color: #202020;
+  color: var(--felt-text);
 }
 
 /* Quick start cheat sheet overrides so it fits on one phone screen */
@@ -479,12 +479,12 @@
 @media (hover: hover) {
   /* Filled buttons: a little darker and lifted by a shadow */
   .btns button:hover {
-    box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 0 0 100vmax var(--shade-10), 0 4px 12px var(--shade-20);
   }
 
   /* Dark buttons get lighter instead */
   .next:hover {
-    box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 0 0 100vmax var(--light-14), 0 4px 12px var(--shade-20);
   }
 }
 

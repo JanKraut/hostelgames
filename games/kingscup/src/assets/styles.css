@@ -16,7 +16,7 @@
 }
 
 .cup .cup-glass {
-  fill: rgba(255, 255, 255, 0.25);
+  fill: var(--light-25);
   stroke: var(--card-ink);
   stroke-width: 3;
   stroke-linejoin: round;
@@ -35,7 +35,7 @@
 
 .cup .cup-shine {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.7);
+  stroke: var(--light-70);
   stroke-width: 3;
   stroke-linecap: round;
 }
