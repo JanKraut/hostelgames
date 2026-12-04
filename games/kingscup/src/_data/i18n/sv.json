@@ -3,7 +3,7 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Drickspel – regler & alla kortbetydelser",
-    "nTurn": "Din tur",
+    "nPlay": "Din tur",
     "nCards": "Korten",
     "nKings": "Kungarna",
     "nSafe": "Spela säkert",

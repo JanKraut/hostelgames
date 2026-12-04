@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Regole e istruzioni del gioco di dadi",
-    "nTurn": "Il tuo turno",
+    "nPlay": "Il tuo turno",
     "nUpper": "Parte sup.",
     "nLower": "Parte inf.",
     "nScoring": "Punteggio",

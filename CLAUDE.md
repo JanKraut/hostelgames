@@ -35,6 +35,14 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
   im Spiel. Braucht ein zweites Spiel dasselbe, Jan vorschlagen, es in den Core zu verschieben
   (offene Punkte: `packages/core/README.md`).
 
+## Einheitliches Spiel
+- **Regelseite** mit festen Anker-IDs in dieser Reihenfolge: `setup`, `how-to-play`, spielspezifische
+  Abschnitte (eigene IDs), `scoring` (falls es eine Wertung/ein Spielende gibt), `variants`, `faq`,
+  danach das Quiz. `npm run check` warnt bei fehlenden und lehnt alte IDs (`turn`, `winning` …) ab.
+- **Kopfbild:** jedes Spiel hat ein eigenes (`src/_includes/hero-art.njk`).
+- **Quiz:** Block am Ende der Regelseite, kein eigener Reiter; erscheint mit `src/assets/quiz.js`.
+- **Design:** keine Akzentfarbe pro Spiel oder Kategorie, keine neuen Farben – nur Core-Tokens.
+
 ## Sprachen
 - Englisch ist Referenz. Jede Textänderung: `de` UND `en`, nur diese zwei öffnen.
 - Andere Sprachen nur, wenn Jan es sagt (Ablauf: `docs/alle-sprachen.md`).

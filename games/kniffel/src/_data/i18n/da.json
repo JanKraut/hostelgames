@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Terningespil – regler & vejledning",
-    "nTurn": "Din tur",
+    "nPlay": "Din tur",
     "nUpper": "Øverste del",
     "nLower": "Nederste del",
     "nScoring": "Optælling",

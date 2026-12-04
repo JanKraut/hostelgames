@@ -12,7 +12,7 @@ const OLD_ANCHORS = {
   tauschen: "swap",
   ablauf: "how-to-play",
   sonderkarten: "special-cards",
-  ende: "endgame",
+  ende: "scoring",
   ueben: "practice",
   "gegen-bots": "play-bots",
   teilen: "share",

@@ -14,7 +14,7 @@
 
 {{ secnav(t.navLabel, [
   ["setup", r.nSetup],
-  ["turn", r.nTurn],
+  ["how-to-play", r.nPlay],
   ["cards", r.nCards],
   ["kings", r.nKings],
   ["safe", r.nSafe],
@@ -36,7 +36,7 @@
     <p>{{ r.setupP | safe }}</p>
   </section>
 
-  <section id="turn">
+  <section id="how-to-play">
     <h2>{{ r.turnH }}</h2>
     <p class="lead">{{ r.turnLead | safe }}</p>
     {{ steps(r, "s") }}

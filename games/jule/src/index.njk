@@ -7,9 +7,9 @@
 
 {{ secnav(t.navLabel, [
   ["setup", r.nSetup],
-  ["turn", r.nTurn],
+  ["how-to-play", r.nPlay],
   ["back", r.nBack],
-  ["winning", r.nWin],
+  ["scoring", r.nScoring],
   ["silent", r.nSilent],
   ["variants", r.nVar],
   ["faq", r.nFaq]
@@ -28,7 +28,7 @@
     <p>{{ r.setupP | safe }}</p>
   </section>
 
-  <section id="turn">
+  <section id="how-to-play">
     <h2>{{ r.turnH }}</h2>
     <p class="lead">{{ r.turnLead | safe }}</p>
     {{ steps(r, "s") }}
@@ -71,7 +71,7 @@
     <p>{{ r.backP | safe }}</p>
   </section>
 
-  <section id="winning">
+  <section id="scoring">
     <h2>{{ r.winH }}</h2>
     <p class="lead">{{ r.winLead | safe }}</p>
     <h3 class="sub">{{ r.scoreH }}</h3>

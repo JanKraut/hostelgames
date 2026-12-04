@@ -6,7 +6,7 @@ import { languages, site } from "@hostelgames/core/game";
 siteTests({ languages, site });
 
 // Abschnitte der Regelseite, in der Reihenfolge der Seite.
-const SECTIONS = ["setup", "how-to-play", "round-end", "swap", "variants", "faq"];
+const SECTIONS = ["setup", "how-to-play", "scoring", "swap", "variants", "faq"];
 
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header, all sections, card order and ranks`, async ({ page }) => {

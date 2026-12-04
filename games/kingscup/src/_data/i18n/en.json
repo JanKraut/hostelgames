@@ -3,7 +3,7 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Drinking game rules & all card meanings",
-    "nTurn": "Your turn",
+    "nPlay": "Your turn",
     "nCards": "The cards",
     "nKings": "The Kings",
     "nSafe": "Play safe",

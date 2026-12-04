@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Règles du jeu de dés et explications",
-    "nTurn": "Ton tour",
+    "nPlay": "Ton tour",
     "nUpper": "Partie sup.",
     "nLower": "Partie inf.",
     "nScoring": "Décompte",

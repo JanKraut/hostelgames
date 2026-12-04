@@ -3,7 +3,7 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Juomapelin säännöt & kaikkien korttien merkitykset",
-    "nTurn": "Vuorosi",
+    "nPlay": "Vuorosi",
     "nCards": "Kortit",
     "nKings": "Kuninkaat",
     "nSafe": "Pelaa fiksusti",
