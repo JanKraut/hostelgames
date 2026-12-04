@@ -13,7 +13,9 @@
 {%- set offUrl = lang.path + hubpages.subpaths("offline")[lang.code] -%}
 {%- set soonIcons = {"busfahrer": "bus", "beerpong": "pong", "neverhaveiever": "hand"} -%}
 {%- set randomGames = [] -%}
-{%- for g in games %}{% set randomGames = (randomGames.push(gameHref(g, lang, site) | trim), randomGames) %}{% endfor -%}
+{#- Plain strings (a macro returns a SafeString, which dump turns into {"val": …}); a root-relative
+    address gets the path prefix (HtmlBasePlugin only fixes href, not data-games). -#}
+{%- for g in games %}{% set u = (gameHref(g, lang, site) | trim) + "" %}{% set randomGames = (randomGames.push(site.pathPrefix.slice(0, -1) + u if u[0] == "/" else u), randomGames) %}{% endfor -%}
 <nav class="hubnav" aria-label="{{ m.label }}">
 
   {#- ---------- Find ---------- -#}
