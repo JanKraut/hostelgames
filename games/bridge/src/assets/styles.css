@@ -30,7 +30,7 @@
   border-radius: 12px;
   background: var(--paper);
   color: var(--card-ink);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 3px 10px var(--shade-24);
   line-height: 1.2;
 }
 
@@ -70,7 +70,7 @@
 .table-mid {
   grid-area: mid;
   padding: 0.35rem 0.5rem;
-  border: 1.5px dashed rgba(255, 244, 226, 0.55);
+  border: 1.5px dashed var(--wood-text-55);
   border-radius: 999px;
   color: var(--wood-text);
   font-size: 0.8rem;
@@ -159,7 +159,7 @@
 
 .auction th {
   padding: 0.25rem 0.2rem 0.55rem;
-  border-bottom: 1.5px solid rgba(0, 0, 0, 0.16);
+  border-bottom: 1.5px solid var(--shade-16);
   color: var(--felt-soft);
   font-size: 0.82rem;
   font-weight: 800;
@@ -181,7 +181,7 @@
   color: var(--card-ink);
   font-family: var(--font-cards);
   font-weight: var(--font-cards-weight);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 2px 6px var(--shade-16);
 }
 
 .bid-r {
@@ -294,7 +294,7 @@
   align-items: baseline;
   padding: 0.45rem 0.65rem;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--light-45);
 }
 
 .ladder-rows b {
@@ -381,7 +381,7 @@
   justify-content: space-between;
   margin: 0.75rem 0 0.55rem;
   padding-top: 0.65rem;
-  border-top: 2px dashed rgba(0, 0, 0, 0.18);
+  border-top: 2px dashed var(--shade-18);
   font-weight: 800;
 }
 
@@ -428,7 +428,7 @@
   gap: 0.45rem;
   padding: 0.7rem 0.5rem;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--light-45);
   text-align: center;
 }
 

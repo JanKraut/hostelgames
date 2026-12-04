@@ -184,7 +184,7 @@
   gap: 0.2rem 1rem;
   justify-content: space-between;
   padding: 0.6rem 0;
-  border-bottom: 2px dashed rgba(0, 0, 0, 0.18);
+  border-bottom: 2px dashed var(--shade-18);
 }
 
 .sum li:last-child {
@@ -254,19 +254,19 @@
   min-width: 2.6rem;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.12);
+  background: var(--shade-12);
   font-weight: 800;
   text-align: center;
 }
 
 .par-diff.plus {
   background: var(--card-green);
-  color: #ffffff;
+  color: var(--on-green);
 }
 
 .par-diff.minus {
   background: var(--red);
-  color: #ffffff;
+  color: var(--on-red);
 }
 
 .par-sum {
@@ -274,7 +274,7 @@
   justify-content: space-between;
   margin: 0.7rem 0 0;
   padding-top: 0.6rem;
-  border-top: 2px dashed rgba(0, 0, 0, 0.18);
+  border-top: 2px dashed var(--shade-18);
   font-weight: 800;
 }
 

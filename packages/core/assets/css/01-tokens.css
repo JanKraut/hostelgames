@@ -89,6 +89,27 @@
   --wood-edge: #6e4826;
   --wood-text: #fff4e2;
   --wood-text-shadow: 0 1px 2px rgba(40, 20, 5, 0.6);
+  /* Shithead card (brown pile) and the note under the "no" branch of a decision */
+  --card-brown: #7a4520;
+  --decision-note: #55605a;
+  /* Text on green, red and amber chips (same in light and dark mode) */
+  --on-green: #ffffff;
+  /* Shades for shadows, dashed lines and see-through boxes on cards, wood and the
+     coloured panels: black (--shade-NN) or white (--light-NN) with NN % opacity.
+     Same in light and dark mode; games use these instead of rgba() values. */
+  --shade-10: rgba(0, 0, 0, 0.1);
+  --shade-12: rgba(0, 0, 0, 0.12);
+  --shade-16: rgba(0, 0, 0, 0.16);
+  --shade-18: rgba(0, 0, 0, 0.18);
+  --shade-20: rgba(0, 0, 0, 0.2);
+  --shade-24: rgba(0, 0, 0, 0.24);
+  --shade-25: rgba(0, 0, 0, 0.25);
+  --light-14: rgba(255, 255, 255, 0.14);
+  --light-25: rgba(255, 255, 255, 0.25);
+  --light-35: rgba(255, 255, 255, 0.35);
+  --light-45: rgba(255, 255, 255, 0.45);
+  --light-70: rgba(255, 255, 255, 0.7);
+  --wood-text-55: rgba(255, 244, 226, 0.55);
 
   /* Fonts */
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;

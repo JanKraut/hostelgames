@@ -36,7 +36,7 @@
   grid-template-columns: repeat(2, auto);
   gap: 0.6rem;
   padding-top: 0.6rem;
-  border-top: 2px dashed rgba(0, 0, 0, 0.18);
+  border-top: 2px dashed var(--shade-18);
 }
 
 /* Beschriftung wie bei Shithead (.dv-note) */
@@ -231,7 +231,7 @@
   width: 100%;
   padding: 0.75rem 0.6rem;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.35);
+  background: var(--light-35);
 }
 
 .memvis .mv-title {

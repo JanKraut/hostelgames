@@ -48,7 +48,7 @@
 }
 
 .tp-cards .card {
-  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: -2px 0 4px var(--shade-18), 0 4px 10px var(--shade-25);
 }
 
 /* Four cards overlap on narrow phones so the row always fits. */
@@ -141,7 +141,7 @@
 }
 
 .hand-cards .card {
-  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: -2px 0 4px var(--shade-18), 0 4px 10px var(--shade-25);
 }
 
 /* Twelve cards overlap on narrow phones so the row always fits. */

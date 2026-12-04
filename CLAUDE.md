@@ -41,7 +41,8 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
   danach das Quiz. `npm run check` warnt bei fehlenden und lehnt alte IDs (`turn`, `winning` …) ab.
 - **Kopfbild:** jedes Spiel hat ein eigenes (`src/_includes/hero-art.njk`).
 - **Quiz:** Block am Ende der Regelseite, kein eigener Reiter; erscheint mit `src/assets/quiz.js`.
-- **Design:** keine Akzentfarbe pro Spiel oder Kategorie, keine neuen Farben – nur Core-Tokens.
+- **Design:** keine Akzentfarbe pro Spiel oder Kategorie, keine neuen Farben – nur Core-Tokens, auch für
+  Schatten und halbdurchsichtige Flächen (`--shade-NN`, `--light-NN`); `npm run check` warnt bei festen Farbwerten.
 
 ## Sprachen
 - Englisch ist Referenz. Jede Textänderung: `de` UND `en`, nur diese zwei öffnen.
