@@ -165,14 +165,7 @@
 
 /* ---------- Text pages and tools (layouts/hubpage.njk) ---------- */
 
-/* Smaller header than the start page: smaller logo, heading as on game subpages */
-.hubhero .logo {
-  height: 4.6rem;
-}
-
-.hubhero .sitehead ~ h1 {
-  font-size: clamp(2rem, 9vw, 3.2rem);
-}
+/* Header: exactly as on the start page (same classes, no rules of its own here) */
 
 .hubnote {
   color: var(--muted);
