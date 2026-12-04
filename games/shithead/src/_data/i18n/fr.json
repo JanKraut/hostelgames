@@ -100,9 +100,7 @@
     "ph2b": "2. Visibles",
     "ph2s": "comme en main",
     "ph3b": "3. Cachées",
-    "ph3s": "à l’aveugle",
-    "stH": "Stratégies",
-    "chH": "Antisèche"
+    "ph3s": "à l’aveugle"
   },
   "foot": "Amuse-toi bien à table. Et rappelle-toi : tu n’es le Shithead que si tu n’arrives pas à en rire.",
   "quiz": {
@@ -203,6 +201,7 @@
     "intro": "Shithead s’apprend facilement et plaît à tout âge. Il faut un peu d’habileté, mais pour gagner il faut aussi un peu de chance. Avec ces règles simples, tu apprends Shithead en quelques minutes."
   },
   "quick": {
+    "h": "Antisèche",
     "ruleH": "Comment poser",
     "rule": "Joue des cartes de valeur égale ou supérieure à celle de la pile. Si ce n’est pas possible, ramasse la pile.",
     "sp2": "Remet à zéro",

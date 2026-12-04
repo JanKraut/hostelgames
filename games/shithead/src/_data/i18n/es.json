@@ -100,9 +100,7 @@
     "ph2b": "2. Boca arriba",
     "ph2s": "como las de la mano",
     "ph3b": "3. Boca abajo",
-    "ph3s": "a ciegas",
-    "stH": "Estrategias",
-    "chH": "Chuleta"
+    "ph3s": "a ciegas"
   },
   "foot": "Que lo pases bien en la mesa. Y recuerda: solo eres el Shithead si no puedes reírte de ello.",
   "quiz": {
@@ -203,6 +201,7 @@
     "intro": "Shithead es fácil de aprender y divertido a cualquier edad. Hace falta algo de habilidad, pero para ganar también se necesita un poco de suerte. Con estas reglas sencillas aprendes Shithead en pocos minutos."
   },
   "quick": {
+    "h": "Chuleta",
     "ruleH": "Cómo jugar",
     "rule": "Juega cartas cuyo valor sea igual o mayor que el del montón. Si no puedes, toma el montón.",
     "sp2": "Reinicia",

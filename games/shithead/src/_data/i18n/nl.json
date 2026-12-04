@@ -100,9 +100,7 @@
     "ph2b": "2. Open",
     "ph2s": "zoals handkaarten",
     "ph3b": "3. Dicht",
-    "ph3s": "blind omdraaien",
-    "stH": "Strategieën",
-    "chH": "Spiekbriefje"
+    "ph3s": "blind omdraaien"
   },
   "foot": "Veel plezier aan tafel. En onthoud: je bent pas de Shithead als je er niet om kunt lachen.",
   "quiz": {
@@ -203,6 +201,7 @@
     "intro": "Shithead is makkelijk te leren en leuk voor elke leeftijd. Een beetje vaardigheid hoort erbij, maar om te winnen heb je ook wat geluk nodig. Met deze eenvoudige regels leer je Shithead in een paar minuten."
   },
   "quick": {
+    "h": "Spiekbriefje",
     "ruleH": "Zo leg je",
     "rule": "Speel kaarten waarvan de waarde gelijk is aan of hoger is dan die van de stapel. Lukt dat niet, pak dan de stapel.",
     "sp2": "Zet terug",

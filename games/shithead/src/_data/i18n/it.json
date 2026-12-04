@@ -100,9 +100,7 @@
     "ph2b": "2. Scoperte",
     "ph2s": "come quelle in mano",
     "ph3b": "3. Coperte",
-    "ph3s": "alla cieca",
-    "stH": "Strategie",
-    "chH": "Bigino"
+    "ph3s": "alla cieca"
   },
   "foot": "Divertiti al tavolo. E ricorda: sei lo Shithead solo se non riesci a riderci su.",
   "quiz": {
@@ -203,6 +201,7 @@
     "intro": "Shithead si impara facilmente e diverte a ogni età. Serve un po’ di abilità, ma per vincere ci vuole anche un po’ di fortuna. Con queste semplici regole impari Shithead in pochi minuti."
   },
   "quick": {
+    "h": "Bigino",
     "ruleH": "Come giocare",
     "rule": "Gioca carte di valore uguale o superiore a quello della pila. Se non puoi, prendi la pila.",
     "sp2": "Azzera",

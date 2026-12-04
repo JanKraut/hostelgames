@@ -100,9 +100,7 @@
     "ph2b": "2. Odkryte",
     "ph2s": "jak z ręki",
     "ph3b": "3. Zakryte",
-    "ph3s": "w ciemno",
-    "stH": "Strategie",
-    "chH": "Ściąga"
+    "ph3s": "w ciemno"
   },
   "foot": "Dobrej zabawy przy stole. I pamiętaj: jesteś Shitheadem tylko wtedy, gdy nie umiesz się z tego śmiać.",
   "quiz": {
@@ -203,6 +201,7 @@
     "intro": "Shitheada łatwo się nauczyć i bawi w każdym wieku. Trochę umiejętności się przyda, ale do wygranej potrzeba też odrobiny szczęścia. Dzięki tym prostym zasadom nauczysz się Shitheada w kilka minut."
   },
   "quick": {
+    "h": "Ściąga",
     "ruleH": "Jak kłaść karty",
     "rule": "Zagrywaj karty o wartości równej lub wyższej niż na stosie. Jeśli się nie da, weź stos.",
     "sp2": "Resetuje",

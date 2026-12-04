@@ -101,9 +101,7 @@
     "ph2b": "2. Offene",
     "ph2s": "wie Handkarten",
     "ph3b": "3. Verdeckte",
-    "ph3s": "blind aufdecken",
-    "stH": "Strategien",
-    "chH": "Spickzettel"
+    "ph3s": "blind aufdecken"
   },
   "foot": "Viel Spaß am Tisch. Und denk dran: Shithead ist nur, wer zuletzt lacht.",
   "quiz": {
@@ -204,6 +202,7 @@
     "intro": "Shithead ist leicht zu lernen und macht in jedem Alter Spaß. Ein bisschen Können gehört dazu, aber zum Sieg braucht man auch etwas Glück. Mit diesen einfachen Regeln lernst du Shithead in wenigen Minuten."
   },
   "quick": {
+    "h": "Spickzettel",
     "ruleH": "So legst du",
     "rule": "Spiele Karten aus, deren Wert dem des Stapels entspricht oder höher ist. Wenn das nicht möglich ist, nimm den Stapel.",
     "sp2": "Setzt zurück",

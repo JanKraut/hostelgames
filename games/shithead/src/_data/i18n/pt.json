@@ -100,9 +100,7 @@
     "ph2b": "2. Para cima",
     "ph2s": "como as da mão",
     "ph3b": "3. Para baixo",
-    "ph3s": "às cegas",
-    "stH": "Estratégias",
-    "chH": "Cábula"
+    "ph3s": "às cegas"
   },
   "foot": "Diverte-te à mesa. E lembra-te: só és o Shithead se não te conseguires rir disso.",
   "quiz": {
@@ -203,6 +201,7 @@
     "intro": "Shithead aprende-se facilmente e é divertido em qualquer idade. É preciso um pouco de habilidade, mas para ganhar também é preciso alguma sorte. Com estas regras simples aprendes Shithead em poucos minutos."
   },
   "quick": {
+    "h": "Cábula",
     "ruleH": "Como jogar",
     "rule": "Joga cartas com valor igual ou superior ao do monte. Se não conseguires, apanha o monte.",
     "sp2": "Reinicia",

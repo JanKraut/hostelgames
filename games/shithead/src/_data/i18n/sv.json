@@ -100,9 +100,7 @@
     "ph2b": "2. Öppna",
     "ph2s": "som handkort",
     "ph3b": "3. Dolda",
-    "ph3s": "vänd blint",
-    "stH": "Strategier",
-    "chH": "Fusklapp"
+    "ph3s": "vänd blint"
   },
   "foot": "Ha kul vid bordet. Och kom ihåg: du är bara Shithead om du inte kan skratta åt det.",
   "quiz": {
@@ -203,6 +201,7 @@
     "intro": "Shithead är lätt att lära sig och kul i alla åldrar. Lite skicklighet hör till, men för att vinna behövs också lite tur. Med de här enkla reglerna lär du dig Shithead på några minuter."
   },
   "quick": {
+    "h": "Fusklapp",
     "ruleH": "Så lägger du",
     "rule": "Spela kort vars valör är lika med eller högre än högens. Går det inte tar du upp högen.",
     "sp2": "Nollställer",
