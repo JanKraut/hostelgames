@@ -1,0 +1,25 @@
+{
+  "slug": "wuerfelspiele",
+  "seoT": "Würfelspiele: Regeln für Kniffel, Jule & mehr | Hostelgames",
+  "seoD": "Würfelspiele für unterwegs – Regeln, Kurzanleitungen und Online-Spielblock. Ihr braucht nur ein paar Würfel oder einfach euer Handy.",
+  "h1": "Würfelspiele",
+  "sub": "Eine Handvoll Würfel, etwas Glück und viel Geschrei.",
+  "aboutNav": "Über Würfelspiele",
+  "lead": "Würfelspiele sind schnell erklärt und leicht mitzuspielen – ideal, wenn ständig Leute kommen und gehen.",
+  "aboutH": "Würfelspiele für unterwegs",
+  "about": [
+    "Die meisten Würfelspiele brauchen nur ein paar normale Würfel: Bei Kniffel sind es fünf, bei Jule reicht einer. Wer würfelt, ist sofort dabei – auch ohne jede Regel zu kennen.",
+    "Kein Block und kein Stift? Für manche Spiele gibt es einen Online-Spielblock, der die Punkte für euch zusammenzählt und auf eurem Handy bleibt."
+  ],
+  "faqH": "Häufige Fragen",
+  "faq": [
+    {
+      "q": "Wie viele Würfel brauchen wir?",
+      "a": "Das hängt vom Spiel ab – jede Kachel führt zur Regelseite, auf der genau steht, wie viele Würfel ihr braucht."
+    },
+    {
+      "q": "Brauche ich Block und Stift?",
+      "a": "Nicht bei Spielen mit Online-Spielblock: Er läuft im Browser, braucht keine Anmeldung und speichert nur auf deinem Gerät."
+    }
+  ]
+}

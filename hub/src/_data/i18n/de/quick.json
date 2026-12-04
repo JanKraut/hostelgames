@@ -1,0 +1,25 @@
+{
+  "slug": "schnelle-spiele",
+  "seoT": "Schnelle Spiele: Kurze Karten- & Würfelspiele für zwischendurch | Hostelgames",
+  "seoD": "Karten- und Würfelspiele mit kurzen Runden – in ein paar Minuten erklärt, ideal vor dem Check-out, im Zug oder während ihr auf die anderen wartet.",
+  "h1": "Schnelle Spiele",
+  "sub": "Kurze Regeln, kurze Runden – für die Zeit vor dem Check-out oder während ihr auf die anderen wartet.",
+  "aboutNav": "Auswahl",
+  "lead": "Diese Spiele erklärst du in ein paar Minuten, und eine Runde ist vorbei, bevor sich jemand langweilt.",
+  "aboutH": "Welche Spiele gelten als schnell?",
+  "about": [
+    "Ein Spiel gilt als schnell, wenn eine Runde höchstens {max} Minuten dauert – gemessen am oberen Wert der Spieldauer, die beim Spiel angegeben ist.",
+    "Wie lange es wirklich dauert, hängt von eurer Runde ab: Mehr Spieler und lange Diskussionen machen jedes Spiel länger. Schnelle Spiele lassen sich gut nach einer Runde beenden und eignen sich deshalb auch zum Aufwärmen."
+  ],
+  "faqH": "Häufige Fragen",
+  "faq": [
+    {
+      "q": "Wie lange dauert eine Runde wirklich?",
+      "a": "Die Zeiten sind Richtwerte für eine durchschnittliche Runde. Mit weniger Spielern und wenn alle die Regeln schon kennen, seid ihr meist am unteren Ende."
+    },
+    {
+      "q": "Kann man mehrere Runden hintereinander spielen?",
+      "a": "Ja – dafür sind schnelle Spiele gemacht. Spielt, bis jemand eine vereinbarte Zahl an Siegen hat oder der Bus kommt."
+    }
+  ]
+}

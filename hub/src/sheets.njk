@@ -1,0 +1,51 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}{{ lang.t.sheets.slug }}/"
+layout: layouts/hubpage.njk
+textKey: sheets
+eleventyComputed:
+  subpath: "{{ lang.t.sheets.slug }}/"
+  pageTitle: "{{ lang.t.sheets.seoT }}"
+  pageDescription: "{{ lang.t.sheets.seoD }}"
+---
+{%- from "blocks.njk" import secnav, faq -%}
+{%- from "gametiles.njk" import gameTiles -%}
+{#- Online score sheets: every game with "scoresheet" in its pages (tag scoresheet), one section
+    per category (ids cards, dice, drinking – the menu links to them). Tiles open the score sheet
+    itself. Categories without a score sheet are left out. Texts under `sheets`. -#}
+{%- set t = lang.t -%}
+{%- set p = t.sheets -%}
+{%- set f = t.filter -%}
+{%- set all = filters.withTag(lang.code, "scoresheet") -%}
+{%- set nav = [] -%}
+{%- for c in ["cards", "dice", "drinking"] %}{% if filters.countTags(lang.code, [c, "scoresheet"]) %}{% set nav = (nav.push([c, t.categories[c].name]), nav) %}{% endif %}{% endfor -%}
+
+{{ secnav(t.navLabel, nav.concat([["about", p.aboutNav], ["faq", f.faqNav]])) }}
+
+<main class="wrap">
+  <p class="lead">{{ p.lead | safe }}</p>
+  {%- for c in nav %}
+  {%- set list = filters.withTags(lang.code, [c[0], "scoresheet"]) %}
+  <section id="{{ c[0] }}">
+    <h2>{{ c[1] }}</h2>
+    {{ gameTiles(list, lang, t, site, "", "scoresheet/") }}
+  </section>
+  {%- endfor %}
+  {%- if all | selectattr("soon") | length %}
+  <p class="hubnote">{{ f.soonNote }}</p>
+  {%- endif %}
+
+  <section id="about">
+    <h2>{{ p.aboutH }}</h2>
+    {%- for para in p.about %}
+    <p>{{ para | safe }}</p>
+    {%- endfor %}
+  </section>
+
+  {{ faq(p) }}
+
+  {% include "filterlinks.njk" %}
+</main>

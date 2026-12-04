@@ -1,0 +1,65 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}{{ lang.t.az.slug }}/"
+layout: layouts/hubpage.njk
+textKey: az
+script: allgames.js
+eleventyComputed:
+  subpath: "{{ lang.t.az.slug }}/"
+  pageTitle: "{{ lang.t.az.seoT }}"
+  pageDescription: "{{ lang.t.az.seoD }}"
+---
+{%- from "blocks.njk" import secnav, faq -%}
+{%- from "gametiles.njk" import gameTiles -%}
+{#- All games A–Z (_data/filters.js), grouped by first letter. Above the list filter buttons
+    (assets/allgames.js): one category (all / cards / dice / drinking) plus any number of tags
+    (2 players, large groups, quick, score sheet); a game must have all chosen tags.
+    The choice is kept in the address (?c=cards&f=two,quick), so a filtered list can be shared.
+    Without JavaScript the full list shows. Texts under `az` and `filter`. -#}
+{%- set t = lang.t -%}
+{%- set a = t.az -%}
+{%- set f = t.filter -%}
+{%- set all = filters.byLang[lang.code] -%}
+{%- set groups = all | groupby("letter") -%}
+{%- set letters = [] -%}
+{%- for letter, list in groups %}{% set letters = (letters.push(["letter-" + (letter | lower if letter != "#" else "num"), letter]), letters) %}{% endfor -%}
+
+{{ secnav(t.navLabel, letters.concat([["faq", f.faqNav]])) }}
+
+<main class="wrap">
+  <section id="games" class="az" data-count="{{ f.count }}" data-count-one="{{ f.countOne }}">
+    <div class="fbar js-only">
+      <div class="fseg" role="group" aria-label="{{ a.catLabel }}">
+        <button type="button" class="fbtn" data-cat="" aria-pressed="true">{{ a.allCats }}</button>
+        {%- for c in ["cards", "dice", "drinking"] %}
+        <button type="button" class="fbtn" data-cat="{{ c }}" aria-pressed="false">{{ t.categories[c].name }}</button>
+        {%- endfor %}
+      </div>
+      <div class="ftags" role="group" aria-label="{{ a.tagLabel }}">
+        {%- for tag in filters.chips %}{% if tag not in ["cards", "dice", "drinking"] %}
+        <button type="button" class="fbtn" data-tag="{{ tag }}" aria-pressed="false">{{ f.tags[tag] }}</button>
+        {%- endif %}{% endfor %}
+      </div>
+    </div>
+    <p class="fcount" aria-live="polite">{{ (f.countOne if all.length == 1 else f.count) | replace("{n}", all.length) }}</p>
+
+    {%- for letter, list in groups %}
+    <div class="az-letter" id="letter-{{ letter | lower if letter != '#' else 'num' }}">
+      <h2>{{ letter }}</h2>
+      {{ gameTiles(list, lang, t, site) }}
+    </div>
+    {%- endfor %}
+
+    <div class="fempty" hidden>
+      <p>{{ a.empty }}</p>
+      <button type="button" class="ctabtn js-reset">{{ a.reset }}</button>
+    </div>
+  </section>
+
+  {{ faq(a) }}
+
+  {% include "filterlinks.njk" %}
+</main>

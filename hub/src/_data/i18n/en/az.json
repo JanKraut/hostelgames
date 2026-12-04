@@ -1,0 +1,27 @@
+{
+  "slug": "all-games",
+  "seoT": "All Games A–Z: Card, Dice & Drinking Games | Hostelgames",
+  "seoD": "Every card, dice and drinking game on Hostelgames from A to Z – filter by category, number of players or playing time and find the right game for your group.",
+  "h1": "All games A–Z",
+  "sub": "Every card, dice and drinking game on Hostelgames – filter by category, group size or playing time.",
+  "catLabel": "Category",
+  "allCats": "All",
+  "tagLabel": "Filter",
+  "empty": "No game matches all of these filters.",
+  "reset": "Reset filters",
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "How do I find the right game for my group?",
+      "a": "Pick a category and add filters such as “For 2 players” or “Quick”. Only games that match every filter stay in the list. The address keeps your choice, so you can share the filtered list with your group."
+    },
+    {
+      "q": "Is everything on Hostelgames free?",
+      "a": "Yes. Rules, quick starts and online score sheets are free and work without an account or app."
+    },
+    {
+      "q": "Which games are coming next?",
+      "a": "Games marked “soon” are already being written. New games appear in this list automatically as soon as they go live."
+    }
+  ]
+}

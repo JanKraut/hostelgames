@@ -1,0 +1,29 @@
+{
+  "slug": "card-games",
+  "seoT": "Card Games: Rules for the Best Hostel Card Games | Hostelgames",
+  "seoD": "Card games from hostels around the world – rules, quick starts and score sheets for Shithead and many more, explained in minutes.",
+  "h1": "Card games",
+  "sub": "One deck, a few rules – the card games people play in hostels all over the world.",
+  "aboutNav": "About card games",
+  "lead": "Learn the rules in a few minutes, deal the cards and play – with two people or the whole common room.",
+  "aboutH": "Card games for travellers",
+  "about": [
+    "A deck of cards fits in any backpack and works without electricity, Wi-Fi or a shared language. That’s why card games are the classic way to meet people in a hostel.",
+    "For most games here, one standard deck is enough. Each rule page lists exactly which cards you need, how many people can play and how long a round takes."
+  ],
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "Which card game is easiest to learn?",
+      "a": "Look for a low “easy – complex” value in the fact sheet at the top of each rule page. Quick start pages explain the basics on a single phone screen."
+    },
+    {
+      "q": "Can we play with a different deck?",
+      "a": "Often, yes. The rule page of each game says which deck it needs and what you can use instead."
+    },
+    {
+      "q": "Can I filter card games by number of players?",
+      "a": "Yes – use the links under “Narrow it down” or the filters on the A–Z list, for example card games for 2 players or for large groups."
+    }
+  ]
+}

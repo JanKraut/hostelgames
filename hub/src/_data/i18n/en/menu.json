@@ -1,0 +1,130 @@
+{
+  "label": "Main menu",
+  "open": "Open menu",
+  "soonBadge": "soon",
+  "find": "Find",
+  "cards": "Card games",
+  "dice": "Dice games",
+  "drinking": "Drinking games",
+  "more": "More",
+  "play": "Play online",
+  "findItems": [
+    {
+      "key": "az",
+      "label": "All games A–Z"
+    },
+    {
+      "key": "finder",
+      "label": "Find a game",
+      "sub": "Game finder"
+    },
+    {
+      "key": "quick",
+      "label": "Quick games",
+      "sub": "up to 20 minutes"
+    },
+    {
+      "key": "players",
+      "label": "By number of players"
+    },
+    {
+      "key": "two",
+      "label": "For 2 players"
+    },
+    {
+      "key": "groups",
+      "label": "For big groups"
+    },
+    {
+      "key": "online",
+      "label": "Playable online"
+    },
+    {
+      "key": "nogear",
+      "label": "No cards or dice needed"
+    },
+    {
+      "key": "language",
+      "label": "By language"
+    }
+  ],
+  "randomK": "Random game",
+  "randomH": "Let us surprise you",
+  "randomBtn": "Surprise me!",
+  "popular": "Popular",
+  "moreH": {
+    "cards": "More card games",
+    "dice": "More dice games",
+    "drinking": "More drinking games"
+  },
+  "all": {
+    "cards": "All card games",
+    "dice": "All dice games",
+    "drinking": "All drinking games"
+  },
+  "sheetBadge": "Score sheet",
+  "sheets": "Online score sheets",
+  "sheet": "Online score sheet",
+  "printSheets": "Printable score sheets",
+  "printSheetsSub": "as PDF",
+  "noPenH": "No pad, no pen",
+  "noPenP": "Score sheet and dice are online.",
+  "featured": {
+    "shithead": {
+      "k": "Most popular card game",
+      "p": "Play against bots right in your browser – no sign-up, works offline too.",
+      "btn": "Play online now",
+      "sub": "against bots"
+    },
+    "kingscup": {
+      "k": "Most popular drinking game",
+      "p": "Cards in a circle, a rule for every card – and the King’s Cup waits in the middle.",
+      "btn": "Read the rules"
+    },
+    "dice": {
+      "k": "No dice with you?",
+      "h": "Online dice",
+      "sub": "For every dice game",
+      "p": "Roll dice right in your browser – for Kniffel, Jule and any other dice game.",
+      "btn": "Roll now"
+    }
+  },
+  "soon": {
+    "bullshit": "Bullshit",
+    "poker": "Poker",
+    "romme": "Rummy",
+    "skat": "Skat",
+    "maexchen": "Mia",
+    "perudo": "Perudo",
+    "schocken": "Schocken",
+    "zehntausend": "Farkle",
+    "busfahrer": "Ride the Bus",
+    "beerpong": "Beer Pong",
+    "neverhaveiever": "Never Have I Ever",
+    "flipcup": "Flip Cup",
+    "higherlower": "Higher or Lower",
+    "mostlikely": "Most Likely To",
+    "paranoia": "Paranoia",
+    "maexchendrink": "Mia as a drinking game",
+    "assholedrink": "Asshole as a drinking game"
+  },
+  "soonSub": {
+    "busfahrer": "With cards",
+    "beerpong": "With cups and a ball",
+    "neverhaveiever": "No gear needed"
+  },
+  "helpersH": "Game helpers",
+  "learnH": "Learn & print",
+  "hostelgamesH": "Hostelgames",
+  "moreItems": {
+    "whoStarts": "Who goes first?",
+    "sheetsOnline": "Online score sheets",
+    "diceOnline": "Online dice",
+    "print": "Printables",
+    "printSub": "Rules & score sheets",
+    "quiz": "Quiz",
+    "quizSub": "Test your rules knowledge",
+    "offline": "Play offline",
+    "offlineSub": "Rules without Wi-Fi"
+  }
+}

@@ -1,0 +1,53 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}{{ lang.t.language.slug }}/"
+layout: layouts/hubpage.njk
+textKey: language
+eleventyComputed:
+  subpath: "{{ lang.t.language.slug }}/"
+  pageTitle: "{{ lang.t.language.seoT }}"
+  pageDescription: "{{ lang.t.language.seoD }}"
+---
+{%- from "blocks.njk" import secnav, faq -%}
+{%- from "gametiles.njk" import gameLinks -%}
+{#- Games by language (_data/filters.js → languages): every language some game offers
+    ("languages" in game.json; names and flags from @hostelgames/core/languages), with its games.
+    The tiles link straight to that language version of the game. Texts under `language`. -#}
+{%- set t = lang.t -%}
+{%- set p = t.language -%}
+{%- set f = t.filter -%}
+{%- set langs = filters.languages(lang.code) -%}
+
+{{ secnav(t.navLabel, [
+  ["languages", p.listNav],
+  ["faq", f.faqNav]
+]) }}
+
+<main class="wrap">
+  <section id="languages">
+    <h2>{{ p.listH | replace("{n}", langs.length) }}</h2>
+    <p class="lead">{{ p.lead | safe }}</p>
+    <ul class="langjump">
+      {%- for l in langs %}
+      {%- set n = l.games.length %}
+      <li><a href="#lang-{{ l.code }}"><span class="langjump-flag" aria-hidden="true">{{ l.flag }}</span><span class="langjump-name" lang="{{ l.code }}">{{ l.name }}</span><small>{{ (f.countOne if n == 1 else f.count) | replace("{n}", n) }}</small></a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  {%- for l in langs %}
+  {%- set n = l.games.length %}
+  <section id="lang-{{ l.code }}" class="langsec">
+    <h2><span aria-hidden="true">{{ l.flag }}</span> <span lang="{{ l.code }}">{{ l.name }}</span></h2>
+    <p class="hubnote">{{ (p.inOne if n == 1 else p.inMany) | replace("{n}", n) }}</p>
+    {{ gameLinks(l.games, lang, t, site, l.code) }}
+  </section>
+  {%- endfor %}
+
+  {{ faq(p) }}
+
+  {% include "filterlinks.njk" %}
+</main>

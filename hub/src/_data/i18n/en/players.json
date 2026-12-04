@@ -1,0 +1,26 @@
+{
+  "slug": "games-by-number-of-players",
+  "seoT": "Games by Number of Players: From 1 to 10+ | Hostelgames",
+  "seoD": "How many of you are there? Find card, dice and drinking games for exactly your group size – from solo to more than ten players.",
+  "h1": "Games by number of players",
+  "sub": "How many of you are there? Find the games made for exactly your group.",
+  "listNav": "Number of players",
+  "listH": "How many of you are there?",
+  "lead": "Pick your group size and see which games work for exactly that many people.",
+  "oneH": "1 person",
+  "nH": "{n} people",
+  "moreH": "More than {n} people",
+  "moreShort": "{n}+",
+  "noGame": "No game for this number yet.",
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "Where do the numbers come from?",
+      "a": "From the number of players shown for each game. Many games also work with more people, but turns get slower."
+    },
+    {
+      "q": "What if we’re more than a game allows?",
+      "a": "Split into two tables, or pick a game from “For large groups”."
+    }
+  ]
+}

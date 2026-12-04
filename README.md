@@ -17,6 +17,7 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `games/<slug>/` | Ein Spiel, eigene Eleventy-Seite mit `game.json`, Texten, Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
 | `hub/src/<name>.njk` | Eigene Seiten des Hubs (Textseiten und Werkzeuge): Liste in `hub/src/_data/hubpages.js`, Rahmen `layouts/hubpage.njk`, Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
+| `hub/src/_includes/hubnav.njk`, `hubmenu.njk` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien in `hub/src/_data/menu.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
 | `scripts/build-all.js` | Baut Hub und alle Spiele in ein gemeinsames `_site/` |
 | `scripts/run.js` | `npm start/test/check -- <slug>` für ein Spiel |
 | `scripts/new-game.js`, `scripts/template/` | Legt ein neues Spiel an (`npm run new-game`) |
@@ -180,9 +181,17 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots. Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien in `src/` passen (`index.njk`, `strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk`) |
 | `sections` | `["setup", "how-to-play", "swap", "scoring", "variants", "faq", "practice"]` | Abschnitte (Anker-IDs) der Regelseite in der Reihenfolge der Abschnittsleiste – die einzige Stelle, an der sie stehen. Das Layout baut daraus die Leiste (Beschriftung `rules.nav.<id>`), `npm run check` und die Tests prüfen die Seite dagegen. Immer `setup`, `how-to-play`, `variants`, `faq`; `scoring` nach `how-to-play`; `practice` = Quiz |
 | `related` | `["president"]` | ähnliche Spiele (Slugs), optional |
-| `players`, `duration` | `{ "min": 3, "max": 6 }`, `"20–30 min"` | optional, für die Startseite |
+| `players`, `duration` | `{ "min": 3, "max": 6 }`, `"20–30 min"` | optional, für die Startseite und die Filterseiten (siehe unten) |
+| `tags` | `["nogear"]` | optional: Filter-Tags, die sich nicht ableiten lassen (`MANUAL_TAGS`); `nogear` = braucht weder Karten noch Würfel |
 | `factsheet` | `{ "scales": [["luck", "skill", 35], ["easy", "complex", 20], ["kids", "adults", 15]], "people": [2, 3] }` | optional: Steckbrief im Kopf der Regelseite (`packages/core/includes/factsheet.njk`). `scales`: zwei Texte aus `info` und ein Wert 0–100; `people`: Personen im Symbol der beiden Spielergruppen (1–3); `id`: Anker (Standard `factsheet`) |
 | `testShards`, `deploy.environment` | `3` | nur für die CI, siehe unten |
+
+**Filter-Tags** (Seiten des Finden-Menüs und Kategorie-Seiten auf hostelgames.com) entstehen automatisch aus diesen Feldern (`gameTags` in
+`packages/core/lib/games.js`): Kategorie, `two` (2 Personen möglich), `groups` (ab `GROUP_MIN` = 7 Personen),
+`quick` (oberer Wert von `duration` höchstens `QUICK_MAX` = 20 Minuten), `scoresheet`, `online` (`play`),
+dazu von Hand `nogear` (Feld `tags`).
+Ein neues Spiel erscheint so ohne weitere Arbeit auf allen passenden Seiten (`hub/src/_data/filters.js`).
+Auf hostelgames.com stehen Spiele im Entwurf dort mit „bald“ und ohne Link.
 
 Eine neue Sprache, die noch kein Spiel hat, kommt zuerst nach `packages/core/lib/languages.js`
 (und ihre Flagge nach `packages/core/includes/flags.njk`), dann in `languages` des Spiels.

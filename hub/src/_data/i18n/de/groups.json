@@ -1,0 +1,25 @@
+{
+  "slug": "spiele-fuer-grosse-gruppen",
+  "seoT": "Spiele für große Gruppen: Karten-, Würfel- & Trinkspiele für viele | Hostelgames",
+  "seoD": "Karten-, Würfel- und Trinkspiele für große Gruppen – für den Gemeinschaftsraum, die Hostelbar oder einen ganzen Schlafsaal, der zusammen spielen will.",
+  "h1": "Spiele für große Gruppen",
+  "sub": "Für den Gemeinschaftsraum, die Hostelbar oder einen ganzen Schlafsaal, der zusammen spielen will.",
+  "aboutNav": "Auswahl",
+  "lead": "Der ganze Tisch will mitspielen? Diese Spiele funktionieren auch, wenn viele Leute gleichzeitig dabei sind.",
+  "aboutH": "Welche Spiele gelten als Spiele für große Gruppen?",
+  "about": [
+    "Ein Spiel steht hier, wenn {min} oder mehr Personen an einem Tisch mitspielen können – gemessen an der Spieleranzahl, die beim Spiel angegeben ist.",
+    "In großen Runden wartest du länger, bis du dran bist. Spiele, bei denen in jedem Zug alle etwas zu tun haben – wie viele Trinkspiele –, halten die Stimmung oben."
+  ],
+  "faqH": "Häufige Fragen",
+  "faq": [
+    {
+      "q": "Wie viele Leute können höchstens mitspielen?",
+      "a": "Auf jeder Kachel steht, für wie viele Spieler ein Spiel gedacht ist. Darüber hinaus werden die Wartezeiten lang – dann teilt ihr euch besser auf."
+    },
+    {
+      "q": "Was tun, wenn wir für ein Spiel zu viele sind?",
+      "a": "Teilt euch auf zwei Tische auf und tauscht nach jeder Runde Spieler – so mischt sich die Gruppe auch gleich."
+    }
+  ]
+}

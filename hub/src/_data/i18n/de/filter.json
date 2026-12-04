@@ -1,0 +1,17 @@
+{
+  "gamesNav": "Spiele",
+  "faqNav": "FAQ",
+  "count": "{n} Spiele",
+  "countOne": "1 Spiel",
+  "soonNote": "Spiele mit „bald“ entstehen gerade – sie werden hier verlinkt, sobald sie fertig sind.",
+  "moreH": "Weitere Spiele finden",
+  "tags": {
+    "two": "Für 2 Personen",
+    "groups": "Große Gruppen",
+    "quick": "Schnell",
+    "scoresheet": "Online-Spielblock"
+  },
+  "refineH": "Genauer suchen",
+  "comingH": "Bald dabei",
+  "empty": "Hier ist noch kein Spiel – die ersten entstehen gerade."
+}

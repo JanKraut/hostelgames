@@ -1,0 +1,100 @@
+{#- Menu of hostelgames.com on phones and narrow screens: burger button at the end of the
+    top row (sitehead.njk includes it as `headmenu`), after QR and language. The panel lists
+    Find, the game categories and More as accordion sections (<details name="hubacc">: one open
+    at a time, class "nested" so core.js leaves them alone); at the bottom "Play online" and the
+    light / dark switch. Same content as hubnav.njk (wide screens), stacked. -#}
+{%- from "hubmenu-macros.njk" import icon, gameHref, href, gameName, players, art, item -%}
+{%- set t = lang.t -%}
+{%- set m = t.menu -%}
+{%- set whoUrl = lang.path + hubpages.subpaths("whoStarts")[lang.code] -%}
+{%- set offUrl = lang.path + hubpages.subpaths("offline")[lang.code] -%}
+{%- set soonIcons = {"busfahrer": "bus", "beerpong": "pong", "neverhaveiever": "hand"} -%}
+{%- set randomGames = [] -%}
+{%- for g in games %}{% set randomGames = (randomGames.push(gameHref(g, lang, site) | trim), randomGames) %}{% endfor -%}
+<details class="hm">
+  <summary class="topbtn hm-btn" aria-label="{{ m.open }}">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="b-open" d="M4 6h16M4 12h16M4 18h16"/><path class="b-close" d="M6 6l12 12M18 6 6 18"/></svg>
+  </summary>
+  <nav class="hm-panel" aria-label="{{ m.label }}">
+
+    <details class="hm-sec nested" name="hubacc">
+      <summary class="hm-sum hn-sm">{{ m.find }}{{ icon("chev", 14) }}</summary>
+      <div class="hm-body">
+        {%- for grp in [m.findItems.slice(0, 3), m.findItems.slice(3, 6), m.findItems.slice(6, 9)] %}
+        <div class="hm-grp">{% for f in grp %}{{ item(f.key, f.label, hubpages.url(f.key, lang), f.sub, f.key == "finder", m) }}{% endfor %}</div>
+        {%- endfor %}
+        <a class="hn-item hm-random js-random" href="{{ lang.path }}" data-games='{{ randomGames | dump | safe }}'><span class="hn-ic">{{ icon("shuffle") }}</span><span class="hn-tx">{{ m.randomK }}<small>{{ m.randomH }}</small></span><span class="hn-arr" aria-hidden="true">→</span></a>
+      </div>
+    </details>
+
+    {%- for cat in menu.categories %}
+    <details class="hm-sec nested" name="hubacc">
+      <summary class="hm-sum">{{ m[cat.key] }}{{ icon("chev", 14) }}</summary>
+      <div class="hm-body">
+        {%- if cat.featured %}
+        {%- set f = m.featured[cat.featured.slug] %}
+        <div class="hm-catch">
+          <span class="hm-ct"><span class="hn-k">{{ f.k }}</span><span class="hn-h">{{ gameName(cat.featured, t) }}</span><span class="hn-s">{{ players(cat.featured, t) }}{% if f.sub %} · {{ f.sub }}{% endif %}</span></span>
+          {%- if "play" in cat.featured.pages %}
+          <a class="hn-cta" href="{{ gameHref(cat.featured, lang, site, 'play/') }}">{{ icon("play", 14) }}{{ m.play }}</a>
+          {%- else %}
+          <a class="hn-cta" href="{{ gameHref(cat.featured, lang, site) }}">{{ f.btn }}</a>
+          {%- endif %}
+        </div>
+        {%- elif cat.key == "dice" %}
+        {%- set f = m.featured.dice %}
+        <div class="hm-catch">
+          <span class="hm-ct"><span class="hn-k">{{ f.k }}</span><span class="hn-h">{{ f.h }}</span><span class="hn-s">{{ f.sub }}</span></span>
+          <a class="hn-cta">{{ f.btn }}</a>
+        </div>
+        {%- endif %}
+
+        <span class="hn-cap">{{ m.popular }}</span>
+        <div class="hm-grp">
+          {%- for g in cat.popular %}
+          <a class="hn-game" href="{{ gameHref(g, lang, site) }}">{{ art(menu.art[g.slug] or []) }}<span class="hn-tx">{{ gameName(g, t) }}<small>{{ players(g, t) }}</small></span>{% if "scoresheet" in g.pages %}<span class="hn-badge">{{ m.sheetBadge }}</span>{% endif %}</a>
+          {%- endfor %}
+          {%- for s in cat.popularSoon %}
+          <a class="hn-game"><span class="hn-art hn-art-ic" aria-hidden="true">{{ icon(soonIcons[s] or "die", 22) }}</span><span class="hn-tx">{{ m.soon[s] }}<small>{{ m.soonSub[s] }}</small></span><span class="hn-soon">{{ m.soonBadge }}</span></a>
+          {%- endfor %}
+        </div>
+        {%- if cat.key == "dice" %}
+        <p class="hn-note"><span class="hn-ic">{{ icon("nopen") }}</span><span><b>{{ m.noPenH }}:</b> {{ m.noPenP }}</span></p>
+        {%- endif %}
+
+        <span class="hn-cap">{{ m.moreH[cat.key] }}</span>
+        <div class="hm-grp">
+          <div class="hm-chips">
+            {%- for e in cat.more %}
+            {%- if e.game %}<a class="hm-chip" href="{{ gameHref(e.game, lang, site) }}">{{ gameName(e.game, t) }}</a>
+            {%- else %}<a class="hm-chip is-soon">{{ m.soon[e.soon] }}<span class="hn-soon">{{ m.soonBadge }}</span></a>{% endif %}
+            {%- endfor %}
+          </div>
+          {%- if cat.sheets.length %}
+          <a class="hn-item" href="{{ hubpages.url('sheets', lang) }}#{{ cat.key }}"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ m.sheets if cat.sheets.length > 1 else m.sheet }}</span><span class="hn-arr" aria-hidden="true">→</span></a>
+          {%- endif %}
+          {%- if cat.key == "dice" %}{{ item("print", m.printSheets, "", m.printSheetsSub, true, m) }}{% endif %}
+        </div>
+        <a class="ctabtn go hn-all hm-all" href="{{ hubpages.url(cat.key, lang) }}">{{ m.all[cat.key] }}<span class="go-ic" aria-hidden="true"></span></a>
+      </div>
+    </details>
+    {%- endfor %}
+
+    <details class="hm-sec nested" name="hubacc">
+      <summary class="hm-sum hn-sm">{{ m.more }}{{ icon("chev", 14) }}</summary>
+      <div class="hm-body">
+        <span class="hn-cap">{{ m.helpersH }}</span>
+        <div class="hm-grp">{{ item("hand", m.moreItems.whoStarts, whoUrl) }}{{ item("sheet", m.moreItems.sheetsOnline, hubpages.url("sheets", lang)) }}{{ item("die", m.moreItems.diceOnline, "", "", true, m) }}</div>
+        <span class="hn-cap">{{ m.learnH }}</span>
+        <div class="hm-grp">{{ item("print", m.moreItems.print, "", m.moreItems.printSub, true, m) }}{{ item("quiz", m.moreItems.quiz, "", m.moreItems.quizSub, true, m) }}</div>
+        <span class="hn-cap">{{ m.hostelgamesH }}</span>
+        <div class="hm-grp">{{ item("offline", m.moreItems.offline, offUrl, m.moreItems.offlineSub) }}</div>
+      </div>
+    </details>
+
+    <div class="hm-foot">
+      <a class="hn-play" href="{{ hubpages.url('online', lang) }}">{{ icon("play", 14) }}{{ m.play }}</a>
+      <span class="hm-theme">{% include "themeswitch.njk" %}</span>
+    </div>
+  </nav>
+</details>

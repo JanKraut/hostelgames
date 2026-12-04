@@ -1,0 +1,60 @@
+{#- Building blocks of the hub menu (hubnav.njk on wide screens, hubmenu.njk on phones). -#}
+{%- from "card.njk" import chCard -%}
+{%- from "dice.njk" import die -%}
+
+{#- Line icon (24 × 24, stroke in currentColor). -#}
+{% macro icon(name, size=20) -%}
+{%- set paths = {
+  "az": '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+  "finder": '<path d="m4 20 10-10M14 4v3M14 13v3M20 10h-3M11 10H8M18 6l-2 2M18 14l-2-2"/>',
+  "quick": '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+  "players": '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 8h4M19 6v4"/>',
+  "two": '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c2.8 0 5 2.2 5 5"/>',
+  "groups": '<circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="6" r="2.5"/><path d="M2 19c0-2.8 2.2-5 5-5M22 19c0-2.8-2.2-5-5-5M7 20c0-2.8 2.2-5 5-5s5 2.2 5 5"/>',
+  "online": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M10.5 8.5v5l4-2.5z"/>',
+  "nogear": '<rect x="4" y="5" width="9" height="13" rx="1.5"/><rect x="13" y="11" width="7" height="7" rx="1.5"/><path d="M3 3l18 18"/>',
+  "language": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  "shuffle": '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  "sheet": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  "print": '<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+  "nopen": '<path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M3 3l18 18"/>',
+  "hand": '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7s-5-2-6-4l-2-4a1.5 1.5 0 0 1 2.6-1.5L8 13"/>',
+  "die": '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.2"/><circle cx="16" cy="16" r="1.2"/><circle cx="12" cy="12" r="1.2"/>',
+  "quiz": '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17" r=".6"/>',
+  "offline": '<path d="M2 8.5a15 15 0 0 1 4-2.6M22 8.5A15 15 0 0 0 10 5.2M5 12.5a10 10 0 0 1 3-2M19 12.5a10 10 0 0 0-4.5-2.4M8.5 16a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/><circle cx="12" cy="19.5" r=".8"/>',
+  "bus": '<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/>',
+  "pong": '<path d="M4 10h7l-1 10H5zM13 10h7l-1 10h-5z"/><circle cx="12" cy="5" r="2.2"/>',
+  "play": '<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor" stroke="none"/>',
+  "chev": '<path d="m6 9 6 6 6-6"/>'
+} -%}
+<svg class="hn-i" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ 3 if name == 'chev' else 2 }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ paths[name] | safe }}</svg>
+{%- endmacro %}
+
+{#- Start page of a game in this language (as on the hub start page); sub = e.g. "play/". -#}
+{% macro gameHref(game, lang, site, sub="") -%}
+{{ (game.domain + '/' if (site.indexable and game.domain) else '/' + game.path + '/') + ((lang.path | replace("/", "", 1)) if (lang.code in game.languages) else "") + sub }}
+{%- endmacro %}
+
+{#- href attribute, or nothing for a page that doesn't exist yet (the entry stays, without a link). -#}
+{% macro href(url) -%}{% if url %} href="{{ url }}"{% endif %}{%- endmacro %}
+
+{#- Name of a game: from the hub's texts (games.<slug>.name), otherwise game.json. -#}
+{% macro gameName(game, t) -%}{{ t.games[game.slug].name if (t.games and t.games[game.slug] and t.games[game.slug].name) else game.name }}{%- endmacro %}
+
+{% macro players(game, t) -%}
+{%- if game.players and game.players.min == game.players.max %}{{ t.mPlayersN | replace("{n}", game.players.min) }}
+{%- elif game.players %}{{ t.mPlayers | replace("{min}", game.players.min) | replace("{max}", game.players.max) }}{% endif -%}
+{%- endmacro %}
+
+{#- Small picture of a game: cards [rank, suit] as mini cards, numbers as dice. -#}
+{% macro art(items) -%}
+<span class="hn-art" aria-hidden="true">
+  {%- for a in items %}{% if a.length %}{{ chCard(a[0], a[1]) }}{% else %}{{ die(a, "xs") }}{% endif %}{% endfor -%}
+</span>
+{%- endmacro %}
+
+{#- A plain entry: icon, label, optional second line, optional "soon". -#}
+{% macro item(iconName, label, url="", sub="", soon=false, m={}) -%}
+<a class="hn-item"{{ href(url) }}><span class="hn-ic">{{ icon(iconName) }}</span><span class="hn-tx">{{ label }}{% if sub %}<small>{{ sub }}</small>{% endif %}</span>{% if soon %}<span class="hn-soon">{{ m.soonBadge }}</span>{% endif %}</a>
+{%- endmacro %}
+

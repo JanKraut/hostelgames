@@ -74,8 +74,10 @@ if (themeSwitches.length) {
 // ---------- Menus in the top row: "All games" and the language menu ----------
 // Both are <details>, so they work without JavaScript. Here: only one open at a time,
 // closed on outside click or Escape. The language menu remembers the chosen language.
+// Sections inside a menu (class "nested", e.g. the hub's accordion) are left alone.
+// The hub's footer has a second language menu (.hubfoot), handled the same way.
 
-const menus = [...document.querySelectorAll(".sitehead details")];
+const menus = [...document.querySelectorAll(".sitehead details:not(.nested), .hubfoot details:not(.nested)")];
 
 for (const menu of menus) {
   menu.addEventListener("toggle", () => {
@@ -96,13 +98,15 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-document.querySelector(".langmenu")?.addEventListener("click", (event) => {
-  const link = event.target.closest("a[data-lang]");
-  if (!link) return;
-  try {
-    localStorage.setItem("lang", link.dataset.lang);
-  } catch {}
-});
+for (const langMenu of document.querySelectorAll(".langmenu")) {
+  langMenu.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-lang]");
+    if (!link) return;
+    try {
+      localStorage.setItem("lang", link.dataset.lang);
+    } catch {}
+  });
+}
 
 // "Random game": one of the other games (list in data-games); without JavaScript the hub.
 for (const link of document.querySelectorAll(".js-random")) {
@@ -121,7 +125,8 @@ for (const link of document.querySelectorAll(".js-random")) {
 // Only on sites with tracking (includes/tracking-body.njk). Shown until the visitor
 // accepts or declines; the choice is kept for data-days days in localStorage "consent".
 // "Accept" loads the tracking (window.hgTracking from tracking-head.njk). Escape only
-// closes the banner for this page, like on mut-im-rucksack.de.
+// closes the banner for this page, like on mut-im-rucksack.de. A button with
+// data-consent-open (cookie settings in the hub's footer) shows the banner again.
 
 const consent = document.querySelector(".consent");
 
@@ -138,29 +143,31 @@ if (consent) {
   const close = () => {
     consent.classList.remove("consent-in");
     document.removeEventListener("keydown", onKey);
-    setTimeout(() => consent.remove(), 300);
+    setTimeout(() => {
+      if (!consent.classList.contains("consent-in")) consent.hidden = true;
+    }, 300);
   };
   const onKey = (event) => {
     if (event.key === "Escape") close();
   };
-
-  if (!stored) {
+  const show = () => {
     consent.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => consent.classList.add("consent-in")));
     document.addEventListener("keydown", onKey);
-    consent.addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-consent]");
-      if (!button) return;
-      const value = button.dataset.consent;
-      try {
-        localStorage.setItem("consent", JSON.stringify({ value, until: Date.now() + Number(consent.dataset.days) * 864e5 }));
-      } catch {}
-      if (value === "yes") window.hgTracking?.();
-      close();
-    });
-  } else {
-    consent.remove();
-  }
+  };
+
+  consent.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-consent]");
+    if (!button) return;
+    const value = button.dataset.consent;
+    try {
+      localStorage.setItem("consent", JSON.stringify({ value, until: Date.now() + Number(consent.dataset.days) * 864e5 }));
+    } catch {}
+    if (value === "yes") window.hgTracking?.();
+    close();
+  });
+  for (const button of document.querySelectorAll("[data-consent-open]")) button.addEventListener("click", show);
+  if (!stored) show();
 }
 
 // ---------- Page links (header of a game) ----------

@@ -1,0 +1,23 @@
+{
+  "slug": "spiele-nach-sprache",
+  "seoT": "Spiele nach Sprache: Spielregeln in deiner Sprache | Hostelgames",
+  "seoD": "Regeln für Karten-, Würfel- und Trinkspiele in deiner Sprache – oder in der Sprache deines Sitznachbarn. Sieh nach, welche Spiele es in welcher Sprache gibt.",
+  "h1": "Spiele nach Sprache",
+  "sub": "Finde die Regeln in deiner Sprache – oder in der Sprache der Person neben dir.",
+  "listNav": "Sprachen",
+  "listH": "Regeln in {n} Sprachen",
+  "lead": "Viele Spiele auf Hostelgames gibt es in mehreren Sprachen. Wähl eine Sprache und sieh, welche Spiele du darin lesen kannst – die Links führen direkt zu dieser Sprachversion.",
+  "inOne": "1 Spiel in dieser Sprache",
+  "inMany": "{n} Spiele in dieser Sprache",
+  "faqH": "Häufige Fragen",
+  "faq": [
+    {
+      "q": "Kann ich auf einer Spielseite die Sprache wechseln?",
+      "a": "Ja. Jede Spielseite hat oben ein Sprachmenü – so kann jeder am Tisch die Regeln in seiner eigenen Sprache lesen."
+    },
+    {
+      "q": "Meine Sprache fehlt – was nun?",
+      "a": "Wir ergänzen Sprachen Spiel für Spiel. Englisch und Deutsch gibt es immer; weitere Sprachen folgen, zuerst bei den beliebtesten Spielen."
+    }
+  ]
+}

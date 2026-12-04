@@ -12,7 +12,24 @@ import games from "@hostelgames/core/games";
 import { LANGUAGE_CODES } from "@hostelgames/core/languages";
 import languages from "./languages.js";
 
-const list = [{ key: "offline" }, { key: "whoStarts" }];
+// Filter pages ("Find" menu): az, quick, two, groups, language, players, online, nogear; online score sheets: sheets; category pages: cards, dice,
+// drinking – see _data/filters.js.
+const list = [
+  { key: "offline" },
+  { key: "whoStarts" },
+  { key: "az" },
+  { key: "quick" },
+  { key: "two" },
+  { key: "groups" },
+  { key: "language" },
+  { key: "players" },
+  { key: "online" },
+  { key: "nogear" },
+  { key: "sheets" },
+  { key: "cards" },
+  { key: "dice" },
+  { key: "drinking" },
+];
 
 /** Folder of a page in every language: { en: "who-goes-first/", de: "wer-faengt-an/" }. */
 function subpaths(key) {
@@ -34,4 +51,9 @@ for (const { key } of list) {
   }
 }
 
-export default { list, subpaths };
+/** Address of a page in a language (e.g. "/de/schnelle-spiele/"), "" if there is no such page (menu entries without a page). */
+function url(key, lang) {
+  return list.some((page) => page.key === key) ? lang.path + subpaths(key)[lang.code] : "";
+}
+
+export default { list, subpaths, url };

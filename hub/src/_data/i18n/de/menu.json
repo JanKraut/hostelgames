@@ -1,0 +1,130 @@
+{
+  "label": "Hauptmenü",
+  "open": "Menü öffnen",
+  "soonBadge": "bald",
+  "find": "Finden",
+  "cards": "Kartenspiele",
+  "dice": "Würfelspiele",
+  "drinking": "Trinkspiele",
+  "more": "Mehr",
+  "play": "Online spielen",
+  "findItems": [
+    {
+      "key": "az",
+      "label": "Alle Spiele A–Z"
+    },
+    {
+      "key": "finder",
+      "label": "Spiel finden",
+      "sub": "Select-o-Mat"
+    },
+    {
+      "key": "quick",
+      "label": "Schnelle Spiele",
+      "sub": "bis 20 Minuten"
+    },
+    {
+      "key": "players",
+      "label": "Nach Spieleranzahl"
+    },
+    {
+      "key": "two",
+      "label": "Für 2 Personen"
+    },
+    {
+      "key": "groups",
+      "label": "Für große Gruppen"
+    },
+    {
+      "key": "online",
+      "label": "Online spielen möglich"
+    },
+    {
+      "key": "nogear",
+      "label": "Ohne Karten und Würfel"
+    },
+    {
+      "key": "language",
+      "label": "Nach Sprache"
+    }
+  ],
+  "randomK": "Zufälliges Spiel",
+  "randomH": "Einfach überraschen lassen",
+  "randomBtn": "Überrasch mich!",
+  "popular": "Beliebt",
+  "moreH": {
+    "cards": "Weitere Kartenspiele",
+    "dice": "Weitere Würfelspiele",
+    "drinking": "Weitere Trinkspiele"
+  },
+  "all": {
+    "cards": "Alle Kartenspiele",
+    "dice": "Alle Würfelspiele",
+    "drinking": "Alle Trinkspiele"
+  },
+  "sheetBadge": "Spielblock",
+  "sheets": "Online-Spielblöcke",
+  "sheet": "Online-Spielblock",
+  "printSheets": "Spielblöcke zum Ausdrucken",
+  "printSheetsSub": "als PDF",
+  "noPenH": "Ohne Block und Stift",
+  "noPenP": "Spielblock und Würfel gibt’s online.",
+  "featured": {
+    "shithead": {
+      "k": "Beliebtestes Kartenspiel",
+      "p": "Spiel gegen Bots direkt im Browser – ohne Anmeldung, auch offline.",
+      "btn": "Jetzt online spielen",
+      "sub": "gegen Bots"
+    },
+    "kingscup": {
+      "k": "Beliebtestes Trinkspiel",
+      "p": "Karten im Kreis, jede Karte eine Regel – und in der Mitte wartet der King’s Cup.",
+      "btn": "Regeln lesen"
+    },
+    "dice": {
+      "k": "Kein Würfel dabei?",
+      "h": "Würfel online",
+      "sub": "Für jedes Würfelspiel",
+      "p": "Würfel direkt im Browser werfen – für Kniffel, Jule und jede andere Würfelrunde.",
+      "btn": "Jetzt würfeln"
+    }
+  },
+  "soon": {
+    "bullshit": "Bullshit",
+    "poker": "Poker",
+    "romme": "Rommé",
+    "skat": "Skat",
+    "maexchen": "Mäxchen",
+    "perudo": "Perudo",
+    "schocken": "Schocken",
+    "zehntausend": "Zehntausend",
+    "busfahrer": "Busfahrer",
+    "beerpong": "Beer Pong",
+    "neverhaveiever": "Ich hab noch nie",
+    "flipcup": "Flip Cup",
+    "higherlower": "Höher oder tiefer",
+    "mostlikely": "Wer würde eher?",
+    "paranoia": "Paranoia",
+    "maexchendrink": "Mäxchen als Trinkspiel",
+    "assholedrink": "Arschloch als Trinkspiel"
+  },
+  "soonSub": {
+    "busfahrer": "Ride the Bus · mit Karten",
+    "beerpong": "Mit Bechern und Ball",
+    "neverhaveiever": "Never Have I Ever · ohne Material"
+  },
+  "helpersH": "Spielhelfer",
+  "learnH": "Lernen & Ausdrucken",
+  "hostelgamesH": "Hostelgames",
+  "moreItems": {
+    "whoStarts": "Wer fängt an?",
+    "sheetsOnline": "Spielblöcke online",
+    "diceOnline": "Würfel online",
+    "print": "Zum Ausdrucken",
+    "printSub": "Regeln & Spielblöcke",
+    "quiz": "Quiz",
+    "quizSub": "Teste dein Regelwissen",
+    "offline": "Offline spielen",
+    "offlineSub": "Regeln ohne WLAN"
+  }
+}

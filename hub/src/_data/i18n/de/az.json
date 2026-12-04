@@ -1,0 +1,27 @@
+{
+  "slug": "alle-spiele",
+  "seoT": "Alle Spiele A–Z: Karten-, Würfel- & Trinkspiele | Hostelgames",
+  "seoD": "Alle Karten-, Würfel- und Trinkspiele auf Hostelgames von A bis Z – nach Kategorie, Spieleranzahl oder Spieldauer filtern und das passende Spiel für eure Runde finden.",
+  "h1": "Alle Spiele A–Z",
+  "sub": "Alle Karten-, Würfel- und Trinkspiele auf Hostelgames – gefiltert nach Kategorie, Gruppengröße oder Spieldauer.",
+  "catLabel": "Kategorie",
+  "allCats": "Alle",
+  "tagLabel": "Filter",
+  "empty": "Kein Spiel passt zu allen gewählten Filtern.",
+  "reset": "Filter zurücksetzen",
+  "faqH": "Häufige Fragen",
+  "faq": [
+    {
+      "q": "Wie finde ich das passende Spiel für unsere Runde?",
+      "a": "Wähl eine Kategorie und ergänze Filter wie „Für 2 Personen“ oder „Schnell“. In der Liste bleiben nur Spiele, die zu allen Filtern passen. Deine Auswahl steht in der Adresse – so kannst du die gefilterte Liste mit deiner Runde teilen."
+    },
+    {
+      "q": "Ist alles auf Hostelgames kostenlos?",
+      "a": "Ja. Regeln, Kurzanleitungen und Online-Spielblöcke sind kostenlos und funktionieren ohne Anmeldung und ohne App."
+    },
+    {
+      "q": "Welche Spiele kommen als Nächstes?",
+      "a": "Spiele mit „bald“ entstehen gerade. Neue Spiele erscheinen automatisch in dieser Liste, sobald sie online sind."
+    }
+  ]
+}

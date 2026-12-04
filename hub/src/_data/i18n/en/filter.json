@@ -1,0 +1,17 @@
+{
+  "gamesNav": "Games",
+  "faqNav": "FAQ",
+  "count": "{n} games",
+  "countOne": "1 game",
+  "soonNote": "Games marked “soon” are being written right now – they’ll be linked here as soon as they’re ready.",
+  "moreH": "Find more games",
+  "tags": {
+    "two": "For 2 players",
+    "groups": "Large groups",
+    "quick": "Quick",
+    "scoresheet": "Online score sheet"
+  },
+  "refineH": "Narrow it down",
+  "comingH": "Coming soon",
+  "empty": "No games here yet – the first ones are on their way."
+}

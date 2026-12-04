@@ -1,0 +1,29 @@
+{
+  "slug": "online-spielbloecke",
+  "seoT": "Online-Spielblöcke: Kostenlose Spielblöcke für Würfel- & Kartenspiele | Hostelgames",
+  "seoD": "Kein Block und kein Stift? Kostenlose Online-Spielblöcke für Würfel- und Kartenspiele – sie rechnen für euch und speichern nur auf dem Handy.",
+  "h1": "Online-Spielblöcke",
+  "sub": "Kein Block und kein Stift? Punkte einfach auf dem Handy notieren – kostenlos und ohne Anmeldung.",
+  "lead": "Punkte Runde für Runde eintragen, der Spielblock rechnet für euch zusammen. Wählt euer Spiel:",
+  "aboutNav": "So geht’s",
+  "aboutH": "So funktionieren die Online-Spielblöcke",
+  "about": [
+    "Jeder Spielblock läuft im Browser – ohne App und ohne Konto. Er speichert nur auf deinem Gerät, du kannst die Seite also schließen und später weiterspielen.",
+    "Nichts wird an einen Server geschickt oder geteilt: Wer aufschreibt, hält das Handy – genau wie beim Block aus Papier."
+  ],
+  "faqH": "Häufige Fragen",
+  "faq": [
+    {
+      "q": "Ist der Spielblock kostenlos?",
+      "a": "Ja. Alle Online-Spielblöcke auf Hostelgames sind kostenlos und funktionieren ohne Anmeldung."
+    },
+    {
+      "q": "Wird mein Spiel gespeichert?",
+      "a": "Ja, nur auf deinem Gerät. Öffne den Spielblock wieder auf demselben Handy und im selben Browser, um weiterzuspielen."
+    },
+    {
+      "q": "Können alle am Tisch den Spielstand sehen?",
+      "a": "Der Spielstand ist auf dem Handy der Person, die aufschreibt – legt es in die Mitte oder gebt es herum."
+    }
+  ]
+}
