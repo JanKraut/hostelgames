@@ -1,20 +1,10 @@
 // Kniffel's practice quiz "Does this roll count?": five rolled dice and one box from the lower section.
 // Buttons, feedback, score and flow come from the core (/assets/core/quiz.js).
 
-import { startQuiz, pick } from "./core/quiz.js";
+import { startQuiz, pick, dieHTML } from "./core/quiz.js";
 
 const $ = (id) => document.getElementById(id);
 const BOXES = JSON.parse($("quiz-boxes").textContent);
-
-// Pip positions 1–9 in the 3 × 3 grid, matching packages/core/includes/dice.njk.
-const PIPS = [[], [5], [3, 7], [3, 5, 7], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
-
-function dieHTML(n) {
-  const pips = PIPS[n];
-  let cells = "";
-  for (let i = 1; i <= 9; i++) cells += pips.includes(i) ? '<i class="p"></i>' : "<i></i>";
-  return `<span class="die" data-n="${n}">${cells}</span>`;
-}
 
 function counts(dice) {
   const map = new Map();

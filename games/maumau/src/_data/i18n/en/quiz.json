@@ -1,0 +1,12 @@
+{
+  "h": "Can I play this?",
+  "lead": "Quick test. One card is on the discard pile, you have one in your hand.",
+  "top": "on the pile",
+  "mine": "your card",
+  "q": "Can you play it?",
+  "next": "Next card",
+  "jack": "A jack fits on any card – and you make a wish.",
+  "suit": "Same suit – it fits.",
+  "rank": "Same rank – it fits.",
+  "none": "Neither suit nor rank match – you have to draw a card."
+}

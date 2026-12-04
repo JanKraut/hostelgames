@@ -1,0 +1,23 @@
+{
+  "h": "Punkte und Fähigkeiten",
+  "lead": "Kurzer Test. Eine Karte, eine Behauptung dazu – stimmt sie? Denk dran: Eine Fähigkeit gilt nur, wenn du die Karte ziehst und sofort abwirfst.",
+  "card": "die Karte",
+  "q": "Stimmt das?",
+  "next": "Nächste Karte",
+  "claimPoints": "{n} Punkte wert",
+  "claim_peek": "Fähigkeit: eigene Karte anschauen",
+  "claim_spy": "Fähigkeit: fremde Karte anschauen",
+  "claim_blind": "Fähigkeit: blind tauschen",
+  "claim_look": "Fähigkeit: anschauen und tauschen",
+  "claim_none": "keine Fähigkeit",
+  "number": "Zahlenkarten zählen ihren Augenwert: {n} Punkte.",
+  "ace": "Ein Ass ist 1 Punkt wert.",
+  "face": "Buben und Damen sind 10 Punkte wert.",
+  "redKing": "Der rote König ist die beste Karte im Spiel: −1 Punkt.",
+  "blackKing": "Ein schwarzer König ist 10 Punkte wert.",
+  "why_peek": "7 und 8: eine eigene Karte anschauen.",
+  "why_spy": "9 und 10: eine Karte eines Mitspielers anschauen.",
+  "why_blind": "Bube und Dame: eine deiner Karten mit der eines Mitspielers tauschen, ohne hinzuschauen.",
+  "why_look": "Schwarzer König: eine eigene und eine fremde Karte anschauen, dann entscheiden, ob du tauschst.",
+  "why_none": "Nur 7 bis Dame und der schwarze König haben eine Fähigkeit – diese Karte hat keine."
+}

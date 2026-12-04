@@ -1,0 +1,16 @@
+{
+  "h": "Zählt der Wurf?",
+  "lead": "Kurzer Test. Dein Zettel bisher und die Zahl, die du gerade gewürfelt hast – kommst du damit weiter?",
+  "card": "du würfelst",
+  "q": "Zählt der Wurf?",
+  "next": "Nächster Wurf",
+  "sheetEmpty": "Noch nichts notiert",
+  "sheetThere": "Notiert: {list}",
+  "sheetTurn": "1 bis 6 notiert, noch nichts gestrichen",
+  "sheetBack": "1 bis 6 notiert · gestrichen: {list}",
+  "write": "Du brauchst die {need} – notier sie.",
+  "strike": "Auf dem Rückweg brauchst du die {need} – streich sie.",
+  "miss": "Du brauchst die {need} – jede andere Zahl zählt nicht.",
+  "turnOk": "Eine neue 6 startet den Rückweg – streich die 6.",
+  "turnNo": "Für den Rückweg brauchst du eine neue 6 – die 6 vom Hinweg zählt nicht doppelt."
+}

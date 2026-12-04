@@ -1,0 +1,22 @@
+{
+  "h": "Punkte und Fähigkeiten",
+  "lead": "Kurzer Test. Eine Karte, eine Behauptung dazu – stimmt sie? Denk dran: Eine Fähigkeit gilt nur, wenn du die Karte vom Nachziehstapel gezogen hast.",
+  "card": "die Karte",
+  "q": "Stimmt das?",
+  "next": "Nächste Karte",
+  "claimPoints": "{n} Punkte wert",
+  "claim_peek": "Fähigkeit: eigene Karte anschauen",
+  "claim_spy": "Fähigkeit: fremde Karte anschauen",
+  "claim_swap": "Fähigkeit: zwei Karten tauschen",
+  "claim_none": "keine Fähigkeit",
+  "number": "Zahlenkarten zählen ihren Wert: {n} Punkte.",
+  "ace": "Ein Ass ist 1 Punkt wert.",
+  "jack": "Ein Bube ist 11 Punkte wert.",
+  "queen": "Eine Dame ist 12 Punkte wert.",
+  "redKing": "Ein roter König ist die beste Karte: 0 Punkte.",
+  "blackKing": "Ein schwarzer König ist die schlechteste Karte: 13 Punkte.",
+  "why_peek": "7 und 8: eine eigene Karte anschauen.",
+  "why_spy": "9 und 10: eine Karte eines Mitspielers anschauen.",
+  "why_swap": "Bube und Dame: zwei Karten ungesehen tauschen.",
+  "why_none": "Nur die Karten von 7 bis Dame haben eine Fähigkeit – diese hat keine."
+}

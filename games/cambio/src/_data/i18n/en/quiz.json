@@ -1,0 +1,23 @@
+{
+  "h": "Points and powers",
+  "lead": "Quick test. One card, one claim about it – is it right? Remember: a power only counts if you drew the card and throw it away right away.",
+  "card": "the card",
+  "q": "Is that right?",
+  "next": "Next card",
+  "claimPoints": "worth {n} points",
+  "claim_peek": "Power: peek at your own card",
+  "claim_spy": "Power: look at another player's card",
+  "claim_blind": "Power: blind swap",
+  "claim_look": "Power: look and swap",
+  "claim_none": "no power",
+  "number": "Number cards count their face value: {n} points.",
+  "ace": "An ace is worth 1 point.",
+  "face": "Jacks and queens are worth 10 points.",
+  "redKing": "The red king is the best card in the game: −1 point.",
+  "blackKing": "A black king is worth 10 points.",
+  "why_peek": "7 and 8: peek at one of your own cards.",
+  "why_spy": "9 and 10: look at one card of another player.",
+  "why_blind": "Jack and queen: swap one of your cards with another player's, without looking.",
+  "why_look": "Black king: look at one of your cards and one of another player's, then decide whether to swap.",
+  "why_none": "Only 7 to queen and the black king have a power – this card has none."
+}

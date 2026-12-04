@@ -1,0 +1,3 @@
+{#- Data of the practice quiz (assets/quiz.js): the rank letters of the page language (de O/U, en Q/J). -#}
+{%- set r = lang.t.rules %}
+<script type="application/json" id="quiz-data">{{ { O: r.rO, U: r.rU, K: r.rK, A: r.rA } | dump | safe }}</script>

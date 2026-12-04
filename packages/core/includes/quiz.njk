@@ -8,9 +8,11 @@
     lead, q (question), next (button to the next question) and the game's explanations;
     yesBtn, noBtn, right, wrong, yes, no and score are standard texts of the core.
 
-    The picture of the question comes from quiz-stage.njk: core default two cards ("on top"
-    quiz.top in #topCard, "your card" quiz.mine in #myCard). A game with another picture (dice …)
-    puts its own quiz-stage.njk into its _includes. -#}
+    The picture of the question comes from quiz-stage.njk: two places ("on top" quiz.top in
+    #topCard, "your card" quiz.mine in #myCard) or one card or die with a claim (quiz.card). A game
+    with another picture puts its own quiz-stage.njk into its _includes.
+    Data the rules need from other texts (rank letters, card names …): the game's optional
+    _includes/quiz-data.njk writes <script type="application/json" id="quiz-data">, read with quizData(). -#}
 {%- if siteFiles.quiz -%}
 {%- set t = lang.t -%}
 {%- set q = t.quiz -%}
@@ -30,6 +32,7 @@
     <button class="next" id="next" hidden>{{ q.next }}</button>
     <div class="score" id="score"></div>
   </div>
+  {%- include "quiz-data.njk" ignore missing %}
   <script type="application/json" id="quiz-text">{{ t.quiz | dump | safe }}</script>
   <script type="module" src="/assets/quiz.js?v={{ assetVersion }}"></script>
 </section>

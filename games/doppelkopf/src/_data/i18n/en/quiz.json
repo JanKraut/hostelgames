@@ -1,0 +1,12 @@
+{
+  "h": "Trump or not?",
+  "lead": "Quick test for a normal game. One card – is it one of the 26 trumps?",
+  "card": "your card",
+  "q": "Is it a trump?",
+  "next": "Next card",
+  "dulle": "The 10 of hearts is the Dulle – the highest trump.",
+  "queen": "Every queen is a trump.",
+  "jack": "Every jack is a trump.",
+  "diamond": "All diamonds are trumps.",
+  "plain": "No queen, no jack, no diamond and not the Dulle – a plain suit card."
+}

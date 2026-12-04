@@ -608,3 +608,23 @@
   min-width: 28px;
   height: 38px;
 }
+
+/* ---------- Übungsquiz: Gebote statt Karten (assets/quiz.js) ---------- */
+
+.quiz-bid {
+  min-width: 5.2rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--card-ink);
+  font: var(--font-cards-weight) 2.2rem/1 var(--font-cards);
+  box-shadow: 0 6px 16px var(--shade-25);
+}
+
+.quiz-bid span {
+  margin-left: 0.1em;
+}
+
+.quiz-bid.r span {
+  color: var(--card-red);
+}

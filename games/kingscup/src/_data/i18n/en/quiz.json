@@ -1,0 +1,8 @@
+{
+  "h": "What does this card mean?",
+  "lead": "Quick test. One card from the ring and the name of a rule – does it belong to this card?",
+  "card": "you draw",
+  "q": "Is that the rule of this card?",
+  "next": "Next card",
+  "why": "This card means “{name}”."
+}

@@ -17,6 +17,42 @@
   margin: 0.6rem 0 1rem;
 }
 
+/* Several cards in one place (cardsHTML), overlapping */
+.trainer .quiz-hand {
+  display: flex;
+  justify-content: center;
+}
+
+.trainer .quiz-hand .card {
+  --w: clamp(56px, 17vw, 80px);
+}
+
+.trainer .quiz-hand .card + .card {
+  margin-left: calc(var(--w) * -0.55);
+}
+
+/* One card or die with a claim below it (quiz.card) */
+.trainer .quiz-stage {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  margin: 0.6rem 0 1rem;
+}
+
+.trainer .quiz-stage .die {
+  --d: clamp(52px, 16vw, 68px);
+}
+
+.trainer .quiz-claim {
+  max-width: 22rem;
+  padding: 0.35rem 1rem;
+  border-radius: 10px;
+  background: var(--gold);
+  color: var(--card-ink);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
 .trainer .lbl {
   margin-top: 0.45rem;
   color: var(--felt-soft);

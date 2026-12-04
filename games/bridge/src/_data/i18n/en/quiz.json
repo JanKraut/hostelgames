@@ -1,0 +1,13 @@
+{
+  "h": "May I bid this?",
+  "lead": "Quick test for the auction. The last bid and the bid you want to make – is it high enough?",
+  "top": "last bid",
+  "mine": "your bid",
+  "q": "May you bid it?",
+  "next": "Next bid",
+  "higherLevel": "A higher level is always allowed – whatever the strain.",
+  "lowerLevel": "A lower level is never allowed – every bid must climb.",
+  "same": "The same bid is not higher – every bid must climb.",
+  "higherStrain": "Same level, higher strain: ♣ < ♦ < ♥ < ♠ < {nt}.",
+  "lowerStrain": "At the same level you need a higher strain: ♣ < ♦ < ♥ < ♠ < {nt}."
+}
