@@ -75,7 +75,7 @@
           {%- endif %}
           {%- if cat.key == "dice" %}{{ item("print", m.printSheets, "", m.printSheetsSub, true, m) }}{% endif %}
         </div>
-        <a class="hn-all hm-all" href="{{ hubpages.url(cat.key, lang) }}">{{ m.all[cat.key] }} <span aria-hidden="true">→</span></a>
+        <a class="ctabtn go hn-all hm-all" href="{{ hubpages.url(cat.key, lang) }}">{{ m.all[cat.key] }}<span class="go-ic" aria-hidden="true"></span></a>
       </div>
     </details>
     {%- endfor %}
