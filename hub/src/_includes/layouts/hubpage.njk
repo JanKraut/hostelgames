@@ -5,7 +5,7 @@ layout: layouts/hub.njk
     The page sets in its front matter: textKey (its texts in the hub's i18n), permalink and subpath
     from <textKey>.slug (its folder, translated per language), pageTitle / pageDescription from
     <textKey>.seoT / seoD.
-    Header like the start page (top row with the logo), smaller; heading <textKey>.h1, intro
+    Header like the start page (top row with the same logo); smaller heading <textKey>.h1, intro
     <textKey>.sub (empty = none). The page itself brings everything below: section navigation
     (secnav from blocks.njk) and <main class="wrap">. Footer: hubfooter.njk. -#}
 {%- set t = lang.t -%}
