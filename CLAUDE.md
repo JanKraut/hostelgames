@@ -12,12 +12,15 @@ Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.m
 - `games/<slug>/` ein Spiel mit eigener `CLAUDE.md` (nur Spielregeln, feste Begriffe und
   Regeln für Besonderheiten). Welche Dateien besonders sind, steht nur im `README.md` des Spiels.
   `game.json` ist die einzige Quelle für `category`, `domain`, `status`, `languages`, `pages` und
-  `related`. Ändern sich `status` oder `domain`: Tabelle „Alle Spiele“ im Root-`README.md` anpassen.
+  `related`. Ändern sich `status` oder `domain`: `npm run readme` (Tabelle „Alle Spiele“ im Root-`README.md`).
   `related` immer gegenseitig eintragen (A nennt B, B nennt A).
 - Aufbau der `CLAUDE.md` eines Spiels: Vorlage `docs/vorlage-spiel-claude.md`.
 - Ordner = Domain ohne Endung (`shitheadgame.de` → `shitheadgame`, ohne Domain: `slug`).
 
-Vor jedem Commit: `npm run check`, `npm run build:<slug>`, Tests des Spiels.
+Neues Spiel: `npm run new-game -- <slug> --name "Name" [--category dice] [--domain https://…]`, dann nur die
+`TODO`-Texte (de + en, `npm run check -- <slug>` listet sie), `CLAUDE.md` und Bilder füllen. Kein anderes Spiel als Vorlage lesen.
+
+Vor jedem Commit: `npm run check -- <slug>`, `npm run build -- <slug>`, `npm test -- <slug>`.
 
 Lesesperre (`.claude/settings.json`): `package-lock.json`, `_site/`, Bilder (`*.png`, `*.ico`) und die
 erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-logo.py`).

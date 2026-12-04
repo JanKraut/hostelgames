@@ -59,6 +59,8 @@ jobs:
       - run: npm test -w @hostelgames/core
       # what counts as changed (scripts/ci-plan.js)
       - run: node --test scripts/ci-plan.test.js
+      # table "Alle Spiele" in README.md matches the game.json files (scripts/readme-games.js)
+      - run: node scripts/readme-games.js --check
       - run: npm run build
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.plan.outputs.hub == 'true'
         uses: actions/upload-pages-artifact@v5

@@ -1,0 +1,19 @@
+{
+  "name": "@hostelgames/__SLUG__",
+  "private": true,
+  "description": "__NAME__ – rules of the game (draft)",
+  "type": "module",
+  "scripts": {
+    "build": "npm run check && eleventy",
+    "start": "eleventy --serve",
+    "test": "playwright test",
+    "check": "hostelgames-check-i18n"
+  },
+  "dependencies": {
+    "@hostelgames/core": "*"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "__ELEVENTY__",
+    "@playwright/test": "__PLAYWRIGHT__"
+  }
+}

@@ -27,6 +27,7 @@
 //     no second line under the heading);
 //   - HTML tags are balanced and the same tags as in the default language are used;
 //   - links to #sections point to sections that exist in one of the --templates.
+// Texts that still start with "TODO" (new games, scripts/template/) are listed as open, not an error.
 // It also checks that the languages file and the JSON files match.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -177,6 +178,12 @@ for (const [code, own] of Object.entries(texts)) {
     }
   }
 }
+
+// Open texts of a new game (scripts/new-game.js): listed, so they are easy to find.
+const todo = Object.entries(texts).flatMap(([code, own]) =>
+  Object.entries(flatten(own)).filter(([, text]) => typeof text === "string" && text.startsWith("TODO")).map(([key]) => `${code} › ${key}`),
+);
+if (todo.length) console.warn(`⚠ ${todo.length} text(s) still TODO:\n  ${todo.join("\n  ")}`);
 
 for (const code of STRICT) if (!codes.includes(code)) report(code, null, `strict language is not listed in ${args.languages ?? "game.json"}`);
 
