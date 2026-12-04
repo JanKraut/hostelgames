@@ -65,6 +65,4 @@ function category(key) {
 export default {
   categories: Object.keys(CONFIG).map(category),
   art: ART,
-  // "Play online": the first game with a game against bots
-  play: games.find((game) => game.pages.includes("play")) ?? null,
 };

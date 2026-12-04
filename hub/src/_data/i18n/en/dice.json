@@ -1,0 +1,25 @@
+{
+  "slug": "dice-games",
+  "seoT": "Dice Games: Rules for Kniffel, Jule & More | Hostelgames",
+  "seoD": "Dice games for travellers – rules, quick starts and an online score sheet. All you need is a handful of dice, or just your phone.",
+  "h1": "Dice games",
+  "sub": "A handful of dice, a bit of luck and a lot of shouting.",
+  "aboutNav": "About dice games",
+  "lead": "Dice games are quick to explain and easy to join – perfect when people keep coming and going.",
+  "aboutH": "Dice games for travellers",
+  "about": [
+    "Most dice games need nothing more than a few ordinary dice: Kniffel uses five, Jule just one. Whoever rolls is in the game straight away – even without knowing every rule.",
+    "No pen and paper? Some games have an online score sheet that adds up the points for you and stays on your phone."
+  ],
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "How many dice do we need?",
+      "a": "It depends on the game – each tile links to the rule page, which says exactly how many dice you need."
+    },
+    {
+      "q": "Do I need a pen and paper?",
+      "a": "Not for games with an online score sheet: it runs in your browser, needs no account and saves only on your device."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+---
+pagination:
+  data: filters.categoryEntries
+  size: 1
+  alias: entry
+permalink: "{{ entry.lang.path }}{{ entry.lang.t[entry.key].slug }}/"
+layout: layouts/hubpage.njk
+---
+{%- from "blocks.njk" import secnav, faq -%}
+{%- from "gametiles.njk" import gameTiles -%}
+{#- Main category page: card, dice or drinking games (filters.categoryEntries; the games come
+    from "category" in their game.json). Below the tiles: links that narrow the category down
+    (the A–Z list with ?c=<category>&f=<tag>, only tags that at least one game of the category has)
+    and the games of the menu that don't exist yet (_data/menu.js: soon, popularSoon; names menu.soon).
+    Texts under <key> (cards, dice, drinking) in the hub's i18n plus the shared texts under `filter`. -#}
+{%- set t = lang.t -%}
+{%- set p = t[entry.key] -%}
+{%- set f = t.filter -%}
+{%- set list = filters.withTag(lang.code, entry.tag) -%}
+{%- set azUrl = hubpages.url("az", lang) -%}
+{#- (set inside a for loop doesn't reach outside it; push into a list does) -#}
+{%- set found = [] -%}
+{%- for c in menu.categories %}{% if c.key == entry.key %}{% set found = (found.push(c), found) %}{% endif %}{% endfor -%}
+{%- set menuCat = found[0] -%}
+{%- set coming = menuCat.popularSoon.slice() if menuCat else [] -%}
+{%- if menuCat %}{% for e in menuCat.more %}{% if e.soon %}{% set coming = (coming.push(e.soon), coming) %}{% endif %}{% endfor %}{% endif -%}
+
+{{ secnav(t.navLabel, [
+  ["games", f.gamesNav],
+  ["about", p.aboutNav],
+  ["faq", f.faqNav]
+]) }}
+
+<main class="wrap">
+  <section id="games">
+    <h2>{{ (f.countOne if list.length == 1 else f.count) | replace("{n}", list.length) }}</h2>
+    <p class="lead">{{ p.lead | safe }}</p>
+    {{ gameTiles(list, lang, t, site) }}
+    {%- if list | selectattr("soon") | length %}
+    <p class="hubnote">{{ f.soonNote }}</p>
+    {%- endif %}
+
+    {%- set refine = [] %}
+    {%- for tag in filters.refine %}
+    {%- set n = filters.countTags(lang.code, [entry.tag, tag]) %}
+    {%- if n %}{% set refine = (refine.push([tag, n]), refine) %}{% endif %}
+    {%- endfor %}
+    {%- if refine.length %}
+    <h3 class="refine-h">{{ f.refineH }}</h3>
+    <ul class="glinks">
+      {%- for r in refine %}
+      <li><a class="glink" href="{{ azUrl }}?c={{ entry.key }}&amp;f={{ r[0] }}">{{ f.tags[r[0]] }} <small>{{ r[1] }}</small></a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    {%- if coming.length %}
+    <h3 class="refine-h">{{ f.comingH }}</h3>
+    <ul class="glinks">
+      {%- for s in coming %}
+      <li><span class="glink glink-soon">{{ t.menu.soon[s] }} <small>{{ t.menu.soonBadge }}</small></span></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </section>
+
+  <section id="about">
+    <h2>{{ p.aboutH }}</h2>
+    {%- for para in p.about %}
+    <p>{{ para | safe }}</p>
+    {%- endfor %}
+  </section>
+
+  {{ faq(p) }}
+
+  {% include "filterlinks.njk" %}
+</main>

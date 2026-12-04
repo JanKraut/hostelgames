@@ -1,0 +1,26 @@
+{
+  "slug": "spiele-nach-spieleranzahl",
+  "seoT": "Spiele nach Spieleranzahl: Von 1 bis über 10 Personen | Hostelgames",
+  "seoD": "Wie viele seid ihr? Finde Karten-, Würfel- und Trinkspiele für genau eure Gruppengröße – von allein bis mehr als zehn Personen.",
+  "h1": "Spiele nach Spieleranzahl",
+  "sub": "Wie viele seid ihr? Finde die Spiele, die genau zu eurer Runde passen.",
+  "listNav": "Spieleranzahl",
+  "listH": "Wie viele seid ihr?",
+  "lead": "Wählt eure Gruppengröße und seht, welche Spiele mit genau so vielen Leuten funktionieren.",
+  "oneH": "1 Person",
+  "nH": "{n} Personen",
+  "moreH": "Mehr als {n} Personen",
+  "moreShort": "{n}+",
+  "noGame": "Dafür gibt es noch kein Spiel.",
+  "faqH": "Häufige Fragen",
+  "faq": [
+    {
+      "q": "Woher kommen die Angaben?",
+      "a": "Aus der Spieleranzahl, die bei jedem Spiel angegeben ist. Viele Spiele gehen auch mit mehr Leuten, werden dann aber langsamer."
+    },
+    {
+      "q": "Was, wenn wir mehr sind, als ein Spiel erlaubt?",
+      "a": "Teilt euch auf zwei Tische auf oder wählt ein Spiel aus „Für große Gruppen“."
+    }
+  ]
+}

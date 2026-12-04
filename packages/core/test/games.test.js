@@ -108,4 +108,7 @@ test("filter tags come from game.json", async () => {
   const game = { ...BASE, category: "cards", pages: ["rules", "scoresheet"], players: { min: 2, max: 8 }, duration: "10–20 min" };
   assert.deepEqual(gameTags(game), ["cards", "two", "groups", "quick", "scoresheet"]);
   assert.deepEqual(gameTags({ ...game, players: { min: 4, max: 4 }, duration: "60–120 min", pages: ["rules", "play"] }), ["cards", "online"]);
+  assert.deepEqual(gameTags({ ...game, category: "drinking", players: undefined, duration: undefined, pages: ["rules"], tags: ["nogear"] }), ["drinking", "nogear"]);
+  assert.throws(() => readGame(gameDir({ ...BASE, tags: ["quick"] })), /unknown tag "quick"/);
+  assert.equal(readGame(gameDir({ ...BASE, tags: ["nogear"] })).tags[0], "nogear");
 });

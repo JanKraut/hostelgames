@@ -67,7 +67,7 @@
               {%- endfor %}
             </div>
             {%- if cat.sheets.length %}
-            <a class="hn-item hn-line"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ m.sheets if cat.sheets.length > 1 else m.sheet }}<small>{{ sheetList(cat.sheets, t, m) }}</small></span><span class="hn-arr" aria-hidden="true">→</span></a>
+            <a class="hn-item hn-line" href="{{ hubpages.url('sheets', lang) }}#{{ cat.key }}"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ m.sheets if cat.sheets.length > 1 else m.sheet }}{% if cat.key != "dice" %}<small>{{ sheetList(cat.sheets, t, m) }}</small>{% endif %}</span><span class="hn-arr" aria-hidden="true">→</span></a>
             {%- endif %}
             {%- if cat.key == "dice" %}{{ item("print", m.printSheets, "", m.printSheetsSub, true, m) }}{% endif %}
           </div>
@@ -99,7 +99,7 @@
         </div>
         {%- endif %}
       </div>
-      <div class="hn-bar"><a class="hn-all">{{ m.all[cat.key] }} <span aria-hidden="true">→</span></a></div>
+      <div class="hn-bar"><a class="hn-all" href="{{ hubpages.url(cat.key, lang) }}">{{ m.all[cat.key] }} <span aria-hidden="true">→</span></a></div>
     </div>
   </details>
   {%- endfor %}
@@ -113,7 +113,7 @@
         <div class="hn-col">
           <span class="hn-cap">{{ m.helpersH }}</span>
           {{ item("hand", m.moreItems.whoStarts, whoUrl) }}
-          {{ item("sheet", m.moreItems.sheetsOnline) }}
+          {{ item("sheet", m.moreItems.sheetsOnline, hubpages.url("sheets", lang)) }}
           {{ item("die", m.moreItems.diceOnline, "", "", true, m) }}
         </div>
         <div class="hn-col">
@@ -128,8 +128,5 @@
       </div>
     </div>
   </details>
-
-  {%- if menu.play %}
-  <a class="hn-play" href="{{ gameHref(menu.play, lang, site, 'play/') }}">{{ icon("play", 14) }}{{ m.play }}</a>
-  {%- endif %}
+  <a class="hn-play" href="{{ hubpages.url('online', lang) }}">{{ icon("play", 14) }}{{ m.play }}</a>
 </nav>
