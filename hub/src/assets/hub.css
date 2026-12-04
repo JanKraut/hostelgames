@@ -941,16 +941,6 @@
   margin-inline: 0;
 }
 
-/* Colours of the header (as before), arrow square lighter in the same way as the header chips */
-.hn-all {
-  background: var(--head-bg);
-  color: var(--head-text);
-}
-
-.hn-all .go-ic {
-  background: var(--head-chip);
-}
-
 a.hn-item:not([href]),
 a.hn-game:not([href]),
 a.hn-name:not([href]),
@@ -1131,7 +1121,8 @@ a.hm-chip:not([href]) {
 }
 
 .hm-body .hm-all {
-  max-width: none;
+  grid-template-columns: 1fr 2.4rem;
+  width: 100%;
   margin-top: 0.7rem;
 }
 
