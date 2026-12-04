@@ -34,7 +34,7 @@
   <section id="cards">
     <h2>{{ s.cardsH }}</h2>
     <p class="lead">{{ s.cardsLead | safe }}</p>
-    <div class="rulecards">
+    <div class="rulecards two">
       {%- for c in TRICKY %}
       <div class="rulecard">
         {{ card(c[0], c[2], "sm") }}

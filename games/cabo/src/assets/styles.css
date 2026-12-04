@@ -130,8 +130,7 @@
   color: var(--muted);
 }
 
-.rhyme strong,
-.rules strong {
+.rhyme strong {
   color: var(--ink-strong);
 }
 

@@ -5,36 +5,6 @@
    live in core.css; this file only holds what this game does differently.
    ========================================================================== */
 
-/* ---------- Setup: player count and pack ---------- */
-
-.decks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.decks li {
-  display: grid;
-  gap: 0.15rem;
-  padding: 0.8rem 1rem;
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line) inset;
-}
-
-.decks b {
-  color: var(--ink-strong);
-  font-size: 1.05rem;
-}
-
-.decks span {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
 /* ---------- Setup: draw pile and discard pile ---------- */
 
 .table {
@@ -79,19 +49,6 @@
   translate: 4px -4px;
 }
 
-/* ---------- Special cards: one box per card (from King’s Cup) ---------- */
-
-@media (min-width: 34rem) {
-  .rulecards {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.note {
-  margin-top: 1rem;
-  color: var(--muted);
-}
-
 /* ---------- Mau and Mau-Mau ---------- */
 
 .calls {
@@ -126,10 +83,6 @@
 }
 
 /* ---------- Strategy guide ---------- */
-
-.rulecard.wide {
-  grid-column: 1 / -1;
-}
 
 .playex {
   margin: 1rem 0;

@@ -302,3 +302,29 @@
   font-weight: var(--font-cards-weight);
   font-size: 0.88rem;
 }
+
+/* Trump groups on quickstart cheat sheets (label + row of mini cards) */
+.ch-trumps {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch-trumps li {
+  display: grid;
+  grid-template-columns: var(--ch-trumps-col, 4.6rem) 1fr;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.35rem 0.5rem;
+  border-radius: 10px;
+  background: var(--head-well);
+  font-size: 0.86rem;
+}
+
+.ch-run {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}

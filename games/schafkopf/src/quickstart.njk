@@ -2,13 +2,11 @@
     mit Tarif und Zuschläge. Texte unter `quick`, Überschriften teils aus `rules`.
     Rang-Buchstaben aus rules.rO/rU/rK/rA (de: O, U, K, A – en: Q, J, K, A). -#}
 {%- from "blocks.njk" import cheatSheet, chRule -%}
+{%- from "card.njk" import chCard -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 {%- set r = t.rules -%}
 {%- set O = r.rO -%}{%- set U = r.rU -%}{%- set K = r.rK -%}{%- set A = r.rA -%}
-{%- macro chcard(rank, suit) -%}
-<span class="ch-card{% if suit == '♥' or suit == '♦' %} r{% endif %}">{{ rank }}<small>{{ suit }}</small></span>
-{%- endmacro -%}
 
 <main class="wrap quick">
   {% call cheatSheet(k.h, false) %}
@@ -18,9 +16,9 @@
         <h3>{{ k.trH }}</h3>
         {#- Die 14 Trümpfe von hoch nach niedrig, in drei Reihen. -#}
         <ul class="ch-trumps" role="list" aria-label="{{ r.trAlt }}">
-          <li><b>{{ r.trOber }}</b><span class="ch-run" aria-hidden="true">{% for s in ["♣", "♠", "♥", "♦"] %}{{ chcard(O, s) }}{% endfor %}</span></li>
-          <li><b>{{ r.trUnter }}</b><span class="ch-run" aria-hidden="true">{% for s in ["♣", "♠", "♥", "♦"] %}{{ chcard(U, s) }}{% endfor %}</span></li>
-          <li><b>{{ r.trHerz }}</b><span class="ch-run" aria-hidden="true">{% for rank in [A, "10", K, "9", "8", "7"] %}{{ chcard(rank, "♥") }}{% endfor %}</span></li>
+          <li><b>{{ r.trOber }}</b><span class="ch-run" aria-hidden="true">{% for s in ["♣", "♠", "♥", "♦"] %}{{ chCard(O, s) }}{% endfor %}</span></li>
+          <li><b>{{ r.trUnter }}</b><span class="ch-run" aria-hidden="true">{% for s in ["♣", "♠", "♥", "♦"] %}{{ chCard(U, s) }}{% endfor %}</span></li>
+          <li><b>{{ r.trHerz }}</b><span class="ch-run" aria-hidden="true">{% for rank in [A, "10", K, "9", "8", "7"] %}{{ chCard(rank, "♥") }}{% endfor %}</span></li>
         </ul>
         <p class="ch-note">{{ k.trSuit | safe }}</p>
       </div>
@@ -28,12 +26,12 @@
       <div class="ch-block">
         <h3>{{ k.ptH }}</h3>
         <ul class="ch-vals" role="list">
-          <li class="best">{{ chcard(A, "♣") }}<b>11</b></li>
-          <li class="best">{{ chcard("10", "♠") }}<b>10</b></li>
-          <li>{{ chcard(K, "♥") }}<b>4</b></li>
-          <li>{{ chcard(O, "♦") }}<b>3</b></li>
-          <li>{{ chcard(U, "♣") }}<b>2</b></li>
-          <li><span class="ch-card">9–7</span><b>0</b></li>
+          <li class="best">{{ chCard(A, "♣") }}<b>11</b></li>
+          <li class="best">{{ chCard("10", "♠") }}<b>10</b></li>
+          <li>{{ chCard(K, "♥") }}<b>4</b></li>
+          <li>{{ chCard(O, "♦") }}<b>3</b></li>
+          <li>{{ chCard(U, "♣") }}<b>2</b></li>
+          <li>{{ chCard("9–7") }}<b>0</b></li>
         </ul>
       </div>
 

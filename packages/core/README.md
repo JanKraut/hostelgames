@@ -61,7 +61,9 @@ Was ein einzelnes Spiel selbst gebaut hat und in den Core kommt, sobald ein zwei
 - **Bayerische Kartenbilder** (Eichel, Gras, Herz, Schellen; Ober, Unter, Sau) gibt es noch nicht.
   Schafkopf nutzt deshalb die französischen Farben.
 - **Bereits verschoben:** geworfene Würfel im Kopf (`.throw`), Würfel/Block im Steckbrief
-  (`.fs-dice`, `.die.fs`, `.fs-sheet`), offener Würfel (`.die.open`), Prüfbox „Was darf drauf?“ (`.check`).
+  (`.fs-dice`, `.die.fs`, `.fs-sheet`, `sheetIcon()`), offener Würfel (`.die.open`), Prüfbox „Was darf drauf?“ (`.check`),
+  Mini-Karte (`chCard()`), Tabellen (`.tariff`), Trumpfreihen & Beispielhände (`.trumps`, `.hands`, `.ch-trumps`),
+  Würfe & Chancen (`.rolls`, `.odds`), Info-Kacheln (`.decks`), `.rulecards.two` / `.rulecard.wide`, `.note` und `.rules strong`.
 - **Becher** (King’s Cup, Makro `cup()` in `games/kingscup/src/_includes/ring.njk`): beim zweiten
   Trinkspiel hierher verschieben.
 

@@ -80,7 +80,7 @@
   <section id="special">
     <h2>{{ r.spH }}</h2>
     <p class="lead">{{ r.spLead | safe }}</p>
-    <div class="rulecards">
+    <div class="rulecards two">
       {%- for c in [["7", "♥", "7"], ["8", "♠", "8"], ["J", "♣", "j"]] %}
       <div class="rulecard" id="card-{{ c[2] }}">
         {{ card(c[0], c[1], "sm") }}
