@@ -99,3 +99,13 @@ test("the games in this repo are valid, drafts are hidden live", () => {
   assert.ok(live.every((game) => game.status === "live"));
   assert.equal(visibleGames({ indexable: false }).length, all.length);
 });
+
+test("filter tags come from game.json", async () => {
+  const { gameTags, minutesOf } = await import("../lib/games.js");
+  assert.deepEqual(minutesOf("10–20 min"), [10, 20]);
+  assert.deepEqual(minutesOf("30 min"), [30, 30]);
+  assert.equal(minutesOf(undefined), null);
+  const game = { ...BASE, category: "cards", pages: ["rules", "scoresheet"], players: { min: 2, max: 8 }, duration: "10–20 min" };
+  assert.deepEqual(gameTags(game), ["cards", "two", "groups", "quick", "scoresheet"]);
+  assert.deepEqual(gameTags({ ...game, players: { min: 4, max: 4 }, duration: "60–120 min", pages: ["rules", "play"] }), ["cards", "online"]);
+});

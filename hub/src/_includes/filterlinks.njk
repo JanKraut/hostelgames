@@ -1,0 +1,14 @@
+{#- Box "Find more games" at the end of every filter page: the other filter pages
+    (same icons and labels as the "Find" menu, menu.json findItems). Entries without a page yet are left out.
+    Needs lang and textKey (the current page). -#}
+{%- from "hubmenu-macros.njk" import item -%}
+{%- set m = lang.t.menu -%}
+<section id="more-filters" class="flinks">
+  <h2>{{ lang.t.filter.moreH }}</h2>
+  <div class="flinks-grid">
+    {%- for fi in m.findItems %}
+    {%- set url = hubpages.url(fi.key, lang) %}
+    {%- if url and fi.key != textKey %}{{ item(fi.key, fi.label, url, fi.sub) }}{% endif %}
+    {%- endfor %}
+  </div>
+</section>

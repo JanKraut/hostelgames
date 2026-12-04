@@ -24,7 +24,7 @@
         <div class="hn-cols">
           {%- for col in [m.findItems.slice(0, 3), m.findItems.slice(3, 6), m.findItems.slice(6, 9)] %}
           <div class="hn-col">
-            {%- for f in col %}{{ item(f.key, f.label, "", f.sub, f.key == "finder", m) }}{% endfor %}
+            {%- for f in col %}{{ item(f.key, f.label, hubpages.url(f.key, lang), f.sub, f.key == "finder", m) }}{% endfor %}
           </div>
           {%- endfor %}
         </div>

@@ -1125,3 +1125,182 @@ a.hm-chip:not([href]) {
     margin-left: 0;
   }
 }
+
+/* ---------- Filter pages (allgames.njk, filter.njk, bylanguage.njk; data: _data/filters.js) ---------- */
+
+/* Game coming soon (not live on hostelgames.com): tile without link */
+.game-soon {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.game-soon .game-name {
+  color: var(--ink);
+}
+
+.game-soonbadge {
+  justify-self: start;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* A–Z: filter buttons – one category (.fseg) plus any number of tags (.ftags) */
+.fbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.fseg,
+.ftags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fbtn {
+  padding: 0.5rem 0.95rem;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.fseg .fbtn,
+.ftags .fbtn {
+  border: 1.5px solid var(--control-line);
+  border-radius: 8px;
+}
+
+.fbtn[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--card-ink);
+}
+
+.fbtn:focus-visible {
+  outline: 2px solid var(--gold-line);
+  outline-offset: -2px;
+}
+
+.fcount {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.az-letter {
+  scroll-margin-top: 1rem;
+}
+
+.az-letter h2 {
+  margin: 1.5rem 0 0;
+  font-size: 1.6rem;
+}
+
+.fempty {
+  margin-top: 1rem;
+  padding: 1rem 1.3rem;
+  border: 1.5px dashed var(--line);
+  border-radius: 8px;
+}
+
+.fempty p {
+  margin: 0 0 0.75rem;
+}
+
+/* Games by language: jump list and one section per language */
+.langjump {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.langjump a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-items: center;
+  padding: 0.55rem 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.langjump a:hover {
+  border-color: var(--gold-line);
+}
+
+.langjump-flag {
+  grid-row: span 2;
+  font-size: 1.5rem;
+}
+
+.langjump small {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.langsec {
+  scroll-margin-top: 1rem;
+}
+
+/* "Find more games": the other filter pages, entries as in the Find menu */
+.flinks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+/* Games by language: compact list of names (gameLinks in gametiles.njk) */
+.glinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glink {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.glink:hover {
+  border-color: var(--gold-line);
+}
+
+.glink-soon {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.glink-soon small {
+  margin-inline-start: 0.25rem;
+  font-size: 0.75rem;
+}

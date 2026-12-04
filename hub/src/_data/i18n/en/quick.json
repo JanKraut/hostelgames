@@ -1,0 +1,25 @@
+{
+  "slug": "quick-games",
+  "seoT": "Quick Games: Short Card & Dice Games for In Between | Hostelgames",
+  "seoD": "Card and dice games with short rounds – explained in minutes, perfect before check-out, on the train or while you wait for the others.",
+  "h1": "Quick games",
+  "sub": "Short rules, short rounds – for the time before check-out or while you wait for the others.",
+  "aboutNav": "How we pick",
+  "lead": "You can explain these games in a few minutes and finish a round before anyone gets bored.",
+  "aboutH": "Which games count as quick?",
+  "about": [
+    "A game counts as quick when one round takes at most {max} minutes – going by the upper end of the playing time shown for the game.",
+    "How long it really takes depends on your group: more players and long discussions make any game longer. Quick games are easy to stop after a round, so they also work as a warm-up."
+  ],
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "How long does a round really take?",
+      "a": "The times are a guide for an average group. With fewer players and people who already know the rules, you’re usually at the lower end."
+    },
+    {
+      "q": "Can we play several rounds in a row?",
+      "a": "Yes – quick games are made for that. Play until someone reaches an agreed number of wins, or until the bus comes."
+    }
+  ]
+}
