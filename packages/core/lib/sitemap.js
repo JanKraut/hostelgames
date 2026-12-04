@@ -19,12 +19,19 @@ const subpathsOf = (pages) =>
     .map(([, sub]) => sub);
 
 function urlEntries(pages, languages) {
-  return subpathsOf(pages).flatMap((sub) => {
+  return subEntries(subpathsOf(pages), languages);
+}
+
+/** <url> entries of folders below each language folder, e.g. ["", "offline/"]. A folder may also be
+ *  { code: folder } when it is translated, e.g. { en: "who-goes-first/", de: "wer-faengt-an/" }. */
+function subEntries(subs, languages) {
+  return subs.flatMap((entry) => {
+    const sub = (l) => (typeof entry === "string" ? entry : entry[l.code]);
     const alternates = [
-      ...languages.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${escape(l.url + sub)}"/>`),
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${escape(languages[0].url + sub)}"/>`,
+      ...languages.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${escape(l.url + sub(l))}"/>`),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${escape(languages[0].url + sub(languages[0]))}"/>`,
     ].join("\n");
-    return languages.map((l) => `  <url>\n    <loc>${escape(l.url + sub)}</loc>\n${alternates}\n  </url>`);
+    return languages.map((l) => `  <url>\n    <loc>${escape(l.url + sub(l))}</loc>\n${alternates}\n  </url>`);
   });
 }
 
@@ -32,11 +39,14 @@ function urlEntries(pages, languages) {
 export const hasSitemap = (site) => site.indexable && (site.game ? site.ownDomain && site.game.status === "live" : site.pathPrefix === "/");
 
 /** { "sitemap.xml": …, "robots.txt": … } of a site, or {} if it gets none. */
-export function sitemapFiles(site, languages, { games = [] } = {}) {
+// `paths`: further folders of the site itself below each language folder (the hub's own
+// pages), listed after its start page: "offline/", or { en: "who-goes-first/", de: "wer-faengt-an/" }.
+export function sitemapFiles(site, languages, { games = [], paths = [] } = {}) {
   if (!hasSitemap(site)) return {};
   const root = site.origin + site.pathPrefix;
   const urls = [
     ...urlEntries(site.game?.pages ?? ["rules"], languages),
+    ...subEntries(paths, languages),
     ...games.flatMap((game) => urlEntries(game.pages, languageList(game.languages, `${root}${game.path}/`))),
   ];
   return {

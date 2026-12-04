@@ -16,6 +16,7 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `packages/core/` | **`@hostelgames/core`**: gemeinsamer Kern aller Seiten, siehe [README](packages/core/README.md) |
 | `games/<slug>/` | Ein Spiel, eigene Eleventy-Seite mit `game.json`, Texten, Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
+| `hub/src/<name>.njk` | Eigene Seiten des Hubs (Textseiten und Werkzeuge): Liste in `hub/src/_data/hubpages.js`, Rahmen `layouts/hubpage.njk`, Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
 | `scripts/build-all.js` | Baut Hub und alle Spiele in ein gemeinsames `_site/` |
 | `scripts/run.js` | `npm start/test/check -- <slug>` für ein Spiel |
 | `scripts/new-game.js`, `scripts/template/` | Legt ein neues Spiel an (`npm run new-game`) |

@@ -1,0 +1,107 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}{{ lang.t.whoStarts.slug }}/"
+layout: layouts/hubpage.njk
+textKey: whoStarts
+script: whostarts.js
+eleventyComputed:
+  subpath: "{{ lang.t.whoStarts.slug }}/"
+  pageTitle: "{{ lang.t.whoStarts.seoT }}"
+  pageDescription: "{{ lang.t.whoStarts.seoD }}"
+---
+{%- from "blocks.njk" import secnav, faq -%}
+{#- Tool "Who goes first?" (assets/whostarts.js, styles .wgf in hub.css). Two ways:
+    Finger: everyone puts a finger on the screen, one is picked at random.
+    Names: names (or a number of players) → pick the first player or draw the whole order.
+    Dice: number of players → everyone rolls, the highest starts, ties roll again (dice from core dice.njk).
+    Below it the classic ways to decide without a phone, and the FAQ. Texts under `whoStarts`;
+    texts the script needs are passed in data-* attributes. -#}
+{%- set t = lang.t -%}
+{%- set w = t.whoStarts -%}
+
+{{ secnav(t.navLabel, [
+  ["tool", w.toolNav],
+  ["classic", w.rulesNav],
+  ["faq", w.faqNav]
+]) }}
+
+<main class="wrap">
+  <section id="tool" class="wgf"
+    data-hint="{{ w.padHint }}" data-more="{{ w.padMore }}" data-hold="{{ w.padHold }}"
+    data-picked="{{ w.padPicked }}" data-again="{{ w.padAgain }}"
+    data-start="{{ w.resultStart }}" data-player="{{ w.playerN }}" data-tie="{{ w.diceTie }}">
+    <noscript><p class="hubnote">{{ w.noJs }}</p></noscript>
+
+    <div class="wgf-modes js-only" role="group" aria-label="{{ w.modeLabel }}">
+      <button type="button" class="wgf-mode" data-mode="finger" aria-pressed="true">{{ w.modeFinger }}</button>
+      <button type="button" class="wgf-mode" data-mode="names" aria-pressed="false">{{ w.modeNames }}</button>
+      <button type="button" class="wgf-mode" data-mode="dice" aria-pressed="false">{{ w.modeDice }}</button>
+    </div>
+
+    {#- Finger: the whole field takes touches; circles are added by the script. -#}
+    <div class="wgf-panel js-only" data-panel="finger">
+      <div class="wgf-pad" aria-describedby="wgf-status">
+        <p class="wgf-status" id="wgf-status" aria-live="polite">{{ w.padHint }}</p>
+      </div>
+      <p class="hubnote wgf-notouch" hidden>{{ w.noTouch }}</p>
+    </div>
+
+    {#- Names: one name per line; without names "Player 1" … up to the number of players. -#}
+    <div class="wgf-panel js-only" data-panel="names" hidden>
+      <div class="wgf-form">
+        <label class="wgf-field">
+          <span>{{ w.namesLabel }}</span>
+          <textarea class="wgf-names" rows="5" placeholder="{{ w.namesPh }}" autocomplete="off" spellcheck="false"></textarea>
+        </label>
+        <label class="wgf-field wgf-count">
+          <span>{{ w.countLabel }}</span>
+          <input class="wgf-num" type="number" inputmode="numeric" min="2" max="20" value="4">
+        </label>
+      </div>
+      <div class="wgf-actions">
+        <button type="button" class="wgf-btn" data-action="pick">{{ w.pickBtn }}</button>
+        <button type="button" class="wgf-btn wgf-btn-2" data-action="order">{{ w.orderBtn }}</button>
+      </div>
+      <div class="wgf-result" aria-live="polite">
+        <ul class="wgf-chips"></ul>
+        <p class="wgf-winner"></p>
+        <div class="wgf-order" hidden>
+          <h3>{{ w.resultOrder }}</h3>
+          <ol></ol>
+        </div>
+      </div>
+    </div>
+
+    {#- Dice: only the number of players; everyone rolls one die, the highest starts.
+        A tie: only the tied players roll again (one more row per round). -#}
+    <div class="wgf-panel js-only" data-panel="dice" hidden>
+      <div class="wgf-form wgf-form-dice">
+        <label class="wgf-field wgf-count">
+          <span>{{ w.diceCount }}</span>
+          <input class="wgf-dicenum" type="number" inputmode="numeric" min="2" max="12" value="4">
+        </label>
+        <button type="button" class="wgf-btn" data-action="roll">{{ w.diceBtn }}</button>
+      </div>
+      <div class="wgf-result" aria-live="polite">
+        <div class="wgf-rounds"></div>
+        <p class="wgf-winner wgf-dicewinner"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="classic">
+    <h2>{{ w.rulesH }}</h2>
+    <p class="lead">{{ w.rulesLead | safe }}</p>
+    <ul class="variants">
+      {%- for item in w.rules %}
+      <li>{{ item | safe }}</li>
+      {%- endfor %}
+    </ul>
+    <p class="hubnote">{{ w.rulesNote | safe }}</p>
+  </section>
+
+  {{ faq(w) }}
+</main>
