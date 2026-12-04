@@ -7,7 +7,7 @@ layout: layouts/hub.njk
     <textKey>.seoT / seoD.
     Header like the start page (top row with the logo), smaller; heading <textKey>.h1, intro
     <textKey>.sub (empty = none). The page itself brings everything below: section navigation
-    (secnav from blocks.njk) and <main class="wrap">. Footer from core. -#}
+    (secnav from blocks.njk) and <main class="wrap">. Footer: hubfooter.njk. -#}
 {%- set t = lang.t -%}
 {%- set p = t[textKey] -%}
 {#- Folder of this page in every language, for the language menu (core langmenu.njk). -#}
@@ -27,4 +27,4 @@ layout: layouts/hub.njk
 
 {{ content | safe }}
 
-{% include "footer.njk" %}
+{% include "hubfooter.njk" %}
