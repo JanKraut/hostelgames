@@ -152,25 +152,24 @@
   text-decoration: none;
 }
 
-/* Button with arrow: rectangular, text centred, arrow in a lighter square on the right.
-   Markup: <a class="ctabtn go" href="…">Text<span class="go-ic" aria-hidden="true"></span></a>
-   The empty ::before mirrors the arrow square so the text stays centred. */
+/* Button with arrow: rectangular, as wide as its text, arrow in a lighter square on the right.
+   Markup: <a class="ctabtn go" href="…">Text<span class="go-ic" aria-hidden="true"></span></a> */
 .ctabtn.go {
   display: grid;
-  grid-template-columns: 2.4rem 1fr 2.4rem;
+  grid-template-columns: auto 2.4rem;
   align-items: center;
-  gap: 0.6rem;
-  width: 100%;
-  max-width: 22rem;
+  gap: 0.9rem;
+  width: fit-content;
+  max-width: 100%;
   margin-inline: auto;
-  padding: 0.4rem;
+  padding: 0.4rem 0.4rem 0.4rem 1.2rem;
   border-radius: 6px;
+  /* Same yellow in light and dark mode (#f4cf71), dark text – on every page */
+  background: var(--felt);
+  /* --card-ink stays dark everywhere (--felt-text turns light inside the header) */
+  color: var(--card-ink);
   line-height: 1.2;
   text-align: center;
-}
-
-.ctabtn.go::before {
-  content: "";
 }
 
 .go-ic {
