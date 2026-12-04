@@ -10,5 +10,8 @@
     "groups": "Large groups",
     "quick": "Quick",
     "scoresheet": "Online score sheet"
-  }
+  },
+  "refineH": "Narrow it down",
+  "comingH": "Coming soon",
+  "empty": "No games here yet – the first ones are on their way."
 }

@@ -1,0 +1,55 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}{{ lang.t.players.slug }}/"
+layout: layouts/hubpage.njk
+textKey: players
+eleventyComputed:
+  subpath: "{{ lang.t.players.slug }}/"
+  pageTitle: "{{ lang.t.players.seoT }}"
+  pageDescription: "{{ lang.t.players.seoD }}"
+---
+{%- from "blocks.njk" import secnav, faq -%}
+{%- from "gametiles.njk" import gameLinks -%}
+{#- Games by number of players (_data/filters.js → players): one section per number from 1 to
+    filters.playersMax and one for larger groups, from "players" in game.json. A number without
+    games still shows (text players.noGame). Texts under `players`. -#}
+{%- set t = lang.t -%}
+{%- set p = t.players -%}
+{%- set f = t.filter -%}
+{%- set sections = filters.players(lang.code) -%}
+
+{{ secnav(t.navLabel, [
+  ["numbers", p.listNav],
+  ["faq", f.faqNav]
+]) }}
+
+<main class="wrap">
+  <section id="numbers">
+    <h2>{{ p.listH }}</h2>
+    <p class="lead">{{ p.lead | safe }}</p>
+    <ul class="numjump">
+      {%- for sec in sections %}
+      <li><a href="#players-{{ sec.n }}">{{ (p.moreShort | replace("{n}", filters.playersMax)) if sec.n == "more" else sec.n }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  {%- for sec in sections %}
+  <section id="players-{{ sec.n }}" class="langsec">
+    <h2>{{ (p.moreH | replace("{n}", filters.playersMax)) if sec.n == "more" else ((p.oneH if sec.n == 1 else p.nH) | replace("{n}", sec.n)) }}</h2>
+    {%- if sec.games.length %}
+    <p class="hubnote">{{ (f.countOne if sec.games.length == 1 else f.count) | replace("{n}", sec.games.length) }}</p>
+    {{ gameLinks(sec.games, lang, t, site) }}
+    {%- else %}
+    <p class="hubnote">{{ p.noGame }}</p>
+    {%- endif %}
+  </section>
+  {%- endfor %}
+
+  {{ faq(p) }}
+
+  {% include "filterlinks.njk" %}
+</main>

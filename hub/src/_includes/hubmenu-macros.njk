@@ -58,10 +58,3 @@
 <a class="hn-item"{{ href(url) }}><span class="hn-ic">{{ icon(iconName) }}</span><span class="hn-tx">{{ label }}{% if sub %}<small>{{ sub }}</small>{% endif %}</span>{% if soon %}<span class="hn-soon">{{ m.soonBadge }}</span>{% endif %}</a>
 {%- endmacro %}
 
-{#- "for Cabo, Cambio and Schafkopf" -#}
-{% macro sheetList(games, t, m) -%}
-{%- set names = [] -%}
-{%- for g in games %}{% set names = (names.push(gameName(g, t) | trim), names) %}{% endfor -%}
-{%- if names.length > 1 %}{% set list = names.slice(0, -1).join(", ") + " " + m.and + " " + names[names.length - 1] %}{% else %}{% set list = names[0] %}{% endif -%}
-{{ m.sheetsFor | replace("{list}", list) }}
-{%- endmacro %}

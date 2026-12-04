@@ -1591,3 +1591,49 @@ a.glink:hover {
     flex-basis: 100%;
   }
 }
+
+/* Category pages and empty filter pages (category.njk, filter.njk) */
+.refine-h {
+  margin: 1.5rem 0 0;
+}
+
+p.fempty {
+  color: var(--muted);
+}
+
+/* By number of players: jump list 1 … 10, 10+ */
+.numjump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numjump a {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.numjump a:hover {
+  border-color: var(--gold-line);
+}
+
+/* Start page: link from each category section to its category page */
+.cat-all {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.2rem;
+  color: var(--gold-line);
+  font-weight: 800;
+}

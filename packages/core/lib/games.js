@@ -19,6 +19,7 @@
 //              Must match the files in src/ (see PAGES).
 //   related    slugs of similar games, e.g. ["president"] for Arschloch (optional)
 //   players    { "min": 3, "max": 6 } (optional)
+//   tags       filter tags that can't be derived, e.g. ["nogear"] (optional, see MANUAL_TAGS)
 //   duration   e.g. "20–30 min" (optional)
 //   testShards, deploy.environment  only for CI, see scripts/ci-plan.js
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -107,6 +108,10 @@ export function readGame(file) {
     if (!Array.isArray(people) || people.length !== 2 || !people.every((n) => [1, 2, 3].includes(n))) fail(`"factsheet.people" must be two numbers 1–3, e.g. [2, 3]`);
     if (id !== undefined && !/^[a-z][a-z0-9-]*$/.test(id)) fail(`"factsheet.id" must be lowercase letters, digits and dashes`);
   }
+  if (game.tags !== undefined) {
+    if (!list(game.tags)) fail(`"tags" must be a list, e.g. ["nogear"]`);
+    for (const tag of game.tags) if (!MANUAL_TAGS.includes(tag)) fail(`unknown tag "${tag}" – tags set by hand: ${MANUAL_TAGS.join(", ")} (the others come from the other fields)`);
+  }
   if (game.alternateName !== undefined && !list(game.alternateName)) fail(`"alternateName" must be a list of names`);
   return game;
 }
@@ -139,9 +144,12 @@ export default function games() {
 //   quick      a round takes at most QUICK_MAX minutes (upper end of "duration")
 //   scoresheet has an online score sheet ("scoresheet" in pages)
 //   online     can be played online ("play" in pages)
+// Tags that can't be derived are set by hand in game.json ("tags": ["nogear"]), see MANUAL_TAGS:
+//   nogear     needs neither cards nor dice (e.g. Never Have I Ever)
 export const QUICK_MAX = 20;
 export const GROUP_MIN = 7;
-export const TAGS = [...CATEGORIES, "two", "groups", "quick", "scoresheet", "online"];
+export const MANUAL_TAGS = ["nogear"];
+export const TAGS = [...CATEGORIES, "two", "groups", "quick", "scoresheet", "online", ...MANUAL_TAGS];
 
 /** Minutes of "duration" as [from, to], e.g. "10–20 min" → [10, 20], "30 min" → [30, 30]; null without. */
 export function minutesOf(duration) {
@@ -161,6 +169,7 @@ export function gameTags(game) {
     scoresheet: game.pages.includes("scoresheet"),
     online: game.pages.includes("play"),
   };
+  for (const tag of game.tags ?? []) has[tag] = true;
   return TAGS.filter((tag) => has[tag]);
 }
 

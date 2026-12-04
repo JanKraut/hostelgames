@@ -1,0 +1,25 @@
+{
+  "slug": "play-online",
+  "seoT": "Play Card Games Online: Free, No Sign-up | Hostelgames",
+  "seoD": "Card games you can play right in your browser – free, without an account or app, on your phone or laptop.",
+  "h1": "Play online",
+  "sub": "No cards with you? Play right in your browser – free and without signing up.",
+  "aboutNav": "How it works",
+  "lead": "These games run straight in your browser, on your phone or laptop – no deck needed.",
+  "aboutH": "Which games can you play online?",
+  "about": [
+    "A game appears here when you can play it directly on Hostelgames. So far you play against computer opponents (bots) – without an account and without an app.",
+    "The rules are always one tap away, so playing online is also a good way to learn a game before you try it at the table."
+  ],
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "Can I play online against friends?",
+      "a": "Not yet. For now you play against bots – for a real round with friends, the rule pages and quick starts help you get going."
+    },
+    {
+      "q": "Do I need an account?",
+      "a": "No. Every online game on Hostelgames is free and works without signing up."
+    }
+  ]
+}

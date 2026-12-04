@@ -1,0 +1,29 @@
+{
+  "slug": "online-score-sheets",
+  "seoT": "Online Score Sheets: Free Score Pads for Dice & Card Games | Hostelgames",
+  "seoD": "No pen and paper? Free online score sheets for dice and card games – they add up the points for you and save only on your phone.",
+  "h1": "Online score sheets",
+  "sub": "No pen and paper? Keep score on your phone – free and without signing up.",
+  "lead": "Enter the points round by round, and the score sheet adds them up for you. Pick your game:",
+  "aboutNav": "How it works",
+  "aboutH": "How the online score sheets work",
+  "about": [
+    "Every score sheet runs in your browser – no app, no account. It saves only on your device, so you can close the page and carry on later.",
+    "Nothing is sent to a server or shared: whoever keeps score holds the phone, just like with a paper pad."
+  ],
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "Is the score sheet free?",
+      "a": "Yes. All online score sheets on Hostelgames are free and work without signing up."
+    },
+    {
+      "q": "Is my game saved?",
+      "a": "Yes, on your device only. Open the score sheet again on the same phone and in the same browser to carry on."
+    },
+    {
+      "q": "Can everyone at the table see the score?",
+      "a": "The scores are on the phone of the person keeping score – put it in the middle of the table or pass it round."
+    }
+  ]
+}

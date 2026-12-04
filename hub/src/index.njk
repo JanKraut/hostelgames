@@ -76,6 +76,8 @@ eleventyComputed:
     {%- endfor %}
   </ul>
   {%- endif %}
+  {#- Link to the category page (category.njk) -#}
+  <a class="cat-all" href="{{ hubpages.url(cat.key, lang) }}">{{ t.menu.all[cat.key] }} <span aria-hidden="true">→</span></a>
   </section>
   {%- endfor %}
 </main>
