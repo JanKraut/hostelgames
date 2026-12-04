@@ -10,7 +10,7 @@
 // A game counts as changed if a file in games/<slug>/ changed. A change in shared code
 // (packages/, scripts/, .github/, package.json, package-lock.json) counts for every game.
 // Exception: if package.json / package-lock.json only changed in the parts of one game
-// (scripts build:<slug> / start:<slug>, workspace entries games/<slug>), only that game counts –
+// (workspace entries games/<slug>; formerly also scripts build:<slug> / start:<slug>), only that game counts –
 // so adding a new game doesn't test all the others (rootJsonSlugs).
 // The hub (hostelgames.com) changes with hub/ or with any change that changes a game.
 //

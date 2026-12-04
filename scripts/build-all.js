@@ -11,13 +11,19 @@
 // their own (e.g. hostelgames.com/kniffel/); the hub links every other live game to its domain.
 //
 // A game on its own domain is built on its own instead, e.g.
-//   SITE_ORIGIN=https://shitheadgame.de SITE_PATH_PREFIX=/ npm run build -w @hostelgames/shithead
+//   SITE_ORIGIN=https://shitheadgame.de SITE_PATH_PREFIX=/ npm run build -- shithead
 import { spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import games, { ROOT } from "../packages/core/lib/games.js";
 import { PAGES_PREFIX, PAGES_ORIGIN } from "../packages/core/lib/site.js";
+
+// npm run build -- <slug>: only that game (or the hub), as for its own domain.
+if (process.argv[2]) {
+  const result = spawnSync(process.execPath, [fileURLToPath(new URL("run.js", import.meta.url)), "build", ...process.argv.slice(2)], { stdio: "inherit" });
+  process.exit(result.status ?? 1);
+}
 
 const root = fileURLToPath(ROOT);
 // Eleventy is installed once for all workspaces, in the root node_modules.

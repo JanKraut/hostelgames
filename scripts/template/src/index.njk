@@ -1,0 +1,63 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{{ lang.path }}"
+layout: game
+share: true
+eleventyComputed:
+  pageTitle: "{{ lang.t.seo.rulesT }}"
+  pageDescription: "{{ lang.t.seo.rulesD }}"
+---
+{%- from "blocks.njk" import secnav, steps, variants, faq, nextSteps -%}
+{#- Regelseite, eine pro Sprache, in der einheitlichen Gliederung mit festen Anker-IDs:
+    Aufbau (setup), Spielablauf (how-to-play), Spielspezifisches (eigene IDs, zwischen Ablauf und
+    Wertung), Spielende & Wertung (scoring), Varianten, FAQ. Texte unter `rules`. -#}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{% include "hero.njk" %}
+
+{{ secnav(t.navLabel, [
+  ["setup", r.nSetup],
+  ["how-to-play", r.nPlay],
+  ["scoring", r.nScoring],
+  ["variants", r.nVar],
+  ["faq", r.nFaq]
+]) }}
+
+<main class="wrap">
+
+  <section id="setup">
+    <h2>{{ r.setupH }}</h2>
+    <p class="lead">{{ r.setupLead | safe }}</p>
+    <ul class="rules">
+      <li>{{ r.setup1 | safe }}</li>
+      <li>{{ r.setup2 | safe }}</li>
+    </ul>
+  </section>
+
+  <section id="how-to-play">
+    <h2>{{ r.playH }}</h2>
+    <p class="lead">{{ r.playLead | safe }}</p>
+    {{ steps(r, "s") }}
+  </section>
+
+  <section id="scoring">
+    <h2>{{ r.scoringH }}</h2>
+    <p class="lead">{{ r.scoringLead | safe }}</p>
+  </section>
+
+  {{ variants(r) }}
+
+  {{ faq(r) }}
+
+  {{ nextSteps([
+    [t.strategy.ctaQuickH, t.strategy.ctaQuickP, lang.path + "quickstart/", t.strategy.ctaQuickBtn],
+    [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn]
+  ]) }}
+
+  {% include "share.njk" %}
+</main>
+
+{% include "footer.njk" %}

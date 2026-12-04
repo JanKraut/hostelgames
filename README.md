@@ -17,6 +17,9 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `games/<slug>/` | Ein Spiel, eigene Eleventy-Seite mit `game.json`, Texten, Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
 | `scripts/build-all.js` | Baut Hub und alle Spiele in ein gemeinsames `_site/` |
+| `scripts/run.js` | `npm start/test/check -- <slug>` für ein Spiel |
+| `scripts/new-game.js`, `scripts/template/` | Legt ein neues Spiel an (`npm run new-game`) |
+| `scripts/readme-games.js` | Schreibt die Tabelle „Alle Spiele“ aus den `game.json`-Dateien |
 | `scripts/ci-plan.js` | Bestimmt, welche Spiele getestet und deployt werden (geänderte Dateien) |
 | `.github/workflows/ci.yml` | Build und Tests bei jedem Push und Pull Request; auf `main` danach **automatisches Deployment** auf Github Pages |
 
@@ -49,6 +52,7 @@ Build-Befehle). Aktive Seiten, Sprachen und Status stehen in seiner `game.json`.
 
 Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau auf GitHub Pages.
 
+<!-- games:start -->
 | Spiel | Status | Adresse |
 | --- | --- | --- |
 | [Asshole](games/asshole/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/assholegame/) (Domain assholegame.de noch nicht aktiv) |
@@ -63,19 +67,22 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 | [President](games/president/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/presidentsgame/) (Domain presidentsgame.de noch nicht aktiv) |
 | [Schafkopf](games/schafkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/schafkopf/) |
 | [Shithead](games/shithead/) | Live | https://shitheadgame.de (auch https://hostelgames.com/shitheadgame/) |
+<!-- games:end -->
 
-Ändert sich `status` oder `domain` in einer `game.json`, diese Tabelle mit anpassen.
+Die Tabelle entsteht aus den `game.json`-Dateien (`npm run readme`, geprüft von `npm run check`), nicht von Hand ändern.
 
 ## Entwickeln
 
 ```sh
-npm install              # einmal, im Root
-npm run start:shithead   # Dev-Server eines Spiels: http://localhost:8080/hostelgames/shitheadgame/
-npm run start:hub        # Dev-Server der Startseite: http://localhost:8080/hostelgames/
-npm run build            # alles nach _site/ (Hub + alle Spiele)
-npm run serve            # _site/ ansehen: http://localhost:8080/hostelgames/
-npm run check            # Übersetzungen aller Spiele prüfen
-npm test                 # Tests aller Spiele (vorher je Spiel bauen, siehe dort)
+npm install                  # einmal, im Root
+npm start -- shithead        # Dev-Server eines Spiels: http://localhost:8080/hostelgames/shitheadgame/
+npm start -- hub             # Dev-Server der Startseite: http://localhost:8080/hostelgames/
+npm run build -- shithead    # nur ein Spiel bauen (Ausgabe games/shithead/_site/)
+npm run build                # alles nach _site/ (Hub + alle Spiele)
+npm run serve                # _site/ ansehen: http://localhost:8080/hostelgames/
+npm run check -- shithead    # Übersetzungen eines Spiels prüfen (ohne Namen: alle + README-Tabelle)
+npm test -- shithead         # Tests eines Spiels (vorher bauen); ohne Namen: alle
+npm run new-game -- skat --name "Skat"   # neues Spiel anlegen, siehe unten
 ```
 
 ## Adressen und Builds
@@ -87,7 +94,7 @@ Jede Seite bekommt Adresse und Pfad-Präfix beim Build über Umgebungsvariablen
 | --- | --- | --- | --- |
 | Vorschau GitHub Pages (Standard, `noindex`) | `https://jankraut.github.io` | `/hostelgames/` | `npm run build` |
 | Hauptdomain | `https://hostelgames.com` | `/` | `npm run build` |
-| Eigene Domain eines Spiels | z. B. `https://shitheadgame.de` | `/` | `npm run build -w @hostelgames/shithead` |
+| Eigene Domain eines Spiels | z. B. `https://shitheadgame.de` | `/` | `npm run build -- shithead` |
 
 `npm run build` legt die Startseite nach `_site/` und jedes Spiel nach `_site/<path>/`, mit passendem
 Präfix. Eine Spiel-Domain baut nur dieses Spiel (Ausgabe in `games/<slug>/_site/`); stimmt die Adresse
@@ -96,36 +103,37 @@ Alles auf `github.io` bekommt `noindex` und keine Sitemap.
 
 ## Neues Spiel anlegen
 
-1. `games/<slug>/` anlegen, am einfachsten als Kopie eines Grundgerüsts wie `games/cabo/`
-   (`package.json` mit Namen `@hostelgames/<slug>`, `eleventy.config.js`, `playwright.config.js`,
-   `src/`, `tests/`) und darin Namen, Domain und Texte ersetzen. `eleventy.config.js` und
-   `playwright.config.js` sind je eine Zeile, die die Konfiguration aus dem Core übernimmt.
-   Adresse (`site`), Sprachen (`languages`), Sitemap und `robots.txt` erzeugt der Core aus der
-   `game.json`; in `src/_data/` liegen nur die Texte (`i18n/`).
-2. `game.json` anlegen (Felder siehe unten), zu Beginn mit `"status": "draft"` und
-   `"languages": ["en", "de"]`. Der Ordner in den URLs und auf dem Server ist die Domain ohne Endung
-   (ohne Domain: `slug`).
-3. Seiten nutzen das Layout aus dem Core (`layout: game`). Es lädt `core.css` und danach die eigene
-   `src/assets/styles.css`. Sprachmenü, Seitenreiter, Spielkarten (`card.njk`), Würfel (`dice.njk`),
-   Teilen-Box (`share.njk`, mit `share: true`), Übungsquiz (`quiz.njk` + eigene Regel in
-   `src/assets/quiz.js`), Footer und Tracking kommen per `{% include %}` aus dem Core.
-   Den Kopf baut der Core: `{% include "hero.njk" %}` (Texte wie bei Shithead: `rules.h1`,
-   `rules.h1sub` – leer = keine zweite Zeile –, `sub`, `goal`; Kurzanleitung `h1`; andere Seiten
-   `<seite>.h1`, `<seite>.sub`). Das Bild darin kommt aus `src/_includes/hero-art.njk` des Spiels.
-   Die 404-Seite kommt ebenfalls aus dem Core, das Spiel ändert nur die Texte (`nf…`).
-   Abschnittsnavigation, Schritte, Varianten und FAQ: Makros aus `blocks.njk`
-   (`{{ faq(t) }}` zeigt `faqH`, `faq1q`/`faq1a` … bis zum letzten vorhandenen Text).
-   Tests: `import { test, expect, siteTests } from "@hostelgames/core/testing"`,
-   `import { languages, site } from "@hostelgames/core/game"` und `siteTests({ languages, site })` für alles, was jedes Spiel braucht (mit Quiz:
-   `quiz: ["rules", "quickstart"]`); die eigene Spec testet nur, was das Spiel besonders macht.
-   Standardtexte (Teilen-Box, Seitennamen, Quiz, 404, Hell/Dunkel, Steckbrief-Beschriftungen, Standardüberschriften wie Aufbau/Varianten/FAQ und die Weiter-Kästen) kommen aus
-   `packages/core/i18n/standard/`; in die Texte des Spiels gehört nur, was es anders sagt.
-4. `CLAUDE.md` nach [`docs/vorlage-spiel-claude.md`](docs/vorlage-spiel-claude.md) anlegen
-   (Spielregeln, Besonderheiten, Begriffe) und ein kurzes `README.md` (Name, eine Zeile, ggf.
-   besondere Dateien).
-5. Im Root `build:<slug>` und `start:<slug>` in `package.json` ergänzen und `npm install`. Die Startseite listet das Spiel automatisch (in der Vorschau auch als Entwurf).
-6. Nichts in `ci.yml` nötig: Tests und Deploy erkennen das Spiel automatisch. Für ein Deploy
-   `domain` in `game.json` setzen – der Ordnername ergibt sich daraus (siehe unten).
+```sh
+npm run new-game -- <slug> --name "Name" [--category cards|dice|drinking] [--domain https://…] [--tagline "…"]
+```
+
+Das Script (`scripts/new-game.js`, Vorlage in `scripts/template/`) legt `games/<slug>/` fertig an:
+`game.json` (`draft`, `en` + `de`, Seiten Regeln, Strategie, Kurzanleitung), `package.json`,
+Configs, `CLAUDE.md`, `README.md`, die drei Seiten in der einheitlichen Gliederung, Texte de/en,
+Kopf- und Steckbrief-Bild passend zur Kategorie, ein Platzhalter-Favicon mit den App-Icons und
+`tests/site.spec.js`. Danach aktualisiert es `package-lock.json` (`npm install`) und die Tabelle
+„Alle Spiele“. Im Root muss sonst nichts geändert werden, in `ci.yml` auch nicht.
+
+Danach nur noch Inhalt:
+
+1. Texte in `src/_data/i18n/de.json` und `en.json`: Jeder offene Text beginnt mit `TODO`,
+   `npm run check -- <slug>` listet sie. Spielregeln und Begriffe in die `CLAUDE.md`
+   (Aufbau: [`docs/vorlage-spiel-claude.md`](docs/vorlage-spiel-claude.md)), Tagline und
+   Steckbrief in `game.json` (Felder siehe unten).
+2. Bilder: `src/_includes/hero-art.njk` (Kopf), `factsheet-art.njk` (Steckbrief), Favicon
+   `src/assets/favicon.svg` (danach `node scripts/generate-icons.js <slug> --force`).
+3. Spielspezifische Abschnitte der Regelseite kommen zwischen Spielablauf (`how-to-play`) und
+   Wertung (`scoring`); eigene Styles nur in `src/assets/styles.css`.
+4. `npm run build -- <slug>` und `npm test -- <slug>`.
+
+Alles Gemeinsame – Layout (`layout: game`), Kopf (`hero.njk`), Sprachmenü, Seitenreiter, Karten
+(`card.njk`), Würfel (`dice.njk`), Bausteine (`blocks.njk`: Abschnittsnavigation, Schritte,
+Varianten, FAQ, Weiter-Kästen), Teilen-Box, Quiz, 404-Seite, Footer und Tracking – kommt aus dem
+Core. Standardtexte (Teilen-Box, Seitennamen, Quiz, 404, Steckbrief-Beschriftungen,
+Standardüberschriften, Weiter-Kästen) stehen in `packages/core/i18n/standard/`; in die Texte des
+Spiels gehört nur, was es anders sagt. Tests: `siteTests({ languages, site })` aus
+`@hostelgames/core/testing` prüft alles, was jedes Spiel braucht (mit Quiz:
+`quiz: ["rules"]`); die eigene Spec testet nur, was das Spiel besonders macht.
 
 ### `game.json`
 
@@ -155,9 +163,8 @@ Ein Workflow (`.github/workflows/ci.yml`) testet und deployt:
 
 - **Jeder Pull Request und Push:** Übersetzungen prüfen und alles bauen; Browser-Tests **nur für
   Spiele, die sich geändert haben** (`scripts/ci-plan.js`). Änderungen in `packages/`, `scripts/`,
-  `.github/` oder `package*.json` zählen für alle Spiele – außer `package*.json` ändert sich nur bei
-  einem Spiel (Scripts `build:<slug>` / `start:<slug>`, Workspace `games/<slug>`, z. B. beim Anlegen
-  eines neuen Spiels): dann zählt nur dieses. Die Tests laufen im Playwright-Container
+  `.github/` oder `package*.json` zählen für alle Spiele – außer `package-lock.json` ändert sich nur beim
+  Workspace eines Spiels (`games/<slug>`, z. B. beim Anlegen eines neuen Spiels): dann zählt nur dieses. Die Tests laufen im Playwright-Container
   (Chromium vorinstalliert) und verteilt auf mehrere Runner (`testShards` in `game.json`).
 - **Jeder Push auf `main`:** danach automatisch – nur wenn Build und Tests grün sind –
   - **jedes geänderte Spiel mit `domain`** und den **Hub** (hostelgames.com) auf ihre Domains (Hetzner, FTPS mit `lftp`;
