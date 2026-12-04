@@ -1,0 +1,69 @@
+{
+  "h1": "__NAME__",
+  "sub": "TODO: zwei Sätze – was für ein Spiel es ist und was daran Spaß macht.",
+  "goal": "<strong>Ziel:</strong> TODO.",
+  "seo": {
+    "rulesT": "__NAME__ Regeln – So wird gespielt",
+    "rulesD": "TODO: __NAME__ erklärt – Aufbau, Spielzug, Wertung, Varianten und FAQ.",
+    "strategyT": "__NAME__ Strategie – Tipps zum Gewinnen",
+    "strategyD": "TODO: Strategie für __NAME__.",
+    "quickT": "__NAME__ Kurzanleitung – Spickzettel",
+    "quickD": "TODO: __NAME__ auf einen Blick, auf einem Bildschirm."
+  },
+  "info": {
+    "players1": "TODO",
+    "mode1": "TODO",
+    "players2": "TODO",
+    "mode2": "TODO",
+    "timeN": "20",
+    "similar": "TODO",
+    "gearN": "TODO",
+    "gearAlt": "TODO",
+    "intro": "TODO: zwei, drei Sätze zur Einführung in __NAME__."
+  },
+  "rules": {
+    "h1": "__NAME__",
+    "h1sub": "Regeln",
+    "nPlay": "Spielablauf",
+    "nScoring": "Wertung",
+    "setupLead": "TODO",
+    "setup1": "TODO",
+    "setup2": "TODO",
+    "playH": "Spielablauf",
+    "playLead": "TODO",
+    "s1h": "TODO",
+    "s1p": "TODO",
+    "s2h": "TODO",
+    "s2p": "TODO",
+    "scoringH": "Spielende und Wertung",
+    "scoringLead": "TODO",
+    "varLead": "TODO",
+    "var1": "TODO",
+    "faq1q": "TODO",
+    "faq1a": "TODO"
+  },
+  "strategy": {
+    "h1": "__NAME__ Strategie",
+    "h1sub": "",
+    "sub": "TODO",
+    "tipsNav": "Tipps",
+    "principle": "TODO",
+    "principleItems": ["TODO"],
+    "tipsH": "Tipps",
+    "tipsLead": "TODO",
+    "tipsItems": ["TODO"],
+    "mistakes": ["TODO"],
+    "ctaQuickP": "TODO",
+    "ctaRulesP": "TODO"
+  },
+  "quick": {
+    "h": "__NAME__ auf einen Blick",
+    "ruleH": "TODO",
+    "rule": "TODO",
+    "setup": "TODO",
+    "play": "TODO",
+    "scoring": "TODO",
+    "ctaStratP": "TODO",
+    "ctaRulesP": "TODO"
+  }
+}
