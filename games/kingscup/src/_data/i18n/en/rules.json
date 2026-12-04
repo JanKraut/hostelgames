@@ -13,12 +13,20 @@
   "setupP": "Shuffle the cards and spread them face down in a <strong>closed ring</strong> around the cup, so that every card touches its neighbours. The youngest player starts, then play goes clockwise.",
   "turnH": "Your turn",
   "turnLead": "On your turn you draw one card from the ring and do what it says.",
-  "playS1h": "Draw a card",
-  "playS1p": "Take any card from the ring – carefully, without opening a gap.",
-  "playS2h": "Show it",
-  "playS2p": "Turn it face up so everyone can see it.",
-  "playS3h": "Follow the rule",
-  "playS3p": "Every rank has its own rule (see <a href=\"#cards\">The cards</a>). Then it’s the next player’s turn.",
+  "playS": [
+    {
+      "h": "Draw a card",
+      "p": "Take any card from the ring – carefully, without opening a gap."
+    },
+    {
+      "h": "Show it",
+      "p": "Turn it face up so everyone can see it."
+    },
+    {
+      "h": "Follow the rule",
+      "p": "Every rank has its own rule (see <a href=\"#cards\">The cards</a>). Then it’s the next player’s turn."
+    }
+  ],
   "breakH": "Don’t break the ring",
   "breakP": "If you open a gap in the ring while drawing, you take a sip as a penalty. In many groups, whoever breaks the ring has to drink the King’s Cup straight away – agree on this beforehand.",
   "cardsH": "The cards from Ace to King",
@@ -71,27 +79,47 @@
   "safe4": "<strong>Nothing gross in the cup.</strong> Only pour in drinks that go together, and never mix in anything that people don’t know about.",
   "safe5": "<strong>Have water on the table</strong>, take breaks, and never drive after playing. If someone has had enough, they’re out – no discussion.",
   "varLead": "King’s Cup is played differently at every table. Agree before the first card which of these rules you use:",
-  "var1": "<strong>Gender-neutral 5 and 6:</strong> 5 becomes <em>Thumb Master</em> (put your thumb on the table at any moment, the last one to copy you takes a sip), 6 becomes <em>Never have I ever</em>.",
-  "var2": "<strong>4 = Social:</strong> Instead of touching the floor, everyone raises their glass and drinks together.",
-  "var3": "<strong>7 = Buzz (Seven):</strong> Count around the circle; on every number containing a 7 or divisible by 7 (7, 14, 17, 21 …), you clap instead. Whoever gets it wrong drinks.",
-  "var4": "<strong>8 = Snake Eyes:</strong> You become the Snake until the next 8: anyone who looks you in the eye takes a sip.",
-  "var5": "<strong>J = Never have I ever:</strong> Everyone holds up three fingers; whoever has done what you name lowers one and takes a sip.",
-  "var6": "<strong>Break the ring, drink the cup:</strong> Whoever opens a gap must drink the King’s Cup immediately, even before the fourth King.",
-  "var7": "<strong>Without alcohol:</strong> Instead of sips, players collect points or do small dares; the fourth King has to sing a song or tell an embarrassing story.",
-  "faq1q": "Is King’s Cup the same as Ring of Fire and Circle of Death?",
-  "faq1a": "Yes. It’s the same game with different names – depending on the country and group, also simply “Kings”. Only the rules for individual cards vary.",
-  "faq2q": "How many players do you need?",
-  "faq2a": "At least three, it gets really fun with five or more. With more than twelve, it takes a long time before it’s your turn again – then use two rings.",
-  "faq3q": "How long does a game last?",
-  "faq3a": "Usually 30 to 60 minutes, depending on the number of players and how quickly the Kings come up.",
-  "faq4q": "Do I have to drink the whole cup in one go?",
-  "faq4a": "No. Take as many sips as you need – and if you don’t want to finish it, you don’t have to. See <a href=\"#safe\">Play responsibly</a>.",
-  "faq5q": "How does the Waterfall work exactly?",
-  "faq5a": "Whoever draws the Ace starts drinking and everyone else starts at the same time. Going clockwise, you may only stop once the person before you (to your right) has stopped. So the last one in the circle drinks the longest – go with small sips.",
-  "faq6q": "What happens if the rule from the Jack contradicts another rule?",
-  "faq6a": "The newer rule wins. If the table can’t agree, a vote decides.",
-  "faq7q": "Can you play King’s Cup without alcohol?",
-  "faq7a": "Absolutely. With soft drinks, water or alcohol-free beer the game works just the same – or you use small dares instead of sips (see <a href=\"#variants\">Variants</a>).",
-  "faq8q": "Does the suit of the card matter?",
-  "faq8a": "No, only the rank counts. Some groups make red and black cards different, e.g. red 2 = give a sip, black 2 = take a sip."
+  "variants": [
+    "<strong>Gender-neutral 5 and 6:</strong> 5 becomes <em>Thumb Master</em> (put your thumb on the table at any moment, the last one to copy you takes a sip), 6 becomes <em>Never have I ever</em>.",
+    "<strong>4 = Social:</strong> Instead of touching the floor, everyone raises their glass and drinks together.",
+    "<strong>7 = Buzz (Seven):</strong> Count around the circle; on every number containing a 7 or divisible by 7 (7, 14, 17, 21 …), you clap instead. Whoever gets it wrong drinks.",
+    "<strong>8 = Snake Eyes:</strong> You become the Snake until the next 8: anyone who looks you in the eye takes a sip.",
+    "<strong>J = Never have I ever:</strong> Everyone holds up three fingers; whoever has done what you name lowers one and takes a sip.",
+    "<strong>Break the ring, drink the cup:</strong> Whoever opens a gap must drink the King’s Cup immediately, even before the fourth King.",
+    "<strong>Without alcohol:</strong> Instead of sips, players collect points or do small dares; the fourth King has to sing a song or tell an embarrassing story."
+  ],
+  "faq": [
+    {
+      "q": "Is King’s Cup the same as Ring of Fire and Circle of Death?",
+      "a": "Yes. It’s the same game with different names – depending on the country and group, also simply “Kings”. Only the rules for individual cards vary."
+    },
+    {
+      "q": "How many players do you need?",
+      "a": "At least three, it gets really fun with five or more. With more than twelve, it takes a long time before it’s your turn again – then use two rings."
+    },
+    {
+      "q": "How long does a game last?",
+      "a": "Usually 30 to 60 minutes, depending on the number of players and how quickly the Kings come up."
+    },
+    {
+      "q": "Do I have to drink the whole cup in one go?",
+      "a": "No. Take as many sips as you need – and if you don’t want to finish it, you don’t have to. See <a href=\"#safe\">Play responsibly</a>."
+    },
+    {
+      "q": "How does the Waterfall work exactly?",
+      "a": "Whoever draws the Ace starts drinking and everyone else starts at the same time. Going clockwise, you may only stop once the person before you (to your right) has stopped. So the last one in the circle drinks the longest – go with small sips."
+    },
+    {
+      "q": "What happens if the rule from the Jack contradicts another rule?",
+      "a": "The newer rule wins. If the table can’t agree, a vote decides."
+    },
+    {
+      "q": "Can you play King’s Cup without alcohol?",
+      "a": "Absolutely. With soft drinks, water or alcohol-free beer the game works just the same – or you use small dares instead of sips (see <a href=\"#variants\">Variants</a>)."
+    },
+    {
+      "q": "Does the suit of the card matter?",
+      "a": "No, only the rank counts. Some groups make red and black cards different, e.g. red 2 = give a sip, black 2 = take a sip."
+    }
+  ]
 }

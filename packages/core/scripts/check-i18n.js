@@ -33,7 +33,9 @@
 // The rules page (src/index.njk) uses the standard anchors: setup, how-to-play, scoring, variants, faq
 // (setup, how-to-play, variants and faq missing is a warning; scoring is optional – a section
 // without content is left out); the old ones (turn,
-// winning, round-end, endgame) are an error. Numbered steps use the prefix <section>S (setupS, playS …).
+// winning, round-end, endgame) are an error. Step lists are named <section>S (setupS, playS …).
+// Lists (FAQ, variants, steps, strategy tips) are arrays: a language that has a list shows its whole
+// list, so its length must match the default language (error for strict languages, else a warning).
 // Texts that still start with "TODO" (new games, scripts/template/) are listed as open, not an error.
 // It also checks that the languages file and the JSON files match.
 
@@ -157,6 +159,20 @@ for (const lang of LANGUAGES) {
 const englishOnly = (key) => /^nf[A-Z]/.test(key);
 
 const english = { ...flatten(standardTexts(DEFAULT)), ...flatten(texts[DEFAULT] ?? {}) };
+
+// Lists (arrays) as [path, length], e.g. ["rules.faq", 8]. A language that has a list shows all of it
+// (lib/languages.js takes lists whole), never single entries of another language.
+const lists = (object, prefix = "") =>
+  Object.entries(object ?? {}).flatMap(([key, value]) =>
+    Array.isArray(value) ? [[prefix + key, value.length]] : value && typeof value === "object" ? lists(value, `${prefix}${key}.`) : [],
+  );
+const at = (object, path) => path.split(".").reduce((o, key) => o?.[key], object);
+const englishLists = new Map([...lists(standardTexts(DEFAULT)), ...lists(texts[DEFAULT])]);
+// [list path, index] of a key inside a list (rules.faq.2.q → ["rules.faq", 2]), else null.
+const inList = (key) => {
+  for (const path of englishLists.keys()) if (key.startsWith(`${path}.`)) return [path, Number(key.slice(path.length + 1).split(".")[0])];
+  return null;
+};
 const standard = Object.fromEntries(codes.map((code) => [code, flatten(standardTexts(code))]));
 
 for (const lang of LANGUAGES) {
@@ -164,16 +180,32 @@ for (const lang of LANGUAGES) {
   const own = flatten(texts[lang.code]);
   const chain = [lang.code, ...(lang.fallback ?? [])].filter((code) => code !== DEFAULT);
 
+  // Lists of this language: same length as in the default language.
+  const listFrom = new Map();
+  if (lang.code !== DEFAULT) {
+    for (const [path, length] of englishLists) {
+      const from = chain.find((code) => Array.isArray(at(texts[code], path)) || Array.isArray(at(standardTexts(code), path)));
+      if (!from) continue;
+      const count = (at(texts[from], path) ?? at(standardTexts(from), path)).length;
+      listFrom.set(path, count);
+      if (from === lang.code && count !== length) incomplete(lang.code, path, `list has ${count} entries, ${DEFAULT} has ${length}`);
+    }
+  }
+
   for (const key of Object.keys(own)) {
+    const list = inList(key);
+    if (list && listFrom.has(list[0]) && list[1] >= englishLists.get(list[0])) continue; // reported as list length
     if (!(key in english)) incomplete(lang.code, key, `not in ${DEFAULT} (typo or leftover?)`);
   }
 
   if (lang.code === DEFAULT) continue;
   for (const [key, en] of Object.entries(english)) {
+    const list = inList(key);
+    if (list && listFrom.has(list[0]) && list[1] >= listFrom.get(list[0])) continue; // reported as list length
     const from = chain.find((code) => key in flatten(texts[code] ?? {}) || key in (standard[code] ?? {}));
     if (!from) {
       if (englishOnly(key)) continue;
-      incomplete(lang.code, key, `missing, shows the ${DEFAULT} text`);
+      incomplete(lang.code, key, list && listFrom.has(list[0]) ? "missing" : `missing, shows the ${DEFAULT} text`);
       continue;
     }
     if (from !== lang.code || !(key in own)) continue; // checked with the fallback language or in the core
@@ -213,9 +245,9 @@ if (!args.languages && existsSync(RULES_PAGE)) {
   ]);
   const OLD = { turn: "how-to-play", winning: "scoring", "round-end": "scoring", endgame: "scoring" };
   for (const [old, now] of Object.entries(OLD)) if (ids.has(old)) report("src/index.njk", null, `section #${old}: use #${now} (standard anchors of the rules page)`);
-  // Numbered steps: prefix = anchor of the section + "S" (setupS, playS for how-to-play, swapS …).
-  for (const [, prefix] of page.matchAll(/\{\{\s*steps\(\s*[\w.]+\s*,\s*"([^"]*)"/g)) {
-    if (!/^[a-z][a-zA-Z]*S$/.test(prefix)) report("src/index.njk", null, `steps(…, "${prefix}"): use <section>S, e.g. "setupS", "playS" (how-to-play), "swapS"`);
+  // Step lists: named after the anchor of the section + "S" (r.setupS, r.playS for how-to-play, r.swapS …).
+  for (const [call, name] of page.matchAll(/\{\{\s*steps\(\s*(?:\w+\.)*(\w+)\s*[,)]/g)) {
+    if (!/^[a-z][a-zA-Z]*S$/.test(name) || call.trim().endsWith(",")) report("src/index.njk", null, `${call.replace(/^\{\{\s*/, "").trim()}…: use steps(r.<section>S), e.g. r.setupS, r.playS (how-to-play), r.swapS`);
   }
   const missing = ["setup", "how-to-play", "variants", "faq"].filter((id) => !ids.has(id));
   if (missing.length) console.warn(`⚠ src/index.njk: no section ${missing.map((id) => `#${id}`).join(", ")} (standard anchors of the rules page)`);

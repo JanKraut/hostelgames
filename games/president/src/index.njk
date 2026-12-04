@@ -45,7 +45,7 @@
 
     <h3 class="sub">{{ r.beatH }}</h3>
     <p>{{ r.beatLead | safe }}</p>
-    {{ steps(r, "playS") }}
+    {{ steps(r.playS) }}
 
     {#- Beispiel: auf dem Tisch liegt ein Paar 7er – was darf drauf? -#}
     <div class="beat">
@@ -109,7 +109,7 @@
       <div class="sw-who"><span aria-hidden="true">👑</span>{{ r.swPres }}</div>
     </div>
 
-    {{ steps(r, "swapS") }}
+    {{ steps(r.swapS) }}
     <p>{{ r.swWhy | safe }}</p>
   </section>
 

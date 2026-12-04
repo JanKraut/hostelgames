@@ -41,14 +41,26 @@
   ],
   "rulesNote": "Some games decide the first player themselves. Then the game’s rules apply.",
   "faqH": "Frequently asked questions",
-  "faq1q": "Is the pick really random?",
-  "faq1a": "Yes. The page uses your browser’s random number generator. Every finger and every name has the same chance.",
-  "faq2q": "How many fingers work at once?",
-  "faq2a": "That depends on the device, usually at least five. If there are more of you, enter your names.",
-  "faq3q": "Does it work on a computer?",
-  "faq3a": "With a mouse there is only one “finger”. Use names there – or a device with a touchscreen.",
-  "faq4q": "Are the names saved?",
-  "faq4a": "Only on your device, so they are still there next time. Nothing is sent to a server.",
-  "faq5q": "What happens with a tie when rolling dice?",
-  "faq5a": "If several players roll the highest number, only they roll again – until one person is ahead alone."
+  "faq": [
+    {
+      "q": "Is the pick really random?",
+      "a": "Yes. The page uses your browser’s random number generator. Every finger and every name has the same chance."
+    },
+    {
+      "q": "How many fingers work at once?",
+      "a": "That depends on the device, usually at least five. If there are more of you, enter your names."
+    },
+    {
+      "q": "Does it work on a computer?",
+      "a": "With a mouse there is only one “finger”. Use names there – or a device with a touchscreen."
+    },
+    {
+      "q": "Are the names saved?",
+      "a": "Only on your device, so they are still there next time. Nothing is sent to a server."
+    },
+    {
+      "q": "What happens with a tie when rolling dice?",
+      "a": "If several players roll the highest number, only they roll again – until one person is ahead alone."
+    }
+  ]
 }

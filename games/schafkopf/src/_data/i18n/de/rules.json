@@ -45,20 +45,36 @@
   "gm_soloH": "Solo – einer gegen drei",
   "gm_soloP": "Der Spieler bestimmt eine Farbe, die an die Stelle von Herz tritt: Ober, Unter und diese Farbe sind Trumpf. Wer ein Solo spielt, hat meist viele Ober und Unter.",
   "bidH": "Ansagen",
-  "gamesS1h": "Spielen oder weiter",
-  "gamesS1p": "Ab der Vorhand sagt jeder der Reihe nach, ob er spielen will („I hätt a Spiel“) oder nicht („weiter“). Jeder sagt einmal etwas.",
-  "gamesS2h": "Das höchste Spiel gewinnt",
-  "gamesS2p": "Wollen mehrere spielen, gewinnt das höhere Spiel: Solo vor Wenz vor Sauspiel. Bei gleichen Spielen hat Vorrang, wer zuerst gesprochen hat.",
-  "gamesS3h": "Keiner spielt?",
-  "gamesS3p": "Sagen alle „weiter“, werden die Karten zusammengeworfen und der nächste Geber teilt neu aus – oder ihr spielt einen <a href=\"#variants\">Ramsch</a>.",
+  "gamesS": [
+    {
+      "h": "Spielen oder weiter",
+      "p": "Ab der Vorhand sagt jeder der Reihe nach, ob er spielen will („I hätt a Spiel“) oder nicht („weiter“). Jeder sagt einmal etwas."
+    },
+    {
+      "h": "Das höchste Spiel gewinnt",
+      "p": "Wollen mehrere spielen, gewinnt das höhere Spiel: Solo vor Wenz vor Sauspiel. Bei gleichen Spielen hat Vorrang, wer zuerst gesprochen hat."
+    },
+    {
+      "h": "Keiner spielt?",
+      "p": "Sagen alle „weiter“, werden die Karten zusammengeworfen und der nächste Geber teilt neu aus – oder ihr spielt einen <a href=\"#variants\">Ramsch</a>."
+    }
+  ],
   "playH": "Spielablauf",
   "playLead": "Die Vorhand spielt zum ersten Stich aus. Danach legt jeder reihum im Uhrzeigersinn eine Karte.",
-  "playS1h": "Bedienen",
-  "playS1p": "Du musst <strong>bedienen</strong>: Wird Trumpf gespielt, legst du Trumpf; wird eine Farbe gespielt, legst du diese Farbe. Ober und Unter zählen nicht zu ihrer Farbe – sie sind Trumpf.",
-  "playS2h": "Nicht bedienen können?",
-  "playS2p": "Dann darfst du jede Karte legen: stechen oder eine Karte einer anderen Farbe abwerfen. Einen Stichzwang gibt es nicht.",
-  "playS3h": "Stich holen",
-  "playS3p": "Der höchste Trumpf gewinnt den Stich. Ohne Trumpf gewinnt die höchste Karte der ausgespielten Farbe. Wer den Stich holt, nimmt die vier Karten und spielt zum nächsten Stich aus.",
+  "playS": [
+    {
+      "h": "Bedienen",
+      "p": "Du musst <strong>bedienen</strong>: Wird Trumpf gespielt, legst du Trumpf; wird eine Farbe gespielt, legst du diese Farbe. Ober und Unter zählen nicht zu ihrer Farbe – sie sind Trumpf."
+    },
+    {
+      "h": "Nicht bedienen können?",
+      "p": "Dann darfst du jede Karte legen: stechen oder eine Karte einer anderen Farbe abwerfen. Einen Stichzwang gibt es nicht."
+    },
+    {
+      "h": "Stich holen",
+      "p": "Der höchste Trumpf gewinnt den Stich. Ohne Trumpf gewinnt die höchste Karte der ausgespielten Farbe. Wer den Stich holt, nimmt die vier Karten und spielt zum nächsten Stich aus."
+    }
+  ],
   "trickH": "Beispielstich",
   "trickAlt": "Beispielstich in einem Sauspiel mit vier Spielern",
   "pA": "Anna",
@@ -90,30 +106,50 @@
   "payH": "Wer bekommt was",
   "payP": "Im Sauspiel bekommt jeder Gewinner den Wert von einem der Verlierer: zwei Spieler +5, zwei Spieler −5. Im Wenz oder Solo bekommt der Alleinspieler den Wert von jedem der drei anderen – oder zahlt jedem, wenn er verliert. Im Wirtshaus sind das oft 10 Cent fürs Sauspiel und 50 Cent fürs Solo.",
   "varLead": "Es gibt offizielle Turnierregeln, aber fast jedes Wirtshaus hat seine eigenen Zusätze. Einigt euch vor dem ersten Geben. Die häufigsten:",
-  "var1": "<strong>Ramsch:</strong> Spielt keiner, spielt jeder für sich mit den Trümpfen des Sauspiels. Wer die meisten Augen hat, verliert. Wer alle Stiche holt (<em>Durchmarsch</em>), gewinnt.",
-  "var2": "<strong>Kontra und Re:</strong> Vor der ersten Karte darf ein Gegner „Kontra“ sagen und das Spiel verdoppeln. Der Spieler kann mit „Re“ noch einmal verdoppeln.",
-  "var3": "<strong>Tout:</strong> Bei einem Solo oder Wenz sagt der Spieler an, dass er alle Stiche holt. Das Spiel zählt doppelt (ohne Schneider und Schwarz) – ein einziger verlorener Stich, und es ist verloren.",
-  "var4": "<strong>Farbwenz:</strong> Die vier Unter und eine gewählte Farbe sind Trumpf, die Ober bleiben in ihren Farben. Steht zwischen Sauspiel und Wenz.",
-  "var5": "<strong>Geier:</strong> Wie der Wenz, aber nur die vier Ober sind Trumpf.",
-  "var6": "<strong>Klopfen:</strong> Nach den ersten vier Karten darf jeder auf den Tisch klopfen – das kommende Spiel zählt doppelt.",
-  "var7": "<strong>Bettel:</strong> Der Spieler will keinen einzigen Stich machen. Es gibt keinen Trumpf, und in jeder Farbe gilt: Sau, König, Ober, Unter, 10, 9, 8, 7 (die 10 rutscht unter den Unter).",
-  "var8": "<strong>Kurzes Blatt:</strong> Ohne 7er und 8er, 24 Karten, sechs pro Kopf. Schneller und voller Trümpfe.",
-  "var9": "<strong>Zu fünft:</strong> Der Geber setzt jedes Spiel aus, und der Platz wandert weiter – so können fünf Leute einen Abend zusammen spielen.",
-  "faq1q": "Was ist eine Sau?",
-  "faq1a": "Das Ass. Der Name stammt von alten bayerischen Karten, auf denen beim Ass eine Sau abgebildet war. Die Gras-Sau ist das Gras-Ass (Pik-Ass).",
-  "faq2q": "Ist der Eichel-Ober ein Eichel?",
-  "faq2a": "Nein. Alle Ober und Unter sind Trumpf, egal welche Farbe sie zeigen. Wird im Sauspiel Eichel ausgespielt, bedient der Eichel-Ober nicht Eichel – er zählt als Trumpf, siehe <a href=\"#trumps\">Trümpfe</a>.",
-  "faq3q": "Muss ich stechen, wenn ich nicht bedienen kann?",
-  "faq3a": "Nein. Beim Schafkopf musst du nur bedienen. Kannst du das nicht, darfst du frei stechen oder jede Karte abwerfen.",
-  "faq4q": "Was gilt bei 60 zu 60?",
-  "faq4a": "Die spielende Partei braucht 61. Mit genau 60 Augen hat sie verloren.",
-  "faq5q": "Darf ich eine Sau rufen, wenn ich keine Karte ihrer Farbe habe?",
-  "faq5a": "Nein. Du brauchst mindestens eine Karte der gerufenen Farbe (Ober und Unter zählen nicht), und die gerufene Sau darfst du nicht selbst haben. Mit allen drei Säuen auf der Hand geht kein Sauspiel – denk lieber an ein Solo.",
-  "faq6q": "Was, wenn keiner spielen will?",
-  "faq6a": "Die Karten werden zusammengeworfen und neu gegeben. Viele Runden spielen stattdessen einen <a href=\"#variants\">Ramsch</a>.",
-  "faq7q": "Kann ich Schafkopf mit normalen Karten spielen?",
-  "faq7a": "Ja. Nehmt ein Skatblatt mit 32 Karten: Kreuz für Eichel, Pik für Gras, Herz für Herz und Karo für Schellen, die Damen als Ober und die Buben als Unter – siehe <a href=\"#setup\">Aufbau</a>.",
-  "faq8q": "Können auch drei spielen?",
-  "faq8a": "Richtiger Schafkopf braucht vier. Zu dritt probiert ihr am besten <strong>Skat</strong>, einen nahen Verwandten mit denselben 32 Karten. Zu fünft <a href=\"#variants\">setzt der Geber aus</a>.",
+  "variants": [
+    "<strong>Ramsch:</strong> Spielt keiner, spielt jeder für sich mit den Trümpfen des Sauspiels. Wer die meisten Augen hat, verliert. Wer alle Stiche holt (<em>Durchmarsch</em>), gewinnt.",
+    "<strong>Kontra und Re:</strong> Vor der ersten Karte darf ein Gegner „Kontra“ sagen und das Spiel verdoppeln. Der Spieler kann mit „Re“ noch einmal verdoppeln.",
+    "<strong>Tout:</strong> Bei einem Solo oder Wenz sagt der Spieler an, dass er alle Stiche holt. Das Spiel zählt doppelt (ohne Schneider und Schwarz) – ein einziger verlorener Stich, und es ist verloren.",
+    "<strong>Farbwenz:</strong> Die vier Unter und eine gewählte Farbe sind Trumpf, die Ober bleiben in ihren Farben. Steht zwischen Sauspiel und Wenz.",
+    "<strong>Geier:</strong> Wie der Wenz, aber nur die vier Ober sind Trumpf.",
+    "<strong>Klopfen:</strong> Nach den ersten vier Karten darf jeder auf den Tisch klopfen – das kommende Spiel zählt doppelt.",
+    "<strong>Bettel:</strong> Der Spieler will keinen einzigen Stich machen. Es gibt keinen Trumpf, und in jeder Farbe gilt: Sau, König, Ober, Unter, 10, 9, 8, 7 (die 10 rutscht unter den Unter).",
+    "<strong>Kurzes Blatt:</strong> Ohne 7er und 8er, 24 Karten, sechs pro Kopf. Schneller und voller Trümpfe.",
+    "<strong>Zu fünft:</strong> Der Geber setzt jedes Spiel aus, und der Platz wandert weiter – so können fünf Leute einen Abend zusammen spielen."
+  ],
+  "faq": [
+    {
+      "q": "Was ist eine Sau?",
+      "a": "Das Ass. Der Name stammt von alten bayerischen Karten, auf denen beim Ass eine Sau abgebildet war. Die Gras-Sau ist das Gras-Ass (Pik-Ass)."
+    },
+    {
+      "q": "Ist der Eichel-Ober ein Eichel?",
+      "a": "Nein. Alle Ober und Unter sind Trumpf, egal welche Farbe sie zeigen. Wird im Sauspiel Eichel ausgespielt, bedient der Eichel-Ober nicht Eichel – er zählt als Trumpf, siehe <a href=\"#trumps\">Trümpfe</a>."
+    },
+    {
+      "q": "Muss ich stechen, wenn ich nicht bedienen kann?",
+      "a": "Nein. Beim Schafkopf musst du nur bedienen. Kannst du das nicht, darfst du frei stechen oder jede Karte abwerfen."
+    },
+    {
+      "q": "Was gilt bei 60 zu 60?",
+      "a": "Die spielende Partei braucht 61. Mit genau 60 Augen hat sie verloren."
+    },
+    {
+      "q": "Darf ich eine Sau rufen, wenn ich keine Karte ihrer Farbe habe?",
+      "a": "Nein. Du brauchst mindestens eine Karte der gerufenen Farbe (Ober und Unter zählen nicht), und die gerufene Sau darfst du nicht selbst haben. Mit allen drei Säuen auf der Hand geht kein Sauspiel – denk lieber an ein Solo."
+    },
+    {
+      "q": "Was, wenn keiner spielen will?",
+      "a": "Die Karten werden zusammengeworfen und neu gegeben. Viele Runden spielen stattdessen einen <a href=\"#variants\">Ramsch</a>."
+    },
+    {
+      "q": "Kann ich Schafkopf mit normalen Karten spielen?",
+      "a": "Ja. Nehmt ein Skatblatt mit 32 Karten: Kreuz für Eichel, Pik für Gras, Herz für Herz und Karo für Schellen, die Damen als Ober und die Buben als Unter – siehe <a href=\"#setup\">Aufbau</a>."
+    },
+    {
+      "q": "Können auch drei spielen?",
+      "a": "Richtiger Schafkopf braucht vier. Zu dritt probiert ihr am besten <strong>Skat</strong>, einen nahen Verwandten mit denselben 32 Karten. Zu fünft <a href=\"#variants\">setzt der Geber aus</a>."
+    }
+  ],
   "sheetCta": "Mit dem kostenlosen Online-Block behaltet ihr den Überblick: Spiel eintragen, er rechnet Spielwert und Zahlungen."
 }

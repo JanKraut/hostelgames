@@ -14,12 +14,20 @@
   "setupCtaBtn": "Avaa pistelappu",
   "turnH": "Vuorosi",
   "turnLead": "Omalla vuorollasi heität enintään kolme kertaa. Sen jälkeen sinun on merkittävä tulos yhteen ruutuun.",
-  "playS1h": "Heitä kaikki viisi noppaa",
-  "playS1p": "Ensimmäisellä heitolla heität aina kaikki viisi noppaa.",
-  "playS2h": "Säästä noppia, heitä uudelleen",
-  "playS2p": "Siirrä sivuun nopat, jotka haluat pitää, ja heitä loput uudelleen. Voit tehdä tämän kahdesti. Sivuun laitetut nopat saa ottaa takaisin seuraavaan heittoon.",
-  "playS3h": "Kirjaa pisteet",
-  "playS3p": "Viimeistään kolmannen heiton jälkeen valitset <strong>yhden tyhjän ruudun</strong> ja merkitset pisteet. Voit lopettaa myös aiemmin.",
+  "playS": [
+    {
+      "h": "Heitä kaikki viisi noppaa",
+      "p": "Ensimmäisellä heitolla heität aina kaikki viisi noppaa."
+    },
+    {
+      "h": "Säästä noppia, heitä uudelleen",
+      "p": "Siirrä sivuun nopat, jotka haluat pitää, ja heitä loput uudelleen. Voit tehdä tämän kahdesti. Sivuun laitetut nopat saa ottaa takaisin seuraavaan heittoon."
+    },
+    {
+      "h": "Kirjaa pisteet",
+      "p": "Viimeistään kolmannen heiton jälkeen valitset <strong>yhden tyhjän ruudun</strong> ja merkitset pisteet. Voit lopettaa myös aiemmin."
+    }
+  ],
   "exH": "Esimerkki",
   "exAlt": "Kolme heittoa: ensin säästetään kolme vitosta, sitten 3 ja 6 heitetään uudelleen, lopussa on neljä vitosta ja 2.",
   "exR1": "1. heitto",
@@ -68,27 +76,47 @@
   "endH": "Kuka voittaa?",
   "endP": "13 kierroksen jälkeen jokainen on täyttänyt kaikki ruudut. Suurimman kokonaispistemäärän saanut voittaa. Tasapeli? Jakakaa voitto – tai ratkaiskaa yhdellä heitolla: jokainen heittää kerran, suurin summa voittaa.",
   "varLead": "Kniffeliä pelataan joka pöydässä hieman eri tavoin. Sopikaa ennen ensimmäistä heittoa, mitkä näistä säännöistä ovat käytössä:",
-  "var1": "<strong>Lisä-Kniffelit:</strong> Jos heität uuden Kniffelin, kun Kniffel-ruudussa on jo 50, saat joka kerta 50 bonuspistettä.",
-  "var2": "<strong>Jokerisääntö:</strong> Lisä-Kniffelin voi käyttää jokerina Täyskäteen, Pieneen tai Isoon suoraan ja saada täydet pisteet – mutta vain, jos vastaava yläosan ruutu on jo täytetty.",
-  "var3": "<strong>Ylhäältä alas:</strong> Ruudut täytetään tiukasti järjestyksessä Ykkösistä Sattumaan. Paljon enemmän tuuria, paljon vähemmän suunnittelua.",
-  "var4": "<strong>Sokko:</strong> Ennen ensimmäistä heittoa kerrot, mitä ruutua yrität. Ei onnistu? Silloin merkitset sinne 0.",
-  "var5": "<strong>Kolmois-Kniffel:</strong> Jokaisella on kolme saraketta; toinen lasketaan tuplana, kolmas triplana. 39 kierrosta – pitkille illoille.",
-  "var6": "<strong>Säästetyt heitot:</strong> Käyttämättä jääneet heitot voi säästää myöhemmälle vuorolle (yhteensä enintään 3).",
-  "var7": "<strong>Yatzy-säännöt:</strong> Pohjoismaisessa versiossa on mukana myös Yksi pari ja Kaksi paria, Pieni suora on vain 1‑2‑3‑4‑5 (15 pistettä), Iso suora vain 2‑3‑4‑5‑6 (20) ja yläosan bonus on 50.",
-  "faq1q": "Onko pakko heittää kolme kertaa?",
-  "faq1a": "Ei. Voit lopettaa ensimmäisen tai toisen heiton jälkeen ja kirjata pisteesi heti.",
-  "faq2q": "Saanko ottaa sivuun laitetut nopat takaisin heittoon?",
-  "faq2a": "Kyllä. Päätät ennen jokaista heittoa uudelleen, mitkä nopat pidät ja mitkä heität uudelleen.",
-  "faq3q": "Käykö Iso suora myös Pienestä suorasta?",
-  "faq3a": "Kyllä. 1‑2‑3‑4‑5 sisältää neljä peräkkäistä lukua, joten voit kirjata sen Pieneksi suoraksi 30 pisteellä – kätevää, jos Iso suora on jo täytetty.",
-  "faq4q": "Onko Kniffel myös Täyskäsi?",
-  "faq4a": "Perussäännöillä ei: Täyskäsi vaatii kaksi eri silmälukua. Jokerisäännöllä (katso <a href=\"#variants\">Muunnelmat</a>) lisä-Kniffel voi käydä Täyskädestä.",
-  "faq5q": "Saanko kirjata pisteet ruutuun, johon heitto ei sovi?",
-  "faq5a": "Vain nollana. Sitä kutsutaan ruudun yliviivaamiseksi, etkä voi käyttää ruutua enää tässä pelissä.",
-  "faq6q": "Mikä on suurin mahdollinen pistemäärä?",
-  "faq6a": "Ilman lisä-Kniffeleitä se on 375 pistettä: 105 yläosasta (viisi kutakin lukua), 35 bonuksesta ja 235 alaosasta.",
-  "faq7q": "Onko Kniffel sama asia kuin Yahtzee?",
-  "faq7a": "Melkein. Yahtzee on amerikkalainen nimi ja Yatzy pohjoismainen; ruudut ovat pääosin samat, mutta bonus ja suorat eroavat hieman (katso <a href=\"#variants\">Muunnelmat</a>). Kniffel ja Yahtzee ovat myös kaupallisten noppapelien tavaramerkkejä; tämä sivu kertoo, miten peliä pelataan viidellä tavallisella nopalla.",
-  "faq8q": "Miten kehityn paremmaksi Kniffelissä?",
-  "faq8a": "Tähtää 63 pisteen bonukseen ajoissa: kolme vitosta tai kutosta yläosassa on erittäin arvokasta. Säästä Sattuma mahdollisimman pitkään hätävaraksi ja yliviivaa mieluummin Ykköset kuin arvokas ruutu. Lisää vinkkejä <a href=\"strategy/\">strategiaoppaassa</a>."
+  "variants": [
+    "<strong>Lisä-Kniffelit:</strong> Jos heität uuden Kniffelin, kun Kniffel-ruudussa on jo 50, saat joka kerta 50 bonuspistettä.",
+    "<strong>Jokerisääntö:</strong> Lisä-Kniffelin voi käyttää jokerina Täyskäteen, Pieneen tai Isoon suoraan ja saada täydet pisteet – mutta vain, jos vastaava yläosan ruutu on jo täytetty.",
+    "<strong>Ylhäältä alas:</strong> Ruudut täytetään tiukasti järjestyksessä Ykkösistä Sattumaan. Paljon enemmän tuuria, paljon vähemmän suunnittelua.",
+    "<strong>Sokko:</strong> Ennen ensimmäistä heittoa kerrot, mitä ruutua yrität. Ei onnistu? Silloin merkitset sinne 0.",
+    "<strong>Kolmois-Kniffel:</strong> Jokaisella on kolme saraketta; toinen lasketaan tuplana, kolmas triplana. 39 kierrosta – pitkille illoille.",
+    "<strong>Säästetyt heitot:</strong> Käyttämättä jääneet heitot voi säästää myöhemmälle vuorolle (yhteensä enintään 3).",
+    "<strong>Yatzy-säännöt:</strong> Pohjoismaisessa versiossa on mukana myös Yksi pari ja Kaksi paria, Pieni suora on vain 1‑2‑3‑4‑5 (15 pistettä), Iso suora vain 2‑3‑4‑5‑6 (20) ja yläosan bonus on 50."
+  ],
+  "faq": [
+    {
+      "q": "Onko pakko heittää kolme kertaa?",
+      "a": "Ei. Voit lopettaa ensimmäisen tai toisen heiton jälkeen ja kirjata pisteesi heti."
+    },
+    {
+      "q": "Saanko ottaa sivuun laitetut nopat takaisin heittoon?",
+      "a": "Kyllä. Päätät ennen jokaista heittoa uudelleen, mitkä nopat pidät ja mitkä heität uudelleen."
+    },
+    {
+      "q": "Käykö Iso suora myös Pienestä suorasta?",
+      "a": "Kyllä. 1‑2‑3‑4‑5 sisältää neljä peräkkäistä lukua, joten voit kirjata sen Pieneksi suoraksi 30 pisteellä – kätevää, jos Iso suora on jo täytetty."
+    },
+    {
+      "q": "Onko Kniffel myös Täyskäsi?",
+      "a": "Perussäännöillä ei: Täyskäsi vaatii kaksi eri silmälukua. Jokerisäännöllä (katso <a href=\"#variants\">Muunnelmat</a>) lisä-Kniffel voi käydä Täyskädestä."
+    },
+    {
+      "q": "Saanko kirjata pisteet ruutuun, johon heitto ei sovi?",
+      "a": "Vain nollana. Sitä kutsutaan ruudun yliviivaamiseksi, etkä voi käyttää ruutua enää tässä pelissä."
+    },
+    {
+      "q": "Mikä on suurin mahdollinen pistemäärä?",
+      "a": "Ilman lisä-Kniffeleitä se on 375 pistettä: 105 yläosasta (viisi kutakin lukua), 35 bonuksesta ja 235 alaosasta."
+    },
+    {
+      "q": "Onko Kniffel sama asia kuin Yahtzee?",
+      "a": "Melkein. Yahtzee on amerikkalainen nimi ja Yatzy pohjoismainen; ruudut ovat pääosin samat, mutta bonus ja suorat eroavat hieman (katso <a href=\"#variants\">Muunnelmat</a>). Kniffel ja Yahtzee ovat myös kaupallisten noppapelien tavaramerkkejä; tämä sivu kertoo, miten peliä pelataan viidellä tavallisella nopalla."
+    },
+    {
+      "q": "Miten kehityn paremmaksi Kniffelissä?",
+      "a": "Tähtää 63 pisteen bonukseen ajoissa: kolme vitosta tai kutosta yläosassa on erittäin arvokasta. Säästä Sattuma mahdollisimman pitkään hätävaraksi ja yliviivaa mieluummin Ykköset kuin arvokas ruutu. Lisää vinkkejä <a href=\"strategy/\">strategiaoppaassa</a>."
+    }
+  ]
 }

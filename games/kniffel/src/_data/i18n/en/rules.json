@@ -15,12 +15,20 @@
   "setupCtaBtn": "Open the score sheet",
   "turnH": "Your turn",
   "turnLead": "On your turn you roll up to three times. After that you must write a score in one box.",
-  "playS1h": "Roll all five dice",
-  "playS1p": "Your first roll always uses all five dice.",
-  "playS2h": "Keep dice, roll again",
-  "playS2p": "Put aside the dice you want to keep and roll the rest again. You may do this twice. Dice you kept may go back into the cup on the next roll.",
-  "playS3h": "Write down a score",
-  "playS3p": "After the third roll at the latest, choose <strong>one free box</strong> and enter the points. You may also stop earlier.",
+  "playS": [
+    {
+      "h": "Roll all five dice",
+      "p": "Your first roll always uses all five dice."
+    },
+    {
+      "h": "Keep dice, roll again",
+      "p": "Put aside the dice you want to keep and roll the rest again. You may do this twice. Dice you kept may go back into the cup on the next roll."
+    },
+    {
+      "h": "Write down a score",
+      "p": "After the third roll at the latest, choose <strong>one free box</strong> and enter the points. You may also stop earlier."
+    }
+  ],
   "exH": "Example",
   "exAlt": "Three rolls: first three fives are kept, then the 3 and 6 are rolled again, in the end there are four fives and a 2.",
   "exR1": "1st roll",
@@ -69,27 +77,47 @@
   "endH": "Who wins?",
   "endP": "After 13 rounds everyone has filled every box. The player with the highest grand total wins. A tie? Then share the win – or play a quick decider: one roll each, highest total wins.",
   "varLead": "Kniffel is played slightly differently at every table. Agree before the first roll which of these rules you use:",
-  "var1": "<strong>Extra Kniffels:</strong> If you roll another Kniffel after the Kniffel box is already filled with 50, you get 50 bonus points each time.",
-  "var2": "<strong>Joker rule:</strong> An extra Kniffel can be used as a joker for Full house, Small or Large straight and scores the full points there – but only if the matching box of the upper section is already filled.",
-  "var3": "<strong>Top to bottom:</strong> Fill the boxes strictly in order from Ones to Chance. A lot more luck, a lot less planning.",
-  "var4": "<strong>Blind:</strong> Before your first roll, announce the box you’re playing for. Wrong? Then you score 0 there.",
-  "var5": "<strong>Triple Kniffel:</strong> Each player has three columns; the second counts double, the third triple. 39 rounds – for long evenings.",
-  "var6": "<strong>Saved rolls:</strong> Rolls you don’t use can be saved for a later turn (at most 3 in total).",
-  "var7": "<strong>Yatzy rules:</strong> The Scandinavian version also has One pair and Two pairs, a Small straight is only 1‑2‑3‑4‑5 (15 points), a Large one only 2‑3‑4‑5‑6 (20), and the upper bonus is 50.",
-  "faq1q": "Do I have to roll three times?",
-  "faq1a": "No. You may stop after the first or second roll and write down your score straight away.",
-  "faq2q": "Can I pick up dice I already put aside?",
-  "faq2a": "Yes. Before each roll you decide again which dice you keep and which go back into the cup.",
-  "faq3q": "Does a large straight also count as a small straight?",
-  "faq3a": "Yes. 1‑2‑3‑4‑5 contains four numbers in a row, so you may enter it as a Small straight for 30 – useful if the Large straight is already filled.",
-  "faq4q": "Is a Kniffel also a Full house?",
-  "faq4a": "By the basic rules, no: a Full house needs two different numbers. With the joker rule (see <a href=\"#variants\">Variants</a>) an extra Kniffel can count as a Full house.",
-  "faq5q": "Can I write a score in a box that doesn’t fit?",
-  "faq5a": "Only as a 0. That’s called striking the box, and you can’t use it again in this game.",
-  "faq6q": "What is the highest possible score?",
-  "faq6a": "Without extra Kniffels it’s 375 points: 105 in the upper section (five of each number), 35 bonus and 235 in the lower section.",
-  "faq7q": "Is Kniffel the same as Yahtzee?",
-  "faq7a": "Almost. Yahtzee is the American name, Yatzy the Scandinavian one; the boxes are basically the same, but bonuses and straights differ a little (see <a href=\"#variants\">Variants</a>). Kniffel and Yahtzee are also trademarks of commercial dice games; this page explains how to play with five ordinary dice.",
-  "faq8q": "How do I get better at Kniffel?",
-  "faq8a": "Aim for the 63 bonus early: three 5s or 6s in the upper section are worth a lot. Keep Chance as long as possible for an emergency, and strike Ones rather than an expensive box. More in the <a href=\"strategy/\">strategy guide</a>."
+  "variants": [
+    "<strong>Extra Kniffels:</strong> If you roll another Kniffel after the Kniffel box is already filled with 50, you get 50 bonus points each time.",
+    "<strong>Joker rule:</strong> An extra Kniffel can be used as a joker for Full house, Small or Large straight and scores the full points there – but only if the matching box of the upper section is already filled.",
+    "<strong>Top to bottom:</strong> Fill the boxes strictly in order from Ones to Chance. A lot more luck, a lot less planning.",
+    "<strong>Blind:</strong> Before your first roll, announce the box you’re playing for. Wrong? Then you score 0 there.",
+    "<strong>Triple Kniffel:</strong> Each player has three columns; the second counts double, the third triple. 39 rounds – for long evenings.",
+    "<strong>Saved rolls:</strong> Rolls you don’t use can be saved for a later turn (at most 3 in total).",
+    "<strong>Yatzy rules:</strong> The Scandinavian version also has One pair and Two pairs, a Small straight is only 1‑2‑3‑4‑5 (15 points), a Large one only 2‑3‑4‑5‑6 (20), and the upper bonus is 50."
+  ],
+  "faq": [
+    {
+      "q": "Do I have to roll three times?",
+      "a": "No. You may stop after the first or second roll and write down your score straight away."
+    },
+    {
+      "q": "Can I pick up dice I already put aside?",
+      "a": "Yes. Before each roll you decide again which dice you keep and which go back into the cup."
+    },
+    {
+      "q": "Does a large straight also count as a small straight?",
+      "a": "Yes. 1‑2‑3‑4‑5 contains four numbers in a row, so you may enter it as a Small straight for 30 – useful if the Large straight is already filled."
+    },
+    {
+      "q": "Is a Kniffel also a Full house?",
+      "a": "By the basic rules, no: a Full house needs two different numbers. With the joker rule (see <a href=\"#variants\">Variants</a>) an extra Kniffel can count as a Full house."
+    },
+    {
+      "q": "Can I write a score in a box that doesn’t fit?",
+      "a": "Only as a 0. That’s called striking the box, and you can’t use it again in this game."
+    },
+    {
+      "q": "What is the highest possible score?",
+      "a": "Without extra Kniffels it’s 375 points: 105 in the upper section (five of each number), 35 bonus and 235 in the lower section."
+    },
+    {
+      "q": "Is Kniffel the same as Yahtzee?",
+      "a": "Almost. Yahtzee is the American name, Yatzy the Scandinavian one; the boxes are basically the same, but bonuses and straights differ a little (see <a href=\"#variants\">Variants</a>). Kniffel and Yahtzee are also trademarks of commercial dice games; this page explains how to play with five ordinary dice."
+    },
+    {
+      "q": "How do I get better at Kniffel?",
+      "a": "Aim for the 63 bonus early: three 5s or 6s in the upper section are worth a lot. Keep Chance as long as possible for an emergency, and strike Ones rather than an expensive box. More in the <a href=\"strategy/\">strategy guide</a>."
+    }
+  ]
 }

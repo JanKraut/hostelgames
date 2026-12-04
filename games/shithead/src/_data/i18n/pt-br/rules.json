@@ -3,25 +3,45 @@
   "h1sub": "Regras e como jogar",
   "bnFree": "Você também pode fazer isso por vontade própria, mesmo se tivesse uma carta que servisse.",
   "varLead": "Shithead é extremamente flexível e se adapta a qualquer tamanho de grupo:",
-  "var1": "<strong>4 jogadores:</strong> é o número ideal para a melhor dinâmica, estratégia e a dose certa de sorte.",
-  "var2": "<strong>6 jogadores:</strong> aqui se joga só com duas cartas viradas para baixo/para cima em vez de três, para o baralho dar.",
-  "var3": "<strong>7+ jogadores:</strong> hora de um segundo baralho! As regras continuam as mesmas, e a regra “four of a kind” também vale com os dois baralhos.",
-  "faq1q": "Posso jogar várias cartas ao mesmo tempo?",
-  "faq1a": "Sim! Se você tiver duas, três ou até quatro cartas do mesmo valor (p. ex. três damas), pode jogar todas numa jogada só. É ótimo para completar um Four of a Kind Burn.",
-  "faq2q": "O que acontece quando eu pego o monte?",
-  "faq2a": "Todas as cartas vão para a sua mão e a sua vez termina. É a vez do próximo jogador, que pode jogar qualquer carta.",
-  "faq3q": "Posso pegar o monte mesmo podendo jogar?",
-  "faq3a": "Sim, por padrão! Pode ser uma jogada tática esperta – por exemplo, se o monte for pequeno e tiver muitas cartas úteis (como ases ou cartas especiais), pode valer a pena pegar para estar mais preparado para o fim do jogo.",
-  "faq4q": "Posso trocar as minhas cartas viradas para cima?",
-  "faq4a": "Sim! Antes de o jogo começar, você pode trocar à vontade as suas três cartas viradas para cima com as cartas da mão. As suas cartas mais fortes devem ficar viradas para cima na mesa.",
-  "faq5q": "Posso olhar as minhas cartas viradas para baixo?",
-  "faq5a": "Não! As cartas viradas para baixo continuam desconhecidas até você jogar. Você tem que mostrar, mesmo se tiver que pegar o monte. Isso deixa o jogo emocionante e imprevisível até o fim.",
-  "faq6q": "Quando um jogador fica sem cartas, o jogo continua?",
-  "faq6a": "Sim! Não se trata de ganhar, mas de não perder. Don’t be the shithead!",
-  "faq7q": "Quanto tempo dura uma partida?",
-  "faq7a": "A maioria das partidas dura uns 10 a 15 minutos. Jogadores novos costumam entender o jogo depois de uma rodada.",
-  "faq8q": "Por quais outros nomes o jogo é conhecido?",
-  "faq8a": "O Shithead tem muitos nomes. Os mais comuns são <strong>Palace</strong>, <strong>Karma</strong> e <strong>Shed</strong>, mas também dá pra ouvir <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> ou <strong>Zweeds pesten</strong>. A ideia básica é a mesma em todo lugar, só mudam as regras da casa – veja as <a href=\"#variants\">Variantes</a>.",
+  "variants": [
+    "<strong>4 jogadores:</strong> é o número ideal para a melhor dinâmica, estratégia e a dose certa de sorte.",
+    "<strong>6 jogadores:</strong> aqui se joga só com duas cartas viradas para baixo/para cima em vez de três, para o baralho dar.",
+    "<strong>7+ jogadores:</strong> hora de um segundo baralho! As regras continuam as mesmas, e a regra “four of a kind” também vale com os dois baralhos."
+  ],
+  "faq": [
+    {
+      "q": "Posso jogar várias cartas ao mesmo tempo?",
+      "a": "Sim! Se você tiver duas, três ou até quatro cartas do mesmo valor (p. ex. três damas), pode jogar todas numa jogada só. É ótimo para completar um Four of a Kind Burn."
+    },
+    {
+      "q": "O que acontece quando eu pego o monte?",
+      "a": "Todas as cartas vão para a sua mão e a sua vez termina. É a vez do próximo jogador, que pode jogar qualquer carta."
+    },
+    {
+      "q": "Posso pegar o monte mesmo podendo jogar?",
+      "a": "Sim, por padrão! Pode ser uma jogada tática esperta – por exemplo, se o monte for pequeno e tiver muitas cartas úteis (como ases ou cartas especiais), pode valer a pena pegar para estar mais preparado para o fim do jogo."
+    },
+    {
+      "q": "Posso trocar as minhas cartas viradas para cima?",
+      "a": "Sim! Antes de o jogo começar, você pode trocar à vontade as suas três cartas viradas para cima com as cartas da mão. As suas cartas mais fortes devem ficar viradas para cima na mesa."
+    },
+    {
+      "q": "Posso olhar as minhas cartas viradas para baixo?",
+      "a": "Não! As cartas viradas para baixo continuam desconhecidas até você jogar. Você tem que mostrar, mesmo se tiver que pegar o monte. Isso deixa o jogo emocionante e imprevisível até o fim."
+    },
+    {
+      "q": "Quando um jogador fica sem cartas, o jogo continua?",
+      "a": "Sim! Não se trata de ganhar, mas de não perder. Don’t be the shithead!"
+    },
+    {
+      "q": "Quanto tempo dura uma partida?",
+      "a": "A maioria das partidas dura uns 10 a 15 minutos. Jogadores novos costumam entender o jogo depois de uma rodada."
+    },
+    {
+      "q": "Por quais outros nomes o jogo é conhecido?",
+      "a": "O Shithead tem muitos nomes. Os mais comuns são <strong>Palace</strong>, <strong>Karma</strong> e <strong>Shed</strong>, mas também dá pra ouvir <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> ou <strong>Zweeds pesten</strong>. A ideia básica é a mesma em todo lugar, só mudam as regras da casa – veja as <a href=\"#variants\">Variantes</a>."
+    }
+  ],
   "nSwap": "Trocar",
   "nPlay": "Jogar",
   "nSpecial": "Cartas especiais",
@@ -39,12 +59,20 @@
   "swAlt": "O 4 virado para cima na mesa é trocado pelo ás da mão.",
   "swHand": "<b>mão</b>só você vê",
   "swUp": "<b>viradas para cima</b>na mesa",
-  "swapS1h": "Olhe suas cartas",
-  "swapS1p": "Olhe suas 3 cartas da mão e suas 3 cartas viradas para cima. As viradas para baixo continuam viradas.",
-  "swapS2h": "Troque",
-  "swapS2p": "Troque quantas cartas quiser entre a mão e as cartas viradas para cima.",
-  "swapS3h": "Se prepare",
-  "swapS3p": "No final você tem 3 cartas viradas para cima na sua frente e 3 na mão. Quando todo mundo estiver pronto, o jogo começa.",
+  "swapS": [
+    {
+      "h": "Olhe suas cartas",
+      "p": "Olhe suas 3 cartas da mão e suas 3 cartas viradas para cima. As viradas para baixo continuam viradas."
+    },
+    {
+      "h": "Troque",
+      "p": "Troque quantas cartas quiser entre a mão e as cartas viradas para cima."
+    },
+    {
+      "h": "Se prepare",
+      "p": "No final você tem 3 cartas viradas para cima na sua frente e 3 na mão. Quando todo mundo estiver pronto, o jogo começa."
+    }
+  ],
   "swWhy": "Você só joga as cartas viradas para cima bem no final, sem a mão como apoio. Por isso, deixe cartas fortes viradas para cima: cartas altas como ases e reis, ou cartas especiais como o 2, o 3 e o 10. Você pode jogar juntas cartas do mesmo valor. O que as cartas especiais fazem você vê mais abaixo em <a href=\"#special-cards\">cartas especiais</a>.",
   "playH": "Como jogar",
   "rankH": "Ordem das cartas",

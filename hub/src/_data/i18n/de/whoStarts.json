@@ -41,14 +41,26 @@
   ],
   "rulesNote": "Manche Spiele legen den Startspieler selbst fest. Dann gilt, was in den Regeln des Spiels steht.",
   "faqH": "Häufige Fragen",
-  "faq1q": "Ist die Auswahl wirklich zufällig?",
-  "faq1a": "Ja. Die Seite nutzt den Zufallsgenerator deines Browsers. Jeder Finger und jeder Name hat dieselbe Chance.",
-  "faq2q": "Wie viele Finger gehen gleichzeitig?",
-  "faq2a": "Das hängt vom Gerät ab, meist sind es mindestens fünf. Seid ihr mehr, tragt eure Namen ein.",
-  "faq3q": "Funktioniert das am Computer?",
-  "faq3a": "Mit der Maus gibt es nur einen „Finger“. Nimm dort die Namen – oder ein Gerät mit Touchscreen.",
-  "faq4q": "Werden die Namen gespeichert?",
-  "faq4a": "Nur auf deinem Gerät, damit sie beim nächsten Mal noch da sind. Nichts wird an einen Server geschickt.",
-  "faq5q": "Was passiert beim Würfeln bei Gleichstand?",
-  "faq5a": "Haben mehrere die höchste Zahl, würfeln nur sie noch einmal – so lange, bis eine Person allein vorne liegt."
+  "faq": [
+    {
+      "q": "Ist die Auswahl wirklich zufällig?",
+      "a": "Ja. Die Seite nutzt den Zufallsgenerator deines Browsers. Jeder Finger und jeder Name hat dieselbe Chance."
+    },
+    {
+      "q": "Wie viele Finger gehen gleichzeitig?",
+      "a": "Das hängt vom Gerät ab, meist sind es mindestens fünf. Seid ihr mehr, tragt eure Namen ein."
+    },
+    {
+      "q": "Funktioniert das am Computer?",
+      "a": "Mit der Maus gibt es nur einen „Finger“. Nimm dort die Namen – oder ein Gerät mit Touchscreen."
+    },
+    {
+      "q": "Werden die Namen gespeichert?",
+      "a": "Nur auf deinem Gerät, damit sie beim nächsten Mal noch da sind. Nichts wird an einen Server geschickt."
+    },
+    {
+      "q": "Was passiert beim Würfeln bei Gleichstand?",
+      "a": "Haben mehrere die höchste Zahl, würfeln nur sie noch einmal – so lange, bis eine Person allein vorne liegt."
+    }
+  ]
 }

@@ -12,12 +12,20 @@
   "setupAlt": "Four cards lie face down in a square. The two cards nearest to the player are peeked at once.",
   "setupFar": "<b>2 far away</b>unknown for now",
   "setupNear": "<b>2 near you</b>peek once",
-  "setupS1h": "Deal four cards",
-  "setupS1p": "Everyone gets 4 cards face down and lays them out in a 2 × 2 square in front of them. Don't look yet.",
-  "setupS2h": "Peek at two",
-  "setupS2p": "Look at the two cards nearest to you, remember them and put them back in exactly the same place. After that your cards stay face down.",
-  "setupS3h": "Start the piles",
-  "setupS3p": "The rest of the deck goes face down in the middle as the draw pile. Turn over its top card to start the discard pile.",
+  "setupS": [
+    {
+      "h": "Deal four cards",
+      "p": "Everyone gets 4 cards face down and lays them out in a 2 × 2 square in front of them. Don't look yet."
+    },
+    {
+      "h": "Peek at two",
+      "p": "Look at the two cards nearest to you, remember them and put them back in exactly the same place. After that your cards stay face down."
+    },
+    {
+      "h": "Start the piles",
+      "p": "The rest of the deck goes face down in the middle as the draw pile. Turn over its top card to start the discard pile."
+    }
+  ],
   "valuesH": "Card values",
   "valuesLead": "At the end, each card counts for points. Low is good. Suits don't matter, except for the kings.",
   "valuesJoker": "Joker",
@@ -61,12 +69,20 @@
   "stackingP": "Only the rank counts: any 6 matches any 6. Only the first player to stack on a card gets it; always one card at a time, and you may only touch cards with one hand. Stacked cards never trigger a power. Once the next player draws, the chance is gone.",
   "cambioH": "Calling “Cambio”",
   "cambioLead": "Think you have the lowest total? Then call it – but only at the start of your turn, instead of drawing.",
-  "cambioS1h": "Call “Cambio!”",
-  "cambioS1p": "You don't draw. From now on your cards are locked: nobody may swap them, look at them or stack them.",
-  "cambioS2h": "One more turn for everyone",
-  "cambioS2p": "Every other player gets exactly one more turn, in the usual order. Stacking still works.",
-  "cambioS3h": "Reveal",
-  "cambioS3p": "All players turn over their cards and add up the points. The lowest total wins the round.",
+  "cambioS": [
+    {
+      "h": "Call “Cambio!”",
+      "p": "You don't draw. From now on your cards are locked: nobody may swap them, look at them or stack them."
+    },
+    {
+      "h": "One more turn for everyone",
+      "p": "Every other player gets exactly one more turn, in the usual order. Stacking still works."
+    },
+    {
+      "h": "Reveal",
+      "p": "All players turn over their cards and add up the points. The lowest total wins the round."
+    }
+  ],
   "cambioTieH": "Draw",
   "cambioTieP": "If the caller ties with someone, the other player wins – calling is a risk. If it is still a draw, the player with fewer cards wins.",
   "cambioEmptyH": "Draw pile used up?",
@@ -77,28 +93,48 @@
   "scoringPoints": "points",
   "scoringP": "Play as many rounds as you like, or until someone goes over 100 points. Then the player with the lowest overall score wins. For a short game, a single round is enough.",
   "varLead": "Cambio is passed on by word of mouth, so every table plays it a little differently. Agree on these points before you start:",
-  "var1": "<strong>Taking from the discard pile:</strong> some groups let you take the top discard instead of drawing. You must then swap it into your square, and it never has a power.",
-  "var2": "<strong>Other powers:</strong> sometimes only the jack is a blind swap and the queen lets you look first, or every king is “look and swap”. Some groups play without any powers for jacks and queens.",
-  "var3": "<strong>Red king:</strong> in some groups it is worth −2, in others just 1 point like an ace. Some play without jokers.",
-  "var4": "<strong>Penalty for a bad call:</strong> if the caller doesn't have the lowest total, they get extra points, often +10 or +25. In return the round winner sometimes scores 0.",
-  "var5": "<strong>Stacking:</strong> some tables only allow stacking your own cards, or leave it out completely. Then the game is calmer and more about memory.",
-  "var6": "<strong>Six cards:</strong> with 2 players or for a longer round, deal 6 cards in two rows of three and peek at three of them.",
+  "variants": [
+    "<strong>Taking from the discard pile:</strong> some groups let you take the top discard instead of drawing. You must then swap it into your square, and it never has a power.",
+    "<strong>Other powers:</strong> sometimes only the jack is a blind swap and the queen lets you look first, or every king is “look and swap”. Some groups play without any powers for jacks and queens.",
+    "<strong>Red king:</strong> in some groups it is worth −2, in others just 1 point like an ace. Some play without jokers.",
+    "<strong>Penalty for a bad call:</strong> if the caller doesn't have the lowest total, they get extra points, often +10 or +25. In return the round winner sometimes scores 0.",
+    "<strong>Stacking:</strong> some tables only allow stacking your own cards, or leave it out completely. Then the game is calmer and more about memory.",
+    "<strong>Six cards:</strong> with 2 players or for a longer round, deal 6 cards in two rows of three and peek at three of them."
+  ],
   "faqH": "Frequently asked questions",
-  "faq1q": "Can I look at my cards again later?",
-  "faq1a": "Only with a power: a 7 or 8 that you draw and throw away lets you peek at one of your own cards. Otherwise you have to remember.",
-  "faq2q": "Does a power count if I swap the card out?",
-  "faq2a": "No. Only a card that comes straight from the draw pile onto the discard pile has a power. A 7 you swap out of your square does nothing.",
-  "faq3q": "Can I stack when it's not my turn?",
-  "faq3a": "Yes, at any time, as long as the matching card is on top of the discard pile. You can stack your own cards and other players' cards.",
-  "faq4q": "What if two players stack at the same time?",
-  "faq4a": "Only the faster one counts. The slower one takes their card back. Strict groups add a penalty card for the slower player too.",
-  "faq5q": "Can I move my cards around?",
-  "faq5a": "No. Each card keeps its spot, otherwise nobody can keep track. Moving your cards costs a penalty card.",
-  "faq6q": "What happens if I run out of cards?",
-  "faq6a": "You stay in the round with 0 points and can still stack other players' cards – you just have nothing to give in return.",
-  "faq7q": "Can I call Cambio right at the start?",
-  "faq7a": "Yes, at the start of any of your turns. Early calls are bold, because you only know two of your cards.",
-  "faq8q": "What's the difference between Cambio and Cabo?",
-  "faq8a": "They are close relatives. Cabo is sold with its own cards from 0 to 13; Cambio is played with a normal deck, the red king as the best card and usually with stacking.",
+  "faq": [
+    {
+      "q": "Can I look at my cards again later?",
+      "a": "Only with a power: a 7 or 8 that you draw and throw away lets you peek at one of your own cards. Otherwise you have to remember."
+    },
+    {
+      "q": "Does a power count if I swap the card out?",
+      "a": "No. Only a card that comes straight from the draw pile onto the discard pile has a power. A 7 you swap out of your square does nothing."
+    },
+    {
+      "q": "Can I stack when it's not my turn?",
+      "a": "Yes, at any time, as long as the matching card is on top of the discard pile. You can stack your own cards and other players' cards."
+    },
+    {
+      "q": "What if two players stack at the same time?",
+      "a": "Only the faster one counts. The slower one takes their card back. Strict groups add a penalty card for the slower player too."
+    },
+    {
+      "q": "Can I move my cards around?",
+      "a": "No. Each card keeps its spot, otherwise nobody can keep track. Moving your cards costs a penalty card."
+    },
+    {
+      "q": "What happens if I run out of cards?",
+      "a": "You stay in the round with 0 points and can still stack other players' cards – you just have nothing to give in return."
+    },
+    {
+      "q": "Can I call Cambio right at the start?",
+      "a": "Yes, at the start of any of your turns. Early calls are bold, because you only know two of your cards."
+    },
+    {
+      "q": "What's the difference between Cambio and Cabo?",
+      "a": "They are close relatives. Cabo is sold with its own cards from 0 to 13; Cambio is played with a normal deck, the red king as the best card and usually with stacking."
+    }
+  ],
   "sheetCta": "Keep score with the free online score sheet: it adds up the rounds and shows who is over 100."
 }

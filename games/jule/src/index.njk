@@ -31,7 +31,7 @@
   <section id="how-to-play">
     <h2>{{ r.turnH }}</h2>
     <p class="lead">{{ r.turnLead | safe }}</p>
-    {{ steps(r, "playS") }}
+    {{ steps(r.playS) }}
 
     {#- Beispielrunde: Anna braucht die 3, Ben die 1, Cem die 5. Gold = Treffer, wird notiert. -#}
     <h3 class="sub">{{ r.exH }}</h3>

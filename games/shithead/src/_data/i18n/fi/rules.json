@@ -4,25 +4,45 @@
   "bnFree": "Voit tehdä tämän myös vapaaehtoisesti, vaikka sinulla olisi sopiva kortti.",
   "varH": "Pelaajamäärä ja muunnelmat",
   "varLead": "Shithead on äärimmäisen joustava ja sopii minkä kokoiselle porukalle tahansa:",
-  "var1": "<strong>4 pelaajaa:</strong> Tämä on ihanteellinen pelaajamäärä parhaan dynamiikan, strategian ja sopivan tuurin kannalta.",
-  "var2": "<strong>6 pelaajaa:</strong> Tässä pelataan vain kahdella piilo- ja avoimella kortilla kolmen sijaan, jotta pakka riittää.",
-  "var3": "<strong>7+ pelaajaa:</strong> Aika toiselle pakalle! Säännöt pysyvät samoina, ja ”neljä samaa” -sääntö pätee edelleen molempien pakkojen yli.",
-  "faq1q": "Voinko pelata useita kortteja kerralla?",
-  "faq1a": "Kyllä! Jos sinulla on kaksi, kolme tai jopa neljä samanarvoista korttia (esim. kolme rouvaa), voit pelata ne kaikki yhdellä vuorolla. Tämä on erinomainen tapa täydentää Four of a Kind Burn.",
-  "faq2q": "Mitä tapahtuu, kun nostan pinon?",
-  "faq2a": "Kaikki kortit menevät käteesi ja vuorosi päättyy. Vuoro siirtyy seuraavalle pelaajalle, ja hän voi pelata minkä tahansa kortin.",
-  "faq3q": "Voinko nostaa pinon, vaikka voisin pelata?",
-  "faq3a": "Kyllä, oletuksena! Se voi olla fiksu taktinen siirto – esimerkiksi jos pino on pieni ja siinä on paljon hyödyllisiä kortteja (kuten ässiä tai erikoiskortteja), sen nostaminen voi kannattaa, jotta olet paremmin valmistautunut loppupeliin.",
-  "faq4q": "Saanko vaihtaa avoimia korttejani?",
-  "faq4a": "Kyllä! Ennen pelin alkua voit vaihtaa kolme avointa korttiasi käsikorttiesi kanssa haluamallasi tavalla. Vahvimpien korttiesi kannattaa olla avoimina pöydällä.",
-  "faq5q": "Saanko katsoa piilokorttejani?",
-  "faq5a": "Et! Piilokortit pysyvät tuntemattomina, kunnes pelaat ne. Sinun on näytettävä ne, vaikka joutuisit nostamaan pinon. Se pitää pelin jännittävänä ja arvaamattomana loppuun asti.",
-  "faq6q": "Jatkuuko peli, kun yhdeltä pelaajalta loppuvat kortit?",
-  "faq6a": "Kyllä! Kyse ei ole voittamisesta, vaan siitä, ettet häviä. Don’t be the shithead!",
-  "faq7q": "Kauanko yksi peli kestää?",
-  "faq7a": "Useimmat pelit kestävät noin 10–15 minuuttia. Uudet pelaajat ymmärtävät pelin kulun yleensä jo yhden kierroksen jälkeen.",
-  "faq8q": "Millä muilla nimillä peli tunnetaan?",
-  "faq8a": "Shitheadilla on monta nimeä. Yleisimmät ovat <strong>Palace</strong>, <strong>Karma</strong> ja <strong>Shed</strong>, mutta voit kuulla myös nimet <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> tai <strong>Zweeds pesten</strong>. Perusidea on kaikkialla sama, vain talon säännöt vaihtelevat – katso <a href=\"#variants\">Muunnelmat</a>.",
+  "variants": [
+    "<strong>4 pelaajaa:</strong> Tämä on ihanteellinen pelaajamäärä parhaan dynamiikan, strategian ja sopivan tuurin kannalta.",
+    "<strong>6 pelaajaa:</strong> Tässä pelataan vain kahdella piilo- ja avoimella kortilla kolmen sijaan, jotta pakka riittää.",
+    "<strong>7+ pelaajaa:</strong> Aika toiselle pakalle! Säännöt pysyvät samoina, ja ”neljä samaa” -sääntö pätee edelleen molempien pakkojen yli."
+  ],
+  "faq": [
+    {
+      "q": "Voinko pelata useita kortteja kerralla?",
+      "a": "Kyllä! Jos sinulla on kaksi, kolme tai jopa neljä samanarvoista korttia (esim. kolme rouvaa), voit pelata ne kaikki yhdellä vuorolla. Tämä on erinomainen tapa täydentää Four of a Kind Burn."
+    },
+    {
+      "q": "Mitä tapahtuu, kun nostan pinon?",
+      "a": "Kaikki kortit menevät käteesi ja vuorosi päättyy. Vuoro siirtyy seuraavalle pelaajalle, ja hän voi pelata minkä tahansa kortin."
+    },
+    {
+      "q": "Voinko nostaa pinon, vaikka voisin pelata?",
+      "a": "Kyllä, oletuksena! Se voi olla fiksu taktinen siirto – esimerkiksi jos pino on pieni ja siinä on paljon hyödyllisiä kortteja (kuten ässiä tai erikoiskortteja), sen nostaminen voi kannattaa, jotta olet paremmin valmistautunut loppupeliin."
+    },
+    {
+      "q": "Saanko vaihtaa avoimia korttejani?",
+      "a": "Kyllä! Ennen pelin alkua voit vaihtaa kolme avointa korttiasi käsikorttiesi kanssa haluamallasi tavalla. Vahvimpien korttiesi kannattaa olla avoimina pöydällä."
+    },
+    {
+      "q": "Saanko katsoa piilokorttejani?",
+      "a": "Et! Piilokortit pysyvät tuntemattomina, kunnes pelaat ne. Sinun on näytettävä ne, vaikka joutuisit nostamaan pinon. Se pitää pelin jännittävänä ja arvaamattomana loppuun asti."
+    },
+    {
+      "q": "Jatkuuko peli, kun yhdeltä pelaajalta loppuvat kortit?",
+      "a": "Kyllä! Kyse ei ole voittamisesta, vaan siitä, ettet häviä. Don’t be the shithead!"
+    },
+    {
+      "q": "Kauanko yksi peli kestää?",
+      "a": "Useimmat pelit kestävät noin 10–15 minuuttia. Uudet pelaajat ymmärtävät pelin kulun yleensä jo yhden kierroksen jälkeen."
+    },
+    {
+      "q": "Millä muilla nimillä peli tunnetaan?",
+      "a": "Shitheadilla on monta nimeä. Yleisimmät ovat <strong>Palace</strong>, <strong>Karma</strong> ja <strong>Shed</strong>, mutta voit kuulla myös nimet <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> tai <strong>Zweeds pesten</strong>. Perusidea on kaikkialla sama, vain talon säännöt vaihtelevat – katso <a href=\"#variants\">Muunnelmat</a>."
+    }
+  ],
   "nSwap": "Vaihto",
   "nPlay": "Pelaaminen",
   "nSpecial": "Erikoiskortit",
@@ -40,12 +60,20 @@
   "swAlt": "Pöydän avoin nelonen vaihdetaan käden ässään.",
   "swHand": "<b>käsi</b>vain sinä näet ne",
   "swUp": "<b>avoimet</b>pöydällä",
-  "swapS1h": "Katso korttisi",
-  "swapS1p": "Katso 3 käsikorttiasi ja 3 avointa korttiasi. Piilokortit pysyvät piilossa.",
-  "swapS2h": "Vaihda",
-  "swapS2p": "Vaihda kätesi ja avointen korttiesi välillä niin monta korttia kuin haluat.",
-  "swapS3h": "Valmistaudu",
-  "swapS3p": "Lopuksi edessäsi on 3 avointa korttia ja kädessäsi 3 korttia. Kun kaikki ovat valmiita, peli alkaa.",
+  "swapS": [
+    {
+      "h": "Katso korttisi",
+      "p": "Katso 3 käsikorttiasi ja 3 avointa korttiasi. Piilokortit pysyvät piilossa."
+    },
+    {
+      "h": "Vaihda",
+      "p": "Vaihda kätesi ja avointen korttiesi välillä niin monta korttia kuin haluat."
+    },
+    {
+      "h": "Valmistaudu",
+      "p": "Lopuksi edessäsi on 3 avointa korttia ja kädessäsi 3 korttia. Kun kaikki ovat valmiita, peli alkaa."
+    }
+  ],
   "swWhy": "Avoimet korttisi pelaat vasta aivan lopussa, ilman kättä turvanasi. Laita siksi vahvat kortit avoimiksi: korkeita kortteja kuten ässiä ja kuninkaita tai erikoiskortteja kuten 2, 3 ja 10. Samanarvoiset kortit voit pelata yhdessä. Mitä erikoiskortit tekevät, selviää alempana kohdassa <a href=\"#special-cards\">erikoiskortit</a>.",
   "playH": "Näin pelaat",
   "rankH": "Korttien järjestys",

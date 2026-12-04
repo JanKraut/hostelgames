@@ -34,28 +34,48 @@
   "sNtSym": "SA",
   "lvlH": "Stufe 1 bis 7 – das Buch",
   "lvlP": "Jedes Gebot besteht aus einer <strong>Stufe (1 bis 7)</strong> und einer Farbe oder SA. Die ersten 6 Stiche heißen <strong>Buch</strong> und zählen noch nicht; dein Gebot nennt die Stiche <em>über 6</em>, die euer Paar verspricht. So bedeutet <strong>1♠</strong> also 7 Stiche (6 + 1), <strong>4♥</strong> bedeutet 10 Stiche, <strong>6SA</strong> sind 12 Stiche (Kleinschlemm) und <strong>7♠</strong> alle 13 Stiche (Großschlemm).",
-  "biddingS1h": "Bieten, Passe, Kontra oder Rekontra",
-  "biddingS1p": "Der Geber beginnt, danach geht es im Uhrzeigersinn weiter. Bist du dran, machst du ein <strong>höheres Gebot</strong>, sagst <strong>Passe</strong>, gibst <strong>Kontra</strong> auf das letzte gegnerische Gebot (doppelter Einsatz) oder <strong>Rekontra</strong> auf ein gegnerisches Kontra.",
-  "biddingS2h": "Jedes Gebot muss höher sein",
-  "biddingS2p": "Ein neues Gebot braucht eine höhere Stufe (z. B. 2♣ über 1♠) oder eine höhere Farbe derselben Stufe (z. B. 1♥ über 1♦ oder 1SA über 1♠). Passen schließt dich <strong>nicht</strong> aus – bietet danach jemand weiter, darfst du beim nächsten Mal wieder mitbieten.",
-  "biddingS3h": "Drei Pässe beenden die Reizung",
-  "biddingS3p": "Passen gleich zu Beginn alle vier Spieler, werden die Karten zusammengeworfen und der nächste Geber teilt neu aus. Sobald mindestens ein Gebot gefallen ist, beenden <strong>drei Pässe in Folge</strong> die Reizung. Das höchste Gebot wird zum <strong>Kontrakt</strong>.",
-  "biddingS4h": "Alleinspieler und Dummy",
-  "biddingS4p": "Im Gewinnerpaar wird <strong>Alleinspieler</strong>, wer die Farbe (oder SA) des Kontrakts in der Reizung <strong>als Erster genannt hat</strong> – auch wenn der Partner das letzte Gebot abgegeben hat. Sein Partner wird zum <strong>Dummy</strong> (Tisch), die anderen beiden sind die <strong>Gegenspieler</strong>.",
+  "biddingS": [
+    {
+      "h": "Bieten, Passe, Kontra oder Rekontra",
+      "p": "Der Geber beginnt, danach geht es im Uhrzeigersinn weiter. Bist du dran, machst du ein <strong>höheres Gebot</strong>, sagst <strong>Passe</strong>, gibst <strong>Kontra</strong> auf das letzte gegnerische Gebot (doppelter Einsatz) oder <strong>Rekontra</strong> auf ein gegnerisches Kontra."
+    },
+    {
+      "h": "Jedes Gebot muss höher sein",
+      "p": "Ein neues Gebot braucht eine höhere Stufe (z. B. 2♣ über 1♠) oder eine höhere Farbe derselben Stufe (z. B. 1♥ über 1♦ oder 1SA über 1♠). Passen schließt dich <strong>nicht</strong> aus – bietet danach jemand weiter, darfst du beim nächsten Mal wieder mitbieten."
+    },
+    {
+      "h": "Drei Pässe beenden die Reizung",
+      "p": "Passen gleich zu Beginn alle vier Spieler, werden die Karten zusammengeworfen und der nächste Geber teilt neu aus. Sobald mindestens ein Gebot gefallen ist, beenden <strong>drei Pässe in Folge</strong> die Reizung. Das höchste Gebot wird zum <strong>Kontrakt</strong>."
+    },
+    {
+      "h": "Alleinspieler und Dummy",
+      "p": "Im Gewinnerpaar wird <strong>Alleinspieler</strong>, wer die Farbe (oder SA) des Kontrakts in der Reizung <strong>als Erster genannt hat</strong> – auch wenn der Partner das letzte Gebot abgegeben hat. Sein Partner wird zum <strong>Dummy</strong> (Tisch), die anderen beiden sind die <strong>Gegenspieler</strong>."
+    }
+  ],
   "aucH": "Beispiel-Reizung",
   "aucAlt": "Beispiel-Reizung: Nord eröffnet 1 Coeur, Ost passt, Süd hebt auf 2 Coeur, West passt, Nord reizt 4 Coeur, danach drei Pässe.",
   "aucPass": "Passe",
   "aucNote": "Nord–Süd spielen den Kontrakt <strong>4♥</strong> (10 Stiche mit Coeur als Trumpf). Da Nord Coeur zuerst genannt hat, ist <strong>Nord Alleinspieler</strong>, Süd der Dummy und Ost macht das Ausspiel.",
   "playH": "Spielablauf",
   "playLead": "Steht der Kontrakt, werden 13 Stiche im Uhrzeigersinn gespielt. Eine Besonderheit macht Bridge unverwechselbar: Ein komplettes Blatt liegt offen auf dem Tisch.",
-  "playS1h": "Das Ausspiel",
-  "playS1p": "Der Gegenspieler links vom <strong>Alleinspieler</strong> spielt die erste Karte offen aus.",
-  "playS2h": "Der Dummy legt auf",
-  "playS2p": "Sofort nach dem Ausspiel legt der <strong>Dummy</strong> alle 13 Karten offen und nach Farben sortiert vor sich aus (Trumpf rechts aus seiner Sicht). Ab jetzt entscheidet der Dummy nichts mehr: Der <strong>Alleinspieler spielt beide Blätter</strong> – seine eigene Hand und die Karten vom Tisch.",
-  "playS3h": "Bedienen",
-  "playS3p": "Reihum im Uhrzeigersinn legt jeder eine Karte in den Stich. Du musst die <strong>ausgespielte Farbe bedienen</strong>, wenn du sie hast. Kannst du nicht bedienen, darfst du mit Trumpf <strong>stechen</strong> oder eine beliebige Karte abwerfen – es gibt weder Stich- noch Überstichzwang.",
-  "playS4h": "Stich gewinnen bis Stich 13",
-  "playS4p": "Der höchste Trumpf gewinnt den Stich; liegt kein Trumpf (oder im SA), gewinnt die höchste Karte der ausgespielten Farbe. Der Gewinner zieht den Stich ein und spielt zum nächsten aus – gewinnt der Dummy, spielt der Alleinspieler vom Tisch aus. Nach 13 Stichen werden die Stiche des Alleinspielerpaars gezählt.",
+  "playS": [
+    {
+      "h": "Das Ausspiel",
+      "p": "Der Gegenspieler links vom <strong>Alleinspieler</strong> spielt die erste Karte offen aus."
+    },
+    {
+      "h": "Der Dummy legt auf",
+      "p": "Sofort nach dem Ausspiel legt der <strong>Dummy</strong> alle 13 Karten offen und nach Farben sortiert vor sich aus (Trumpf rechts aus seiner Sicht). Ab jetzt entscheidet der Dummy nichts mehr: Der <strong>Alleinspieler spielt beide Blätter</strong> – seine eigene Hand und die Karten vom Tisch."
+    },
+    {
+      "h": "Bedienen",
+      "p": "Reihum im Uhrzeigersinn legt jeder eine Karte in den Stich. Du musst die <strong>ausgespielte Farbe bedienen</strong>, wenn du sie hast. Kannst du nicht bedienen, darfst du mit Trumpf <strong>stechen</strong> oder eine beliebige Karte abwerfen – es gibt weder Stich- noch Überstichzwang."
+    },
+    {
+      "h": "Stich gewinnen bis Stich 13",
+      "p": "Der höchste Trumpf gewinnt den Stich; liegt kein Trumpf (oder im SA), gewinnt die höchste Karte der ausgespielten Farbe. Der Gewinner zieht den Stich ein und spielt zum nächsten aus – gewinnt der Dummy, spielt der Alleinspieler vom Tisch aus. Nach 13 Stichen werden die Stiche des Alleinspielerpaars gezählt."
+    }
+  ],
   "trickH": "Beispielstich (Kontrakt: 4♥)",
   "trickAlt": "Beispielstich im Kontrakt 4 Coeur: Ost spielt Pik-König, Süd legt Pik-4 vom Dummy, West legt Pik-Ass, Nord sticht mit Coeur-3 und gewinnt.",
   "trick1": "spielt den Pik-König aus",
@@ -87,25 +107,45 @@
   "scExH": "Rechenbeispiel",
   "scExP": "Nord–Süd reizen <strong>4♥</strong> (nicht in Gefahr) und machen <strong>11 Stiche</strong>. Sie schreiben 4 × 30 = <strong>120 unter dem Strich</strong> (sofort ein Vollspiel!) plus <strong>30 über dem Strich</strong> für den einen Überstich. Hätten sie nur 9 Stiche geschafft (1 Faller), schreiben Nord–Süd nichts und Ost–West bekommen <strong>50 Punkte über dem Strich</strong>.",
   "varLead": "Bridge wird im Verein, im Wohnzimmer und unterwegs gespielt. Für kürzere Abende oder einen leichten Einstieg eignen sich diese Varianten:",
-  "var1": "<strong>Chicago (Vier-Spiele-Bridge):</strong> Genau vier Spiele statt eines ganzen Rubbers – dauert rund 20 Minuten. Spiel 1 niemand in Gefahr, Spiel 2 und 3 nur die Seite des Gebers, Spiel 4 beide Paare. Teilkontrakte werden nicht angesammelt; ein Vollspiel bringt direkt +300 (nicht in Gefahr) oder +500 (in Gefahr).",
-  "var2": "<strong>Turnierbridge (Duplicate):</strong> Das Vereins- und Wettkampfformat. Mehrere Tische spielen exakt dieselben Verteilungen aus Boards und vergleichen die Ergebnisse – Kartenglück spielt so kaum noch eine Rolle.",
-  "var3": "<strong>Mini-Bridge:</strong> Ideal für absolute Einsteiger. Ohne Reizung: Alle nennen ihre Figurenpunkte (A=4, K=3, D=2, B=1), das stärkere Paar sieht beide Hände und der Punktstärkere wählt einfach Trumpf (oder SA) sowie Teilkontrakt oder Vollspiel.",
-  "var4": "<strong>Honneurs (Rubber):</strong> Wer allein 4 der 5 höchsten Trumpfkarten (A, K, D, B, 10) auf der Hand hält, schreibt 100 über dem Strich; alle 5 (oder alle 4 Asse im SA) bringen 150.",
-  "var5": "<strong>Zu fünft oder sechst (Aussetzen):</strong> Alle ziehen eine Karte; die ein oder zwei Niedrigsten setzen im ersten Rubber aus. Nach jedem fertigen Rubber wechseln die Wartenden an den Tisch.",
-  "faq1q": "Was bedeutet „das Buch“ beim Bridge?",
-  "faq1a": "Die ersten 6 Stiche des Alleinspielerpaars. Gebote zählen erst ab dem 7. Stich: <strong>1♣</strong> verpflichtet zu 7 Stichen (6 + 1), <strong>3SA</strong> zu 9 Stichen (6 + 3) – siehe <a href=\"#bidding\">Reizen</a>.",
-  "faq2q": "Spielt immer derjenige, der das letzte Gebot abgegeben hat?",
-  "faq2a": "Nein. <strong>Alleinspieler</strong> ist der Spieler im Gewinnerpaar, der die Kontraktfarbe (oder SA) in der Reizung <em>zuerst</em> genannt hat. Eröffnet Süd 1♠ und springt Nord auf 4♠, bleibt Süd Alleinspieler und Nord legt als Dummy auf.",
-  "faq3q": "Darf ich nach einem Passe wieder mitbieten?",
-  "faq3a": "Ja. Mit Passe setzt du nur für diese Runde aus. Bietet danach jemand anderes, läuft die Reizung weiter und du darfst beim nächsten Mal wieder bieten, passen oder Kontra geben.",
-  "faq4q": "Gibt es beim Bridge Stichzwang?",
-  "faq4a": "Nein. Du musst nur die ausgespielte Farbe bedienen, wenn du kannst. Kannst du nicht bedienen, darfst du frei stechen oder abwerfen – und du musst auch nie überstechen.",
-  "faq5q": "Darf der Dummy beim Spielen Tipps geben?",
-  "faq5a": "Nein. Sobald der Dummy seine 13 Karten offen ausgelegt hat, trifft der Alleinspieler jede Entscheidung allein. Der Dummy legt nur die angesagte Karte – und darf höchstens warnen, wenn versehentlich von der falschen Hand ausgespielt oder nicht bedient wird.",
-  "faq6q": "Was passiert, wenn wir mehr Stiche machen als gereizt?",
-  "faq6a": "Der Kontrakt ist erfüllt und die Extra-Stiche zählen als <strong>Überstiche</strong> über dem Strich. Sie helfen aber nicht beim Erreichen der 100 Punkte fürs Vollspiel: Wer 3♥ reizt und 10 Stiche holt, schreibt 90 unter und 30 über dem Strich – kein Vollspiel.",
-  "faq7q": "Woher weiß ich als Anfänger, was ich reizen soll?",
-  "faq7a": "Zähle zuerst deine <strong>Figurenpunkte</strong> (A=4, K=3, D=2, B=1): ab 12 Punkten eröffnest du, suchst einen 8-Karten-Fit in Coeur oder Pik und steuerst ab 25 gemeinsamen Punkten das Vollspiel an. Mehr in der <a href=\"strategy/\">Strategie</a> und im <a href=\"quickstart/\">Quickstart</a>.",
-  "faq8q": "Wie lange dauert eine Partie – geht es auch kürzer?",
-  "faq8a": "Ein kompletter Rubber dauert meist 30 bis 60 Minuten. Für eine feste kurze Runde von etwa 20 Minuten eignet sich <strong>Chicago</strong> (vier Spiele) – siehe <a href=\"#variants\">Varianten</a>."
+  "variants": [
+    "<strong>Chicago (Vier-Spiele-Bridge):</strong> Genau vier Spiele statt eines ganzen Rubbers – dauert rund 20 Minuten. Spiel 1 niemand in Gefahr, Spiel 2 und 3 nur die Seite des Gebers, Spiel 4 beide Paare. Teilkontrakte werden nicht angesammelt; ein Vollspiel bringt direkt +300 (nicht in Gefahr) oder +500 (in Gefahr).",
+    "<strong>Turnierbridge (Duplicate):</strong> Das Vereins- und Wettkampfformat. Mehrere Tische spielen exakt dieselben Verteilungen aus Boards und vergleichen die Ergebnisse – Kartenglück spielt so kaum noch eine Rolle.",
+    "<strong>Mini-Bridge:</strong> Ideal für absolute Einsteiger. Ohne Reizung: Alle nennen ihre Figurenpunkte (A=4, K=3, D=2, B=1), das stärkere Paar sieht beide Hände und der Punktstärkere wählt einfach Trumpf (oder SA) sowie Teilkontrakt oder Vollspiel.",
+    "<strong>Honneurs (Rubber):</strong> Wer allein 4 der 5 höchsten Trumpfkarten (A, K, D, B, 10) auf der Hand hält, schreibt 100 über dem Strich; alle 5 (oder alle 4 Asse im SA) bringen 150.",
+    "<strong>Zu fünft oder sechst (Aussetzen):</strong> Alle ziehen eine Karte; die ein oder zwei Niedrigsten setzen im ersten Rubber aus. Nach jedem fertigen Rubber wechseln die Wartenden an den Tisch."
+  ],
+  "faq": [
+    {
+      "q": "Was bedeutet „das Buch“ beim Bridge?",
+      "a": "Die ersten 6 Stiche des Alleinspielerpaars. Gebote zählen erst ab dem 7. Stich: <strong>1♣</strong> verpflichtet zu 7 Stichen (6 + 1), <strong>3SA</strong> zu 9 Stichen (6 + 3) – siehe <a href=\"#bidding\">Reizen</a>."
+    },
+    {
+      "q": "Spielt immer derjenige, der das letzte Gebot abgegeben hat?",
+      "a": "Nein. <strong>Alleinspieler</strong> ist der Spieler im Gewinnerpaar, der die Kontraktfarbe (oder SA) in der Reizung <em>zuerst</em> genannt hat. Eröffnet Süd 1♠ und springt Nord auf 4♠, bleibt Süd Alleinspieler und Nord legt als Dummy auf."
+    },
+    {
+      "q": "Darf ich nach einem Passe wieder mitbieten?",
+      "a": "Ja. Mit Passe setzt du nur für diese Runde aus. Bietet danach jemand anderes, läuft die Reizung weiter und du darfst beim nächsten Mal wieder bieten, passen oder Kontra geben."
+    },
+    {
+      "q": "Gibt es beim Bridge Stichzwang?",
+      "a": "Nein. Du musst nur die ausgespielte Farbe bedienen, wenn du kannst. Kannst du nicht bedienen, darfst du frei stechen oder abwerfen – und du musst auch nie überstechen."
+    },
+    {
+      "q": "Darf der Dummy beim Spielen Tipps geben?",
+      "a": "Nein. Sobald der Dummy seine 13 Karten offen ausgelegt hat, trifft der Alleinspieler jede Entscheidung allein. Der Dummy legt nur die angesagte Karte – und darf höchstens warnen, wenn versehentlich von der falschen Hand ausgespielt oder nicht bedient wird."
+    },
+    {
+      "q": "Was passiert, wenn wir mehr Stiche machen als gereizt?",
+      "a": "Der Kontrakt ist erfüllt und die Extra-Stiche zählen als <strong>Überstiche</strong> über dem Strich. Sie helfen aber nicht beim Erreichen der 100 Punkte fürs Vollspiel: Wer 3♥ reizt und 10 Stiche holt, schreibt 90 unter und 30 über dem Strich – kein Vollspiel."
+    },
+    {
+      "q": "Woher weiß ich als Anfänger, was ich reizen soll?",
+      "a": "Zähle zuerst deine <strong>Figurenpunkte</strong> (A=4, K=3, D=2, B=1): ab 12 Punkten eröffnest du, suchst einen 8-Karten-Fit in Coeur oder Pik und steuerst ab 25 gemeinsamen Punkten das Vollspiel an. Mehr in der <a href=\"strategy/\">Strategie</a> und im <a href=\"quickstart/\">Quickstart</a>."
+    },
+    {
+      "q": "Wie lange dauert eine Partie – geht es auch kürzer?",
+      "a": "Ein kompletter Rubber dauert meist 30 bis 60 Minuten. Für eine feste kurze Runde von etwa 20 Minuten eignet sich <strong>Chicago</strong> (vier Spiele) – siehe <a href=\"#variants\">Varianten</a>."
+    }
+  ]
 }

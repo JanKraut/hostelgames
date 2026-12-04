@@ -48,12 +48,20 @@
   "powRhyme": "A rhyme to remember: <strong>seven, eight – check your plate; nine, ten – peek at a friend; jack, queen – swap unseen.</strong>",
   "caboH": "Call “Cabo” and end the round",
   "caboLead": "Once you think you have the lowest total at the table, you can end the round.",
-  "caboS1h": "Call “Cabo”",
-  "caboS1p": "At the start of your turn, instead of taking a card, say “Cabo”. That’s your whole turn.",
-  "caboS2h": "One last turn for everyone else",
-  "caboS2p": "Each other player has one more normal turn. You don’t play any more, though the others may still spy on or swap your cards during their last turn.",
-  "caboS3h": "Reveal",
-  "caboS3p": "Now everyone turns all their cards face up and adds up the points.",
+  "caboS": [
+    {
+      "h": "Call “Cabo”",
+      "p": "At the start of your turn, instead of taking a card, say “Cabo”. That’s your whole turn."
+    },
+    {
+      "h": "One last turn for everyone else",
+      "p": "Each other player has one more normal turn. You don’t play any more, though the others may still spy on or swap your cards during their last turn."
+    },
+    {
+      "h": "Reveal",
+      "p": "Now everyone turns all their cards face up and adds up the points."
+    }
+  ],
   "caboEmpty": "If the draw pile runs out before anyone calls “Cabo”, the round ends at once and is scored the same way – without a caller.",
   "scoreH": "Scoring",
   "scoreLead": "After every round, write down the points. They add up from round to round.",
@@ -69,27 +77,45 @@
   "endH": "End of the game",
   "endP": "Keep playing rounds until someone goes <strong>over 100 points</strong>. The game ends then, and the player with the lowest total wins. Hit exactly 100? Lucky you: your score drops to 50 – but only once per game.",
   "varLead": "Cabo is played in many ways. Agree before the first round which of these rules you use:",
-  "var1": "<strong>Only one king at 0:</strong> Only the king of diamonds (the “one-eyed king”) counts 0; the other three kings count 13.",
-  "var2": "<strong>Simpler swap:</strong> With a jack or queen you always swap one of your own cards with a card of another player.",
-  "var3": "<strong>Older scoring:</strong> The lowest player always scores 0, even without calling. A caller who isn’t lowest only gets 5 penalty points instead of 10.",
-  "var4": "<strong>Other start:</strong> Look at any two of your cards instead of the two nearest – or only at one, for a harder game.",
-  "var5": "<strong>Throw in at any time:</strong> As soon as a card lands on the discard pile, anyone who has a card of the same rank may throw it on top. A wrong guess costs a penalty card. This rule is typical of <strong>Cambio</strong>.",
-  "var6": "<strong>Empty draw pile:</strong> Instead of ending the round, shuffle the discard pile (except its top card) and keep playing.",
-  "var7": "<strong>With jokers:</strong> Add the two jokers; they count 0 points and have no power.",
-  "var8": "<strong>Kamikaze:</strong> Whoever finishes the round with two queens and two black kings (two 12s and two 13s) scores 0 points – and everyone else scores 50.",
-  "faq1q": "Can I look at my cards again later?",
-  "faq1a": "No. After the start, you only see your own cards with a 7 or 8 – or when you discard them. Everything else you have to remember.",
-  "faq2q": "Can I use a power if I take the card from the discard pile?",
-  "faq2a": "No. Powers only work with cards from the draw pile that you discard straight away. From the discard pile you always have to swap.",
-  "faq3q": "Can I keep a 7 instead of using its power?",
-  "faq3a": "Yes. Then you simply swap it for one of your cards, and it counts 7 points at the end like any other card.",
-  "faq4q": "When should I call “Cabo”?",
-  "faq4a": "There is no fixed rule. If you are fairly sure you have only a few points – around 5 or less – it is often a good moment. But remember the 10 penalty points if someone else is lower.",
-  "faq5q": "What happens if a player has no cards left?",
-  "faq5a": "In the basic Cabo rules you always keep at least one card, because a new card replaces the ones you swap out. If you play with the house rule <a href=\"#variants\">Throw in at any time</a> and end up with no cards left, your total is 0 – you can’t go any lower, so you are hard to beat in that round.",
-  "faq6q": "Is Cabo the same as Cambio?",
-  "faq6a": "They are close relatives. The idea is the same, and the game is also known as <strong>Pablo</strong> or <strong>Cactus</strong>. The details differ from table to table – Cambio, for example, usually lets everyone throw matching cards onto the discard pile at any time (see <a href=\"#variants\">Variants</a>).",
-  "faq7q": "Can you buy Cabo?",
-  "faq7a": "Yes, Cabo also exists as a commercial card game with its own deck, created in 2010 by Melissa Limes and Mandy Henning. This page explains how to play with a standard deck of cards.",
+  "variants": [
+    "<strong>Only one king at 0:</strong> Only the king of diamonds (the “one-eyed king”) counts 0; the other three kings count 13.",
+    "<strong>Simpler swap:</strong> With a jack or queen you always swap one of your own cards with a card of another player.",
+    "<strong>Older scoring:</strong> The lowest player always scores 0, even without calling. A caller who isn’t lowest only gets 5 penalty points instead of 10.",
+    "<strong>Other start:</strong> Look at any two of your cards instead of the two nearest – or only at one, for a harder game.",
+    "<strong>Throw in at any time:</strong> As soon as a card lands on the discard pile, anyone who has a card of the same rank may throw it on top. A wrong guess costs a penalty card. This rule is typical of <strong>Cambio</strong>.",
+    "<strong>Empty draw pile:</strong> Instead of ending the round, shuffle the discard pile (except its top card) and keep playing.",
+    "<strong>With jokers:</strong> Add the two jokers; they count 0 points and have no power.",
+    "<strong>Kamikaze:</strong> Whoever finishes the round with two queens and two black kings (two 12s and two 13s) scores 0 points – and everyone else scores 50."
+  ],
+  "faq": [
+    {
+      "q": "Can I look at my cards again later?",
+      "a": "No. After the start, you only see your own cards with a 7 or 8 – or when you discard them. Everything else you have to remember."
+    },
+    {
+      "q": "Can I use a power if I take the card from the discard pile?",
+      "a": "No. Powers only work with cards from the draw pile that you discard straight away. From the discard pile you always have to swap."
+    },
+    {
+      "q": "Can I keep a 7 instead of using its power?",
+      "a": "Yes. Then you simply swap it for one of your cards, and it counts 7 points at the end like any other card."
+    },
+    {
+      "q": "When should I call “Cabo”?",
+      "a": "There is no fixed rule. If you are fairly sure you have only a few points – around 5 or less – it is often a good moment. But remember the 10 penalty points if someone else is lower."
+    },
+    {
+      "q": "What happens if a player has no cards left?",
+      "a": "In the basic Cabo rules you always keep at least one card, because a new card replaces the ones you swap out. If you play with the house rule <a href=\"#variants\">Throw in at any time</a> and end up with no cards left, your total is 0 – you can’t go any lower, so you are hard to beat in that round."
+    },
+    {
+      "q": "Is Cabo the same as Cambio?",
+      "a": "They are close relatives. The idea is the same, and the game is also known as <strong>Pablo</strong> or <strong>Cactus</strong>. The details differ from table to table – Cambio, for example, usually lets everyone throw matching cards onto the discard pile at any time (see <a href=\"#variants\">Variants</a>)."
+    },
+    {
+      "q": "Can you buy Cabo?",
+      "a": "Yes, Cabo also exists as a commercial card game with its own deck, created in 2010 by Melissa Limes and Mandy Henning. This page explains how to play with a standard deck of cards."
+    }
+  ],
   "sheetCta": "Keep score with the free online score sheet: it adds up the rounds and applies the penalty for you."
 }

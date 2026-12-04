@@ -16,12 +16,20 @@
   "tableOpen": "discard pile",
   "playH": "How to play",
   "playLead": "The player to the dealer's left starts, then it goes clockwise. On your turn you do exactly one thing:",
-  "playS1h": "Play a matching card",
-  "playS1p": "Put one card on the discard pile that matches the top card in <strong>suit</strong> (♠ on ♠) or in <strong>rank</strong> (9 on 9).",
-  "playS2h": "Or draw",
-  "playS2p": "If you can't play – or don't want to – draw one card from the draw pile. If it fits, you may play it straight away, otherwise your turn is over.",
-  "playS3h": "Next player",
-  "playS3p": "Now it's the next player's turn. A <a href=\"#special\">special card</a> can change that.",
+  "playS": [
+    {
+      "h": "Play a matching card",
+      "p": "Put one card on the discard pile that matches the top card in <strong>suit</strong> (♠ on ♠) or in <strong>rank</strong> (9 on 9)."
+    },
+    {
+      "h": "Or draw",
+      "p": "If you can't play – or don't want to – draw one card from the draw pile. If it fits, you may play it straight away, otherwise your turn is over."
+    },
+    {
+      "h": "Next player",
+      "p": "Now it's the next player's turn. A <a href=\"#special\">special card</a> can change that."
+    }
+  ],
   "ckQ": "The 9 of spades is on top. What may you play?",
   "ckTop": "on the pile",
   "ckYes1": "same suit",
@@ -51,27 +59,45 @@
   "scLead": "Whoever has played their last card wins the round. If you play several rounds, the others count the cards still in their hand:",
   "scP": "Write down the points after each round. Whoever reaches an agreed limit first – 100 points, say – loses the game, and the player with the fewest points wins. Simpler: count only the rounds won.",
   "varLead": "Mau-Mau has endless house rules – from region to region and from table to table. Agree on them before the first card. The most common ones:",
-  "var1": "<strong>Ace instead of 8:</strong> in many places the ace is the skip card and the 8 is a normal card.",
-  "var2": "<strong>9 turns:</strong> a 9 reverses the direction of play.",
-  "var3": "<strong>Jack on jack:</strong> forbidden in many groups (known in Germany as “Bube auf Bube stinkt”), allowed in others.",
-  "var4": "<strong>No jack at the end:</strong> you may not go out with a jack. Whoever tries draws a penalty card.",
-  "var5": "<strong>Ace again:</strong> after an ace the same player plays once more.",
-  "var6": "<strong>Draw until it fits:</strong> instead of one card you keep drawing until you can play.",
-  "var7": "<strong>10 with a twist:</strong> after a 10 the next player has to play the same suit or a 10 – no jack.",
-  "var8": "<strong>6 cards:</strong> deal 6 cards each instead of 5 for a longer round.",
-  "var9": "<strong>Pass on the 7s:</strong> whoever has to draw for a 7 may also counter with an 8 (usually of the same suit) and pass the cards on to the next player.",
-  "faq1q": "May I draw even though I could play?",
-  "faq1a": "Yes, in most groups you may. Sometimes it's clever to keep a jack or a 7 for later.",
-  "faq2q": "What happens if the first card turned over is a special card?",
-  "faq2a": "Usually it counts for the first player: a 7 makes them draw 2, an 8 skips them, a jack lets them play any suit. Some groups just turn over another card.",
-  "faq3q": "Can I stack 7s?",
-  "faq3a": "Yes, that's the standard rule: each further 7 adds 2 cards for the next player. Only whoever can't or won't play a 7 has to draw them all – see <a href=\"#special\">Special cards</a>.",
-  "faq4q": "Does the suit I wish for with a jack have to be in my hand?",
-  "faq4a": "No, you can wish for any suit. It's usually smart to choose the suit you have most of.",
-  "faq5q": "How is Mau-Mau different from Uno?",
-  "faq5a": "Uno is the commercial cousin with its own pack and colours. The idea is the same: match by colour or number, special cards for draw, skip and wish. Mau-Mau only needs an ordinary pack of cards.",
-  "faq6q": "What else is the game called?",
-  "faq6a": "In Switzerland <strong>Tschau Sepp</strong>, in English-speaking countries <strong>Crazy Eights</strong> (with the 8 as the wish card), in the Netherlands <strong>Pesten</strong>.",
-  "faq7q": "Can I play Mau-Mau with 52 cards?",
-  "faq7a": "Yes. The rules stay the same, the cards from 2 to 6 simply have no special effect and count their face value when scoring. With 52 cards up to 8 players can join in."
+  "variants": [
+    "<strong>Ace instead of 8:</strong> in many places the ace is the skip card and the 8 is a normal card.",
+    "<strong>9 turns:</strong> a 9 reverses the direction of play.",
+    "<strong>Jack on jack:</strong> forbidden in many groups (known in Germany as “Bube auf Bube stinkt”), allowed in others.",
+    "<strong>No jack at the end:</strong> you may not go out with a jack. Whoever tries draws a penalty card.",
+    "<strong>Ace again:</strong> after an ace the same player plays once more.",
+    "<strong>Draw until it fits:</strong> instead of one card you keep drawing until you can play.",
+    "<strong>10 with a twist:</strong> after a 10 the next player has to play the same suit or a 10 – no jack.",
+    "<strong>6 cards:</strong> deal 6 cards each instead of 5 for a longer round.",
+    "<strong>Pass on the 7s:</strong> whoever has to draw for a 7 may also counter with an 8 (usually of the same suit) and pass the cards on to the next player."
+  ],
+  "faq": [
+    {
+      "q": "May I draw even though I could play?",
+      "a": "Yes, in most groups you may. Sometimes it's clever to keep a jack or a 7 for later."
+    },
+    {
+      "q": "What happens if the first card turned over is a special card?",
+      "a": "Usually it counts for the first player: a 7 makes them draw 2, an 8 skips them, a jack lets them play any suit. Some groups just turn over another card."
+    },
+    {
+      "q": "Can I stack 7s?",
+      "a": "Yes, that's the standard rule: each further 7 adds 2 cards for the next player. Only whoever can't or won't play a 7 has to draw them all – see <a href=\"#special\">Special cards</a>."
+    },
+    {
+      "q": "Does the suit I wish for with a jack have to be in my hand?",
+      "a": "No, you can wish for any suit. It's usually smart to choose the suit you have most of."
+    },
+    {
+      "q": "How is Mau-Mau different from Uno?",
+      "a": "Uno is the commercial cousin with its own pack and colours. The idea is the same: match by colour or number, special cards for draw, skip and wish. Mau-Mau only needs an ordinary pack of cards."
+    },
+    {
+      "q": "What else is the game called?",
+      "a": "In Switzerland <strong>Tschau Sepp</strong>, in English-speaking countries <strong>Crazy Eights</strong> (with the 8 as the wish card), in the Netherlands <strong>Pesten</strong>."
+    },
+    {
+      "q": "Can I play Mau-Mau with 52 cards?",
+      "a": "Yes. The rules stay the same, the cards from 2 to 6 simply have no special effect and count their face value when scoring. With 52 cards up to 8 players can join in."
+    }
+  ]
 }

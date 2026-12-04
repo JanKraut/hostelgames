@@ -4,25 +4,45 @@
   "bnFree": "Tu peux aussi le faire volontairement, même si tu avais une carte qui passe.",
   "varH": "Nombre de joueurs et variantes",
   "varLead": "Shithead est extrêmement flexible et s’adapte à toutes les tailles de groupe :",
-  "var1": "<strong>4 joueurs :</strong> c’est le nombre idéal pour la meilleure dynamique, la stratégie et la juste dose de chance.",
-  "var2": "<strong>6 joueurs :</strong> on joue avec seulement deux cartes cachées/visibles au lieu de trois, pour que le jeu suffise.",
-  "var3": "<strong>7 joueurs et plus :</strong> place à un deuxième jeu de cartes ! Les règles restent les mêmes, et la règle « four of a kind » s’applique aussi sur les deux jeux.",
-  "faq1q": "Puis-je jouer plusieurs cartes à la fois ?",
-  "faq1a": "Oui ! Si tu as deux, trois ou même quatre cartes de même valeur (p. ex. trois dames), tu peux toutes les jouer en un seul tour. C’est parfait pour compléter un Four of a Kind Burn.",
-  "faq2q": "Que se passe-t-il quand je ramasse la pile ?",
-  "faq2a": "Toutes les cartes vont dans ta main et ton tour est terminé. C’est au joueur suivant, et il peut jouer n’importe quelle carte.",
-  "faq3q": "Puis-je ramasser la pile même si je pourrais jouer ?",
-  "faq3a": "Oui, par défaut ! Ça peut être un coup tactique malin – par exemple, si la pile est petite et contient beaucoup de cartes utiles (comme des as ou des cartes spéciales), ça peut valoir le coup de la ramasser pour être mieux armé pour la fin de partie.",
-  "faq4q": "Puis-je échanger mes cartes visibles ?",
-  "faq4a": "Oui ! Avant le début de la partie, tu peux échanger librement tes trois cartes visibles avec les cartes de ta main. Tes cartes les plus fortes devraient être visibles sur la table.",
-  "faq5q": "Puis-je regarder mes cartes cachées ?",
-  "faq5a": "Non ! Les cartes cachées restent inconnues jusqu’à ce que tu les joues. Tu dois les montrer, même si tu dois ramasser la pile. Ça garde le jeu tendu et imprévisible jusqu’à la fin.",
-  "faq6q": "Quand un joueur n’a plus de cartes, la partie continue-t-elle ?",
-  "faq6a": "Oui ! Le but n’est pas de gagner, mais de ne pas perdre. Don’t be the shithead !",
-  "faq7q": "Combien de temps dure une partie ?",
-  "faq7a": "La plupart des parties durent environ 10 à 15 minutes. Les nouveaux joueurs comprennent en général le déroulement après un seul tour.",
-  "faq8q": "Sous quels autres noms le jeu est-il connu ?",
-  "faq8a": "Le Shithead a beaucoup de noms. Les plus courants sont <strong>Palace</strong>, <strong>Karma</strong> et <strong>Shed</strong>, on entend aussi <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> ou <strong>Zweeds pesten</strong>. Le principe est le même partout, seules les règles maison changent – voir les <a href=\"#variants\">Variantes</a>.",
+  "variants": [
+    "<strong>4 joueurs :</strong> c’est le nombre idéal pour la meilleure dynamique, la stratégie et la juste dose de chance.",
+    "<strong>6 joueurs :</strong> on joue avec seulement deux cartes cachées/visibles au lieu de trois, pour que le jeu suffise.",
+    "<strong>7 joueurs et plus :</strong> place à un deuxième jeu de cartes ! Les règles restent les mêmes, et la règle « four of a kind » s’applique aussi sur les deux jeux."
+  ],
+  "faq": [
+    {
+      "q": "Puis-je jouer plusieurs cartes à la fois ?",
+      "a": "Oui ! Si tu as deux, trois ou même quatre cartes de même valeur (p. ex. trois dames), tu peux toutes les jouer en un seul tour. C’est parfait pour compléter un Four of a Kind Burn."
+    },
+    {
+      "q": "Que se passe-t-il quand je ramasse la pile ?",
+      "a": "Toutes les cartes vont dans ta main et ton tour est terminé. C’est au joueur suivant, et il peut jouer n’importe quelle carte."
+    },
+    {
+      "q": "Puis-je ramasser la pile même si je pourrais jouer ?",
+      "a": "Oui, par défaut ! Ça peut être un coup tactique malin – par exemple, si la pile est petite et contient beaucoup de cartes utiles (comme des as ou des cartes spéciales), ça peut valoir le coup de la ramasser pour être mieux armé pour la fin de partie."
+    },
+    {
+      "q": "Puis-je échanger mes cartes visibles ?",
+      "a": "Oui ! Avant le début de la partie, tu peux échanger librement tes trois cartes visibles avec les cartes de ta main. Tes cartes les plus fortes devraient être visibles sur la table."
+    },
+    {
+      "q": "Puis-je regarder mes cartes cachées ?",
+      "a": "Non ! Les cartes cachées restent inconnues jusqu’à ce que tu les joues. Tu dois les montrer, même si tu dois ramasser la pile. Ça garde le jeu tendu et imprévisible jusqu’à la fin."
+    },
+    {
+      "q": "Quand un joueur n’a plus de cartes, la partie continue-t-elle ?",
+      "a": "Oui ! Le but n’est pas de gagner, mais de ne pas perdre. Don’t be the shithead !"
+    },
+    {
+      "q": "Combien de temps dure une partie ?",
+      "a": "La plupart des parties durent environ 10 à 15 minutes. Les nouveaux joueurs comprennent en général le déroulement après un seul tour."
+    },
+    {
+      "q": "Sous quels autres noms le jeu est-il connu ?",
+      "a": "Le Shithead a beaucoup de noms. Les plus courants sont <strong>Palace</strong>, <strong>Karma</strong> et <strong>Shed</strong>, on entend aussi <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> ou <strong>Zweeds pesten</strong>. Le principe est le même partout, seules les règles maison changent – voir les <a href=\"#variants\">Variantes</a>."
+    }
+  ],
   "nSwap": "Échanger",
   "nPlay": "Jouer",
   "nSpecial": "Cartes spéciales",
@@ -40,12 +60,20 @@
   "swAlt": "Le 4 face visible sur la table est échangé contre l’as de la main.",
   "swHand": "<b>main</b>toi seul les vois",
   "swUp": "<b>face visible</b>sur la table",
-  "swapS1h": "Regarde tes cartes",
-  "swapS1p": "Regarde tes 3 cartes en main et tes 3 cartes face visible. Les cartes face cachée restent cachées.",
-  "swapS2h": "Échange",
-  "swapS2p": "Échange autant de cartes que tu veux entre ta main et tes cartes face visible.",
-  "swapS3h": "Prépare-toi",
-  "swapS3p": "À la fin, tu as 3 cartes face visible devant toi et 3 en main. Quand tout le monde est prêt, la partie commence.",
+  "swapS": [
+    {
+      "h": "Regarde tes cartes",
+      "p": "Regarde tes 3 cartes en main et tes 3 cartes face visible. Les cartes face cachée restent cachées."
+    },
+    {
+      "h": "Échange",
+      "p": "Échange autant de cartes que tu veux entre ta main et tes cartes face visible."
+    },
+    {
+      "h": "Prépare-toi",
+      "p": "À la fin, tu as 3 cartes face visible devant toi et 3 en main. Quand tout le monde est prêt, la partie commence."
+    }
+  ],
   "swWhy": "Tu ne joues tes cartes visibles qu’à la toute fin, sans main pour te rattraper. Pose donc des cartes fortes face visible : des cartes hautes comme les as et les rois, ou des cartes spéciales comme le 2, le 3 et le 10. Tu peux jouer ensemble des cartes de même valeur. Ce que font les cartes spéciales, tu le découvriras plus bas dans <a href=\"#special-cards\">cartes spéciales</a>.",
   "playH": "Comment jouer",
   "rankH": "Ordre des cartes",

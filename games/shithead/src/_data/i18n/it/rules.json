@@ -4,25 +4,45 @@
   "bnFree": "Puoi farlo anche volontariamente, anche se avessi una carta adatta.",
   "varH": "Numero di giocatori e varianti",
   "varLead": "Shithead è estremamente flessibile e si adatta a gruppi di ogni dimensione:",
-  "var1": "<strong>4 giocatori:</strong> è il numero ideale per la migliore dinamica, la strategia e la giusta dose di fortuna.",
-  "var2": "<strong>6 giocatori:</strong> qui si gioca con solo due carte coperte/scoperte invece di tre, così il mazzo basta.",
-  "var3": "<strong>7+ giocatori:</strong> è ora di un secondo mazzo! Le regole restano le stesse, e anche la regola “four of a kind” vale su entrambi i mazzi.",
-  "faq1q": "Posso giocare più carte contemporaneamente?",
-  "faq1a": "Sì! Se hai due, tre o anche quattro carte dello stesso valore (per es. tre donne), puoi giocarle tutte in un solo turno. È perfetto per completare un Four of a Kind Burn.",
-  "faq2q": "Cosa succede quando prendo la pila?",
-  "faq2a": "Tutte le carte vanno nella tua mano e il tuo turno finisce. Tocca al giocatore successivo, che può giocare qualsiasi carta.",
-  "faq3q": "Posso prendere la pila anche se potrei giocare?",
-  "faq3a": "Sì, di base! Può essere una mossa tattica furba: per esempio, se la pila è piccola e contiene molte carte utili (come assi o carte speciali), può valere la pena prenderla per essere più preparati per il finale.",
-  "faq4q": "Posso scambiare le mie carte scoperte?",
-  "faq4a": "Sì! Prima che inizi la partita, puoi scambiare come vuoi le tue tre carte scoperte con le carte che hai in mano. Le tue carte più forti dovrebbero stare scoperte sul tavolo.",
-  "faq5q": "Posso guardare le mie carte coperte?",
-  "faq5a": "No! Le carte coperte restano sconosciute finché non le giochi. Devi mostrarle, anche se devi prendere la pila. Questo rende il gioco teso e imprevedibile fino alla fine.",
-  "faq6q": "Quando un giocatore non ha più carte, si continua a giocare?",
-  "faq6a": "Sì! Non si tratta di vincere, ma di non perdere. Don’t be the shithead!",
-  "faq7q": "Quanto dura una partita?",
-  "faq7a": "La maggior parte delle partite dura circa 10–15 minuti. Di solito i nuovi giocatori capiscono come funziona già dopo un giro.",
-  "faq8q": "Con quali altri nomi è conosciuto il gioco?",
-  "faq8a": "Shithead ha tanti nomi. I più diffusi sono <strong>Palace</strong>, <strong>Karma</strong> e <strong>Shed</strong>, ma si sente anche <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> o <strong>Zweeds pesten</strong>. L’idea di base è la stessa ovunque, cambiano solo le regole della casa – vedi <a href=\"#variants\">Varianti</a>.",
+  "variants": [
+    "<strong>4 giocatori:</strong> è il numero ideale per la migliore dinamica, la strategia e la giusta dose di fortuna.",
+    "<strong>6 giocatori:</strong> qui si gioca con solo due carte coperte/scoperte invece di tre, così il mazzo basta.",
+    "<strong>7+ giocatori:</strong> è ora di un secondo mazzo! Le regole restano le stesse, e anche la regola “four of a kind” vale su entrambi i mazzi."
+  ],
+  "faq": [
+    {
+      "q": "Posso giocare più carte contemporaneamente?",
+      "a": "Sì! Se hai due, tre o anche quattro carte dello stesso valore (per es. tre donne), puoi giocarle tutte in un solo turno. È perfetto per completare un Four of a Kind Burn."
+    },
+    {
+      "q": "Cosa succede quando prendo la pila?",
+      "a": "Tutte le carte vanno nella tua mano e il tuo turno finisce. Tocca al giocatore successivo, che può giocare qualsiasi carta."
+    },
+    {
+      "q": "Posso prendere la pila anche se potrei giocare?",
+      "a": "Sì, di base! Può essere una mossa tattica furba: per esempio, se la pila è piccola e contiene molte carte utili (come assi o carte speciali), può valere la pena prenderla per essere più preparati per il finale."
+    },
+    {
+      "q": "Posso scambiare le mie carte scoperte?",
+      "a": "Sì! Prima che inizi la partita, puoi scambiare come vuoi le tue tre carte scoperte con le carte che hai in mano. Le tue carte più forti dovrebbero stare scoperte sul tavolo."
+    },
+    {
+      "q": "Posso guardare le mie carte coperte?",
+      "a": "No! Le carte coperte restano sconosciute finché non le giochi. Devi mostrarle, anche se devi prendere la pila. Questo rende il gioco teso e imprevedibile fino alla fine."
+    },
+    {
+      "q": "Quando un giocatore non ha più carte, si continua a giocare?",
+      "a": "Sì! Non si tratta di vincere, ma di non perdere. Don’t be the shithead!"
+    },
+    {
+      "q": "Quanto dura una partita?",
+      "a": "La maggior parte delle partite dura circa 10–15 minuti. Di solito i nuovi giocatori capiscono come funziona già dopo un giro."
+    },
+    {
+      "q": "Con quali altri nomi è conosciuto il gioco?",
+      "a": "Shithead ha tanti nomi. I più diffusi sono <strong>Palace</strong>, <strong>Karma</strong> e <strong>Shed</strong>, ma si sente anche <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> o <strong>Zweeds pesten</strong>. L’idea di base è la stessa ovunque, cambiano solo le regole della casa – vedi <a href=\"#variants\">Varianti</a>."
+    }
+  ],
   "nSwap": "Scambio",
   "nPlay": "Giocare",
   "nSpecial": "Carte speciali",
@@ -40,12 +60,20 @@
   "swAlt": "Il 4 scoperto sul tavolo viene scambiato con l’asso in mano.",
   "swHand": "<b>mano</b>le vedi solo tu",
   "swUp": "<b>scoperte</b>sul tavolo",
-  "swapS1h": "Guarda le tue carte",
-  "swapS1p": "Guarda le tue 3 carte in mano e le tue 3 carte scoperte. Quelle coperte restano coperte.",
-  "swapS2h": "Scambia",
-  "swapS2p": "Scambia quante carte vuoi tra la mano e le carte scoperte.",
-  "swapS3h": "Preparati",
-  "swapS3p": "Alla fine hai 3 carte scoperte davanti a te e 3 in mano. Quando tutti sono pronti, si comincia.",
+  "swapS": [
+    {
+      "h": "Guarda le tue carte",
+      "p": "Guarda le tue 3 carte in mano e le tue 3 carte scoperte. Quelle coperte restano coperte."
+    },
+    {
+      "h": "Scambia",
+      "p": "Scambia quante carte vuoi tra la mano e le carte scoperte."
+    },
+    {
+      "h": "Preparati",
+      "p": "Alla fine hai 3 carte scoperte davanti a te e 3 in mano. Quando tutti sono pronti, si comincia."
+    }
+  ],
   "swWhy": "Le carte scoperte le giochi solo alla fine, senza la mano come riserva. Quindi metti scoperte carte forti: carte alte come assi e re, oppure carte speciali come il 2, il 3 e il 10. Puoi giocare insieme carte dello stesso valore. Cosa fanno le carte speciali lo scopri più sotto in <a href=\"#special-cards\">carte speciali</a>.",
   "playH": "Come si gioca",
   "rankH": "Ordine delle carte",

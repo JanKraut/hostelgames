@@ -4,25 +4,45 @@
   "bnFree": "Můžeš to udělat i dobrovolně, i kdybys měl kartu, která sedí.",
   "varH": "Počet hráčů a varianty",
   "varLead": "Shithead je mimořádně flexibilní a přizpůsobí se jakékoli velikosti skupiny:",
-  "var1": "<strong>4 hráči:</strong> to je ideální počet hráčů pro nejlepší dynamiku, strategii a správnou dávku štěstí.",
-  "var2": "<strong>6 hráčů:</strong> hraje se jen se dvěma kartami lícem dolů/nahoru místo tří, aby balíček stačil.",
-  "var3": "<strong>7+ hráčů:</strong> čas na druhý balíček! Pravidla zůstávají stejná a pravidlo „four of a kind“ platí i napříč oběma balíčky.",
-  "faq1q": "Můžu zahrát víc karet najednou?",
-  "faq1a": "Ano! Pokud máš dvě, tři nebo dokonce čtyři karty stejné hodnoty (např. tři dámy), můžeš je všechny zahrát v jednom tahu. To se skvěle hodí k dokončení Four of a Kind Burn.",
-  "faq2q": "Co se stane, když si vezmu balíček?",
-  "faq2a": "Všechny karty jdou do tvé ruky a tvůj tah končí. Na řadě je další hráč, který smí zahrát jakoukoli kartu.",
-  "faq3q": "Můžu si vzít balíček, i když bych mohl hrát?",
-  "faq3a": "Ano, standardně ano! Může to být chytrý taktický tah – třeba když je balíček malý a obsahuje hodně užitečných karet (jako esa nebo speciální karty), může se vyplatit si ho vzít a být lépe připraven na konec hry.",
-  "faq4q": "Smím si vyměnit karty lícem nahoru?",
-  "faq4a": "Ano! Než hra začne, můžeš si libovolně vyměnit své tři karty lícem nahoru s kartami v ruce. Tvoje nejsilnější karty by měly ležet lícem nahoru na stole.",
-  "faq5q": "Smím se podívat na své karty lícem dolů?",
-  "faq5a": "Ne! Karty lícem dolů zůstávají neznámé, dokud je nezahraješ. Musíš je ukázat, i když si musíš vzít balíček. Díky tomu je hra napínavá a nepředvídatelná až do konce.",
-  "faq6q": "Když jeden hráč už nemá karty, hraje se dál?",
-  "faq6a": "Ano! Nejde o to vyhrát, ale neprohrát. Don’t be the shithead!",
-  "faq7q": "Jak dlouho trvá jedna hra?",
-  "faq7a": "Většina her trvá zhruba 10 až 15 minut. Noví hráči obvykle pochopí průběh hry už po jednom kole.",
-  "faq8q": "Pod jakými dalšími názvy hru znají?",
-  "faq8a": "Shithead má spoustu jmen. Nejčastěji se mu říká <strong>Palace</strong>, <strong>Karma</strong> nebo <strong>Shed</strong>, občas také <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> nebo <strong>Zweeds pesten</strong>. Základ hry je všude stejný, liší se jen domácí pravidla – víc v části <a href=\"#variants\">Varianty</a>.",
+  "variants": [
+    "<strong>4 hráči:</strong> to je ideální počet hráčů pro nejlepší dynamiku, strategii a správnou dávku štěstí.",
+    "<strong>6 hráčů:</strong> hraje se jen se dvěma kartami lícem dolů/nahoru místo tří, aby balíček stačil.",
+    "<strong>7+ hráčů:</strong> čas na druhý balíček! Pravidla zůstávají stejná a pravidlo „four of a kind“ platí i napříč oběma balíčky."
+  ],
+  "faq": [
+    {
+      "q": "Můžu zahrát víc karet najednou?",
+      "a": "Ano! Pokud máš dvě, tři nebo dokonce čtyři karty stejné hodnoty (např. tři dámy), můžeš je všechny zahrát v jednom tahu. To se skvěle hodí k dokončení Four of a Kind Burn."
+    },
+    {
+      "q": "Co se stane, když si vezmu balíček?",
+      "a": "Všechny karty jdou do tvé ruky a tvůj tah končí. Na řadě je další hráč, který smí zahrát jakoukoli kartu."
+    },
+    {
+      "q": "Můžu si vzít balíček, i když bych mohl hrát?",
+      "a": "Ano, standardně ano! Může to být chytrý taktický tah – třeba když je balíček malý a obsahuje hodně užitečných karet (jako esa nebo speciální karty), může se vyplatit si ho vzít a být lépe připraven na konec hry."
+    },
+    {
+      "q": "Smím si vyměnit karty lícem nahoru?",
+      "a": "Ano! Než hra začne, můžeš si libovolně vyměnit své tři karty lícem nahoru s kartami v ruce. Tvoje nejsilnější karty by měly ležet lícem nahoru na stole."
+    },
+    {
+      "q": "Smím se podívat na své karty lícem dolů?",
+      "a": "Ne! Karty lícem dolů zůstávají neznámé, dokud je nezahraješ. Musíš je ukázat, i když si musíš vzít balíček. Díky tomu je hra napínavá a nepředvídatelná až do konce."
+    },
+    {
+      "q": "Když jeden hráč už nemá karty, hraje se dál?",
+      "a": "Ano! Nejde o to vyhrát, ale neprohrát. Don’t be the shithead!"
+    },
+    {
+      "q": "Jak dlouho trvá jedna hra?",
+      "a": "Většina her trvá zhruba 10 až 15 minut. Noví hráči obvykle pochopí průběh hry už po jednom kole."
+    },
+    {
+      "q": "Pod jakými dalšími názvy hru znají?",
+      "a": "Shithead má spoustu jmen. Nejčastěji se mu říká <strong>Palace</strong>, <strong>Karma</strong> nebo <strong>Shed</strong>, občas také <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> nebo <strong>Zweeds pesten</strong>. Základ hry je všude stejný, liší se jen domácí pravidla – víc v části <a href=\"#variants\">Varianty</a>."
+    }
+  ],
   "nSwap": "Výměna",
   "nPlay": "Hra",
   "nSpecial": "Speciální karty",
@@ -40,12 +60,20 @@
   "swAlt": "Čtyřka lícem nahoru na stole se vymění za eso z ruky.",
   "swHand": "<b>ruka</b>vidíš je jen ty",
   "swUp": "<b>lícem nahoru</b>na stole",
-  "swapS1h": "Prohlédni si karty",
-  "swapS1p": "Prohlédni si svoje 3 karty v ruce a 3 karty lícem nahoru. Karty lícem dolů zůstanou zakryté.",
-  "swapS2h": "Vyměň",
-  "swapS2p": "Vyměň mezi rukou a kartami lícem nahoru tolik karet, kolik chceš.",
-  "swapS3h": "Připrav se",
-  "swapS3p": "Na konci máš před sebou zase 3 karty lícem nahoru a 3 v ruce. Až budou všichni hotoví, hra začíná.",
+  "swapS": [
+    {
+      "h": "Prohlédni si karty",
+      "p": "Prohlédni si svoje 3 karty v ruce a 3 karty lícem nahoru. Karty lícem dolů zůstanou zakryté."
+    },
+    {
+      "h": "Vyměň",
+      "p": "Vyměň mezi rukou a kartami lícem nahoru tolik karet, kolik chceš."
+    },
+    {
+      "h": "Připrav se",
+      "p": "Na konci máš před sebou zase 3 karty lícem nahoru a 3 v ruce. Až budou všichni hotoví, hra začíná."
+    }
+  ],
   "swWhy": "Karty lícem nahoru hraješ až úplně na konci, bez ruky jako zálohy. Proto si nahoru dej silné karty: vysoké karty jako esa a krále, nebo speciální karty jako dvojku, trojku a desítku. Karty stejné hodnoty můžeš zahrát najednou. Co speciální karty umí, se dozvíš níže v části <a href=\"#special-cards\">speciální karty</a>.",
   "playH": "Jak se hraje",
   "rankH": "Pořadí karet",

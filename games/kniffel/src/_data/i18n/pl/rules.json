@@ -14,12 +14,20 @@
   "setupCtaBtn": "Otwórz arkusz online",
   "turnH": "Twój ruch",
   "turnLead": "W swojej turze rzucasz maksymalnie trzy razy. Potem musisz wpisać wynik w jedno pole.",
-  "playS1h": "Rzuć wszystkimi pięcioma kostkami",
-  "playS1p": "W pierwszym rzucie zawsze rzucasz wszystkimi pięcioma kostkami.",
-  "playS2h": "Odłóż kostki, rzuć ponownie",
-  "playS2p": "Odłóż na bok kostki, które chcesz zatrzymać, i rzuć resztą jeszcze raz. Możesz to zrobić dwa razy. Odłożone kostki możesz w kolejnym rzucie z powrotem wrzucić do kubka.",
-  "playS3h": "Wpisz wynik",
-  "playS3p": "Najpóźniej po trzecim rzucie wybierz <strong>jedno wolne pole</strong> i wpisz punkty. Możesz też skończyć wcześniej.",
+  "playS": [
+    {
+      "h": "Rzuć wszystkimi pięcioma kostkami",
+      "p": "W pierwszym rzucie zawsze rzucasz wszystkimi pięcioma kostkami."
+    },
+    {
+      "h": "Odłóż kostki, rzuć ponownie",
+      "p": "Odłóż na bok kostki, które chcesz zatrzymać, i rzuć resztą jeszcze raz. Możesz to zrobić dwa razy. Odłożone kostki możesz w kolejnym rzucie z powrotem wrzucić do kubka."
+    },
+    {
+      "h": "Wpisz wynik",
+      "p": "Najpóźniej po trzecim rzucie wybierz <strong>jedno wolne pole</strong> i wpisz punkty. Możesz też skończyć wcześniej."
+    }
+  ],
   "exH": "Przykład",
   "exAlt": "Trzy rzuty: najpierw odłożone zostają trzy piątki, potem 3 i 6 są rzucane ponownie, na końcu wypadają cztery piątki i 2.",
   "exR1": "1. rzut",
@@ -68,27 +76,47 @@
   "endH": "Kto wygrywa?",
   "endP": "Po 13 rundach każdy ma wypełnione wszystkie pola. Wygrywa osoba z najwyższą sumą końcową. Remis? Podzielcie się wygraną – albo zróbcie szybką dogrywkę: po jednym rzucie, najwyższa suma wygrywa.",
   "varLead": "Przy każdym stole w Kniffela gra się nieco inaczej. Ustalcie przed pierwszym rzutem, które z tych zasad obowiązują:",
-  "var1": "<strong>Dodatkowe Kniffele:</strong> Jeśli wyrzucisz kolejnego Kniffela, gdy w polu Kniffel masz już 50, za każdym razem dostajesz 50 punktów bonusu.",
-  "var2": "<strong>Zasada jokera:</strong> Kolejny Kniffel może posłużyć jako joker w polach Full, Mały lub Duży strit i daje tam pełną pulę – ale tylko wtedy, gdy pasujące pole w górnej części jest już zajęte.",
-  "var3": "<strong>Z góry na dół:</strong> Pola wypełnia się ściśle po kolei, od Jedynek aż do Szansy. Dużo więcej szczęścia, dużo mniej planowania.",
-  "var4": "<strong>W ciemno:</strong> Przed pierwszym rzutem ogłaszasz, o jakie pole grasz. Nie wyszło? Wpisujesz tam 0.",
-  "var5": "<strong>Potrójny Kniffel:</strong> Każdy ma trzy kolumny; druga liczy się podwójnie, trzecia potrójnie. 39 rund – na długie wieczory.",
-  "var6": "<strong>Oszczędzanie rzutów:</strong> Niewykorzystane rzuty możesz zachować na późniejszą turę (maksymalnie 3 łącznie).",
-  "var7": "<strong>Zasady Yatzy:</strong> Skandynawska odmiana ma dodatkowo Parę i Dwie pary, Mały strit to tylko 1‑2‑3‑4‑5 (15 punktów), Duży tylko 2‑3‑4‑5‑6 (20), a górny bonus wynosi 50.",
-  "faq1q": "Czy muszę rzucać trzy razy?",
-  "faq1a": "Nie. Możesz skończyć już po pierwszym albo drugim rzucie i od razu wpisać wynik.",
-  "faq2q": "Czy mogę podnieść wcześniej odłożone kostki?",
-  "faq2a": "Tak. Przed każdym rzutem na nowo decydujesz, które kostki zostają na stole, a które wracają do kubka.",
-  "faq3q": "Czy Duży strit liczy się też jako Mały strit?",
-  "faq3a": "Tak. 1‑2‑3‑4‑5 zawiera cztery kolejne liczby, więc możesz go wpisać jako Mały strit za 30 – przydatne, gdy Duży strit jest już zajęty.",
-  "faq4q": "Czy Kniffel liczy się też jako Full?",
-  "faq4a": "Według podstawowych zasad nie: Full wymaga dwóch różnych liczb. Z zasadą jokera (zobacz <a href=\"#variants\">Warianty</a>) dodatkowy Kniffel może liczyć się jako Full.",
-  "faq5q": "Czy mogę wpisać wynik w pole, do którego rzut nie pasuje?",
-  "faq5a": "Tylko jako 0. To tzw. skreślenie pola i nie możesz go już użyć w tej partii.",
-  "faq6q": "Jaki jest najwyższy możliwy wynik?",
-  "faq6a": "Bez dodatkowych Kniffeli to 375 punktów: 105 w górnej części (po pięć kostek każdego numeru), 35 bonusu i 235 w dolnej części.",
-  "faq7q": "Czy Kniffel to to samo co Yahtzee?",
-  "faq7a": "Prawie. Yahtzee to nazwa amerykańska, Yatzy skandynawska; pola są w zasadzie takie same, ale bonusy i strity nieco się różnią (zobacz <a href=\"#variants\">Warianty</a>). Kniffel i Yahtzee to także znaki towarowe komercyjnych gier w kości; ta strona wyjaśnia grę pięcioma zwykłymi kostkami.",
-  "faq8q": "Jak grać lepiej w Kniffela?",
-  "faq8a": "Celuj wcześnie w bonus za 63 punkty: trzy piątki albo szóstki na górze są dużo warte. Trzymaj Szansę jak najdłużej na awaryjną sytuację i raczej skreślaj Jedynki niż drogie pole. Więcej znajdziesz w <a href=\"strategy/\">poradniku strategicznym</a>."
+  "variants": [
+    "<strong>Dodatkowe Kniffele:</strong> Jeśli wyrzucisz kolejnego Kniffela, gdy w polu Kniffel masz już 50, za każdym razem dostajesz 50 punktów bonusu.",
+    "<strong>Zasada jokera:</strong> Kolejny Kniffel może posłużyć jako joker w polach Full, Mały lub Duży strit i daje tam pełną pulę – ale tylko wtedy, gdy pasujące pole w górnej części jest już zajęte.",
+    "<strong>Z góry na dół:</strong> Pola wypełnia się ściśle po kolei, od Jedynek aż do Szansy. Dużo więcej szczęścia, dużo mniej planowania.",
+    "<strong>W ciemno:</strong> Przed pierwszym rzutem ogłaszasz, o jakie pole grasz. Nie wyszło? Wpisujesz tam 0.",
+    "<strong>Potrójny Kniffel:</strong> Każdy ma trzy kolumny; druga liczy się podwójnie, trzecia potrójnie. 39 rund – na długie wieczory.",
+    "<strong>Oszczędzanie rzutów:</strong> Niewykorzystane rzuty możesz zachować na późniejszą turę (maksymalnie 3 łącznie).",
+    "<strong>Zasady Yatzy:</strong> Skandynawska odmiana ma dodatkowo Parę i Dwie pary, Mały strit to tylko 1‑2‑3‑4‑5 (15 punktów), Duży tylko 2‑3‑4‑5‑6 (20), a górny bonus wynosi 50."
+  ],
+  "faq": [
+    {
+      "q": "Czy muszę rzucać trzy razy?",
+      "a": "Nie. Możesz skończyć już po pierwszym albo drugim rzucie i od razu wpisać wynik."
+    },
+    {
+      "q": "Czy mogę podnieść wcześniej odłożone kostki?",
+      "a": "Tak. Przed każdym rzutem na nowo decydujesz, które kostki zostają na stole, a które wracają do kubka."
+    },
+    {
+      "q": "Czy Duży strit liczy się też jako Mały strit?",
+      "a": "Tak. 1‑2‑3‑4‑5 zawiera cztery kolejne liczby, więc możesz go wpisać jako Mały strit za 30 – przydatne, gdy Duży strit jest już zajęty."
+    },
+    {
+      "q": "Czy Kniffel liczy się też jako Full?",
+      "a": "Według podstawowych zasad nie: Full wymaga dwóch różnych liczb. Z zasadą jokera (zobacz <a href=\"#variants\">Warianty</a>) dodatkowy Kniffel może liczyć się jako Full."
+    },
+    {
+      "q": "Czy mogę wpisać wynik w pole, do którego rzut nie pasuje?",
+      "a": "Tylko jako 0. To tzw. skreślenie pola i nie możesz go już użyć w tej partii."
+    },
+    {
+      "q": "Jaki jest najwyższy możliwy wynik?",
+      "a": "Bez dodatkowych Kniffeli to 375 punktów: 105 w górnej części (po pięć kostek każdego numeru), 35 bonusu i 235 w dolnej części."
+    },
+    {
+      "q": "Czy Kniffel to to samo co Yahtzee?",
+      "a": "Prawie. Yahtzee to nazwa amerykańska, Yatzy skandynawska; pola są w zasadzie takie same, ale bonusy i strity nieco się różnią (zobacz <a href=\"#variants\">Warianty</a>). Kniffel i Yahtzee to także znaki towarowe komercyjnych gier w kości; ta strona wyjaśnia grę pięcioma zwykłymi kostkami."
+    },
+    {
+      "q": "Jak grać lepiej w Kniffela?",
+      "a": "Celuj wcześnie w bonus za 63 punkty: trzy piątki albo szóstki na górze są dużo warte. Trzymaj Szansę jak najdłużej na awaryjną sytuację i raczej skreślaj Jedynki niż drogie pole. Więcej znajdziesz w <a href=\"strategy/\">poradniku strategicznym</a>."
+    }
+  ]
 }

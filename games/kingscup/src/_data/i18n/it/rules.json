@@ -13,12 +13,20 @@
   "setupP": "Mescolate le carte e disponetele coperte in un <strong>anello chiuso</strong> attorno al bicchiere, in modo che ogni carta tocchi le vicine. Inizia il più giovane, poi si prosegue in senso orario.",
   "turnH": "Il tuo turno",
   "turnLead": "Nel tuo turno peschi una carta dall’anello e fai quello che dice.",
-  "playS1h": "Pesca una carta",
-  "playS1p": "Prendi una carta qualsiasi dall’anello – con cura, senza aprire un varco.",
-  "playS2h": "Mostrala",
-  "playS2p": "Girala scoperta così che tutti possano vederla.",
-  "playS3h": "Segui la regola",
-  "playS3p": "Ogni valore ha la sua regola (vedi <a href=\"#cards\">Le carte</a>). Poi tocca al giocatore successivo.",
+  "playS": [
+    {
+      "h": "Pesca una carta",
+      "p": "Prendi una carta qualsiasi dall’anello – con cura, senza aprire un varco."
+    },
+    {
+      "h": "Mostrala",
+      "p": "Girala scoperta così che tutti possano vederla."
+    },
+    {
+      "h": "Segui la regola",
+      "p": "Ogni valore ha la sua regola (vedi <a href=\"#cards\">Le carte</a>). Poi tocca al giocatore successivo."
+    }
+  ],
   "breakH": "Non rompere l’anello",
   "breakP": "Se pescando apri un varco nell’anello, bevi un sorso di penalità. In molti gruppi chi rompe l’anello deve bere subito il King’s Cup – mettetelo in chiaro prima.",
   "cardsH": "Le carte dall’asso al re",
@@ -71,27 +79,47 @@
   "safe4": "<strong>Niente di disgustoso nel bicchiere.</strong> Versate solo bevande che stiano bene insieme e non aggiungete mai nulla all’insaputa degli altri.",
   "safe5": "<strong>Tenete dell’acqua sul tavolo</strong>, fate delle pause e non guidate mai dopo aver giocato. Se qualcuno ne ha abbastanza, smette – senza discussioni.",
   "varLead": "A ogni tavolo King’s Cup si gioca in modo diverso. Chiarite prima della prima carta quali di queste regole usate:",
-  "var1": "<strong>5 e 6 per tutti:</strong> il 5 diventa <em>Maestro del pollice</em> (appoggia il pollice sul tavolo in qualsiasi momento, l’ultimo a copiarti beve un sorso), il 6 diventa <em>Non ho mai</em>.",
-  "var2": "<strong>4 = Brindisi:</strong> invece di toccare terra, tutti alzano il bicchiere e bevono insieme.",
-  "var3": "<strong>7 = Sette-undici-doppi:</strong> contate a giro nel cerchio; a ogni numero che contiene 7 o 11 e ai numeri doppi come 22 si batte le mani invece di dirlo. Chi sbaglia beve un sorso.",
-  "var4": "<strong>8 = Occhi di serpente:</strong> diventi il serpente fino al prossimo 8: chiunque ti guardi negli occhi beve un sorso.",
-  "var5": "<strong>Fante = Non ho mai:</strong> tutti tengono su tre dita; chi ha già fatto quello che nomini ne abbassa uno e beve un sorso.",
-  "var6": "<strong>Anello rotto, bicchiere bevuto:</strong> chi apre un varco deve bere subito il King’s Cup, anche prima del quarto re.",
-  "var7": "<strong>Senza alcol:</strong> invece dei sorsi si raccolgono punti o si fanno piccole penitenze; il quarto re deve cantare una canzone o raccontare un aneddoto imbarazzante.",
-  "faq1q": "King’s Cup è uguale a Ring of Fire e Circle of Death?",
-  "faq1a": "Sì. È lo stesso gioco con nomi diversi – a seconda del paese e del gruppo anche semplicemente “Kings”. Cambiano solo le regole delle singole carte.",
-  "faq2q": "Quanti giocatori servono?",
-  "faq2a": "Almeno tre, e diventa davvero divertente da cinque in su. Con più di dodici ci vuole molto prima che torni il tuo turno – allora meglio fare due anelli.",
-  "faq3q": "Quanto dura una partita?",
-  "faq3a": "Di solito dai 30 ai 60 minuti, a seconda del numero di giocatori e di quanto velocemente escono i re.",
-  "faq4q": "Devo bere tutto il bicchiere d’un fiato?",
-  "faq4a": "No. Fai tutti i sorsi che ti servono – e se non vuoi finirlo, non sei obbligato. Vedi <a href=\"#safe\">Gioca responsabilmente</a>.",
-  "faq5q": "Come funziona esattamente la Cascata?",
-  "faq5a": "Chi pesca l’asso inizia a bere, poi tutti gli altri si uniscono a giro nel cerchio. Puoi smettere solo quando ha smesso la persona prima di te. Quindi l’ultimo del cerchio beve più a lungo – fate piccoli sorsi.",
-  "faq6q": "Cosa succede se la regola del fante contraddice un’altra regola?",
-  "faq6a": "Vince la regola più recente. Se il tavolo non è d’accordo, decide un voto.",
-  "faq7q": "Si può giocare a King’s Cup senza alcol?",
-  "faq7a": "Assolutamente sì. Con bibite, acqua o birra analcolica il gioco funziona esattamente uguale – oppure usate piccole penitenze al posto dei sorsi (vedi <a href=\"#variants\">Varianti</a>).",
-  "faq8q": "Il seme della carta conta qualcosa?",
-  "faq8a": "No, conta solo il valore. Alcuni gruppi distinguono tra carte rosse e nere, per es. 2 rosso = assegna un sorso, 2 nero = bevi tu un sorso."
+  "variants": [
+    "<strong>5 e 6 per tutti:</strong> il 5 diventa <em>Maestro del pollice</em> (appoggia il pollice sul tavolo in qualsiasi momento, l’ultimo a copiarti beve un sorso), il 6 diventa <em>Non ho mai</em>.",
+    "<strong>4 = Brindisi:</strong> invece di toccare terra, tutti alzano il bicchiere e bevono insieme.",
+    "<strong>7 = Sette-undici-doppi:</strong> contate a giro nel cerchio; a ogni numero che contiene 7 o 11 e ai numeri doppi come 22 si batte le mani invece di dirlo. Chi sbaglia beve un sorso.",
+    "<strong>8 = Occhi di serpente:</strong> diventi il serpente fino al prossimo 8: chiunque ti guardi negli occhi beve un sorso.",
+    "<strong>Fante = Non ho mai:</strong> tutti tengono su tre dita; chi ha già fatto quello che nomini ne abbassa uno e beve un sorso.",
+    "<strong>Anello rotto, bicchiere bevuto:</strong> chi apre un varco deve bere subito il King’s Cup, anche prima del quarto re.",
+    "<strong>Senza alcol:</strong> invece dei sorsi si raccolgono punti o si fanno piccole penitenze; il quarto re deve cantare una canzone o raccontare un aneddoto imbarazzante."
+  ],
+  "faq": [
+    {
+      "q": "King’s Cup è uguale a Ring of Fire e Circle of Death?",
+      "a": "Sì. È lo stesso gioco con nomi diversi – a seconda del paese e del gruppo anche semplicemente “Kings”. Cambiano solo le regole delle singole carte."
+    },
+    {
+      "q": "Quanti giocatori servono?",
+      "a": "Almeno tre, e diventa davvero divertente da cinque in su. Con più di dodici ci vuole molto prima che torni il tuo turno – allora meglio fare due anelli."
+    },
+    {
+      "q": "Quanto dura una partita?",
+      "a": "Di solito dai 30 ai 60 minuti, a seconda del numero di giocatori e di quanto velocemente escono i re."
+    },
+    {
+      "q": "Devo bere tutto il bicchiere d’un fiato?",
+      "a": "No. Fai tutti i sorsi che ti servono – e se non vuoi finirlo, non sei obbligato. Vedi <a href=\"#safe\">Gioca responsabilmente</a>."
+    },
+    {
+      "q": "Come funziona esattamente la Cascata?",
+      "a": "Chi pesca l’asso inizia a bere, poi tutti gli altri si uniscono a giro nel cerchio. Puoi smettere solo quando ha smesso la persona prima di te. Quindi l’ultimo del cerchio beve più a lungo – fate piccoli sorsi."
+    },
+    {
+      "q": "Cosa succede se la regola del fante contraddice un’altra regola?",
+      "a": "Vince la regola più recente. Se il tavolo non è d’accordo, decide un voto."
+    },
+    {
+      "q": "Si può giocare a King’s Cup senza alcol?",
+      "a": "Assolutamente sì. Con bibite, acqua o birra analcolica il gioco funziona esattamente uguale – oppure usate piccole penitenze al posto dei sorsi (vedi <a href=\"#variants\">Varianti</a>)."
+    },
+    {
+      "q": "Il seme della carta conta qualcosa?",
+      "a": "No, conta solo il valore. Alcuni gruppi distinguono tra carte rosse e nere, per es. 2 rosso = assegna un sorso, 2 nero = bevi tu un sorso."
+    }
+  ]
 }

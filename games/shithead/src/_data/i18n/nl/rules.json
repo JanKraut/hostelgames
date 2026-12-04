@@ -4,25 +4,45 @@
   "bnFree": "Dat mag je ook vrijwillig doen, ook als je een passende kaart zou hebben.",
   "varH": "Aantal spelers en varianten",
   "varLead": "Shithead is extreem flexibel en past zich aan elke groepsgrootte aan:",
-  "var1": "<strong>4 spelers:</strong> dit is het ideale aantal voor de beste dynamiek, strategie en de juiste dosis geluk.",
-  "var2": "<strong>6 spelers:</strong> hier speel je met maar twee dichte/open kaarten in plaats van drie, zodat het kaartspel genoeg is.",
-  "var3": "<strong>7+ spelers:</strong> tijd voor een tweede kaartspel! De regels blijven hetzelfde, en ook de “four of a kind”-regel geldt over beide kaartspellen heen.",
-  "faq1q": "Mag ik meerdere kaarten tegelijk spelen?",
-  "faq1a": "Ja! Als je twee, drie of zelfs vier gelijke kaarten hebt (bijv. drie vrouwen), mag je ze allemaal in één beurt spelen. Ideaal om een Four of a Kind Burn compleet te maken.",
-  "faq2q": "Wat gebeurt er als ik de stapel pak?",
-  "faq2a": "Alle kaarten gaan naar je hand en je beurt is voorbij. De volgende speler is aan de beurt en mag elke kaart spelen.",
-  "faq3q": "Mag ik de stapel pakken, ook als ik zou kunnen spelen?",
-  "faq3a": "Ja, standaard wel! Het kan een slimme tactische zet zijn – als de stapel bijvoorbeeld klein is en veel nuttige kaarten bevat (zoals azen of speciale kaarten), kan het de moeite waard zijn om hem te pakken, zodat je beter voorbereid bent op het eindspel.",
-  "faq4q": "Mag ik mijn open kaarten ruilen?",
-  "faq4a": "Ja! Voordat het spel begint, mag je je drie open kaarten naar believen ruilen met je handkaarten. Je sterkste kaarten horen open op tafel te liggen.",
-  "faq5q": "Mag ik mijn dichte kaarten bekijken?",
-  "faq5a": "Nee! Dichte kaarten blijven onbekend tot je ze speelt. Je moet ze laten zien, ook als je de stapel moet pakken. Dat zorgt voor spanning en onvoorspelbaarheid tot het einde van het spel.",
-  "faq6q": "Als een speler geen kaarten meer heeft, wordt er dan doorgespeeld?",
-  "faq6a": "Ja! Het gaat niet om winnen, maar om niet verliezen. Don’t be the shithead!",
-  "faq7q": "Hoe lang duurt een potje?",
-  "faq7a": "De meeste potjes duren zo’n 10 tot 15 minuten. Nieuwe spelers snappen het spelverloop meestal al na één ronde.",
-  "faq8q": "Onder welke andere namen is het spel bekend?",
-  "faq8a": "Shithead heeft veel namen. De bekendste zijn <strong>Palace</strong>, <strong>Karma</strong> en <strong>Shed</strong>, maar je hoort ook <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> of <strong>Zweeds pesten</strong>. Het basisidee is overal hetzelfde, alleen de huisregels verschillen – zie <a href=\"#variants\">Varianten</a>.",
+  "variants": [
+    "<strong>4 spelers:</strong> dit is het ideale aantal voor de beste dynamiek, strategie en de juiste dosis geluk.",
+    "<strong>6 spelers:</strong> hier speel je met maar twee dichte/open kaarten in plaats van drie, zodat het kaartspel genoeg is.",
+    "<strong>7+ spelers:</strong> tijd voor een tweede kaartspel! De regels blijven hetzelfde, en ook de “four of a kind”-regel geldt over beide kaartspellen heen."
+  ],
+  "faq": [
+    {
+      "q": "Mag ik meerdere kaarten tegelijk spelen?",
+      "a": "Ja! Als je twee, drie of zelfs vier gelijke kaarten hebt (bijv. drie vrouwen), mag je ze allemaal in één beurt spelen. Ideaal om een Four of a Kind Burn compleet te maken."
+    },
+    {
+      "q": "Wat gebeurt er als ik de stapel pak?",
+      "a": "Alle kaarten gaan naar je hand en je beurt is voorbij. De volgende speler is aan de beurt en mag elke kaart spelen."
+    },
+    {
+      "q": "Mag ik de stapel pakken, ook als ik zou kunnen spelen?",
+      "a": "Ja, standaard wel! Het kan een slimme tactische zet zijn – als de stapel bijvoorbeeld klein is en veel nuttige kaarten bevat (zoals azen of speciale kaarten), kan het de moeite waard zijn om hem te pakken, zodat je beter voorbereid bent op het eindspel."
+    },
+    {
+      "q": "Mag ik mijn open kaarten ruilen?",
+      "a": "Ja! Voordat het spel begint, mag je je drie open kaarten naar believen ruilen met je handkaarten. Je sterkste kaarten horen open op tafel te liggen."
+    },
+    {
+      "q": "Mag ik mijn dichte kaarten bekijken?",
+      "a": "Nee! Dichte kaarten blijven onbekend tot je ze speelt. Je moet ze laten zien, ook als je de stapel moet pakken. Dat zorgt voor spanning en onvoorspelbaarheid tot het einde van het spel."
+    },
+    {
+      "q": "Als een speler geen kaarten meer heeft, wordt er dan doorgespeeld?",
+      "a": "Ja! Het gaat niet om winnen, maar om niet verliezen. Don’t be the shithead!"
+    },
+    {
+      "q": "Hoe lang duurt een potje?",
+      "a": "De meeste potjes duren zo’n 10 tot 15 minuten. Nieuwe spelers snappen het spelverloop meestal al na één ronde."
+    },
+    {
+      "q": "Onder welke andere namen is het spel bekend?",
+      "a": "Shithead heeft veel namen. De bekendste zijn <strong>Palace</strong>, <strong>Karma</strong> en <strong>Shed</strong>, maar je hoort ook <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> of <strong>Zweeds pesten</strong>. Het basisidee is overal hetzelfde, alleen de huisregels verschillen – zie <a href=\"#variants\">Varianten</a>."
+    }
+  ],
   "nSwap": "Ruilen",
   "nPlay": "Spelen",
   "nSpecial": "Speciale kaarten",
@@ -40,12 +60,20 @@
   "swAlt": "De open 4 op tafel wordt geruild met de aas uit de hand.",
   "swHand": "<b>hand</b>alleen jij ziet ze",
   "swUp": "<b>open</b>op tafel",
-  "swapS1h": "Bekijk je kaarten",
-  "swapS1p": "Bekijk je 3 handkaarten en je 3 open kaarten. De dichte kaarten blijven dicht.",
-  "swapS2h": "Ruilen",
-  "swapS2p": "Ruil zoveel kaarten als je wilt tussen je hand en je open kaarten.",
-  "swapS3h": "Klaar maken",
-  "swapS3p": "Aan het eind liggen er weer 3 open kaarten voor je en heb je er 3 in je hand. Als iedereen klaar is, begint het spel.",
+  "swapS": [
+    {
+      "h": "Bekijk je kaarten",
+      "p": "Bekijk je 3 handkaarten en je 3 open kaarten. De dichte kaarten blijven dicht."
+    },
+    {
+      "h": "Ruilen",
+      "p": "Ruil zoveel kaarten als je wilt tussen je hand en je open kaarten."
+    },
+    {
+      "h": "Klaar maken",
+      "p": "Aan het eind liggen er weer 3 open kaarten voor je en heb je er 3 in je hand. Als iedereen klaar is, begint het spel."
+    }
+  ],
   "swWhy": "Je open kaarten speel je pas helemaal aan het eind, zonder hand als achtervang. Leg daarom sterke kaarten open: hoge kaarten zoals azen en heren, of speciale kaarten zoals de 2, de 3 en de 10. Gelijke kaarten mag je samen spelen. Wat de speciale kaarten doen, lees je verderop bij <a href=\"#special-cards\">speciale kaarten</a>.",
   "playH": "Zo speel je",
   "rankH": "Volgorde van de kaarten",

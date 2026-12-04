@@ -12,12 +12,20 @@
   "setupAlt": "Vier Karten liegen verdeckt im Quadrat. Die zwei Karten, die dem Spieler am nächsten liegen, schaut er einmal an.",
   "setupFar": "<b>2 hinten</b>vorerst unbekannt",
   "setupNear": "<b>2 vorne</b>einmal anschauen",
-  "setupS1h": "Vier Karten austeilen",
-  "setupS1p": "Jeder bekommt 4 Karten verdeckt und legt sie als Quadrat (2 × 2) vor sich hin. Noch nicht anschauen.",
-  "setupS2h": "Zwei anschauen",
-  "setupS2p": "Schau dir die zwei Karten an, die dir am nächsten liegen, merk sie dir und leg sie genau an ihren Platz zurück. Danach bleiben deine Karten verdeckt.",
-  "setupS3h": "Stapel bereitlegen",
-  "setupS3p": "Der Rest kommt verdeckt als Nachziehstapel in die Mitte. Dreh die oberste Karte um – sie startet den Ablagestapel.",
+  "setupS": [
+    {
+      "h": "Vier Karten austeilen",
+      "p": "Jeder bekommt 4 Karten verdeckt und legt sie als Quadrat (2 × 2) vor sich hin. Noch nicht anschauen."
+    },
+    {
+      "h": "Zwei anschauen",
+      "p": "Schau dir die zwei Karten an, die dir am nächsten liegen, merk sie dir und leg sie genau an ihren Platz zurück. Danach bleiben deine Karten verdeckt."
+    },
+    {
+      "h": "Stapel bereitlegen",
+      "p": "Der Rest kommt verdeckt als Nachziehstapel in die Mitte. Dreh die oberste Karte um – sie startet den Ablagestapel."
+    }
+  ],
   "valuesH": "Kartenwerte",
   "valuesLead": "Am Ende zählt jede Karte Punkte. Wenig ist gut. Die Farbe ist egal – außer bei den Königen.",
   "valuesJoker": "Joker",
@@ -61,12 +69,20 @@
   "stackingP": "Es zählt nur der Wert: Jede 6 passt auf jede 6. Nur wer zuerst abwirft, bekommt den Vorteil; immer nur eine Karte auf einmal, und Karten dürfen grundsätzlich nur mit einer Hand angefasst werden. Abgeworfene Karten lösen nie eine Fähigkeit aus. Sobald der Nächste zieht, ist die Gelegenheit vorbei.",
   "cambioH": "„Cambio“ ansagen",
   "cambioLead": "Glaubst du, dass du die niedrigste Summe hast? Dann sag es an – aber nur zu Beginn deines Zugs, statt zu ziehen.",
-  "cambioS1h": "„Cambio!“ rufen",
-  "cambioS1p": "Du ziehst nicht. Ab jetzt sind deine Karten gesperrt: Niemand darf sie tauschen, anschauen oder abwerfen.",
-  "cambioS2h": "Jeder noch ein Zug",
-  "cambioS2p": "Alle anderen haben in der normalen Reihenfolge noch genau einen Zug. Abwerfen geht weiterhin.",
-  "cambioS3h": "Aufdecken",
-  "cambioS3p": "Alle drehen ihre Karten um und zählen die Punkte. Die niedrigste Summe gewinnt die Runde.",
+  "cambioS": [
+    {
+      "h": "„Cambio!“ rufen",
+      "p": "Du ziehst nicht. Ab jetzt sind deine Karten gesperrt: Niemand darf sie tauschen, anschauen oder abwerfen."
+    },
+    {
+      "h": "Jeder noch ein Zug",
+      "p": "Alle anderen haben in der normalen Reihenfolge noch genau einen Zug. Abwerfen geht weiterhin."
+    },
+    {
+      "h": "Aufdecken",
+      "p": "Alle drehen ihre Karten um und zählen die Punkte. Die niedrigste Summe gewinnt die Runde."
+    }
+  ],
   "cambioTieH": "Gleichstand",
   "cambioTieP": "Liegt der Ansager gleichauf mit jemandem, gewinnt der andere – Ansagen ist ein Risiko. Steht es dann immer noch gleich, gewinnt, wer weniger Karten hat.",
   "cambioEmptyH": "Nachziehstapel leer?",
@@ -77,28 +93,48 @@
   "scoringPoints": "Punkte",
   "scoringP": "Spielt so viele Runden, wie ihr wollt, oder bis jemand über 100 Punkte kommt. Dann gewinnt, wer insgesamt die wenigsten Punkte hat. Für ein kurzes Spiel reicht eine einzige Runde.",
   "varLead": "Cambio wird mündlich weitergegeben, deshalb spielt es jeder Tisch ein bisschen anders. Sprecht diese Punkte vor dem Start ab:",
-  "var1": "<strong>Vom Ablagestapel nehmen:</strong> Manche Gruppen erlauben, statt zu ziehen die oberste offene Karte zu nehmen. Die musst du dann in dein Quadrat tauschen, und sie hat nie eine Fähigkeit.",
-  "var2": "<strong>Andere Fähigkeiten:</strong> Manchmal tauscht nur der Bube blind und die Dame darf vorher anschauen, oder jeder König ist „anschauen und tauschen“. Manche spielen Bube und Dame ganz ohne Fähigkeit.",
-  "var3": "<strong>Roter König:</strong> In manchen Gruppen zählt er −2, in anderen nur 1 Punkt wie ein Ass. Manche spielen ohne Joker.",
-  "var4": "<strong>Strafe für falsches Ansagen:</strong> Hat der Ansager nicht die niedrigste Summe, bekommt er Strafpunkte, oft +10 oder +25. Dafür bekommt der Rundensieger manchmal 0 Punkte.",
-  "var5": "<strong>Abwerfen:</strong> Manche Tische erlauben nur das Abwerfen eigener Karten oder lassen es ganz weg. Dann wird das Spiel ruhiger und dreht sich mehr ums Merken.",
-  "var6": "<strong>Sechs Karten:</strong> Zu zweit oder für eine längere Runde gibt es 6 Karten in zwei Reihen à drei, und du schaust dir drei davon an.",
+  "variants": [
+    "<strong>Vom Ablagestapel nehmen:</strong> Manche Gruppen erlauben, statt zu ziehen die oberste offene Karte zu nehmen. Die musst du dann in dein Quadrat tauschen, und sie hat nie eine Fähigkeit.",
+    "<strong>Andere Fähigkeiten:</strong> Manchmal tauscht nur der Bube blind und die Dame darf vorher anschauen, oder jeder König ist „anschauen und tauschen“. Manche spielen Bube und Dame ganz ohne Fähigkeit.",
+    "<strong>Roter König:</strong> In manchen Gruppen zählt er −2, in anderen nur 1 Punkt wie ein Ass. Manche spielen ohne Joker.",
+    "<strong>Strafe für falsches Ansagen:</strong> Hat der Ansager nicht die niedrigste Summe, bekommt er Strafpunkte, oft +10 oder +25. Dafür bekommt der Rundensieger manchmal 0 Punkte.",
+    "<strong>Abwerfen:</strong> Manche Tische erlauben nur das Abwerfen eigener Karten oder lassen es ganz weg. Dann wird das Spiel ruhiger und dreht sich mehr ums Merken.",
+    "<strong>Sechs Karten:</strong> Zu zweit oder für eine längere Runde gibt es 6 Karten in zwei Reihen à drei, und du schaust dir drei davon an."
+  ],
   "faqH": "Häufige Fragen",
-  "faq1q": "Darf ich meine Karten später nochmal anschauen?",
-  "faq1a": "Nur mit einer Fähigkeit: Eine 7 oder 8, die du ziehst und abwirfst, erlaubt dir einen Blick auf eine eigene Karte. Sonst musst du dich erinnern.",
-  "faq2q": "Zählt die Fähigkeit, wenn ich die Karte austausche?",
-  "faq2a": "Nein. Nur eine Karte, die direkt vom Nachziehstapel auf den Ablagestapel kommt, hat eine Fähigkeit. Eine 7, die du aus deinem Quadrat tauschst, bewirkt nichts.",
-  "faq3q": "Darf ich abwerfen, wenn ich nicht dran bin?",
-  "faq3a": "Ja, jederzeit, solange die passende Karte oben auf dem Ablagestapel liegt. Du darfst eigene und fremde Karten abwerfen.",
-  "faq4q": "Was, wenn zwei gleichzeitig abwerfen?",
-  "faq4a": "Es zählt nur der Schnellere. Der Langsamere nimmt seine Karte zurück. Strenge Runden geben ihm zusätzlich eine Strafkarte.",
-  "faq5q": "Darf ich meine Karten umlegen?",
-  "faq5a": "Nein. Jede Karte behält ihren Platz, sonst verliert jeder den Überblick. Wer seine Karten verschiebt, zieht eine Strafkarte.",
-  "faq6q": "Was passiert, wenn ich keine Karten mehr habe?",
-  "faq6a": "Du bleibst mit 0 Punkten in der Runde und darfst weiter fremde Karten abwerfen – du hast nur nichts, was du dafür hergeben kannst.",
-  "faq7q": "Darf ich gleich am Anfang „Cambio“ sagen?",
-  "faq7a": "Ja, zu Beginn jedes deiner Züge. Frühes Ansagen ist mutig, denn du kennst nur zwei deiner Karten.",
-  "faq8q": "Was ist der Unterschied zwischen Cambio und Cabo?",
-  "faq8a": "Die beiden sind eng verwandt. Cabo gibt es mit eigenen Karten von 0 bis 13 zu kaufen; Cambio spielt man mit einem normalen Kartenspiel, mit dem roten König als bester Karte und meist mit Abwerfen.",
+  "faq": [
+    {
+      "q": "Darf ich meine Karten später nochmal anschauen?",
+      "a": "Nur mit einer Fähigkeit: Eine 7 oder 8, die du ziehst und abwirfst, erlaubt dir einen Blick auf eine eigene Karte. Sonst musst du dich erinnern."
+    },
+    {
+      "q": "Zählt die Fähigkeit, wenn ich die Karte austausche?",
+      "a": "Nein. Nur eine Karte, die direkt vom Nachziehstapel auf den Ablagestapel kommt, hat eine Fähigkeit. Eine 7, die du aus deinem Quadrat tauschst, bewirkt nichts."
+    },
+    {
+      "q": "Darf ich abwerfen, wenn ich nicht dran bin?",
+      "a": "Ja, jederzeit, solange die passende Karte oben auf dem Ablagestapel liegt. Du darfst eigene und fremde Karten abwerfen."
+    },
+    {
+      "q": "Was, wenn zwei gleichzeitig abwerfen?",
+      "a": "Es zählt nur der Schnellere. Der Langsamere nimmt seine Karte zurück. Strenge Runden geben ihm zusätzlich eine Strafkarte."
+    },
+    {
+      "q": "Darf ich meine Karten umlegen?",
+      "a": "Nein. Jede Karte behält ihren Platz, sonst verliert jeder den Überblick. Wer seine Karten verschiebt, zieht eine Strafkarte."
+    },
+    {
+      "q": "Was passiert, wenn ich keine Karten mehr habe?",
+      "a": "Du bleibst mit 0 Punkten in der Runde und darfst weiter fremde Karten abwerfen – du hast nur nichts, was du dafür hergeben kannst."
+    },
+    {
+      "q": "Darf ich gleich am Anfang „Cambio“ sagen?",
+      "a": "Ja, zu Beginn jedes deiner Züge. Frühes Ansagen ist mutig, denn du kennst nur zwei deiner Karten."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen Cambio und Cabo?",
+      "a": "Die beiden sind eng verwandt. Cabo gibt es mit eigenen Karten von 0 bis 13 zu kaufen; Cambio spielt man mit einem normalen Kartenspiel, mit dem roten König als bester Karte und meist mit Abwerfen."
+    }
+  ],
   "sheetCta": "Punkte zählen geht mit dem kostenlosen Online-Block: Er addiert die Runden und zeigt, wer über 100 liegt."
 }

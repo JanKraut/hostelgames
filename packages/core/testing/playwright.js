@@ -45,8 +45,6 @@ const TEMPLATES = { rules: "index.njk", strategy: "strategy.njk", quickstart: "q
 const RULES_SECTIONS = ["setup", "how-to-play", "scoring", "variants", "faq"];
 // Text of an HTML string, as the page shows it.
 const plain = (html = "") => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&").trim();
-// Number of non-empty texts whose key matches, e.g. faq1q, faq2q … in rules.
-const countTexts = (texts, pattern) => Object.keys(texts ?? {}).filter((key) => pattern.test(key) && texts[key]).length;
 
 /**
  * Pages that show the practice quiz: with src/assets/quiz.js, every content page whose template
@@ -158,9 +156,9 @@ export function siteTests({ languages, site, quiz, redirects }) {
             for (const id of RULES_SECTIONS.filter((id) => id !== "scoring")) expect(ids, `rules page: section #${id}`).toContain(id);
             const flow = ["setup", "how-to-play", "scoring"].filter((id) => ids.includes(id)).map((id) => ids.indexOf(id));
             expect(flow, "rules page: setup, how-to-play, scoring in this order").toEqual([...flow].sort((a, b) => a - b));
-            // FAQ and variants: one entry per text.
-            await expect(page.locator("#faq details"), "FAQ: one entry per faqNq").toHaveCount(countTexts(r, /^faq\d+q$/));
-            await expect(page.locator("#variants .variants li"), "variants: one entry per varN").toHaveCount(countTexts(r, /^var\d+$/));
+            // FAQ and variants: one entry per list entry.
+            await expect(page.locator("#faq details"), "FAQ: one entry per rules.faq").toHaveCount(r.faq?.length ?? 0);
+            await expect(page.locator("#variants .variants li"), "variants: one entry per rules.variants").toHaveCount(r.variants?.length ?? 0);
           } else if (name === "quickstart") {
             await expect(h1, name).toHaveText(plain(t.h1));
             if (t.quick?.h && (await page.locator(".cheat h2").count())) await expect(page.locator(".cheat h2").first()).toHaveText(plain(t.quick.h));

@@ -20,12 +20,20 @@
   "startH": "Who starts?",
   "startP": "In the very first round, whoever holds the 7 of clubs (with 52 cards: the 2 of clubs) starts by playing it (alone or with other 7s/2s). From the second round on, the asshole of the last round always starts.",
   "turnH": "Your turn",
-  "playS1h": "Lead",
-  "playS1p": "Whoever starts a trick plays a single card or several cards of the same rank face up in the middle, for example two 8s or three jacks.",
-  "playS2h": "Beat it",
-  "playS2p": "The next player clockwise has to play <strong>the same number of cards</strong>, but of a <strong>higher rank</strong>. On two 8s you can play two 10s or two kings, but not a single ace.",
-  "playS3h": "Or pass",
-  "playS3p": "You may always pass instead, even if you could beat it. Passing doesn't lock you out: next time it's your turn in the same trick, you can join in again.",
+  "playS": [
+    {
+      "h": "Lead",
+      "p": "Whoever starts a trick plays a single card or several cards of the same rank face up in the middle, for example two 8s or three jacks."
+    },
+    {
+      "h": "Beat it",
+      "p": "The next player clockwise has to play <strong>the same number of cards</strong>, but of a <strong>higher rank</strong>. On two 8s you can play two 10s or two kings, but not a single ace."
+    },
+    {
+      "h": "Or pass",
+      "p": "You may always pass instead, even if you could beat it. Passing doesn't lock you out: next time it's your turn in the same trick, you can join in again."
+    }
+  ],
   "ckQ": "Two 9s are on the table. What may you play?",
   "ckTop": "on the table",
   "ckYes": "two higher cards",
@@ -64,39 +72,67 @@
   "swAlt": "The asshole gives the ace of spades and the king of hearts to the king. The king gives back the 7 of diamonds and the 8 of clubs.",
   "swGive": "the 2 highest cards",
   "swBack": "2 cards of the king's choice",
-  "swapS1h": "Deal",
-  "swapS1p": "The asshole shuffles and deals all the cards, as at the start.",
-  "swapS2h": "Hand over the best cards",
-  "swapS2p": "The asshole gives their <strong>2 highest cards</strong> to the king, the vice asshole gives their <strong>1 highest card</strong> to the vice king. No choice here: it has to be the highest ones.",
-  "swapS3h": "Give back",
-  "swapS3p": "The king gives the asshole 2 cards back, the vice king gives 1 to the vice asshole. These may be any cards – usually the lowest ones.",
-  "swapS4h": "Play",
-  "swapS4p": "Citizens don't swap. The asshole leads the first trick, and the round runs as before.",
+  "swapS": [
+    {
+      "h": "Deal",
+      "p": "The asshole shuffles and deals all the cards, as at the start."
+    },
+    {
+      "h": "Hand over the best cards",
+      "p": "The asshole gives their <strong>2 highest cards</strong> to the king, the vice asshole gives their <strong>1 highest card</strong> to the vice king. No choice here: it has to be the highest ones."
+    },
+    {
+      "h": "Give back",
+      "p": "The king gives the asshole 2 cards back, the vice king gives 1 to the vice asshole. These may be any cards – usually the lowest ones."
+    },
+    {
+      "h": "Play",
+      "p": "Citizens don't swap. The asshole leads the first trick, and the round runs as before."
+    }
+  ],
   "swWhy": "With only 3 players, only the king and the asshole swap, 1 card each. Tip for the asshole: you lead first, so start with your lowest cards while everybody can still beat them.",
   "varLead": "Hardly any card game has as many house rules as Asshole. Agree on them before you start. A few common ones:",
-  "var1": "<strong>10 high:</strong> the 10 ranks between king and ace, so the order is 7, 8, 9, J, Q, K, 10, A. Popular in parts of Germany with the Skat pack.",
-  "var2": "<strong>2 is the highest card:</strong> in the English-speaking world, with 52 cards, the order often runs 3 up to ace and then 2 as the top card.",
-  "var3": "<strong>Equal cards allowed:</strong> you may also play the same rank, for example a 9 on a 9. Some groups then skip the next player.",
-  "var4": "<strong>Out after passing:</strong> whoever passes sits out until the trick is over.",
-  "var5": "<strong>Bomb:</strong> four cards of the same rank win any trick at once, no matter what lies there.",
-  "var6": "<strong>Revolution:</strong> whoever plays four of a kind turns the order around for the rest of the round: the 7 (or 2 with 52 cards) is now the highest card, the ace the lowest.",
-  "var7": "<strong>No ace at the end:</strong> whoever goes out with an ace automatically becomes the asshole.",
-  "var8": "<strong>The king picks:</strong> instead of getting the highest cards, the king names a rank (“Do you have an ace?”). If the asshole has one, they have to hand it over.",
-  "var9": "<strong>New seats:</strong> after every round everyone sits down in order of rank. The king stays put, the vice king sits to their left, and so on until the asshole on the king's right.",
-  "var10": "<strong>With jokers:</strong> jokers beat every other card, sometimes they may also stand in for any rank.",
-  "var11": "<strong>Keep your aces:</strong> aces are protected during the card swap – the asshole keeps them and hands over their next-highest cards instead.",
-  "faq1q": "Can I play more cards than the player before me?",
-  "faq1a": "No. You always play exactly as many cards as were led. With three jacks on a pair you can still play two of them and keep the third.",
-  "faq2q": "Do I have to play if I can?",
-  "faq2a": "No, passing is always allowed. It is often clever to save high cards and pass instead.",
-  "faq3q": "I passed – can I play again in the same trick?",
-  "faq3a": "Yes, in the standard rules you can. Only in the variant <a href=\"#variants\">Out after passing</a> do you have to wait for the next trick.",
-  "faq4q": "Does the asshole have to give away aces and kings?",
-  "faq4a": "Yes, always the highest cards, even if it hurts. Some groups agree that aces are kept – see <a href=\"#variants\">Variants</a>.",
-  "faq5q": "How is Asshole different from President?",
-  "faq5a": "It's the same family of games. Asshole is the usual German name, often with 32 cards and the ace as the top card. President mostly uses 52 cards, often with the 2 as the highest card, and many more house rules.",
-  "faq6q": "What else is the game called?",
-  "faq6a": "Besides <strong>President</strong> it is known as <strong>Scum</strong>, <strong>Bum</strong>, <strong>Rich Man Poor Man</strong> or <strong>Trou du cul</strong> in France. Commercial versions include <strong>The Great Dalmuti</strong>.",
-  "faq7q": "How many players do I need?",
-  "faq7a": "At least 3, best 4 to 6. With more than 5 players, use a 52-card pack so that everyone gets enough cards."
+  "variants": [
+    "<strong>10 high:</strong> the 10 ranks between king and ace, so the order is 7, 8, 9, J, Q, K, 10, A. Popular in parts of Germany with the Skat pack.",
+    "<strong>2 is the highest card:</strong> in the English-speaking world, with 52 cards, the order often runs 3 up to ace and then 2 as the top card.",
+    "<strong>Equal cards allowed:</strong> you may also play the same rank, for example a 9 on a 9. Some groups then skip the next player.",
+    "<strong>Out after passing:</strong> whoever passes sits out until the trick is over.",
+    "<strong>Bomb:</strong> four cards of the same rank win any trick at once, no matter what lies there.",
+    "<strong>Revolution:</strong> whoever plays four of a kind turns the order around for the rest of the round: the 7 (or 2 with 52 cards) is now the highest card, the ace the lowest.",
+    "<strong>No ace at the end:</strong> whoever goes out with an ace automatically becomes the asshole.",
+    "<strong>The king picks:</strong> instead of getting the highest cards, the king names a rank (“Do you have an ace?”). If the asshole has one, they have to hand it over.",
+    "<strong>New seats:</strong> after every round everyone sits down in order of rank. The king stays put, the vice king sits to their left, and so on until the asshole on the king's right.",
+    "<strong>With jokers:</strong> jokers beat every other card, sometimes they may also stand in for any rank.",
+    "<strong>Keep your aces:</strong> aces are protected during the card swap – the asshole keeps them and hands over their next-highest cards instead."
+  ],
+  "faq": [
+    {
+      "q": "Can I play more cards than the player before me?",
+      "a": "No. You always play exactly as many cards as were led. With three jacks on a pair you can still play two of them and keep the third."
+    },
+    {
+      "q": "Do I have to play if I can?",
+      "a": "No, passing is always allowed. It is often clever to save high cards and pass instead."
+    },
+    {
+      "q": "I passed – can I play again in the same trick?",
+      "a": "Yes, in the standard rules you can. Only in the variant <a href=\"#variants\">Out after passing</a> do you have to wait for the next trick."
+    },
+    {
+      "q": "Does the asshole have to give away aces and kings?",
+      "a": "Yes, always the highest cards, even if it hurts. Some groups agree that aces are kept – see <a href=\"#variants\">Variants</a>."
+    },
+    {
+      "q": "How is Asshole different from President?",
+      "a": "It's the same family of games. Asshole is the usual German name, often with 32 cards and the ace as the top card. President mostly uses 52 cards, often with the 2 as the highest card, and many more house rules."
+    },
+    {
+      "q": "What else is the game called?",
+      "a": "Besides <strong>President</strong> it is known as <strong>Scum</strong>, <strong>Bum</strong>, <strong>Rich Man Poor Man</strong> or <strong>Trou du cul</strong> in France. Commercial versions include <strong>The Great Dalmuti</strong>."
+    },
+    {
+      "q": "How many players do I need?",
+      "a": "At least 3, best 4 to 6. With more than 5 players, use a 52-card pack so that everyone gets enough cards."
+    }
+  ]
 }

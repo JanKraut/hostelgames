@@ -12,12 +12,20 @@
   "setupP": "Everyone writes their name at the top of their sheet. Below it you will note the numbers you have reached, one under the other.",
   "turnH": "Your turn",
   "turnLead": "Every player always needs exactly one number: at the start the 1, then the 2, the 3 and so on up to the 6.",
-  "playS1h": "Roll",
-  "playS1p": "Roll the die once.",
-  "playS2h": "Hit? Write it down",
-  "playS2p": "If you rolled the number you need, write it down. Next time you need the next one: after the 1 the 2, after the 2 the 3.",
-  "playS3h": "Pass the die",
-  "playS3p": "Any other number counts for nothing – not even a higher one. Either way, the die goes to your left-hand neighbour.",
+  "playS": [
+    {
+      "h": "Roll",
+      "p": "Roll the die once."
+    },
+    {
+      "h": "Hit? Write it down",
+      "p": "If you rolled the number you need, write it down. Next time you need the next one: after the 1 the 2, after the 2 the 3."
+    },
+    {
+      "h": "Pass the die",
+      "p": "Any other number counts for nothing – not even a higher one. Either way, the die goes to your left-hand neighbour."
+    }
+  ],
   "exH": "Example round",
   "exAlt": "Example round: Anna needs a 3 and rolls a 3, Ben needs a 1 and rolls a 4, Cem needs a 5 and rolls a 5, Anna needs a 4 and rolls a 2.",
   "pA": "Anna",
@@ -47,22 +55,38 @@
   "silent3": "Gestures, grimaces and pointing are allowed. Trying to make the others laugh is very much part of the game.",
   "silentP": "Silent Jule is a favourite with parents and grandparents whenever the room gets too loud – and it turns a simple luck game into a real test of nerves.",
   "varLead": "Agree on the rules before the first roll. Common house rules:",
-  "var1": "<strong>Three rolls:</strong> everyone gets up to three rolls per turn and stops at the first hit. Makes the game much faster with many players.",
-  "var2": "<strong>Keep rolling:</strong> after a hit you may roll again straight away, as long as you keep hitting.",
-  "var3": "<strong>Just there:</strong> no way back – whoever writes down the 6 first wins. Good for small children.",
-  "var4": "<strong>Gentle silence:</strong> in Silent Jule a sound only costs you your last number instead of the whole sheet.",
-  "var5": "<strong>Two dice, 2 to 12:</strong> roll two dice and count their sum. You need 2, 3, 4 … up to 12 and back. Takes longer – the 2 and the 12 are rare.",
-  "var6": "<strong>Lagging player starts:</strong> whoever is furthest behind at the end of a round starts the next one, giving them a slight head start.",
-  "faq1q": "Does a higher number count, for example a 5 when I need a 3?",
-  "faq1a": "No. Only exactly the number you need counts. Everything else is a miss and the die moves on.",
-  "faq2q": "How long does a game take?",
-  "faq2a": "On average you need six rolls for each number, so with twelve numbers it is around 70 rolls per player. With four players that is about 15 minutes. With many players, use the <a href=\"#variants\">three-roll variant</a>.",
-  "faq3q": "Do I need the 6 again to start the way back?",
-  "faq3a": "Yes. The 6 that completes the way there is written down, then you have to roll another 6 to strike it off – see <a href=\"#back\">The way back</a>.",
-  "faq4q": "What counts as a sound in Silent Jule?",
-  "faq4a": "Anything you can hear: words, laughing, coughing on purpose, humming. Agree beforehand whether sneezing counts – most groups are lenient there.",
-  "faq5q": "Why is it called Jule?",
-  "faq5a": "Nobody really knows – Jule is simply a German girl's name. In some regions the dice game <strong>Schocken</strong> is also called Jule, so check which game your group means.",
-  "faq6q": "Can I play Jule alone?",
-  "faq6a": "Yes, as a challenge: count how many rolls you need to get there and back, and try to beat your record."
+  "variants": [
+    "<strong>Three rolls:</strong> everyone gets up to three rolls per turn and stops at the first hit. Makes the game much faster with many players.",
+    "<strong>Keep rolling:</strong> after a hit you may roll again straight away, as long as you keep hitting.",
+    "<strong>Just there:</strong> no way back – whoever writes down the 6 first wins. Good for small children.",
+    "<strong>Gentle silence:</strong> in Silent Jule a sound only costs you your last number instead of the whole sheet.",
+    "<strong>Two dice, 2 to 12:</strong> roll two dice and count their sum. You need 2, 3, 4 … up to 12 and back. Takes longer – the 2 and the 12 are rare.",
+    "<strong>Lagging player starts:</strong> whoever is furthest behind at the end of a round starts the next one, giving them a slight head start."
+  ],
+  "faq": [
+    {
+      "q": "Does a higher number count, for example a 5 when I need a 3?",
+      "a": "No. Only exactly the number you need counts. Everything else is a miss and the die moves on."
+    },
+    {
+      "q": "How long does a game take?",
+      "a": "On average you need six rolls for each number, so with twelve numbers it is around 70 rolls per player. With four players that is about 15 minutes. With many players, use the <a href=\"#variants\">three-roll variant</a>."
+    },
+    {
+      "q": "Do I need the 6 again to start the way back?",
+      "a": "Yes. The 6 that completes the way there is written down, then you have to roll another 6 to strike it off – see <a href=\"#back\">The way back</a>."
+    },
+    {
+      "q": "What counts as a sound in Silent Jule?",
+      "a": "Anything you can hear: words, laughing, coughing on purpose, humming. Agree beforehand whether sneezing counts – most groups are lenient there."
+    },
+    {
+      "q": "Why is it called Jule?",
+      "a": "Nobody really knows – Jule is simply a German girl's name. In some regions the dice game <strong>Schocken</strong> is also called Jule, so check which game your group means."
+    },
+    {
+      "q": "Can I play Jule alone?",
+      "a": "Yes, as a challenge: count how many rolls you need to get there and back, and try to beat your record."
+    }
+  ]
 }

@@ -4,25 +4,45 @@
   "bnFree": "You can also do this voluntarily, even if you had a card that fits.",
   "varH": "Number of players and variants",
   "varLead": "Shithead is extremely flexible and adapts to any group size:",
-  "var1": "<strong>4 players:</strong> This is the ideal number of players for the best dynamics, strategy and the right amount of luck.",
-  "var2": "<strong>6 players:</strong> Here you play with only two face-down/face-up cards instead of three, so the deck is enough.",
-  "var3": "<strong>7+ players:</strong> Time for a second deck! The rules stay the same, and the “four of a kind” rule still applies across both decks.",
-  "faq1q": "Can I play several cards at once?",
-  "faq1a": "Yes! If you have two, three or even four cards of the same rank (e.g. three queens), you can play them all in one turn. This is great for completing a Four of a Kind Burn.",
-  "faq2q": "What happens when I pick up the pile?",
-  "faq2a": "All the cards go into your hand and your turn ends. It’s the next player’s turn, and they can play any card.",
-  "faq3q": "Can I pick up the pile even if I could play?",
-  "faq3a": "Yes, by default! It can be a clever tactical move – for example, if the pile is small and contains lots of useful cards (like aces or special cards), it can be worth picking it up to be better prepared for the endgame.",
-  "faq4q": "Can I swap my face-up cards?",
-  "faq4a": "Yes! Before the game starts, you can swap your three face-up cards with your hand cards as you like. Your strongest cards should lie face-up on the table.",
-  "faq5q": "Can I look at my face-down cards?",
-  "faq5a": "No! Face-down cards stay unknown until you play them. You have to show them, even if you have to pick up the pile. This keeps the game exciting and unpredictable right to the end.",
-  "faq6q": "When one player has no cards left, does the game go on?",
-  "faq6a": "Yes! It’s not about winning, it’s about not losing. Don’t be the shithead!",
-  "faq7q": "How long does a game take?",
-  "faq7a": "Most games take about 10 to 15 minutes. New players usually understand how it works after just one round.",
-  "faq8q": "What other names does the game go by?",
-  "faq8a": "Shithead has lots of names. The most common are <strong>Palace</strong>, <strong>Karma</strong> and <strong>Shed</strong>; you may also hear <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> or <strong>Zweeds pesten</strong>. The basic idea is the same everywhere, only the house rules differ – see <a href=\"#variants\">Variants</a>.",
+  "variants": [
+    "<strong>4 players:</strong> This is the ideal number of players for the best dynamics, strategy and the right amount of luck.",
+    "<strong>6 players:</strong> Here you play with only two face-down/face-up cards instead of three, so the deck is enough.",
+    "<strong>7+ players:</strong> Time for a second deck! The rules stay the same, and the “four of a kind” rule still applies across both decks."
+  ],
+  "faq": [
+    {
+      "q": "Can I play several cards at once?",
+      "a": "Yes! If you have two, three or even four cards of the same rank (e.g. three queens), you can play them all in one turn. This is great for completing a Four of a Kind Burn."
+    },
+    {
+      "q": "What happens when I pick up the pile?",
+      "a": "All the cards go into your hand and your turn ends. It’s the next player’s turn, and they can play any card."
+    },
+    {
+      "q": "Can I pick up the pile even if I could play?",
+      "a": "Yes, by default! It can be a clever tactical move – for example, if the pile is small and contains lots of useful cards (like aces or special cards), it can be worth picking it up to be better prepared for the endgame."
+    },
+    {
+      "q": "Can I swap my face-up cards?",
+      "a": "Yes! Before the game starts, you can swap your three face-up cards with your hand cards as you like. Your strongest cards should lie face-up on the table."
+    },
+    {
+      "q": "Can I look at my face-down cards?",
+      "a": "No! Face-down cards stay unknown until you play them. You have to show them, even if you have to pick up the pile. This keeps the game exciting and unpredictable right to the end."
+    },
+    {
+      "q": "When one player has no cards left, does the game go on?",
+      "a": "Yes! It’s not about winning, it’s about not losing. Don’t be the shithead!"
+    },
+    {
+      "q": "How long does a game take?",
+      "a": "Most games take about 10 to 15 minutes. New players usually understand how it works after just one round."
+    },
+    {
+      "q": "What other names does the game go by?",
+      "a": "Shithead has lots of names. The most common are <strong>Palace</strong>, <strong>Karma</strong> and <strong>Shed</strong>; you may also hear <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> or <strong>Zweeds pesten</strong>. The basic idea is the same everywhere, only the house rules differ – see <a href=\"#variants\">Variants</a>."
+    }
+  ],
   "nSwap": "Swap",
   "nPlay": "Play",
   "nSpecial": "Special cards",
@@ -40,12 +60,20 @@
   "swAlt": "The face-up 4 on the table is swapped with the ace from the hand.",
   "swHand": "<b>hand</b>only you see them",
   "swUp": "<b>face-up</b>on the table",
-  "swapS1h": "Look at your cards",
-  "swapS1p": "Look at your 3 hand cards and your 3 face-up cards. The face-down ones stay face-down.",
-  "swapS2h": "Swap",
-  "swapS2p": "Swap as many cards between your hand and your face-up cards as you like.",
-  "swapS3h": "Get ready",
-  "swapS3p": "In the end you have 3 face-up cards in front of you and 3 in your hand. Once everyone is done, the game starts.",
+  "swapS": [
+    {
+      "h": "Look at your cards",
+      "p": "Look at your 3 hand cards and your 3 face-up cards. The face-down ones stay face-down."
+    },
+    {
+      "h": "Swap",
+      "p": "Swap as many cards between your hand and your face-up cards as you like."
+    },
+    {
+      "h": "Get ready",
+      "p": "In the end you have 3 face-up cards in front of you and 3 in your hand. Once everyone is done, the game starts."
+    }
+  ],
   "swWhy": "You only play your face-up cards at the very end, without a hand to fall back on. So put strong cards face-up: high cards like aces and kings, or special cards like the 2, 3 and 10. You can play cards of the same rank together. You’ll learn what the special cards do further down under <a href=\"#special-cards\">special cards</a>.",
   "playH": "How to play",
   "rankH": "Card order",

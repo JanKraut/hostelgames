@@ -13,12 +13,20 @@
   "setupP": "Baralhem as cartas e espalhem-nas viradas para baixo num <strong>círculo fechado</strong> à volta do copo, de modo a que cada carta toque nas vizinhas. Começa o jogador mais novo e depois segue-se no sentido dos ponteiros do relógio.",
   "turnH": "A tua vez",
   "turnLead": "Na tua vez tiras uma carta do círculo e fazes o que ela manda.",
-  "playS1h": "Tira uma carta",
-  "playS1p": "Apanha qualquer carta do círculo – com cuidado, sem abrir nenhuma falha.",
-  "playS2h": "Mostra-a",
-  "playS2p": "Vira-a para cima para que todos a vejam.",
-  "playS3h": "Segue a regra",
-  "playS3p": "Cada valor tem a sua própria regra (vê <a href=\"#cards\">As cartas</a>). Depois é a vez do jogador seguinte.",
+  "playS": [
+    {
+      "h": "Tira uma carta",
+      "p": "Apanha qualquer carta do círculo – com cuidado, sem abrir nenhuma falha."
+    },
+    {
+      "h": "Mostra-a",
+      "p": "Vira-a para cima para que todos a vejam."
+    },
+    {
+      "h": "Segue a regra",
+      "p": "Cada valor tem a sua própria regra (vê <a href=\"#cards\">As cartas</a>). Depois é a vez do jogador seguinte."
+    }
+  ],
   "breakH": "Não quebres o círculo",
   "breakP": "Se abrires uma falha no círculo ao tirar uma carta, bebes um gole de castigo. Em muitos grupos, quem quebra o círculo tem de beber o King’s Cup logo ali – combinem isto antes.",
   "cardsH": "As cartas do ás ao rei",
@@ -71,27 +79,47 @@
   "safe4": "<strong>Nada nojento no copo.</strong> Deitem só bebidas que combinem entre si e nunca misturem nada sem que os outros saibam.",
   "safe5": "<strong>Tenham água na mesa</strong>, façam pausas e nunca conduzas depois de jogar. Se alguém já tiver chegado ao limite, sai – sem discussão.",
   "varLead": "O King’s Cup joga-se de forma diferente em cada mesa. Combinem antes da primeira carta quais destas regras usam:",
-  "var1": "<strong>5 e 6 para todos:</strong> o 5 passa a <em>Mestre do polegar</em> (põe o polegar na mesa a qualquer momento; o último a imitar-te bebe um gole) e o 6 passa a <em>Eu nunca</em>.",
-  "var2": "<strong>4 = Brinde:</strong> Em vez de tocar no chão, todos levantam o copo e bebem juntos.",
-  "var3": "<strong>7 = Sete, onze e duplos:</strong> Contem em círculo; em cada número com 7 ou 11, e nos números repetidos como 22, bate-se palmas em vez de dizer o número. Quem se enganar bebe.",
-  "var4": "<strong>8 = Olhar de serpente:</strong> És a serpente até ao próximo 8: quem te olhar nos olhos bebe um gole.",
-  "var5": "<strong>Valete = Eu nunca:</strong> Todos levantam três dedos; quem já tiver feito o que disseres baixa um e bebe um gole.",
-  "var6": "<strong>Quebrou o círculo, bebe o copo:</strong> Quem abrir uma falha tem de beber o King’s Cup de imediato, mesmo antes do quarto rei.",
-  "var7": "<strong>Sem álcool:</strong> Em vez de goles, os jogadores somam pontos ou cumprem pequenos desafios; quem tirar o quarto rei canta uma música ou conta uma história embaraçosa.",
-  "faq1q": "King’s Cup é o mesmo que Ring of Fire e Circle of Death?",
-  "faq1a": "Sim. É o mesmo jogo com nomes diferentes – consoante o país e o grupo, também apenas “Kings”. Só mudam as regras de algumas cartas.",
-  "faq2q": "De quantos jogadores precisas?",
-  "faq2a": "Pelo menos três, e a partir de cinco fica mesmo divertido. Com mais de doze demora muito até voltar a ser a tua vez – aí é melhor fazer dois círculos.",
-  "faq3q": "Quanto tempo dura uma partida?",
-  "faq3a": "Normalmente entre 30 e 60 minutos, consoante o número de jogadores e a rapidez com que saem os reis.",
-  "faq4q": "Tenho de beber o copo todo de uma vez?",
-  "faq4a": "Não. Bebe em tantos goles quantos precisares – e se não quiseres acabar, não tens de o fazer. Vê <a href=\"#safe\">Joga com responsabilidade</a>.",
-  "faq5q": "Como funciona exatamente a Cascata?",
-  "faq5a": "Quem tira o ás começa a beber e depois todos os outros acompanham, à volta do círculo. Só podes parar depois de a pessoa antes de ti parar. Por isso o último do círculo bebe durante mais tempo – dá goles pequenos.",
-  "faq6q": "O que acontece se a regra do valete contrariar outra regra?",
-  "faq6a": "A regra mais recente vence. Se a mesa não chegar a acordo, decide-se por votação.",
-  "faq7q": "Dá para jogar King’s Cup sem álcool?",
-  "faq7a": "Claro que sim. Com refrigerantes, água ou cerveja sem álcool o jogo funciona da mesma forma – ou usam pequenos desafios em vez de goles (vê <a href=\"#variants\">Variantes</a>).",
-  "faq8q": "O naipe da carta importa?",
-  "faq8a": "Não, só conta o valor. Alguns grupos diferenciam cartas vermelhas e pretas, p. ex. 2 vermelho = dar um gole, 2 preto = beber um gole."
+  "variants": [
+    "<strong>5 e 6 para todos:</strong> o 5 passa a <em>Mestre do polegar</em> (põe o polegar na mesa a qualquer momento; o último a imitar-te bebe um gole) e o 6 passa a <em>Eu nunca</em>.",
+    "<strong>4 = Brinde:</strong> Em vez de tocar no chão, todos levantam o copo e bebem juntos.",
+    "<strong>7 = Sete, onze e duplos:</strong> Contem em círculo; em cada número com 7 ou 11, e nos números repetidos como 22, bate-se palmas em vez de dizer o número. Quem se enganar bebe.",
+    "<strong>8 = Olhar de serpente:</strong> És a serpente até ao próximo 8: quem te olhar nos olhos bebe um gole.",
+    "<strong>Valete = Eu nunca:</strong> Todos levantam três dedos; quem já tiver feito o que disseres baixa um e bebe um gole.",
+    "<strong>Quebrou o círculo, bebe o copo:</strong> Quem abrir uma falha tem de beber o King’s Cup de imediato, mesmo antes do quarto rei.",
+    "<strong>Sem álcool:</strong> Em vez de goles, os jogadores somam pontos ou cumprem pequenos desafios; quem tirar o quarto rei canta uma música ou conta uma história embaraçosa."
+  ],
+  "faq": [
+    {
+      "q": "King’s Cup é o mesmo que Ring of Fire e Circle of Death?",
+      "a": "Sim. É o mesmo jogo com nomes diferentes – consoante o país e o grupo, também apenas “Kings”. Só mudam as regras de algumas cartas."
+    },
+    {
+      "q": "De quantos jogadores precisas?",
+      "a": "Pelo menos três, e a partir de cinco fica mesmo divertido. Com mais de doze demora muito até voltar a ser a tua vez – aí é melhor fazer dois círculos."
+    },
+    {
+      "q": "Quanto tempo dura uma partida?",
+      "a": "Normalmente entre 30 e 60 minutos, consoante o número de jogadores e a rapidez com que saem os reis."
+    },
+    {
+      "q": "Tenho de beber o copo todo de uma vez?",
+      "a": "Não. Bebe em tantos goles quantos precisares – e se não quiseres acabar, não tens de o fazer. Vê <a href=\"#safe\">Joga com responsabilidade</a>."
+    },
+    {
+      "q": "Como funciona exatamente a Cascata?",
+      "a": "Quem tira o ás começa a beber e depois todos os outros acompanham, à volta do círculo. Só podes parar depois de a pessoa antes de ti parar. Por isso o último do círculo bebe durante mais tempo – dá goles pequenos."
+    },
+    {
+      "q": "O que acontece se a regra do valete contrariar outra regra?",
+      "a": "A regra mais recente vence. Se a mesa não chegar a acordo, decide-se por votação."
+    },
+    {
+      "q": "Dá para jogar King’s Cup sem álcool?",
+      "a": "Claro que sim. Com refrigerantes, água ou cerveja sem álcool o jogo funciona da mesma forma – ou usam pequenos desafios em vez de goles (vê <a href=\"#variants\">Variantes</a>)."
+    },
+    {
+      "q": "O naipe da carta importa?",
+      "a": "Não, só conta o valor. Alguns grupos diferenciam cartas vermelhas e pretas, p. ex. 2 vermelho = dar um gole, 2 preto = beber um gole."
+    }
+  ]
 }

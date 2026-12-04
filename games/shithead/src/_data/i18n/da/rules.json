@@ -4,25 +4,45 @@
   "bnFree": "Det må du også gøre frivilligt, selvom du har et kort, der passer.",
   "varH": "Antal spillere og varianter",
   "varLead": "Shithead er ekstremt fleksibelt og passer til enhver gruppestørrelse:",
-  "var1": "<strong>4 spillere:</strong> Det er det optimale antal spillere for den bedste dynamik, strategi og den rette portion held.",
-  "var2": "<strong>6 spillere:</strong> Her spiller man kun med to skjulte/åbne kort i stedet for tre, så kortspillet rækker.",
-  "var3": "<strong>7+ spillere:</strong> Tid til et ekstra kortspil! Reglerne er de samme, og “four of a kind”-reglen gælder også på tværs af begge kortspil.",
-  "faq1q": "Kan jeg spille flere kort på én gang?",
-  "faq1a": "Ja! Har du to, tre eller endda fire kort af samme værdi (fx tre damer), kan du spille dem alle i ét træk. Det er perfekt til at gøre en Four of a Kind Burn komplet.",
-  "faq2q": "Hvad sker der, når jeg tager bunken?",
-  "faq2a": "Alle kortene kommer på din hånd, og din tur slutter. Det er den næste spillers tur, og vedkommende må spille et hvilket som helst kort.",
-  "faq3q": "Kan jeg tage bunken, selvom jeg kan spille?",
-  "faq3a": "Ja, som standard! Det kan være et klogt taktisk træk – fx hvis bunken er lille og indeholder mange nyttige kort (som esser eller specialkort), kan det betale sig at tage den for at være bedre rustet til slutspillet.",
-  "faq4q": "Må jeg bytte mine åbne kort?",
-  "faq4a": "Ja! Før spillet begynder, må du bytte dine tre åbne kort med dine håndkort, som du vil. Dine stærkeste kort bør ligge åbne på bordet.",
-  "faq5q": "Må jeg kigge på mine skjulte kort?",
-  "faq5a": "Nej! Skjulte kort forbliver ukendte, indtil du spiller dem. Du skal vise dem, også selvom du skal tage bunken. Det giver spænding og uforudsigelighed helt til slutningen af spillet.",
-  "faq6q": "Spiller man videre, når en spiller ikke har flere kort?",
-  "faq6a": "Ja! Det handler ikke om at vinde, men om ikke at tabe. Don’t be the shithead!",
-  "faq7q": "Hvor lang tid tager et spil?",
-  "faq7a": "De fleste spil tager omkring 10 til 15 minutter. Nye spillere har som regel forstået spillet allerede efter én runde.",
-  "faq8q": "Hvilke andre navne har spillet?",
-  "faq8a": "Shithead har mange navne. De mest almindelige er <strong>Palace</strong>, <strong>Karma</strong> og <strong>Shed</strong>, men du kan også høre <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> eller <strong>Zweeds pesten</strong>. Grundidéen er den samme overalt, kun husreglerne er forskellige – se <a href=\"#variants\">Varianter</a>.",
+  "variants": [
+    "<strong>4 spillere:</strong> Det er det optimale antal spillere for den bedste dynamik, strategi og den rette portion held.",
+    "<strong>6 spillere:</strong> Her spiller man kun med to skjulte/åbne kort i stedet for tre, så kortspillet rækker.",
+    "<strong>7+ spillere:</strong> Tid til et ekstra kortspil! Reglerne er de samme, og “four of a kind”-reglen gælder også på tværs af begge kortspil."
+  ],
+  "faq": [
+    {
+      "q": "Kan jeg spille flere kort på én gang?",
+      "a": "Ja! Har du to, tre eller endda fire kort af samme værdi (fx tre damer), kan du spille dem alle i ét træk. Det er perfekt til at gøre en Four of a Kind Burn komplet."
+    },
+    {
+      "q": "Hvad sker der, når jeg tager bunken?",
+      "a": "Alle kortene kommer på din hånd, og din tur slutter. Det er den næste spillers tur, og vedkommende må spille et hvilket som helst kort."
+    },
+    {
+      "q": "Kan jeg tage bunken, selvom jeg kan spille?",
+      "a": "Ja, som standard! Det kan være et klogt taktisk træk – fx hvis bunken er lille og indeholder mange nyttige kort (som esser eller specialkort), kan det betale sig at tage den for at være bedre rustet til slutspillet."
+    },
+    {
+      "q": "Må jeg bytte mine åbne kort?",
+      "a": "Ja! Før spillet begynder, må du bytte dine tre åbne kort med dine håndkort, som du vil. Dine stærkeste kort bør ligge åbne på bordet."
+    },
+    {
+      "q": "Må jeg kigge på mine skjulte kort?",
+      "a": "Nej! Skjulte kort forbliver ukendte, indtil du spiller dem. Du skal vise dem, også selvom du skal tage bunken. Det giver spænding og uforudsigelighed helt til slutningen af spillet."
+    },
+    {
+      "q": "Spiller man videre, når en spiller ikke har flere kort?",
+      "a": "Ja! Det handler ikke om at vinde, men om ikke at tabe. Don’t be the shithead!"
+    },
+    {
+      "q": "Hvor lang tid tager et spil?",
+      "a": "De fleste spil tager omkring 10 til 15 minutter. Nye spillere har som regel forstået spillet allerede efter én runde."
+    },
+    {
+      "q": "Hvilke andre navne har spillet?",
+      "a": "Shithead har mange navne. De mest almindelige er <strong>Palace</strong>, <strong>Karma</strong> og <strong>Shed</strong>, men du kan også høre <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> eller <strong>Zweeds pesten</strong>. Grundidéen er den samme overalt, kun husreglerne er forskellige – se <a href=\"#variants\">Varianter</a>."
+    }
+  ],
   "nSwap": "Byt",
   "nPlay": "Spil",
   "nSpecial": "Specialkort",
@@ -40,12 +60,20 @@
   "swAlt": "Den åbne 4’er på bordet byttes med esset fra hånden.",
   "swHand": "<b>hånd</b>kun du kan se dem",
   "swUp": "<b>åbne</b>på bordet",
-  "swapS1h": "Kig på dine kort",
-  "swapS1p": "Kig på dine 3 håndkort og dine 3 åbne kort. De skjulte forbliver skjulte.",
-  "swapS2h": "Byt",
-  "swapS2p": "Byt så mange kort, du vil, mellem hånden og dine åbne kort.",
-  "swapS3h": "Gør klar",
-  "swapS3p": "Til sidst ligger der igen 3 åbne kort foran dig, og du har 3 på hånden. Når alle er klar, går spillet i gang.",
+  "swapS": [
+    {
+      "h": "Kig på dine kort",
+      "p": "Kig på dine 3 håndkort og dine 3 åbne kort. De skjulte forbliver skjulte."
+    },
+    {
+      "h": "Byt",
+      "p": "Byt så mange kort, du vil, mellem hånden og dine åbne kort."
+    },
+    {
+      "h": "Gør klar",
+      "p": "Til sidst ligger der igen 3 åbne kort foran dig, og du har 3 på hånden. Når alle er klar, går spillet i gang."
+    }
+  ],
   "swWhy": "Dine åbne kort spiller du først helt til sidst, uden hånd at falde tilbage på. Læg derfor stærke kort åbne: høje kort som esser og konger eller specialkort som 2’eren, 3’eren og 10’eren. Du kan spille kort af samme værdi samtidig. Hvad specialkortene kan, finder du længere nede under <a href=\"#special-cards\">specialkort</a>.",
   "playH": "Sådan spiller du",
   "rankH": "Kortenes rækkefølge",

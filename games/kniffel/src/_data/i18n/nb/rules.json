@@ -14,12 +14,20 @@
   "setupCtaBtn": "Åpne poengblokken",
   "turnH": "Din tur",
   "turnLead": "På turen din kaster du opptil tre ganger. Etterpå må du føre opp et resultat i ett felt.",
-  "playS1h": "Kast alle fem terningene",
-  "playS1p": "Det første kastet er alltid med alle fem terningene.",
-  "playS2h": "Behold terninger, kast igjen",
-  "playS2p": "Legg til side terningene du vil beholde, og kast resten på nytt. Dette kan du gjøre to ganger. Terninger du har lagt til side, kan gjerne gå tilbake i begeret i neste kast.",
-  "playS3h": "Før opp poeng",
-  "playS3p": "Senest etter tredje kast velger du <strong>ett ledig felt</strong> og skriver inn poengene. Du kan også stoppe tidligere.",
+  "playS": [
+    {
+      "h": "Kast alle fem terningene",
+      "p": "Det første kastet er alltid med alle fem terningene."
+    },
+    {
+      "h": "Behold terninger, kast igjen",
+      "p": "Legg til side terningene du vil beholde, og kast resten på nytt. Dette kan du gjøre to ganger. Terninger du har lagt til side, kan gjerne gå tilbake i begeret i neste kast."
+    },
+    {
+      "h": "Før opp poeng",
+      "p": "Senest etter tredje kast velger du <strong>ett ledig felt</strong> og skriver inn poengene. Du kan også stoppe tidligere."
+    }
+  ],
   "exH": "Eksempel",
   "exAlt": "Tre kast: først beholdes tre femmere, så kastes 3-eren og 6-eren på nytt, og til slutt ligger det fire femmere og en 2-er.",
   "exR1": "1. kast",
@@ -68,27 +76,47 @@
   "endH": "Hvem vinner?",
   "endP": "Etter 13 runder har alle fylt ut hvert felt. Spilleren med høyest totalsum vinner. Uavgjort? Del seieren – eller spill et raskt omkast: ett kast hver, høyeste sum vinner.",
   "varLead": "Kniffel spilles litt forskjellig ved hvert bord. Bli enige før første kast om hvilke av disse reglene dere bruker:",
-  "var1": "<strong>Ekstra Kniffel:</strong> Kaster du en ny Kniffel etter at Kniffel-feltet allerede har 50, får du 50 bonuspoeng hver gang.",
-  "var2": "<strong>Jokerregel:</strong> En ekstra Kniffel kan brukes som joker til Hus, Liten eller Stor straight og gir full pott der – men bare hvis det tilsvarende feltet i øvre del allerede er fylt ut.",
-  "var3": "<strong>Ovenfra og ned:</strong> Fyll ut feltene strengt i rekkefølge fra Enere til Sjanse. Mye mer flaks, mye mindre planlegging.",
-  "var4": "<strong>Blind:</strong> Før første kast melder du hvilket felt du spiller på. Går det ikke? Da får du 0 der.",
-  "var5": "<strong>Trippel Kniffel:</strong> Hver spiller har tre kolonner; den andre teller dobbelt, den tredje tredobbelt. 39 runder – for lange kvelder.",
-  "var6": "<strong>Sparte kast:</strong> Kast du ikke bruker, kan spares til en senere tur (maks 3 til sammen).",
-  "var7": "<strong>Yatzy-regler:</strong> Den skandinaviske varianten har også Ett par og To par, Liten straight er bare 1‑2‑3‑4‑5 (15 poeng), Stor straight bare 2‑3‑4‑5‑6 (20), og bonusen øverst er 50.",
-  "faq1q": "Må jeg kaste tre ganger?",
-  "faq1a": "Nei. Du kan stoppe etter første eller andre kast og føre opp poengene med én gang.",
-  "faq2q": "Kan jeg plukke opp terninger jeg allerede har lagt til side?",
-  "faq2a": "Ja. Før hvert kast velger du på nytt hvilke terninger du beholder, og hvilke som går tilbake i begeret.",
-  "faq3q": "Teller en Stor straight også som en Liten straight?",
-  "faq3a": "Ja. 1‑2‑3‑4‑5 inneholder fire tall på rad, så du kan føre den som Liten straight til 30 – kjekt hvis Stor straight allerede er fylt ut.",
-  "faq4q": "Er en Kniffel også et Hus?",
-  "faq4a": "Etter grunnreglene nei: et Hus krever to forskjellige tall. Med jokerregelen (se <a href=\"#variants\">Varianter</a>) kan en ekstra Kniffel telle som Hus.",
-  "faq5q": "Kan jeg føre inn poeng i et felt som ikke passer?",
-  "faq5a": "Bare som 0. Det kalles å stryke feltet, og du kan ikke bruke det igjen i dette spillet.",
-  "faq6q": "Hva er høyest mulig poengsum?",
-  "faq6a": "Uten ekstra Kniffel er det 375 poeng: 105 i øvre del (fem av hvert tall), 35 i bonus og 235 i nedre del.",
-  "faq7q": "Er Kniffel det samme som Yahtzee?",
-  "faq7a": "Nesten. Yahtzee er det amerikanske navnet, Yatzy det skandinaviske; feltene er i bunn og grunn de samme, men bonus og straighter skiller seg litt (se <a href=\"#variants\">Varianter</a>). Kniffel og Yahtzee er også varemerker for kommersielle terningespill; denne siden forklarer hvordan du spiller med fem vanlige terninger.",
-  "faq8q": "Hvordan blir jeg bedre i Kniffel?",
-  "faq8a": "Gå tidlig etter bonusen på 63: tre 5-ere eller 6-ere i øvre del er verdt mye. Spar Sjanse så lenge som mulig til nødstilfeller, og stryk heller Enere enn et dyrt felt. Mer i <a href=\"strategy/\">strategiguiden</a>."
+  "variants": [
+    "<strong>Ekstra Kniffel:</strong> Kaster du en ny Kniffel etter at Kniffel-feltet allerede har 50, får du 50 bonuspoeng hver gang.",
+    "<strong>Jokerregel:</strong> En ekstra Kniffel kan brukes som joker til Hus, Liten eller Stor straight og gir full pott der – men bare hvis det tilsvarende feltet i øvre del allerede er fylt ut.",
+    "<strong>Ovenfra og ned:</strong> Fyll ut feltene strengt i rekkefølge fra Enere til Sjanse. Mye mer flaks, mye mindre planlegging.",
+    "<strong>Blind:</strong> Før første kast melder du hvilket felt du spiller på. Går det ikke? Da får du 0 der.",
+    "<strong>Trippel Kniffel:</strong> Hver spiller har tre kolonner; den andre teller dobbelt, den tredje tredobbelt. 39 runder – for lange kvelder.",
+    "<strong>Sparte kast:</strong> Kast du ikke bruker, kan spares til en senere tur (maks 3 til sammen).",
+    "<strong>Yatzy-regler:</strong> Den skandinaviske varianten har også Ett par og To par, Liten straight er bare 1‑2‑3‑4‑5 (15 poeng), Stor straight bare 2‑3‑4‑5‑6 (20), og bonusen øverst er 50."
+  ],
+  "faq": [
+    {
+      "q": "Må jeg kaste tre ganger?",
+      "a": "Nei. Du kan stoppe etter første eller andre kast og føre opp poengene med én gang."
+    },
+    {
+      "q": "Kan jeg plukke opp terninger jeg allerede har lagt til side?",
+      "a": "Ja. Før hvert kast velger du på nytt hvilke terninger du beholder, og hvilke som går tilbake i begeret."
+    },
+    {
+      "q": "Teller en Stor straight også som en Liten straight?",
+      "a": "Ja. 1‑2‑3‑4‑5 inneholder fire tall på rad, så du kan føre den som Liten straight til 30 – kjekt hvis Stor straight allerede er fylt ut."
+    },
+    {
+      "q": "Er en Kniffel også et Hus?",
+      "a": "Etter grunnreglene nei: et Hus krever to forskjellige tall. Med jokerregelen (se <a href=\"#variants\">Varianter</a>) kan en ekstra Kniffel telle som Hus."
+    },
+    {
+      "q": "Kan jeg føre inn poeng i et felt som ikke passer?",
+      "a": "Bare som 0. Det kalles å stryke feltet, og du kan ikke bruke det igjen i dette spillet."
+    },
+    {
+      "q": "Hva er høyest mulig poengsum?",
+      "a": "Uten ekstra Kniffel er det 375 poeng: 105 i øvre del (fem av hvert tall), 35 i bonus og 235 i nedre del."
+    },
+    {
+      "q": "Er Kniffel det samme som Yahtzee?",
+      "a": "Nesten. Yahtzee er det amerikanske navnet, Yatzy det skandinaviske; feltene er i bunn og grunn de samme, men bonus og straighter skiller seg litt (se <a href=\"#variants\">Varianter</a>). Kniffel og Yahtzee er også varemerker for kommersielle terningespill; denne siden forklarer hvordan du spiller med fem vanlige terninger."
+    },
+    {
+      "q": "Hvordan blir jeg bedre i Kniffel?",
+      "a": "Gå tidlig etter bonusen på 63: tre 5-ere eller 6-ere i øvre del er verdt mye. Spar Sjanse så lenge som mulig til nødstilfeller, og stryk heller Enere enn et dyrt felt. Mer i <a href=\"strategy/\">strategiguiden</a>."
+    }
+  ]
 }

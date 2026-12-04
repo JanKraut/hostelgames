@@ -8,14 +8,26 @@
   "setup2": "TODO",
   "playH": "How to play",
   "playLead": "TODO",
-  "playS1h": "TODO",
-  "playS1p": "TODO",
-  "playS2h": "TODO",
-  "playS2p": "TODO",
+  "playS": [
+    {
+      "h": "TODO",
+      "p": "TODO"
+    },
+    {
+      "h": "TODO",
+      "p": "TODO"
+    }
+  ],
   "scoringH": "End of the game and scoring",
   "scoringLead": "TODO",
   "varLead": "TODO",
-  "var1": "TODO",
-  "faq1q": "TODO",
-  "faq1a": "TODO"
+  "variants": [
+    "TODO"
+  ],
+  "faq": [
+    {
+      "q": "TODO",
+      "a": "TODO"
+    }
+  ]
 }
