@@ -206,7 +206,7 @@
   margin-top: 0.35rem;
 }
 
-/* ---------- Tool "Who goes first?" (assets/who-goes-first.js) ---------- */
+/* ---------- Tool "Who goes first?" (assets/whostarts.js) ---------- */
 
 .wgf-modes {
   display: inline-flex;
@@ -452,5 +452,58 @@
 .wgf-order ol {
   margin: 0;
   padding-inline-start: 1.6rem;
+  font-weight: 700;
+}
+
+/* Dice: one row per round, each player with the die they rolled */
+.wgf-form-dice {
+  grid-template-columns: 12rem auto;
+  align-items: end;
+  justify-content: start;
+}
+
+.wgf-round {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wgf-round li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  font-weight: 700;
+  transition: opacity 0.2s;
+}
+
+.wgf-round li.is-out {
+  opacity: 0.45;
+}
+
+.wgf-round li.is-winner {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold) inset;
+}
+
+.wgf-round.is-rolling .die {
+  animation: wgf-shake 0.12s linear infinite alternate;
+}
+
+@keyframes wgf-shake {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+.wgf-tie {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
   font-weight: 700;
 }

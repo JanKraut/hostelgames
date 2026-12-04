@@ -8,8 +8,11 @@
   var saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
   saved = legacy[saved] || saved;
-  var sub = "{{ subpath or '' }}"; // page below the language folder, e.g. "play/"
+  // Page below the language folder, e.g. "play/"; per language where the folder is translated (subpaths).
+  var subs = {
+    {%- for l in languages %}"{{ l.code }}": "{{ subpaths[l.code] if subpaths else (subpath or '') }}"{% if not loop.last %}, {% endif %}{% endfor -%}
+  };
   var base = paths[saved];
-  var target = base && base + sub;
+  var target = base && base + subs[saved];
   if (target && target !== location.pathname) location.replace(target + location.hash);
 })();

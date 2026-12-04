@@ -1,5 +1,6 @@
 {#- Frame of the hub pages, one per language (hub/hub.json). Pages set pageTitle,
-    pageDescription and, below the start page, subpath (e.g. "offline/"; layouts/hubpage.njk). share.js runs on every page: the QR button at the top (sitehead.njk). -#}
+    pageDescription and, below the start page, textKey and subpath (its folder in this language,
+    from <textKey>.slug; layouts/hubpage.njk). share.js runs on every page: the QR button at the top (sitehead.njk). -#}
 <!DOCTYPE html>
 <html lang="{{ lang.htmlLang }}">
 <head>
@@ -10,12 +11,12 @@
 {%- if not site.indexable %}
 <meta name="robots" content="noindex">
 {%- endif %}
-{%- set sub = subpath or "" %}
-<link rel="canonical" href="{{ lang.url }}{{ sub }}">
+{%- set subpaths = hubpages.subpaths(textKey) if textKey else null %}
+<link rel="canonical" href="{{ lang.url }}{{ subpath or '' }}">
 {%- for l in languages %}
-<link rel="alternate" hreflang="{{ l.htmlLang }}" href="{{ l.url }}{{ sub }}">
+<link rel="alternate" hreflang="{{ l.htmlLang }}" href="{{ l.url }}{{ subpaths[l.code] if subpaths else '' }}">
 {%- endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ languages[0].url }}{{ sub }}">
+<link rel="alternate" hreflang="x-default" href="{{ languages[0].url }}{{ subpaths[languages[0].code] if subpaths else '' }}">
 <script>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 {%- if lang.path == "/" %}
 <script>{% include "redirect.njk" %}</script>

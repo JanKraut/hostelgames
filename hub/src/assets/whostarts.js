@@ -1,7 +1,9 @@
-// "Who goes first?" (who-goes-first.njk). Two ways to pick:
+// "Who goes first?" (whostarts.njk). Two ways to pick:
 //   Finger: everyone puts a finger on the field. Once at least two fingers have rested for
 //           HOLD_MS, one is picked at random; lifting all fingers starts a new round.
 //   Names:  names (one per line) or a number of players → the first player, or the whole order.
+//   Dice:   a number of players → everyone rolls one die, the highest starts; a tie: only the
+//           tied players roll again, one more row per round. Dice markup as core dice.njk.
 // Chance comes from crypto.getRandomValues. Names are kept on this device only (localStorage).
 // Texts come from data-* attributes of the section (whoStarts in the hub's i18n).
 
@@ -58,6 +60,7 @@ function init(root) {
 
   initFinger(root.querySelector(".wgf-pad"), root.querySelector(".wgf-status"), text);
   initNames(root, text);
+  initDice(root, text);
 }
 
 // ---------- Finger ----------
@@ -249,4 +252,93 @@ function initNames(root, text) {
       else drawOrder();
     }),
   );
+}
+
+// ---------- Dice ----------
+const PIPS = [[], [5], [3, 7], [3, 5, 7], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
+
+/** A die showing n, same markup as die(n, "sm") in core dice.njk. */
+function makeDie(n) {
+  const die = document.createElement("span");
+  die.className = "die sm";
+  setDie(die, n);
+  return die;
+}
+
+function setDie(die, n) {
+  die.dataset.n = n;
+  die.replaceChildren(
+    ...Array.from({ length: 9 }, (_, i) => {
+      const pip = document.createElement("i");
+      if (PIPS[n].includes(i + 1)) pip.className = "p";
+      return pip;
+    }),
+  );
+}
+
+function initDice(root, text) {
+  const count = root.querySelector(".wgf-dicenum");
+  const rounds = root.querySelector(".wgf-rounds");
+  const winnerLine = root.querySelector(".wgf-dicewinner");
+  const button = root.querySelector('[data-action="roll"]');
+  let running = false;
+
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const name = (i) => text.player.replace("{n}", i + 1);
+
+  /** One round: every player in `players` rolls; returns the players with the highest number. */
+  async function round(players) {
+    const row = document.createElement("ul");
+    row.className = "wgf-round";
+    const dice = players.map((p) => {
+      const li = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = name(p);
+      const die = makeDie(1 + random(6));
+      li.append(label, die);
+      row.append(li);
+      return die;
+    });
+    rounds.append(row);
+
+    // Rolling: the faces change a few times, then stop.
+    if (!calm()) {
+      row.classList.add("is-rolling");
+      for (let k = 0; k < 8; k++) {
+        dice.forEach((die) => setDie(die, 1 + random(6)));
+        await wait(70 + k * 15);
+      }
+      row.classList.remove("is-rolling");
+    }
+    const results = players.map(() => 1 + random(6));
+    dice.forEach((die, i) => setDie(die, results[i]));
+    const top = Math.max(...results);
+    const best = players.filter((_, i) => results[i] === top);
+    row.querySelectorAll("li").forEach((li, i) => li.classList.toggle(results[i] === top ? "is-top" : "is-out", true));
+    return best;
+  }
+
+  button.addEventListener("click", async () => {
+    if (running) return;
+    running = true;
+    const n = Math.min(12, Math.max(2, parseInt(count.value, 10) || 0));
+    count.value = n;
+    rounds.replaceChildren();
+    winnerLine.textContent = "";
+
+    let players = Array.from({ length: n }, (_, i) => i);
+    for (;;) {
+      players = await round(players);
+      if (players.length === 1) break;
+      const tie = document.createElement("p");
+      tie.className = "wgf-tie";
+      tie.textContent = text.tie.replace("{names}", players.map(name).join(", "));
+      rounds.append(tie);
+      await wait(calm() ? 0 : 600);
+    }
+    winnerLine.textContent = text.start.replace("{name}", name(players[0]));
+    rounds.lastElementChild.querySelectorAll(".is-top").forEach((li) => li.classList.add("is-winner"));
+    buzz(120);
+    running = false;
+  });
 }

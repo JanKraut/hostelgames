@@ -94,11 +94,11 @@ test("GitHub Pages preview gets neither sitemap.xml nor robots.txt", () => {
 test("hub sitemap lists the hub's own pages in every language", () => {
   const site = withEnv({ SITE_ORIGIN: "https://hostelgames.com", SITE_PATH_PREFIX: "/" }, () => createSite(null));
   const languages = languageList(["en", "de"], site.origin + site.pathPrefix);
-  const Sitemap = createSitemap(site, languages, { paths: ["offline/", "who-goes-first/"] });
+  const Sitemap = createSitemap(site, languages, { paths: ["offline/", { en: "who-goes-first/", de: "wer-faengt-an/" }] });
   const xml = new Sitemap().render({ file: "sitemap.xml" });
 
   assert.match(xml, /<loc>https:\/\/hostelgames\.com\/offline\/<\/loc>/);
-  assert.match(xml, /<loc>https:\/\/hostelgames\.com\/de\/who-goes-first\/<\/loc>/);
+  assert.match(xml, /<loc>https:\/\/hostelgames\.com\/de\/wer-faengt-an\/<\/loc>/);
   assert.match(xml, /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/hostelgames\.com\/offline\/"\/>/);
   assert.equal((xml.match(/<url>/g) ?? []).length, 3 * languages.length);
 });

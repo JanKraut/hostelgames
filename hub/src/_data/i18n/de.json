@@ -28,6 +28,7 @@
   "shH": "Seite teilen",
   "shLead": "Lass die anderen am Tisch den Code scannen. Jeder kann sich dann ein Spiel und seine eigene Sprache aussuchen.",
   "offline": {
+    "slug": "offline",
     "seoT": "Kartenspiel-Regeln offline – auch ohne WLAN | Hostelgames",
     "seoD": "Schlechtes Hostel-WLAN? Öffne ein Spiel einmal online, dann hast du Regeln, Kurzanleitung und Spielblock auch ohne Internet dabei – ohne App.",
     "h1": "Regeln auch ohne WLAN",
@@ -92,6 +93,7 @@
     "nextBtn": "Zu den Spielen"
   },
   "whoStarts": {
+    "slug": "wer-faengt-an",
     "seoT": "Wer fängt an? Startspieler zufällig auslosen | Hostelgames",
     "seoD": "Alle legen einen Finger aufs Handy, eine Person wird zufällig gewählt. Oder Namen eintragen und Startspieler oder Reihenfolge auslosen – kostenlos, ohne App.",
     "h1": "Wer fängt an?",
@@ -102,6 +104,10 @@
     "modeLabel": "Art der Auslosung",
     "modeFinger": "Finger",
     "modeNames": "Namen",
+    "modeDice": "Würfel",
+    "diceCount": "Anzahl Spieler",
+    "diceBtn": "Würfeln",
+    "diceTie": "Gleichstand – {names} würfeln noch mal.",
     "padHint": "Alle legen einen Finger auf den Bildschirm.",
     "padMore": "Noch mindestens ein Finger mehr …",
     "padHold": "Festhalten …",
@@ -136,6 +142,8 @@
     "faq3q": "Funktioniert das am Computer?",
     "faq3a": "Mit der Maus gibt es nur einen „Finger“. Nimm dort die Namen – oder ein Gerät mit Touchscreen.",
     "faq4q": "Werden die Namen gespeichert?",
-    "faq4a": "Nur auf deinem Gerät, damit sie beim nächsten Mal noch da sind. Nichts wird an einen Server geschickt."
+    "faq4a": "Nur auf deinem Gerät, damit sie beim nächsten Mal noch da sind. Nichts wird an einen Server geschickt.",
+    "faq5q": "Was passiert beim Würfeln bei Gleichstand?",
+    "faq5a": "Haben mehrere die höchste Zahl, würfeln nur sie noch einmal – so lange, bis eine Person allein vorne liegt."
   }
 }

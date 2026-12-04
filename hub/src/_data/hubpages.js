@@ -1,27 +1,36 @@
-// The hub's own pages besides the start page (text pages and tools), one folder each below
-// every language folder: hostelgames.com/<path>/ and hostelgames.com/de/<path>/.
-// Texts of a page: <key> in the hub's i18n (seoT, seoD, h1, sub, …).
+// The hub's own pages besides the start page (text pages and tools). Each page has a folder below
+// every language folder, translated per language: <key>.slug in the hub's i18n, e.g.
+// hostelgames.com/who-goes-first/ and hostelgames.com/de/wer-faengt-an/.
+// Texts of a page: <key> in the hub's i18n (slug, seoT, seoD, h1, sub, …).
 //
-// The same folders hold games without a domain of their own (hostelgames.com/kniffel/), so a
-// game's path must never be one of these folders, and no folder may be a language code.
-// The build stops if one is.
+// Games without a domain of their own sit in the same place (hostelgames.com/kniffel/). A clash is
+// unlikely, but the build stops if a folder is a game's path or a language code.
 //
-// New page: add it here, create hub/src/<path>.njk (layout: layouts/hubpage.njk) and its texts.
+// New page: add its key here, create hub/src/<name>.njk (layout: layouts/hubpage.njk) and its texts.
 import games from "@hostelgames/core/games";
 import { LANGUAGE_CODES } from "@hostelgames/core/languages";
+import languages from "./languages.js";
 
-export const HUB_PAGES = [
-  { key: "offline", path: "offline" },
-  { key: "whoStarts", path: "who-goes-first" },
-];
+const list = [{ key: "offline" }, { key: "whoStarts" }];
 
-// Folders kept free for hub pages planned for later (see content plan), so no game takes them.
-export const RESERVED = ["about", "tools", "printables", "scoresheets", "quiz", "faq", "compare", "hostels", "suggest", "new", "assets"];
-
-const taken = new Map(games().map((game) => [game.path, game.slug]));
-for (const path of [...HUB_PAGES.map((page) => page.path), ...RESERVED]) {
-  if (taken.has(path)) throw new Error(`hub: folder "${path}" is kept for a hub page, but game ${taken.get(path)} uses it as its path`);
-  if (LANGUAGE_CODES.includes(path)) throw new Error(`hub: folder "${path}" is a language code`);
+/** Folder of a page in every language: { en: "who-goes-first/", de: "wer-faengt-an/" }. */
+function subpaths(key) {
+  return Object.fromEntries(
+    languages.map((lang) => {
+      const slug = lang.t[key]?.slug;
+      if (!slug || !/^[a-z0-9-]+$/.test(slug)) throw new Error(`hub: ${key}.slug (${lang.code}) must be lower case letters, digits and "-"`);
+      return [lang.code, `${slug}/`];
+    }),
+  );
 }
 
-export default HUB_PAGES;
+const taken = new Map(games().map((game) => [game.path, game.slug]));
+for (const { key } of list) {
+  for (const [code, folder] of Object.entries(subpaths(key))) {
+    const slug = folder.slice(0, -1);
+    if (taken.has(slug)) throw new Error(`hub: ${key}.slug (${code}) "${slug}" is the path of game ${taken.get(slug)}`);
+    if (LANGUAGE_CODES.includes(slug)) throw new Error(`hub: ${key}.slug (${code}) "${slug}" is a language code`);
+  }
+}
+
+export default { list, subpaths };

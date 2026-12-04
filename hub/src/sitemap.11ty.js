@@ -10,4 +10,4 @@ import hubPages from "./_data/hubpages.js";
 
 const hostedGames = visibleGames(site).filter((game) => !game.domain);
 
-export default createSitemap(site, languages, { games: hostedGames, paths: hubPages.map((page) => `${page.path}/`) });
+export default createSitemap(site, languages, { games: hostedGames, paths: hubPages.list.map((page) => hubPages.subpaths(page.key)) });

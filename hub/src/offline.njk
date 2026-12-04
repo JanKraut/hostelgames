@@ -3,11 +3,11 @@ pagination:
   data: languages
   size: 1
   alias: lang
-permalink: "{{ lang.path }}offline/"
+permalink: "{{ lang.path }}{{ lang.t.offline.slug }}/"
 layout: layouts/hubpage.njk
-subpath: "offline/"
 textKey: offline
 eleventyComputed:
+  subpath: "{{ lang.t.offline.slug }}/"
   pageTitle: "{{ lang.t.offline.seoT }}"
   pageDescription: "{{ lang.t.offline.seoD }}"
 ---

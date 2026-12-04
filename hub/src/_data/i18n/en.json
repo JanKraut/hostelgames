@@ -28,6 +28,7 @@
   "shH": "Share this page",
   "shLead": "Let the others at the table scan the code. Everyone can then pick a game and their own language.",
   "offline": {
+    "slug": "offline",
     "seoT": "Card game rules offline – even without Wi-Fi | Hostelgames",
     "seoD": "Bad hostel Wi-Fi? Open a game once while online and keep the rules, quick start and score sheet with you without internet – no app needed.",
     "h1": "Rules without Wi-Fi",
@@ -92,6 +93,7 @@
     "nextBtn": "Browse the games"
   },
   "whoStarts": {
+    "slug": "who-goes-first",
     "seoT": "Who goes first? Pick a random first player | Hostelgames",
     "seoD": "Everyone puts a finger on the phone and one person is picked at random. Or enter names and draw the first player or the whole order – free, no app.",
     "h1": "Who goes first?",
@@ -102,6 +104,10 @@
     "modeLabel": "How to pick",
     "modeFinger": "Fingers",
     "modeNames": "Names",
+    "modeDice": "Dice",
+    "diceCount": "Number of players",
+    "diceBtn": "Roll the dice",
+    "diceTie": "Tie – {names} roll again.",
     "padHint": "Everyone put a finger on the screen.",
     "padMore": "At least one more finger …",
     "padHold": "Hold still …",
@@ -136,6 +142,8 @@
     "faq3q": "Does it work on a computer?",
     "faq3a": "With a mouse there is only one “finger”. Use names there – or a device with a touchscreen.",
     "faq4q": "Are the names saved?",
-    "faq4a": "Only on your device, so they are still there next time. Nothing is sent to a server."
+    "faq4a": "Only on your device, so they are still there next time. Nothing is sent to a server.",
+    "faq5q": "What happens with a tie when rolling dice?",
+    "faq5a": "If several players roll the highest number, only they roll again – until one person is ahead alone."
   }
 }
