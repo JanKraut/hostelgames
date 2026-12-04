@@ -19,7 +19,12 @@ const subpathsOf = (pages) =>
     .map(([, sub]) => sub);
 
 function urlEntries(pages, languages) {
-  return subpathsOf(pages).flatMap((sub) => {
+  return subEntries(subpathsOf(pages), languages);
+}
+
+/** <url> entries of folders below each language folder, e.g. ["", "offline/"]. */
+function subEntries(subs, languages) {
+  return subs.flatMap((sub) => {
     const alternates = [
       ...languages.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.htmlLang}" href="${escape(l.url + sub)}"/>`),
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${escape(languages[0].url + sub)}"/>`,
@@ -32,11 +37,14 @@ function urlEntries(pages, languages) {
 export const hasSitemap = (site) => site.indexable && (site.game ? site.ownDomain && site.game.status === "live" : site.pathPrefix === "/");
 
 /** { "sitemap.xml": …, "robots.txt": … } of a site, or {} if it gets none. */
-export function sitemapFiles(site, languages, { games = [] } = {}) {
+// `paths`: further folders of the site itself below each language folder (the hub's own
+// pages, e.g. ["offline/"]), listed after its start page.
+export function sitemapFiles(site, languages, { games = [], paths = [] } = {}) {
   if (!hasSitemap(site)) return {};
   const root = site.origin + site.pathPrefix;
   const urls = [
     ...urlEntries(site.game?.pages ?? ["rules"], languages),
+    ...subEntries(paths, languages),
     ...games.flatMap((game) => urlEntries(game.pages, languageList(game.languages, `${root}${game.path}/`))),
   ];
   return {

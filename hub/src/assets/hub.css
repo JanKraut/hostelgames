@@ -162,3 +162,295 @@
   font-weight: 700;
   opacity: 0.8;
 }
+
+/* ---------- Text pages and tools (layouts/hubpage.njk) ---------- */
+
+/* Smaller header than the start page: smaller logo, heading as on game subpages */
+.hubhero .logo {
+  height: 4.6rem;
+}
+
+.hubhero .sitehead ~ h1 {
+  font-size: clamp(2rem, 9vw, 3.2rem);
+}
+
+.hubnote {
+  color: var(--muted);
+}
+
+/* Offline page: home screen instructions for iPhone and Android side by side */
+.howto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.howto-box {
+  padding: 1rem 1.2rem;
+  border: 1.5px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.howto-box h3 {
+  margin: 0 0 0.5rem;
+}
+
+.howto-box ol {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+}
+
+.howto-box li + li {
+  margin-top: 0.35rem;
+}
+
+/* ---------- Tool "Who goes first?" (assets/who-goes-first.js) ---------- */
+
+.wgf-modes {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  border: 1.5px solid var(--control-line);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.wgf-mode {
+  padding: 0.6rem 1.3rem;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wgf-mode + .wgf-mode {
+  border-inline-start: 1.5px solid var(--control-line);
+}
+
+.wgf-mode[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--card-ink);
+}
+
+/* Finger field: takes every touch, no scrolling, zooming, selecting or context menu */
+.wgf-pad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(62vh, 32rem);
+  padding: 1.5rem;
+  border: 2px dashed var(--control-line);
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+}
+
+.wgf-status {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  max-width: 18rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+
+.wgf-pad.is-picked .wgf-status {
+  color: var(--ink-strong);
+}
+
+.wgf-finger {
+  --c: var(--gold);
+  --size: 6.5rem;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--c) 35%, transparent);
+  pointer-events: none;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.wgf-finger.f1 { --c: var(--red); }
+.wgf-finger.f2 { --c: var(--card-green); }
+.wgf-finger.f3 { --c: var(--wood-a); }
+.wgf-finger.f4 { --c: var(--gold-line); }
+.wgf-finger.f5 { --c: var(--ko); }
+.wgf-finger.f6 { --c: var(--ok); }
+.wgf-finger.f7 { --c: var(--felt); }
+
+/* While the fingers rest: a ring closes around each of them (2 s, HOLD_MS in the script) */
+.wgf-finger::after {
+  content: "";
+  position: absolute;
+  inset: -0.9rem;
+  border-radius: 50%;
+  border: 0.3rem solid var(--c);
+  opacity: 0;
+}
+
+.is-waiting .wgf-finger::after {
+  animation: wgf-hold 2s linear forwards;
+}
+
+@keyframes wgf-hold {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.wgf-finger.is-winner {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 0.6rem color-mix(in srgb, var(--c) 45%, transparent), 0 0 0 100vmax color-mix(in srgb, var(--c) 18%, transparent);
+}
+
+.wgf-finger.is-out {
+  transform: scale(0.6);
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wgf-finger {
+    transition: none;
+  }
+
+  .is-waiting .wgf-finger::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Names */
+.wgf-form {
+  display: grid;
+  grid-template-columns: 1fr 9rem;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 30rem) {
+  .wgf-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wgf-field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.wgf-field textarea,
+.wgf-field input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--control-line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+
+.wgf-field textarea {
+  resize: vertical;
+}
+
+.wgf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Rectangular buttons with rounded corners, colours as the core's CTA button */
+.wgf-btn {
+  padding: 0.85rem 1.4rem;
+  border: 2px solid var(--gold);
+  border-radius: 0.75rem;
+  background: var(--gold);
+  color: var(--card-ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wgf-btn-2 {
+  background: transparent;
+  border-color: var(--control-line);
+  color: var(--ink);
+}
+
+.wgf-btn:hover {
+  box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.08);
+}
+
+.wgf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wgf-chips:empty {
+  display: none;
+}
+
+.wgf-chips li {
+  padding: 0.45rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.wgf-chips li.is-lit,
+.wgf-chips li.is-winner {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--card-ink);
+}
+
+.wgf-chips li.is-winner {
+  transform: scale(1.08);
+}
+
+.wgf-winner {
+  margin: 1rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.wgf-winner:empty {
+  display: none;
+}
+
+.wgf-order h3 {
+  margin: 1rem 0 0.4rem;
+}
+
+.wgf-order ol {
+  margin: 0;
+  padding-inline-start: 1.6rem;
+  font-weight: 700;
+}

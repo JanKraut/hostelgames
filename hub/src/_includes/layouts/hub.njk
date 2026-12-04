@@ -1,5 +1,5 @@
 {#- Frame of the hub pages, one per language (hub/hub.json). Pages set pageTitle,
-    pageDescription. share.js runs on every page: the QR button at the top (sitehead.njk). -#}
+    pageDescription and, below the start page, subpath (e.g. "offline/"; layouts/hubpage.njk). share.js runs on every page: the QR button at the top (sitehead.njk). -#}
 <!DOCTYPE html>
 <html lang="{{ lang.htmlLang }}">
 <head>
@@ -10,11 +10,12 @@
 {%- if not site.indexable %}
 <meta name="robots" content="noindex">
 {%- endif %}
-<link rel="canonical" href="{{ lang.url }}">
+{%- set sub = subpath or "" %}
+<link rel="canonical" href="{{ lang.url }}{{ sub }}">
 {%- for l in languages %}
-<link rel="alternate" hreflang="{{ l.htmlLang }}" href="{{ l.url }}">
+<link rel="alternate" hreflang="{{ l.htmlLang }}" href="{{ l.url }}{{ sub }}">
 {%- endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ languages[0].url }}">
+<link rel="alternate" hreflang="x-default" href="{{ languages[0].url }}{{ sub }}">
 <script>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 {%- if lang.path == "/" %}
 <script>{% include "redirect.njk" %}</script>
@@ -31,6 +32,9 @@
 <link rel="stylesheet" href="/assets/core/fonts.css?v={{ assetVersion }}">
 <link rel="stylesheet" href="/assets/core/core.css?v={{ assetVersion }}">
 <link rel="stylesheet" href="/assets/hub.css?v={{ assetVersion }}">
+{%- if script %}
+<script type="module" src="/assets/{{ script }}?v={{ assetVersion }}"></script>
+{%- endif %}
 {%- if share %}
 <script src="/assets/core/qrcode.js?v={{ assetVersion }}" defer></script>
 {%- endif %}
