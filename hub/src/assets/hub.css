@@ -507,3 +507,617 @@
   color: var(--muted);
   font-weight: 700;
 }
+
+/* ---------- Menu of hostelgames.com (hubnav.njk wide, hubmenu.njk phones) ----------
+   Top row: logo | Find | card, dice, drinking games (bigger) | More | Play online | tools.
+   The row is wider than the page text (up to 76rem); panels are cards below the row that
+   reach a little into the header. Phones (below 72rem): burger at the end of the row. */
+
+.sitehead:has(.hubnav) {
+  align-items: center;
+  width: min(76rem, calc(100vw - 2rem));
+  margin-left: calc(50% - min(38rem, 50vw - 1rem));
+}
+
+.hubnav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: 0.6rem;
+}
+
+.hn-btn,
+.hm-btn {
+  list-style: none;
+  cursor: pointer;
+}
+
+.hn-btn::-webkit-details-marker,
+.hm-btn::-webkit-details-marker,
+.hm-sum::-webkit-details-marker {
+  display: none;
+}
+
+.hn-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.6rem;
+  padding: 0 0.7rem;
+  border-radius: 8px;
+  color: var(--head-text);
+  font-size: 1.05rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hn-btn.hn-sm {
+  color: var(--head-soft);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.hn-btn:hover {
+  background: var(--head-chip);
+}
+
+.hn[open] > .hn-btn {
+  background: var(--surface);
+  color: var(--ink-strong);
+}
+
+.hn[open] > .hn-btn .hn-i,
+.hm-sec[open] > .hm-sum .hn-i {
+  transform: rotate(180deg);
+}
+
+.hn-sep {
+  width: 1px;
+  height: 1.6rem;
+  margin: 0 0.3rem;
+  background: var(--shade-20);
+}
+
+.hn-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.6rem;
+  margin-left: auto;
+  padding: 0 1rem;
+  border-radius: 8px;
+  background: var(--felt-btn);
+  color: var(--felt-btn-text);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Panel: a card below the row, as wide as the row */
+.hn-panel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px var(--shade-16);
+  color: var(--ink);
+  text-align: left;
+}
+
+.hn-panel-small {
+  left: auto;
+  width: min(62rem, 100%);
+}
+
+.hn-panel-small .hn-tx {
+  white-space: nowrap;
+}
+
+.hn-row {
+  display: flex;
+}
+
+.hn-cols {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  padding: 1.2rem 0.8rem;
+}
+
+.hn-col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.2rem 1rem;
+}
+
+.hn-col + .hn-col {
+  border-left: 1px solid var(--line);
+}
+
+.hn-cap {
+  margin: 0.2rem 0.6rem 0.4rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Entries: icon, label (second line small), "soon" */
+.hn-item,
+.hn-game {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.2rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hn-item[href]:hover,
+.hn-game[href]:hover,
+.hn-name[href]:hover {
+  background: var(--summary-hover);
+}
+
+.hn-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 6px;
+  background: var(--summary-hover);
+  color: var(--gold-line);
+}
+
+.hn-tx {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.hn-tx small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hn-soon {
+  flex: none;
+  margin-left: auto;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.hn-badge {
+  flex: none;
+  margin-left: auto;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: var(--summary-hover);
+  color: var(--gold-line);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.hn-arr {
+  margin-left: auto;
+  color: var(--gold-line);
+  font-weight: 800;
+}
+
+/* Small picture of a game: mini cards or dice on a light tile */
+.hn-art {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3rem;
+  border-radius: 6px;
+  background: var(--summary-hover);
+}
+
+.hn-art .ch-card {
+  min-width: 22px;
+  height: 30px;
+  margin: 0 -5px;
+  font-size: 0.72rem;
+}
+
+.hn-art .ch-card:nth-child(odd) {
+  transform: rotate(-9deg);
+}
+
+.hn-art .ch-card:nth-child(even) {
+  transform: rotate(8deg) translateY(2px);
+}
+
+.hn-art .die {
+  --d: 20px;
+  margin: 0 1px;
+}
+
+.hn-art .die:nth-child(odd) {
+  transform: rotate(-10deg);
+}
+
+.hn-art .die:nth-child(even) {
+  transform: rotate(9deg) translateY(3px);
+}
+
+.hn-art-ic {
+  color: var(--ink);
+}
+
+.hn-game .hn-tx {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* "More games": names in two columns, games still to come lighter */
+.hn-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+.hn-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hn-name.is-soon {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.hn-name .hn-soon {
+  margin-left: 0;
+}
+
+.hn-line {
+  margin-top: 0.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.hn-note {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: auto 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: var(--summary-hover);
+  font-size: 0.9rem;
+}
+
+.hn-note .hn-ic {
+  background: var(--surface);
+}
+
+/* Big dark tile on the right */
+.hn-catch {
+  position: relative;
+  display: flex;
+  flex: 0 0 19rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  overflow: hidden;
+  padding: 1.5rem;
+  background: var(--felt-btn);
+  color: var(--paper);
+}
+
+.hn-k {
+  color: var(--felt-btn-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hn-h {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hn-h-big {
+  font-size: 2.1rem;
+}
+
+.hn-s {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.hn-catch p {
+  margin: 0.6rem 0 1rem;
+  color: var(--paper);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.hn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.8rem;
+  margin-top: auto;
+  padding: 0 1.1rem;
+  border-radius: 8px;
+  background: var(--felt-btn-text);
+  color: var(--felt-btn);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hn-catch > .hn-art {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.4rem;
+  background: none;
+}
+
+.hn-catch > .hn-art .ch-card {
+  min-width: 26px;
+  height: 36px;
+}
+
+.hn-catch > .hn-art .die {
+  --d: 28px;
+}
+
+/* Bottom bar with "All … games" */
+.hn-bar {
+  padding: 0.8rem 1.4rem;
+  border-top: 1px solid var(--line);
+  background: var(--page);
+}
+
+.hn-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.8rem;
+  padding: 0 1.2rem;
+  border-radius: 8px;
+  background: var(--head-bg);
+  color: var(--head-text);
+  font-weight: 800;
+}
+
+a.hn-item:not([href]),
+a.hn-game:not([href]),
+a.hn-name:not([href]),
+a.hn-all:not([href]),
+a.hn-cta:not([href]),
+a.hm-chip:not([href]) {
+  cursor: default;
+}
+
+/* ---------- Phones and narrow screens: burger menu ---------- */
+.hm {
+  display: none;
+}
+
+.hm-btn .b-close,
+.hm[open] .b-open {
+  display: none;
+}
+
+.hm[open] .b-close {
+  display: inline;
+}
+
+.hm[open] > .hm-btn {
+  background: var(--surface);
+  color: var(--ink-strong);
+}
+
+.hm-panel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px var(--shade-16);
+  color: var(--ink);
+  text-align: left;
+}
+
+.hm-sec {
+  border-bottom: 1px solid var(--line);
+}
+
+.hm-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.2rem;
+  padding: 0 1.1rem;
+  list-style: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.hm-sum.hn-sm {
+  color: var(--muted);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.hm-sec[open] > .hm-sum,
+.hm-body {
+  background: var(--page);
+}
+
+.hm-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0.2rem 0.75rem 0.9rem;
+}
+
+.hm-body .hn-cap {
+  margin: 0.9rem 0.4rem 0.2rem;
+}
+
+.hm-grp {
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.35rem;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.hm-body .hn-cap + .hm-grp {
+  margin-top: 0.2rem;
+}
+
+.hm-grp > .hn-item + .hn-item,
+.hm-grp > .hn-game + .hn-game,
+.hm-chips + .hn-item {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.hm-random {
+  margin-top: 0.5rem;
+  border: 1.5px dashed var(--control-line);
+  border-radius: 8px;
+}
+
+.hm-catch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 0.9rem;
+  border-radius: 8px;
+  background: var(--felt-btn);
+  color: var(--paper);
+}
+
+.hm-ct {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hm-catch .hn-h {
+  font-size: 1.15rem;
+}
+
+.hm-catch .hn-s {
+  font-size: 0.8rem;
+}
+
+.hm-catch .hn-cta {
+  height: 2.5rem;
+  margin: 0 0 0 auto;
+  padding: 0 0.8rem;
+  font-size: 0.9rem;
+}
+
+.hm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 0.35rem;
+}
+
+.hm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: var(--page);
+  box-shadow: 0 0 0 1px var(--line);
+  color: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hm-chip.is-soon {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.hm-chip .hn-soon {
+  margin-left: 0;
+}
+
+.hm-all {
+  justify-content: center;
+  margin-top: 0.7rem;
+}
+
+.hm-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+}
+
+.hm-foot .hn-play {
+  flex: 1;
+  margin: 0;
+}
+
+@media (max-width: 72rem) {
+  .hubnav {
+    display: none;
+  }
+
+  .hm {
+    display: block;
+  }
+
+  /* Light / dark switch moves into the menu, as on the game pages */
+  .sitehead:has(.hm) .toptheme {
+    display: none;
+  }
+
+  .sitehead:has(.hubnav) {
+    width: auto;
+    margin-left: 0;
+  }
+}
