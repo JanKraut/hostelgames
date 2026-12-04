@@ -1,28 +1,15 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}"
-layout: game
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.rulesT }}"
-  pageDescription: "{{ lang.t.seo.rulesD }}"
----
-{%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta, nextSteps -%}
+{%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta -%}
 {#- Rules page, one per language. Sections follow the course of a round:
     setup, card values, one turn, card powers, stacking, calling Cambio, scoring,
     then variants and FAQ. Texts in src/_data/i18n, styles in src/assets/styles.css. -#}
 {%- from "card.njk" import card, back, stack, cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{% include "hero.njk" %}
 
 {{ secnav(t.navLabel, [
   ["setup", r.nSetup],
   ["values", r.nValues],
-  ["turn", r.nTurn],
+  ["how-to-play", r.nPlay],
   ["powers", r.nPowers],
   ["stacking", r.nStacking],
   ["cambio", r.nCambio],
@@ -65,7 +52,7 @@ eleventyComputed:
     <p>{{ r.valuesP | safe }}</p>
   </section>
 
-  <section id="turn">
+  <section id="how-to-play">
     <h2>{{ r.turnH }}</h2>
     <h3 class="sub first">{{ r.turnStartH }}</h3>
     <p>{{ r.turnStartP | safe }}</p>
@@ -160,12 +147,5 @@ eleventyComputed:
 
   {{ faq(r) }}
 
-  {{ nextSteps([
-    [t.strategy.ctaQuickH, t.strategy.ctaQuickP, lang.path + "quickstart/", t.strategy.ctaQuickBtn],
-    [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn]
-  ]) }}
-
-  {% include "share.njk" %}
+  {% include "quiz.njk" %}
 </main>
-
-{% include "footer.njk" %}

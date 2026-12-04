@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Regras do jogo de dados e como jogar",
-    "nTurn": "A tua vez",
+    "nPlay": "A tua vez",
     "nUpper": "Parte superior",
     "nLower": "Parte inferior",
     "nScoring": "Pontuação",

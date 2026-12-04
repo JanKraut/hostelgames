@@ -3,9 +3,9 @@
   "rules": {
     "h1": "Jule",
     "h1sub": "Dice game rules & Silent Jule",
-    "nTurn": "Your turn",
+    "nPlay": "Your turn",
     "nBack": "Way back",
-    "nWin": "Winning",
+    "nScoring": "Winning",
     "nSilent": "Silent Jule",
     "setupLead": "Jule works with any number of players from two upwards. All you need:",
     "setup1": "<strong>One die</strong> – a dice cup is nice but not required.",

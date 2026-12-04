@@ -1,6 +1,6 @@
 {#- "Share the guide" box with QR code. Points to the page it is on.
-    Pages that include it set `share: true` in their front matter; the layout then loads
-    /assets/core/qrcode.js right away. The QR button at the top of every page opens the same
+    The layout puts it at the end of <main> on the rules, strategy and quick start pages
+    (`share`, set by the core plugin) and then loads /assets/core/qrcode.js right away. The QR button at the top of every page opens the same
     box as a popup (sitehead.njk).
     Texts from the game's i18n: shH, shLead, shAlt, shBtn, shCopy, shCopied, shClose. -#}
 {%- from "sharebox.njk" import sharebox -%}

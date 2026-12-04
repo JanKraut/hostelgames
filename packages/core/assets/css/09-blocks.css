@@ -734,3 +734,97 @@ ol.steps p {
 .sheet-cta p {
   margin-top: 0;
 }
+
+/* ---------- Prüfbox „Was darf drauf?“ (.check, .ck-row, .ck …: Arschloch, Mau-Mau) ---------- */
+
+.check {
+  margin: 1.2rem 0 0.4rem;
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+
+.ck-q {
+  margin: 0 0 0.8rem;
+  color: var(--ink-strong);
+  font-weight: 800;
+}
+
+.ck-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+@media (max-width: 30rem) {
+  .ck-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ck {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0.7rem 0.4rem 0.5rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.ck p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ck-top {
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.ck-yes {
+  box-shadow: 0 0 0 2px var(--ok) inset;
+}
+
+.ck-yes b {
+  color: var(--ok);
+}
+
+.ck-no {
+  box-shadow: 0 0 0 2px var(--line) inset;
+  color: var(--muted);
+}
+
+.ck-no b {
+  color: var(--ko);
+}
+
+.ck-no .ck-cards {
+  opacity: 0.55;
+}
+
+/* ok / ko from the core are too dark on the dark surface: lighter shades there. */
+:root[data-theme="dark"] .check {
+  --ok: #5fcf8e;
+  --ko: #ff8b7b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .check {
+    --ok: #5fcf8e;
+    --ko: #ff8b7b;
+  }
+}
+
+.ck-cards {
+  display: flex;
+  height: 62px;
+  align-items: center;
+}
+
+.ck-cards .card + .card {
+  margin-left: -24px;
+}

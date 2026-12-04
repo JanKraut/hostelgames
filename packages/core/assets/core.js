@@ -10,6 +10,17 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register(new URL("../../sw.js", import.meta.url)).catch(() => {});
 }
 
+// ---------- Old section links of the rules page ----------
+// The rules pages use the same anchors in every game (setup, how-to-play, scoring, variants, faq).
+// Links shared before the change still land on the right section.
+
+const OLD_SECTIONS = { turn: "how-to-play", winning: "scoring", "round-end": "scoring", endgame: "scoring", ranks: "scoring" };
+const oldSection = OLD_SECTIONS[location.hash.slice(1)];
+if (oldSection && !document.getElementById(location.hash.slice(1)) && document.getElementById(oldSection)) {
+  history.replaceState(null, "", `#${oldSection}`);
+  document.getElementById(oldSection).scrollIntoView();
+}
+
 // ---------- Light / dark switch ----------
 // Without a saved choice the page follows the system setting (CSS media query).
 // The choice is applied before the page is drawn by the inline script in base.njk.

@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Pravidla a návod kostkové hry",
-    "nTurn": "Tvůj tah",
+    "nPlay": "Tvůj tah",
     "nUpper": "Horní část",
     "nLower": "Dolní část",
     "nScoring": "Bodování",

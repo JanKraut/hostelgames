@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Tärningsspel – regler & instruktioner",
-    "nTurn": "Din tur",
+    "nPlay": "Din tur",
     "nUpper": "Övre delen",
     "nLower": "Nedre delen",
     "nScoring": "Poäng",

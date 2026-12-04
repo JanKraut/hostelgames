@@ -1,33 +1,13 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}quickstart/"
-layout: game
-subpath: "quickstart/"
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.quickT }}"
-  pageDescription: "{{ lang.t.seo.quickD }}"
----
 {#- Quickstart: kompakter Spickzettel für den Tisch – Ablauf, Farbrangfolge & Stichpunkte,
     Figurenpunkte & Zielwerte, Rubber-Boni, Kartenrangfolge. Texte unter `quick` und `rules`. -#}
-{%- from "blocks.njk" import nextSteps -%}
+{%- from "blocks.njk" import cheatSheet, chRule, nextSteps -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set k = t.quick -%}
-{% include "hero.njk" %}
 
 <main class="wrap quick">
-  <section id="cheat-sheet">
-    <div class="cheat cheat2">
-      <h2>{{ k.h }}</h2>
-
-      <div class="ch-block ch-rule">
-        <div class="ch-icon" aria-hidden="true">13</div>
-        <div><h3>{{ k.ruleH }}</h3><p>{{ k.rule | safe }}</p></div>
-      </div>
+  {% call cheatSheet(k.h) %}
+      {{ chRule("13", k.ruleH, k.rule) }}
 
       <div class="ch-block">
         <h3>{{ k.suitsH }}</h3>
@@ -84,15 +64,10 @@ eleventyComputed:
         <div class="ch-rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
         <p>{{ k.rankNote | safe }}</p>
       </div>
-    </div>
-  </section>
+  {% endcall %}
 
   {{ nextSteps([
     [k.ctaRulesH, k.ctaRulesP, lang.path, k.ctaRulesBtn],
     [k.ctaStratH, k.ctaStratP, lang.path + "strategy/", k.ctaStratBtn]
   ]) }}
-
-  {% include "share.njk" %}
 </main>
-
-{% include "footer.njk" %}

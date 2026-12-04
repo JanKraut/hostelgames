@@ -1,21 +1,7 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}"
-layout: game
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.rulesT }}"
-  pageDescription: "{{ lang.t.seo.rulesD }}"
----
 {%- from "blocks.njk" import secnav, steps, faq, variants, nextSteps -%}
 {%- from "card.njk" import card, back, stack, cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-
-{% include "hero.njk" %}
 
 {{ secnav(t.navLabel, [
   ["setup", r.nSetup],
@@ -23,7 +9,7 @@ eleventyComputed:
   ["swap", r.nSwap],
   ["how-to-play", r.nPlay],
   ["special-cards", r.nSpecial],
-  ["endgame", r.nEnd],
+  ["scoring", r.nScoring],
   ["faq", r.nFaq],
   ["practice", r.nPractice, "js-only"],
   [lang.path + "play/", t.game.ctaBtn]
@@ -139,7 +125,7 @@ eleventyComputed:
 
   {% include "specials.njk" %}
 
-  <section id="endgame">
+  <section id="scoring">
     <h2>{{ r.endH }}</h2>
 
     <h3 class="sub first">{{ r.e1h }}</h3>
@@ -186,8 +172,4 @@ eleventyComputed:
   {{ nextSteps([
     [t.game.ctaH, t.game.ctaP, lang.path + "play/", t.game.ctaBtn]
   ], "play-bots") }}
-
-  {% include "share.njk" %}
 </main>
-
-{% include "footer.njk" %}

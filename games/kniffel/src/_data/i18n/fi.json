@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Noppapelin säännöt & peliohjeet",
-    "nTurn": "Vuorosi",
+    "nPlay": "Vuorosi",
     "nUpper": "Yläosa",
     "nLower": "Alaosa",
     "nScoring": "Pistelasku",

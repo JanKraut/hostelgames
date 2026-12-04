@@ -1,5 +1,6 @@
 // What is special about Schafkopf. Head, menus, links, share box, narrow phones, fact sheet,
-// FAQ, language redirect and 404 are tested for every game in @hostelgames/core/testing.
+// FAQ, language redirect and 404 are tested for every game in @hostelgames/core/testing, and so are
+// the headings, the section bar, FAQ, variants and mistakes (counted from the texts).
 import { test, expect, open, siteTests } from "@hostelgames/core/testing";
 import { languages, site } from "@hostelgames/core/game";
 
@@ -13,13 +14,11 @@ for (const lang of languages) {
 
   test(`${lang.code}: rules page with its header and all sections`, async ({ page }) => {
     await open(page, lang);
-    await expect(page.locator(".hero h1")).toHaveText(`${r.h1} ${r.h1sub}`);
     for (const id of SECTIONS) await expect(page.locator(`section#${id}`)).toHaveCount(1);
     await expect(page.locator("#setup h2")).toHaveText(r.setupH);
     await expect(page.locator("#trumps h2")).toHaveText(r.trH);
     const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     expect(nav).toEqual(SECTIONS.map((id) => `#${id}`));
-    await expect(page.locator("#faq details")).toHaveCount(8);
     await expect(page.locator(".hero #factsheet .fs-cards .card")).toHaveCount(2);
   });
 
@@ -51,10 +50,7 @@ for (const lang of languages) {
   const r = lang.t.rules;
 
   test(`${lang.code}: strategy page with example hands and all sections`, async ({ page }) => {
-    const s = lang.t.strategy;
     await open(page, lang, "strategy/");
-    await expect(page.locator(".hero h1")).toHaveText(s.h1);
-    await expect(page.locator(".pagetabs a[aria-current=page]")).toHaveText(lang.t.pgStrategy);
     const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     expect(nav).toEqual(STRATEGY_SECTIONS.map((id) => `#${id}`));
     for (const id of STRATEGY_SECTIONS) await expect(page.locator(`main section#${id} h2`)).toBeVisible();
@@ -62,15 +58,10 @@ for (const lang of languages) {
     await expect(page.locator(".hands .hand")).toHaveCount(3);
     for (const hand of await page.locator(".hand .hand-cards").all()) await expect(hand.locator(".card")).toHaveCount(8);
     await expect(page.locator("#wenz-solo .rulecard")).toHaveCount(4);
-    await expect(page.locator("#mistakes .variants li")).toHaveCount(s.mistakes.length);
   });
 
   test(`${lang.code}: quick start page with the 14 trumps, card points and games`, async ({ page }) => {
-    const k = lang.t.quick;
     await open(page, lang, "quickstart/");
-    await expect(page.locator(".hero h1")).toHaveText(lang.t.h1);
-    await expect(page.locator(".pagetabs a[aria-current=page]")).toHaveText(lang.t.pgQuick);
-    await expect(page.locator(".cheat h2")).toHaveText(k.h);
     const trumps = await page.locator(".ch-trumps .ch-card").evaluateAll((all) => all.map((c) => c.textContent));
     expect(trumps).toEqual([
       ...["♣", "♠", "♥", "♦"].map((s) => r.rO + s),

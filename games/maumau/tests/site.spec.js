@@ -1,5 +1,6 @@
 // What is special about Mau-Mau. Head, menus, links, share box, narrow phones, tabs, fact sheet,
-// FAQ, language redirect and 404 are tested for every game in @hostelgames/core/testing.
+// FAQ, language redirect and 404 are tested for every game in @hostelgames/core/testing, and so are
+// the headings, the section bar, FAQ, variants and mistakes (counted from the texts).
 import { test, expect, open, siteTests } from "@hostelgames/core/testing";
 import { languages, site } from "@hostelgames/core/game";
 
@@ -12,7 +13,6 @@ const STRATEGY_SECTIONS = ["principle", "hand", "specials", "wishing", "endgame"
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header, sections, special cards and points`, async ({ page }) => {
     await open(page, lang);
-    await expect(page.locator(".hero h1")).toHaveText(`${lang.t.rules.h1} ${lang.t.rules.h1sub}`);
     for (const id of SECTIONS) await expect(page.locator(`section#${id}`)).toHaveCount(1);
     await expect(page.locator("#setup h2")).toHaveText(lang.t.rules.setupH);
     await expect(page.locator("#special h2")).toHaveText(lang.t.rules.spH);
@@ -25,26 +25,20 @@ for (const lang of languages) {
     await expect(page.locator(".rulecard h3")).toHaveText([lang.t.rules.sp7H, lang.t.rules.sp8H, lang.t.rules.spjH]);
     await expect(page.locator(".call-word")).toHaveText([lang.t.rules.mauWord1, lang.t.rules.mauWord2]);
     await expect(page.locator(".points li")).toHaveCount(8);
-    await expect(page.locator("#faq details")).toHaveCount(7);
     await expect(page.locator(".hero #factsheet .fs-cards .card")).toHaveCount(2);
   });
 
   test(`${lang.code}: strategy page with hand example, specials and sections`, async ({ page }) => {
-    const s = lang.t.strategy;
     await open(page, lang, "strategy/");
-    await expect(page.locator(".hero h1")).toHaveText(s.h1);
     const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     expect(nav).toEqual(STRATEGY_SECTIONS.map((id) => `#${id}`));
     for (const id of STRATEGY_SECTIONS) await expect(page.locator(`main section#${id} h2`)).toBeVisible();
     await expect(page.locator(".playex .px-cards .card")).toHaveCount(4);
     await expect(page.locator("#specials .rulecard")).toHaveCount(3);
-    await expect(page.locator("#mistakes .variants li")).toHaveCount(s.mistakes.length);
   });
 
   test(`${lang.code}: quick start page with specials, Mau calls and points`, async ({ page }) => {
     await open(page, lang, "quickstart/");
-    await expect(page.locator(".hero h1")).toHaveText(lang.t.h1);
-    await expect(page.locator(".cheat h2")).toHaveText(lang.t.quick.h);
     await expect(page.locator(".ch-specials li")).toHaveCount(3);
     await expect(page.locator(".ch-rows li")).toHaveCount(2);
     await expect(page.locator(".ch-pts li")).toHaveCount(8);

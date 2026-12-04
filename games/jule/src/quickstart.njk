@@ -1,33 +1,13 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}quickstart/"
-layout: game
-subpath: "quickstart/"
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.quickT }}"
-  pageDescription: "{{ lang.t.seo.quickD }}"
----
 {#- Quickstart: kompakter Spickzettel für Jule – Grundregel, Hin- und Rückweg mit
     Würfeln, Umdrehen & Gewinnen, Stumme Jule. Texte unter `quick`. -#}
-{%- from "blocks.njk" import nextSteps -%}
 {%- from "dice.njk" import die -%}
+{%- from "blocks.njk" import cheatSheet, chRule -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
-{% include "hero.njk" %}
 
 <main class="wrap quick">
-  <section id="cheat-sheet">
-    <div class="cheat cheat2">
-      <h2>{{ k.h }}</h2>
-
-      <div class="ch-block ch-rule">
-        <div class="ch-icon" aria-hidden="true">1×</div>
-        <div><h3>{{ k.ruleH }}</h3><p>{{ k.rule | safe }}</p></div>
-      </div>
+  {% call cheatSheet(k.h) %}
+      {{ chRule("1×", k.ruleH, k.rule) }}
 
       <div class="ch-block">
         <h3>{{ k.pathH }}</h3>
@@ -49,19 +29,6 @@ eleventyComputed:
         <p>{{ k.win | safe }}</p>
       </div>
 
-      <div class="ch-block ch-rule">
-        <div class="ch-icon ch-emoji" aria-hidden="true">🤫</div>
-        <div><h3>{{ t.rules.silentH }}</h3><p>{{ k.silent | safe }}</p></div>
-      </div>
-    </div>
-  </section>
-
-  {{ nextSteps([
-    [k.ctaStratH, k.ctaStratP, lang.path + "strategy/", k.ctaStratBtn],
-    [k.ctaRulesH, k.ctaRulesP, lang.path, k.ctaRulesBtn]
-  ]) }}
-
-  {% include "share.njk" %}
+      {{ chRule("🤫", t.rules.silentH, k.silent, "ch-emoji") }}
+  {% endcall %}
 </main>
-
-{% include "footer.njk" %}

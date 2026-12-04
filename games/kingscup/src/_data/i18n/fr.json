@@ -3,7 +3,7 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Règles du jeu à boire et signification de chaque carte",
-    "nTurn": "Ton tour",
+    "nPlay": "Ton tour",
     "nCards": "Les cartes",
     "nKings": "Les rois",
     "nSafe": "Prudence",

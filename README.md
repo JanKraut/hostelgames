@@ -38,7 +38,7 @@ liegen nur seine eigenen Inhalte:
 | --- | --- |
 | `game.json` | Einzige Quelle für Name, Kategorie, Domain, Status, Sprachen, Seiten, Steckbrief, ähnliche Spiele |
 | `eleventy.config.js`, `playwright.config.js` | je eine Zeile, übernehmen die Konfiguration aus dem Core |
-| `src/index.njk` | Regelseite (`/`, `/de/` …) |
+| `src/index.njk` | Regelseite (`/`, `/de/` …), ohne Front Matter: Adresse, Layout, Titel, Kopf, Weiter-Kästen, Teilen-Box und Footer setzt der Core |
 | `src/strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk` | optionale weitere Seiten, müssen zu `pages` in `game.json` passen |
 | `src/_includes/hero-art.njk`, `factsheet-art.njk` | eigene Grafiken für Kopfbereich und Steckbrief (optional: `notfound-art.njk`, `quiz-stage.njk`) |
 | `src/_data/i18n/*.json` | Texte pro Sprache, Referenz `en.json` |
@@ -126,14 +126,23 @@ Danach nur noch Inhalt:
    Wertung (`scoring`); eigene Styles nur in `src/assets/styles.css`.
 4. `npm run build -- <slug>` und `npm test -- <slug>`.
 
+Seiten brauchen kein Front Matter und binden Kopf, Teilen-Box und Footer nicht selbst ein: Der
+Core macht jede Seite aus `pages` einmal pro Sprache, mit Adresse, Titel/Beschreibung aus
+`seo.<seite>T`/`D` und dem Layout, das Kopf (`hero.njk`), die Standard-Weiter-Kästen (wenn die Seite
+keine eigenen hat), die Teilen-Box am Ende von `<main>` und den Footer ergänzt. Das Quiz
+(`{% include "quiz.njk" %}` nach der FAQ, steht schon in jeder Regelseite) erscheint, sobald es
+`src/assets/quiz.js` gibt. Kurzanleitung: `{% call cheatSheet(k.h) %}…{% endcall %}` und
+`chRule(icon, überschrift, text)` aus `blocks.njk`.
+
 Alles Gemeinsame – Layout (`layout: game`), Kopf (`hero.njk`), Sprachmenü, Seitenreiter, Karten
 (`card.njk`), Würfel (`dice.njk`), Bausteine (`blocks.njk`: Abschnittsnavigation, Schritte,
 Varianten, FAQ, Weiter-Kästen), Teilen-Box, Quiz, 404-Seite, Footer und Tracking – kommt aus dem
 Core. Standardtexte (Teilen-Box, Seitennamen, Quiz, 404, Steckbrief-Beschriftungen,
 Standardüberschriften, Weiter-Kästen) stehen in `packages/core/i18n/standard/`; in die Texte des
 Spiels gehört nur, was es anders sagt. Tests: `siteTests({ languages, site })` aus
-`@hostelgames/core/testing` prüft alles, was jedes Spiel braucht (mit Quiz:
-`quiz: ["rules"]`); die eigene Spec testet nur, was das Spiel besonders macht.
+`@hostelgames/core/testing` prüft alles, was jedes Spiel braucht – auch Überschriften,
+Abschnittsleiste, Standard-Anker der Regelseite, FAQ, Varianten und Fehler (gezählt aus den Texten)
+und das Quiz (findet es selbst); die eigene Spec testet nur, was das Spiel besonders macht.
 
 ### `game.json`
 

@@ -1,26 +1,13 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}"
-layout: game
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.rulesT }}"
-  pageDescription: "{{ lang.t.seo.rulesD }}"
----
 {%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta, nextSteps -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Oberer Block, Unterer Block, Punkte & Ende, Varianten, FAQ, Teilen. -#}
 {%- from "dice.njk" import die, dice -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{% include "hero.njk" %}
 
 {{ secnav(t.navLabel, [
   ["setup", r.nSetup],
-  ["turn", r.nTurn],
+  ["how-to-play", r.nPlay],
   ["upper", r.nUpper],
   ["lower", r.nLower],
   ["scoring", r.nScoring],
@@ -44,7 +31,7 @@ eleventyComputed:
     {{ sheetCta(lang.path + "scoresheet/", r.setupCta, r.setupCtaBtn) }}
   </section>
 
-  <section id="turn">
+  <section id="how-to-play">
     <h2>{{ r.turnH }}</h2>
     <p class="lead">{{ r.turnLead | safe }}</p>
     {{ steps(r, "s") }}
@@ -130,8 +117,4 @@ eleventyComputed:
     [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn],
     [t.strategy.ctaSheetH, t.strategy.ctaSheetP, lang.path + "scoresheet/", t.strategy.ctaSheetBtn]
   ]) }}
-
-  {% include "share.njk" %}
 </main>
-
-{% include "footer.njk" %}

@@ -1,19 +1,6 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}quickstart/"
-layout: game
-subpath: "quickstart/"
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.quickT }}"
-  pageDescription: "{{ lang.t.seo.quickD }}"
----
 {#- Quickstart: Spickzettel für King’s Cup – dein Zug, alle 13 Karten, die vier Könige und
     verantwortungsvoll spielen. Kartennamen aus `rules` (feste Begriffe), Kurztexte unter `quick`. -#}
-{%- from "blocks.njk" import nextSteps -%}
+{%- from "blocks.njk" import cheatSheet, chRule -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set k = t.quick -%}
@@ -23,17 +10,10 @@ eleventyComputed:
   ["6", "6", "♥"], ["7", "7", "♣"], ["8", "8", "♦"], ["9", "9", "♠"], ["10", "10", "♥"],
   ["J", "j", "♣"], ["Q", "q", "♦"], ["K", "k", "♥"]
 ] -%}
-{% include "hero.njk" %}
 
 <main class="wrap quick">
-  <section id="cheat-sheet">
-    <div class="cheat">
-      <h2>{{ k.h }}</h2>
-
-      <div class="ch-block ch-rule">
-        <div class="ch-icon" aria-hidden="true">1</div>
-        <div><h3>{{ k.ruleH }}</h3><p>{{ k.rule | safe }}</p></div>
-      </div>
+  {% call cheatSheet(k.h, false) %}
+      {{ chRule("1", k.ruleH, k.rule) }}
 
       <div class="ch-block">
         <h3>{{ k.cardsH }}</h3>
@@ -60,15 +40,5 @@ eleventyComputed:
           {%- endfor %}
         </ul>
       </div>
-    </div>
-  </section>
-
-  {{ nextSteps([
-    [k.ctaStratH, k.ctaStratP, lang.path + "strategy/", k.ctaStratBtn],
-    [k.ctaRulesH, k.ctaRulesP, lang.path, k.ctaRulesBtn]
-  ]) }}
-
-  {% include "share.njk" %}
+  {% endcall %}
 </main>
-
-{% include "footer.njk" %}

@@ -3,7 +3,7 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Pravidla pitné hry a význam všech karet",
-    "nTurn": "Tvůj tah",
+    "nPlay": "Tvůj tah",
     "nCards": "Karty",
     "nKings": "Králové",
     "nSafe": "Hraj s mírou",

@@ -1,21 +1,7 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}strategy/"
-layout: game
-subpath: "strategy/"
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.strategyT }}"
-  pageDescription: "{{ lang.t.seo.strategyD }}"
----
-{%- from "blocks.njk" import secnav, strats, mistakes, nextSteps -%}
+{%- from "blocks.njk" import secnav, strats, mistakes -%}
 {#- Strategieseite: Grundprinzip, Tipps, typische Fehler. Texte unter `strategy`. -#}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
-{% include "hero.njk" %}
 
 {{ secnav(t.navLabel, [
   ["principle", s.principleNav],
@@ -37,13 +23,4 @@ eleventyComputed:
   </section>
 
   {{ mistakes(s) }}
-
-  {{ nextSteps([
-    [s.ctaQuickH, s.ctaQuickP, lang.path + "quickstart/", s.ctaQuickBtn],
-    [s.ctaRulesH, s.ctaRulesP, lang.path, s.ctaRulesBtn]
-  ]) }}
-
-  {% include "share.njk" %}
 </main>
-
-{% include "footer.njk" %}

@@ -1,17 +1,4 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}strategy/"
-layout: game
-subpath: "strategy/"
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.strategyT }}"
-  pageDescription: "{{ lang.t.seo.strategyD }}"
----
-{%- from "blocks.njk" import secnav, strats, mistakes, nextSteps -%}
+{%- from "blocks.njk" import secnav, strats, mistakes -%}
 {#- Strategieseite für King’s Cup: Grundprinzip, Ziehen ohne den Ring zu brechen, Tipps für die
     kniffligen Karten (A, 8, 9, 10, J, Q), die Könige, das eigene Tempo und typische Fehler.
     Texte unter `strategy`, Kartennamen aus `rules` (feste Begriffe). -#}
@@ -21,7 +8,6 @@ eleventyComputed:
 {%- set s = t.strategy -%}
 {#- Rang, Key, Farbe der Beispielkarte – dieselben Farben wie auf der Regelseite. -#}
 {%- set TRICKY = [["A", "a", "♠"], ["8", "8", "♦"], ["9", "9", "♠"], ["10", "10", "♥"], ["J", "j", "♣"], ["Q", "q", "♦"]] -%}
-{% include "hero.njk" %}
 
 {{ secnav(t.navLabel, [
   ["principle", s.principleNav],
@@ -75,13 +61,4 @@ eleventyComputed:
   </section>
 
   {{ mistakes(s) }}
-
-  {{ nextSteps([
-    [s.ctaQuickH, s.ctaQuickP, lang.path + "quickstart/", s.ctaQuickBtn],
-    [s.ctaRulesH, s.ctaRulesP, lang.path, s.ctaRulesBtn]
-  ]) }}
-
-  {% include "share.njk" %}
 </main>
-
-{% include "footer.njk" %}

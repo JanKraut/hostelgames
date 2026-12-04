@@ -1,27 +1,14 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}"
-layout: game
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.rulesT }}"
-  pageDescription: "{{ lang.t.seo.rulesD }}"
----
-{%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta, nextSteps -%}
+{%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Kartenwerte,
     Spielzug, Fähigkeiten, „Cabo“ ansagen, Punkte, Varianten, FAQ, Teilen. -#}
 {%- from "card.njk" import card, back, cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{% include "hero.njk" %}
 
 {{ secnav(t.navLabel, [
   ["setup", r.nSetup],
   ["values", r.nValues],
-  ["turn", r.nTurn],
+  ["how-to-play", r.nPlay],
   ["powers", r.nPowers],
   ["cabo", r.nCabo],
   ["scoring", r.nScoring],
@@ -66,7 +53,7 @@ eleventyComputed:
     <p>{{ r.valP | safe }}</p>
   </section>
 
-  <section id="turn">
+  <section id="how-to-play">
     <h2>{{ r.turnH }}</h2>
     <p class="lead">{{ r.turnLead | safe }}</p>
     <div class="decide">
@@ -156,12 +143,5 @@ eleventyComputed:
 
   {{ faq(r) }}
 
-  {{ nextSteps([
-    [t.strategy.ctaQuickH, t.strategy.ctaQuickP, lang.path + "quickstart/", t.strategy.ctaQuickBtn],
-    [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn]
-  ]) }}
-
-  {% include "share.njk" %}
+  {% include "quiz.njk" %}
 </main>
-
-{% include "footer.njk" %}
