@@ -17,7 +17,8 @@ Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.m
 - Aufbau der `CLAUDE.md` eines Spiels: Vorlage `docs/vorlage-spiel-claude.md`.
 - Ordner = Domain ohne Endung (`shitheadgame.de` → `shitheadgame`, ohne Domain: `slug`).
 
-Neues Spiel: `npm run new-game -- <slug> --name "Name" [--category dice] [--domain https://…]`, dann nur die
+Neues Spiel: `npm run new-game -- <slug> --name "Name" [--family trick|shedding|climbing|golf|dice|drinking] [--domain https://…]`
+(Familien: `npm run new-game -- --families`), dann nur die
 `TODO`-Texte (de + en, `npm run check -- <slug>` listet sie), `CLAUDE.md` und Bilder füllen. Kein anderes Spiel als Vorlage lesen.
 Verfügbare Core-Makros, CSS-Klassen, Tokens, Standard-Keys und Quiz-/Block-Helfer: `docs/core-components.md` (statt `packages/core/` einzeln zu lesen).
 
@@ -39,9 +40,13 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
 ## Einheitliches Spiel
 - **Regelseite** mit festen Anker-IDs in dieser Reihenfolge: `setup`, `how-to-play`, spielspezifische
   Abschnitte (eigene IDs), `scoring` (falls es eine Wertung/ein Spielende gibt), `variants`, `faq`,
-  danach das Quiz. `npm run check` warnt bei fehlenden und lehnt alte IDs (`turn`, `winning` …) ab.
+  danach das Quiz. **Die Abschnitte stehen nur in `sections` der `game.json`** – daraus entsteht die
+  Abschnittsleiste (Beschriftung `rules.nav.<anker-id>`); `npm run check` und die Tests prüfen die Seite dagegen.
+  Neuer Abschnitt: `<section id="…">` in `src/index.njk`, ID in `sections`, Text in `rules.nav`.
 - **Kopfbild:** jedes Spiel hat ein eigenes (`src/_includes/hero-art.njk`).
-- **Quiz:** Block am Ende der Regelseite, kein eigener Reiter; erscheint mit `src/assets/quiz.js`.
+- **Quiz:** Block am Ende der Regelseite, kein eigener Reiter. Feste Fragen nur in `quiz.json`
+  (`questions`: `q`, `a` true/false, `why`, Bild `cards`/`dice`/`claim`), ohne JavaScript; nur für
+  Fragen, die das Spiel selbst erzeugt, `src/assets/quiz.js`.
 - **Design:** keine Akzentfarbe pro Spiel oder Kategorie, keine neuen Farben – nur Core-Tokens, auch für
   Schatten und halbdurchsichtige Flächen (`--shade-NN`, `--light-NN`); `npm run check` warnt bei festen Farbwerten.
 
@@ -54,7 +59,7 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
   Begriff ohne Übersetzung bleibt überall gleich (nicht übersetzen). Bei Paaren `en / de` die übrigen
   Sprachen aus dem englischen Begriff übersetzen und auf allen Seiten gleich verwenden.
 - Einheitliches Key-Schema in jedem Spiel: oben `h1`, `sub`, `goal`, `seo`, `info`;
-  alle Texte der Regelseite unter `rules` (Navigation `nSetup`, `nPlay` … `nVar`, `nFaq`,
+  alle Texte der Regelseite unter `rules` (Abschnittsleiste `nav.<anker-id>`, Standard für `setup`, `variants`, `faq`, `practice`;
   Abschnitte `setupH`, `setupLead` …; Listen sind Arrays, keine nummerierten Keys: `variants: ["…"]`,
   `faq: [{ "q", "a" }]`, Schritte `<abschnitt>S: [{ "h", "p" }]` mit der Anker-ID des Abschnitts (`setupS`, `playS` für `how-to-play`, `swapS` …,
   Aufruf `steps(r.playS)`); neuer Eintrag = neues Element im Array, in jeder Sprache gleich viele; im Template

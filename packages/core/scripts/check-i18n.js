@@ -30,10 +30,13 @@
 //     no second line under the heading);
 //   - HTML tags are balanced and the same tags as in the default language are used;
 //   - links to #sections point to sections that exist in one of the --templates.
-// The rules page (src/index.njk) uses the standard anchors: setup, how-to-play, scoring, variants, faq
-// (setup, how-to-play, variants and faq missing is a warning; scoring is optional – a section
-// without content is left out); the old ones (turn,
-// winning, round-end, endgame) are an error. Step lists are named <section>S (setupS, playS …).
+// The rules page (src/index.njk): every anchor in "sections" of game.json is a section there (or in a
+// part it includes) and has its label rules.nav.<id> (lib/games.js checks the standard anchors and
+// their order); the old anchors (turn, winning, round-end, endgame) are an error. Step lists are
+// named <section>S (setupS, playS for how-to-play …) after a section of the page.
+// Numbered texts (faq1q, var1, playS1h …) are an error: lists are arrays.
+// Values that are not text (answer and picture of a quiz question) are the same in every language;
+// quiz questions in the texts (quiz.questions, includes/quiz.njk) are checked for their fields.
 // Lists (FAQ, variants, steps, strategy tips) are arrays: a language that has a list shows its whole
 // list, so its length must match the default language (error for strict languages, else a warning).
 // Texts that still start with "TODO" (new games, scripts/template/) are listed as open, not an error.
@@ -73,9 +76,10 @@ const STRICT = new Set([DEFAULT, ...args.strict.split(",").map((code) => code.tr
 
 // Only code and fallback are needed from the languages file.
 let LANGUAGES;
+let GAME = null;
 try {
   if (args.languages) ({ default: LANGUAGES } = await import(pathToFileURL(resolve(args.languages))));
-  else ({ languages: LANGUAGES } = await import("../lib/game.js"));
+  else ({ languages: LANGUAGES, site: { game: GAME } } = await import("../lib/game.js"));
 } catch (error) {
   console.error(`✗ ${args.languages ?? "game.json"}: languages could not be loaded: ${error.message}`);
   process.exit(1);
@@ -131,16 +135,14 @@ function unbalanced(text) {
 
 // Sections: <section id="…"> and the section macros of blocks.njk:
 // {{ faq(t) }}, {{ variants(t, "id") }}, {{ mistakes(s) }}, {{ nextSteps([…], "id") }}.
-const sectionIds = new Set(
-  TEMPLATES.flatMap((file) => {
-    const text = readFileSync(file, "utf8");
-    return [
-      ...[...text.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]),
-      ...[...text.matchAll(/\{\{\s*(faq|variants|mistakes)\(\s*[\w.]+\s*(?:,\s*"([^"]+)")?\s*\)/g)].map((m) => m[2] ?? m[1]),
-      ...[...text.matchAll(/\{\{\s*nextSteps\((?:(?!\}\})[\s\S])*?(?:,\s*"([^"]+)")?\s*\)\s*\}\}/g)].map((m) => m[1] ?? "next-steps"),
-    ];
-  }),
-);
+const idsIn = (text) => [
+  ...[...text.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]),
+  ...[...text.matchAll(/\{\{\s*(faq|variants|mistakes)\(\s*[\w.]+\s*(?:,\s*"([^"]+)")?\s*\)/g)].map((m) => m[2] ?? m[1]),
+  ...[...text.matchAll(/\{\{\s*nextSteps\((?:(?!\}\})[\s\S])*?(?:,\s*"([^"]+)")?\s*\)\s*\}\}/g)].map((m) => m[1] ?? "next-steps"),
+  // The quiz block (includes/quiz.njk) is the section #practice.
+  ...(/\{%-?\s*include "quiz\.njk"/.test(text) ? ["practice"] : []),
+];
+const sectionIds = new Set(TEMPLATES.flatMap((file) => idsIn(readFileSync(file, "utf8"))));
 
 // ---------- languages file and JSON files match ----------
 
@@ -174,6 +176,8 @@ const inList = (key) => {
   return null;
 };
 const standard = Object.fromEntries(codes.map((code) => [code, flatten(standardTexts(code))]));
+// Numbered texts from before the lists: faq1q, var2, playS3h …
+const NUMBERED = /(^|\.)(faq\d+[qa]|var\d+|[a-z][a-zA-Z]*S\d+[hp])$/;
 
 for (const lang of LANGUAGES) {
   if (!texts[lang.code]) continue;
@@ -193,6 +197,10 @@ for (const lang of LANGUAGES) {
   }
 
   for (const key of Object.keys(own)) {
+    if (NUMBERED.test(key)) {
+      report(lang.code, key, "numbered text: use the list (rules.faq [{ q, a }], rules.variants […], rules.<section>S [{ h, p }])");
+      continue;
+    }
     const list = inList(key);
     if (list && listFrom.has(list[0]) && list[1] >= englishLists.get(list[0])) continue; // reported as list length
     if (!(key in english)) incomplete(lang.code, key, `not in ${DEFAULT} (typo or leftover?)`);
@@ -210,6 +218,11 @@ for (const lang of LANGUAGES) {
     }
     if (from !== lang.code || !(key in own)) continue; // checked with the fallback language or in the core
     const text = own[key];
+    if (typeof en !== "string") {
+      // Answer and picture of a quiz question: the same in every language.
+      if (text !== en) report(lang.code, key, `${JSON.stringify(text)}, but ${DEFAULT} has ${JSON.stringify(en)} – the same in every language`);
+      continue;
+    }
     if (typeof text !== "string" || (!text.trim() && en.trim())) {
       report(lang.code, key, "empty");
       continue;
@@ -234,23 +247,62 @@ for (const [code, own] of Object.entries(texts)) {
   }
 }
 
-// ---------- standard anchors of the rules page ----------
+// ---------- sections of the rules page (game.json "sections") ----------
 
 const RULES_PAGE = resolve("src/index.njk");
-if (!args.languages && existsSync(RULES_PAGE)) {
+if (GAME && existsSync(RULES_PAGE)) {
   const page = readFileSync(RULES_PAGE, "utf8");
-  const ids = new Set([
-    ...[...page.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]),
-    ...[...page.matchAll(/\{\{\s*(faq|variants)\(\s*[\w.]+\s*(?:,\s*"([^"]+)")?\s*\)/g)].map((m) => m[2] ?? m[1]),
-  ]);
+  // The page with the parts it includes from src/_includes/ (e.g. a section in its own file).
+  const withParts = (text, seen = new Set()) =>
+    text + [...text.matchAll(/\{%-?\s*include\s+"([^"]+)"/g)].map(([, name]) => {
+      const file = resolve("src/_includes", name);
+      if (seen.has(file) || !existsSync(file)) return "";
+      seen.add(file);
+      return withParts(readFileSync(file, "utf8"), seen);
+    }).join("");
+  const ids = new Set(idsIn(withParts(page)));
+  for (const id of GAME.sections ?? []) {
+    if (!ids.has(id)) report("game.json", "sections", `"${id}" is not a section of src/index.njk`);
+    if (!english[`rules.nav.${id}`]) report(DEFAULT, `rules.nav.${id}`, `missing: label of section "${id}" in the section bar`);
+  }
+  for (const key of Object.keys(flatten(texts[DEFAULT] ?? {}))) {
+    const [, id] = key.match(/^rules\.nav\.(.+)$/) ?? [];
+    if (id && !GAME.sections?.includes(id)) report(DEFAULT, key, `"${id}" is not in "sections" of game.json`);
+  }
+  if (/\{\{\s*secnav\(/.test(page)) report("src/index.njk", null, `remove secnav(…): the section bar comes from "sections" in game.json`);
   const OLD = { turn: "how-to-play", winning: "scoring", "round-end": "scoring", endgame: "scoring" };
   for (const [old, now] of Object.entries(OLD)) if (ids.has(old)) report("src/index.njk", null, `section #${old}: use #${now} (standard anchors of the rules page)`);
   // Step lists: named after the anchor of the section + "S" (r.setupS, r.playS for how-to-play, r.swapS …).
   for (const [call, name] of page.matchAll(/\{\{\s*steps\(\s*(?:\w+\.)*(\w+)\s*[,)]/g)) {
     if (!/^[a-z][a-zA-Z]*S$/.test(name) || call.trim().endsWith(",")) report("src/index.njk", null, `${call.replace(/^\{\{\s*/, "").trim()}…: use steps(r.<section>S), e.g. r.setupS, r.playS (how-to-play), r.swapS`);
+    else {
+      const section = name === "playS" ? "how-to-play" : name.slice(0, -1);
+      if (!ids.has(section)) report("src/index.njk", null, `steps(r.${name}): there is no section #${section}`);
+    }
   }
-  const missing = ["setup", "how-to-play", "variants", "faq"].filter((id) => !ids.has(id));
-  if (missing.length) console.warn(`⚠ src/index.njk: no section ${missing.map((id) => `#${id}`).join(", ")} (standard anchors of the rules page)`);
+}
+
+// ---------- quiz questions in the texts (includes/quiz.njk) ----------
+
+const CARD = /^(10|\S)[♠♥♦♣]$/;
+for (const [code, own] of Object.entries(texts)) {
+  const questions = own.quiz?.questions;
+  if (questions === undefined) continue;
+  if (!Array.isArray(questions) || !questions.length) {
+    report(code, "quiz.questions", "must be a list of questions");
+    continue;
+  }
+  questions.forEach((question, i) => {
+    const at = `quiz.questions.${i}`;
+    if (typeof question.q !== "string" || !question.q.trim()) report(code, `${at}.q`, "the question is missing");
+    if (typeof question.a !== "boolean") report(code, `${at}.a`, "the answer must be true (yes) or false (no)");
+    if (question.why !== undefined && typeof question.why !== "string") report(code, `${at}.why`, "the explanation must be text");
+    if (question.cards !== undefined && !(Array.isArray(question.cards) && question.cards.every((card) => CARD.test(card)))) report(code, `${at}.cards`, `cards like ["10♥", "K♠"] (rank, then ♠ ♥ ♦ ♣)`);
+    if (question.dice !== undefined && !(Array.isArray(question.dice) && question.dice.every((n) => Number.isInteger(n) && n >= 1 && n <= 6))) report(code, `${at}.dice`, "dice like [3, 5, 5] (1–6)");
+    if (question.claim !== undefined && typeof question.claim !== "string") report(code, `${at}.claim`, "the claim must be text");
+    const known = ["q", "a", "why", "cards", "dice", "claim"];
+    for (const key of Object.keys(question)) if (!known.includes(key)) report(code, `${at}.${key}`, `unknown field – known: ${known.join(", ")}`);
+  });
 }
 
 // ---------- colours only from the core tokens ----------

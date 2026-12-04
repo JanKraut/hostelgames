@@ -1,10 +1,12 @@
 {
   "h1": "Kniffel",
   "h1sub": "Regole e istruzioni del gioco di dadi",
-  "nPlay": "Il tuo turno",
-  "nUpper": "Parte sup.",
-  "nLower": "Parte inf.",
-  "nScoring": "Punteggio",
+  "nav": {
+    "how-to-play": "Il tuo turno",
+    "upper": "Parte sup.",
+    "lower": "Parte inf.",
+    "scoring": "Punteggio"
+  },
   "setupLead": "Non serve molto, e una partita tra amici dura circa mezz’ora.",
   "setup1": "<strong>5 dadi</strong> – meglio ancora con un bicchiere per dadi.",
   "setup2": "<strong>Un segnapunti a testa</strong> con le 13 caselle di questa pagina (basta un foglio qualsiasi) e una penna.",

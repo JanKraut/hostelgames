@@ -1,12 +1,14 @@
 {
   "h1": "Cambio",
   "h1sub": "card game rules & how to play",
-  "nValues": "Card values",
-  "nPlay": "Your turn",
-  "nPowers": "Powers",
-  "nStacking": "Stacking",
-  "nCambio": "Cambio!",
-  "nScoring": "Points",
+  "nav": {
+    "values": "Card values",
+    "how-to-play": "Your turn",
+    "powers": "Powers",
+    "stacking": "Stacking",
+    "cambio": "Cambio!",
+    "scoring": "Points"
+  },
   "nShare": "Share",
   "setupLead": "You need a normal deck of 52 cards plus the two jokers, and 2 to 6 players. For more players, shuffle in a second deck.",
   "setupAlt": "Four cards lie face down in a square. The two cards nearest to the player are peeked at once.",

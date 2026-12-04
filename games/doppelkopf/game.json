@@ -6,6 +6,7 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart"],
+  "sections": ["setup", "trumps", "points", "teams", "how-to-play", "announcements", "scoring", "solos", "variants", "faq"],
   "related": ["schafkopf"],
   "players": { "min": 4, "max": 5 },
   "duration": "60–120 min",

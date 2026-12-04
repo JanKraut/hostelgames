@@ -1,10 +1,12 @@
 {
   "h1": "Kniffel",
   "h1sub": "Dobbelspel regels & uitleg",
-  "nPlay": "Jouw beurt",
-  "nUpper": "Bovenste helft",
-  "nLower": "Onderste helft",
-  "nScoring": "Telling",
+  "nav": {
+    "how-to-play": "Jouw beurt",
+    "upper": "Bovenste helft",
+    "lower": "Onderste helft",
+    "scoring": "Telling"
+  },
   "setupLead": "Je hebt niet veel nodig, en een potje met vrienden duurt ongeveer een halfuur.",
   "setup1": "<strong>5 dobbelstenen</strong> – het liefst met een dobbelbeker.",
   "setup2": "<strong>Een scoreblok per speler</strong> met de 13 vakjes van deze pagina (een gewoon blaadje werkt ook) en een pen.",

@@ -1,11 +1,13 @@
 {
   "h1": "Cabo",
   "h1sub": "Card game rules & how to play",
-  "nValues": "Card values",
-  "nPlay": "Your turn",
-  "nPowers": "Powers",
-  "nCabo": "Cabo!",
-  "nScoring": "Scoring",
+  "nav": {
+    "values": "Card values",
+    "how-to-play": "Your turn",
+    "powers": "Powers",
+    "cabo": "Cabo!",
+    "scoring": "Scoring"
+  },
   "setupLead": "You need a standard 52-card deck without jokers and 2 to 5 players. A round takes only a few minutes.",
   "dealP": "Shuffle and deal <strong>4 cards face down</strong> to each player. Without looking, everyone arranges their cards in a square of two rows in front of them.",
   "setupAlt": "In the middle lie the face-down draw pile and the face-up discard pile. In front of the player, four face-down cards in a square; the two nearest ones have been looked at.",

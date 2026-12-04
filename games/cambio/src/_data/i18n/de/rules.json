@@ -1,12 +1,14 @@
 {
   "h1": "Cambio",
   "h1sub": "Kartenspiel: Regeln & Anleitung",
-  "nValues": "Kartenwerte",
-  "nPlay": "Spielzug",
-  "nPowers": "Fähigkeiten",
-  "nStacking": "Abwerfen",
-  "nCambio": "Cambio!",
-  "nScoring": "Punkte",
+  "nav": {
+    "values": "Kartenwerte",
+    "how-to-play": "Spielzug",
+    "powers": "Fähigkeiten",
+    "stacking": "Abwerfen",
+    "cambio": "Cambio!",
+    "scoring": "Punkte"
+  },
   "nShare": "Teilen",
   "setupLead": "Du brauchst ein normales Kartenspiel mit 52 Karten plus den zwei Jokern und 2 bis 6 Leute. Seid ihr mehr, mischt ein zweites Deck dazu.",
   "setupAlt": "Vier Karten liegen verdeckt im Quadrat. Die zwei Karten, die dem Spieler am nächsten liegen, schaut er einmal an.",

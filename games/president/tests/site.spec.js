@@ -6,19 +6,9 @@ import { languages, site } from "@hostelgames/core/game";
 
 siteTests({ languages, site });
 
-// Abschnitte der Regelseite, in der Reihenfolge der Seite.
-const SECTIONS = ["setup", "how-to-play", "scoring", "swap", "variants", "faq"];
-
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header, all sections, card order and ranks`, async ({ page }) => {
     await open(page, lang);
-    for (const id of SECTIONS) {
-      const section = page.locator(`main section#${id}`);
-      await expect(section, `section #${id}`).toHaveCount(1);
-      await expect(section.locator("h2").first()).not.toBeEmpty();
-    }
-    const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(nav).toEqual(SECTIONS.map((id) => `#${id}`));
     // Every #link on this page points to a section (not just any element).
     const targets = await page.locator('a[href^="#"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")));
     for (const href of targets) await expect(page.locator(`section${href}`), href).toHaveCount(1);

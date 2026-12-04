@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Trinkspiel-Regeln & alle Karten erklärt",
-  "nPlay": "Dein Zug",
-  "nCards": "Die Karten",
-  "nKings": "Die Könige",
-  "nSafe": "Sicher spielen",
+  "nav": {
+    "how-to-play": "Dein Zug",
+    "cards": "Die Karten",
+    "kings": "Die Könige",
+    "safe": "Sicher spielen"
+  },
   "setupLead": "Zwei Minuten, und es kann losgehen.",
   "setup1": "<strong>Ein normales Kartenspiel</strong> mit 52 Karten, ohne Joker.",
   "setup2": "<strong>Ein großer leerer Becher</strong> in der Tischmitte – der King’s Cup.",

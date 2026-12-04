@@ -1,10 +1,12 @@
 {
   "h1": "Kniffel",
   "h1sub": "Pravidla a návod kostkové hry",
-  "nPlay": "Tvůj tah",
-  "nUpper": "Horní část",
-  "nLower": "Dolní část",
-  "nScoring": "Bodování",
+  "nav": {
+    "how-to-play": "Tvůj tah",
+    "upper": "Horní část",
+    "lower": "Dolní část",
+    "scoring": "Bodování"
+  },
   "setupLead": "Moc toho nepotřebuješ a jedna hra s přáteli zabere zhruba půl hodiny.",
   "setup1": "<strong>5 kostek</strong> – ideálně s kelímkem.",
   "setup2": "<strong>Jeden blok pro každého hráče</strong> se 13 poli z této stránky (stačí obyčejný papír) a tužka.",

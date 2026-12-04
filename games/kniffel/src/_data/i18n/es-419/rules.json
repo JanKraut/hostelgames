@@ -1,5 +1,7 @@
 {
-  "nScoring": "Puntaje",
+  "nav": {
+    "scoring": "Puntaje"
+  },
   "setup2": "<strong>Una hoja de puntaje por jugador</strong> con las 13 casillas de esta página (sirve cualquier papel) y un lápiz.",
   "setup3": "<strong>De 1 a 6 jugadores</strong>. Si juegas solo, juegas a superar tu récord.",
   "setupP": "Todos tiran una vez los cinco dados: empieza quien saque la suma más alta. Se juega en sentido horario y la partida dura exactamente <strong>13 rondas</strong>, una por cada casilla.",

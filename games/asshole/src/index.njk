@@ -1,18 +1,9 @@
-{%- from "blocks.njk" import secnav, steps, variants, faq -%}
+{%- from "blocks.njk" import steps, variants, faq -%}
 {#- Rules page, one per language. Texts in src/_data/i18n/*.json (keys under "rules"),
     playing cards from the core macros in card.njk. -#}
 {%- from "card.njk" import card, back, cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-
-{{ secnav(t.navLabel, [
-  ["setup", r.nSetup],
-  ["how-to-play", r.nPlay],
-  ["scoring", r.nScoring],
-  ["swap", r.nSwap],
-  ["variants", r.nVar],
-  ["faq", r.nFaq]
-]) }}
 
 <main class="wrap">
 

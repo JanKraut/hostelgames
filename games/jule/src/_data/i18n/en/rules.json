@@ -1,10 +1,12 @@
 {
   "h1": "Jule",
   "h1sub": "Dice game rules & Silent Jule",
-  "nPlay": "Your turn",
-  "nBack": "Way back",
-  "nScoring": "Winning",
-  "nSilent": "Silent Jule",
+  "nav": {
+    "how-to-play": "Your turn",
+    "back": "Way back",
+    "scoring": "Winning",
+    "silent": "Silent Jule"
+  },
   "setupLead": "Jule works with any number of players from two upwards. All you need:",
   "setup1": "<strong>One die</strong> – a dice cup is nice but not required.",
   "setup2": "<strong>Paper and a pen</strong> for each player, or one sheet with a column for every name.",

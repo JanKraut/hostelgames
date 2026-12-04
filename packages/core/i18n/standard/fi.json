@@ -90,12 +90,15 @@
     "h1": "Pistelappu netissä"
   },
   "rules": {
-    "nSetup": "Valmistelu",
+    "nav": {
+      "setup": "Valmistelu",
+      "variants": "Muunnelmat",
+      "faq": "UKK",
+      "practice": "Harjoittele"
+    },
     "setupH": "Valmistelu",
     "dealH": "Jakaminen",
-    "nVar": "Muunnelmat",
     "varH": "Muunnelmat",
-    "nFaq": "UKK",
     "faqH": "Usein kysyttyä",
     "sheetCtaBtn": "Avaa pistelappu"
   },

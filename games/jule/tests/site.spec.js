@@ -6,16 +6,11 @@ import { languages, site } from "@hostelgames/core/game";
 
 siteTests({ languages, site });
 
-// Alle Abschnitte der Regelseite, in der Reihenfolge der Abschnittsnavigation.
-const SECTIONS = ["setup", "how-to-play", "back", "scoring", "silent", "variants", "faq"];
 const STRATEGY_SECTIONS = ["principle", "odds", "silent-tactics", "variants-guide", "mistakes"];
 
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header and all sections`, async ({ page }) => {
     await open(page, lang);
-    for (const id of SECTIONS) await expect(page.locator(`main section#${id} h2`)).toBeVisible();
-    const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(nav).toEqual(SECTIONS.map((id) => `#${id}`));
     await expect(page.locator(".hero #factsheet .fs-dice .die")).toHaveCount(1);
   });
 

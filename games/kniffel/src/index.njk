@@ -1,20 +1,9 @@
-{%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta, nextSteps -%}
+{%- from "blocks.njk" import steps, variants, faq, sheetCta, nextSteps -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Oberer Block, Unterer Block, Punkte & Ende, Varianten, FAQ, Teilen. -#}
 {%- from "dice.njk" import die, dice -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-
-{{ secnav(t.navLabel, [
-  ["setup", r.nSetup],
-  ["how-to-play", r.nPlay],
-  ["upper", r.nUpper],
-  ["lower", r.nLower],
-  ["scoring", r.nScoring],
-  ["variants", r.nVar],
-  ["faq", r.nFaq],
-  ["practice", r.nPractice, "js-only"]
-]) }}
 
 <main class="wrap">
 

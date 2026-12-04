@@ -17,6 +17,7 @@ const BASE = {
   status: "draft",
   languages: ["en", "de"],
   pages: ["rules"],
+  sections: ["setup", "how-to-play", "scoring", "variants", "faq"],
 };
 
 /** Writes a game folder with game.json and the given templates in src/, returns the game.json path. */
@@ -50,6 +51,11 @@ for (const [what, change, message] of [
   ["language twice", { languages: ["en", "de", "de"] }, /twice/],
   ["unknown page", { pages: ["rules", "faq"] }, /unknown page "faq"/],
   ["without rules", { pages: [] }, /must contain "rules"/],
+  ["sections missing", { sections: undefined }, /"sections" must list/],
+  ["section without faq", { sections: ["setup", "how-to-play", "variants"] }, /must contain "faq"/],
+  ["old section name", { sections: ["setup", "turn", "variants", "faq"] }, /use "how-to-play"/],
+  ["section twice", { sections: ["setup", "how-to-play", "variants", "faq", "faq"] }, /twice/],
+  ["scoring before how-to-play", { sections: ["setup", "scoring", "how-to-play", "variants", "faq"] }, /in this order/],
   ["path set by hand", { path: "foo" }, /remove "path"/],
   ["bad players", { players: { min: 4, max: 2 } }, /"players"/],
   ["bad alternateName", { alternateName: "Shithead" }, /"alternateName"/],

@@ -17,6 +17,7 @@ seinem eigenen `_includes/` anlegt.
 | `pages/404.njk` | 404-Seite jedes Spiels (fügt das Plugin als `/404.html` hinzu; Texte `nf…`, Bild aus `notfound-art.njk` des Spiels; Layout über die Option `notFoundLayout`) |
 | `includes/layouts/game.njk` | Seitenrahmen für alle Spiele (`layout: game`); erkennt optionale Dateien automatisch (`favicon.ico`, `apple-touch-icon.png`, `manifest.webmanifest`, `og-image.png`, `site.js`, `.htaccess`) |
 | `assets/quiz.js` | Ablauf des Übungsquiz (veröffentlicht als `assets/core/quiz.js`): Buttons, Rückmeldung, nächste Frage, Punktestand, dazu `cardHTML`, `pick`, `fill`, `RANKS`, `SUITS`. Dazu für das Bild `cardsHTML` (mehrere Karten), `dieHTML`, `claim` (Behauptung unter der Karte) und `quizData` (`#quiz-data`). Das Spiel liefert in seinem `assets/quiz.js` nur `deal` (neue Frage) und `judge` (richtig?) und ruft `startQuiz({ deal, judge })` auf, Beispiele: Shithead (zwei Karten), Cabo (Karte mit Behauptung), Jule (Würfel) |
+| `assets/quiz-list.js` | Quiz ohne JavaScript im Spiel (veröffentlicht als `assets/core/quiz-list.js`): stellt die Fragen aus `quiz.questions` in zufälliger Reihenfolge (jede einmal, bevor eine wiederkommt). Frage: `q`, `a` (true = Ja), `why`, Bild `cards` (`"10♥"`), `dice` (1–6), `claim`. `a`, `cards`, `dice` sind in jeder Sprache gleich (`npm run check`) |
 | `assets/share.js` | Auf jeder Seite: QR-Popup oben, Teilen-Box: QR-Code (mit `qrcode-generator`, veröffentlicht als `assets/core/qrcode.js`), Link kopieren, Teilen |
 | `lib/sitemap.js` | `sitemap.xml` und `robots.txt` nur für den Hub (inkl. Live-Spiele ohne eigene Domain, `createSitemap` in `hub/src/sitemap.11ty.js`) und Live-Spiele mit eigener Domain (fügt das Plugin selbst hinzu) |
 | `lib/manifest.js` | Erzeugt `/manifest.webmanifest` automatisch aus `game.json` und vorhandenen App-Icons (`scripts/generate-icons.js`), sofern das Spiel kein eigenes `src/manifest.webmanifest` anlegt |
@@ -27,7 +28,7 @@ seinem eigenen `_includes/` anlegt.
 | `data/legal.js` | Links zu Impressum und Datenschutz (mut-im-rucksack.de), Texte des Einwilligungsbanners |
 | `lib/nav.js` | Texte (`i18n/<sprache>.json`, Rest Englisch) und Ziele des Menüs „Alle Spiele“; `POPULAR` (Liste „Beliebt“), `SEARCH` (Suche ein-/ausschalten, Grundgerüst ist da), `similar()` (verlinkt sichtbare Hostelgames-Spiele im Steckbrief) |
 | `i18n/` | Texte des Kopfes und Menüs, eine Datei pro Sprache (es-419 und pt-br nur Abweichungen), in allen Sprachen vollständig |
-| `i18n/standard/` | Standardtexte aller Seiten: Teilen-Box (`sh…`), Online-Block (`sheet.…`: Spielerliste, Letzte Spiele, Endstand, Runden, Setup-Felder), Seitennamen (`pgLabel`, `pgRules`, `pgStrategy`, `pgQuick`, `pgSheet`), `navLabel`, Hell/Dunkel (`themeSwitch`), 404 (`nf…`), Quiz (`quiz.yesBtn`, `quiz.noBtn`, `quiz.right`, `quiz.wrong`, `quiz.yes`, `quiz.no`, `quiz.score`), Beschriftungen des Steckbriefs (`info.…`), Standardüberschriften der Seiten (`rules.nSetup`/`setupH`, `dealH`, `nVar`/`varH`, `nFaq`/`faqH`, `sheetCtaBtn`; `strategy.principleNav`/`principleH`, `mistakesNav`/`mistakesH`; Weiter-Kästen `strategy.ctaRulesH`/`ctaRulesBtn`/`ctaQuickH`/`ctaQuickBtn`, `quick.ctaStratH`/`ctaStratBtn`/`ctaRulesH`/`ctaRulesBtn`; `sheet.h1`). `createLanguages` legt sie unter die Texte der Seite, die Seite gewinnt. Alle 15 Sprachen vollständig (`es-419` und `pt-br` nur Abweichungen) |
+| `i18n/standard/` | Standardtexte aller Seiten: Teilen-Box (`sh…`), Online-Block (`sheet.…`: Spielerliste, Letzte Spiele, Endstand, Runden, Setup-Felder), Seitennamen (`pgLabel`, `pgRules`, `pgStrategy`, `pgQuick`, `pgSheet`), `navLabel`, Hell/Dunkel (`themeSwitch`), 404 (`nf…`), Quiz (`quiz.yesBtn`, `quiz.noBtn`, `quiz.right`, `quiz.wrong`, `quiz.yes`, `quiz.no`, `quiz.score`), Beschriftungen des Steckbriefs (`info.…`), Standardüberschriften der Seiten (`rules.nav.setup`/`setupH`, `dealH`, `nav.variants`/`varH`, `nav.faq`/`faqH`, `nav.practice` (Quiz in der Leiste), `sheetCtaBtn`; `strategy.principleNav`/`principleH`, `mistakesNav`/`mistakesH`; Weiter-Kästen `strategy.ctaRulesH`/`ctaRulesBtn`/`ctaQuickH`/`ctaQuickBtn`, `quick.ctaStratH`/`ctaStratBtn`/`ctaRulesH`/`ctaRulesBtn`; `sheet.h1`). `createLanguages` legt sie unter die Texte der Seite, die Seite gewinnt. Alle 15 Sprachen vollständig (`es-419` und `pt-br` nur Abweichungen) |
 | `lib/site.js` | `createSite(game.json)`: Adresse und Pfad-Präfix aus `SITE_ORIGIN` / `SITE_PATH_PREFIX` |
 | `lib/games.js` | Liste aller Spiele aus `games/*/game.json`, prüft jede `game.json` (Felder: Root-README), `visibleGames(site)` blendet Entwürfe live aus |
 | `lib/languages.js` | Alle Sprachen (Flagge, Name, Fallback, Menü-Reihenfolge); `createLanguages(site, i18nDir)` baut daraus die Sprachen eines Spiels |
@@ -38,7 +39,7 @@ seinem eigenen `_includes/` anlegt.
 | `scripts/serve.js` | Befehl `hostelgames-serve <ordner> <präfix>`: kleiner Server für Tests und Vorschau |
 
 Veröffentlicht wird alles unter `/assets/core/` jeder Seite (`core.css`, `sheet.css`, `core.js`, `share.js`,
-`quiz.js`, `qrcode.js`, `fonts.css`, `fonts/`). Die Texte für Schalter, Teilen-Box, Quiz und
+`quiz.js`, `quiz-list.js`, `qrcode.js`, `fonts.css`, `fonts/`). Die Texte für Schalter, Teilen-Box, Quiz und
 Seitenreiter kommen aus `i18n/standard/`; ein Spiel kann jeden davon in seinen eigenen i18n-Dateien
 überschreiben (z. B. `shH`). `foot` (Zeile über dem Footer) hat nur ein Spiel, das eine eigene will.
 
@@ -112,4 +113,8 @@ eintragen (Ablauf: [`docs/alle-sprachen.md`](../../docs/alle-sprachen.md)).
 automatisch alle `.njk`-Dateien in `src/` und im Core. Streng für `en` und `de` (Fehler bei
 fehlenden oder überzähligen Texten), für weitere Sprachen als Warnung. Platzhalter (`{mine}` …),
 unbalancierte/abweichende HTML-Tags, tote `#abschnitt`-Links und Abweichungen zwischen `game.json`
-und den JSON-Dateien sind in allen Sprachen Fehler.
+und den JSON-Dateien sind in allen Sprachen Fehler. Nummerierte Texte (`faq1q`, `var1`, `playS1h` …)
+sind ein Fehler; Werte, die kein Text sind (Antwort und Bild einer Quizfrage), müssen in jeder Sprache
+gleich sein. Für die Regelseite prüft es `sections` der `game.json`: jeder Abschnitt existiert in
+`src/index.njk` (samt eingebundener Teile) und hat `rules.nav.<id>`; `steps(r.<abschnitt>S)` braucht
+den Abschnitt.

@@ -90,12 +90,15 @@
     "h1": "Online pointblok"
   },
   "rules": {
-    "nSetup": "Opstilling",
+    "nav": {
+      "setup": "Opstilling",
+      "variants": "Varianter",
+      "faq": "FAQ",
+      "practice": "Øv"
+    },
     "setupH": "Opstilling",
     "dealH": "Uddeling",
-    "nVar": "Varianter",
     "varH": "Varianter",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Åbn pointblokken"
   },

@@ -1,11 +1,13 @@
 {
   "h1": "Kniffel",
   "h1sub": "Würfelspiel-Regeln & Anleitung",
-  "nPlay": "Dein Zug",
-  "nUpper": "Oberer Block",
-  "nLower": "Unterer Block",
-  "nScoring": "Wertung",
-  "nPractice": "Üben",
+  "nav": {
+    "how-to-play": "Dein Zug",
+    "upper": "Oberer Block",
+    "lower": "Unterer Block",
+    "scoring": "Wertung",
+    "practice": "Üben"
+  },
   "setupLead": "Ihr braucht nicht viel, und eine Partie mit Freunden dauert etwa eine halbe Stunde.",
   "setup1": "<strong>5 Würfel</strong> – am besten mit Würfelbecher.",
   "setup2": "<strong>Ein Spielblock pro Person</strong> mit den 13 Feldern von dieser Seite (ein Zettel reicht) und ein Stift.",

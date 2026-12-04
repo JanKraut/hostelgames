@@ -6,6 +6,7 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart"],
+  "sections": ["setup", "how-to-play", "special", "mau", "scoring", "variants", "faq"],
   "related": [],
   "players": { "min": 2, "max": 6 },
   "duration": "10–20 min",

@@ -6,19 +6,13 @@ import { languages, site } from "@hostelgames/core/game";
 
 siteTests({ languages, site });
 
-// The rules page: every section in every language, in the order of the section bar.
-const SECTIONS = ["setup", "trumps", "points", "games", "how-to-play", "scoring", "variants", "faq"];
-
 for (const lang of languages) {
   const r = lang.t.rules;
 
   test(`${lang.code}: rules page with its header and all sections`, async ({ page }) => {
     await open(page, lang);
-    for (const id of SECTIONS) await expect(page.locator(`section#${id}`)).toHaveCount(1);
     await expect(page.locator("#setup h2")).toHaveText(r.setupH);
     await expect(page.locator("#trumps h2")).toHaveText(r.trH);
-    const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(nav).toEqual(SECTIONS.map((id) => `#${id}`));
     await expect(page.locator(".hero #factsheet .fs-cards .card")).toHaveCount(2);
   });
 

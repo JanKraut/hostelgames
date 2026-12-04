@@ -1,19 +1,9 @@
-{%- from "blocks.njk" import secnav, steps, variants, faq -%}
+{%- from "blocks.njk" import steps, variants, faq -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Rückweg, Gewinnen, Stumme Jule, Varianten, FAQ, Teilen. Texte in src/_data/i18n/*.json. -#}
 {%- from "dice.njk" import die, dice -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-
-{{ secnav(t.navLabel, [
-  ["setup", r.nSetup],
-  ["how-to-play", r.nPlay],
-  ["back", r.nBack],
-  ["scoring", r.nScoring],
-  ["silent", r.nSilent],
-  ["variants", r.nVar],
-  ["faq", r.nFaq]
-]) }}
 
 <main class="wrap">
 

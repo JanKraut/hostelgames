@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Drukspil – regler & alle kortbetydninger",
-  "nPlay": "Din tur",
-  "nCards": "Kortene",
-  "nKings": "Kongerne",
-  "nSafe": "Spil sikkert",
+  "nav": {
+    "how-to-play": "Din tur",
+    "cards": "Kortene",
+    "kings": "Kongerne",
+    "safe": "Spil sikkert"
+  },
   "setupLead": "To minutter, så er I klar til at gå i gang.",
   "setup1": "<strong>Et almindeligt kortspil</strong> med 52 kort, uden jokere.",
   "setup2": "<strong>Et stort tomt bæger</strong> midt på bordet – selve King’s Cup.",

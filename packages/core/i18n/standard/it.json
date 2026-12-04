@@ -90,12 +90,15 @@
     "h1": "Segnapunti online"
   },
   "rules": {
-    "nSetup": "Preparazione",
+    "nav": {
+      "setup": "Preparazione",
+      "variants": "Varianti",
+      "faq": "FAQ",
+      "practice": "Allenati"
+    },
     "setupH": "Preparazione",
     "dealH": "Distribuire",
-    "nVar": "Varianti",
     "varH": "Varianti",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Apri il segnapunti"
   },

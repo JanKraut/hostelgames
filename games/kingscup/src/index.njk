@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import secnav, steps, variants, faq -%}
+{%- from "blocks.njk" import steps, variants, faq -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Die Karten (A–K), Die Könige, Verantwortungsvoll spielen, Varianten, FAQ, Teilen. -#}
 {%- from "card.njk" import card -%}
@@ -11,16 +11,6 @@
   ["6", "6", "♥"], ["7", "7", "♣"], ["8", "8", "♦"], ["9", "9", "♠"], ["10", "10", "♥"],
   ["J", "j", "♣"], ["Q", "q", "♦"], ["K", "k", "♥"]
 ] -%}
-
-{{ secnav(t.navLabel, [
-  ["setup", r.nSetup],
-  ["how-to-play", r.nPlay],
-  ["cards", r.nCards],
-  ["kings", r.nKings],
-  ["safe", r.nSafe],
-  ["variants", r.nVar],
-  ["faq", r.nFaq]
-]) }}
 
 <main class="wrap">
 

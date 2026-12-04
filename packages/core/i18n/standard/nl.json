@@ -90,12 +90,15 @@
     "h1": "Online scoreblok"
   },
   "rules": {
-    "nSetup": "Opzet",
+    "nav": {
+      "setup": "Opzet",
+      "variants": "Varianten",
+      "faq": "FAQ",
+      "practice": "Oefenen"
+    },
     "setupH": "Opzet",
     "dealH": "Delen",
-    "nVar": "Varianten",
     "varH": "Varianten",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Scoreblok openen"
   },

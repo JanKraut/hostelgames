@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Reglas del juego de beber y significado de cada carta",
-  "nPlay": "Tu turno",
-  "nCards": "Las cartas",
-  "nKings": "Los reyes",
-  "nSafe": "Juego seguro",
+  "nav": {
+    "how-to-play": "Tu turno",
+    "cards": "Las cartas",
+    "kings": "Los reyes",
+    "safe": "Juego seguro"
+  },
   "setupLead": "Dos minutos y ya está todo listo.",
   "setup1": "<strong>Una baraja estándar</strong> de 52 cartas, sin comodines.",
   "setup2": "<strong>Un vaso grande y vacío</strong> en el centro de la mesa: el King’s Cup.",

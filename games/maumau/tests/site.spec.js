@@ -6,18 +6,13 @@ import { languages, site } from "@hostelgames/core/game";
 
 siteTests({ languages, site });
 
-// The rules page: every section in every language, in the order of the section bar.
-const SECTIONS = ["setup", "how-to-play", "special", "mau", "scoring", "variants", "faq"];
 const STRATEGY_SECTIONS = ["principle", "hand", "specials", "wishing", "endgame", "mistakes"];
 
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header, sections, special cards and points`, async ({ page }) => {
     await open(page, lang);
-    for (const id of SECTIONS) await expect(page.locator(`section#${id}`)).toHaveCount(1);
     await expect(page.locator("#setup h2")).toHaveText(lang.t.rules.setupH);
     await expect(page.locator("#special h2")).toHaveText(lang.t.rules.spH);
-    const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(nav).toEqual(SECTIONS.map((id) => `#${id}`));
     // What fits on the nine of spades: three yes, one no.
     await expect(page.locator(".check .ck-yes")).toHaveCount(3);
     await expect(page.locator(".check .ck-no")).toHaveCount(1);
