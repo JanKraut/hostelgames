@@ -124,6 +124,8 @@
     "printSub": "Regeln & Spielblöcke",
     "quiz": "Quiz",
     "quizSub": "Teste dein Regelwissen",
+    "guide": "Guide",
+    "guideSub": "Listen, Vergleiche & Tipps",
     "offline": "Offline spielen",
     "offlineSub": "Regeln ohne WLAN"
   }

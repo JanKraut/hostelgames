@@ -1350,3 +1350,121 @@ p.fempty {
   color: var(--gold-line);
   font-weight: 800;
 }
+
+/* ---------- Guide (guide.njk overview, article.njk; data: _data/guide.js) ---------- */
+
+/* Article cards: overview (blog view), "Related" below pages */
+.gcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gcard {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 1.1rem 1.2rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.gcard:hover {
+  border-color: var(--gold-line);
+}
+
+.gcard .hn-art {
+  margin-bottom: 0.3rem;
+}
+
+.gcard-type {
+  color: var(--gold-line);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gcard-title {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.gcard-teaser {
+  color: var(--muted);
+}
+
+.gcard-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Article: breadcrumb with type and date */
+.crumbs {
+  margin: 1.5rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.crumbs a {
+  color: var(--gold-line);
+}
+
+/* Article: numbered ranking of games */
+.ranking {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ranking > li {
+  padding: 1.2rem 1.3rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  scroll-margin-top: 1rem;
+}
+
+.ranking h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.rank {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--card-ink);
+  font-size: 1.2rem;
+}
+
+.ranking-plain .rank {
+  display: none;
+}
+
+.ranking .game-meta {
+  margin: 0.4rem 0 0;
+}
+
+.ranking .ctabtn.go {
+  max-width: 19rem;
+  margin: 0.4rem 0 0;
+}

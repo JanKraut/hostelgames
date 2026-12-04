@@ -1,0 +1,9 @@
+{#- "Related" box: Guide articles that fit this page. Set `related` (a list from guide.related or
+    guide.relatedTo) before including; nothing shows when it is empty. -#}
+{%- from "guidecards.njk" import guideCards with context -%}
+{%- if related and related.length %}
+<section id="related" class="guidelinks">
+  <h2>{{ lang.t.guide.relatedH }}</h2>
+  {{ guideCards(related, lang, lang.t) }}
+</section>
+{%- endif %}

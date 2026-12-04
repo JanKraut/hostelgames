@@ -60,5 +60,8 @@ layout: layouts/hubpage.njk
 
   {{ faq(p) }}
 
+  {%- set related = guide.related({ tag: entry.tag }) %}
+  {% include "guidelinks.njk" %}
+
   {% include "filterlinks.njk" %}
 </main>

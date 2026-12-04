@@ -123,6 +123,7 @@
         </div>
         <div class="hn-col">
           <span class="hn-cap">{{ m.hostelgamesH }}</span>
+          {{ item("book", m.moreItems.guide, hubpages.url("guide", lang) if guide.list.length else "", m.moreItems.guideSub, not guide.list.length, m) }}
           {{ item("offline", m.moreItems.offline, offUrl, m.moreItems.offlineSub) }}
         </div>
       </div>

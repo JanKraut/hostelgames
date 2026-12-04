@@ -1,0 +1,24 @@
+{
+  "slug": "guide",
+  "seoT": "Hostelgames Guide: Bestenlisten, Vergleiche & Tipps für den Spieleabend",
+  "seoD": "Die besten Hostelspiele, welches Spiel zu eurer Runde passt und wie sich ähnliche Spiele unterscheiden – Listen, Vergleiche und Tipps von Hostelgames.",
+  "h1": "Guide",
+  "sub": "Bestenlisten, Vergleiche und Tipps – damit ihr immer wisst, was ihr als Nächstes spielt.",
+  "name": "Guide",
+  "types": {
+    "list": "Liste",
+    "compare": "Vergleich",
+    "guide": "Ratgeber"
+  },
+  "typesPl": {
+    "list": "Listen",
+    "compare": "Vergleiche",
+    "guide": "Ratgeber"
+  },
+  "allTypes": "Alle",
+  "typeLabel": "Art",
+  "updated": "Aktualisiert am {date}",
+  "gamesNav": "Spiele",
+  "rulesBtn": "Zu den {game}-Regeln",
+  "relatedH": "Passend dazu"
+}

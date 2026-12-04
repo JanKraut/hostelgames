@@ -11,9 +11,10 @@
 import games from "@hostelgames/core/games";
 import { LANGUAGE_CODES } from "@hostelgames/core/languages";
 import languages from "./languages.js";
+import guide from "./guide.js";
 
 // Filter pages ("Find" menu): az, quick, two, groups, language, players, online, nogear; online score sheets: sheets; category pages: cards, dice,
-// drinking – see _data/filters.js.
+// drinking – see _data/filters.js. Guide: overview "guide" and its articles – see _data/guide.js.
 const list = [
   { key: "offline" },
   { key: "whoStarts" },
@@ -29,6 +30,9 @@ const list = [
   { key: "cards" },
   { key: "dice" },
   { key: "drinking" },
+  // Guide: overview and every article shown on this site (_data/guide.js); no articles, no overview
+  ...(guide.list.length ? [{ key: "guide" }] : []),
+  ...guide.list.map((article) => ({ key: article.key })),
 ];
 
 /** Folder of a page in every language: { en: "who-goes-first/", de: "wer-faengt-an/" }. */
