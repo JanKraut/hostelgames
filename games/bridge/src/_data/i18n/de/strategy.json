@@ -1,0 +1,93 @@
+{
+  "h1": "Bridge-Strategie",
+  "sub": "Beim Bridge schlägt ein guter Plan fast immer das bloße Kartenglück. Zähle deine Punkte, sprich in der Reizung klar mit deinem Partner – und mach vor dem ersten Stich zehn Sekunden Pause.",
+  "evalNav": "Hand bewerten",
+  "biddingNav": "Reizen",
+  "declarerNav": "Alleinspiel",
+  "defenseNav": "Gegenspiel",
+  "principle": "Bridge besteht aus zwei verzahnten Fähigkeiten: <strong>Reizen findet den passenden Kontrakt</strong>, und <strong>das Kartenspiel holt das Maximum aus ihm heraus</strong>. Gute Spieler brauchen keine hundert Konventionen – ein paar feste Gewohnheiten reichen weit.",
+  "principleItems": [
+    "<strong>Reizen ist ein Gespräch mit dem Partner.</strong> Du bietest nicht allein für dein Blatt, sondern beschreibst Stärke und Verteilung, damit ihr gemeinsam Fit und richtige Stufe findet.",
+    "<strong>Keine Karte im 1. Stich ohne Spielplan.</strong> Nach dem Ausspiel liegt der Dummy offen – du siehst 26 der 52 Karten. Atme durch und plane erst das ganze Spiel.",
+    "<strong>Gegenspiel bringt genauso viele Punkte wie Alleinspiel.</strong> In der Hälfte aller Spiele verteidigst du. Klare Ausspiele und einfache Grundregeln bringen manchen Kontrakt zu Fall."
+  ],
+  "evalH": "Hand bewerten (Figurenpunkte & Fit)",
+  "evalLead": "Vor dem ersten Gebot zählst du deine <strong>Figurenpunkte (FP)</strong>. Die vier höchsten Karten jeder Farbe (auf internationalen Karten A, K, Q, J) zählen:",
+  "evalP": "Jede Farbe hat 10 FP, das gesamte Deck also <strong>40 FP</strong> – eine Durchschnittshand hält <strong>10</strong>. Zähle deine Punkte mit dem zusammen, was dein Partner durch seine Gebote verspricht:",
+  "ladderH": "Richtwerte (Punkte & Zielkontrakte)",
+  "ladder": [
+    {
+      "pts": "12+ FP",
+      "label": "<strong>Eröffnungshand</strong> – stark genug, um auf der 1er-Stufe zu eröffnen"
+    },
+    {
+      "pts": "20–24",
+      "label": "<strong>Teilkontrakt</strong> (Paar) – niedrig bleiben auf der 1er-, 2er- oder 3er-Stufe"
+    },
+    {
+      "pts": "25+",
+      "label": "<strong>Vollspiel</strong> (Paar) – Ziel <strong>3SA</strong>, <strong>4♥</strong> oder <strong>4♠</strong> (ab 28+ für 5♣/5♦)"
+    },
+    {
+      "pts": "33+",
+      "label": "<strong>Kleinschlemm</strong> (Paar) – Stufe 6 (12 Stiche)"
+    },
+    {
+      "pts": "37+",
+      "label": "<strong>Großschlemm</strong> (Paar) – Stufe 7 (alle 13 Stiche)"
+    }
+  ],
+  "fitP": "<strong>Länge zählt mit (der 8-Karten-Fit):</strong> Habt ihr zu zweit mindestens <strong>8 Karten</strong> in Coeur oder Pik, habt ihr einen Trumpffit. Lange Farben (5+ Karten) und kurze Nebenfarben (Single oder Chicane) schaffen zusätzliche Schnapper und machen ein Blatt stärker als seine reinen Figurenpunkte.",
+  "bidH": "Grundlagen der natürlichen Reizung",
+  "bidLead": "Für gutes Bridge am Tisch brauchst du kein kompliziertes System. Fünf einfache Leitlinien decken die meisten Verteilungen ab:",
+  "bidItems": [
+    "<strong>Mit 12–21 FP auf der 1er-Stufe eröffnen.</strong> Mit einer 5er-Oberfarbe (♥ oder ♠) eröffnest du <strong>1♥</strong> oder <strong>1♠</strong>. Ohne 5er-Oberfarbe nennst du deine längste Unterfarbe (1♣ oder 1♦ – bei zwei 3er-Unterfarben 1♣).",
+    "<strong>Mit 15–17 FP ausgeglichen 1SA eröffnen.</strong> Ausgeglichen heißt: kein Chicane, kein Single und höchstens ein Double (4-3-3-3, 4-4-3-2 oder 5-3-3-2 ohne 5er-Oberfarbe). Ein einziges Gebot beschreibt Stärke und Form exakt.",
+    "<strong>Ab 6 FP auf Partners Eröffnung antworten.</strong> Lass deinen Partner mit 6 oder mehr Punkten nicht sitzen: hebe seine Oberfarbe mit 3+ Karten, zeige eine eigene 4er-Farbe auf der 1er-Stufe oder antworte 1SA mit 6–9 FP ohne Fit.",
+    "<strong>4♥, 4♠ und 3SA vor 5♣/5♦ bevorzugen.</strong> 9 Stiche im 3SA oder 10 in einer Oberfarbe sind deutlich leichter zu machen als 11 Stiche in Treff oder Karo.",
+    "<strong>Bremsen, wenn das Maximum klar ist.</strong> Eröffnet der Partner (12–14) und du hältst 8 Punkte (20–22 zusammen), bleibt im sicheren Teilkontrakt statt ins Vollspiel zu drängen."
+  ],
+  "exH": "Beispiel: Hand bewerten",
+  "exAlt": "Beispielhand mit 13 Karten: Pik A K 10 8 4 (7 FP), Coeur Q 6 3 (2 FP), Karo K J 2 (4 FP), Treff 7 5 (0 FP). Zusammen 13 FP und fünf Pik, daher Eröffnung 1 Pik.",
+  "exBreakdown": "Summe: 13 FP · 5er-Pik-Farbe",
+  "exBid": "Eröffnung 1♠",
+  "exWhy": "<strong>Warum 1♠?</strong> Du hast <strong>13 FP</strong> (A=4, K=3, Q=2, J=1 – über der 12-Punkte-Grenze) und eine starke <strong>5er-Oberfarbe</strong>. Die Verteilung (5-3-3-2) ist zwar recht ausgeglichen, aber unter den 15–17 FP für 1SA – mit <strong>1♠</strong> weiß dein Partner sofort, dass du Eröffnungsstärke und mindestens fünf Pik hältst.",
+  "decH": "Spielplan als Alleinspieler",
+  "decLead": "Sobald der Dummy auf dem Tisch liegt, widerstehe dem Reflex, sofort eine Karte zu spielen. Geh zuerst vier Schritte durch:",
+  "decItems": [
+    "<strong>Im Sans Atout Gewinner zählen.</strong> Addiere deine sicheren Sofortstiche (Asse, Könige neben Ass, geschlossene Sequenzen). Die Differenz zum Kontrakt zeigt, wie viele Stiche du noch entwickeln musst – meist über eure längste gemeinsame Farbe.",
+    "<strong>Im Farbspiel Verlierer zählen.</strong> Zähle aus deiner Hand (der längeren Trumpfhand) die drohenden Verlierer pro Farbe. Überlege dann, wie sie verschwinden: im Dummy stechen, auf Hochkarten des Dummys abwerfen oder über einen Schnitt gewinnen.",
+    "<strong>Trümpfe früh ziehen – außer du brauchst Schnapper.</strong> In den meisten Farbkontrakten ziehst du zuerst die gegnerischen Trümpfe, damit deine Asse und Könige nicht gestochen werden. Warte nur damit, wenn du erst noch Verlierer im Dummy stechen musst.",
+    "<strong>Hohe Karte zuerst aus der kurzen Hand.</strong> Hält eine Hand A–K und die andere Q–J–10–4? Zieh erst Ass und König aus der kürzeren Hand ab, sonst blockierst du die Farbe.",
+    "<strong>Auf Übergänge achten.</strong> Behalte eine hohe Karte im Dummy als Brücke zu seinen späteren Gewinnern – nimm dir nicht versehentlich den letzten Übergang zu früh weg."
+  ],
+  "finH": "Schlüsseltechnik: der Schnitt (Finesse)",
+  "finAlt": "Schnitt-Grafik: Dummy spielt Pik-4 auf Pik-Ass und Pik-Dame des Alleinspielers. Ost legt Pik-7, und der Alleinspieler legt Pik-Dame, um den König zu fangen, falls er bei Ost sitzt.",
+  "finDummy": "Dummy (Nord)",
+  "finOpp": "Ost",
+  "finYou": "Alleinspieler (Süd)",
+  "finStep1": "1. Klein anspielen",
+  "finStep2": "2. Q♠ legen",
+  "finWhy": "<strong>So funktioniert der Schnitt:</strong> Du hältst <strong>A♠ Q♠</strong> und dir fehlt der K♠. Statt direkt das Ass zu schlagen (nur 1 Stich), spielst du vom Dummy klein <em>auf</em> deine A–Q zu. Legt Ost klein, spielst du die <strong>Q♠</strong>: Sitzt der K♠ bei Ost (50 % Chance), gewinnt deine Dame <em>und</em> danach dein Ass – zwei Stiche statt einem!",
+  "defH": "Grundregeln im Gegenspiel",
+  "defLead": "Gegenspieler sehen das Blatt ihres Partners nicht – darum schlägt Klarheit jeden Trick. Fünf Grundregeln helfen sofort:",
+  "defItems": [
+    "<strong>Gegen SA: die vierthöchste deiner längsten Farbe ausspielen.</strong> Aus K–J–8–5–2 spielst du die <strong>5</strong>. So schützt du deine Figuren und machst gleichzeitig deine kleinen Karten hoch.",
+    "<strong>Gegen ein Farbspiel: Sequenzen, Singles oder Partners Farbe.</strong> Die oberste Karte aneinanderliegender Figuren (<strong>K</strong> aus K–Q–J) ist das sicherste Ausspiel im Bridge. Spiele im Farbspiel möglichst nicht unter einem Ass aus – sonst macht der König des Alleinspielers einen Gratis-Stich.",
+    "<strong>Zweite Hand niedrig, dritte Hand hoch.</strong> Spielt der Alleinspieler klein an, legst du an zweiter Position klein, um Figuren zu sparen. An dritter Position (auf Partners Ausspiel) legst du hoch – bei aneinanderliegenden Figuren aber die <em>niedrigere</em> (Q aus K–Q).",
+    "<strong>Partners Farbe zurückspielen.</strong> Kommst du zu Stich, spielst du meist die Farbe zurück, die dein Partner im 1. Stich eröffnet hat – er hatte einen Grund dafür.",
+    "<strong>Den Dummy lesen.</strong> Der Dummy liegt offen vor dir: Spiele <em>durch</em> starke Farben des Dummys (wenn der Dummy links von dir sitzt) und <em>in</em> seine Schwächen (wenn er rechts von dir sitzt)."
+  ],
+  "mistakes": [
+    "<strong>Im 1. Stich reflexartig vom Dummy spielen.</strong> Wer loslegt, ohne Gewinner oder Verlierer zu zählen, verschenkt machbare Kontrakte.",
+    "<strong>Trümpfe nicht ziehen.</strong> Bleiben gegnerische Trümpfe draußen, stechen sie dir deine besten Asse und Könige weg.",
+    "<strong>5♣ oder 5♦ reizen, obwohl 3SA geht.</strong> 9 Stiche ohne Trumpf sind viel leichter als 11 in einer Unterfarbe – prüfe zuerst, ob alle Farben gestoppt sind.",
+    "<strong>Mit 6–9 FP auf Partners 1er-Farberöffnung passen.</strong> Dein Partner kann 19 Punkte halten! Halte die Reizung ab 6 Punkten immer am Leben.",
+    "<strong>Ein einzelnes Ass blind ausspielen (oder unter einem Ass ausspielen).</strong> Im Farbspiel macht das oft die Könige und Damen des Alleinspielers frei.",
+    "<strong>Hohe Karten zuerst aus der langen Hand abziehen.</strong> Entblockiere immer zuerst die kürzere Hand, sonst bleiben Hochkarten im Dummy unerreichbar liegen."
+  ],
+  "ctaQuickH": "Direkt am Tisch?",
+  "ctaQuickP": "Farbrangfolge, Figurenpunkte und Rubber-Wertung auf einen Blick.",
+  "ctaRulesH": "Regeln nachschlagen",
+  "ctaRulesP": "Reizung, Dummy, Rubber-Wertung und Varianten im Detail."
+}

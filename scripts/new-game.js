@@ -11,7 +11,7 @@
 // app icons (scripts/generate-icons.js) and site.spec.js. Then it runs `npm install` (new
 // workspace in package-lock.json) and updates the table "Alle Spiele" in README.md.
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -110,6 +110,7 @@ const factsheetArt = dice
 {%- from "card.njk" import card -%}
 <span class="fs-cards">{{ card("A", "♠", "xs") }}{{ card("K", "♥", "xs") }}</span>
 `;
+mkdirSync(join(dir, "src/_includes"), { recursive: true }); // empty folders are not in git
 writeFileSync(join(dir, "src/_includes/hero-art.njk"), heroArt);
 writeFileSync(join(dir, "src/_includes/factsheet-art.njk"), factsheetArt);
 
@@ -146,7 +147,7 @@ run("README table", [process.execPath, "scripts/readme-games.js"]);
 
 console.log(`
 Next steps:
-  1. Texts: games/${slug}/src/_data/i18n/de.json + en.json (all "TODO" – npm run check lists them),
+  1. Texts: games/${slug}/src/_data/i18n/de/ + en/ (one file per page, all "TODO" – npm run check lists them),
      rules for the game in games/${slug}/CLAUDE.md, tagline and facts in game.json.
   2. Pictures: src/_includes/hero-art.njk, factsheet-art.njk, src/assets/favicon.svg.
   3. npm run build -- ${slug}   ·   npm start -- ${slug}   ·   npm test -- ${slug}`);

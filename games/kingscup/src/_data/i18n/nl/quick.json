@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup in één oogopslag",
+  "ruleH": "Jouw beurt",
+  "rule": "Trek <strong>Één kaart</strong> uit de cirkel rond de beker, laat hem zien en volg de regel. <strong>Cirkel gebroken</strong> = een slok. Er wordt met de klok mee gespeeld.",
+  "cardsH": "De kaarten",
+  "c_a": "Iedereen drinkt; stoppen pas na de persoon rechts van je",
+  "c_2": "Wijs iemand aan die een slok neemt",
+  "c_3": "Jij neemt een slok",
+  "c_4": "Wie als laatste de vloer raakt, drinkt",
+  "c_5": "Alle jongens drinken",
+  "c_6": "Alle meiden drinken",
+  "c_7": "Wie als laatste omhoog wijst, drinkt",
+  "c_8": "Drinkt mee wanneer jij drinkt",
+  "c_9": "Wie als eerste faalt, drinkt",
+  "c_10": "Wie als eerste faalt, drinkt",
+  "c_j": "Nieuwe regel tot het einde",
+  "c_q": "Een vraag beantwoorden = een slok",
+  "c_k": "Schenk een beetje van je drankje in de beker",
+  "kings1": "<strong>1e t/m 3e heer:</strong> een beetje in de beker schenken",
+  "kings4": "<strong>4e heer:</strong> de beker drinken – zoveel slokken als nodig. Einde spel.",
+  "safe": [
+    "<strong>Slokken, nooit shots</strong> – en niemand hoeft alcohol te drinken.",
+    "<strong>Water op tafel</strong>, pauzes mogen, daarna nooit autorijden.",
+    "<strong>Genoeg gehad?</strong> Dan stop je – zonder discussie."
+  ],
+  "ctaStratP": "Veilig trekken, lastige kaarten, de heren en je eigen tempo.",
+  "ctaRulesP": "Elke kaart in detail, varianten en FAQ."
+}

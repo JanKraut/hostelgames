@@ -1,0 +1,11 @@
+{
+  "h": "Kniffel num piscar de olhos",
+  "ruleH": "Como funciona",
+  "rule": "Até <strong>3 jogadas</strong> por turno, separe os dados que quiser. Depois preencha <strong>uma casa</strong>. <strong>13 rodadas</strong>, quem fizer mais pontos ganha.",
+  "upper": "Só contam os dados desse número. <strong>63</strong> ou mais em cima dão <strong>+35</strong> de bônus.",
+  "sigma": "Σ = soma dos cinco dados",
+  "strike": "Se nada servir, anote 0 em qualquer casa livre.",
+  "ctaSheetH": "Sem folha de pontuação?",
+  "ctaSheetP": "A folha de pontuação online soma tudo para você.",
+  "ctaStratP": "Conquiste o bônus, separe os dados certos e risque com inteligência."
+}

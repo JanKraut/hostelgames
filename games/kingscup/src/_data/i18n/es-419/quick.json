@@ -1,0 +1,21 @@
+{
+  "c_a": "Todos toman; solo paras después de la persona a tu derecha",
+  "c_2": "Elige a alguien que tome un trago",
+  "c_3": "Tomas tú un trago",
+  "c_4": "El último en tocar el piso toma",
+  "c_5": "Todos los chicos toman",
+  "c_6": "Todas las chicas toman",
+  "c_7": "El último en señalar arriba toma",
+  "c_8": "Toma cada vez que tú tomas",
+  "c_9": "El primero que falla toma",
+  "c_10": "El primero que falla toma",
+  "c_q": "Responder una pregunta = un trago",
+  "c_k": "Sirve un poco de tu bebida en el vaso",
+  "kings1": "<strong>1.º a 3.er rey:</strong> servir un poco en el vaso",
+  "kings4": "<strong>4.º rey:</strong> tomarse el vaso, en tantos tragos como haga falta. Fin del juego.",
+  "safe": [
+    "<strong>Tragos, nunca shots</strong>, y nadie tiene que tomar alcohol.",
+    "<strong>Agua en la mesa</strong>, las pausas están permitidas y nunca se maneja después.",
+    "<strong>¿Ya fue suficiente?</strong> Entonces dejas de jugar, sin discusión."
+  ]
+}

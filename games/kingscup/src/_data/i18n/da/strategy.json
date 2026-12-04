@@ -1,0 +1,60 @@
+{
+  "h1": "King’s Cup strategi",
+  "h1sub": "",
+  "sub": "King’s Cup handler mest om held. Men hvordan du trækker, hvordan du håndterer de drilske kort, og hvilket tempo du holder, afgør, om du stadig har det sjovt ved den fjerde konge.",
+  "principleNav": "Princip",
+  "ringNav": "Ringen",
+  "cardsNav": "Drilske kort",
+  "kingsNav": "Kongerne",
+  "paceNav": "Tempo",
+  "principle": "Du kan ikke vælge, hvilket kort du får – men du kan vælge, <strong>hvor godt du reagerer</strong>. Hurtige reflekser, god hukommelse for reglerne på bordet og et fornuftigt tempo gør forskellen.",
+  "principleItems": [
+    "<strong>Aftal reglerne før første kort.</strong> Gå alle tretten kort og jeres varianter igennem på forhånd, så ingen diskuterer midt i spillet.",
+    "<strong>Vær vågen, også når det ikke er din tur.</strong> Gulv, Himmel, Vandfaldet og Spørgemesteren fanger alle, der kigger på deres telefon.",
+    "<strong>Hold styr på, hvad der gælder.</strong> Hver knægt giver en ny regel, hver dame en ny Spørgemester og hvert 8-tal en ny makker."
+  ],
+  "ringH": "Træk uden at bryde ringen",
+  "ringLead": "Ringen er det eneste, du virkelig har styr på i din tur.",
+  "ringItems": [
+    "<strong>Træk dér, hvor kortene overlapper mindst.</strong> Et kort, der knap rører naboerne, kommer ud uden at flytte dem.",
+    "<strong>Skub, løft ikke.</strong> Hold nabokortet fast med én finger, og skub dit eget ud til siden.",
+    "<strong>Tag dig tid.</strong> Der er ingen tidsgrænse – et forsigtigt træk er billigere end en strafslurk.",
+    "<strong>Ret ringen sammen.</strong> Er kort blevet skubbet ud af plads, så skub dem tilbage før næste træk, så ingen senere skændes om, hvem der lavede hullet."
+  ],
+  "cardsH": "Tips til de drilske kort",
+  "cardsLead": "De fleste kort er klaret på et sekund. Ved disse betaler det sig at tænke lidt.",
+  "c_a": "Trækker du det, bestemmer du tempoet: stop efter en kort slurk, så kan hele bordet stoppe. Sidder du sidst i Vandfaldet? Tag bittesmå slurke – du drikker længst.",
+  "c_8": "Vælg en, der drikker i nogenlunde samme tempo som dig. Skift rundt: at vælge den samme hver gang er hurtigt ikke sjovt længere.",
+  "c_9": "Start med et ord, der har mange lette rim, så runden varer, eller et sjældent ord for at slutte den hurtigt. Find dit rim, mens de andre stadig taler.",
+  "c_10": "Vælg en kategori, du kender godt, og som har mange svar. Vælg aldrig en, hvor du selv løber tør først.",
+  "c_j": "De bedste regler er lette at huske og lette at bryde ved et uheld, som “ingen må pege” eller “sig skål før hver slurk”. Spring regler over, der holder nogen udenfor eller gør nogen utilpasse.",
+  "c_q": "Gem dine spørgsmål i den almindelige snak – “Skal jeg hente dig noget vand?” virker bedre end en tydelig quiz. Og når en anden er Spørgemester, så hav “Glem det, Spørgemester” klar.",
+  "kingsH": "Spil kongerne",
+  "kingsLead": "Bægeret i midten vokser med hver konge – det, der kommer i, afgør, hvor hård den fjerde konge bliver.",
+  "kingsItems": [
+    "<strong>Hæld kun lidt i.</strong> En lille skvat er nok. Den fjerde konge skal være sjov, ikke en straf – og den kan ramme dig.",
+    "<strong>Kun drikke, der passer sammen.</strong> Hæld aldrig noget i, som nogen ved bordet ikke kan eller vil drikke.",
+    "<strong>Tæl kongerne.</strong> Efter den tredje konge er hvert træk et væddemål – så bliver der larm ved bordet.",
+    "<strong>Den fjerde konge behøver ikke tømme bægeret.</strong> Så mange slurke som nødvendigt, og man må altid stoppe."
+  ],
+  "paceH": "Dit eget tempo",
+  "paceLead": "De bedste spillere er dem, der stadig sidder ved bordet i anden runde.",
+  "paceItems": [
+    "<strong>Altid små slurke.</strong> Næsten hvert kort kan betyde en slurk – over en time bliver det til en del.",
+    "<strong>Hav vand ved siden af din drink</strong>, og drik af det mellem turene.",
+    "<strong>Skift til alkoholfrit, når du vil.</strong> Sodavand tæller lige så meget ved alle regler.",
+    "<strong>Spis, før I spiller.</strong> Et spil på tom mave slutter tidligt for alle."
+  ],
+  "paceWarn": "<strong>Har nogen fået nok, er de ude – ingen diskussion.</strong> Pres aldrig nogen til at drikke, og kør aldrig bil efter spillet.",
+  "paceWarnLink": "Spil ansvarligt",
+  "mistakes": [
+    "<strong>At starte uden aftalte regler.</strong> Ti minutters diskussion om, hvad 7’eren betyder, dræber stemningen.",
+    "<strong>At snuppe et kort i hast.</strong> Et forhastet træk bryder ringen – og koster en slurk.",
+    "<strong>At glemme sin egen regel.</strong> Intet er sjovere for bordet, end når den, der fandt på reglen, selv bryder den.",
+    "<strong>At svare Spørgemesteren.</strong> Et hurtigt “Hvad?” er nok.",
+    "<strong>At fylde bægeret til randen.</strong> Ved den fjerde konge skal nogen drikke det – måske dig.",
+    "<strong>At tage store tåre.</strong> Spillet er langt, og kortene bliver ved: slurke, ikke tåre."
+  ],
+  "ctaQuickP": "Alle tretten kort og de fire konger på én skærm.",
+  "ctaRulesP": "Læs først alle regler, varianter og FAQ."
+}

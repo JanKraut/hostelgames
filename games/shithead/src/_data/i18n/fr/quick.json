@@ -1,0 +1,17 @@
+{
+  "h": "Antisèche",
+  "ruleH": "Comment poser",
+  "rule": "Joue des cartes de valeur égale ou supérieure à celle de la pile. Si ce n’est pas possible, ramasse la pile.",
+  "sp2": "Remet à zéro",
+  "sp3": "Invisible",
+  "sp7": "Le suivant joue plus bas",
+  "sp8": "Le suivant passe son tour",
+  "sp10": "Brûle la pile",
+  "sp4": "Quatre cartes identiques à la suite brûlent la pile",
+  "rankH": "Ordre",
+  "tagAny": "Toujours jouable",
+  "tagOrder": "Selon la valeur",
+  "default": "Default",
+  "sp4extra": "Tu peux à tout moment « balancer » des cartes de même valeur pour compléter – même si ce n’est pas ton tour. Celui qui complète le burn rejoue aussitôt.",
+  "tryH": "Encore un doute ? Essaie tout de suite !"
+}

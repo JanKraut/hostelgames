@@ -1,0 +1,17 @@
+{
+  "h": "Spickzettel",
+  "ruleH": "So legst du",
+  "rule": "Spiele Karten aus, deren Wert dem des Stapels entspricht oder höher ist. Wenn das nicht möglich ist, nimm den Stapel.",
+  "sp2": "Setzt zurück",
+  "sp3": "Unsichtbar",
+  "sp7": "Nächster legt niedriger",
+  "sp8": "Nächster setzt aus",
+  "sp10": "Verbrennt den Stapel",
+  "sp4": "Vier Gleiche in Folge verbrennen den Stapel",
+  "rankH": "Reihenfolge",
+  "tagAny": "Jederzeit legbar",
+  "tagOrder": "Nach Rang legen",
+  "default": "Default",
+  "sp4extra": "Du kannst Karten desselben Wertes jederzeit zur Vervollständigung „reinschmeißen“ – auch wenn du eigentlich gar nicht an der Reihe bist. Wer den Burn vervollständigt, darf direkt weiterspielen.",
+  "tryH": "Noch unsicher? Probiere es direkt aus!"
+}

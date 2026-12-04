@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Pět kostek, tři hody na tah, třináct polí v tabulce: klasická kostková hra pro 1 až 6 hráčů. Jednou přečíst, hodit a hotovo.",
+  "seo": {
+    "rulesT": "Kniffel pravidla – jak hrát kostkovou hru",
+    "rulesD": "Kniffel jednoduše: házení a odkládání kostek, všech 13 polí tabulky, bonus 35 bodů, škrtání pole, bodování a varianty.",
+    "sheetT": "Kniffel online blok – zdarma až pro 8 hráčů",
+    "sheetD": "Zapisovací blok pro Kniffel v prohlížeči: ťuknutím zapiš body, součty i bonus 35 bodů se počítají automaticky. Bez registrace, uloženo jen v tvém zařízení.",
+    "strategyT": "Kniffel strategie – tipy pro víc bodů",
+    "strategyD": "Strategie pro Kniffel: jak získat bonus, které kostky odložit, které pole zvolit a které škrtnout – včetně pravděpodobností.",
+    "quickT": "Kniffel stručná pravidla – tahák do mobilu",
+    "quickD": "Kniffel na jeden pohled: průběh tahu, všech 13 polí s body, bonus od 63 a škrtání – vejde se na displej mobilu."
+  },
+  "goal": "<strong>Cíl hry:</strong> Vyplnit všech 13 polí své tabulky co nejlepšími hody a na konci mít nejvíc bodů.",
+  "info": {
+    "players1": "1",
+    "mode1": "na rekord",
+    "players2": "2–6",
+    "mode2": "proti sobě",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 kostek, papír a tužka",
+    "gearAlt": "Pět kostek, zapisovací blok a tužka",
+    "intro": "Kniffel vysvětlíš za pět minut a baví všechny od dětí až po prarodiče. O každém hodu rozhoduje štěstí, ale když chytře odkládáš kostky a dobře volíš pole, budeš vyhrávat častěji. Stačí pět kostek a kus papíru."
+  }
+}

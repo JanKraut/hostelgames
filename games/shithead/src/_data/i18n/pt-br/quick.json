@@ -1,0 +1,17 @@
+{
+  "h": "Cola",
+  "ruleH": "Como jogar",
+  "rule": "Jogue cartas com valor igual ou maior que o do monte. Se não der, pegue o monte.",
+  "sp2": "Zera",
+  "sp3": "Invisível",
+  "sp7": "O próximo joga mais baixo",
+  "sp8": "O próximo perde a vez",
+  "sp10": "Queima o monte",
+  "sp4": "Quatro iguais seguidas queimam o monte",
+  "rankH": "Ordem",
+  "tagAny": "Sempre jogável",
+  "tagOrder": "Pelo valor",
+  "default": "Default",
+  "sp4extra": "Você pode “jogar junto” a qualquer momento cartas do mesmo valor para completar – mesmo que nem seja a sua vez. Quem completa o burn continua jogando na hora.",
+  "tryH": "Ainda com dúvidas? Experimente agora!"
+}

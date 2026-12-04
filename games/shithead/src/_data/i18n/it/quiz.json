@@ -1,0 +1,17 @@
+{
+  "h": "Posso giocarla?",
+  "lead": "Test veloce. C’è una carta in cima e tu ne hai una in mano.",
+  "top": "in cima",
+  "mine": "la tua carta",
+  "q": "Puoi giocarla?",
+  "next": "Prossima carta",
+  "always2": "Il 2 va sempre bene – azzera la pila.",
+  "always3": "Il 3 va sempre bene – è invisibile.",
+  "always10": "Il 10 va sempre bene – brucia la pila.",
+  "after2": "Dopo un 2 va bene tutto.",
+  "after7ok": "Dopo un 7 serve un 7 o meno – va bene.",
+  "after7no": "Dopo un 7 serve un 7 o meno.",
+  "same": "Lo stesso valore va sempre bene.",
+  "higher": "{mine} è più alto di {top}.",
+  "lower": "{mine} è più basso di {top} – dovresti prendere la pila."
+}

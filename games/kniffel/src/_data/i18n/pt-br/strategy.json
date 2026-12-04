@@ -1,0 +1,81 @@
+{
+  "h1": "Estratégia de Kniffel",
+  "sub": "A sorte decide cada jogada – mas não o que você faz com ela. Com essas dicas você consegue o bônus com mais frequência, escolhe casas melhores e desperdiça menos pontos.",
+  "bonusNav": "Bônus",
+  "keepNav": "Separar dados",
+  "boxesNav": "Escolher casas",
+  "strikeNav": "Riscar",
+  "endNav": "Fim de jogo",
+  "principle": "Você tem 13 turnos para 13 casas. Cada jogada faz uma pergunta: <strong>Onde essa jogada vale mais – agora e para o resto da partida?</strong>",
+  "principleItems": [
+    "<strong>O bônus decide a maioria das partidas.</strong> Você ganha 35 pontos por uma parte superior perfeitamente normal – mais do que por um Full house.",
+    "<strong>Mantenha a flexibilidade.</strong> Depois da primeira jogada, separe dados que sirvam para várias casas: três 6 ajudam em Seis, Trinca, Quadra e Kniffel.",
+    "<strong>A Chance é a sua rede de segurança.</strong> Se gastar cedo, depois você vai ter que riscar uma casa boa."
+  ],
+  "bonusH": "Conseguindo o bônus",
+  "bonusLead": "Para fazer 63 pontos na parte superior, você precisa de três dados de cada número. Não acompanhe a soma total – só o quanto você está <strong>acima ou abaixo da meta</strong>.",
+  "parH": "Exemplo: conta de mais e menos",
+  "parSum": "Parte superior",
+  "parP": "Quatro 5 e quatro 6 compensam de sobra os Quatros e Uns fracos: <strong>+6 significa que o bônus está garantido.</strong> Só dois 6 (−6) e você precisa recuperar esses pontos em outro lugar.",
+  "bonusItems": [
+    "<strong>Os números altos valem mais.</strong> Um 6 acima da meta vale tanto quanto seis 1. Então mire cedo nos Cincos e Seis em cima.",
+    "<strong>Três bastam, quatro é melhor.</strong> Anotar três de um número na parte superior nunca é erro; dois só nos Uns ou Dois.",
+    "<strong>Uns e Dois são a sua folga.</strong> Ficar abaixo da meta ali custa no máximo 3 ou 6 pontos."
+  ],
+  "keepH": "Quais dados separar?",
+  "keepLead": "Depois da primeira jogada, você decide o que vai buscar. Regras práticas, de cima para baixo:",
+  "keepItems": [
+    "<strong>Três ou quatro iguais:</strong> separe. Eles servem para a parte superior, Trinca ou Quadra e Kniffel.",
+    "<strong>Quatro seguidos (2-3-4-5 ou 3-4-5-6):</strong> separe e tente a Sequência grande – a pequena você já garantiu.",
+    "<strong>Dois pares:</strong> separe os dois se o Full house ainda estiver livre. Senão, fique com o par mais alto.",
+    "<strong>Um par:</strong> separe se a casa superior correspondente ainda estiver livre. Melhor abrir mão de um par de 1 por um 5 ou 6.",
+    "<strong>Nada útil:</strong> separe os 5 e os 6 e jogue de novo – isso mantém abertas Seis, Trinca e Chance."
+  ],
+  "oddsH": "Suas chances com duas jogadas restantes",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Full house",
+    "Sequência grande",
+    "Sequência grande",
+    "Sequência pequena"
+  ],
+  "oddsNote": "Dourado: separar; tracejado: jogar mais duas vezes. Um Kniffel do zero acontece em mal 5 % dos turnos completos – não conte com ele, mas aproveite quando vier.",
+  "boxesH": "Escolhendo a casa certa",
+  "boxesLead": "No fim de um turno, uma jogada costuma servir para várias casas. Veja como decidir:",
+  "boxes": [
+    "<strong>Pegue pontos fixos quando vierem.</strong> Full house, sequências e Kniffel sempre dão a mesma pontuação – não importam os números.",
+    "<strong>Jogadas altas na Trinca, baixas em cima.</strong> Três 6 valem muito na Trinca; três 2 quase não pontuam lá, mas em Dois batem exatamente a meta.",
+    "<strong>Quadra com números baixos?</strong> Quatro 2 vão em Dois (+2 na meta), não na Quadra.",
+    "<strong>Chance só a partir de uns 22 pontos.</strong> Abaixo disso ela é valiosa demais – guarde para um turno que não encaixe em nenhum outro lugar.",
+    "<strong>Um Kniffel cedo de 1?</strong> Anote como Kniffel mesmo assim: 50 pontos superam qualquer casa superior."
+  ],
+  "strikeH": "Qual casa riscar?",
+  "strikeLead": "Se você precisar anotar um 0, coloque onde custar menos. Bons sacrifícios, mais ou menos nesta ordem:",
+  "strike": [
+    "<strong>Uns</strong> – no máximo 5 pontos, e você só fica 3 abaixo da meta do bônus.",
+    "<strong>Kniffel</strong> – quando restam poucas rodadas, a chance de tirar um é pequena.",
+    "<strong>Sequência grande</strong> – se a Sequência pequena já estiver preenchida e os dados não ajudarem.",
+    "<strong>Dois</strong> – desde que o bônus ainda esteja ao alcance."
+  ],
+  "strikeNever": "<strong>Nunca risque cedo:</strong> Cincos, Seis e Chance. Elas dão mais pontos – e o bônus depende dos números altos.",
+  "endH": "O fim de jogo",
+  "end": [
+    "<strong>Conte as casas livres.</strong> Se nas últimas rodadas você ainda precisar de Full house e Sequência grande, tente primeiro a mais difícil.",
+    "<strong>Faça a conta do bônus.</strong> Se faltarem poucos pontos para 63, jogue focado na última casa superior.",
+    "<strong>Está atrás? Arrisque.</strong> Um Kniffel ou uma Sequência grande podem virar o jogo – pontos pequenos e seguros, não.",
+    "<strong>Está na frente? Jogue seguro.</strong> Garanta pontos fixos e deixe a Chance livre até o final."
+  ],
+  "mistakes": [
+    "<strong>Usar a Chance no primeiro turno</strong> – aí você perde a rede de segurança.",
+    "<strong>Anotar dois 6 em Seis</strong> – já são 6 pontos abaixo da meta.",
+    "<strong>Pegar Trinca com números baixos</strong> enquanto a casa superior ainda está livre.",
+    "<strong>Teimar no Kniffel</strong> quando um Full house ou uma sequência já está quase pronta.",
+    "<strong>Não fazer as contas</strong> – saber se o bônus ainda é possível decide o que você risca."
+  ],
+  "ctaSheetH": "Experimente",
+  "ctaSheetP": "A folha de pontuação online mostra quanto falta para o bônus.",
+  "ctaSheetBtn": "Abrir folha de pontos",
+  "ctaRulesH": "Leia as regras",
+  "ctaRulesP": "Todas as casas, pontos e variantes em detalhes."
+}

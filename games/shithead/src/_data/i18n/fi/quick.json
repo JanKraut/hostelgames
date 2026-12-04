@@ -1,0 +1,17 @@
+{
+  "h": "Lunttilappu",
+  "ruleH": "Näin pelaat kortin",
+  "rule": "Pelaa kortteja, joiden arvo on yhtä suuri tai suurempi kuin pinon. Jos et voi, nosta pino.",
+  "sp2": "Nollaa",
+  "sp3": "Näkymätön",
+  "sp7": "Seuraava pelaa pienemmän",
+  "sp8": "Seuraava menettää vuoronsa",
+  "sp10": "Polttaa pinon",
+  "sp4": "Neljä samaa peräkkäin polttaa pinon",
+  "rankH": "Järjestys",
+  "tagAny": "Pelattavissa aina",
+  "tagOrder": "Arvon mukaan",
+  "default": "Default",
+  "sp4extra": "Voit ”heittää väliin” samanarvoisia kortteja milloin tahansa täydentääksesi sen – vaikka ei olisi edes sinun vuorosi. Se, joka täydentää polton, saa jatkaa heti.",
+  "tryH": "Vielä epävarma? Kokeile heti!"
+}

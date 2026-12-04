@@ -1,0 +1,17 @@
+{
+  "h": "¿Puedo jugar esta?",
+  "lead": "Prueba rápida. Hay una carta arriba y tú tienes una en la mano.",
+  "top": "arriba",
+  "mine": "tu carta",
+  "q": "¿Puedes jugarla?",
+  "next": "Siguiente carta",
+  "always2": "El 2 siempre vale – reinicia el montón.",
+  "always3": "El 3 siempre vale – es invisible.",
+  "always10": "El 10 siempre vale – quema el montón.",
+  "after2": "Después de un 2, vale todo.",
+  "after7ok": "Después de un 7 tiene que ser 7 o más bajo – vale.",
+  "after7no": "Después de un 7 tiene que ser 7 o más bajo.",
+  "same": "El mismo valor siempre vale.",
+  "higher": "{mine} es más alto que {top}.",
+  "lower": "{mine} es más bajo que {top} – tendrías que tomar el montón."
+}

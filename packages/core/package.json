@@ -11,6 +11,7 @@
     "./config/*": "./config/*.js",
     "./games": "./lib/games.js",
     "./languages": "./lib/languages.js",
+    "./texts": "./lib/texts.js",
     "./nav": "./lib/nav.js",
     "./sitemap": "./lib/sitemap.js",
     "./data/*": "./data/*",

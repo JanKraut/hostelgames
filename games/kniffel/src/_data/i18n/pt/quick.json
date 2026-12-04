@@ -1,0 +1,11 @@
+{
+  "h": "Kniffel num relance",
+  "ruleH": "Como funciona",
+  "rule": "Até <strong>3 lançamentos</strong> por jogada, guarda os dados que quiseres. Depois preenche <strong>uma casa</strong>. <strong>13 rondas</strong>, ganha quem tiver mais pontos.",
+  "upper": "Só contam os dados desse número. <strong>63</strong> ou mais em cima dão <strong>+35</strong> de bónus.",
+  "sigma": "Σ = soma dos cinco dados",
+  "strike": "Se nada servir, aponta 0 em qualquer casa livre.",
+  "ctaSheetH": "Sem folha de pontuação?",
+  "ctaSheetP": "A folha de pontuação online soma tudo por ti.",
+  "ctaStratP": "Consegue o bónus, guarda os dados certos e risca com cabeça."
+}

@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Five dice, three rolls per turn, thirteen boxes on the score sheet: the dice classic for 1 to 6 players. Read it once, roll, done.",
+  "seo": {
+    "rulesT": "Kniffel Rules – How to Play the Dice Game",
+    "rulesD": "Kniffel explained: rolling and keeping dice, all 13 boxes of the score sheet, the 35-point bonus, striking a box, scoring and variants.",
+    "sheetT": "Kniffel Score Sheet Online – Free, for up to 8 Players",
+    "sheetD": "The Kniffel score sheet in your browser: tap to enter your scores, totals and the 35-point bonus are added up automatically. No sign-up, saved on your device.",
+    "strategyT": "Kniffel Strategy – Tips for a Higher Score",
+    "strategyD": "Kniffel strategy: how to get the bonus, which dice to keep, which box to choose and which to strike – with probabilities.",
+    "quickT": "Kniffel Quick Rules – Cheat Sheet for Your Phone",
+    "quickD": "Kniffel at a glance: how a turn works, all 13 boxes with points, the bonus from 63 and striking a box – fits on one phone screen."
+  },
+  "goal": "<strong>The goal:</strong> Fill all 13 boxes of your score sheet with the best possible rolls and end the game with the most points.",
+  "info": {
+    "players1": "1",
+    "mode1": "high score",
+    "players2": "2–6",
+    "mode2": "head to head",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 dice, sheet & pen",
+    "gearAlt": "Five dice, a score sheet and a pen",
+    "intro": "Kniffel takes five minutes to explain and is fun for everyone from kids to grandparents. Luck decides every roll, but if you keep the right dice and choose your boxes wisely, you’ll win more often. All you need is five dice and a piece of paper."
+  }
+}

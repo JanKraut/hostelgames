@@ -1,0 +1,88 @@
+{
+  "h1": "Doppelkopf Strategy",
+  "h1sub": "",
+  "sub": "Good cards alone don't win a Doppelkopf evening. Judge your hand, announce at the right moment, find your partner early and count the card points, and you'll be on the winning side far more often.",
+  "handNav": "Your hand",
+  "annNav": "Announcing",
+  "partnerNav": "Partner",
+  "reNav": "As Re",
+  "kontraNav": "As Kontra",
+  "ptsNav": "Smearing & counting",
+  "soloNav": "Solo",
+  "principle": "Doppelkopf is won with <strong>card points</strong>, not with the number of tricks. And you play in a team – one you don't know at the start.",
+  "principleItems": [
+    "<strong>Find your partner.</strong> As long as you don't know who is with you, you can't smear points safely. Every clue in the first tricks counts.",
+    "<strong>Aces and 10s are the prize.</strong> They make up 168 of the 240 points. Bring yours home and catch the others'.",
+    "<strong>Trumps are control.</strong> Half the pack is trumps. Whoever still has high trumps at the end decides who takes the last points."
+  ],
+  "handH": "Judging your hand",
+  "handLead": "Count your trumps and your aces before the first card. An average hand has about 6 trumps. Rules of thumb:",
+  "handAlt": "Three example hands of twelve cards each: a strong Re hand, a weak Kontra hand and a queen solo.",
+  "handReH": "Strong Re hand",
+  "handReP": "<strong>8 trumps</strong> with a Dulle and a queen of clubs, plus two plain aces. Say Re early – your partner then knows they can smear points.",
+  "handWeakH": "Weak Kontra hand",
+  "handWeakP": "Only <strong>4 low trumps</strong> and no queen of clubs. Don't announce: play quietly, follow suit and smear your ace to your partner when it is safe.",
+  "handSoloH": "Queen solo",
+  "handSoloP": "<strong>7 queens</strong> and four aces. In a queen solo only the queens are trumps – a hand like this is hard to beat.",
+  "handNote": "<strong>Better a normal game won than a solo lost.</strong> You pay a lost solo three times over.",
+  "annH": "When to announce",
+  "annLead": "An announcement is worth 2 points – and it tells your partner which side you are on.",
+  "annItems": [
+    "<strong>Say Re with a good hand.</strong> From about 7 trumps with a Dulle or a queen of clubs, plus an ace, Re is usually worth it.",
+    "<strong>Kontra needs more.</strong> Kontra only wins if Re stays below 121. Say Kontra with a strong hand, or once you know Re is weak.",
+    "<strong>An announcement is a signal.</strong> Even if your hand is only fair, an early Re tells your partner “I'm with you” – and they can smear right away.",
+    "<strong>Be careful with Keine 90.</strong> Only announce it when you know you have the high trumps and your partner is strong too."
+  ],
+  "partnerH": "Finding your partner",
+  "partnerLead": "In the first tricks, the most important question is: who is with me?",
+  "partnerItems": [
+    "<strong>Watch the queens of clubs.</strong> Whoever plays one is Re. If you are Re and the other queen of clubs falls, you know your partner.",
+    "<strong>As Re, play your queen of clubs early</strong> if your partner doesn't know you yet. Then they know where to smear.",
+    "<strong>Who smears to whom?</strong> Whoever puts an ace or a 10 on someone's trick is probably on their side.",
+    "<strong>Lead aces.</strong> A plain ace in the first round of a suit usually wins – and the others show which suits they are short in."
+  ],
+  "reH": "As Re",
+  "reLead": "Re has the two strongest queens and needs 121 points. That's an advantage – use it.",
+  "reItems": [
+    "<strong>Pull trumps.</strong> With many trumps, lead high trumps early. Every trump Kontra gives up can't trump your aces later.",
+    "<strong>Cash your aces first.</strong> In the first round of a suit an ace is nearly always safe. The second time round it often gets trumped.",
+    "<strong>Keep a Dulle for later.</strong> A Dulle saved for the last tricks often brings home the last aces and 10s."
+  ],
+  "kontraH": "As Kontra",
+  "kontraLead": "Kontra only needs 120 – so it's enough to take Re's points away.",
+  "kontraItems": [
+    "<strong>Lead plain suits.</strong> Make Re trump plain cards so they use up their trumps.",
+    "<strong>Don't lead trumps.</strong> Leading trumps usually helps Re, who have the higher ones.",
+    "<strong>Play for 90 when it gets tight.</strong> If you are losing, get at least 90 points – then Re doesn't get the extra point for “Keine 90”."
+  ],
+  "ptsH": "Smearing and counting points",
+  "ptsLead": "Most games are decided by just a few card points.",
+  "ptsItems": [
+    "<strong>Smear.</strong> When your partner is sure to win the trick, add an ace or a 10. When it's not sure, add a 9.",
+    "<strong>Save the Fuchs.</strong> Bring your ace of diamonds home in your own team's trick – lost, it gives the other side an extra point.",
+    "<strong>Count card points.</strong> Quietly add up your side's tricks. If you know you need 15 more for 121, you'll play the last tricks very differently.",
+    "<strong>Count trumps.</strong> 26 trumps are in the game. At least remember how many Dullen and queens of clubs have fallen."
+  ],
+  "soloH": "Solo",
+  "soloLead": "One against three: here different things count than in a normal game.",
+  "solo1h": "Queen solo",
+  "solo1p": "The most common solo. From about 5 queens with both queens of clubs and a few plain aces. Pull the queens, then run the aces.",
+  "solo2h": "Jack solo",
+  "solo2p": "Like the queen solo, but with jacks. Here the queens are low plain cards between king and 9.",
+  "solo3h": "Suit solo",
+  "solo3p": "Needs lots of trumps: about 9, including both Dullen or queens of clubs. Pull trumps until the others have none.",
+  "solo4h": "Against a solo",
+  "solo4p": "Never lead trumps. Lead plain suits, smear points to each other and keep your aces until the soloist runs out of trumps.",
+  "mistakes": [
+    "<strong>Smearing too early.</strong> If you put an ace on a trick before you know your partner, you often give 11 points to the other side.",
+    "<strong>Announcing too late.</strong> With 11 cards in hand the chance for Re or Kontra is gone – and your partner stays in the dark.",
+    "<strong>Playing the Fuchs carelessly.</strong> An ace of diamonds in the opponents' trick is 11 points and an extra point for them.",
+    "<strong>Leading trumps as Kontra.</strong> You do Re's work of pulling your trumps.",
+    "<strong>Leading a plain suit a third time.</strong> With only 8 cards (hearts: 6), someone is out by now and trumps it.",
+    "<strong>Not counting card points.</strong> If you don't know where you stand, you lose at 120 to 120."
+  ],
+  "ctaQuickH": "Already at the table?",
+  "ctaQuickP": "Trumps, card points, announcements and scoring on one screen.",
+  "ctaQuickBtn": "Go to the quick start",
+  "ctaRulesP": "Read all the rules, the example trick and the variants first."
+}

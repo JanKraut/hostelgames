@@ -1,0 +1,24 @@
+{
+  "h1": "Doppelkopf",
+  "sub": "Germany's most popular trick-taking game: four players, 48 cards where every card exists twice, and teams that stay secret until the queens of clubs show up. Re against Kontra.",
+  "goal": "<strong>The goal:</strong> together with your secret partner, take tricks worth at least <strong>121 of the 240 card points</strong> – or keep the other side from getting them.",
+  "seo": {
+    "rulesT": "Doppelkopf rules – the German card game explained",
+    "rulesD": "How to play Doppelkopf: the 48 cards, the 26 trumps, card points, Re and Kontra, Hochzeit, announcements, scoring with Fuchs, Karlchen and Doppelkopf, solos, variants and FAQ.",
+    "strategyT": "Doppelkopf Strategy – Tips for Re, Kontra and Solo",
+    "strategyD": "Play Doppelkopf better: judge your hand, when to say Re or Kontra, how to find your partner, smearing points, saving the Fuchs, playing solos and common mistakes.",
+    "quickT": "Doppelkopf Quick Start – Cheat Sheet with Trumps and Card Points",
+    "quickD": "Doppelkopf at a glance: the trumps from Dulle to the 9 of diamonds, card points, announcements and when to make them, scoring and extra points on one screen."
+  },
+  "info": {
+    "players1": "4",
+    "mode1": "the classic table",
+    "players2": "5",
+    "mode2": "dealer sits out",
+    "timeN": "90",
+    "similar": "Schafkopf, Skat, Sheepshead",
+    "gearN": "48 cards, paper & pen",
+    "gearAlt": "A Doppelkopf pack of 48 playing cards",
+    "intro": "From student flats to village pubs, Doppelkopf is the card game Germans play the most. It looks wild at first – every card twice, queens and jacks as trumps, partners you don't know – but after three games it clicks. This page explains the standard rules of the German Doppelkopf Association."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "h": "Saanko pelata tämän?",
+  "lead": "Pikatesti. Päällä on yksi kortti, kädessäsi on yksi.",
+  "top": "päällä",
+  "mine": "sinun korttisi",
+  "q": "Saatko pelata sen?",
+  "next": "Seuraava kortti",
+  "always2": "2:n voi pelata aina – se nollaa pinon.",
+  "always3": "3:n voi pelata aina – se on näkymätön.",
+  "always10": "10:n voi pelata aina – se polttaa pinon.",
+  "after2": "2:n jälkeen kaikki käy.",
+  "after7ok": "7:n jälkeen on pelattava 7 tai pienempi – sopii.",
+  "after7no": "7:n jälkeen on pelattava 7 tai pienempi.",
+  "same": "Saman arvon voi pelata aina.",
+  "higher": "{mine} on suurempi kuin {top}.",
+  "lower": "{mine} on pienempi kuin {top} – joutuisit nostamaan pinon."
+}

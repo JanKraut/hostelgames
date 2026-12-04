@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup auf einen Blick",
+  "ruleH": "Dein Zug",
+  "rule": "Zieh <strong>eine Karte</strong> aus dem Ring um den Becher, zeig sie und befolge ihre Regel. <strong>Ring gebrochen</strong> = ein Schluck. Es geht im Uhrzeigersinn weiter.",
+  "cardsH": "Die Karten",
+  "c_a": "alle trinken; aufhören erst nach der Person rechts von dir",
+  "c_2": "bestimme jemanden, der einen Schluck trinkt",
+  "c_3": "du trinkst einen Schluck",
+  "c_4": "wer zuletzt den Boden berührt, trinkt",
+  "c_5": "alle Jungs trinken",
+  "c_6": "alle Mädels trinken",
+  "c_7": "wer zuletzt nach oben zeigt, trinkt",
+  "c_8": "trinkt immer mit, wenn du trinkst",
+  "c_9": "wer zuerst passt, trinkt",
+  "c_10": "wer zuerst passt, trinkt",
+  "c_j": "neue Regel bis zum Spielende",
+  "c_q": "wer eine Frage beantwortet, trinkt",
+  "c_k": "etwas vom eigenen Getränk in den Becher",
+  "kings1": "<strong>1. bis 3. König:</strong> etwas in den Becher schütten",
+  "kings4": "<strong>4. König:</strong> den Becher trinken – so viele Schlucke wie nötig. Spielende.",
+  "safe": [
+    "<strong>Schlucke, nie Shots</strong> – und niemand muss Alkohol trinken.",
+    "<strong>Wasser auf den Tisch</strong>, Pausen sind erlaubt, danach nie Auto fahren.",
+    "<strong>Genug?</strong> Dann bist du raus – ohne Diskussion."
+  ],
+  "ctaStratP": "Sicher ziehen, knifflige Karten, die Könige und das eigene Tempo.",
+  "ctaRulesP": "Jede Karte im Detail, Varianten und FAQ."
+}

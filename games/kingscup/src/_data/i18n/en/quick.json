@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup at a glance",
+  "ruleH": "Your turn",
+  "rule": "Draw <strong>one card</strong> from the ring around the cup, show it and follow its rule. <strong>Break the ring</strong> = take a sip. Play goes clockwise.",
+  "cardsH": "The cards",
+  "c_a": "everyone drinks; stop only after the person to your right",
+  "c_2": "pick someone to take a sip",
+  "c_3": "you take a sip",
+  "c_4": "last to touch the floor sips",
+  "c_5": "all guys sip",
+  "c_6": "all girls sip",
+  "c_7": "last to point up sips",
+  "c_8": "they drink whenever you drink",
+  "c_9": "first to fail sips",
+  "c_10": "first to fail sips",
+  "c_j": "new rule until the end",
+  "c_q": "answer a question = sip",
+  "c_k": "pour a little of your drink into the cup",
+  "kings1": "<strong>1st to 3rd King:</strong> pour a little into the cup",
+  "kings4": "<strong>4th King:</strong> drink the cup – as many sips as you need. Game over.",
+  "safe": [
+    "<strong>Sips, never shots</strong> – and no one has to drink alcohol.",
+    "<strong>Water on the table</strong>, breaks allowed, never drive afterwards.",
+    "<strong>Had enough?</strong> Then you’re out – no discussion."
+  ],
+  "ctaStratP": "Drawing safely, tricky cards, the Kings and pacing yourself.",
+  "ctaRulesP": "Every card in detail, variants and FAQ."
+}

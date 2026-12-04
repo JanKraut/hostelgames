@@ -1,0 +1,59 @@
+{
+  "h1": "King’s Cup strategy",
+  "h1sub": "",
+  "sub": "King’s Cup is mostly luck. But how you draw, how you handle the tricky cards and how you pace yourself decides whether you’re still having fun at the fourth King.",
+  "ringNav": "The ring",
+  "cardsNav": "Tricky cards",
+  "kingsNav": "The Kings",
+  "paceNav": "Pace",
+  "principle": "You can’t choose which card you get – but you can choose <strong>how well you react</strong>. Quick reflexes, a good memory for the rules on the table and a sensible pace make the difference.",
+  "principleItems": [
+    "<strong>Agree on the rules before the first card.</strong> Go through all thirteen cards and any variants up front, so nobody argues mid-game.",
+    "<strong>Stay alert when it’s not your turn.</strong> Floor, Heaven, the Waterfall and the Question Master catch anyone who is looking at their phone.",
+    "<strong>Keep track of what is in play.</strong> Every Jack adds a rule, every Queen gives the table a new Question Master and every 8 a new mate."
+  ],
+  "ringH": "Drawing without breaking the ring",
+  "ringLead": "The ring is the one thing you really control on your turn.",
+  "ringItems": [
+    "<strong>Draw where the cards overlap least.</strong> A card that barely touches its neighbours comes out without moving them.",
+    "<strong>Slide, don’t lift.</strong> Hold the neighbouring card down with one finger and slide yours out sideways.",
+    "<strong>Take your time.</strong> There is no time limit – a careful draw is cheaper than a penalty sip.",
+    "<strong>Fix the ring together.</strong> If cards have been knocked out of place, push them back before the next draw, so nobody argues later about who opened the gap."
+  ],
+  "cardsH": "Tips for the tricky cards",
+  "cardsLead": "Most cards are over in a second. These ones reward a little planning.",
+  "c_a": "If you draw it, you set the pace: stop after a short sip and the whole table can stop. Sitting at the end of the Waterfall? Take tiny sips – you’ll be drinking the longest.",
+  "c_8": "Pick someone who drinks at a similar pace to you. Spread it around: always choosing the same person isn’t fun for long.",
+  "c_9": "Start with a word that has lots of easy rhymes to keep the round going, or a rare one to end it quickly. Think of your rhyme while the others are still speaking.",
+  "c_10": "Choose a category you know well and that has plenty of answers. Never pick one where you would run out first yourself.",
+  "c_j": "The best rules are easy to remember and easy to break by accident, like “no pointing” or “say cheers before every sip”. Skip rules that leave someone out or make anyone uncomfortable.",
+  "c_q": "Slip your questions into normal conversation – “Shall I get you some water?” works better than an obvious quiz. And when someone else is Question Master, keep “Screw you, Question Master” ready.",
+  "kingsH": "Playing the Kings",
+  "kingsLead": "The cup in the middle grows with every King – what goes in decides how hard the fourth King is.",
+  "kingsItems": [
+    "<strong>Pour in only a little.</strong> A small splash is enough. The fourth King should be a laugh, not a punishment – and it might be you.",
+    "<strong>Only drinks that go together.</strong> Never pour in anything that someone at the table can’t or won’t drink.",
+    "<strong>Count the Kings.</strong> After the third King, every draw is a gamble – that’s when the table gets loud.",
+    "<strong>The fourth King doesn’t have to finish the cup.</strong> As many sips as needed, and stopping is always allowed."
+  ],
+  "paceH": "Pace yourself",
+  "paceLead": "The best players are the ones who are still at the table for the second round.",
+  "paceItems": [
+    "<strong>Small sips, always.</strong> Almost every card can mean a sip – over an hour, that adds up.",
+    "<strong>Have water next to your drink</strong> and use it between turns.",
+    "<strong>Switch to alcohol-free whenever you like.</strong> Soft drinks count just as much for every rule.",
+    "<strong>Eat before you play.</strong> A round on an empty stomach ends early for everyone."
+  ],
+  "paceWarn": "<strong>If someone has had enough, they’re out – no discussion.</strong> Never pressure anyone to drink, and never drive after playing.",
+  "paceWarnLink": "Play responsibly",
+  "mistakes": [
+    "<strong>Starting without agreeing on the rules.</strong> Ten minutes of arguing about what the 7 means kills the mood.",
+    "<strong>Grabbing a card in a hurry.</strong> A rushed draw breaks the ring – and costs you a sip.",
+    "<strong>Forgetting your own rule.</strong> Nothing is funnier for the table than the person who made a rule breaking it.",
+    "<strong>Answering the Question Master.</strong> A quick “What?” is enough to get caught.",
+    "<strong>Filling the cup to the brim.</strong> Someone has to drink it at the fourth King – maybe you.",
+    "<strong>Taking big gulps.</strong> The game is long and the cards keep coming: sips, not gulps."
+  ],
+  "ctaQuickP": "All thirteen cards and the four Kings on one screen.",
+  "ctaRulesP": "Read the full rules, variants and FAQ first."
+}

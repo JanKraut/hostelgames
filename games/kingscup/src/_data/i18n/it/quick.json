@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup a colpo d’occhio",
+  "ruleH": "Il tuo turno",
+  "rule": "Pesca <strong>Una carta</strong> dall’anello intorno al bicchiere, mostrala e segui la sua regola. <strong>Anello rotto</strong> = un sorso. Si gioca in senso orario.",
+  "cardsH": "Le carte",
+  "c_a": "Bevono tutti; ti fermi solo dopo la persona alla tua destra",
+  "c_2": "Scegli qualcuno che beve un sorso",
+  "c_3": "Bevi tu un sorso",
+  "c_4": "L’ultimo a toccare terra beve",
+  "c_5": "Bevono tutti i ragazzi",
+  "c_6": "Bevono tutte le ragazze",
+  "c_7": "L’ultimo a indicare in alto beve",
+  "c_8": "Beve ogni volta che bevi tu",
+  "c_9": "Il primo che sbaglia beve",
+  "c_10": "Il primo che sbaglia beve",
+  "c_j": "Nuova regola fino alla fine",
+  "c_q": "Rispondere a una domanda = un sorso",
+  "c_k": "Versa un po’ della tua bevanda nel bicchiere",
+  "kings1": "<strong>Dal 1° al 3° re:</strong> versare un po’ nel bicchiere",
+  "kings4": "<strong>4° re:</strong> bere il bicchiere – in tutti i sorsi che servono. Fine della partita.",
+  "safe": [
+    "<strong>Sorsi, mai shot</strong> – e nessuno deve bere alcol.",
+    "<strong>Acqua sul tavolo</strong>, pause permesse, mai guidare dopo.",
+    "<strong>Ne hai abbastanza?</strong> Allora sei fuori – senza discussioni."
+  ],
+  "ctaStratP": "Pescare in sicurezza, carte difficili, i re e il tuo ritmo.",
+  "ctaRulesP": "Ogni carta nel dettaglio, varianti e FAQ."
+}

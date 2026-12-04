@@ -1,0 +1,82 @@
+{
+  "h1": "Strategia Kniffel",
+  "sub": "La fortuna decide ogni lancio – ma non cosa ne fai. Con questi consigli prenderai il bonus più spesso, sceglierai caselle migliori e sprecherai meno punti.",
+  "bonusNav": "Bonus",
+  "keepNav": "Tenere i dadi",
+  "boxesNav": "Caselle",
+  "strikeNav": "Barrare",
+  "endNav": "Finale",
+  "principle": "Hai 13 turni per 13 caselle. Ogni lancio pone una sola domanda: <strong>dove vale di più questo lancio – adesso e per il resto della partita?</strong>",
+  "principleItems": [
+    "<strong>Il bonus decide la maggior parte delle partite.</strong> Ottieni 35 punti per una parte superiore normalissima – più che per un Full.",
+    "<strong>Resta flessibile.</strong> Dopo il primo lancio tieni dadi utili per più caselle: tre 6 aiutano per i Sei, il Tris, il Poker e il Kniffel.",
+    "<strong>Chance è la tua rete di sicurezza.</strong> Se la usi presto, più avanti dovrai barrare una buona casella."
+  ],
+  "bonusH": "Prendere il bonus",
+  "bonusLead": "Per fare 63 punti sopra ti servono tre dadi di ogni numero. Non seguire il totale – conta solo quanto sei <strong>sopra o sotto la media</strong>.",
+  "parH": "Esempio: conto più-meno",
+  "parSum": "Parte superiore",
+  "parP": "Quattro 5 e quattro 6 compensano alla grande i Quattro e gli Assi deboli: <strong>+6 significa bonus al sicuro.</strong> Con solo due 6 (−6) devi recuperare quei punti altrove.",
+  "bonusItems": [
+    "<strong>I numeri alti contano di più.</strong> Un 6 sopra la media vale quanto sei 1. Quindi punta presto a Cinque e Sei nella parte superiore.",
+    "<strong>Tre bastano, quattro è meglio.</strong> Segnare tre dadi uguali nella parte superiore non è mai un errore; due solo per Assi o Due.",
+    "<strong>Assi e Due sono il tuo margine.</strong> Restare sotto lì costa al massimo 3 o 6 punti rispetto alla media."
+  ],
+  "keepH": "Quali dadi tenere?",
+  "keepLead": "Dopo il primo lancio decidi su cosa puntare. Regole pratiche, dall’alto in basso:",
+  "keepItems": [
+    "<strong>Tre o quattro uguali:</strong> tienili. Vanno bene sopra, per Tris o Poker e per il Kniffel.",
+    "<strong>Quattro di fila (2-3-4-5 o 3-4-5-6):</strong> tienili e punta alla Scala grande – quella piccola ce l’hai già.",
+    "<strong>Due coppie:</strong> tienile entrambe se il Full è ancora libero. Altrimenti tieni la coppia più alta.",
+    "<strong>Una coppia:</strong> tienila se la casella superiore corrispondente è ancora libera. Meglio rinunciare a una coppia di 1 per un 5 o un 6.",
+    "<strong>Niente di utile:</strong> tieni 5 e 6 e rilancia – così restano aperti Sei, Tris e Chance."
+  ],
+  "oddsH": "Le tue probabilità con due lanci rimasti",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Full",
+    "Scala grande",
+    "Scala grande",
+    "Scala piccola"
+  ],
+  "oddsNote": "Oro: tieni, tratteggiato: rilancia altre due volte. Un Kniffel partendo da zero riesce appena nel 5 % dei turni completi – non farci affidamento, ma prendilo quando arriva.",
+  "boxesH": "Scegliere la casella giusta",
+  "boxesLead": "Alla fine del turno un lancio spesso va bene per più caselle. Ecco come decidere:",
+  "boxes": [
+    "<strong>Prendi i punti fissi quando arrivano.</strong> Full, scale e Kniffel danno sempre gli stessi punti – qualunque siano i numeri.",
+    "<strong>Lanci alti nel Tris, bassi sopra.</strong> Tre 6 valgono molto nel Tris; tre 2 lì danno pochissimo, mentre nei Due sono esattamente in media.",
+    "<strong>Un Poker con numeri bassi?</strong> Quattro 2 vanno nei Due (+2 sulla media), non nel Poker.",
+    "<strong>Chance solo da circa 22 punti in su.</strong> Sotto è troppo preziosa – tienila per un turno che non entra da nessun’altra parte.",
+    "<strong>Un Kniffel di 1 all’inizio?</strong> Segnalo comunque come Kniffel: 50 punti battono qualsiasi casella superiore."
+  ],
+  "strikeH": "Quale casella barrare?",
+  "strikeLead": "Se devi segnare 0, mettilo dove ti costa meno. Buoni sacrifici, più o meno in questo ordine:",
+  "strike": [
+    "<strong>Assi</strong> – al massimo 5 punti, e perdi solo 3 punti rispetto alla media del bonus.",
+    "<strong>Kniffel</strong> – quando mancano pochi turni, la probabilità di farlo è bassa.",
+    "<strong>Scala grande</strong> – se la Scala piccola è già occupata e i dadi non aiutano.",
+    "<strong>Due</strong> – finché il bonus è ancora raggiungibile."
+  ],
+  "strikeNever": "<strong>Non barrare mai presto:</strong> Cinque, Sei e Chance. Sono le caselle che danno più punti – e il bonus dipende dai numeri alti.",
+  "endH": "Il finale",
+  "end": [
+    "<strong>Conta le caselle libere.</strong> Se negli ultimi turni ti mancano ancora Full e Scala grande, punta prima a quella più difficile.",
+    "<strong>Fai i conti per il bonus.</strong> Se ti mancano solo pochi punti per arrivare a 63, punta apposta all’ultima casella superiore.",
+    "<strong>Sei indietro? Rischia.</strong> Un Kniffel o una Scala grande può ribaltare la partita – piccoli punti sicuri no.",
+    "<strong>Sei in testa? Gioca sicuro.</strong> Prendi i punti fissi e tieni Chance libera fino alla fine."
+  ],
+  "mistakesH": "Errori comuni",
+  "mistakes": [
+    "<strong>Usare Chance al primo turno</strong> – così perdi subito la tua rete di sicurezza.",
+    "<strong>Segnare due 6 nei Sei</strong> – sei già 6 punti sotto la media.",
+    "<strong>Prendere un Tris con numeri bassi</strong> quando la casella superiore è ancora libera.",
+    "<strong>Inseguire ostinatamente il Kniffel</strong> quando hai già quasi un Full o una scala.",
+    "<strong>Non fare i conti</strong> – sapere se il bonus è ancora possibile decide quale casella barrare."
+  ],
+  "ctaSheetH": "Mettilo in pratica",
+  "ctaSheetP": "Il segnapunti online ti mostra quanto manca al bonus.",
+  "ctaSheetBtn": "Apri il segnapunti",
+  "ctaRulesH": "Rileggi le regole",
+  "ctaRulesP": "Tutte le caselle, i punti e le varianti nel dettaglio."
+}

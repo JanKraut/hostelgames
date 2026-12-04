@@ -1,0 +1,81 @@
+{
+  "h1": "Kniffel strategi",
+  "sub": "Turen avgör varje kast – men inte vad du gör av det. Med de här tipsen tar du bonusen oftare, väljer bättre rutor och tappar färre poäng.",
+  "bonusNav": "Bonus",
+  "keepNav": "Behålla",
+  "boxesNav": "Välj ruta",
+  "strikeNav": "Stryka",
+  "endNav": "Slutspel",
+  "principle": "Du har 13 turer för 13 rutor. Varje kast ställer en fråga: <strong>Var är det här kastet värt mest – nu och för resten av spelet?</strong>",
+  "principleItems": [
+    "<strong>Bonusen avgör de flesta partier.</strong> Du får 35 poäng för en helt vanlig övre del – mer än för en Kåk.",
+    "<strong>Håll dig flexibel.</strong> Efter första kastet behåller du tärningar som funkar i flera rutor: tre 6:or hjälper för Sexor, Tretal, Fyrtal och Kniffel.",
+    "<strong>Chans är ditt skyddsnät.</strong> Gör du av med den tidigt måste du stryka en bra ruta senare."
+  ],
+  "bonusH": "Så tar du bonusen",
+  "bonusLead": "För 63 poäng i övre delen behöver du tre tärningar av varje siffra. Räkna inte totalen – håll bara koll på hur långt du ligger <strong>över eller under målet</strong>.",
+  "parH": "Exempel: plus-minus-räkning",
+  "parSum": "Övre delen",
+  "parP": "Fyra 5:or och fyra 6:or väger mer än väl upp de svaga Fyrorna och Ettorna: <strong>+6 innebär att bonusen är säker.</strong> Bara två 6:or (−6) gör att du måste hämta hem de poängen någon annanstans.",
+  "bonusItems": [
+    "<strong>Höga siffror räknas mest.</strong> En 6:a över målet är värd lika mycket som sex 1:or. Gå därför tidigt för Femmor och Sexor i övre delen.",
+    "<strong>Tre räcker, fyra är bättre.</strong> Att skriva in tre av en siffra i övre delen är aldrig ett misstag; två bara för Ettor eller Tvåor.",
+    "<strong>Ettor och Tvåor är din buffert.</strong> Att hamna kort där kostar som mest 3 eller 6 poäng mot målet."
+  ],
+  "keepH": "Vilka tärningar ska du behålla?",
+  "keepLead": "Efter första kastet bestämmer du vad du siktar på. Tumregler uppifrån och ner:",
+  "keepItems": [
+    "<strong>Tre eller fyra lika:</strong> behåll dem. De passar i övre delen, i Tretal eller Fyrtal och i Kniffel.",
+    "<strong>Fyra i rad (2-3-4-5 eller 3-4-5-6):</strong> behåll dem och gå för Stor stege – du har redan Liten stege.",
+    "<strong>Två par:</strong> behåll båda om Kåk fortfarande är ledig. Annars behåller du det högre paret.",
+    "<strong>Ett par:</strong> behåll det om motsvarande övre ruta fortfarande är ledig. Släpp hellre ett par 1:or för en 5:a eller 6:a.",
+    "<strong>Inget användbart:</strong> behåll 5:or och 6:or och kasta igen – det håller Sexor, Tretal och Chans öppna."
+  ],
+  "oddsH": "Dina chanser med två kast kvar",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Kåk",
+    "Stor stege",
+    "Stor stege",
+    "Liten stege"
+  ],
+  "oddsNote": "Guld: behåll, streckad: kasta två gånger till. En Kniffel från noll lyckas i knappt 5 % av alla turer – räkna inte med den, men ta den när den kommer.",
+  "boxesH": "Välj rätt ruta",
+  "boxesLead": "I slutet av en tur passar ett kast ofta i flera rutor. Så bestämmer du:",
+  "boxes": [
+    "<strong>Ta fasta poäng när de kommer.</strong> Kåk, stegar och Kniffel ger alltid samma poäng – oavsett siffror.",
+    "<strong>Höga kast i Tretal, låga upptill.</strong> Tre 6:or är värda mycket i Tretal; tre 2:or ger knappt något där, men under Tvåor är de exakt på målet.",
+    "<strong>Fyrtal med låga siffror?</strong> Fyra 2:or hör hemma under Tvåor (+2 på målet), inte i Fyrtal.",
+    "<strong>Chans först från runt 22 poäng.</strong> Under det är den för värdefull – spara den till en tur som inte passar någon annanstans.",
+    "<strong>En tidig Kniffel på 1:or?</strong> Skriv in den som Kniffel ändå: 50 poäng slår varje övre ruta."
+  ],
+  "strikeH": "Vilken ruta ska du stryka?",
+  "strikeLead": "Måste du skriva en 0:a, lägg den där det kostar minst. Bra offer, ungefär i den här ordningen:",
+  "strike": [
+    "<strong>Ettor</strong> – högst 5 poäng, och du tappar bara 3 mot bonusmålet.",
+    "<strong>Kniffel</strong> – när bara några rundor är kvar är chansen att slå en liten.",
+    "<strong>Stor stege</strong> – om Liten stege redan är ifylld och tärningarna inte stämmer.",
+    "<strong>Tvåor</strong> – så länge bonusen fortfarande är inom räckhåll."
+  ],
+  "strikeNever": "<strong>Stryk aldrig tidigt:</strong> Femmor, Sexor och Chans. De ger flest poäng – och bonusen hänger på de höga siffrorna.",
+  "endH": "Slutspelet",
+  "end": [
+    "<strong>Räkna de lediga rutorna.</strong> Behöver du fortfarande Kåk och Stor stege i de sista rundorna, sikta på den svårare först.",
+    "<strong>Räkna på bonusen.</strong> Saknas bara några poäng upp till 63, sikta medvetet på den sista övre rutan.",
+    "<strong>Ligger du efter? Ta risker.</strong> En Kniffel eller Stor stege kan vända matchen – små säkra poäng kan det inte.",
+    "<strong>Leder du? Spela säkert.</strong> Ta fasta poäng och håll Chans öppen till slutet."
+  ],
+  "mistakes": [
+    "<strong>Att använda Chans på första turen</strong> – då är skyddsnätet borta.",
+    "<strong>Att skriva in två 6:or under Sexor</strong> – det är redan 6 poäng under målet.",
+    "<strong>Att ta Tretal med låga siffror</strong> medan övre rutan fortfarande är ledig.",
+    "<strong>Att jaga Kniffel envist</strong> när en Kåk eller stege nästan ligger där.",
+    "<strong>Att inte räkna efter</strong> – om bonusen fortfarande är möjlig avgör vad du stryker."
+  ],
+  "ctaSheetH": "Testa själv",
+  "ctaSheetP": "Poängblocket online visar hur långt du har kvar till bonusen.",
+  "ctaSheetBtn": "Öppna poängblocket",
+  "ctaRulesH": "Läs reglerna",
+  "ctaRulesP": "Alla rutor, poäng och varianter i detalj."
+}

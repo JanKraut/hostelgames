@@ -1,0 +1,88 @@
+{
+  "h1": "Doppelkopf-Strategie",
+  "h1sub": "",
+  "sub": "Gute Karten allein gewinnen keinen Doppelkopfabend. Wer sein Blatt richtig einschätzt, im richtigen Moment ansagt, den Partner früh findet und die Augen mitzählt, steht viel öfter auf der Gewinnerseite.",
+  "handNav": "Dein Blatt",
+  "annNav": "Ansagen",
+  "partnerNav": "Partner",
+  "reNav": "Als Re",
+  "kontraNav": "Als Kontra",
+  "ptsNav": "Schmieren & Zählen",
+  "soloNav": "Solo",
+  "principle": "Doppelkopf gewinnt man mit <strong>Augen</strong>, nicht mit der Zahl der Stiche. Und man spielt im Team – in einem, das man am Anfang nicht kennt.",
+  "principleItems": [
+    "<strong>Finde deinen Partner.</strong> Solange du nicht weißt, wer zu dir gehört, kannst du nicht sicher schmieren. Jeder Hinweis in den ersten Stichen zählt.",
+    "<strong>Asse und Zehnen sind die Beute.</strong> Sie bringen 168 der 240 Augen. Bring deine heim und fang die der anderen.",
+    "<strong>Trümpfe sind Kontrolle.</strong> Das halbe Blatt ist Trumpf. Wer am Ende noch hohe Trümpfe hat, bestimmt, wer die letzten Augen bekommt."
+  ],
+  "handH": "Das Blatt einschätzen",
+  "handLead": "Zähl vor der ersten Karte deine Trümpfe und Asse. Ein durchschnittliches Blatt hat etwa 6 Trümpfe. Faustregeln:",
+  "handAlt": "Drei Beispielblätter mit je zwölf Karten: ein starkes Re-Blatt, ein schwaches Kontra-Blatt und ein Damensolo.",
+  "handReH": "Starkes Re-Blatt",
+  "handReP": "<strong>8 Trümpfe</strong> mit Dulle und Kreuz-Dame, dazu zwei Fehl-Asse. Sag früh Re – dann weiß dein Partner, dass er schmieren kann.",
+  "handWeakH": "Schwaches Kontra-Blatt",
+  "handWeakP": "Nur <strong>4 kleine Trümpfe</strong> und keine Kreuz-Dame. Nicht ansagen: ruhig spielen, bedienen und dein Ass dem Partner schmieren, wenn es sicher ist.",
+  "handSoloH": "Damensolo",
+  "handSoloP": "<strong>7 Damen</strong> und vier Asse. Im Damensolo sind nur die Damen Trumpf – so ein Blatt ist kaum zu schlagen.",
+  "handNote": "<strong>Lieber ein Normalspiel gewonnen als ein Solo verloren.</strong> Ein verlorenes Solo zahlst du dreifach.",
+  "annH": "Wann ansagen?",
+  "annLead": "Eine Ansage bringt 2 Punkte – und sie verrät deinem Partner, auf welcher Seite du bist.",
+  "annItems": [
+    "<strong>Re mit gutem Blatt.</strong> Ab etwa 7 Trümpfen mit Dulle oder Kreuz-Dame und einem Ass lohnt sich Re meistens.",
+    "<strong>Kontra braucht mehr.</strong> Kontra gewinnt nur, wenn Re unter 121 bleibt. Sag Kontra mit starkem Blatt oder wenn du weißt, dass Re schwach ist.",
+    "<strong>Eine Ansage ist ein Signal.</strong> Auch mit mittlerem Blatt sagt ein frühes Re deinem Partner „ich bin bei dir“ – und er kann sofort schmieren.",
+    "<strong>Vorsicht mit Keine 90.</strong> Sag es nur an, wenn du die hohen Trümpfe hast und dein Partner auch stark ist."
+  ],
+  "partnerH": "Den Partner finden",
+  "partnerLead": "In den ersten Stichen ist die wichtigste Frage: Wer gehört zu mir?",
+  "partnerItems": [
+    "<strong>Achte auf die Kreuz-Damen.</strong> Wer eine legt, ist Re. Bist du Re und die andere Kreuz-Dame fällt, kennst du deinen Partner.",
+    "<strong>Als Re die Kreuz-Dame früh zeigen,</strong> wenn dein Partner dich noch nicht kennt. Dann weiß er, wohin er schmieren soll.",
+    "<strong>Wer schmiert wem?</strong> Wer ein Ass oder eine Zehn in den Stich eines anderen legt, gehört wahrscheinlich zu ihm.",
+    "<strong>Asse ausspielen.</strong> Ein Fehl-Ass in der ersten Runde einer Farbe geht meistens durch – und die anderen zeigen, wo sie frei sind."
+  ],
+  "reH": "Als Re",
+  "reLead": "Re hat die beiden stärksten Damen und braucht 121 Augen. Das ist ein Vorteil – nutze ihn.",
+  "reItems": [
+    "<strong>Trumpf ziehen.</strong> Mit vielen Trümpfen früh hohe Trümpfe spielen. Jeder Trumpf, den Kontra abgeben muss, kann später keines deiner Asse stechen.",
+    "<strong>Erst die Asse holen.</strong> In der ersten Runde einer Farbe ist ein Ass fast immer sicher. Beim zweiten Mal wird es oft abgestochen.",
+    "<strong>Eine Dulle für später.</strong> Eine aufgehobene Dulle holt in den letzten Stichen oft die letzten Asse und Zehnen."
+  ],
+  "kontraH": "Als Kontra",
+  "kontraLead": "Kontra reichen 120 – es genügt, Re die Augen wegzunehmen.",
+  "kontraItems": [
+    "<strong>Fehlfarben spielen.</strong> Lass Re Fehlkarten abstechen, damit es seine Trümpfe verbraucht.",
+    "<strong>Keinen Trumpf ausspielen.</strong> Trumpf auszuspielen hilft meistens Re, das die höheren hat.",
+    "<strong>Wenn es knapp wird, auf 90 spielen.</strong> Verlierst du, hol wenigstens 90 Augen – dann bekommt Re den Punkt für „keine 90“ nicht."
+  ],
+  "ptsH": "Schmieren und Augen zählen",
+  "ptsLead": "Die meisten Spiele entscheiden ein paar Augen.",
+  "ptsItems": [
+    "<strong>Schmieren.</strong> Gewinnt dein Partner den Stich sicher, leg ein Ass oder eine Zehn dazu. Ist es nicht sicher, eine Neun.",
+    "<strong>Den Fuchs retten.</strong> Bring dein Karo-Ass in einem Stich deiner Partei nach Hause – verloren bringt es der Gegenseite einen Sonderpunkt.",
+    "<strong>Augen mitzählen.</strong> Zähl still die Stiche deiner Seite. Wer weiß, dass noch 15 bis 121 fehlen, spielt die letzten Stiche ganz anders.",
+    "<strong>Trümpfe zählen.</strong> 26 Trümpfe sind im Spiel. Merk dir wenigstens, wie viele Dullen und Kreuz-Damen schon gefallen sind."
+  ],
+  "soloH": "Solo",
+  "soloLead": "Einer gegen drei: Hier zählt anderes als im Normalspiel.",
+  "solo1h": "Damensolo",
+  "solo1p": "Das häufigste Solo. Ab etwa 5 Damen mit beiden Kreuz-Damen und ein paar Fehl-Assen. Erst die Damen ziehen, dann die Asse laufen lassen.",
+  "solo2h": "Bubensolo",
+  "solo2p": "Wie das Damensolo, nur mit Buben. Die Damen sind hier kleine Fehlkarten zwischen König und 9.",
+  "solo3h": "Farbsolo",
+  "solo3p": "Braucht viele Trümpfe: etwa 9, darunter beide Dullen oder Kreuz-Damen. Trumpf ziehen, bis die anderen keinen mehr haben.",
+  "solo4h": "Gegen ein Solo",
+  "solo4p": "Nie Trumpf ausspielen. Fehlfarben spielen, euch gegenseitig schmieren und die Asse halten, bis der Solist keine Trümpfe mehr hat.",
+  "mistakes": [
+    "<strong>Zu früh schmieren.</strong> Wer ein Ass in einen Stich legt, bevor er den Partner kennt, schenkt oft der Gegenseite 11 Augen.",
+    "<strong>Zu spät ansagen.</strong> Mit weniger als 11 Karten ist die Chance für Re oder Kontra vorbei – und dein Partner tappt im Dunkeln.",
+    "<strong>Den Fuchs verschenken.</strong> Ein Karo-Ass im Stich der Gegner sind 11 Augen und ein Sonderpunkt für sie.",
+    "<strong>Als Kontra Trumpf spielen.</strong> Damit machst du die Arbeit von Re und ziehst deine eigenen Trümpfe.",
+    "<strong>Eine Fehlfarbe zum dritten Mal spielen.</strong> Bei nur 8 Karten (Herz: 6) ist jetzt jemand frei und sticht ab.",
+    "<strong>Keine Augen zählen.</strong> Wer nicht weiß, wo er steht, verliert mit 120 zu 120."
+  ],
+  "ctaQuickH": "Schon am Tisch?",
+  "ctaQuickP": "Trümpfe, Augen, Ansagen und Abrechnung auf einem Bildschirm.",
+  "ctaQuickBtn": "Zum Quickstart",
+  "ctaRulesP": "Erst alle Regeln, den Beispielstich und die Varianten lesen."
+}

@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Pięć kostek, trzy rzuty w kolejce, trzynaście pól w tabeli: klasyczna gra w kości dla 1 do 6 osób. Raz przeczytać, rzucić i gotowe.",
+  "seo": {
+    "rulesT": "Zasady Kniffel – jak grać w grę w kości",
+    "rulesD": "Kniffel prosto wyjaśniony: rzucanie i odkładanie kostek, wszystkie 13 pól tabeli, bonus 35 punktów, skreślanie pola, punktacja i warianty.",
+    "sheetT": "Arkusz Kniffel online – za darmo, do 8 graczy",
+    "sheetD": "Arkusz do Kniffela w przeglądarce: dotknij, żeby wpisać punkty – sumy i bonus 35 punktów liczą się same. Bez rejestracji, zapisywane na twoim urządzeniu.",
+    "strategyT": "Strategia Kniffel – porady na wyższy wynik",
+    "strategyD": "Strategia do Kniffela: jak zdobyć bonus, które kostki zostawiać, jakie pole wybrać i które skreślić – wraz z prawdopodobieństwem.",
+    "quickT": "Skrócone zasady Kniffel – ściąga na telefon",
+    "quickD": "Kniffel w pigułce: przebieg tury, wszystkie 13 pól z punktami, bonus od 63 i skreślanie – mieści się na ekranie telefonu."
+  },
+  "goal": "<strong>Cel gry:</strong> Wypełnij wszystkie 13 pól swojego arkusza jak najlepszymi rzutami i zakończ grę z największą liczbą punktów.",
+  "info": {
+    "players1": "1",
+    "mode1": "na rekord",
+    "players2": "2–6",
+    "mode2": "przeciw sobie",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 kostek, kartka i długopis",
+    "gearAlt": "Pięć kostek, arkusz do zapisywania i długopis",
+    "intro": "Kniffela wyjaśnisz w pięć minut i świetnie bawią się przy nim wszyscy – od dzieci po dziadków. O każdym rzucie decyduje szczęście, ale jeśli mądrze odkładasz kostki i dobrze wybierasz pola, będziesz wygrywać częściej. Wystarczy pięć kostek i kartka papieru."
+  }
+}

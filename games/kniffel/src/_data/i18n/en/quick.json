@@ -1,0 +1,12 @@
+{
+  "h": "Kniffel at a glance",
+  "ruleH": "How it works",
+  "rule": "Up to <strong>3 rolls</strong> per turn, keep any dice you like. Then fill in <strong>one box</strong>. <strong>13 rounds</strong>, most points wins.",
+  "upper": "Only the matching dice count. <strong>63</strong> or more up top gives a <strong>+35</strong> bonus.",
+  "sigma": "Σ = total of all five dice",
+  "strike": "If nothing fits, enter a 0 in any free box.",
+  "ctaSheetH": "No score sheet?",
+  "ctaSheetP": "The online score sheet adds everything up for you.",
+  "ctaStratP": "Get the bonus, keep the right dice, strike wisely.",
+  "tryH": "Still unsure? Try it right now!"
+}

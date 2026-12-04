@@ -1,0 +1,17 @@
+{
+  "h": "Posso jogar essa?",
+  "lead": "Teste rápido. Tem uma carta em cima e você tem uma na mão.",
+  "top": "em cima",
+  "mine": "sua carta",
+  "q": "Você pode jogar?",
+  "next": "Próxima carta",
+  "always2": "O 2 sempre vale – reinicia o monte.",
+  "always3": "O 3 sempre vale – é invisível.",
+  "always10": "O 10 sempre vale – queima o monte.",
+  "after2": "Depois de um 2, vale tudo.",
+  "after7ok": "Depois de um 7 tem que ser 7 ou mais baixo – vale.",
+  "after7no": "Depois de um 7 tem que ser 7 ou mais baixo.",
+  "same": "O mesmo valor sempre vale.",
+  "higher": "{mine} é mais alto que {top}.",
+  "lower": "{mine} é mais baixo que {top} – você teria que pegar o monte."
+}

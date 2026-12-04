@@ -1,0 +1,17 @@
+{
+  "h": "Jukselapp",
+  "ruleH": "Slik legger du",
+  "rule": "Spill kort med samme eller høyere verdi enn bunken. Går ikke det, tar du bunken.",
+  "sp2": "Nullstiller",
+  "sp3": "Usynlig",
+  "sp7": "Neste legger lavere",
+  "sp8": "Neste står over",
+  "sp10": "Brenner bunken",
+  "sp4": "Fire like på rad brenner bunken",
+  "rankH": "Rekkefølge",
+  "tagAny": "Kan alltid legges",
+  "tagOrder": "Etter verdi",
+  "default": "Default",
+  "sp4extra": "Du kan når som helst “slenge inn” kort med samme verdi for å fullføre – også når det egentlig ikke er din tur. Den som fullfører burn, kan spille videre med en gang.",
+  "tryH": "Fortsatt usikker? Prøv det med en gang!"
+}

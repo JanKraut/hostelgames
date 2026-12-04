@@ -1,0 +1,81 @@
+{
+  "h1": "Kniffel-strategia",
+  "sub": "Tuuri ratkaisee jokaisen heiton – mutta ei sitä, mitä sillä teet. Näillä vinkeillä saat bonuksen useammin, valitset fiksummat ruudut ja hukkaat vähemmän pisteitä.",
+  "bonusNav": "Bonus",
+  "keepNav": "Säästäminen",
+  "boxesNav": "Ruudut",
+  "strikeNav": "Yliviivaus",
+  "endNav": "Loppupeli",
+  "principle": "Sinulla on 13 vuoroa 13 ruudulle. Jokainen heitto herättää yhden kysymyksen: <strong>Missä tämä heitto on arvokkain – nyt ja loppupelin kannalta?</strong>",
+  "principleItems": [
+    "<strong>Bonus ratkaisee useimmat pelit.</strong> Saat 35 pistettä aivan tavallisesta yläosasta – enemmän kuin Täyskädestä.",
+    "<strong>Pysy joustavana.</strong> Säästä ensimmäisen heiton jälkeen noppia, jotka toimivat useaan ruutuun: kolme kutosta auttavat Kuutosissa, Kolmessa ja Neljässä samassa sekä Kniffelissä.",
+    "<strong>Sattuma on turvaverkkosi.</strong> Jos käytät sen alussa, joudut yliviivaamaan hyvän ruudun myöhemmin."
+  ],
+  "bonusH": "Bonuksen nappaaminen",
+  "bonusLead": "63 pisteeseen yläosassa tarvitset kolme noppaa kutakin silmälukua. Älä seuraa kokonaissummaa – seuraa vain, kuinka paljon olet <strong>tavoitteen yli tai alle</strong>.",
+  "parH": "Esimerkki: plus–miinus-lasku",
+  "parSum": "Yläosa",
+  "parP": "Neljä vitosta ja neljä kutosta paikkaavat heikot Neloset ja Ykköset reilusti: <strong>+6 tarkoittaa, että bonus on turvassa.</strong> Jos kutosia on vain kaksi (−6), puuttuvat pisteet on kurottava kiinni muualta.",
+  "bonusItems": [
+    "<strong>Isot luvut ratkaisevat eniten.</strong> Yksi ylimääräinen kutonen vastaa kuutta ykköstä. Pelaa siis Vitosia ja Kuutosia yläosaan jo aikaisin.",
+    "<strong>Kolme riittää, neljä on parempi.</strong> Kolmen saman kirjaaminen yläosaan ei ole koskaan virhe; kaksi kannattaa kirjata vain Ykkösiin tai Kakkosiin.",
+    "<strong>Ykköset ja Kakkoset ovat puskurisi.</strong> Niissä vajaaksi jääminen maksaa tavoitteesta enintään 3 tai 6 pistettä."
+  ],
+  "keepH": "Mitkä nopat kannattaa säästää?",
+  "keepLead": "Ensimmäisen heiton jälkeen päätät, mitä tavoittelet. Nyrkkisäännöt järjestyksessä ylhäältä alas:",
+  "keepItems": [
+    "<strong>Kolme tai neljä samaa:</strong> säästä ne. Ne sopivat yläosaan, Kolmeen tai Neljään samaan sekä Kniffeliin.",
+    "<strong>Neljä peräkkäistä (2-3-4-5 tai 3-4-5-6):</strong> säästä ne ja tavoittele Isoa suoraa – Pieni suora on jo varma.",
+    "<strong>Kaksi paria:</strong> säästä molemmat, jos Täyskäsi on vielä vapaa. Muuten säästä isompi pari.",
+    "<strong>Yksi pari:</strong> säästä se, jos vastaava yläosan ruutu on yhä vapaa. Luovu mieluummin ykkösparista vitosen tai kutosen vuoksi.",
+    "<strong>Ei mitään kunnollista:</strong> säästä vitoset ja kutoset ja heitä uudelleen – näin Kuutoset, Kolme samaa ja Sattuma pysyvät auki."
+  ],
+  "oddsH": "Mahdollisuutesi kahdella heitolla",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Täyskäsi",
+    "Iso suora",
+    "Iso suora",
+    "Pieni suora"
+  ],
+  "oddsNote": "Kulta: säästä, katkoviiva: heitä vielä kahdesti. Kniffel tyhjästä osuu koko vuoron aikana vain vajaassa 5 %:ssa tapauksista – älä laske sen varaan, mutta ota se kun se tulee.",
+  "boxesH": "Oikean ruudun valinta",
+  "boxesLead": "Vuoron lopussa heitto sopii usein moneen ruutuun. Näin päätät:",
+  "boxes": [
+    "<strong>Ota kiinteät pisteet, kun ne tulevat.</strong> Täyskäsi, suorat ja Kniffel antavat aina samat pisteet – silmäluvuista riippumatta.",
+    "<strong>Isot heitot Kolmeen samaan, pienet ylös.</strong> Kolme kutosta tuo paljon Kolmessa samassa; kolme kakkosta antaa siellä vain vähän, mutta Kakkosissa ne ovat täsmälleen tavoitteessa.",
+    "<strong>Neljä samaa pienillä luvuilla?</strong> Neljä kakkosta kuuluu Kakkosiin (+2 tavoitteeseen), ei Neljään samaan.",
+    "<strong>Sattuma vasta noin 22 pisteestä ylöspäin.</strong> Sitä pienempänä se on liian arvokas – säästä se vuorolle, joka ei sovi minnekään muualle.",
+    "<strong>Aikainen ykkös-Kniffel?</strong> Kirjaa se silti Kniffeliksi: 50 pistettä voittaa minkä tahansa yläosan ruudun."
+  ],
+  "strikeH": "Mikä ruutu kannattaa yliviivata?",
+  "strikeLead": "Jos sinun on merkittävä 0, laita se sinne, missä menetät vähiten. Hyvät uhrattavat suunnilleen tässä järjestyksessä:",
+  "strike": [
+    "<strong>Ykköset</strong> – enintään 5 pistettä, ja jäät bonustavoitteesta vain 3 pistettä.",
+    "<strong>Kniffel</strong> – kun kierroksia on jäljellä vain vähän, mahdollisuus saada se on pieni.",
+    "<strong>Iso suora</strong> – jos Pieni suora on jo täytetty eivätkä nopat suosi.",
+    "<strong>Kakkoset</strong> – kunhan bonus pysyy silti saavutettavissa."
+  ],
+  "strikeNever": "<strong>Älä koskaan yliviivaa aikaisin:</strong> Vitosia, Kuutosia ja Sattumaa. Ne tuovat eniten pisteitä – ja bonus nojaa isoihin lukuihin.",
+  "endH": "Loppupeli",
+  "end": [
+    "<strong>Laske vapaat ruudut.</strong> Jos tarvitset viimeisillä kierroksilla vielä Täyskäden ja Ison suoran, yritä vaikeampaa ensin.",
+    "<strong>Laske bonus.</strong> Jos 63 pisteestä puuttuu enää muutama piste, tähtää tietoisesti viimeiseen yläosan ruutuun.",
+    "<strong>Jäljessä? Ota riskejä.</strong> Kniffel tai Iso suora voi kääntää pelin – pienet varmat pisteet eivät.",
+    "<strong>Johdossa? Pelaa varmasti.</strong> Ota kiinteät pisteet talteen ja pidä Sattuma vapaana loppuun asti."
+  ],
+  "mistakes": [
+    "<strong>Sattuman käyttäminen ensimmäisellä vuorolla</strong> – silloin turvaverkko katoaa.",
+    "<strong>Kahden kutosen kirjaaminen Kuutosiin</strong> – se on jo 6 pistettä alle tavoitteen.",
+    "<strong>Kolmen saman ottaminen pienillä luvuilla</strong>, vaikka yläosan ruutu on yhä vapaa.",
+    "<strong>Itsepäinen Kniffelin jahtaaminen</strong>, kun Täyskäsi tai suora on jo melkein valmis.",
+    "<strong>Laskematta jättäminen</strong> – bonuksen toteutuminen ratkaisee, minkä ruudun yliviivaat."
+  ],
+  "ctaSheetH": "Kokeile käytännössä",
+  "ctaSheetP": "Netin pistelappu näyttää, kuinka paljon bonuksesta vielä puuttuu.",
+  "ctaSheetBtn": "Avaa pistelappu",
+  "ctaRulesH": "Lue säännöt",
+  "ctaRulesP": "Kaikki ruudut, pisteet ja muunnelmat tarkemmin."
+}

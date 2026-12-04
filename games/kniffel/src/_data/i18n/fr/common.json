@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Cinq dés, trois lancers par tour, treize cases sur la feuille de score : le classique des jeux de dés pour 1 à 6 joueurs. Une lecture, on lance les dés, et c’est parti.",
+  "seo": {
+    "rulesT": "Règles du Kniffel – comment jouer au jeu de dés",
+    "rulesD": "Kniffel expliqué simplement : lancer et garder des dés, les 13 cases de la feuille de score, le bonus de 35 points, barrer une case, décompte et variantes.",
+    "sheetT": "Feuille de score Kniffel en ligne – gratuite, jusqu’à 8 joueurs",
+    "sheetD": "La feuille de score Kniffel dans ton navigateur : touche une case pour noter tes points, les totaux et le bonus de 35 points se calculent tout seuls. Sans inscription, enregistré sur ton appareil.",
+    "strategyT": "Stratégie Kniffel – astuces pour marquer plus de points",
+    "strategyD": "Stratégie pour le Kniffel : comment décrocher le bonus, quels dés garder, quelle case choisir et laquelle barrer – avec probabilités.",
+    "quickT": "Règles rapides du Kniffel – antisèche mobile",
+    "quickD": "Le Kniffel en un coup d’œil : déroulement d’un tour, les 13 cases et leurs points, le bonus dès 63 et barrer une case – tient sur un écran de téléphone."
+  },
+  "goal": "<strong>Le but :</strong> remplir les 13 cases de ta feuille de score avec les meilleurs lancers possibles et finir la partie avec le plus de points.",
+  "info": {
+    "players1": "1",
+    "mode1": "record",
+    "players2": "2–6",
+    "mode2": "à plusieurs",
+    "timeN": "30",
+    "similar": "Yahtzee, Yams, Yatzy",
+    "gearN": "5 dés, feuille et stylo",
+    "gearAlt": "Cinq dés, une feuille de score et un stylo",
+    "intro": "Le Kniffel s’explique en cinq minutes et plaît à tout le monde, des enfants aux grands-parents. La chance décide de chaque lancer, mais si tu gardes les bons dés et choisis tes cases avec astuce, tu gagneras plus souvent. Il ne faut que cinq dés et un bout de papier."
+  }
+}

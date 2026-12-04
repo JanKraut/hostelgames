@@ -1,0 +1,17 @@
+{
+  "h": "Ściąga",
+  "ruleH": "Jak kłaść karty",
+  "rule": "Zagrywaj karty o wartości równej lub wyższej niż na stosie. Jeśli się nie da, weź stos.",
+  "sp2": "Resetuje",
+  "sp3": "Niewidzialna",
+  "sp7": "Następny kładzie niżej",
+  "sp8": "Następny traci kolejkę",
+  "sp10": "Pali stos",
+  "sp4": "Cztery takie same z rzędu palą stos",
+  "rankH": "Kolejność",
+  "tagAny": "Zawsze można położyć",
+  "tagOrder": "Według wartości",
+  "default": "Default",
+  "sp4extra": "Karty tej samej wartości możesz w każdej chwili „wrzucić”, żeby dokończyć czwórkę – nawet jeśli właściwie nie jest twoja kolej. Kto dokończy burn, od razu gra dalej.",
+  "tryH": "Nadal masz wątpliwości? Wypróbuj od razu!"
+}

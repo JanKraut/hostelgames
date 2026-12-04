@@ -1,0 +1,24 @@
+{
+  "h1": "Asshole",
+  "sub": "The card game where the winner becomes king and the loser has to serve. Learn it in five minutes, play it all night.",
+  "goal": "<strong>The goal:</strong> get rid of all your cards as fast as you can. Whoever is left holding cards at the end is the asshole – and has to hand their best cards to the king in the next round.",
+  "seo": {
+    "rulesT": "Asshole card game rules – simply explained",
+    "rulesD": "How to play Asshole: dealing, beating cards, ranks from king to asshole, the card swap between rounds, popular variants and FAQ.",
+    "strategyT": "Asshole card game strategy – tips to become king",
+    "strategyD": "Strategy guide for Asshole: smart card swaps, using the asshole’s opening lead, counting aces and kings, keeping pairs and winning the endgame.",
+    "quickT": "Asshole quick start – cheat sheet and card order",
+    "quickD": "Asshole at a glance: beating cards, 32-card order from 7 to ace, ranks from king to asshole and the card swap on one screen."
+  },
+  "info": {
+    "players1": "3–4",
+    "mode1": "fast round",
+    "players2": "5–8",
+    "mode2": "best fun",
+    "timeN": "20",
+    "similar": "President, Shithead, Big Two",
+    "gearN": "32 cards (Skat pack)",
+    "gearAlt": "A pack of 32 playing cards",
+    "intro": "Asshole is the German pub and hostel classic: get rid of your cards first to become king, or finish last and hand your best cards to the top. The rules take five minutes to explain and the social hierarchy makes every round better than the last."
+  }
+}

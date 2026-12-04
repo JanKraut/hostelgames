@@ -1,0 +1,11 @@
+{
+  "h": "Kniffel in één oogopslag",
+  "ruleH": "Zo werkt het",
+  "rule": "Maximaal <strong>3 worpen</strong> per beurt, laat stenen naar keuze liggen. Vul daarna <strong>één vakje</strong> in. <strong>13 rondes</strong>, de meeste punten winnen.",
+  "upper": "Alleen de passende dobbelstenen tellen. <strong>63</strong> of meer bovenin geeft <strong>+35</strong> bonus.",
+  "sigma": "Σ = totaal van alle vijf dobbelstenen",
+  "strike": "Past er niets, vul dan een 0 in een vrij vakje in.",
+  "ctaSheetH": "Geen scoreblok?",
+  "ctaSheetP": "Het online scoreblok telt alles voor je op.",
+  "ctaStratP": "Haal de bonus, laat slim stenen liggen, streep handig door."
+}

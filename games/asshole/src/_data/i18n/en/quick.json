@@ -1,0 +1,12 @@
+{
+  "h": "Asshole at a glance",
+  "ruleH": "How it works",
+  "rule": "Lead 1–4 equal cards. Next player beats with the <strong>same count</strong> and a <strong>higher rank</strong> – or passes anytime. Last player standing wins the trick and leads next.",
+  "rankNote": "Suits don’t matter (with 52 cards: 2 to ace). Round 1 starts with <strong>7♣</strong> (or 2♣); after that the asshole leads.",
+  "swapH": "Ranks & card swap",
+  "swap1": "<strong>King ↔ Asshole:</strong> Asshole deals, gives <strong>2 highest</strong>, gets any 2 back – and leads first.",
+  "swap2": "<strong>Vice king ↔ Vice asshole:</strong> Vice asshole gives <strong>1 highest</strong>; vice king returns any 1.",
+  "swap3": "<strong>Citizens:</strong> everyone in the middle – no swap.",
+  "ctaStratP": "Smart swaps, counting aces and winning the endgame.",
+  "ctaRulesP": "All details, example trick, variants and FAQ."
+}

@@ -1,0 +1,24 @@
+{
+  "h1": "Jule",
+  "sub": "One die, paper and pen: roll the numbers <strong>1 to 6 in order</strong> and then strike them off again from 6 to 1. The quiet version, <strong>Silent Jule</strong>, is the same – but whoever makes a sound starts again.",
+  "seo": {
+    "rulesT": "Jule Dice Game Rules – also Silent Jule",
+    "rulesD": "How to play Jule: roll 1 to 6 in order with one die, then back from 6 to 1. Setup, a sample round, the way back, scoring, Silent Jule, variants and FAQ.",
+    "strategyT": "Jule Strategy – Odds and Silent Jule Tactics",
+    "strategyD": "Honest Jule strategy guide: real dice odds, why dry spells happen, how to keep a poker face and win Silent Jule and which variant fits your group.",
+    "quickT": "Jule Quick Start – Cheat Sheet and Silent Jule",
+    "quickD": "Jule at a glance: 1 to 6 on the way there, 6 to 1 on the way back, turnaround rule and Silent Jule on one screen."
+  },
+  "goal": "<strong>The goal:</strong> be the first to roll every number from 1 to 6 in the right order – and then all the way back from 6 to 1.",
+  "info": {
+    "players1": "2–4",
+    "mode1": "quick round",
+    "players2": "5+",
+    "mode2": "the more the merrier",
+    "timeN": "15",
+    "similar": "Schocken, Mäxchen, Kniffel",
+    "gearN": "1 die, paper & pen",
+    "gearAlt": "One die, a sheet of paper and a pen",
+    "intro": "Jule is pure luck and takes one minute to explain – perfect for kids, for waiting in the hostel kitchen and for anyone who just wants to roll dice. It shows up in almost every German games compendium, usually together with its sneaky sister, Silent Jule."
+  }
+}

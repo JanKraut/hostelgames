@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Cinco dados, tres tiradas por turno y trece casillas en la hoja de puntuación: el clásico de dados para 1 a 6 jugadores. Léelo una vez, tira y listo.",
+  "seo": {
+    "rulesT": "Reglas de Kniffel – Cómo jugar al juego de dados",
+    "rulesD": "Kniffel explicado: tirar y apartar dados, las 13 casillas de la hoja de puntuación, el bonus de 35 puntos, tachar una casilla, puntuación y variantes.",
+    "sheetT": "Hoja de puntuación de Kniffel online – Gratis, hasta 8 jugadores",
+    "sheetD": "La hoja de puntuación de Kniffel en tu navegador: toca para anotar tus puntos, los totales y el bonus de 35 puntos se suman solos. Sin registro, guardado en tu dispositivo.",
+    "strategyT": "Estrategia de Kniffel – Consejos para lograr más puntos",
+    "strategyD": "Estrategia de Kniffel: cómo conseguir el bonus, qué dados apartar, qué casilla elegir y cuál tachar – con probabilidades.",
+    "quickT": "Reglas rápidas de Kniffel – Chuleta para el móvil",
+    "quickD": "Kniffel de un vistazo: cómo funciona un turno, las 13 casillas con sus puntos, el bonus a partir de 63 y tachar una casilla – cabe en una pantalla de móvil."
+  },
+  "goal": "<strong>El objetivo:</strong> Rellenar las 13 casillas de tu hoja de puntuación con las mejores tiradas posibles y acabar la partida con más puntos que nadie.",
+  "info": {
+    "players1": "1",
+    "mode1": "récord",
+    "players2": "2–6",
+    "mode2": "contra otros",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 dados, hoja y boli",
+    "gearAlt": "Cinco dados, una hoja de puntuación y un bolígrafo",
+    "intro": "Kniffel se explica en cinco minutos y divierte a todo el mundo, desde niños hasta abuelos. La suerte decide cada tirada, pero si apartas los dados adecuados y eliges bien tus casillas, ganarás más a menudo. Solo necesitáis cinco dados y una hoja de papel."
+  }
+}

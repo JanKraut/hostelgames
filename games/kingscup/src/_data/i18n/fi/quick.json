@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup yhdellä silmäyksellä",
+  "ruleH": "Vuorosi",
+  "rule": "Nosta <strong>yksi kortti</strong> kupin ympärillä olevasta kehästä, näytä se ja noudata sen sääntöä. <strong>Kehä rikki</strong> = hörppy. Peli etenee myötäpäivään.",
+  "cardsH": "Kortit",
+  "c_a": "kaikki juovat; lopetat vasta oikealla puolellasi istuvan jälkeen",
+  "c_2": "valitse joku ottamaan hörppy",
+  "c_3": "otat itse hörpyn",
+  "c_4": "viimeinen lattiaan koskeva juo",
+  "c_5": "kaikki pojat juovat",
+  "c_6": "kaikki tytöt juovat",
+  "c_7": "viimeinen ylös osoittava juo",
+  "c_8": "juo aina kun sinä juot",
+  "c_9": "ensimmäinen, joka jää jumiin, juo",
+  "c_10": "ensimmäinen, joka jää jumiin, juo",
+  "c_j": "uusi sääntö pelin loppuun asti",
+  "c_q": "kysymykseen vastaaminen = hörppy",
+  "c_k": "kaada vähän juomaasi kuppiin",
+  "kings1": "<strong>1.–3. kuningas:</strong> kaada vähän kuppiin",
+  "kings4": "<strong>4. kuningas:</strong> juo kuppi – niin monella hörpyllä kuin tarvitset. Peli päättyy.",
+  "safe": [
+    "<strong>Hörppyjä, ei koskaan shotteja</strong> – eikä kenenkään tarvitse juoda alkoholia.",
+    "<strong>Vettä pöytään</strong>, taukoja saa pitää, autoa ei koskaan ajeta jälkeenpäin.",
+    "<strong>Riittää?</strong> Sitten lopetat – ei keskustelua."
+  ],
+  "ctaStratP": "Turvallinen nosto, hankalat kortit, kuninkaat ja oma tahti.",
+  "ctaRulesP": "Jokainen kortti tarkemmin, muunnelmat ja UKK."
+}

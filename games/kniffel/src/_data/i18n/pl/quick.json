@@ -1,0 +1,11 @@
+{
+  "h": "Kniffel w pigułce",
+  "ruleH": "Jak grać",
+  "rule": "Do <strong>3 rzutów</strong> w turze, dowolne kostki możesz odkładać. Potem wpisujesz <strong>jedno pole</strong>. <strong>13 rund</strong>, wygrywa największa liczba punktów.",
+  "upper": "Liczą się tylko pasujące oczka. <strong>63</strong> lub więcej na górze daje <strong>+35</strong> bonusu.",
+  "sigma": "Σ = suma wszystkich pięciu kostek",
+  "strike": "Jeśli nic nie pasuje, wpisz 0 w dowolne wolne pole.",
+  "ctaSheetH": "Nie masz arkusza?",
+  "ctaSheetP": "Arkusz online wszystko policzy za ciebie.",
+  "ctaStratP": "Zdobywaj bonus, mądrze odkładaj kostki i sprytnie skreślaj."
+}

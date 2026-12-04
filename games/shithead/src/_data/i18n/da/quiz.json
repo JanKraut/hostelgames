@@ -1,0 +1,17 @@
+{
+  "h": "Må jeg lægge det?",
+  "lead": "Hurtig test. Der ligger et kort øverst, og du har et på hånden.",
+  "top": "ligger øverst",
+  "mine": "dit kort",
+  "q": "Må du lægge det?",
+  "next": "Næste kort",
+  "always2": "En 2’er må altid spilles – den nulstiller bunken.",
+  "always3": "En 3’er må altid spilles – den er usynlig.",
+  "always10": "En 10’er må altid spilles – den brænder bunken.",
+  "after2": "Efter en 2’er må alt.",
+  "after7ok": "Efter en 7’er skal det være 7 eller lavere – passer.",
+  "after7no": "Efter en 7’er skal det være 7 eller lavere.",
+  "same": "Samme værdi må altid spilles.",
+  "higher": "{mine} er højere end {top}.",
+  "lower": "{mine} er lavere end {top} – du ville skulle tage bunken."
+}

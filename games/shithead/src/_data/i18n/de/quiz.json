@@ -1,0 +1,17 @@
+{
+  "h": "Darf ich das legen?",
+  "lead": "Kurzer Test. Oben liegt eine Karte, du hast eine in der Hand.",
+  "top": "liegt oben",
+  "mine": "deine Karte",
+  "q": "Darfst du sie legen?",
+  "next": "Nächste Karte",
+  "always2": "Die 2 geht immer – sie setzt den Stapel zurück.",
+  "always3": "Die 3 geht immer – sie ist unsichtbar.",
+  "always10": "Die 10 geht immer – sie verbrennt den Stapel.",
+  "after2": "Nach einer 2 ist alles erlaubt.",
+  "after7ok": "Nach einer 7 muss es 7 oder niedriger sein – passt.",
+  "after7no": "Nach einer 7 muss es 7 oder niedriger sein.",
+  "same": "Gleiche Karte geht immer.",
+  "higher": "{mine} ist höher als {top}.",
+  "lower": "{mine} ist niedriger als {top} – du müsstest den Stapel nehmen."
+}

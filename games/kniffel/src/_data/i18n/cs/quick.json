@@ -1,0 +1,12 @@
+{
+  "h": "Kniffel na jeden pohled",
+  "ruleH": "Jak se hraje",
+  "rule": "Až <strong>3 hody</strong> na tah, libovolné kostky můžeš odložit. Pak vyplníš <strong>jedno pole</strong>. <strong>13 kol</strong>, vyhrává nejvyšší skóre.",
+  "upper": "Počítají se jen odpovídající kostky. <strong>63</strong> a víc nahoře dává bonus <strong>+35</strong>.",
+  "sigma": "Σ = součet všech pěti kostek",
+  "strike": "Když nic nesedí, zapiš 0 do libovolného volného pole.",
+  "ctaSheetH": "Nemáš blok?",
+  "ctaSheetP": "Online blok všechno sečte za tebe.",
+  "ctaStratP": "Získej bonus, odkládej správné kostky, škrtej chytře.",
+  "ctaStratBtn": "Ke strategii"
+}

@@ -1,0 +1,26 @@
+{
+  "h1": "Cabo",
+  "sub": "Peek, swap and remember: a quick memory card game for 2 to 5 players with a standard deck. Read it once, play a round, done.",
+  "seo": {
+    "rulesT": "Cabo Rules – How to Play the Card Game",
+    "rulesD": "Cabo with a standard deck explained: dealing, card values, peek, spy and swap powers, calling Cabo, scoring and variants.",
+    "strategyT": "Cabo Strategy – Tips to Win with the Lowest Hand",
+    "strategyD": "Cabo strategy guide: memory tricks, draw pile vs discard pile, using peek, spy and swap powers, smart multi-swaps and when to call Cabo.",
+    "quickT": "Cabo Quick Start – Cheat Sheet and Card Powers",
+    "quickD": "Cabo at a glance: card values, peek, spy and swap powers, multi-swapping and calling Cabo on one screen.",
+    "sheetT": "Cabo Score Sheet Online – Free, Round by Round",
+    "sheetD": "The Cabo score sheet in your browser: enter the card totals of each round, penalty points and the 100-point rule are added up automatically. No sign-up, saved on your device."
+  },
+  "info": {
+    "players1": "2–3",
+    "mode1": "tight duel",
+    "players2": "4–5",
+    "mode2": "chaotic swaps",
+    "timeN": "20",
+    "similar": "Cambio, Golf, Skyjo",
+    "gearN": "52 cards (no jokers)",
+    "gearAlt": "A standard deck of 52 playing cards",
+    "intro": "Cabo is a brisk memory card game where your four cards stay face down and you only see them for a moment. Swap smartly, keep track of the table and call Cabo before anyone else beats your score – all with a regular deck of cards."
+  },
+  "goal": "<strong>The goal:</strong> End each round with the lowest total of points in front of you. The catch: your four cards lie face down, and you only know them if you remember them."
+}

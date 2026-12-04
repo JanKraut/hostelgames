@@ -98,7 +98,12 @@ nur die Texte enthalten, die sie wirklich braucht: fehlende Texte kommen der Rei
 `fallback`-Sprachen (`lib/languages.js`) und zuletzt aus Englisch (`es-419` enthält z. B. nur die
 Abweichungen von `es`).
 
-**Neue Sprache:** `src/_data/i18n/<code>.json` anlegen und den Code in `languages` der `game.json`
+**Aufbau:** ein Ordner pro Sprache, eine Datei pro Seite (`lib/texts.js`): `src/_data/i18n/<code>/common.json`
+(Texte der obersten Ebene) und je Seite eine Datei, die wie ihr Key heißt (`rules.json` → `rules`,
+ebenso `strategy`, `quick`, `sheet`, `quiz`; im Hub je Hub-Seite, z. B. `offline.json`). Beim Lesen ergeben sie
+zusammen ein Objekt; ein Key darf nur in einer Datei stehen. `check-i18n` lehnt Seiten-Keys in `common.json` ab.
+
+**Neue Sprache:** Ordner `src/_data/i18n/<code>/` anlegen und den Code in `languages` der `game.json`
 eintragen (Ablauf: [`docs/alle-sprachen.md`](../../docs/alle-sprachen.md)).
 
 **Prüfung:** `npm run check` (Teil von `npm run build`, Befehl `hostelgames-check-i18n`) prüft

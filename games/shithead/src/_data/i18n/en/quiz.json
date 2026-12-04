@@ -1,0 +1,17 @@
+{
+  "h": "Can I play this?",
+  "lead": "Quick test. One card is on top, you have one in your hand.",
+  "top": "on top",
+  "mine": "your card",
+  "q": "Can you play it?",
+  "next": "Next card",
+  "always2": "A 2 can always be played – it resets the pile.",
+  "always3": "A 3 can always be played – it’s invisible.",
+  "always10": "A 10 can always be played – it burns the pile.",
+  "after2": "After a 2, anything goes.",
+  "after7ok": "After a 7 it has to be 7 or lower – fits.",
+  "after7no": "After a 7 it has to be 7 or lower.",
+  "same": "The same rank can always be played.",
+  "higher": "{mine} is higher than {top}.",
+  "lower": "{mine} is lower than {top} – you’d have to pick up the pile."
+}

@@ -42,7 +42,7 @@ liegen nur seine eigenen Inhalte:
 | `src/index.njk` | Regelseite (`/`, `/de/` …), ohne Front Matter: Adresse, Layout, Titel, Kopf, Weiter-Kästen, Teilen-Box und Footer setzt der Core |
 | `src/strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk` | optionale weitere Seiten, müssen zu `pages` in `game.json` passen |
 | `src/_includes/hero-art.njk`, `factsheet-art.njk` | eigene Grafiken für Kopfbereich und Steckbrief (optional: `notfound-art.njk`, `quiz-stage.njk`) |
-| `src/_data/i18n/*.json` | Texte pro Sprache, Referenz `en.json` |
+| `src/_data/i18n/<code>/` | Texte pro Sprache, Referenz `en/`; eine Datei pro Seite: `common.json` (oberste Ebene: `h1`, `sub`, `goal`, `seo`, `info`, `nf…` …), `rules.json`, `strategy.json`, `quick.json`, `sheet.json`, `quiz.json` (Dateiname = Key) |
 | `src/assets/favicon.svg`, `styles.css` | Favicon und eigene Styles zusätzlich zu `core.css` (optional z. B. `quiz.js`, `scoresheet.js`, `game/`) |
 | `tests/site.spec.js` | Playwright-Tests (`siteTests` aus dem Core + spielspezifische Checks) |
 
@@ -117,7 +117,7 @@ Kopf- und Steckbrief-Bild passend zur Kategorie, ein Platzhalter-Favicon mit den
 
 Danach nur noch Inhalt:
 
-1. Texte in `src/_data/i18n/de.json` und `en.json`: Jeder offene Text beginnt mit `TODO`,
+1. Texte in `src/_data/i18n/de/` und `en/` (eine Datei pro Seite): Jeder offene Text beginnt mit `TODO`,
    `npm run check -- <slug>` listet sie. Spielregeln und Begriffe in die `CLAUDE.md`
    (Aufbau: [`docs/vorlage-spiel-claude.md`](docs/vorlage-spiel-claude.md)), Tagline und
    Steckbrief in `game.json` (Felder siehe unten).

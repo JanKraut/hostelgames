@@ -5,7 +5,8 @@ Gilt genauso für einzelne Sprachen („… Spanisch und Französisch“).
 1. Spiel bestimmen (genannt oder aktuelles; sonst nachfragen).
 2. Fehlende Sprachen und fehlende/veraltete Texte ermitteln
    (Warnungen von `npm run check`).
-3. Aus Englisch übersetzen, Deutsch als Abgleich für Sinn und Ton.
+3. Aus Englisch übersetzen, Deutsch als Abgleich für Sinn und Ton. Eine Datei nach der anderen:
+   `src/_data/i18n/en/<datei>.json` → `<code>/<datei>.json` (gleiche Dateinamen wie in `en/`).
 4. Feste Begriffe aus der CLAUDE.md des Spiels beibehalten: ohne Übersetzung = in allen
    Sprachen gleich lassen; bei `en / de` aus Englisch übersetzen und überall einheitlich nutzen.
 5. Neue Sprachcodes in `languages` der game.json eintragen. Eine Sprache, die

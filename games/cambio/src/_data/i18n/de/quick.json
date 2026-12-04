@@ -1,0 +1,16 @@
+{
+  "h": "Cambio auf einen Blick",
+  "ruleH": "Dein Zug",
+  "rule": "4 Karten verdeckt, die <strong>2 vorderen</strong> einmal anschauen. 1 Karte ziehen: verdeckt <strong>tauschen</strong> (keine Fähigkeit) <strong>oder</strong> abwerfen &amp; Fähigkeit nutzen. Niedrigste Summe gewinnt.",
+  "pow7": "<strong>Anschauen:</strong> 1 eigene Karte ansehen",
+  "pow9": "<strong>Spionieren:</strong> 1 fremde Karte ansehen",
+  "powJ": "<strong>Blind tauschen:</strong> eigene ↔ fremde Karte",
+  "powK": "<strong>Anschauen &amp; tauschen:</strong> 1 eigene + 1 fremde ansehen, dann entscheiden",
+  "powNote": "Nur direkt gezogene und abgeworfene Karten haben eine Fähigkeit. Rote Könige können nichts (−1).",
+  "endH": "Abwerfen & „Cambio!“ rufen",
+  "stackOwn": "<strong>Eigene Karte abwerfen:</strong> gleicher Wert auf dem Stapel? Jederzeit draufwerfen → 1 Karte weniger!",
+  "stackOther": "<strong>Fremde Karte abwerfen:</strong> fremde drauf &amp; 1 eigene verdeckt rübergeben. Falsch = zurück + <strong>1 Strafkarte</strong>.",
+  "cambio": "<strong>„Cambio!“ rufen:</strong> statt zu ziehen → deine Karten sind <strong>gesperrt</strong>, jeder noch 1 Zug. <strong>Gleichstand: der andere gewinnt.</strong>",
+  "ctaStratP": "Fremdes Abwerfen, schwarzer König und perfektes Cambio-Timing.",
+  "ctaRulesP": "Alle Details, Rechenbeispiel, Varianten und FAQ."
+}

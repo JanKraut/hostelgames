@@ -1,0 +1,115 @@
+{
+  "h1": "Don’t be the Shithead",
+  "sub": "La guida strategica definitiva di Shithead. Il gioco si impara facilmente, ma il mix di fortuna e strategia gli dà una profondità sorprendente.",
+  "principle": "A Shithead non si tratta di vincere. Si tratta di <strong>non perdere</strong>. Gioca in modo tattico per te stesso, perché alla fine vuoi una cosa sola: non essere lo Shithead.",
+  "principleNav": "Principio di base",
+  "swapH": "Prima della partita: lo scambio",
+  "swapLead": "Lo scambio di carte all’inizio è una delle decisioni strategiche più importanti. Tutti gli altri vedono le tue carte scoperte, e restano quelle. Quindi scegli bene.",
+  "swapNav": "Scambio",
+  "upH": "Cosa va sopra (scoperto):",
+  "up": [
+    "<strong>Il 10, sempre.</strong> Se hai un 10 prima di iniziare, mettilo come carta scoperta. Giocalo come ultima delle tue carte scoperte. Grazie al burn tocca subito di nuovo a te e puoi giocare direttamente una carta coperta.",
+    "<strong>Più 10:</strong> non metterli per forza tutti e due scoperti. Giocati insieme sono sì una sola mossa invece di più mosse. Meglio tenerne uno in mano come riserva.",
+    "<strong>Carte speciali:</strong> ogni carta con un potere è buona. Il 3 invisibile e il 10 sono i più forti nel finale. Anche il 2 è buono, però dopo il giocatore successivo può mettere qualsiasi carta.",
+    "<strong>Carte alte (K, Q, J):</strong> si giocano facilmente, perché poche carte le battono.",
+    "<strong>Coppie:</strong> due carte scoperte uguali le giochi contemporaneamente. Se accanto c’è un 10, meglio due carte basse uguali che due alte diverse. Con il 10 dietro, il valore basso non conta."
+  ],
+  "notUp": "<strong>Cosa non va sopra:</strong> carte basse come 4, 5 e 6. Nel finale non riesci quasi più a giocarle, e poi devi giocarle senza carte in mano.",
+  "exH": "Esempio di scambio",
+  "exBefore": "Distribuite",
+  "exAfter": "Dopo lo scambio",
+  "exHand": "Mano",
+  "exUp": "Scoperte",
+  "exAlt": "Esempio di scambio. Distribuite: scoperte 4, 8 e donna, in mano 10, 5 e re. Dopo lo scambio: scoperte 10, re e donna, in mano 4, 5 e 8.",
+  "exWhy": "<strong>Perché?</strong> Le carte basse le smaltisci presto, finché si pesca ancora. Sopra ci sono solo carte forti, e alla fine il 10 ti garantisce la strada diretta verso le carte coperte.",
+  "exVariant": "<strong>Variante:</strong> scoperte 10 · 6 · 6. La coppia più il 10 fa risparmiare mosse.",
+  "exVariantAlt": "Variante: scoperte 10, 6 e 6",
+  "phases": [
+    {
+      "id": "fruehes-spiel",
+      "h": "Inizio partita",
+      "items": [
+        "<strong>Prendere presto va bene.</strong> Una pila piccola all’inizio fa poco male e a volte porta buone carte. Una pila grande di carte basse alla fine è il vero problema.",
+        "<strong>Mano iniziale scarsa:</strong> cerca di pescare il più in fretta possibile, oppure prendi la pila. Se contiene solo 3–4 carte e migliorano la tua mano, prenderla è spesso meglio che sprecare una carta speciale. Cerca, prendendo la pila, di interrompere il ritmo dell’avversario mentre pesca.",
+        "<strong>Non giocare carte alte insieme</strong> finché si pesca ancora. La probabilità che arrivino carte migliori è bassa.",
+        "<strong>Conserva le carte speciali.</strong> 2, 3 e 10 valgono molto di più nel finale, quindi non sprecarle presto.",
+        "<strong>Tieni d’occhio la pila.</strong> Se sopra ci sono già due carte uguali, forse puoi completare un Four of a Kind Burn."
+      ]
+    },
+    {
+      "id": "mittleres-spiel",
+      "h": "Metà partita",
+      "items": [
+        "<strong>Liberati delle carte basse.</strong> Gioca 4, 5, 6 e 9 il prima possibile. Tenere un 7 in mano può avere senso tattico. Se il tuo avversario ha solo carte alte, deve prendere la pila.",
+        "<strong>Pensa alle tue carte scoperte.</strong> Se hai una carta bassa (scoperta) che non puoi giocare, gioca un 2 e spera che anche gli altri mettano solo carte basse.",
+        "<strong>Conta le carte.</strong> Ricorda quali carte speciali sono già state giocate. Se i 10 sono finiti, la pila si può bruciare solo con un Four of a Kind Burn.",
+        "<strong>Prima le carte scoperte deboli.</strong> Quando controlli la pila, ti liberi presto delle tue carte scoperte peggiori."
+      ]
+    },
+    {
+      "id": "endspiel",
+      "h": "Finale",
+      "items": [
+        "<strong>Combina carte in mano e carte scoperte.</strong> Alla fine puoi giocare le tue ultime carte in mano insieme a carte scoperte uguali, per esempio per chiudere un Four of a Kind Burn.",
+        "<strong>Togli di mezzo le carte alte.</strong> Se hai carte scoperte molto scarse, può avere senso perfino un burn con quattro 2 o quattro 3 su carte alte, così le carte alte spariscono. Altrimenti è meglio di no.",
+        "<strong>Prendi la pila volontariamente.</strong> Prima di giocare una carta buona come il 10 e non riuscire poi a liberarti delle carte scoperte o coperte, prendi piuttosto una pila con carte buone.",
+        "<strong>Osserva gli avversari.</strong> Se ci sono ancora più giocatori e uno ha solo 1–2 carte, comunque uscirà molto presto. Gioca lo stesso prima di tutto per te, anche se così lui esce: meglio un giocatore in meno, tu tieni le tue carte alte e probabilmente non sarai lo Shithead. Concentrati sugli altri giocatori.",
+        "<strong>Reset e pila presa aprono il gioco.</strong> Dopo un 2 (e allo stesso modo dopo un 4, la carta normale più bassa) il giocatore successivo può giocare qualsiasi carta, quindi anche qualsiasi carta coperta. Lo stesso vale quando devi prendere la pila.",
+        "<strong>Le carte coperte sono pura fortuna.</strong> Qui non c’è strategia, solo speranza; anche se c’è chi dice che è abilità 😉"
+      ]
+    }
+  ],
+  "spH": "Usare bene le carte speciali",
+  "spLead": "Ogni potere cambia il gioco a modo suo. Chi padroneggia il tempismo si distingue dagli altri e non diventa lo Shithead.",
+  "spNav": "Carte speciali",
+  "sp": [
+    {
+      "rank": "2",
+      "h": "2 – Reset",
+      "p": "Si può giocare sempre, ma è la carta più bassa, e dopo il giocatore successivo può mettere qualsiasi carta. Tienila per i momenti in cui la pila è troppo alta."
+    },
+    {
+      "rank": "3",
+      "h": "3 – Invisibile",
+      "p": "Molto sottovalutata. Con lei puoi passare una pila con carte alte. È ben possibile che il tuo avversario abbia una carta più alta come una donna o un re, quindi gioca prima altre carte prima di giocare il 3. Inoltre è la tua rete di sicurezza contro un 7."
+    },
+    {
+      "rank": "7",
+      "h": "7 – Più basso",
+      "p": "Il giocatore successivo deve mettere una carta di valore uguale o inferiore. Il 7 si gioca in modo incredibilmente tattico. Chi lo padroneggia spesso decide chi diventa lo Shithead."
+    },
+    {
+      "rank": "8",
+      "h": "8 – Salta",
+      "p": "Diventa più forte quanti meno giocatori restano. Fai saltare il giocatore che sta per uscire, o qualcuno che sta giocando bene. Più 8 fanno saltare più giocatori. Puoi anche saltare in modo da tornare subito tu di turno e poi giocare, per esempio, una carta più bassa come il 9. Ma funziona solo se l’ordine lo permette."
+    },
+    {
+      "rank": "10",
+      "h": "10 – Burn",
+      "p": "La carta più forte. Brucia la pila e tocca di nuovo a te.",
+      "items": [
+        "Prova piuttosto a giocare questa carta per ultima, come riserva, e non bruciare presto una pila grande. Così il tuo avversario deve prendere una pila grande.",
+        "Dopo aver bruciato, metti giù la tua carta più bassa.",
+        "Visto che dopo il burn tocca di nuovo a te, più avanti ti liberi molto bene delle tue carte (basse) scoperte e coperte."
+      ]
+    },
+    {
+      "rank": "four",
+      "h": "Four of a Kind Burn",
+      "p": "Quattro carte uguali di fila bruciano la pila. Se hai contato o sai che tutte e quattro le carte sono nella tua mano, non giocarle tutte, ma prova piuttosto a bruciare con l’ultima carta: così completi il Four of a Kind Burn di proposito."
+    }
+  ],
+  "mistakesH": "Errori frequenti",
+  "mistakes": [
+    "<strong>Ignorare le carte scoperte degli avversari.</strong> Se hanno tutti solo carte basse scoperte, tieni alta la pila e costringili a prenderla. Soprattutto con il 7 puoi giocare in modo tattico. Se un avversario ha per esempio un re scoperto, sai che il tuo Four of a Kind Burn con i re adesso non funziona.",
+    "<strong>Non contare.</strong> Quando tutti e quattro i 2 sono stati giocati, nessuno può più fare reset, e questo cambia tutta la partita. Ricorda anche quali carte gli avversari prendono dalla pila. Soprattutto le carte speciali!",
+    "<strong>Mettere scoperte carte basse.</strong> 4, 5 e 6 sono difficili da giocare nel finale.",
+    "<strong>Sprecare carte speciali.</strong> Un 2, un 3 o un 10 è la tua uscita di emergenza. Non sprecarla se puoi giocare normalmente.",
+    "<strong>Dividere le coppie.</strong> Giocare insieme carte uguali fa risparmiare mosse, e con la quarta uguale bruci la pila.",
+    "<strong>Giocare male carte uguali.</strong> Hai due re, l’avversario uno e nessuno ha niente di più alto: se li giochi tutti e due insieme, lui mette il suo re e tu devi prendere la pila. Se li giochi uno alla volta (tu K, lui K, tu K), è lui a dover prendere la pila."
+  ],
+  "ctaPlayH": "Pronto a giocare?",
+  "ctaPlayP": "Inizia una partita e metti in pratica queste strategie.",
+  "ctaPlayBtn": "Gioca contro i bot",
+  "ctaRulesP": "Leggi prima le regole."
+}

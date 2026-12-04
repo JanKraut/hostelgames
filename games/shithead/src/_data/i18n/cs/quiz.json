@@ -1,0 +1,17 @@
+{
+  "h": "Můžu to zahrát?",
+  "lead": "Rychlý test. Navrchu leží karta, ty máš jednu v ruce.",
+  "top": "navrchu",
+  "mine": "tvoje karta",
+  "q": "Můžeš ji zahrát?",
+  "next": "Další karta",
+  "always2": "Dvojka jde vždycky – vynuluje balíček.",
+  "always3": "Trojka jde vždycky – je neviditelná.",
+  "always10": "Desítka jde vždycky – spálí balíček.",
+  "after2": "Po dvojce jde cokoli.",
+  "after7ok": "Po sedmičce musí být 7 nebo nižší – sedí.",
+  "after7no": "Po sedmičce musí být 7 nebo nižší.",
+  "same": "Stejná hodnota jde vždycky.",
+  "higher": "{mine} je výš než {top}.",
+  "lower": "{mine} je níž než {top} – musel(a) bys vzít balíček."
+}

@@ -1,0 +1,17 @@
+{
+  "h": "Spiekbriefje",
+  "ruleH": "Zo leg je",
+  "rule": "Speel kaarten waarvan de waarde gelijk is aan of hoger is dan die van de stapel. Lukt dat niet, pak dan de stapel.",
+  "sp2": "Zet terug",
+  "sp3": "Onzichtbaar",
+  "sp7": "Volgende legt lager",
+  "sp8": "Volgende slaat over",
+  "sp10": "Verbrandt de stapel",
+  "sp4": "Vier gelijke op rij verbranden de stapel",
+  "rankH": "Volgorde",
+  "tagAny": "Altijd te leggen",
+  "tagOrder": "Op waarde leggen",
+  "default": "Default",
+  "sp4extra": "Je mag op elk moment kaarten met dezelfde waarde “erin gooien” om aan te vullen – ook als je eigenlijk niet aan de beurt bent. Wie de burn compleet maakt, mag meteen verder spelen.",
+  "tryH": "Nog twijfels? Probeer het meteen!"
+}

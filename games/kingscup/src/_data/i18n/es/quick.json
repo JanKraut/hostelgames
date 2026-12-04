@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup de un vistazo",
+  "ruleH": "Tu turno",
+  "rule": "Roba <strong>Una carta</strong> del círculo alrededor del vaso, enséñala y cumple su regla. <strong>Círculo roto</strong> = un trago. Se juega en sentido horario.",
+  "cardsH": "Las cartas",
+  "c_a": "Todos beben; solo paras después de la persona a tu derecha",
+  "c_2": "Elige a alguien que beba un trago",
+  "c_3": "Bebes tú un trago",
+  "c_4": "El último en tocar el suelo bebe",
+  "c_5": "Todos los chicos beben",
+  "c_6": "Todas las chicas beben",
+  "c_7": "El último en señalar arriba bebe",
+  "c_8": "Bebe cada vez que tú bebes",
+  "c_9": "El primero que falla bebe",
+  "c_10": "El primero que falla bebe",
+  "c_j": "Nueva regla hasta el final",
+  "c_q": "Responder una pregunta = un trago",
+  "c_k": "Echa un poco de tu bebida en el vaso",
+  "kings1": "<strong>1.º a 3.er rey:</strong> echar un poco en el vaso",
+  "kings4": "<strong>4.º rey:</strong> beberse el vaso, en tantos tragos como haga falta. Fin de la partida.",
+  "safe": [
+    "<strong>Tragos, nunca chupitos</strong>, y nadie tiene que beber alcohol.",
+    "<strong>Agua en la mesa</strong>, las pausas están permitidas y nunca se conduce después.",
+    "<strong>¿Ya es suficiente?</strong> Entonces te retiras, sin discusión."
+  ],
+  "ctaStratP": "Robar con seguridad, cartas complicadas, los reyes y tu ritmo.",
+  "ctaRulesP": "Cada carta en detalle, variantes y preguntas frecuentes."
+}

@@ -1,0 +1,12 @@
+{
+  "h": "Kniffel yhdellä silmäyksellä",
+  "ruleH": "Näin pelataan",
+  "rule": "Enintään <strong>3 heittoa</strong> vuorossa, säästä haluamasi nopat. Täytä sitten <strong>yksi ruutu</strong>. <strong>13 kierrosta</strong>, eniten pisteitä voittaa.",
+  "upper": "Vain oikeaa lukua näyttävät nopat lasketaan. Vähintään <strong>63</strong> yläosassa tuo <strong>+35</strong> bonuksen.",
+  "sigma": "Σ = kaikkien viiden nopan summa",
+  "strike": "Jos mikään ei sovi, merkitse 0 mihin tahansa tyhjään ruutuun.",
+  "ctaSheetH": "Ei pistelappua?",
+  "ctaSheetP": "Netin pistelappu laskee kaiken puolestasi.",
+  "ctaStratP": "Nappaa bonus, säästä oikeat nopat, yliviivaa fiksusti.",
+  "ctaStratBtn": "Siirry strategiaan"
+}

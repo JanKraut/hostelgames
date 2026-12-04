@@ -1,0 +1,26 @@
+{
+  "h1": "King’s Cup",
+  "sub": "También conocido como <strong>Ring of Fire</strong> o <strong>Circle of Death</strong>: una baraja en círculo, un vaso en el centro y una regla para cada carta. Léelo una vez, roba y listo.",
+  "seo": {
+    "rulesT": "Reglas de King’s Cup – El juego de beber Ring of Fire",
+    "rulesD": "King’s Cup (Ring of Fire, Circle of Death) explicado: preparación, qué significa cada carta del as al rey, los cuatro reyes, variantes y cómo jugar con responsabilidad.",
+    "strategyT": "Estrategia de King’s Cup – consejos para el círculo, las cartas y los reyes",
+    "strategyD": "Consejos de King’s Cup: robar sin romper el círculo, dominar Cascada, Rima, Regla y Maestro de preguntas, jugar los reyes y llevar tu propio ritmo.",
+    "quickT": "King’s Cup en resumen – todas las cartas en una pantalla",
+    "quickD": "King’s Cup de un vistazo: tu turno, qué significa cada carta del as al rey, los cuatro reyes y cómo jugar con responsabilidad."
+  },
+  "goal": "<strong>El objetivo:</strong> Robar cartas por turnos, cumplir la regla de cada carta – y cruzar los dedos para que no te toque el cuarto rey.",
+  "info": {
+    "chill": "Tranquilo",
+    "party": "Fiesta",
+    "players1": "3–5",
+    "mode1": "grupo pequeño",
+    "players2": "6–12",
+    "mode2": "círculo grande",
+    "timeN": "45",
+    "similar": "Ride the Bus, Kings, Yo nunca",
+    "gearN": "52 cartas, un vaso grande y bebidas",
+    "gearAlt": "Una baraja de cartas y un vaso grande",
+    "intro": "King’s Cup es el clásico de las salas comunes de hostales y antes de salir: sin estrategia, sin hoja de puntuación, solo una baraja y una regla para cada carta. Cada uno conoce una versión un poco distinta, así que poneos de acuerdo en las reglas antes de la primera carta."
+  }
+}

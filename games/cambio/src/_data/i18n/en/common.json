@@ -1,0 +1,26 @@
+{
+  "h1": "Cambio",
+  "sub": "Four cards face down, one quick peek, and from then on it's all memory. A hostel favourite that takes two minutes to learn.",
+  "goal": "<strong>The goal:</strong> have the lowest total in your cards when the round ends. You hardly ever see them, so remember what you peeked at, swap out high cards and keep an eye on everyone else.",
+  "seo": {
+    "rulesT": "Cambio card game rules",
+    "rulesD": "How to play Cambio with a normal deck: dealing, card values, card powers, stacking, calling Cambio and scoring – short and clear.",
+    "strategyT": "Cambio strategy – tips for stacking and winning",
+    "strategyD": "Cambio strategy guide: memory habits, using the black king power, cross-stacking opponents, locking in your score and calling Cambio at the right moment.",
+    "quickT": "Cambio quick start – cheat sheet, values and powers",
+    "quickD": "Cambio at a glance: card values with red king at minus 1, card powers, stacking own and other cards and calling Cambio on one screen.",
+    "sheetT": "Cambio Score Sheet Online – Free, Round by Round",
+    "sheetD": "The Cambio score sheet in your browser: enter the card totals of each round, totals are added up automatically, even with the red king at −1. No sign-up, saved on your device."
+  },
+  "info": {
+    "players1": "2–3",
+    "mode1": "memory duel",
+    "players2": "4–6",
+    "mode2": "fast stacking",
+    "timeN": "20",
+    "similar": "Cabo, Tamalou, Golf",
+    "gearN": "54 cards (with jokers)",
+    "gearAlt": "A deck of 52 playing cards plus two jokers",
+    "intro": "Cambio is the faster, more chaotic cousin of Cabo: four face-down cards, special powers to peek and swap, and quick-reaction stacking whenever a matching card hits the pile. Two minutes to learn, impossible to stop after one round."
+  }
+}

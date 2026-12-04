@@ -1,0 +1,26 @@
+{
+  "h1": "King’s Cup",
+  "sub": "Aussi connu sous le nom de <strong>Ring of Fire</strong> ou <strong>Circle of Death</strong> : un jeu de cartes en cercle, un gobelet au milieu et une règle pour chaque carte. Une lecture, on pioche, et c’est parti.",
+  "seo": {
+    "rulesT": "Règles du King’s Cup – le jeu à boire Ring of Fire",
+    "rulesD": "King’s Cup (Ring of Fire, Circle of Death) expliqué : mise en place, signification de chaque carte de l’as au roi, les quatre rois, variantes et jouer de manière responsable.",
+    "strategyT": "Stratégie King’s Cup – astuces pour le cercle, les cartes et les rois",
+    "strategyD": "Astuces King’s Cup : piocher sans casser le cercle, gérer Cascade, Rime, Règle et Maître des questions, jouer les rois et garder son rythme.",
+    "quickT": "King’s Cup en bref – toutes les cartes sur un écran",
+    "quickD": "King’s Cup en un coup d’œil : ton tour, la signification de chaque carte de l’As au roi, les quatre rois et comment jouer de manière responsable."
+  },
+  "goal": "<strong>Le but :</strong> piocher des cartes chacun son tour, suivre la règle de chaque carte – et espérer ne pas être celui qui tire le quatrième roi.",
+  "info": {
+    "chill": "Détente",
+    "party": "Fête",
+    "players1": "3–5",
+    "mode1": "petit groupe",
+    "players2": "6–12",
+    "mode2": "grand cercle",
+    "timeN": "45",
+    "similar": "Le Bus, Kings, Je n’ai jamais",
+    "gearN": "52 cartes, grand gobelet et boissons",
+    "gearAlt": "Un jeu de cartes et un grand gobelet",
+    "intro": "Le King’s Cup est le grand classique des salles communes d’auberges de jeunesse et des débuts de soirée : pas de stratégie, pas de feuille de score, juste un jeu de cartes et une règle par carte. Chacun connaît une version un peu différente – mettez-vous donc d’accord sur les règles avant la première carte."
+  }
+}

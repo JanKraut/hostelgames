@@ -1,0 +1,115 @@
+{
+  "h1": "Don’t be the Shithead",
+  "sub": "Najlepszy poradnik strategiczny do Shitheada. Gry łatwo się nauczyć, ale połączenie szczęścia i strategii daje jej zaskakującą głębię.",
+  "principle": "W Shitheadzie nie chodzi o wygraną. Chodzi o to, żeby <strong>nie przegrać</strong>. Graj taktycznie dla siebie, bo na koniec chcesz tylko jednego: nie być Shitheadem.",
+  "principleNav": "Podstawowa zasada",
+  "swapH": "Przed grą: wymiana",
+  "swapLead": "Wymiana kart na początku to jedna z najważniejszych decyzji strategicznych. Twoje odkryte karty widzą wszyscy pozostali gracze i nie da się ich już zmienić. Wybieraj więc dobrze.",
+  "swapNav": "Wymiana",
+  "upH": "Co kłaść na wierzch (odkryte):",
+  "up": [
+    "<strong>Dziesiątka – zawsze.</strong> Jeśli przed startem masz dziesiątkę, połóż ją jako odkrytą kartę. Zagraj ją jako ostatnią z odkrytych kart. Dzięki burnowi od razu grasz jeszcze raz i możesz natychmiast zagrać zakrytą kartę.",
+    "<strong>Kilka dziesiątek:</strong> niekoniecznie kładź obie odkryte. Zagrane razem są wprawdzie jednym ruchem zamiast kilku. Lepiej zachowaj jedną w ręce jako rezerwę.",
+    "<strong>Karty specjalne:</strong> każda karta ze zdolnością jest dobra. Niewidzialna trójka i dziesiątka są najmocniejsze w końcówce. Dwójka też jest dobra, ale potem następny gracz może położyć wszystko.",
+    "<strong>Wysokie karty (K, D, W):</strong> łatwo je zagrać, bo niewiele kart je bije.",
+    "<strong>Pary:</strong> dwie takie same odkryte karty zagrywasz jednocześnie. Jeśli obok leży dziesiątka, weź raczej dwie niskie takie same karty niż dwie różne wysokie. Z dziesiątką za nimi niska wartość nie ma znaczenia."
+  ],
+  "notUp": "<strong>Czego nie kłaść na wierzch:</strong> niskich kart, jak 4, 5 i 6. W końcówce prawie nie da się ich położyć, a wtedy musisz je zagrać bez kart w ręce.",
+  "exH": "Przykładowa wymiana",
+  "exBefore": "Rozdane",
+  "exAfter": "Po wymianie",
+  "exHand": "Ręka",
+  "exUp": "Odkryte",
+  "exAlt": "Przykładowa wymiana. Rozdane: odkryte 4, 8 i dama, w ręce 10, 5 i król. Po wymianie: odkryte 10, król i dama, w ręce 4, 5 i 8.",
+  "exWhy": "<strong>Dlaczego?</strong> Niskich kart pozbywasz się wcześnie, dopóki jeszcze się dobiera. Na wierzchu leżą tylko mocne karty, a na koniec dziesiątka zapewnia ci prostą drogę do zakrytych kart.",
+  "exVariant": "<strong>Wariant:</strong> odkryte 10 · 6 · 6. Para plus dziesiątka oszczędza ruchy.",
+  "exVariantAlt": "Wariant: odkryte 10, 6 i 6",
+  "phases": [
+    {
+      "id": "fruehes-spiel",
+      "h": "Początek gry",
+      "items": [
+        "<strong>Wczesne branie stosu jest w porządku.</strong> Mały stos na początku prawie nie boli i czasem daje dobre karty. Prawdziwym problemem jest duży stos niskich kart na końcu.",
+        "<strong>Słaba ręka na start:</strong> postaraj się jak najszybciej dobierać albo weź stos. Jeśli leżą w nim tylko 3–4 karty i poprawiają twoją rękę, wzięcie go często jest lepsze niż zmarnowanie karty specjalnej. Biorąc stos, spróbuj przerwać rytm gry przeciwnika, gdy dobiera.",
+        "<strong>Nie zagrywaj wysokich kart naraz</strong>, dopóki jeszcze się dobiera. Szansa, że przyjdą lepsze karty, jest mała.",
+        "<strong>Chomikuj karty specjalne.</strong> 2, 3 i 10 są w końcówce warte dużo więcej, więc nie marnuj ich wcześnie.",
+        "<strong>Obserwuj stos.</strong> Jeśli na wierzchu leżą już dwie takie same karty, może uda ci się dokończyć Four of a Kind Burn."
+      ]
+    },
+    {
+      "id": "mittleres-spiel",
+      "h": "Środek gry",
+      "items": [
+        "<strong>Pozbądź się niskich kart.</strong> Zagraj 4, 5, 6 i 9 jak najszybciej. Zatrzymanie siódemki w ręce może mieć taktyczny sens. Jeśli twój współgracz ma już tylko wysokie karty, musi wziąć stos.",
+        "<strong>Myśl o odkrytych kartach.</strong> Jeśli masz niską (odkrytą) kartę, której nie możesz położyć, zagraj dwójkę i miej nadzieję, że pozostali też będą kłaść tylko niskie karty.",
+        "<strong>Licz karty.</strong> Zapamiętuj, które karty specjalne już zagrano. Jeśli wszystkie dziesiątki zeszły, stos da się spalić już tylko za pomocą Four of a Kind Burn.",
+        "<strong>Najpierw słabe odkryte karty.</strong> Gdy kontrolujesz stos, wcześnie pozbywasz się najgorszych odkrytych kart."
+      ]
+    },
+    {
+      "id": "endspiel",
+      "h": "Końcówka",
+      "items": [
+        "<strong>Łącz karty z ręki z odkrytymi.</strong> Na końcu możesz zagrać ostatnie karty z ręki razem z takimi samymi odkrytymi kartami, na przykład jako zakończenie Four of a Kind Burn.",
+        "<strong>Usuwaj wysokie karty z gry.</strong> Jeśli masz bardzo słabe odkryte karty, sensowny może być nawet burn czterema dwójkami albo czterema trójkami na wysokie karty, żeby wysokie karty zniknęły. Poza tym raczej tego nie rób.",
+        "<strong>Bierz dobrowolnie.</strong> Zanim zagrasz dobrą kartę, jak dziesiątkę, i potem nie pozbędziesz się odkrytych ani zakrytych kart, lepiej weź stos z dobrymi kartami.",
+        "<strong>Obserwuj przeciwników.</strong> Jeśli w grze jest jeszcze kilku graczy, a jeden z nich ma już tylko 1–2 karty, i tak bardzo szybko odpadnie. Mimo to graj przede wszystkim dla siebie, nawet jeśli przez to wyjdzie: lepiej o jednego gracza mniej, a ty zachowasz wysokie karty i najpewniej nie zostaniesz Shitheadem. Skup się na pozostałych graczach.",
+        "<strong>Reset i branie stosu otwierają grę.</strong> Po dwójce (i tak samo po czwórce, najniższej zwykłej karcie) następny gracz może położyć dowolną kartę, a więc także dowolną zakrytą kartę. To samo dotyczy sytuacji, gdy musisz wziąć stos.",
+        "<strong>Zakryte karty to czyste szczęście.</strong> Tu nie ma strategii, jest tylko nadzieja – choć niektórzy mówią, że to umiejętność 😉"
+      ]
+    }
+  ],
+  "spH": "Jak dobrze używać kart specjalnych",
+  "spLead": "Każda zdolność zmienia grę na swój sposób. Kto opanuje odpowiedni moment, wyróżnia się na tle innych i nie zostanie Shitheadem.",
+  "spNav": "Karty specjalne",
+  "sp": [
+    {
+      "rank": "2",
+      "h": "2 – Reset",
+      "p": "Można ją zagrać zawsze, ale to najniższa karta, a potem następny gracz może położyć wszystko. Zachowaj ją na moment, gdy stos jest za wysoko."
+    },
+    {
+      "rank": "3",
+      "h": "3 – Niewidzialna",
+      "p": "Mocno niedoceniana. Możesz nią przekazać dalej stos z wysokimi kartami. Całkiem możliwe, że przeciwnik ma wyższą kartę, jak damę albo króla, więc lepiej najpierw zagraj inne karty, zanim zagrasz trójkę. Poza tym to twoja siatka bezpieczeństwa przeciw siódemce."
+    },
+    {
+      "rank": "7",
+      "h": "7 – Niżej",
+      "p": "Następny gracz musi położyć kartę o tej samej lub niższej wartości. Siódemką można grać niesamowicie taktycznie. Kto ją opanuje, często decyduje o tym, kto zostanie Shitheadem."
+    },
+    {
+      "rank": "8",
+      "h": "8 – Pominięcie",
+      "p": "Jest tym silniejsza, im mniej graczy zostało. Pomiń gracza, który zaraz wyjdzie, albo kogoś, kto akurat dobrze gra. Kilka ósemek pomija kilku graczy. Możesz też pominąć tak, żeby od razu znów była twoja kolej, i wtedy położyć na przykład niższą kartę, jak dziewiątkę. Działa to jednak tylko wtedy, gdy kolejność pasuje."
+    },
+    {
+      "rank": "10",
+      "h": "10 – Burn",
+      "p": "Najmocniejsza karta. Pali stos, a ty grasz jeszcze raz.",
+      "items": [
+        "Spróbuj raczej zagrać tę kartę na końcu, jako rezerwę, i nie pal wcześnie dużego stosu. Wtedy twój współgracz musi wziąć duży stos.",
+        "Po spaleniu stosu połóż swoją najniższą kartę.",
+        "Ponieważ po burnie grasz jeszcze raz, później bardzo dobrze pozbywasz się swoich (niskich) odkrytych i zakrytych kart."
+      ]
+    },
+    {
+      "rank": "four",
+      "h": "Four of a Kind Burn",
+      "p": "Cztery takie same karty z rzędu palą stos. Jeśli liczyłeś karty albo wiesz, że wszystkie cztery są w twojej ręce, nie zagrywaj wszystkich, tylko spróbuj raczej spalić stos ostatnią kartą – tak celowo dokończysz Four of a Kind Burn."
+    }
+  ],
+  "mistakes": [
+    "<strong>Ignorowanie odkrytych kart przeciwników.</strong> Jeśli wszyscy mają odkryte tylko niskie karty, trzymaj stos wysoko i zmuszaj ich do brania. Szczególnie siódemką możesz tu grać taktycznie. Jeśli przeciwnik ma na przykład odkrytego króla, wiesz, że twój Four of a Kind Burn z królami teraz się nie uda.",
+    "<strong>Brak liczenia.</strong> Gdy wszystkie cztery dwójki zostały zagrane, nikt nie może już resetować, a to zmienia całą grę. Zapamiętuj też, jakie karty przeciwnicy biorą ze stosu. Zwłaszcza karty specjalne!",
+    "<strong>Kładzenie niskich kart odkrytych.</strong> Czwórki, piątki i szóstki trudno zagrać w końcówce.",
+    "<strong>Marnowanie kart specjalnych.</strong> Dwójka, trójka czy dziesiątka to twoje wyjście awaryjne. Nie marnuj jej, jeśli możesz położyć zwykłą kartę.",
+    "<strong>Rozdzielanie par.</strong> Zagrywanie takich samych kart razem oszczędza ruchy, a czwartą taką samą kartą palisz stos.",
+    "<strong>Złe zagrywanie takich samych kart.</strong> Masz dwa króle, przeciwnik jednego, a nikt nie ma nic wyższego: jeśli zagrasz oba naraz, on kładzie swojego króla, a ty musisz wziąć stos. Jeśli zagrasz je pojedynczo (ty K, on K, ty K), to on musi wziąć stos."
+  ],
+  "ctaPlayH": "Gotowy do gry?",
+  "ctaPlayP": "Rozpocznij grę i wypróbuj te strategie.",
+  "ctaPlayBtn": "Graj z botami",
+  "ctaRulesH": "Nowy w grze?",
+  "ctaRulesP": "Najpierw przeczytaj zasady."
+}

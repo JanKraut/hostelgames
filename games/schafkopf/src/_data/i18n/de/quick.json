@@ -1,0 +1,18 @@
+{
+  "h": "Schafkopf auf einen Blick",
+  "ruleH": "Ziel",
+  "rule": "4 Spieler, je <strong>8 Karten</strong>. Farbe oder Trumpf <strong>bedienen</strong>, sonst beliebig (kein Stichzwang). Der höchste Trumpf sticht, ohne Trumpf die höchste Karte der angespielten Farbe. Die spielende Seite braucht <strong>61 Augen</strong>.",
+  "trH": "Trümpfe im Sauspiel (14)",
+  "trSuit": "Übrige Farben: <strong>Sau, 10, König, 9, 8, 7</strong>. Ober und Unter gehören nie zu ihrer Farbe.",
+  "ptH": "Augen (zusammen 120)",
+  "gmH": "Spielarten & Tarif",
+  "gmSau": "<strong>Sauspiel:</strong> Sau rufen, wer sie hat, ist dein Partner. Eine Karte der Ruffarbe musst du selbst haben.",
+  "gmWenz": "<strong>Wenz:</strong> einer gegen drei, nur die 4 Unter sind Trumpf.",
+  "gmSolo": "<strong>Solo:</strong> einer gegen drei, Ober, Unter und eine Farbe deiner Wahl sind Trumpf.",
+  "scH": "Zuschläge",
+  "scSchneider": "<strong>Schneider:</strong> Verlierer unter 31 Augen",
+  "scSchwarz": "<strong>Schwarz:</strong> Verlierer ohne Stich",
+  "scLauf": "<strong>Laufende:</strong> je höchster Trumpf in Folge, ab 3 (Wenz ab 2)",
+  "ctaStratP": "Hand bewerten, die richtige Sau rufen, schmieren und Augen zählen.",
+  "ctaRulesP": "Alle Details, Beispielstich, Varianten und FAQ."
+}

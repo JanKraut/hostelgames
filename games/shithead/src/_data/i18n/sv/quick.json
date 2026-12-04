@@ -1,0 +1,17 @@
+{
+  "h": "Fusklapp",
+  "ruleH": "Så lägger du",
+  "rule": "Spela kort vars valör är lika med eller högre än högens. Går det inte tar du upp högen.",
+  "sp2": "Nollställer",
+  "sp3": "Osynlig",
+  "sp7": "Nästa lägger lägre",
+  "sp8": "Nästa står över",
+  "sp10": "Bränner högen",
+  "sp4": "Fyra lika i rad bränner högen",
+  "rankH": "Ordning",
+  "tagAny": "Kan alltid läggas",
+  "tagOrder": "Efter valör",
+  "default": "Default",
+  "sp4extra": "Du kan när som helst “slänga in” kort med samma valör för att fylla på – även när det egentligen inte är din tur. Den som fullbordar burn får spela vidare direkt.",
+  "tryH": "Fortfarande osäker? Testa direkt!"
+}

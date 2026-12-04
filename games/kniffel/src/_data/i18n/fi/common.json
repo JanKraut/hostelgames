@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Viisi noppaa, kolme heittoa vuorossa, kolmetoista ruutua pistelapulla: noppaklassikko 1–6 pelaajalle. Lue kerran, heitä, valmis.",
+  "seo": {
+    "rulesT": "Kniffel säännöt – näin pelaat noppapeliä",
+    "rulesD": "Kniffel selitettynä: heittäminen ja noppien säästäminen, kaikki 13 pistelapun ruutua, 35 pisteen bonus, yliviivaaminen, pistelasku ja muunnelmat.",
+    "sheetT": "Kniffel-pistelappu netissä – ilmainen, jopa 8 pelaajalle",
+    "sheetD": "Kniffel-pistelappu selaimessasi: napauta pisteet sisään, summat ja 35 pisteen bonus lasketaan automaattisesti. Ei kirjautumista, tallentuu laitteellesi.",
+    "strategyT": "Kniffel strategia – vinkit parempiin pisteisiin",
+    "strategyD": "Kniffel-strategia: näin saat bonuksen, mitkä nopat säästät, minkä ruudun valitset ja minkä yliviivaat – todennäköisyyksien kanssa.",
+    "quickT": "Kniffel pikasäännöt – lunttilappu puhelimeen",
+    "quickD": "Kniffel yhdellä silmäyksellä: vuoron kulku, kaikki 13 ruutua pisteineen, bonus 63 pisteestä ja yliviivaus – mahtuu yhdelle puhelimen näytölle."
+  },
+  "goal": "<strong>Tavoite:</strong> Täytä kaikki pistelappusi 13 ruutua parhailla mahdollisilla heitoilla ja päätä peli suurimmalla pistemäärällä.",
+  "info": {
+    "players1": "1",
+    "mode1": "ennätyspeli",
+    "players2": "2–6",
+    "mode2": "vastakkain",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 noppaa, lappu & kynä",
+    "gearAlt": "Viisi noppaa, pistelappu ja kynä",
+    "intro": "Kniffelin säännöt oppii viidessä minuutissa, ja se on hauskaa lapsista isovanhempiin. Tuuri ratkaisee jokaisen heiton, mutta säästämällä oikeat nopat ja valitsemalla ruudut fiksusti voitat useammin. Tarvitset vain viisi noppaa ja paperia."
+  }
+}

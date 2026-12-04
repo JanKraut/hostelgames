@@ -1,0 +1,113 @@
+{
+  "h1": "Don’t be the Shithead",
+  "sub": "Den ultimate Shithead-strategiguiden. Spillet er lett å lære, men kombinasjonen av flaks og strategi gir det overraskende mye dybde.",
+  "principle": "I Shithead handler det ikke om å vinne. Det handler om å <strong>ikke tape</strong>. Spill taktisk for deg selv, for til syvende og sist vil du bare én ting: ikke være Shithead.",
+  "swapH": "Før spillet: byttet",
+  "swapLead": "Kortbyttet i starten er en av de viktigste strategiske avgjørelsene. Alle de andre spillerne ser de åpne kortene dine, og de ligger fast. Velg derfor med omhu.",
+  "swapNav": "Bytte",
+  "upH": "Dette skal ligge øverst (åpent):",
+  "up": [
+    "<strong>10-eren – alltid.</strong> Har du en 10-er før start, legger du den som åpent kort. Spill den som det siste av de åpne kortene dine. Takket være burn er du på igjen med en gang og kan straks spille et skjult kort.",
+    "<strong>Flere 10-ere:</strong> Ikke nødvendigvis legg begge åpne. Spilt sammen er de riktignok ett eneste trekk i stedet for flere. Behold heller én på hånden som reserve.",
+    "<strong>Spesialkort:</strong> Ethvert kort med en egenskap er bra. Den usynlige 3-eren og 10-eren er sterkest sent i spillet. 2-eren er også bra, men etterpå kan neste spiller legge hva som helst.",
+    "<strong>Høye kort (K, D, Kn):</strong> De er lette å spille, fordi bare få kort slår dem.",
+    "<strong>Par:</strong> To like åpne kort spiller du samtidig. Ligger det en 10-er ved siden av, ta heller to lave like kort enn to forskjellige høye. Med 10-eren bak spiller den lave verdien ingen rolle."
+  ],
+  "notUp": "<strong>Dette skal ikke ligge øverst:</strong> lave kort som 4, 5 og 6. I sluttspillet får du nesten ikke lagt dem, og da må du spille dem uten håndkort.",
+  "exH": "Eksempel på bytte",
+  "exBefore": "Utdelt",
+  "exAfter": "Etter byttet",
+  "exHand": "Hånd",
+  "exUp": "Åpne",
+  "exAlt": "Eksempel på bytte. Utdelt: åpne 4, 8 og dame, på hånden 10, 5 og konge. Etter byttet: åpne 10, konge og dame, på hånden 4, 5 og 8.",
+  "exWhy": "<strong>Hvorfor?</strong> De lave kortene blir du kvitt tidlig, mens det fortsatt trekkes. Øverst ligger bare sterke kort, og til slutt sikrer 10-eren deg den direkte veien til de skjulte kortene.",
+  "exVariant": "<strong>Variant:</strong> åpne 10 · 6 · 6. Paret pluss 10-eren sparer trekk.",
+  "exVariantAlt": "Variant: åpne 10, 6 og 6",
+  "phases": [
+    {
+      "id": "fruehes-spiel",
+      "h": "Starten av spillet",
+      "items": [
+        "<strong>Det er greit å ta bunken tidlig.</strong> En liten bunke i starten gjør nesten ikke vondt og gir noen ganger gode kort. En stor bunke med lave kort på slutten er det egentlige problemet.",
+        "<strong>Dårlig starthånd:</strong> Prøv å trekke så raskt som mulig, eller ta bunken. Ligger det bare 3–4 kort i den, og de forbedrer hånden din, er det ofte bedre å ta den enn å kaste bort et spesialkort. Prøv å bryte flyten i spillet mens motspilleren trekker, ved å ta bunken.",
+        "<strong>Ikke spill høye kort samtidig</strong> så lenge det fortsatt trekkes. Sjansen for at det kommer bedre kort, er liten.",
+        "<strong>Spar på spesialkortene.</strong> 2, 3 og 10 er mye mer verdt sent i spillet, så ikke kast dem bort tidlig.",
+        "<strong>Følg med på bunken.</strong> Ligger det allerede to like kort øverst, kan du kanskje fullføre en Four of a Kind Burn."
+      ]
+    },
+    {
+      "id": "mittleres-spiel",
+      "h": "Midtspillet",
+      "items": [
+        "<strong>Bli kvitt lave kort.</strong> Spill ut 4, 5, 6 og 9 så raskt som mulig. Å beholde en 7-er på hånden kan være taktisk lurt. Har medspilleren din bare høye kort igjen, må vedkommende ta bunken.",
+        "<strong>Tenk på de åpne kortene dine.</strong> Har du et lavt (åpent) kort du ikke kan legge, spill en 2-er og håp at de andre også bare legger lave kort.",
+        "<strong>Tell med.</strong> Husk hvilke spesialkort som allerede er spilt. Er alle 10-erne borte, kan bunken bare brennes med en Four of a Kind Burn.",
+        "<strong>Svake åpne kort først.</strong> Når du har kontroll på bunken, blir du tidlig kvitt de dårligste åpne kortene dine."
+      ]
+    },
+    {
+      "id": "endspiel",
+      "h": "Sluttspillet",
+      "items": [
+        "<strong>Kombiner håndkort med åpne kort.</strong> På slutten kan du spille de siste håndkortene dine sammen med like åpne kort, for eksempel som avslutning på en Four of a Kind Burn.",
+        "<strong>Ta høye kort ut av spillet.</strong> Har du svært dårlige åpne kort, kan til og med en burn med fire 2-ere eller fire 3-ere på høye kort gi mening, så de høye kortene er ute. Ellers bør du helst la være.",
+        "<strong>Ta bunken frivillig.</strong> Før du spiller et godt kort som 10-eren og etterpå ikke blir kvitt de åpne eller skjulte kortene dine, ta heller en bunke med gode kort.",
+        "<strong>Følg med på motspillerne.</strong> Er det fortsatt flere spillere med, og en av dem bare har 1–2 kort igjen, er vedkommende uansett ute veldig fort. Spill likevel først og fremst for deg selv, selv om vedkommende går ut av det: heller én spiller mindre, så beholder du de høye kortene dine og blir sannsynligvis ikke Shithead. Konsentrer deg om de andre medspillerne.",
+        "<strong>Reset og å ta bunken åpner spillet.</strong> Etter en 2-er (og likeså etter en 4-er, det laveste vanlige kortet) kan neste spiller legge hvilket som helst kort, altså også hvilket som helst skjult kort. Det samme gjelder når du må ta bunken.",
+        "<strong>Skjulte kort er ren flaks.</strong> Her finnes ingen strategi, bare håp – selv om noen sier det er skill 😉"
+      ]
+    }
+  ],
+  "spH": "Bruk spesialkortene riktig",
+  "spLead": "Hver egenskap endrer spillet på sin egen måte. Den som mestrer timingen, skiller seg ut fra de andre og blir ikke Shithead.",
+  "spNav": "Spesialkort",
+  "sp": [
+    {
+      "rank": "2",
+      "h": "2 – Reset",
+      "p": "Kan alltid spilles, men er det laveste kortet, og etterpå kan neste spiller legge hva som helst. Spar den til øyeblikk der bunken er for høy."
+    },
+    {
+      "rank": "3",
+      "h": "3 – Usynlig",
+      "p": "Sterkt undervurdert. Med den kan du sende en bunke med høye kort videre. Det er en reell sjanse for at motspilleren har et høyere kort som dame eller konge, så spill heller andre kort først før du spiller 3-eren. Dessuten er den sikkerhetsnettet ditt mot en 7-er."
+    },
+    {
+      "rank": "7",
+      "h": "7 – Lavere",
+      "p": "Neste spiller må legge et kort med samme eller lavere verdi. 7-eren kan spilles utrolig taktisk. Den som mestrer den, avgjør ofte hvem som blir Shithead."
+    },
+    {
+      "rank": "8",
+      "h": "8 – Hopp over",
+      "p": "Blir sterkere jo færre spillere som er igjen. Hopp over spilleren som er like ved å gå ut, eller noen som spiller sterkt akkurat nå. Flere 8-ere hopper over flere spillere. Du kan også hoppe over slik at du er på igjen med en gang, og så legge et lavere kort som 9-eren, for eksempel. Det fungerer likevel bare hvis rekkefølgen passer."
+    },
+    {
+      "rank": "10",
+      "h": "10 – Burn",
+      "p": "Det sterkeste kortet. Det brenner bunken, og du er på igjen.",
+      "items": [
+        "Prøv heller å spille kortet som reserve til slutt, og ikke brenn en stor bunke tidlig. Da må medspilleren din ta en stor bunke.",
+        "Når du har brent bunken, legg ned det laveste kortet ditt.",
+        "Fordi du er på igjen etter burn, blir du senere veldig godt kvitt de (lave) åpne og skjulte kortene dine."
+      ]
+    },
+    {
+      "rank": "four",
+      "h": "Four of a Kind Burn",
+      "p": "Fire like kort på rad brenner bunken. Har du telt med eller vet at alle fire kortene er på hånden din, ikke spill alle, men prøv heller å brenne med det siste kortet – slik fullfører du Four of a Kind Burn med vilje."
+    }
+  ],
+  "mistakes": [
+    "<strong>Å ignorere motspillernes åpne kort.</strong> Har alle bare lave kort åpne, hold bunken høy og tving dem til å ta den. Spesielt med 7-eren kan du spille taktisk her. Ligger det for eksempel en konge åpen hos en motspiller, vet du at din Four of a Kind Burn med konger ikke går akkurat nå.",
+    "<strong>Å ikke telle med.</strong> Er alle fire 2-erne spilt, kan ingen resette lenger, og det endrer hele spillet. Husk også hvilke kort motspillerne tar opp fra bunken. Spesielt spesialkort!",
+    "<strong>Å legge lave kort åpne.</strong> 4-ere, 5-ere og 6-ere er vanskelige å spille i sluttspillet.",
+    "<strong>Å kaste bort spesialkort.</strong> En 2-er, 3-er eller 10-er er nødutgangen din. Ikke kast den bort hvis du også kan legge vanlig.",
+    "<strong>Å splitte par.</strong> Å spille like kort sammen sparer trekk, og med det fjerde like kortet brenner du bunken.",
+    "<strong>Å spille like kort feil.</strong> Har du to konger, motspilleren én og ingen andre noe høyere: Spiller du begge på én gang, legger vedkommende kongen sin, og du må ta bunken. Spiller du dem én og én (du K, vedkommende K, du K), må vedkommende ta den."
+  ],
+  "ctaPlayH": "Klar til å spille?",
+  "ctaPlayP": "Start et spill og ta disse strategiene i bruk.",
+  "ctaPlayBtn": "Spill mot bots",
+  "ctaRulesP": "Les reglene først."
+}

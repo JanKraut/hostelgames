@@ -1,0 +1,81 @@
+{
+  "h1": "Stratégie Kniffel",
+  "sub": "La chance décide de chaque lancer – mais pas de ce que tu en fais. Avec ces conseils, tu décrocheras le bonus plus souvent, choisiras de meilleures cases et gâcheras moins de points.",
+  "bonusNav": "Bonus",
+  "keepNav": "Garder",
+  "boxesNav": "Choisir",
+  "strikeNav": "Barrer",
+  "endNav": "Fin de partie",
+  "principle": "Tu as 13 tours pour 13 cases. Chaque lancer pose une seule question : <strong>où ce lancer rapporte-t-il le plus – maintenant et pour le reste de la partie ?</strong>",
+  "principleItems": [
+    "<strong>Le bonus décide de la plupart des parties.</strong> Tu gagnes 35 points pour une partie supérieure tout à fait normale – plus que pour un Full.",
+    "<strong>Reste flexible.</strong> Après le premier lancer, garde des dés utiles pour plusieurs cases : trois 6 aident pour les Six, le Brelan, le Carré et le Kniffel.",
+    "<strong>Chance est ton filet de sécurité.</strong> Si tu l’utilises trop tôt, tu devras barrer une bonne case plus tard."
+  ],
+  "bonusH": "Décrocher le bonus",
+  "bonusLead": "Pour atteindre 63 points en haut, il te faut trois dés de chaque valeur. Ne suis pas le total – compte seulement ton avance ou ton retard <strong>par rapport à l’objectif</strong>.",
+  "parH": "Exemple : calcul en plus/moins",
+  "parSum": "Partie supérieure",
+  "parP": "Quatre 5 et quatre 6 compensent largement les Quatre et les As un peu faibles : <strong>+6 signifie que le bonus est assuré.</strong> Avec seulement deux 6 (−6), il faut rattraper ces points ailleurs.",
+  "bonusItems": [
+    "<strong>Les grandes valeurs comptent le plus.</strong> Un 6 au-dessus de l’objectif vaut autant que six 1. Vise donc tôt les Cinq et les Six en haut.",
+    "<strong>Trois suffisent, quatre c’est mieux.</strong> Inscrire trois dés identiques en haut n’est jamais une erreur ; deux seulement pour les As ou les Deux.",
+    "<strong>Les As et les Deux sont ton coussin.</strong> En manquer ici te coûte au plus 3 ou 6 points par rapport à l’objectif."
+  ],
+  "keepH": "Quels dés garder ?",
+  "keepLead": "Après le premier lancer, tu décides ce que tu vises. Quelques règles simples, de haut en bas :",
+  "keepItems": [
+    "<strong>Trois ou quatre identiques :</strong> garde-les. Ils conviennent en haut, pour le Brelan ou le Carré et pour le Kniffel.",
+    "<strong>Quatre qui se suivent (2-3-4-5 ou 3-4-5-6) :</strong> garde-les et vise la Grande suite – la Petite est déjà assurée.",
+    "<strong>Deux paires :</strong> garde les deux si le Full est encore libre. Sinon, garde la paire la plus haute.",
+    "<strong>Une paire :</strong> garde-la si la case correspondante en haut est encore libre. Sacrifie plutôt une paire de 1 pour un 5 ou un 6.",
+    "<strong>Rien d’utile :</strong> garde les 5 et les 6 et relance – ça laisse les Six, le Brelan et Chance ouverts."
+  ],
+  "oddsH": "Tes chances avec deux lancers restants",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Full",
+    "Grande suite",
+    "Grande suite",
+    "Petite suite"
+  ],
+  "oddsNote": "Doré : garder, pointillé : relancer deux fois. Un Kniffel en partant de zéro n’arrive que dans à peine 5 % des tours complets – ne compte pas dessus, mais prends-le quand il tombe.",
+  "boxesH": "Choisir la bonne case",
+  "boxesLead": "À la fin d’un tour, un lancer convient souvent à plusieurs cases. Voici comment trancher :",
+  "boxes": [
+    "<strong>Prends les points fixes quand ils tombent.</strong> Le Full, les suites et le Kniffel rapportent toujours pareil – quelles que soient les valeurs.",
+    "<strong>Les gros lancers en Brelan, les petits en haut.</strong> Trois 6 rapportent beaucoup en Brelan ; trois 2 n’y valent presque rien, alors qu’en Deux ils sont pile dans l’objectif.",
+    "<strong>Un Carré avec des petites valeurs ?</strong> Quatre 2 vont dans les Deux (+2 sur l’objectif), pas dans le Carré.",
+    "<strong>Chance seulement à partir d’environ 22 points.</strong> En dessous, cette case est trop précieuse – garde-la pour un tour qui ne rentre nulle part ailleurs.",
+    "<strong>Un Kniffel de 1 dès le début ?</strong> Inscris-le quand même en Kniffel : 50 points battent n’importe quelle case du haut."
+  ],
+  "strikeH": "Quelle case barrer ?",
+  "strikeLead": "Si tu dois inscrire un 0, mets-le là où ça coûte le moins. De bons sacrifices, à peu près dans cet ordre :",
+  "strike": [
+    "<strong>As</strong> – 5 points au maximum, et tu ne perds que 3 points sur l’objectif du bonus.",
+    "<strong>Kniffel</strong> – quand il ne reste que quelques tours, la chance d’en faire un est mince.",
+    "<strong>Grande suite</strong> – si la Petite suite est déjà remplie et que les dés ne suivent pas.",
+    "<strong>Deux</strong> – tant que le bonus reste atteignable."
+  ],
+  "strikeNever": "<strong>Ne barre jamais tôt :</strong> les Cinq, les Six et Chance. Ce sont les cases qui rapportent le plus – et le bonus dépend des grandes valeurs.",
+  "endH": "La fin de partie",
+  "end": [
+    "<strong>Compte les cases libres.</strong> S’il te manque encore le Full et la Grande suite dans les derniers tours, vise d’abord la plus difficile.",
+    "<strong>Fais le calcul du bonus.</strong> S’il ne te manque que quelques points pour atteindre 63, vise exprès la dernière case du haut.",
+    "<strong>En retard ? Prends des risques.</strong> Un Kniffel ou une Grande suite peut renverser la partie – quelques petits points sûrs, non.",
+    "<strong>En tête ? Joue la sécurité.</strong> Prends les points fixes et garde Chance libre jusqu’au bout."
+  ],
+  "mistakes": [
+    "<strong>Utiliser Chance au premier tour</strong> – ton filet de sécurité disparaît tout de suite.",
+    "<strong>Inscrire deux 6 dans les Six</strong> – c’est déjà 6 points de retard sur l’objectif.",
+    "<strong>Prendre le Brelan avec de petites valeurs</strong> alors que la case du haut est encore libre.",
+    "<strong>S’acharner sur le Kniffel</strong> quand un Full ou une suite est presque là.",
+    "<strong>Ne pas faire le calcul</strong> – savoir si le bonus est encore possible décide de la case à barrer."
+  ],
+  "ctaSheetH": "Essaie en pratique",
+  "ctaSheetP": "La feuille de score en ligne t’indique combien il manque pour le bonus.",
+  "ctaSheetBtn": "Ouvrir la feuille de score",
+  "ctaRulesH": "Relire les règles",
+  "ctaRulesP": "Toutes les cases, les points et les variantes en détail."
+}

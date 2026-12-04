@@ -1,0 +1,16 @@
+{
+  "h": "Cabo auf einen Blick",
+  "ruleH": "Dein Zug",
+  "rule": "4 Karten verdeckt, die <strong>2 vorderen</strong> einmal ansehen. 1 Karte ziehen (verdeckt tauschen <strong>oder</strong> ablegen &amp; Fähigkeit) oder Ablagestapel nehmen (muss tauschen, keine Fähigkeit). Niedrigste Summe gewinnt.",
+  "pow7": "<strong>Anschauen:</strong> 1 eigene Karte ansehen",
+  "pow9": "<strong>Spionieren:</strong> 1 fremde Karte ansehen",
+  "powJ": "<strong>Tauschen:</strong> 2 beliebige Karten blind tauschen",
+  "powK": "<strong>Keine Fähigkeit:</strong> rot = 0, schwarz = 13",
+  "powNote": "Fähigkeiten gelten nur vom <strong>Nachziehstapel</strong> beim sofortigen Ablegen.",
+  "endH": "Multi-Tausch, Cabo & Punkte",
+  "multi": "<strong>Multi-Tausch:</strong> 2+ gleiche eigene Karten gegen 1 neue tauschen (weniger Karten!). Falsch = behalten + 1 Strafkarte.",
+  "cabo": "<strong>„Cabo“ sagen:</strong> statt zu ziehen; alle anderen haben noch 1 Zug (dürfen deine weiter tauschen). Niedrigste/Gleichstand = <strong>0</strong>, sonst Summe <strong>+ 10</strong>.",
+  "score": "<strong>Spielende:</strong> über 100 Punkte (wenigste gewinnen). Genau 100 fällt auf <strong>50</strong> (einmalig).",
+  "ctaStratP": "Merktricks, starke Fähigkeiten und richtiges Cabo-Timing.",
+  "ctaRulesP": "Alle Details, Wertungsbeispiel, Varianten und FAQ."
+}

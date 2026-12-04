@@ -1,0 +1,17 @@
+{
+  "h": "Snydeseddel",
+  "ruleH": "Sådan lægger du",
+  "rule": "Spil kort, hvis værdi er den samme som eller højere end bunkens. Kan du ikke det, så tag bunken.",
+  "sp2": "Nulstiller",
+  "sp3": "Usynlig",
+  "sp7": "Næste lægger lavere",
+  "sp8": "Næste står over",
+  "sp10": "Brænder bunken",
+  "sp4": "Fire ens i træk brænder bunken",
+  "rankH": "Rækkefølge",
+  "tagAny": "Kan altid lægges",
+  "tagOrder": "Efter værdi",
+  "default": "Default",
+  "sp4extra": "Du kan når som helst “smide” kort af samme værdi ind for at gøre den komplet – også selvom det egentlig ikke er din tur. Den, der gør burn komplet, må straks spille videre.",
+  "tryH": "Stadig usikker? Prøv det med det samme!"
+}

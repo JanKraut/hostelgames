@@ -1,0 +1,17 @@
+{
+  "h": "Får jag lägga det här?",
+  "lead": "Snabbtest. Ett kort ligger överst, du har ett på handen.",
+  "top": "ligger överst",
+  "mine": "ditt kort",
+  "q": "Får du lägga det?",
+  "next": "Nästa kort",
+  "always2": "En 2:a går alltid – den nollställer högen.",
+  "always3": "En 3:a går alltid – den är osynlig.",
+  "always10": "En 10:a går alltid – den bränner högen.",
+  "after2": "Efter en 2:a går allt.",
+  "after7ok": "Efter en 7:a måste det vara 7 eller lägre – det går.",
+  "after7no": "Efter en 7:a måste det vara 7 eller lägre.",
+  "same": "Samma valör går alltid.",
+  "higher": "{mine} är högre än {top}.",
+  "lower": "{mine} är lägre än {top} – du skulle behöva ta upp högen."
+}

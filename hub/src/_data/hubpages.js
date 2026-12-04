@@ -6,7 +6,8 @@
 // Games without a domain of their own sit in the same place (hostelgames.com/kniffel/). A clash is
 // unlikely, but the build stops if a folder is a game's path or a language code.
 //
-// New page: add its key here, create hub/src/<name>.njk (layout: layouts/hubpage.njk) and its texts.
+// New page: add its key here, create hub/src/<name>.njk (layout: layouts/hubpage.njk) and its texts
+// in their own file per language: i18n/en/<key>.json, i18n/de/<key>.json (file name = key).
 import games from "@hostelgames/core/games";
 import { LANGUAGE_CODES } from "@hostelgames/core/languages";
 import languages from "./languages.js";
