@@ -3,7 +3,7 @@
     Find, the game categories and More as accordion sections (<details name="hubacc">: one open
     at a time, class "nested" so core.js leaves them alone); at the bottom "Play online" and the
     light / dark switch. Same content as hubnav.njk (wide screens), stacked. -#}
-{%- from "hubmenu-macros.njk" import icon, gameHref, href, gameName, players, art, item, sheetList -%}
+{%- from "hubmenu-macros.njk" import icon, gameHref, href, gameName, players, art, item -%}
 {%- set t = lang.t -%}
 {%- set m = t.menu -%}
 {%- set whoUrl = lang.path + hubpages.subpaths("whoStarts")[lang.code] -%}
@@ -71,7 +71,7 @@
             {%- endfor %}
           </div>
           {%- if cat.sheets.length %}
-          <a class="hn-item" href="{{ hubpages.url('sheets', lang) }}#{{ cat.key }}"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ m.sheets if cat.sheets.length > 1 else m.sheet }}{% if cat.key != "dice" %}<small>{{ sheetList(cat.sheets, t, m) }}</small>{% endif %}</span><span class="hn-arr" aria-hidden="true">→</span></a>
+          <a class="hn-item" href="{{ hubpages.url('sheets', lang) }}#{{ cat.key }}"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ m.sheets if cat.sheets.length > 1 else m.sheet }}</span><span class="hn-arr" aria-hidden="true">→</span></a>
           {%- endif %}
           {%- if cat.key == "dice" %}{{ item("print", m.printSheets, "", m.printSheetsSub, true, m) }}{% endif %}
         </div>

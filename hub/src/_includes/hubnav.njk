@@ -5,7 +5,7 @@
     The panels are cards below the row (styles .hn-* in hub.css).
     What the game categories show: _data/menu.js. Texts: menu.json in the hub's i18n.
     Entries whose page doesn't exist yet have no link. -#}
-{%- from "hubmenu-macros.njk" import icon, gameHref, href, gameName, players, art, item, sheetList -%}
+{%- from "hubmenu-macros.njk" import icon, gameHref, href, gameName, players, art, item -%}
 {%- set t = lang.t -%}
 {%- set m = t.menu -%}
 {%- set subs = hubpages.subpaths("whoStarts") -%}
@@ -67,7 +67,7 @@
               {%- endfor %}
             </div>
             {%- if cat.sheets.length %}
-            <a class="hn-item hn-line" href="{{ hubpages.url('sheets', lang) }}#{{ cat.key }}"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ m.sheets if cat.sheets.length > 1 else m.sheet }}{% if cat.key != "dice" %}<small>{{ sheetList(cat.sheets, t, m) }}</small>{% endif %}</span><span class="hn-arr" aria-hidden="true">→</span></a>
+            <a class="hn-item hn-line" href="{{ hubpages.url('sheets', lang) }}#{{ cat.key }}"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ m.sheets if cat.sheets.length > 1 else m.sheet }}</span><span class="hn-arr" aria-hidden="true">→</span></a>
             {%- endif %}
             {%- if cat.key == "dice" %}{{ item("print", m.printSheets, "", m.printSheetsSub, true, m) }}{% endif %}
           </div>
