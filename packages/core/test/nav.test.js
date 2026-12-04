@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import games from "../lib/games.js";
-import { createNav, navTexts, POPULAR } from "../lib/nav.js";
+import { createNav, HUB_PAGES, hubSlug, navTexts, POPULAR } from "../lib/nav.js";
 import { LANGUAGES } from "../lib/languages.js";
 import { createSite } from "../lib/site.js";
 
@@ -49,10 +49,15 @@ test("own domain: links to other live games and to hostelgames.com, drafts left 
   ];
   const links = createNav(site, all).links("de");
   assert.equal(links.hub, "https://hostelgames.com/de/");
-  assert.equal(links.categories[1].href, "https://hostelgames.com/de/#dice");
-  // Overview pages come later: for now the hub.
-  assert.equal(links.play, "https://hostelgames.com/de/");
-  assert.equal(links.sheets, "https://hostelgames.com/de/");
+  // Overview pages of the hub, with their German folders
+  assert.equal(links.az, "https://hostelgames.com/de/alle-spiele/");
+  assert.equal(links.players, "https://hostelgames.com/de/spiele-nach-spieleranzahl/");
+  assert.equal(links.categories[1].href, "https://hostelgames.com/de/wuerfelspiele/");
+  assert.equal(links.noGear, "https://hostelgames.com/de/spiele-ohne-karten-und-wuerfel/");
+  assert.equal(links.play, "https://hostelgames.com/de/online-spielen/");
+  assert.equal(links.sheets, "https://hostelgames.com/de/online-spielbloecke/");
+  // No game finder page yet: the hub
+  assert.equal(links.find, "https://hostelgames.com/de/");
   // Cabo has no German page: its English one.
   assert.deepEqual(links.popular, [
     { name: "Shithead", href: "https://shitheadgame.de/de/", current: true },
@@ -74,7 +79,7 @@ test("preview: every game, on GitHub Pages", () => {
     { slug: "b", name: "B", path: "b", languages: ["en"], pages: ["rules", "play"] },
   ];
   const links = createNav(site, all).links("en");
-  assert.equal(links.play, "https://jankraut.github.io/hostelgames/");
+  assert.equal(links.play, `https://jankraut.github.io/hostelgames/${hubSlug("online", "en")}`);
   assert.deepEqual(links.random, ["https://jankraut.github.io/hostelgames/a/", "https://jankraut.github.io/hostelgames/b/"]);
 });
 
@@ -103,4 +108,14 @@ test("similar games in factsheet: links visible games (incl. localized h1), leav
     { name: "Big Two", href: null },
     { name: "Asshole", href: "https://jankraut.github.io/hostelgames/assholegame/" },
   ]);
+});
+
+test("menu links: every hub page exists in every hub language, other languages get English", () => {
+  const site = withEnv({ SITE_ORIGIN: "https://hostelgames.com", SITE_PATH_PREFIX: "/kniffel/" }, () => createSite(KNIFFEL));
+  const hubLanguages = JSON.parse(readFileSync(new URL("../../../hub/hub.json", import.meta.url), "utf8")).languages;
+  for (const code of hubLanguages) {
+    for (const key of [...Object.values(HUB_PAGES), "cards", "dice", "drinking"]) assert.match(hubSlug(key, code), /^[a-z0-9-]+\/$/, `${key} ${code}`);
+  }
+  const fr = createNav(site, []).links("fr");
+  assert.equal(fr.az, `https://hostelgames.com/${hubSlug("az", "en")}`);
 });
