@@ -1,0 +1,24 @@
+{
+  "h1": "__NAME__",
+  "sub": "TODO: two sentences – what kind of game it is and what makes it fun.",
+  "goal": "<strong>The goal:</strong> TODO.",
+  "seo": {
+    "rulesT": "__NAME__ Rules – How to Play",
+    "rulesD": "TODO: how to play __NAME__ – setup, a turn, scoring, variants and FAQ.",
+    "strategyT": "__NAME__ Strategy – Tips to Win",
+    "strategyD": "TODO: __NAME__ strategy guide.",
+    "quickT": "__NAME__ Quick Start – Cheat Sheet",
+    "quickD": "TODO: __NAME__ at a glance on one screen."
+  },
+  "info": {
+    "players1": "TODO",
+    "mode1": "TODO",
+    "players2": "TODO",
+    "mode2": "TODO",
+    "timeN": "20",
+    "similar": "TODO",
+    "gearN": "TODO",
+    "gearAlt": "TODO",
+    "intro": "TODO: two or three sentences introducing __NAME__."
+  }
+}

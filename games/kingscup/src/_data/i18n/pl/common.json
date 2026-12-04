@@ -1,0 +1,26 @@
+{
+  "h1": "King’s Cup",
+  "sub": "Znana także jako <strong>Ring of Fire</strong> lub <strong>Circle of Death</strong>: talia kart ułożona w krąg, kubek na środku i zasada dla każdej karty. Raz przeczytać, ciągnąć i gotowe.",
+  "seo": {
+    "rulesT": "Zasady King’s Cup – gra imprezowa Ring of Fire",
+    "rulesD": "King’s Cup (Ring of Fire, Circle of Death) wyjaśniony: przygotowanie, znaczenie każdej karty od asa do króla, czterej królowie, warianty i odpowiedzialna gra.",
+    "strategyT": "Strategia King’s Cup – porady na krąg, karty i Królów",
+    "strategyD": "Porady do King’s Cup: jak ciągnąć karty, nie przerywając kręgu, jak ogarnąć Wodospad, Rym, Zasadę i Mistrza pytań, jak grać Królami i trzymać własne tempo.",
+    "quickT": "King’s Cup w skrócie – wszystkie karty na jednym ekranie",
+    "quickD": "King’s Cup w pigułce: twój ruch, co oznacza każda karta od Asa do Króla, czterej Królowie i odpowiedzialna gra."
+  },
+  "goal": "<strong>Cel gry:</strong> Ciągnijcie karty po kolei, wykonujcie przypisane im zasady – i miej nadzieję, że to nie ty wyciągniesz czwartego króla.",
+  "info": {
+    "chill": "Na luzie",
+    "party": "Impreza",
+    "players1": "3–5",
+    "mode1": "mała ekipa",
+    "players2": "6–12",
+    "mode2": "duży krąg",
+    "timeN": "45",
+    "similar": "Autobus, Kings, Nigdy przenigdy",
+    "gearN": "52 karty, duży kubek i napoje",
+    "gearAlt": "Talia kart i duży kubek",
+    "intro": "King’s Cup to klasyk w hostelowych pokojach wspólnych i na bifor: bez strategii, bez tabeli punktów, tylko talia kart i zasada do każdej karty. Każdy zna trochę inną wersję – ustalcie więc zasady przed pierwszą kartą."
+  }
+}

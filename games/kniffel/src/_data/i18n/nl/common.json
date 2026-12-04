@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Vijf dobbelstenen, drie worpen per beurt, dertien vakjes op het scoreblok: de dobbelklassieker voor 1 tot 6 spelers. Eén keer lezen, gooien, klaar.",
+  "seo": {
+    "rulesT": "Kniffel regels – zo speel je het dobbelspel",
+    "rulesD": "Kniffel uitgelegd: gooien en stenen laten liggen, alle 13 vakjes van het scoreblok, de bonus van 35 punten, doorstrepen, puntentelling en varianten.",
+    "sheetT": "Kniffel scoreblok online – gratis, voor maximaal 8 spelers",
+    "sheetD": "Het Kniffel-scoreblok in je browser: tik om punten in te vullen, totalen en de bonus van 35 punten worden automatisch opgeteld. Zonder account, opgeslagen op je apparaat.",
+    "strategyT": "Kniffel strategie – tips voor een hogere score",
+    "strategyD": "Kniffel-strategie: zo haal je de bonus, welke dobbelstenen je laat liggen, welk vakje je kiest en wat je doorstreept – met kansen.",
+    "quickT": "Kniffel korte regels – spiekbriefje voor je mobiel",
+    "quickD": "Kniffel in één oogopslag: spelverloop, alle 13 vakjes met punten, de bonus vanaf 63 en doorstrepen – past op één telefoonscherm."
+  },
+  "goal": "<strong>Het doel:</strong> Vul alle 13 vakjes van je scoreblok met zo goed mogelijke worpen en eindig het spel met de meeste punten.",
+  "info": {
+    "players1": "1",
+    "mode1": "op record",
+    "players2": "2–6",
+    "mode2": "tegen elkaar",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 dobbelstenen, blok & pen",
+    "gearAlt": "Vijf dobbelstenen, een scoreblok en een pen",
+    "intro": "Kniffel leg je in vijf minuten uit en is leuk voor iedereen, van kinderen tot opa en oma. Geluk bepaalt elke worp, maar als je slim stenen laat liggen en je vakjes handig kiest, win je vaker. Vijf dobbelstenen en een blaadje zijn genoeg."
+  }
+}

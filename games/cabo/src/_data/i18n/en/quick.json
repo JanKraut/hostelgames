@@ -1,0 +1,16 @@
+{
+  "h": "Cabo at a glance",
+  "ruleH": "Your turn",
+  "rule": "4 cards face down, peek at the <strong>2 nearest</strong> once. Draw 1 (swap face-down <strong>or</strong> discard &amp; use power) or take the top discard (must swap, no power). Lowest total wins.",
+  "pow7": "<strong>Peek:</strong> look at 1 own card",
+  "pow9": "<strong>Spy:</strong> look at 1 opponent’s card",
+  "powJ": "<strong>Swap:</strong> switch any 2 cards unseen",
+  "powK": "<strong>No power:</strong> red = 0, black = 13",
+  "powNote": "Powers only count when drawn from the <strong>draw pile</strong> and discarded right away.",
+  "endH": "Multi-swap, Cabo & scoring",
+  "multi": "<strong>Multi-swap:</strong> trade 2+ matching own cards for 1 new card (fewer cards!). Wrong = keep all + 1 penalty card.",
+  "cabo": "<strong>Call “Cabo”:</strong> instead of drawing; everyone else gets 1 last turn (may still swap yours). Lowest/tie = <strong>0</strong>, beaten = sum <strong>+ 10</strong>.",
+  "score": "<strong>Game over:</strong> past 100 points (lowest overall wins). Exact 100 drops to <strong>50</strong> (once).",
+  "ctaStratP": "Memory tricks, smart powers and timing your Cabo call.",
+  "ctaRulesP": "All details, scoring example, variants and FAQ."
+}

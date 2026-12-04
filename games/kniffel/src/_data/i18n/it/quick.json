@@ -1,0 +1,11 @@
+{
+  "h": "Kniffel a colpo d’occhio",
+  "ruleH": "Come funziona",
+  "rule": "Fino a <strong>3 lanci</strong> per turno, tieni i dadi che vuoi. Poi compila <strong>una casella</strong>. <strong>13 turni</strong>, vince chi ha più punti.",
+  "upper": "Contano solo i dadi uguali. Da <strong>63</strong> sopra prendi il bonus <strong>+35</strong>.",
+  "sigma": "Σ = somma di tutti e cinque i dadi",
+  "strike": "Se non va bene nulla, segna 0 in una casella libera.",
+  "ctaSheetH": "Senza foglio?",
+  "ctaSheetP": "Il segnapunti online calcola tutto al posto tuo.",
+  "ctaStratP": "Prendi il bonus, tieni i dadi giusti, barra con astuzia."
+}

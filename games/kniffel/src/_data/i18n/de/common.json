@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Fünf Würfel, drei Würfe pro Zug, dreizehn Felder auf dem Block: der Würfelklassiker für 1 bis 6 Leute. Einmal lesen, würfeln, fertig.",
+  "seo": {
+    "rulesT": "Kniffel Regeln – So geht das Würfelspiel",
+    "rulesD": "Kniffel erklärt: Würfeln und Würfel liegen lassen, alle 13 Felder des Spielblocks, der Bonus von 35 Punkten, Streichen, Wertung und Varianten.",
+    "sheetT": "Kniffel-Block online – kostenlos, für bis zu 8 Spieler",
+    "sheetD": "Der Kniffel-Block im Browser: Punkte antippen, Summen und 35er-Bonus werden automatisch gerechnet. Ohne Anmeldung, gespeichert auf deinem Gerät.",
+    "strategyT": "Kniffel Strategie – Tipps für mehr Punkte",
+    "strategyD": "Kniffel-Strategie: so holst du den Bonus, welche Würfel du liegen lässt, welches Feld du wählst und streichst – mit Wahrscheinlichkeiten.",
+    "quickT": "Kniffel Kurzregeln – Spickzettel fürs Handy",
+    "quickD": "Kniffel auf einen Blick: Ablauf, alle 13 Felder mit Punkten, Bonus ab 63 und Streichen – passt auf einen Handybildschirm."
+  },
+  "goal": "<strong>Das Ziel:</strong> Alle 13 Felder deines Spielblocks mit möglichst guten Würfen füllen und am Ende die meisten Punkte haben.",
+  "info": {
+    "players1": "1",
+    "mode1": "auf Rekord",
+    "players2": "2–6",
+    "mode2": "gegeneinander",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 Würfel, Block & Stift",
+    "gearAlt": "Fünf Würfel, ein Spielblock und ein Stift",
+    "intro": "Kniffel ist in fünf Minuten erklärt und macht von Kindern bis Großeltern allen Spaß. Das Glück entscheidet jeden Wurf, aber wer klug liegen lässt und gut einträgt, gewinnt öfter. Mehr als fünf Würfel und einen Zettel braucht ihr nicht."
+  }
+}

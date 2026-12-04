@@ -1,0 +1,81 @@
+{
+  "h1": "Kniffel strategie",
+  "sub": "Geluk bepaalt elke worp – maar niet wat je ermee doet. Met deze tips haal je vaker de bonus, kies je slimmere vakjes en verspil je minder punten.",
+  "bonusNav": "Bonus",
+  "keepNav": "Laten liggen",
+  "boxesNav": "Vakjes kiezen",
+  "strikeNav": "Doorstrepen",
+  "endNav": "Eindspel",
+  "principle": "Je hebt 13 beurten voor 13 vakjes. Elke worp stelt één vraag: <strong>Waar is deze worp het meest waard – nu én voor de rest van het spel?</strong>",
+  "principleItems": [
+    "<strong>De bonus beslist de meeste potjes.</strong> Je krijgt 35 punten voor een heel gewone bovenste helft – meer dan voor een Full house.",
+    "<strong>Blijf flexibel.</strong> Laat na de eerste worp dobbelstenen liggen die bij meerdere vakjes passen: drie 6en helpen voor Zessen, Drie en Vier gelijke én Kniffel.",
+    "<strong>Kans is je vangnet.</strong> Gebruik je die te vroeg, dan moet je later een goed vakje doorstrepen."
+  ],
+  "bonusH": "De bonus halen",
+  "bonusLead": "Voor 63 punten in de bovenste helft heb je van elk getal drie dobbelstenen nodig. Hou niet het totaal bij, maar hoeveel je <strong>boven of onder schema</strong> ligt.",
+  "parH": "Voorbeeld: plus-min-telling",
+  "parSum": "Bovenste helft",
+  "parP": "Vier 5en en vier 6en maken de zwakke Vieren en Enen ruimschoots goed: <strong>+6 betekent dat de bonus binnen is.</strong> Met maar twee 6en (−6) moet je die punten ergens anders terugwinnen.",
+  "bonusItems": [
+    "<strong>Hoge getallen tellen het zwaarst.</strong> Eén 6 boven schema is net zoveel waard als zes 1en. Ga dus vroeg voor Vijven en Zessen bovenin.",
+    "<strong>Drie is genoeg, vier is beter.</strong> Drie van een getal bovenin invullen is nooit fout; twee alleen bij Enen of Tweeën.",
+    "<strong>Enen en Tweeën zijn je buffer.</strong> Daar tekortkomen kost je hooguit 3 of 6 punten op schema."
+  ],
+  "keepH": "Welke dobbelstenen laat je liggen?",
+  "keepLead": "Na de eerste worp kies je waar je voor gaat. Vuistregels, van boven naar beneden:",
+  "keepItems": [
+    "<strong>Drie of vier gelijke:</strong> laten liggen. Ze passen bovenin, bij Drie of Vier gelijke en bij Kniffel.",
+    "<strong>Vier op een rij (2-3-4-5 of 3-4-5-6):</strong> laten liggen en voor de Grote straat gaan – de Kleine heb je al binnen.",
+    "<strong>Twee paren:</strong> laat ze allebei liggen als Full house nog open is. Anders hou je het hoogste paar.",
+    "<strong>Eén paar:</strong> laten liggen als het bijbehorende bovenste vakje nog vrij is. Een paar 1en geef je liever op voor een 5 of 6.",
+    "<strong>Niets bruikbaars:</strong> hou 5en en 6en vast en gooi opnieuw – zo blijven Zessen, Drie gelijke en Kans open."
+  ],
+  "oddsH": "Jouw kansen met nog twee worpen",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Full house",
+    "Grote straat",
+    "Grote straat",
+    "Kleine straat"
+  ],
+  "oddsNote": "Goud: laten liggen, gestippeld: nog twee keer gooien. Een Kniffel vanuit het niets lukt in een hele beurt maar in krap 5 % van de gevallen – reken er niet op, maar pak hem als hij valt.",
+  "boxesH": "Het juiste vakje kiezen",
+  "boxesLead": "Aan het eind van een beurt past een worp vaak in meerdere vakjes. Zo beslis je:",
+  "boxes": [
+    "<strong>Pak vaste punten als ze vallen.</strong> Full house, straten en Kniffel leveren altijd hetzelfde op – ongeacht de getallen.",
+    "<strong>Hoge worpen bij Drie gelijke, lage bovenin.</strong> Drie 6en zijn veel waard bij Drie gelijke; drie 2en leveren daar nauwelijks iets op, maar bij Tweeën lig je precies op schema.",
+    "<strong>Vier gelijke met lage getallen?</strong> Vier 2en horen bij Tweeën (+2 op schema), niet bij Vier gelijke.",
+    "<strong>Kans pas vanaf ongeveer 22 punten.</strong> Daaronder is hij te waardevol – bewaar hem voor een beurt die nergens anders past.",
+    "<strong>Een vroege Kniffel van 1en?</strong> Vul hem toch als Kniffel in: 50 punten verslaan elk bovenste vakje."
+  ],
+  "strikeH": "Welk vakje streep je door?",
+  "strikeLead": "Moet je een 0 invullen, zet hem dan waar hij het minst pijn doet. Goede offers, ongeveer in deze volgorde:",
+  "strike": [
+    "<strong>Enen</strong> – hooguit 5 punten, en je verliest maar 3 punten op schema voor de bonus.",
+    "<strong>Kniffel</strong> – als er nog maar weinig rondes over zijn, is de kans klein dat hij nog valt.",
+    "<strong>Grote straat</strong> – als de Kleine straat al gevuld is en de stenen niet meewerken.",
+    "<strong>Tweeën</strong> – zolang de bonus nog binnen bereik blijft."
+  ],
+  "strikeNever": "<strong>Streep nooit vroeg door:</strong> Vijven, Zessen en Kans. Ze leveren de meeste punten op – en de bonus hangt af van de hoge getallen.",
+  "endH": "Het eindspel",
+  "end": [
+    "<strong>Tel de open vakjes.</strong> Heb je in de laatste rondes nog Full house én Grote straat nodig, ga dan eerst voor de moeilijkste.",
+    "<strong>Reken de bonus uit.</strong> Kom je nog maar een paar punten tekort voor 63, speel dan gericht op het laatste bovenste vakje.",
+    "<strong>Sta je achter? Neem risico.</strong> Een Kniffel of Grote straat kan het spel nog omdraaien – kleine veilige punten niet.",
+    "<strong>Sta je voor? Speel op zeker.</strong> Pak vaste punten en hou Kans tot het eind open."
+  ],
+  "mistakes": [
+    "<strong>Kans in de eerste beurt gebruiken</strong> – dan is je vangnet meteen weg.",
+    "<strong>Twee 6en bij Zessen invullen</strong> – dat is meteen 6 punten onder schema.",
+    "<strong>Drie gelijke met lage getallen nemen</strong> terwijl het bovenste vakje nog vrij is.",
+    "<strong>Koppig op Kniffel blijven spelen</strong> terwijl een Full house of straat er al bijna ligt.",
+    "<strong>Niet meerekenen</strong> – of de bonus nog haalbaar is, bepaalt wat je doorstreept."
+  ],
+  "ctaSheetH": "Probeer het uit",
+  "ctaSheetP": "Het online scoreblok laat zien hoeveel je nog nodig hebt voor de bonus.",
+  "ctaSheetBtn": "Scoreblok openen",
+  "ctaRulesH": "Lees de regels",
+  "ctaRulesP": "Alle vakjes, punten en varianten op een rij."
+}

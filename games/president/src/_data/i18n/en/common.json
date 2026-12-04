@@ -1,0 +1,24 @@
+{
+  "h1": "President",
+  "sub": "The hostel classic: get rid of your cards fast, climb to the top – and make the Scum hand over their best cards.",
+  "seo": {
+    "rulesT": "President card game rules – how to play",
+    "rulesD": "How to play President (Scum): dealing, singles and pairs, the ranks from President to Scum, the card swap and popular house rules.",
+    "strategyT": "President strategy guide – tips to reach the top",
+    "strategyD": "The President card game strategy guide: swap smart, control the lead, play pairs and 2s at the right moment and climb out of Scum.",
+    "quickT": "President quick start – cheat sheet and card order",
+    "quickD": "President at a glance: beating cards, full card order from 3 to 2, ranks and the card swap between President and Scum on one screen."
+  },
+  "info": {
+    "players1": "3–4",
+    "mode1": "quick round",
+    "players2": "5–7",
+    "mode2": "best round",
+    "timeN": "20",
+    "similar": "Asshole, Shithead, Big Two",
+    "gearN": "52 cards (no jokers)",
+    "gearAlt": "A standard deck of 52 playing cards",
+    "intro": "President is the international climbing card game played in hostels and living rooms worldwide: shed your cards first to claim the top seat, while the Scum hands over their strongest cards next round. Simple rules, big comebacks."
+  },
+  "goal": "<strong>Goal:</strong> be the first to play all your cards. Whoever goes out first is President in the next round – whoever is left holding cards becomes the Scum."
+}

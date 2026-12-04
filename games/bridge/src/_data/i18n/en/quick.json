@@ -1,0 +1,49 @@
+{
+  "h": "Bridge at a glance",
+  "ruleH": "How a deal works",
+  "rule": "<strong>4 players</strong> (N–S vs E–W), <strong>13 cards</strong> each. <strong>1) Bid</strong> level 1–7 (= 6 + tricks) and trump/NT; 3 passes set the contract. <strong>2) Play</strong>: left of Declarer leads, Dummy lays hand face up, Declarer plays both. <strong>3) Score</strong> tricks below, bonuses above the line.",
+  "suitsH": "Suit order, trick points & Game",
+  "suitsNote": "Lowest → highest in bidding · right column: cheapest 1-deal Game (100+ pts).",
+  "hcpH": "High Card Points (40 total)",
+  "hcpTargets": [
+    {
+      "pts": "12+",
+      "label": "Open (your hand)"
+    },
+    {
+      "pts": "25+",
+      "label": "Game (pair · 3NT / 4♥ / 4♠)"
+    },
+    {
+      "pts": "33+",
+      "label": "Small Slam (12 tricks)"
+    },
+    {
+      "pts": "37+",
+      "label": "Grand Slam (13 tricks)"
+    }
+  ],
+  "scoreH": "Bonuses & penalties (Rubber)",
+  "scoreRows": [
+    {
+      "label": "<strong>Game</strong> (below the line)",
+      "val": "100+"
+    },
+    {
+      "label": "<strong>Rubber</strong> (2 games · 2–0 / 2–1)",
+      "val": "+700 / +500"
+    },
+    {
+      "label": "<strong>Small / Grand Slam</strong> (non-vul)",
+      "val": "+500 / +1000"
+    },
+    {
+      "label": "<strong>Undertricks</strong> (to defenders · non-vul / vul)",
+      "val": "50 / 100"
+    }
+  ],
+  "rankH": "Card order & tricks",
+  "rankNote": "Must <strong>follow suit</strong> if able. Can't follow? Ruff with trump or discard freely – no obligation to trump or beat.",
+  "ctaRulesP": "Example auction, example trick, vulnerability and variants.",
+  "ctaStratP": "Natural bidding, the finesse, declarer plans and defense."
+}

@@ -1,0 +1,11 @@
+{
+  "h": "Kniffel på ét blik",
+  "ruleH": "Sådan fungerer det",
+  "rule": "Op til <strong>3 kast</strong> per tur, gem de terninger du vil. Udfyld derefter <strong>ét felt</strong>. <strong>13 runder</strong>, flest point vinder.",
+  "upper": "Kun terninger med det tal tæller. <strong>63</strong> eller mere øverst giver <strong>+35</strong> i bonus.",
+  "sigma": "Σ = summen af alle fem terninger",
+  "strike": "Passer intet, skriver du 0 i et frit felt.",
+  "ctaSheetH": "Ingen blok ved hånden?",
+  "ctaSheetP": "Online-pointblokken lægger det hele sammen for dig.",
+  "ctaStratP": "Hent bonussen, gem de rigtige terninger, streg klogt."
+}

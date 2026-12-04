@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup på et blunk",
+  "ruleH": "Din tur",
+  "rule": "Trekk <strong>ett kort</strong> fra ringen rundt begeret, vis det og følg regelen. <strong>Ringen brutt</strong> = en slurk. Det spilles med klokka.",
+  "cardsH": "Kortene",
+  "c_a": "alle drikker; stopp først etter personen til høyre for deg",
+  "c_2": "pek ut en som tar en slurk",
+  "c_3": "du tar en slurk",
+  "c_4": "sistemann til å ta i gulvet drikker",
+  "c_5": "alle gutter drikker",
+  "c_6": "alle jenter drikker",
+  "c_7": "sistemann til å peke opp drikker",
+  "c_8": "drikker hver gang du drikker",
+  "c_9": "den første som går tom, drikker",
+  "c_10": "den første som går tom, drikker",
+  "c_j": "ny regel til spillet er slutt",
+  "c_q": "svarer du på et spørsmål = en slurk",
+  "c_k": "hell litt av drinken din i begeret",
+  "kings1": "<strong>1. til 3. konge:</strong> hell litt i begeret",
+  "kings4": "<strong>4. konge:</strong> drikk begeret – så mange slurker som trengs. Spillet er slutt.",
+  "safe": [
+    "<strong>Slurker, aldri shots</strong> – og ingen må drikke alkohol.",
+    "<strong>Vann på bordet</strong>, pauser er lov, kjør aldri bil etterpå.",
+    "<strong>Fått nok?</strong> Da er du ute – ingen diskusjon."
+  ],
+  "ctaStratP": "Trygge trekk, vriene kort, kongene og ditt eget tempo.",
+  "ctaRulesP": "Hvert kort i detalj, varianter og FAQ."
+}

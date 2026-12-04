@@ -1,0 +1,12 @@
+{
+  "h": "Arschloch auf einen Blick",
+  "ruleH": "Ablauf",
+  "rule": "1–4 gleiche Karten ausspielen. Der Nächste überbietet mit <strong>gleich vielen</strong> und <strong>höheren Karten</strong> – oder passt jederzeit. Wer zuletzt legt, gewinnt den Stich und spielt neu aus.",
+  "rankNote": "Farben zählen nicht (mit 52 Karten: 2 bis Ass). Runde 1 beginnt mit <strong>7♣</strong> (bzw. 2♣), danach spielt das Arschloch aus.",
+  "swapH": "Ränge & Kartentausch",
+  "swap1": "<strong>König ↔ Arschloch:</strong> Arschloch teilt aus, gibt <strong>2 höchste</strong>, bekommt 2 beliebige zurück – und spielt zuerst aus.",
+  "swap2": "<strong>Vize-König ↔ Vize-Arschloch:</strong> Vize-Arschloch gibt <strong>1 höchste</strong>; Vize-König gibt 1 beliebige zurück.",
+  "swap3": "<strong>Bürger:</strong> alle dazwischen – kein Tausch.",
+  "ctaStratP": "Klug drücken, Asse mitzählen und das Endspiel gewinnen.",
+  "ctaRulesP": "Alle Details, Beispiel-Stich, Varianten und FAQ."
+}

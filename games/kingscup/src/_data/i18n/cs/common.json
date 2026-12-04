@@ -1,0 +1,26 @@
+{
+  "h1": "King’s Cup",
+  "sub": "Známý také jako <strong>Ring of Fire</strong> nebo <strong>Circle of Death</strong>: balíček karet do kruhu, kelímek doprostřed a pravidlo ke každé kartě. Jednou přečíst, táhnout a hotovo.",
+  "seo": {
+    "rulesT": "King’s Cup pravidla – pitná hra Ring of Fire",
+    "rulesD": "King’s Cup (Ring of Fire, Circle of Death) jednoduše: příprava, co znamená každá karta od esa po krále, čtyři králové, varianty a zodpovědné hraní.",
+    "strategyT": "Strategie King’s Cup – tipy na kruh, karty a krále",
+    "strategyD": "Tipy na King’s Cup: jak tahat bez protržení kruhu, jak zvládnout Vodopád, Rým, Pravidlo a Mistra otázek, jak hrát krále a držet si vlastní tempo.",
+    "quickT": "King’s Cup ve zkratce – všechny karty na jedné obrazovce",
+    "quickD": "King’s Cup v kostce: tvůj tah, co znamená každá karta od esa po krále, čtyři králové a zodpovědná hra."
+  },
+  "goal": "<strong>Cíl hry:</strong> Střídavě táhněte karty, plňte pravidlo každé z nich – a doufej, že zrovna ty nevytáhneš čtvrtého krále.",
+  "info": {
+    "chill": "Pohoda",
+    "party": "Párty",
+    "players1": "3–5",
+    "mode1": "malá parta",
+    "players2": "6–12",
+    "mode2": "velký kruh",
+    "timeN": "45",
+    "similar": "Autobus, Kings, Nikdy jsem",
+    "gearN": "52 karet, velký kelímek a pití",
+    "gearAlt": "Balíček karet a velký kelímek",
+    "intro": "King’s Cup je klasika do hostelových společenských místností a na rozjezd večera: žádná taktika, žádný zapisovací blok, jen balíček karet a pravidlo ke každé z nich. Každý zná trochu jinou verzi – tak si pravidla vyjasněte před první kartou."
+  }
+}

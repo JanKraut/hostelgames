@@ -1,0 +1,11 @@
+{
+  "h": "Kniffel i en överblick",
+  "ruleH": "Så går det till",
+  "rule": "Upp till <strong>3 kast</strong> per tur, behåll vilka tärningar du vill. Fyll sedan i <strong>en ruta</strong>. <strong>13 rundor</strong>, flest poäng vinner.",
+  "upper": "Bara tärningar med rätt siffra räknas. <strong>63</strong> eller mer upptill ger <strong>+35</strong> i bonus.",
+  "sigma": "Σ = summan av alla fem tärningar",
+  "strike": "Passar inget skriver du 0 i en valfri ledig ruta.",
+  "ctaSheetH": "Inget block till hands?",
+  "ctaSheetP": "Poängblocket online räknar ihop allt åt dig.",
+  "ctaStratP": "Ta bonusen, behåll rätt tärningar, stryk smart."
+}

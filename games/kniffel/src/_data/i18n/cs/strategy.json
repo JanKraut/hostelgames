@@ -1,0 +1,81 @@
+{
+  "h1": "Kniffel strategie",
+  "sub": "Štěstí rozhoduje o každém hodu – ale ne o tom, co z něj uděláš. S těmito tipy získáš bonus častěji, vybereš lepší pole a přijdeš o míň bodů.",
+  "bonusNav": "Bonus",
+  "keepNav": "Odkládání",
+  "boxesNav": "Výběr polí",
+  "strikeNav": "Škrtání",
+  "endNav": "Závěr hry",
+  "principle": "Máš 13 tahů na 13 polí. Každý hod klade jednu otázku: <strong>Kde má tenhle hod největší cenu – teď i pro zbytek hry?</strong>",
+  "principleItems": [
+    "<strong>Bonus rozhoduje většinu partií.</strong> Za úplně normální horní část dostaneš 35 bodů – víc než za Full house.",
+    "<strong>Zůstaň flexibilní.</strong> Po prvním hodu odkládej kostky, které se hodí do víc polí: tři šestky pomůžou Šestkám, Trojici, Čtveřici i Kniffelu.",
+    "<strong>Šance je tvoje záchranná síť.</strong> Když ji vyčerpáš brzy, budeš muset později škrtnout dobré pole."
+  ],
+  "bonusH": "Jak získat bonus",
+  "bonusLead": "Na 63 bodů v horní části potřebuješ tři kostky od každého čísla. Nesleduj celkový součet – jen to, o kolik jsi <strong>nad nebo pod plánem</strong>.",
+  "parH": "Příklad: plus–mínus počítání",
+  "parSum": "Horní část",
+  "parP": "Čtyři pětky a čtyři šestky bohatě vyrovnají slabé Čtyřky a Jedničky: <strong>+6 znamená, že bonus je v kapse.</strong> Jen dvě šestky (−6) už musíš pracně dohánět jinde.",
+  "bonusItems": [
+    "<strong>Vysoká čísla počítají nejvíc.</strong> Jedna šestka nad plán má stejnou cenu jako šest jedniček. Proto jdi po Pětkách a Šestkách v horní části brzy.",
+    "<strong>Tři stačí, čtyři jsou lepší.</strong> Zapsat tři stejná čísla do horní části není nikdy chyba; dvě jen u Jedniček nebo Dvojek.",
+    "<strong>Jedničky a Dvojky jsou tvůj polštář.</strong> Ztráta v nich tě proti plánu stojí nejvýš 3, respektive 6 bodů."
+  ],
+  "keepH": "Které kostky odložit?",
+  "keepLead": "Po prvním hodu se rozhoduješ, na co hraješ. Základní pravidla odshora dolů:",
+  "keepItems": [
+    "<strong>Tři nebo čtyři stejné:</strong> nech je ležet. Hodí se do horní části, Trojice či Čtveřice i na Kniffel.",
+    "<strong>Čtyři po sobě (2-3-4-5 nebo 3-4-5-6):</strong> nech je ležet a jdi na Velkou postupku – Malou už máš jistou.",
+    "<strong>Dva páry:</strong> nech oba, pokud máš ještě volný Full house. Jinak nech vyšší pár.",
+    "<strong>Jeden pár:</strong> nech ho, pokud je odpovídající horní pole ještě volné. Pár jedniček ale radši vyměň za pětku nebo šestku.",
+    "<strong>Nic použitelného:</strong> nech pětky a šestky a hoď znovu – udržíš tak otevřené Šestky, Trojici i Šanci."
+  ],
+  "oddsH": "Tvoje šance se dvěma zbývajícími hody",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Full house",
+    "Velká postupka",
+    "Velká postupka",
+    "Malá postupka"
+  ],
+  "oddsNote": "Zlaté: nechat ležet, čárkované: hodit ještě dvakrát. Kniffel z ničeho padne za celý tah sotva v 5 % případů – nepočítej s ním, ale když přijde, ber ho.",
+  "boxesH": "Výběr správného pole",
+  "boxesLead": "Na konci tahu se hod často vejde do víc polí. Takhle se rozhoduj:",
+  "boxes": [
+    "<strong>Pevné body ber, když přijdou.</strong> Full house, postupky a Kniffel dávají vždycky stejně – bez ohledu na čísla.",
+    "<strong>Vysoké hody do Trojice, nízké nahoru.</strong> Tři šestky mají v Trojici velkou cenu; tři dvojky tam nedají skoro nic, ale v Dvojkách přesně splní plán.",
+    "<strong>Čtveřice z nízkých čísel?</strong> Čtyři dvojky patří do Dvojek (+2 nad plán), ne do Čtveřice.",
+    "<strong>Šance až tak od 22 bodů.</strong> Pod tím je moc cenná – schovej si ji na tah, který jinam nesedí.",
+    "<strong>Brzký Kniffel z jedniček?</strong> Stejně ho zapiš jako Kniffel: 50 bodů přebije každé horní pole."
+  ],
+  "strikeH": "Které pole škrtnout?",
+  "strikeLead": "Když musíš zapsat 0, dej ji tam, kde tě to stojí nejmíň. Dobré oběti zhruba v tomto pořadí:",
+  "strike": [
+    "<strong>Jedničky</strong> – nejvýš 5 bodů a na bonus přijdeš jen o 3 body proti plánu.",
+    "<strong>Kniffel</strong> – když zbývá jen pár kol, šance na jeho hození je malá.",
+    "<strong>Velká postupka</strong> – když už máš Malou postupku vyplněnou a kostky nesedí.",
+    "<strong>Dvojky</strong> – dokud je bonus pořád na dosah."
+  ],
+  "strikeNever": "<strong>Nikdy neškrtej brzy:</strong> Pětky, Šestky a Šanci. Přinášejí nejvíc bodů – a bonus stojí na vysokých číslech.",
+  "endH": "Závěr hry",
+  "end": [
+    "<strong>Počítej volná pole.</strong> Pokud v posledních kolech potřebuješ ještě Full house i Velkou postupku, zkus nejdřív tu těžší.",
+    "<strong>Spočítej si bonus.</strong> Chybí-li ti k 63 jen pár bodů, hraj cíleně na poslední horní pole.",
+    "<strong>Prohráváš? Riskuj.</strong> Kniffel nebo Velká postupka dokážou hru otočit – malé jisté body ne.",
+    "<strong>Vedeš? Hraj na jistotu.</strong> Ber pevné body a nech si Šanci otevřenou až do konce."
+  ],
+  "mistakes": [
+    "<strong>Vyčerpat Šanci hned v prvním tahu</strong> – pak už nemáš záchrannou síť.",
+    "<strong>Zapsat dvě šestky do Šestek</strong> – to je hned 6 bodů pod plánem.",
+    "<strong>Brát Trojici s nízkými čísly</strong>, když je horní pole ještě volné.",
+    "<strong>Tvrdohlavě honit Kniffel</strong>, když už máš skoro hotový Full house nebo postupku.",
+    "<strong>Nepočítat</strong> – to, jestli je bonus ještě možný, rozhoduje, co škrtneš."
+  ],
+  "ctaSheetH": "Vyzkoušej si to",
+  "ctaSheetP": "Online blok ti ukáže, kolik ti ještě chybí do bonusu.",
+  "ctaSheetBtn": "Otevřít online blok",
+  "ctaRulesH": "Přečti si pravidla",
+  "ctaRulesP": "Všechna pole, body i varianty přehledně a podrobně."
+}

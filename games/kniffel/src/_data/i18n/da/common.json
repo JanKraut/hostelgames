@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Fem terninger, tre kast per tur, tretten felter på pointblokken: terningeklassikeren for 1 til 6 spillere. Læs én gang, slå, færdig.",
+  "seo": {
+    "rulesT": "Kniffel regler – sådan spiller du terningespillet",
+    "rulesD": "Kniffel forklaret: at slå og gemme terninger, alle 13 felter på pointblokken, bonussen på 35 point, at strege et felt, optælling og varianter.",
+    "sheetT": "Kniffel pointblok online – gratis, til op til 8 spillere",
+    "sheetD": "Kniffel-pointblokken i din browser: tryk for at indtaste point, summer og 35-pointsbonus regnes automatisk ud. Ingen tilmelding, gemt på din enhed.",
+    "strategyT": "Kniffel strategi – tips til flere point",
+    "strategyD": "Kniffel-strategi: sådan får du bonussen, hvilke terninger du bør gemme, hvilket felt du vælger og streger – med sandsynligheder.",
+    "quickT": "Kniffel hurtigregler – snydeark til mobilen",
+    "quickD": "Kniffel på ét blik: sådan forløber en tur, alle 13 felter med point, bonussen fra 63 og at strege et felt – passer på én mobilskærm."
+  },
+  "goal": "<strong>Målet:</strong> Udfyld alle 13 felter på din pointblok med bedst mulige kast, og slut spillet med flest point.",
+  "info": {
+    "players1": "1",
+    "mode1": "på rekord",
+    "players2": "2–6",
+    "mode2": "mod hinanden",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 terninger, blok & pen",
+    "gearAlt": "Fem terninger, en pointblok og en kuglepen",
+    "intro": "Kniffel tager fem minutter at forklare og er sjovt for alle fra børn til bedsteforældre. Held afgør hvert kast, men hvis du gemmer de rigtige terninger og vælger dine felter klogt, vinder du oftere. Alt du behøver er fem terninger og et stykke papir."
+  }
+}

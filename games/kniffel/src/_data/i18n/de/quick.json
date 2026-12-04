@@ -1,0 +1,12 @@
+{
+  "h": "Kniffel auf einen Blick",
+  "ruleH": "Ablauf",
+  "rule": "Bis zu <strong>3 Würfe</strong> pro Zug, Würfel beliebig liegen lassen. Dann <strong>ein Feld</strong> eintragen. <strong>13 Runden</strong>, die meisten Punkte gewinnen.",
+  "upper": "Nur die passenden Augen zählen. Ab <strong>63</strong> oben gibt es <strong>+35</strong> Bonus.",
+  "sigma": "Σ = Summe aller fünf Würfel",
+  "strike": "Passt nichts, trägst du in ein freies Feld eine 0 ein.",
+  "ctaSheetH": "Kein Block zur Hand?",
+  "ctaSheetP": "Der Online-Block rechnet alles für dich zusammen.",
+  "ctaStratP": "Bonus holen, richtig liegen lassen, klug streichen.",
+  "tryH": "Noch unsicher? Probiere es direkt aus!"
+}

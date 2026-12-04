@@ -1,0 +1,17 @@
+{
+  "h": "Kan jeg legge dette?",
+  "lead": "Kjapp test. Ett kort ligger øverst, og du har ett på hånden.",
+  "top": "ligger øverst",
+  "mine": "kortet ditt",
+  "q": "Kan du legge det?",
+  "next": "Neste kort",
+  "always2": "En 2-er går alltid – den nullstiller bunken.",
+  "always3": "En 3-er går alltid – den er usynlig.",
+  "always10": "En 10-er går alltid – den brenner bunken.",
+  "after2": "Etter en 2-er går alt.",
+  "after7ok": "Etter en 7-er må det være 7 eller lavere – passer.",
+  "after7no": "Etter en 7-er må det være 7 eller lavere.",
+  "same": "Samme verdi går alltid.",
+  "higher": "{mine} er høyere enn {top}.",
+  "lower": "{mine} er lavere enn {top} – du måtte ha tatt bunken."
+}

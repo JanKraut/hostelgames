@@ -1,0 +1,81 @@
+{
+  "h1": "Kniffel strategi",
+  "sub": "Flaks avgjør hvert kast – men ikke hva du gjør ut av det. Med disse tipsene sikrer du bonusen oftere, velger bedre felt og kaster bort færre poeng.",
+  "bonusNav": "Bonus",
+  "keepNav": "Beholde",
+  "boxesNav": "Velg felt",
+  "strikeNav": "Stryke",
+  "endNav": "Sluttspill",
+  "principle": "Du har 13 turer til 13 felt. Hvert kast stiller ett spørsmål: <strong>Hvor er dette kastet verdt mest – nå og for resten av spillet?</strong>",
+  "principleItems": [
+    "<strong>Bonusen avgjør de fleste partier.</strong> Du får 35 poeng for en helt vanlig øvre del – mer enn for et Hus.",
+    "<strong>Hold deg fleksibel.</strong> Etter første kast bør du beholde terninger som passer til flere felt: tre 6-ere hjelper til Seksere, Tre og Fire like samt Kniffel.",
+    "<strong>Sjanse er sikkerhetsnettet ditt.</strong> Bruker du den opp tidlig, må du stryke et godt felt senere."
+  ],
+  "bonusH": "Slik får du bonusen",
+  "bonusLead": "For 63 poeng i øvre del trenger du tre terninger av hvert tall. Ikke tell totalen – hold bare styr på hvor langt du ligger <strong>over eller under målet</strong>.",
+  "parH": "Eksempel: pluss-minus-regnskap",
+  "parSum": "Øvre del",
+  "parP": "Fire 5-ere og fire 6-ere veier mer enn opp for svake Firere og Enere: <strong>+6 betyr at bonusen er i boks.</strong> Med bare to 6-ere (−6) må du hente inn de poengene et annet sted.",
+  "bonusItems": [
+    "<strong>Høye tall teller mest.</strong> Én 6-er over målet er verdt like mye som seks 1-ere. Gå derfor tidlig etter Femmere og Seksere i øvre del.",
+    "<strong>Tre er nok, fire er bedre.</strong> Å føre tre av et tall i øvre del er aldri feil; bare to bør helst kun skje på Enere eller Toere.",
+    "<strong>Enere og Toere er bufferen din.</strong> Å ligge under der koster maks 3 eller 6 poeng mot målet."
+  ],
+  "keepH": "Hvilke terninger bør du beholde?",
+  "keepLead": "Etter første kast bestemmer du hva du går for. Tommelfingerregler fra topp til bunn:",
+  "keepItems": [
+    "<strong>Tre eller fire like:</strong> behold dem. De passer i øvre del, i Tre eller Fire like og til Kniffel.",
+    "<strong>Fire på rad (2-3-4-5 eller 3-4-5-6):</strong> behold dem og gå for Stor straight – du har allerede Liten straight.",
+    "<strong>To par:</strong> behold begge hvis Hus fortsatt er ledig. Ellers behold det høyeste paret.",
+    "<strong>Ett par:</strong> behold det hvis det tilsvarende øvre feltet fortsatt er ledig. Gi heller opp et par 1-ere for en 5-er eller 6-er.",
+    "<strong>Ingenting nyttig:</strong> behold 5-ere og 6-ere og kast igjen – det holder Seksere, Tre like og Sjanse åpne."
+  ],
+  "oddsH": "Sjansene dine med to kast igjen",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Hus",
+    "Stor straight",
+    "Stor straight",
+    "Liten straight"
+  ],
+  "oddsNote": "Gull: behold, stiplet: kast to ganger til. En Kniffel fra bunnen av skjer i knappe 5 % av alle turer – ikke regn med den, men ta den når den kommer.",
+  "boxesH": "Velg riktig felt",
+  "boxesLead": "På slutten av en tur passer et kast ofte i flere felt. Slik velger du:",
+  "boxes": [
+    "<strong>Ta faste poeng når de kommer.</strong> Hus, straighter og Kniffel gir alltid det samme – uansett tallene.",
+    "<strong>Høye kast i Tre like, lave øverst.</strong> Tre 6-ere gir mye i Tre like; tre 2-ere gir nesten ingenting der, men under Toere treffer de akkurat målet.",
+    "<strong>Fire like med lave tall?</strong> Fire 2-ere hører hjemme under Toere (+2 over målet), ikke i Fire like.",
+    "<strong>Sjanse først fra rundt 22 poeng.</strong> Under det er den for verdifull – spar den til en tur som ikke passer noe annet sted.",
+    "<strong>En tidlig Kniffel med 1-ere?</strong> Før den som Kniffel uansett: 50 poeng slår hvert eneste felt øverst."
+  ],
+  "strikeH": "Hvilket felt bør du stryke?",
+  "strikeLead": "Må du føre opp 0, sett den der det koster minst. Gode ofre, omtrent i denne rekkefølgen:",
+  "strike": [
+    "<strong>Enere</strong> – maks 5 poeng, og du havner bare 3 under bonusmålet.",
+    "<strong>Kniffel</strong> – når det bare er få runder igjen, er sjansen for å kaste én liten.",
+    "<strong>Stor straight</strong> – hvis Liten straight allerede er fylt ut og terningene ikke passer.",
+    "<strong>Toere</strong> – så lenge bonusen fortsatt er innen rekkevidde."
+  ],
+  "strikeNever": "<strong>Aldri stryk tidlig:</strong> Femmere, Seksere og Sjanse. De gir flest poeng – og bonusen avhenger av de høye tallene.",
+  "endH": "Sluttspillet",
+  "end": [
+    "<strong>Tell de ledige feltene.</strong> Trenger du fortsatt både Hus og Stor straight i de siste rundene, gå for det vanskeligste først.",
+    "<strong>Regn på bonusen.</strong> Mangler du bare få poeng opp til 63, gå målrettet etter det siste øvre feltet.",
+    "<strong>Ligger du bak? Ta sjanser.</strong> En Kniffel eller Stor straight kan snu spillet – små, trygge poeng kan ikke det.",
+    "<strong>Ligger du foran? Spill trygt.</strong> Ta faste poeng og hold Sjanse åpen helt til slutt."
+  ],
+  "mistakes": [
+    "<strong>Å bruke Sjanse på første tur</strong> – da er sikkerhetsnettet borte.",
+    "<strong>Å føre to 6-ere under Seksere</strong> – det er allerede 6 poeng under målet.",
+    "<strong>Å ta Tre like med lave tall</strong> mens øvre felt fortsatt er ledig.",
+    "<strong>Å jakte Kniffel sta og blindt</strong> når et Hus eller en straight nesten er der.",
+    "<strong>Å ikke regne etter</strong> – om bonusen fortsatt er mulig, avgjør hva du stryker."
+  ],
+  "ctaSheetH": "Prøv det ut",
+  "ctaSheetP": "Poengblokken på nett viser hvor langt du er fra bonusen.",
+  "ctaSheetBtn": "Åpne poengblokken",
+  "ctaRulesH": "Les reglene",
+  "ctaRulesP": "Alle felt, poeng og varianter i detalj."
+}

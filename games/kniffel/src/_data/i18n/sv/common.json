@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Fem tärningar, tre kast per tur, tretton rutor i poängblocket: tärningsklassikern för 1 till 6 spelare. Läs en gång, kasta, klart.",
+  "seo": {
+    "rulesT": "Kniffel regler – så spelar du tärningsspelet",
+    "rulesD": "Kniffel förklarat: att kasta och behålla tärningar, alla 13 rutor i poängblocket, bonusen på 35 poäng, att stryka en ruta, poängräkning och varianter.",
+    "sheetT": "Kniffel poängblock online – gratis, för upp till 8 spelare",
+    "sheetD": "Kniffel-poängblocket i webbläsaren: tryck för att fylla i poäng, summor och 35-poängsbonus räknas ut automatiskt. Ingen registrering, sparas på din enhet.",
+    "strategyT": "Kniffel strategi – tips för högre poäng",
+    "strategyD": "Kniffel-strategi: så tar du bonusen, vilka tärningar du ska behålla, vilken ruta du väljer och stryker – med sannolikheter.",
+    "quickT": "Kniffel snabbregler – fusklapp för mobilen",
+    "quickD": "Kniffel i en överblick: hur en tur går till, alla 13 rutor med poäng, bonusen från 63 och att stryka en ruta – får plats på en mobilskärm."
+  },
+  "goal": "<strong>Målet:</strong> Fyll i alla 13 rutor i ditt poängblock med bästa möjliga kast och avsluta spelet med flest poäng.",
+  "info": {
+    "players1": "1",
+    "mode1": "på rekord",
+    "players2": "2–6",
+    "mode2": "mot varandra",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 tärningar, block & penna",
+    "gearAlt": "Fem tärningar, ett poängblock och en penna",
+    "intro": "Kniffel tar fem minuter att förklara och är kul för alla från barn till mor- och farföräldrar. Turen avgör varje kast, men behåller du rätt tärningar och väljer rutorna klokt vinner du oftare. Allt som behövs är fem tärningar och ett papper."
+  }
+}

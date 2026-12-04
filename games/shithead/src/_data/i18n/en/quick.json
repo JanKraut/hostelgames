@@ -1,0 +1,17 @@
+{
+  "h": "Cheat sheet",
+  "ruleH": "How to play a card",
+  "rule": "Play cards whose value is equal to or higher than the pile. If you can’t, pick up the pile.",
+  "sp2": "Resets",
+  "sp3": "Invisible",
+  "sp7": "Next player goes lower",
+  "sp8": "Next player misses a turn",
+  "sp10": "Burns the pile",
+  "sp4": "Four of the same in a row burn the pile",
+  "rankH": "Order",
+  "tagAny": "Play anytime",
+  "tagOrder": "Play by rank",
+  "default": "Default",
+  "sp4extra": "You can “throw in” cards of the same rank at any time to complete it – even when it isn’t actually your turn. Whoever completes the burn gets to play on right away.",
+  "tryH": "Still unsure? Try it right now!"
+}

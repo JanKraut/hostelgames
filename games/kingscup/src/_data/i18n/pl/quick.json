@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup w pigułce",
+  "ruleH": "Twój ruch",
+  "rule": "Wyciągnij <strong>jedną kartę</strong> z kręgu wokół kubka, pokaż ją i wykonaj jej zasadę. <strong>Przerwany krąg</strong> = łyk. Gra toczy się zgodnie z ruchem wskazówek zegara.",
+  "cardsH": "Karty",
+  "c_a": "wszyscy piją; przestajesz dopiero po osobie po twojej prawej",
+  "c_2": "wskaż kogoś, kto pije łyk",
+  "c_3": "ty pijesz łyk",
+  "c_4": "kto ostatni dotknie podłogi, pije",
+  "c_5": "wszyscy chłopacy piją",
+  "c_6": "wszystkie dziewczyny piją",
+  "c_7": "kto ostatni wskaże w górę, pije",
+  "c_8": "pije zawsze, gdy ty pijesz",
+  "c_9": "kto pierwszy się zatnie, pije",
+  "c_10": "kto pierwszy się zatnie, pije",
+  "c_j": "nowa zasada do końca gry",
+  "c_q": "odpowiedź na pytanie = łyk",
+  "c_k": "wlej trochę swojego napoju do kubka",
+  "kings1": "<strong>1. do 3. Króla:</strong> wlać trochę do kubka",
+  "kings4": "<strong>4. Król:</strong> wypić kubek – tyle łyków, ile trzeba. Koniec gry.",
+  "safe": [
+    "<strong>Łyki, nigdy shoty</strong> – i nikt nie musi pić alkoholu.",
+    "<strong>Woda na stole</strong>, przerwy są ok, po grze nigdy za kierownicę.",
+    "<strong>Masz dość?</strong> To odpadasz – bez dyskusji."
+  ],
+  "ctaStratP": "Bezpieczne ciągnięcie, trudne karty, Królowie i własne tempo.",
+  "ctaRulesP": "Każda karta szczegółowo, warianty i FAQ."
+}

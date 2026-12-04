@@ -1,0 +1,12 @@
+{
+  "h": "Kniffel en un coup d’œil",
+  "ruleH": "Déroulement",
+  "rule": "Jusqu’à <strong>3 lancers</strong> par tour, garde les dés que tu veux. Puis remplis <strong>une case</strong>. <strong>13 tours</strong>, le plus haut score gagne.",
+  "upper": "Seuls les dés correspondants comptent. Dès <strong>63</strong> en haut, tu gagnes <strong>+35</strong> de bonus.",
+  "sigma": "Σ = somme des cinq dés",
+  "strike": "Si rien ne convient, inscris 0 dans une case libre.",
+  "ctaSheetH": "Pas de feuille ?",
+  "ctaSheetP": "La feuille de score en ligne calcule tout pour toi.",
+  "ctaStratP": "Décrocher le bonus, garder les bons dés, barrer malin.",
+  "ctaStratBtn": "Vers la stratégie"
+}

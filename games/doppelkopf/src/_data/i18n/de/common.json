@@ -1,0 +1,24 @@
+{
+  "h1": "Doppelkopf",
+  "sub": "Das beliebteste Stichspiel Deutschlands: vier Leute, 48 Karten, jede Karte doppelt – und Partner, die geheim bleiben, bis die Kreuz-Damen fallen. Re gegen Kontra.",
+  "goal": "<strong>Das Ziel:</strong> Mit deinem geheimen Partner Stiche mit mindestens <strong>121 der 240 Augen</strong> holen – oder die andere Seite daran hindern.",
+  "seo": {
+    "rulesT": "Doppelkopf Regeln – das Kartenspiel einfach erklärt",
+    "rulesD": "So geht Doppelkopf: die 48 Karten, die 26 Trümpfe, Augen zählen, Re und Kontra, Hochzeit, Ansagen, Abrechnung mit Fuchs, Karlchen und Doppelkopf, Solos, Varianten und FAQ.",
+    "strategyT": "Doppelkopf-Strategie – Tipps für Re, Kontra und Solo",
+    "strategyD": "Doppelkopf besser spielen: Blatt einschätzen, wann du Re oder Kontra sagst, den Partner finden, schmieren, den Fuchs retten, Solos spielen und typische Fehler.",
+    "quickT": "Doppelkopf Quickstart – Spickzettel mit Trümpfen und Augen",
+    "quickD": "Doppelkopf auf einen Blick: die Trümpfe von der Dulle bis zur Karo-9, Augen der Karten, Ansagen und bis wann, Abrechnung und Sonderpunkte auf einem Bildschirm."
+  },
+  "info": {
+    "players1": "4",
+    "mode1": "der klassische Tisch",
+    "players2": "5",
+    "mode2": "Geber setzt aus",
+    "timeN": "90",
+    "similar": "Schafkopf, Skat, Sheepshead",
+    "gearN": "48 Karten, Zettel & Stift",
+    "gearAlt": "Ein Doppelkopfblatt mit 48 Karten",
+    "intro": "Ob WG-Küche oder Dorfkneipe: Doppelkopf ist das Kartenspiel, das in Deutschland am meisten gespielt wird. Am Anfang wirkt es wild – jede Karte doppelt, Damen und Buben als Trumpf, Partner, die man nicht kennt –, aber nach drei Spielen sitzt es. Hier stehen die Grundregeln nach dem Deutschen Doppelkopf-Verband."
+  }
+}

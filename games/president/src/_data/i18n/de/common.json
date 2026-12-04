@@ -1,0 +1,24 @@
+{
+  "h1": "President",
+  "sub": "Der Hostel-Klassiker: Werde deine Karten schnell los, steig ganz nach oben – und lass den Bettler seine besten Karten abgeben.",
+  "seo": {
+    "rulesT": "President – Kartenspiel-Regeln und Anleitung",
+    "rulesD": "So spielt man President (Scum): Austeilen, Einzelkarten und Paare, die Ränge vom Präsidenten bis zum Bettler, der Kartentausch und beliebte Hausregeln.",
+    "strategyT": "President Strategie: Tipps, um Präsident zu werden",
+    "strategyD": "Der President-Strategie-Guide: richtig tauschen, das Ausspiel kontrollieren, Paare und 2er klug einsetzen und aus dem Bettler-Rang aufsteigen.",
+    "quickT": "President Quickstart – Spickzettel und Kartenfolge",
+    "quickD": "President auf einen Blick: Überbieten, Kartenfolge von 3 bis 2, Ränge und Kartentausch zwischen Präsident und Bettler auf einem Bildschirm."
+  },
+  "info": {
+    "players1": "3–4",
+    "mode1": "schnelle Runde",
+    "players2": "5–7",
+    "mode2": "beste Runde",
+    "timeN": "20",
+    "similar": "Arschloch, Shithead, Big Two",
+    "gearN": "52 Karten (ohne Joker)",
+    "gearAlt": "Ein normales Kartenspiel mit 52 Karten",
+    "intro": "President ist das internationale Stich- und Ablegespiel aus Hostels und WGs weltweit: Wer zuerst alle Karten ablegt, wird Präsident – der Bettler gibt in der nächsten Runde seine stärksten Karten ab. Einfache Regeln, große Comebacks."
+  },
+  "goal": "<strong>Ziel:</strong> Spiel als Erster alle deine Karten aus. Wer zuerst fertig ist, wird in der nächsten Runde Präsident – wer zuletzt noch Karten hat, wird Bettler."
+}

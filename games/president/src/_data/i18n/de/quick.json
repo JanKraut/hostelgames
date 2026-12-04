@@ -1,0 +1,12 @@
+{
+  "h": "President auf einen Blick",
+  "ruleH": "Ablauf",
+  "rule": "1–4 gleiche Karten ausspielen. Der Nächste überbietet mit <strong>gleich vielen</strong> und <strong>höheren Karten</strong> – oder passt jederzeit. Wer zuletzt legt, gewinnt den Stich und spielt neu aus.",
+  "rankNote": "Farben zählen nicht. Erste Runde beginnt mit <strong>3♣</strong>, ab Runde zwei startet der Präsident.",
+  "swapH": "Ränge & Kartentausch",
+  "swap1": "<strong>Präsident ↔ Bettler:</strong> Bettler teilt aus und gibt <strong>2 höchste</strong>; Präsident gibt 2 beliebige zurück.",
+  "swap2": "<strong>Vizepräsident ↔ Vize-Bettler:</strong> Vize-Bettler gibt <strong>1 höchste</strong>; Vizepräsident gibt 1 beliebige zurück.",
+  "swap3": "<strong>Bürger:</strong> alle dazwischen – kein Tausch.",
+  "ctaStratP": "Klug tauschen, Karten mitzählen und im Endspiel gewinnen.",
+  "ctaRulesP": "Beispiele, Hausregeln und häufige Fragen im Detail."
+}

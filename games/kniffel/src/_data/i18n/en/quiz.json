@@ -1,0 +1,23 @@
+{
+  "h": "Does this roll count?",
+  "lead": "Quick test. Five dice and one box from the lower section.",
+  "roll": "Five rolled dice",
+  "box": "Box",
+  "q": "Does this roll count for this box?",
+  "next": "Next roll",
+  "threeOk": "At least three dice show the same number – score the sum of all five.",
+  "threeMore": "Four or five of a kind also counts – Three of a kind only requires at least three.",
+  "threeNo": "A Three of a kind needs at least three dice with the same number.",
+  "fourOk": "At least four dice show the same number – score the sum of all five.",
+  "fourNo": "A Four of a kind needs at least four dice with the same number.",
+  "fullOk": "Three of one number and two of another – always 25 points.",
+  "fullKniffel": "Five of a kind is a Kniffel, not a Full house in the basic rules – it needs two different numbers.",
+  "fullNo": "A Full house needs three of one number and two of another.",
+  "smallOk": "Four consecutive numbers are in the roll – 30 points.",
+  "smallLarge": "Five in a row also contains four in a row – so it counts as a Small straight (30 points).",
+  "smallNo": "A Small straight needs four consecutive numbers without a gap.",
+  "largeOk": "All five numbers are in a row – 40 points.",
+  "largeNo": "A Large straight needs five consecutive numbers: 1–5 or 2–6.",
+  "kniffelOk": "All five dice show the same number – Kniffel, 50 points!",
+  "kniffelNo": "A Kniffel needs all five dice showing the same number."
+}

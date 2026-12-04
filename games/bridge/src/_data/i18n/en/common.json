@@ -1,0 +1,24 @@
+{
+  "h1": "Bridge",
+  "sub": "The queen of card games: four players in two partnerships, 52 cards and 13 tricks. First you bid how many tricks you can win – then one partner lays their hand face up on the table.",
+  "goal": "<strong>The goal:</strong> bid a contract with your partner and win at least as many tricks as you promised – or stop the other pair from making theirs.",
+  "seo": {
+    "rulesT": "Bridge rules – how to play Contract and Rubber Bridge",
+    "rulesD": "How to play Bridge: partnerships and dealing, bidding and the suit order, Declarer and Dummy, playing tricks, Rubber Bridge scoring, variants and FAQ.",
+    "strategyT": "Bridge strategy – hand evaluation, bidding, declarer play and defense",
+    "strategyD": "Bridge strategy guide: counting High Card Points, finding an 8-card fit, opening bids, making a declarer plan, the finesse and basic defense.",
+    "quickT": "Bridge quick rules – cheat sheet for the table",
+    "quickD": "Bridge at a glance: auction and play flow, suit order and trick points, High Card Points, Rubber scoring and card order – fits on one phone screen."
+  },
+  "info": {
+    "players1": "4",
+    "mode1": "two pairs",
+    "players2": "5–6",
+    "mode2": "rotate in",
+    "timeN": "45",
+    "similar": "Whist, Spades, Skat",
+    "gearN": "52 cards, paper & pen",
+    "gearAlt": "A deck of 52 playing cards, paper and pen",
+    "intro": "Bridge has been played around the world for a century – from kitchen tables to Olympic mind-sport halls. Every deal has two halves: a short auction where pairs bid for the right to name trumps, and 13 tricks where one partner becomes the Dummy and lays all their cards face up."
+  }
+}

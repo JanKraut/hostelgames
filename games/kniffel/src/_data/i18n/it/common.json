@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Cinque dadi, tre lanci a turno, tredici caselle sul foglio segnapunti: il grande classico dei dadi per 1–6 giocatori. Leggi una volta, tira i dadi, fatto.",
+  "seo": {
+    "rulesT": "Regole di Kniffel – come giocare al gioco di dadi",
+    "rulesD": "Kniffel spiegato semplice: lanciare e tenere i dadi, tutte le 13 caselle del segnapunti, il bonus da 35 punti, barrare una casella, punteggi e varianti.",
+    "sheetT": "Segnapunti Kniffel online – gratis, fino a 8 giocatori",
+    "sheetD": "Il segnapunti di Kniffel nel browser: tocca per inserire i punti, somme e bonus da 35 punti si calcolano in automatico. Senza registrazione, salvato sul tuo dispositivo.",
+    "strategyT": "Strategia Kniffel – consigli per fare più punti",
+    "strategyD": "Strategia per Kniffel: come ottenere il bonus, quali dadi tenere, quale casella scegliere e quale barrare – con le probabilità.",
+    "quickT": "Regole rapide di Kniffel – bigino per cellulare",
+    "quickD": "Kniffel a colpo d’occhio: come funziona un turno, tutte le 13 caselle con i punti, il bonus da 63 e come barrare – sta su uno schermo di cellulare."
+  },
+  "goal": "<strong>L’obiettivo:</strong> riempire tutte le 13 caselle del tuo segnapunti con i lanci migliori possibili e chiudere la partita con più punti di tutti.",
+  "info": {
+    "players1": "1",
+    "mode1": "record",
+    "players2": "2–6",
+    "mode2": "in sfida",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 dadi, foglio e penna",
+    "gearAlt": "Cinque dadi, un segnapunti e una penna",
+    "intro": "Kniffel si spiega in cinque minuti e diverte tutti, dai bambini ai nonni. La fortuna decide ogni lancio, ma se tieni i dadi giusti e scegli bene le caselle, vinci più spesso. Bastano cinque dadi e un foglio di carta."
+  }
+}

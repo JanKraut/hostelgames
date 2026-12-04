@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup num piscar de olhos",
+  "ruleH": "Sua vez",
+  "rule": "Puxe <strong>Uma carta</strong> do círculo em volta do copo, mostre e siga a regra dela. <strong>Círculo quebrado</strong> = um gole. O jogo segue no sentido horário.",
+  "cardsH": "As cartas",
+  "c_a": "Todo mundo bebe; você só para depois da pessoa à sua direita",
+  "c_2": "Escolha alguém para tomar um gole",
+  "c_3": "Você toma um gole",
+  "c_4": "O último a tocar o chão bebe",
+  "c_5": "Todos os homens bebem",
+  "c_6": "Todas as mulheres bebem",
+  "c_7": "O último a apontar para cima bebe",
+  "c_8": "Bebe sempre que você bebe",
+  "c_9": "O primeiro a errar bebe",
+  "c_10": "O primeiro a errar bebe",
+  "c_j": "Nova regra até o fim",
+  "c_q": "Responder uma pergunta = um gole",
+  "c_k": "Coloque um pouco da sua bebida no copo",
+  "kings1": "<strong>1º ao 3º rei:</strong> colocar um pouco no copo",
+  "kings4": "<strong>4º rei:</strong> beber o copo – em quantos goles precisar. Fim de jogo.",
+  "safe": [
+    "<strong>Goles, nunca shots</strong> – e ninguém é obrigado a beber álcool.",
+    "<strong>Água na mesa</strong>, pausas liberadas, nunca dirigir depois.",
+    "<strong>Já deu?</strong> Então você sai – sem discussão."
+  ],
+  "ctaStratP": "Puxar com segurança, cartas difíceis, os reis e seu ritmo.",
+  "ctaRulesP": "Cada carta em detalhe, variantes e perguntas frequentes."
+}

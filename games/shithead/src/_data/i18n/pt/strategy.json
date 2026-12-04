@@ -1,0 +1,114 @@
+{
+  "h1": "Don’t be the Shithead",
+  "sub": "O guia de estratégia definitivo de Shithead. O jogo aprende-se facilmente, mas a mistura de sorte e estratégia dá-lhe uma profundidade surpreendente.",
+  "principle": "Em Shithead não se trata de ganhar. Trata-se de <strong>não perder</strong>. Joga taticamente para ti, porque no fim só queres uma coisa: não ser o Shithead.",
+  "principleNav": "Princípio básico",
+  "swapH": "Antes do jogo: a troca",
+  "swapLead": "A troca de cartas no início é uma das decisões estratégicas mais importantes. Todos os outros veem as tuas cartas viradas para cima, e elas ficam fixas. Por isso, escolhe bem.",
+  "swapNav": "Troca",
+  "upH": "O que vai para cima (virado para cima):",
+  "up": [
+    "<strong>O 10 – sempre.</strong> Se tiveres um 10 antes do início, põe-no como carta virada para cima. Joga-o como a última das tuas cartas viradas para cima. Graças ao burn voltas logo a jogar e podes jogar diretamente uma carta virada para baixo.",
+    "<strong>Vários 10:</strong> não ponhas necessariamente os dois virados para cima. Jogados juntos são, é certo, uma só jogada em vez de várias. É melhor guardares um na mão como reserva.",
+    "<strong>Cartas especiais:</strong> qualquer carta com um poder é boa. O 3 invisível e o 10 são os mais fortes no fim do jogo. O 2 também é bom, mas depois o jogador seguinte pode pôr qualquer carta.",
+    "<strong>Cartas altas (K, Q, J):</strong> jogam-se facilmente, porque poucas cartas as batem.",
+    "<strong>Pares:</strong> duas cartas iguais viradas para cima jogas ao mesmo tempo. Se houver um 10 ao lado, é melhor duas cartas baixas iguais do que duas altas diferentes. Com o 10 atrás, o valor baixo não importa."
+  ],
+  "notUp": "<strong>O que não vai para cima:</strong> cartas baixas como 4, 5 e 6. No fim do jogo quase não as consegues jogar, e depois tens de as jogar sem cartas na mão.",
+  "exH": "Exemplo de troca",
+  "exBefore": "Distribuído",
+  "exAfter": "Depois da troca",
+  "exHand": "Mão",
+  "exUp": "Para cima",
+  "exAlt": "Exemplo de troca. Distribuído: para cima 4, 8 e dama, na mão 10, 5 e rei. Depois da troca: para cima 10, rei e dama, na mão 4, 5 e 8.",
+  "exWhy": "<strong>Porquê?</strong> Livras-te cedo das cartas baixas, enquanto ainda se compra. Em cima só há cartas fortes, e no fim o 10 garante-te o caminho direto para as cartas viradas para baixo.",
+  "exVariant": "<strong>Variante:</strong> para cima 10 · 6 · 6. O par mais o 10 poupa jogadas.",
+  "exVariantAlt": "Variante: para cima 10, 6 e 6",
+  "phases": [
+    {
+      "id": "fruehes-spiel",
+      "h": "Início do jogo",
+      "items": [
+        "<strong>Apanhar cedo não faz mal.</strong> Um monte pequeno no início quase não custa e às vezes traz boas cartas. Um monte grande de cartas baixas no fim é que é o verdadeiro problema.",
+        "<strong>Mão inicial má:</strong> tenta comprar o mais depressa possível, ou apanha o monte. Se tiver só 3–4 cartas e elas melhorarem a tua mão, apanhar é muitas vezes melhor do que gastar uma carta especial. Tenta, ao apanhar o monte, quebrar o ritmo do adversário enquanto ele compra.",
+        "<strong>Não jogues cartas altas ao mesmo tempo</strong> enquanto ainda se compra. A probabilidade de virem cartas melhores é baixa.",
+        "<strong>Guarda as cartas especiais.</strong> O 2, o 3 e o 10 valem muito mais no fim do jogo, por isso não os gastes cedo.",
+        "<strong>Fica de olho no monte.</strong> Se já estiverem duas cartas iguais em cima, talvez consigas completar um Four of a Kind Burn."
+      ]
+    },
+    {
+      "id": "mittleres-spiel",
+      "h": "Meio do jogo",
+      "items": [
+        "<strong>Livra-te das cartas baixas.</strong> Joga o 4, o 5, o 6 e o 9 o mais depressa possível. Guardar um 7 na mão pode fazer sentido tático. Se o teu adversário só tiver cartas altas, tem de apanhar o monte.",
+        "<strong>Pensa nas tuas cartas viradas para cima.</strong> Se tiveres uma carta baixa (virada para cima) que não consegues jogar, joga um 2 e espera que os outros também só ponham cartas baixas.",
+        "<strong>Conta as cartas.</strong> Lembra-te de que cartas especiais já foram jogadas. Se já não houver 10, o monte só pode ser queimado com um Four of a Kind Burn.",
+        "<strong>Primeiro as cartas viradas para cima fracas.</strong> Quando controlas o monte, livras-te cedo das tuas piores cartas viradas para cima."
+      ]
+    },
+    {
+      "id": "endspiel",
+      "h": "Fim do jogo",
+      "items": [
+        "<strong>Combina cartas da mão com cartas viradas para cima.</strong> No fim podes jogar as tuas últimas cartas da mão juntamente com cartas viradas para cima iguais, por exemplo para fechar um Four of a Kind Burn.",
+        "<strong>Tira as cartas altas do jogo.</strong> Se tiveres cartas viradas para cima muito más, até um burn com quatro 2 ou quatro 3 sobre cartas altas pode fazer sentido, para as cartas altas saírem. Caso contrário, é melhor não o fazeres.",
+        "<strong>Apanha voluntariamente.</strong> Antes de jogares uma boa carta como o 10 e depois não te conseguires livrar das cartas viradas para cima ou para baixo, apanha antes um monte com boas cartas.",
+        "<strong>Observa os adversários.</strong> Se ainda houver vários jogadores e um deles só tiver 1–2 cartas, de qualquer forma vai sair muito depressa. Joga mesmo assim primeiro para ti, mesmo que isso o faça sair: mais vale um jogador a menos, tu guardas as tuas cartas altas e provavelmente não vais ser o Shithead. Concentra-te nos outros jogadores.",
+        "<strong>Reset e apanhar o monte abrem o jogo.</strong> Depois de um 2 (e da mesma forma depois de um 4, a carta normal mais baixa) o jogador seguinte pode jogar qualquer carta, portanto também qualquer carta virada para baixo. O mesmo vale quando tens de apanhar o monte.",
+        "<strong>As cartas viradas para baixo são pura sorte.</strong> Aqui não há estratégia, só esperança – embora haja quem diga que é habilidade 😉"
+      ]
+    }
+  ],
+  "spH": "Usar bem as cartas especiais",
+  "spLead": "Cada poder muda o jogo à sua maneira. Quem domina o momento certo destaca-se dos outros e não será o Shithead.",
+  "spNav": "Cartas especiais",
+  "sp": [
+    {
+      "rank": "2",
+      "h": "2 – Reset",
+      "p": "Pode ser jogada sempre, mas é a carta mais baixa, e depois o jogador seguinte pode pôr qualquer carta. Guarda-a para os momentos em que o monte está demasiado alto."
+    },
+    {
+      "rank": "3",
+      "h": "3 – Invisível",
+      "p": "Muito subestimada. Com ela podes passar adiante um monte com cartas altas. É bem possível que o teu adversário tenha uma carta mais alta, como uma dama ou um rei, por isso joga primeiro outras cartas antes de jogares o 3. Além disso, é a tua rede de segurança contra um 7."
+    },
+    {
+      "rank": "7",
+      "h": "7 – Mais baixo",
+      "p": "O jogador seguinte tem de pôr uma carta de valor igual ou inferior. O 7 pode ser jogado de forma incrivelmente tática. Quem o domina decide muitas vezes quem vai ser o Shithead."
+    },
+    {
+      "rank": "8",
+      "h": "8 – Saltar",
+      "p": "Fica mais forte quanto menos jogadores restam. Salta o jogador que está quase a sair, ou alguém que está a jogar bem. Vários 8 saltam vários jogadores. Também podes saltar de forma a voltares logo a jogar e depois pôr, por exemplo, uma carta mais baixa como o 9. Mas isso só funciona se a ordem der."
+    },
+    {
+      "rank": "10",
+      "h": "10 – Burn",
+      "p": "A carta mais forte. Queima o monte e voltas a jogar.",
+      "items": [
+        "Tenta antes jogar a carta no fim, como reserva, e não queimes cedo um monte grande. Assim o teu adversário tem de apanhar um monte grande.",
+        "Depois de queimares, põe a tua carta mais baixa.",
+        "Como voltas a jogar depois do burn, mais tarde livras-te muito bem das tuas cartas (baixas) viradas para cima e para baixo."
+      ]
+    },
+    {
+      "rank": "four",
+      "h": "Four of a Kind Burn",
+      "p": "Quatro cartas iguais seguidas queimam o monte. Se contaste ou sabes que as quatro cartas estão na tua mão, não as jogues todas, mas tenta antes queimar com a última carta – é assim que completas o Four of a Kind Burn de propósito."
+    }
+  ],
+  "mistakes": [
+    "<strong>Ignorar as cartas viradas para cima dos adversários.</strong> Se todos só tiverem cartas baixas viradas para cima, mantém o monte alto e obriga-os a apanhar. Sobretudo com o 7 podes jogar aqui de forma tática. Se um adversário tiver, por exemplo, um rei virado para cima, sabes que o teu Four of a Kind Burn com reis agora não vai resultar.",
+    "<strong>Não contar.</strong> Depois de os quatro 2 serem jogados, já ninguém pode fazer reset, e isso muda o jogo todo. Lembra-te também de que cartas os adversários apanham do monte. Sobretudo as cartas especiais!",
+    "<strong>Pôr cartas baixas viradas para cima.</strong> Os 4, 5 e 6 são difíceis de jogar no fim do jogo.",
+    "<strong>Desperdiçar cartas especiais.</strong> Um 2, um 3 ou um 10 é a tua saída de emergência. Não o desperdices se conseguires jogar normalmente.",
+    "<strong>Separar pares.</strong> Jogar juntas cartas iguais poupa jogadas, e com a quarta igual queimas o monte.",
+    "<strong>Jogar mal cartas iguais.</strong> Tens dois reis, o adversário um e mais ninguém tem nada mais alto: se jogares os dois de uma vez, ele põe o rei dele e tu tens de apanhar o monte. Se os jogares um a um (tu K, ele K, tu K), é ele que tem de apanhar."
+  ],
+  "ctaPlayH": "Pronto para jogar?",
+  "ctaPlayP": "Começa um jogo e põe estas estratégias em prática.",
+  "ctaPlayBtn": "Jogar contra bots",
+  "ctaRulesP": "Lê primeiro as regras."
+}

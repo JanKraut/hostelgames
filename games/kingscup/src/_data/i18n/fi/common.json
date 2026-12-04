@@ -1,0 +1,26 @@
+{
+  "h1": "King’s Cup",
+  "sub": "Tunnetaan myös nimillä <strong>Ring of Fire</strong> ja <strong>Circle of Death</strong>: korttipakka kehässä, muki keskellä ja oma sääntö jokaiselle kortille. Lue kerran, nosta kortti, valmis.",
+  "seo": {
+    "rulesT": "King’s Cup säännöt – Ring of Fire -juomapeli selitettynä",
+    "rulesD": "King’s Cup (Ring of Fire, Circle of Death) selitettynä: valmistelu, kaikkien korttien merkitykset ässästä kuninkaaseen, neljä kuningasta, muunnelmat ja vastuullinen pelaaminen.",
+    "strategyT": "King’s Cup -strategia – vinkit kehään, kortteihin ja kuninkaisiin",
+    "strategyD": "King’s Cup -vinkit: nosta rikkomatta kehää, hallitse Vesiputous, Riimi, Sääntö ja Kysymysmestari, pelaa kuninkaat ja löydä oma tahtisi.",
+    "quickT": "King’s Cup lyhyesti – kaikki kortit yhdellä näytöllä",
+    "quickD": "King’s Cup yhdellä silmäyksellä: vuorosi, mitä jokainen kortti ässästä kuninkaaseen tarkoittaa, neljä kuningasta ja vastuullinen pelaaminen."
+  },
+  "goal": "<strong>Tavoite:</strong> Nostakaa kortteja vuorotellen, noudattakaa kortin sääntöä – ja toivo, ettet joudu nostamaan neljättä kuningasta.",
+  "info": {
+    "chill": "Rento",
+    "party": "Bileet",
+    "players1": "3–5",
+    "mode1": "pieni rinki",
+    "players2": "6–12",
+    "mode2": "iso rinki",
+    "timeN": "45",
+    "similar": "Bussikuski, Kings, En ole koskaan",
+    "gearN": "52 korttia, iso muki & juomat",
+    "gearAlt": "Korttipakka ja iso muki",
+    "intro": "King’s Cup on hostellien yhteistilojen ja etkobileiden klassikko: ei taktikointia, ei pistelappua, vain korttipakka ja sääntö jokaiselle kortille. Jokainen tuntee hieman eri version – sopikaa siis säännöt ennen ensimmäistä korttia."
+  }
+}

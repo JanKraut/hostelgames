@@ -1,0 +1,13 @@
+{
+  "h": "Jule auf einen Blick",
+  "ruleH": "Dein Zug",
+  "rule": "<strong>1 Würfel</strong>, Zettel und Stift. Pro Zug <strong>einmal</strong> würfeln: Triffst du genau deine nächste Zahl, schreibst du sie auf (auf dem Rückweg: streichen). Alles andere zählt nichts.",
+  "pathH": "Hinweg und Rückweg",
+  "pathAlt": "Hinweg: Würfel von 1 bis 6 aufsteigend. Rückweg: Würfel von 6 bis 1 absteigend.",
+  "turnaround": "<strong>Umdrehen:</strong> Nach der 6 auf dem Hinweg brauchst du eine <strong>neue 6</strong>, um den Rückweg zu starten.",
+  "win": "Wer zuerst seine <strong>1</strong> streicht, gewinnt sofort. Freiwillige Strafpunkte: Verlierer addieren alle Zahlen, die ihnen noch fehlen.",
+  "silent": "Genau dasselbe Spiel, <strong>kein einziger Ton</strong>. Wer redet, lacht oder jubelt, verliert seinen ganzen Zettel und <strong>fängt wieder bei 1 an</strong>. Gesten und Grimassen erlaubt!",
+  "ctaStratH": "Chancen & Taktik",
+  "ctaStratP": "Echte Würfelchancen, Stumme-Jule-Tricks und passende Varianten.",
+  "ctaRulesP": "Beispielrunde, Wertung, Varianten und FAQ im Detail."
+}

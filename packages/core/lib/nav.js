@@ -1,7 +1,7 @@
 // Header of every site (includes/sitehead.njk): texts and links of the menu "All games".
 //
 //   import { createNav } from "@hostelgames/core/nav";   (the core plugin does this)
-//   nav.t("de")      texts of the header in that language (i18n/<code>.json; what a language
+//   nav.t("de")      texts of the header in that language (core i18n/<code>.json; what a language
 //                    doesn't have comes from its fallback, e.g. es for es-419, then English)
 //   nav.links("de")  where each menu entry points, for a page in that language
 //
@@ -10,6 +10,7 @@
 // all of them, live only those with status "live" (see visibleGames).
 import { readFileSync } from "node:fs";
 import { CATEGORIES, visibleGames } from "./games.js";
+import { readTexts } from "./texts.js";
 import { DEFAULT_LANGUAGE, LANGUAGES } from "./languages.js";
 import { PAGES_ORIGIN, PAGES_PREFIX } from "./site.js";
 
@@ -59,7 +60,7 @@ export function createNav(site, all = visibleGames(site)) {
     if (game.dir) {
       for (const langCode of new Set([code, DEFAULT_LANGUAGE, "de"].filter(Boolean))) {
         try {
-          const json = JSON.parse(readFileSync(new URL(`src/_data/i18n/${langCode}.json`, game.dir), "utf8"));
+          const json = readTexts(new URL("src/_data/i18n/", game.dir), langCode);
           if (json.h1) names.push(json.h1);
         } catch {}
       }

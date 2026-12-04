@@ -1,0 +1,17 @@
+{
+  "h": "Bigino",
+  "ruleH": "Come giocare",
+  "rule": "Gioca carte di valore uguale o superiore a quello della pila. Se non puoi, prendi la pila.",
+  "sp2": "Azzera",
+  "sp3": "Invisibile",
+  "sp7": "Il prossimo gioca più basso",
+  "sp8": "Il prossimo salta il turno",
+  "sp10": "Brucia la pila",
+  "sp4": "Quattro uguali di fila bruciano la pila",
+  "rankH": "Ordine",
+  "tagAny": "Giocabile sempre",
+  "tagOrder": "Secondo il valore",
+  "default": "Default",
+  "sp4extra": "Puoi “buttare dentro” in qualsiasi momento carte dello stesso valore per completare, anche se in realtà non è il tuo turno. Chi completa il burn continua subito a giocare.",
+  "tryH": "Ancora qualche dubbio? Provalo subito!"
+}

@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup en un coup d’œil",
+  "ruleH": "Ton tour",
+  "rule": "Tire <strong>Une carte</strong> du cercle autour du gobelet, montre-la et applique sa règle. <strong>Cercle cassé</strong> = une gorgée. On joue dans le sens des aiguilles d’une montre.",
+  "cardsH": "Les cartes",
+  "c_a": "Tout le monde boit ; on s’arrête seulement après la personne à sa droite",
+  "c_2": "Désigne quelqu’un qui boit une gorgée",
+  "c_3": "Tu bois une gorgée",
+  "c_4": "Le dernier à toucher le sol boit",
+  "c_5": "Tous les gars boivent",
+  "c_6": "Toutes les filles boivent",
+  "c_7": "Le dernier à pointer en l’air boit",
+  "c_8": "Boit chaque fois que tu bois",
+  "c_9": "Le premier qui sèche boit",
+  "c_10": "Le premier qui sèche boit",
+  "c_j": "Nouvelle règle jusqu’à la fin",
+  "c_q": "Répondre à une question = une gorgée",
+  "c_k": "Verse un peu de ta boisson dans le gobelet",
+  "kings1": "<strong>1er au 3e roi :</strong> verser un peu dans le gobelet",
+  "kings4": "<strong>4e roi :</strong> boire le gobelet – en autant de gorgées que nécessaire. Fin de la partie.",
+  "safe": [
+    "<strong>Des gorgées, jamais de shots</strong> – et personne n’est obligé de boire de l’alcool.",
+    "<strong>De l’eau sur la table</strong>, les pauses sont permises, jamais de volant après.",
+    "<strong>Tu en as assez ?</strong> Alors tu arrêtes – sans discussion."
+  ],
+  "ctaStratP": "Piocher sans risque, cartes délicates, les rois et ton rythme.",
+  "ctaRulesP": "Chaque carte en détail, variantes et FAQ."
+}

@@ -1,0 +1,26 @@
+{
+  "h1": "King’s Cup",
+  "sub": "Även känt som <strong>Ring of Fire</strong> eller <strong>Circle of Death</strong>: en kortlek i en cirkel, en bägare i mitten och en regel för varje kort. Läs en gång, dra, klart.",
+  "seo": {
+    "rulesT": "King’s Cup regler – drickspelet Ring of Fire förklarat",
+    "rulesD": "King’s Cup (Ring of Fire, Circle of Death) förklarat: förberedelser, vad varje kort från ess till kung betyder, de fyra kungarna, varianter och ansvarsfullt spelande.",
+    "strategyT": "King’s Cup strategi – tips för ringen, korten och kungarna",
+    "strategyD": "King’s Cup-tips: dra utan att bryta ringen, bemästra Vattenfall, Rim, Regel och Frågemästare, spela kungarna och hitta ditt eget tempo.",
+    "quickT": "King’s Cup i korthet – alla kort på en skärm",
+    "quickD": "King’s Cup i en blick: din tur, vad varje kort från ess till kung betyder, de fyra kungarna och hur man spelar ansvarsfullt."
+  },
+  "goal": "<strong>Målet:</strong> Dra kort i turordning, följ regeln för varje kort – och hoppas att du inte är den som drar fjärde kungen.",
+  "info": {
+    "chill": "Lugnt",
+    "party": "Fest",
+    "players1": "3–5",
+    "mode1": "litet gäng",
+    "players2": "6–12",
+    "mode2": "stor ring",
+    "timeN": "45",
+    "similar": "Bussen, Kings, Jag har aldrig",
+    "gearN": "52 kort, stor bägare & dryck",
+    "gearAlt": "En kortlek och en stor bägare",
+    "intro": "King’s Cup är klassikern för vandrarhemmets allrum och förfesten: ingen taktik, inget poängblock, bara en kortlek och en regel för varje kort. Alla kan en lite egen variant – så kom överens om reglerna före första kortet."
+  }
+}

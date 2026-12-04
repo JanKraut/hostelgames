@@ -1,0 +1,19 @@
+{
+  "h": "Schafkopf at a glance",
+  "ruleH": "Goal",
+  "rule": "4 players, <strong>8 cards</strong> each. <strong>Follow</strong> suit or trump if you can, otherwise play anything (no obligation to trump). The highest trump wins, without a trump the highest card of the suit led. The playing side needs <strong>61 card points</strong>.",
+  "trH": "Trumps in a Sauspiel (14)",
+  "trSuit": "Other suits: <strong>ace, 10, king, 9, 8, 7</strong>. Ober and Unter never belong to their suit.",
+  "ptH": "Card points (120 in all)",
+  "gmH": "Games & tariff",
+  "gmSau": "<strong>Sauspiel:</strong> call an ace, whoever holds it is your partner. You must hold a card of the called suit yourself.",
+  "gmWenz": "<strong>Wenz:</strong> one against three, only the 4 Unter are trumps.",
+  "gmSolo": "<strong>Solo:</strong> one against three, Ober, Unter and a suit of your choice are trumps.",
+  "scH": "Extras",
+  "scSchneider": "<strong>Schneider:</strong> the losers have fewer than 31 points",
+  "scSchwarz": "<strong>Schwarz:</strong> the losers take no trick",
+  "scLauf": "<strong>Laufende:</strong> each top trump in a row, from 3 (Wenz from 2)",
+  "ctaStratP": "Judge your hand, call the right ace, smear points and count.",
+  "ctaRulesH": "All the rules",
+  "ctaRulesP": "All the details, example trick, variants and FAQ."
+}

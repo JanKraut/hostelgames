@@ -1,0 +1,11 @@
+{
+  "h": "Kniffel på ett blikk",
+  "ruleH": "Slik fungerer det",
+  "rule": "Opptil <strong>3 kast</strong> per tur, behold terningene du vil. Fyll deretter ut <strong>ett felt</strong>. <strong>13 runder</strong>, flest poeng vinner.",
+  "upper": "Bare terninger med riktig tall teller. <strong>63</strong> eller mer øverst gir <strong>+35</strong> i bonus.",
+  "sigma": "Σ = summen av alle fem terningene",
+  "strike": "Passer ingenting, skriver du 0 i et valgfritt ledig felt.",
+  "ctaSheetH": "Ingen blokk for hånden?",
+  "ctaSheetP": "Poengblokken på nett regner ut alt for deg.",
+  "ctaStratP": "Sikre bonusen, behold riktige terninger, stryk smart."
+}

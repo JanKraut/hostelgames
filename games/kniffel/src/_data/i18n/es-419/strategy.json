@@ -1,0 +1,32 @@
+{
+  "sub": "La suerte decide cada tirada, pero no lo que haces con ella. Con estos consejos conseguirás el bonus más seguido, elegirás mejores casillas y desperdiciarás menos puntos.",
+  "keepItems": [
+    "<strong>Tres o cuatro iguales:</strong> apártalos. Sirven para la parte superior, Trío o Póker y Kniffel.",
+    "<strong>Cuatro seguidos (2-3-4-5 o 3-4-5-6):</strong> apártalos y busca la Escalera grande: la pequeña ya la tienes asegurada.",
+    "<strong>Dos parejas:</strong> aparta ambas si el Full sigue libre. Si no, quédate con la pareja más alta.",
+    "<strong>Una pareja:</strong> apártala si su casilla superior sigue libre. Mejor sacrificar una pareja de 1 por un 5 o un 6.",
+    "<strong>Nada útil:</strong> aparta los 5 y los 6 y vuelve a tirar: así mantienes abiertas Seises, Trío y Suerte."
+  ],
+  "boxes": [
+    "<strong>Toma los puntos fijos cuando salgan.</strong> Full, escaleras y Kniffel siempre valen lo mismo, sean cuales sean los números.",
+    "<strong>Tiradas altas a Trío, bajas arriba.</strong> Tres 6 valen mucho en Trío; tres 2 casi no dan puntos ahí, pero en Doses son justo el objetivo.",
+    "<strong>¿Póker con números bajos?</strong> Cuatro 2 van en Doses (+2 sobre el objetivo), no en Póker.",
+    "<strong>Suerte solo a partir de unos 22 puntos.</strong> Por debajo es demasiado valiosa: guárdala para un turno que no encaje en ningún otro sitio.",
+    "<strong>¿Un Kniffel temprano de 1?</strong> Anótalo igual como Kniffel: 50 puntos superan cualquier casilla superior."
+  ],
+  "end": [
+    "<strong>Cuenta las casillas libres.</strong> Si en las últimas rondas aún te faltan Full y Escalera grande, busca primero la más difícil.",
+    "<strong>Calcula el bonus.</strong> Si solo te faltan unos pocos puntos para llegar a 63, busca a propósito la última casilla superior.",
+    "<strong>¿Vas perdiendo? Arriesga.</strong> Un Kniffel o una Escalera grande pueden dar vuelta la partida; unos pocos puntos seguros, no.",
+    "<strong>¿Vas ganando? Juega seguro.</strong> Asegura puntos fijos y deja Suerte libre hasta el final."
+  ],
+  "mistakes": [
+    "<strong>Gastar Suerte en el primer turno</strong>: luego te quedas sin red de seguridad.",
+    "<strong>Anotar dos 6 en Seises</strong>: ya son 6 puntos por debajo del objetivo.",
+    "<strong>Anotar Trío con números bajos</strong> cuando su casilla superior sigue libre.",
+    "<strong>Perseguir el Kniffel a toda costa</strong> cuando ya casi tienes un Full o una escalera.",
+    "<strong>No hacer cuentas</strong>: saber si el bonus aún es posible decide qué casilla tachas."
+  ],
+  "ctaSheetP": "La hoja de puntaje online te muestra cuánto te falta para el bonus.",
+  "ctaSheetBtn": "Abrir hoja de puntaje"
+}

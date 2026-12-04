@@ -1,0 +1,17 @@
+{
+  "h": "Tahák",
+  "ruleH": "Jak vykládat",
+  "rule": "Hraj karty, jejichž hodnota je stejná nebo vyšší než na balíčku. Když to nejde, vezmi si balíček.",
+  "sp2": "Vynuluje",
+  "sp3": "Neviditelná",
+  "sp7": "Další hraje níž",
+  "sp8": "Další vynechá",
+  "sp10": "Spálí balíček",
+  "sp4": "Čtyři stejné za sebou spálí balíček",
+  "rankH": "Pořadí",
+  "tagAny": "Zahratelná vždy",
+  "tagOrder": "Podle hodnoty",
+  "default": "Default",
+  "sp4extra": "Karty stejné hodnoty můžeš kdykoli „přihodit“, abys čtveřici doplnil – i když vlastně nejsi na tahu. Kdo burn dokončí, hraje hned dál.",
+  "tryH": "Ještě si nejsi jistý? Vyzkoušej si to hned!"
+}

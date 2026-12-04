@@ -1,0 +1,13 @@
+{
+  "h": "Jule at a glance",
+  "ruleH": "Your turn",
+  "rule": "<strong>1 die</strong>, paper and pen. Roll <strong>once</strong> per turn: hit the exact number you need to write it down (or strike it off on the way back). Any other number counts for nothing.",
+  "pathH": "Way there and way back",
+  "pathAlt": "Way there: dice 1 to 6 in rising order. Way back: dice 6 to 1 in falling order.",
+  "turnaround": "<strong>Turnaround:</strong> after writing down 6, you need a <strong>new 6</strong> to start striking off on the way back.",
+  "win": "First player to strike off their <strong>1</strong> wins at once. Optional penalty points: losers add up every number they still need.",
+  "silent": "Exact same game, <strong>no sounds at all</strong>. Talk, laugh or cheer and you lose your whole sheet and <strong>restart at 1</strong>. Gestures and grimaces allowed!",
+  "ctaStratH": "Odds & tactics",
+  "ctaStratP": "Real dice odds, Silent Jule tricks and picking variants.",
+  "ctaRulesP": "Sample round, scoring, variants and FAQ in detail."
+}

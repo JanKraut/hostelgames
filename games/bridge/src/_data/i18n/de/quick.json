@@ -1,0 +1,49 @@
+{
+  "h": "Bridge auf einen Blick",
+  "ruleH": "So läuft ein Spiel",
+  "rule": "<strong>4 Spieler</strong> (N–S gegen O–W), je <strong>13 Karten</strong>. <strong>1) Reizen</strong>: Stufe 1–7 (= 6 + Stiche) und Trumpf/SA; 3 Pässe setzen den Kontrakt. <strong>2) Spielen</strong>: Links vom Alleinspieler spielt aus, Dummy legt offen auf, Alleinspieler spielt beide Hände. <strong>3) Werten</strong>: Stiche unter, Prämien über dem Strich.",
+  "suitsH": "Farbrangfolge, Stichpunkte & Vollspiel",
+  "suitsNote": "Niedrig → hoch beim Reizen · rechts: günstigstes Vollspiel in einer Hand (100+ Pkt.).",
+  "hcpH": "Figurenpunkte (40 insgesamt)",
+  "hcpTargets": [
+    {
+      "pts": "12+",
+      "label": "Eröffnen (eigene Hand)"
+    },
+    {
+      "pts": "25+",
+      "label": "Vollspiel (Paar · 3SA / 4♥ / 4♠)"
+    },
+    {
+      "pts": "33+",
+      "label": "Kleinschlemm (12 Stiche)"
+    },
+    {
+      "pts": "37+",
+      "label": "Großschlemm (13 Stiche)"
+    }
+  ],
+  "scoreH": "Prämien & Strafen (Rubber)",
+  "scoreRows": [
+    {
+      "label": "<strong>Vollspiel</strong> (unter dem Strich)",
+      "val": "100+"
+    },
+    {
+      "label": "<strong>Rubber</strong> (2 Vollspiele · 2:0 / 2:1)",
+      "val": "+700 / +500"
+    },
+    {
+      "label": "<strong>Klein- / Großschlemm</strong> (nicht in Gefahr)",
+      "val": "+500 / +1000"
+    },
+    {
+      "label": "<strong>Faller</strong> (an Gegner · nicht / in Gefahr)",
+      "val": "50 / 100"
+    }
+  ],
+  "rankH": "Kartenfolge & Stiche",
+  "rankNote": "Ausgespielte Farbe <strong>bedienen</strong>, wenn möglich. Nicht bedienen können? Frei stechen oder abwerfen – kein Stich- oder Überstichzwang.",
+  "ctaRulesP": "Beispiel-Reizung, Beispielstich, Gefahrenlage und Varianten.",
+  "ctaStratP": "Natürliche Reizung, Schnitt, Spielplan und Gegenspiel."
+}

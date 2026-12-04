@@ -1,0 +1,12 @@
+{
+  "h": "President at a glance",
+  "ruleH": "How it works",
+  "rule": "Lead 1–4 cards of the same rank. Next player beats with the <strong>same count</strong> and a <strong>higher rank</strong> – or passes anytime. Last player standing wins the trick and leads next.",
+  "rankNote": "Suits don’t matter. First round starts with <strong>3♣</strong>; from round two on, the President leads.",
+  "swapH": "Ranks & card swap",
+  "swap1": "<strong>President ↔ Scum:</strong> Scum deals and gives <strong>2 highest</strong>; President returns any 2.",
+  "swap2": "<strong>Vice-President ↔ Vice-Scum:</strong> Vice-Scum gives <strong>1 highest</strong>; Vice-President returns any 1.",
+  "swap3": "<strong>Citizens:</strong> everyone in the middle – no swap.",
+  "ctaStratP": "Smart swaps, card counting and winning the endgame.",
+  "ctaRulesP": "All details, examples, house rules and FAQ."
+}

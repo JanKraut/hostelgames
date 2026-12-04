@@ -1,0 +1,23 @@
+{
+  "h": "Zählt dieser Wurf?",
+  "lead": "Kurzer Test. Fünf Würfel und ein Feld aus dem unteren Teil.",
+  "roll": "Fünf geworfene Würfel",
+  "box": "Feld",
+  "q": "Zählt der Wurf für dieses Feld?",
+  "next": "Nächster Wurf",
+  "threeOk": "Mindestens drei Würfel zeigen die gleiche Zahl – die Summe aller fünf zählt.",
+  "threeMore": "Auch vier oder fünf Gleiche zählen – ein Dreierpasch verlangt nur mindestens drei.",
+  "threeNo": "Für einen Dreierpasch brauchst du mindestens drei Würfel mit der gleichen Zahl.",
+  "fourOk": "Mindestens vier Würfel zeigen die gleiche Zahl – die Summe aller fünf zählt.",
+  "fourNo": "Für einen Viererpasch brauchst du mindestens vier Würfel mit der gleichen Zahl.",
+  "fullOk": "Drei gleiche und zwei andere gleiche Zahlen – immer 25 Punkte.",
+  "fullKniffel": "Fünf Gleiche sind ein Kniffel, nach den Grundregeln kein Full House – es braucht zwei verschiedene Zahlen.",
+  "fullNo": "Ein Full House braucht drei gleiche und zwei andere gleiche Zahlen.",
+  "smallOk": "Im Wurf stecken vier Zahlen in Folge – 30 Punkte.",
+  "smallLarge": "Fünf in Folge enthalten auch vier in Folge – zählt also als Kleine Straße (30 Punkte).",
+  "smallNo": "Eine Kleine Straße braucht vier aufeinanderfolgende Zahlen ohne Lücke.",
+  "largeOk": "Alle fünf Zahlen liegen in Folge – 40 Punkte.",
+  "largeNo": "Eine Große Straße braucht fünf Zahlen in Folge: 1–5 oder 2–6.",
+  "kniffelOk": "Alle fünf Würfel zeigen die gleiche Zahl – Kniffel, 50 Punkte!",
+  "kniffelNo": "Für einen Kniffel müssen alle fünf Würfel die gleiche Zahl zeigen."
+}

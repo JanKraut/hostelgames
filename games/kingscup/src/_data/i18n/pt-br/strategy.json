@@ -1,0 +1,60 @@
+{
+  "h1": "Estratégia de King’s Cup",
+  "h1sub": "",
+  "sub": "King’s Cup é principalmente sorte. Mas o jeito como você puxa as cartas, lida com as cartas difíceis e controla seu ritmo decide se você ainda está se divertindo no quarto rei.",
+  "ringNav": "O círculo",
+  "cardsNav": "Cartas difíceis",
+  "kingsNav": "Os reis",
+  "paceNav": "Ritmo",
+  "principle": "Você não escolhe a carta que vem – mas escolhe <strong>Como reage</strong>. Reflexos rápidos, boa memória para as regras em jogo e um ritmo sensato fazem a diferença.",
+  "principleItems": [
+    "<strong>Combinem as regras antes da primeira carta.</strong> Repassem as treze cartas e as variantes de vocês, para ninguém discutir no meio do jogo.",
+    "<strong>Fique ligado mesmo quando não é sua vez.</strong> Chão, Céu, a Cachoeira e o Mestre das perguntas pegam quem estiver olhando o celular.",
+    "<strong>Não perca a conta.</strong> Cada valete adiciona uma regra, cada dama traz um novo Mestre das perguntas e cada 8 um novo parceiro."
+  ],
+  "ringH": "Puxar cartas sem quebrar o círculo",
+  "ringLead": "O círculo é a única coisa que você realmente controla na sua vez.",
+  "ringItems": [
+    "<strong>Puxe onde as cartas se sobrepõem menos.</strong> Uma carta que mal encosta nas vizinhas sai sem mexer nelas.",
+    "<strong>Deslize, não levante.</strong> Segure a carta vizinha com um dedo e puxe a sua de lado.",
+    "<strong>Sem pressa.</strong> Não tem limite de tempo – puxar com cuidado sai mais barato que um gole de castigo.",
+    "<strong>Arrumem o círculo juntos.</strong> Se alguma carta saiu do lugar, coloquem de volta antes da próxima vez, para ninguém brigar depois sobre quem abriu o buraco."
+  ],
+  "cardsH": "Dicas para as cartas difíceis",
+  "cardsLead": "A maioria das cartas se resolve em um segundo. Nestas vale a pena planejar um pouco.",
+  "c_a": "Se você tirar, você dita o ritmo: pare depois de um gole curto e a mesa toda pode parar. Está no fim da Cachoeira? Tome golinhos bem pequenos – você é quem bebe por mais tempo.",
+  "c_8": "Escolha alguém que beba mais ou menos no seu ritmo. Vá variando: escolher sempre a mesma pessoa logo perde a graça.",
+  "c_9": "Comece com uma palavra que tenha muitas rimas fáceis para a rodada durar, ou com uma rara para acabar rápido. Pense na sua rima enquanto os outros ainda estão falando.",
+  "c_10": "Escolha uma categoria que você conhece bem e que tenha muitas respostas. Nunca escolha uma em que você seria o primeiro a travar.",
+  "c_j": "As melhores regras são fáceis de lembrar e fáceis de quebrar sem querer, como “proibido apontar” ou “falar saúde antes de cada gole”. Evite regras que deixem alguém de fora ou deixem alguém desconfortável.",
+  "c_q": "Coloque suas perguntas no meio da conversa – “Quer que eu pegue água pra você?” funciona melhor que um quiz óbvio. E quando outra pessoa for o Mestre das perguntas, deixe pronto o “Nem pensar, Mestre das perguntas”.",
+  "kingsH": "Jogando os reis",
+  "kingsLead": "O copo do meio cresce a cada rei – o que vai nele decide o quão pesado vai ser o quarto rei.",
+  "kingsItems": [
+    "<strong>Coloque só um pouquinho.</strong> Um golinho basta. O quarto rei deve ser engraçado, não um castigo – e pode sobrar para você.",
+    "<strong>Só bebidas que combinem.</strong> Nunca coloque nada que alguém da mesa não possa ou não queira beber.",
+    "<strong>Conte os reis.</strong> Depois do terceiro rei, cada carta é uma aposta – é aí que a mesa fica barulhenta.",
+    "<strong>O quarto rei não precisa terminar o copo.</strong> Quantos goles forem necessários, e parar é sempre permitido."
+  ],
+  "paceH": "Seu ritmo",
+  "paceLead": "Os melhores jogadores são os que ainda estão na mesa na segunda rodada.",
+  "paceItems": [
+    "<strong>Sempre goles pequenos.</strong> Quase toda carta pode significar um gole – em uma hora, isso vai somando.",
+    "<strong>Deixe água do lado da sua bebida</strong> e beba entre as vezes.",
+    "<strong>Troque para sem álcool quando quiser.</strong> Refrigerante vale o mesmo em todas as regras.",
+    "<strong>Coma antes de jogar.</strong> Uma partida de estômago vazio acaba cedo para todo mundo."
+  ],
+  "paceWarn": "<strong>Quem já bebeu o suficiente sai – sem discussão.</strong> Nunca pressione ninguém a beber e nunca dirija depois de jogar.",
+  "paceWarnLink": "Jogue com responsabilidade",
+  "mistakesH": "Erros comuns",
+  "mistakes": [
+    "<strong>Começar sem combinar as regras.</strong> Dez minutos discutindo o que o 7 significa acabam com o clima.",
+    "<strong>Pegar uma carta com pressa.</strong> Quem puxa rápido demais quebra o círculo – e toma um gole.",
+    "<strong>Esquecer a própria regra.</strong> Nada é mais engraçado para a mesa do que quem criou a regra quebrá-la.",
+    "<strong>Responder ao Mestre das perguntas.</strong> Um simples “Hã?” já basta para ser pego.",
+    "<strong>Encher o copo até a boca.</strong> Alguém vai ter que beber no quarto rei – talvez você.",
+    "<strong>Dar goladas grandes.</strong> O jogo é longo e as cartas não param: goles, não goladas."
+  ],
+  "ctaQuickP": "As treze cartas e os quatro reis em uma tela só.",
+  "ctaRulesP": "Leia primeiro todas as regras, variantes e perguntas frequentes."
+}

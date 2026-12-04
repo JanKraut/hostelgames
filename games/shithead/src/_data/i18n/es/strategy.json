@@ -1,0 +1,114 @@
+{
+  "h1": "Don’t be the Shithead",
+  "sub": "La guía de estrategia definitiva de Shithead. El juego es fácil de aprender, pero la combinación de suerte y estrategia le da una profundidad sorprendente.",
+  "principle": "En Shithead no se trata de ganar. Se trata de <strong>no perder</strong>. Juega con táctica para ti mismo, porque al final solo quieres una cosa: no ser el Shithead.",
+  "principleNav": "Principio básico",
+  "swapH": "Antes de la partida: el cambio",
+  "swapLead": "El cambio de cartas al principio es una de las decisiones estratégicas más importantes. Todos los demás ven tus cartas boca arriba, y ya no cambian. Así que elige bien.",
+  "swapNav": "Cambio",
+  "upH": "Lo que va arriba (boca arriba):",
+  "up": [
+    "<strong>El 10, siempre.</strong> Si tienes un 10 antes de empezar, ponlo como carta boca arriba. Juégalo como la última de tus cartas boca arriba. Gracias al burn vuelves a jugar enseguida y puedes jugar directamente una carta boca abajo.",
+    "<strong>Varios 10:</strong> no los pongas necesariamente los dos boca arriba. Jugados juntos son, eso sí, un solo movimiento en lugar de varios. Mejor guarda uno en la mano como reserva.",
+    "<strong>Cartas especiales:</strong> cualquier carta con un poder es buena. El 3 invisible y el 10 son las más fuertes al final de la partida. El 2 también es bueno, pero después el siguiente jugador puede poner cualquier cosa.",
+    "<strong>Cartas altas (K, Q, J):</strong> se juegan fácilmente, porque pocas cartas las superan.",
+    "<strong>Parejas:</strong> dos cartas iguales boca arriba las juegas a la vez. Si hay un 10 al lado, mejor dos cartas bajas iguales que dos altas distintas. Con el 10 detrás, el valor bajo no importa."
+  ],
+  "notUp": "<strong>Lo que no va arriba:</strong> cartas bajas como el 4, el 5 y el 6. Al final de la partida casi no puedes jugarlas, y entonces tienes que jugarlas sin cartas en la mano.",
+  "exH": "Ejemplo de cambio",
+  "exBefore": "Repartido",
+  "exAfter": "Después del cambio",
+  "exHand": "Mano",
+  "exUp": "Boca arriba",
+  "exAlt": "Ejemplo de cambio. Repartido: boca arriba 4, 8 y reina, en la mano 10, 5 y rey. Después del cambio: boca arriba 10, rey y reina, en la mano 4, 5 y 8.",
+  "exWhy": "<strong>¿Por qué?</strong> Te deshaces pronto de las cartas bajas, mientras todavía se roba. Arriba solo hay cartas fuertes, y al final el 10 te asegura el camino directo a tus cartas boca abajo.",
+  "exVariant": "<strong>Variante:</strong> boca arriba 10 · 6 · 6. La pareja más el 10 ahorra movimientos.",
+  "exVariantAlt": "Variante: boca arriba 10, 6 y 6",
+  "phases": [
+    {
+      "id": "fruehes-spiel",
+      "h": "Inicio de la partida",
+      "items": [
+        "<strong>Tomar pronto no pasa nada.</strong> Un montón pequeño al principio apenas duele y a veces trae buenas cartas. Un montón grande de cartas bajas al final es el verdadero problema.",
+        "<strong>Mala mano inicial:</strong> intenta robar lo más rápido posible, o toma el montón. Si solo tiene 3–4 cartas y mejoran tu mano, tomarlo suele ser mejor que gastar una carta especial. Intenta romper el ritmo del rival mientras roba tomando el montón.",
+        "<strong>No juegues cartas altas a la vez</strong> mientras todavía se roba. La probabilidad de que lleguen cartas mejores es baja.",
+        "<strong>Guarda las cartas especiales.</strong> El 2, el 3 y el 10 valen mucho más al final de la partida, así que no las gastes pronto.",
+        "<strong>Vigila el montón.</strong> Si ya hay dos cartas iguales arriba, quizá puedas completar un Four of a Kind Burn."
+      ]
+    },
+    {
+      "id": "mittleres-spiel",
+      "h": "Mitad de la partida",
+      "items": [
+        "<strong>Deshazte de las cartas bajas.</strong> Juega el 4, el 5, el 6 y el 9 lo antes posible. Guardar un 7 en la mano puede tener sentido táctico. Si tu rival solo tiene cartas altas, tiene que tomar el montón.",
+        "<strong>Piensa en tus cartas boca arriba.</strong> Si tienes una carta baja (boca arriba) que no puedes jugar, juega un 2 y espera que los demás también pongan solo cartas bajas.",
+        "<strong>Cuenta las cartas.</strong> Recuerda qué cartas especiales ya se han jugado. Si ya no quedan 10, el montón solo se puede quemar con un Four of a Kind Burn.",
+        "<strong>Primero las cartas boca arriba débiles.</strong> Cuando controlas el montón, te deshaces pronto de tus peores cartas boca arriba."
+      ]
+    },
+    {
+      "id": "endspiel",
+      "h": "Final de la partida",
+      "items": [
+        "<strong>Combina cartas de la mano con cartas boca arriba.</strong> Al final puedes jugar tus últimas cartas de la mano junto con cartas boca arriba iguales, por ejemplo para cerrar un Four of a Kind Burn.",
+        "<strong>Saca las cartas altas del juego.</strong> Si tienes cartas boca arriba muy malas, incluso un burn con cuatro 2 o cuatro 3 sobre cartas altas puede tener sentido, para que las cartas altas desaparezcan. Si no, mejor no lo hagas.",
+        "<strong>Toma el montón voluntariamente.</strong> Antes de jugar una buena carta como el 10 y luego no poder deshacerte de tus cartas boca arriba o boca abajo, mejor toma un montón con buenas cartas.",
+        "<strong>Observa a tus rivales.</strong> Si aún quedan varios jugadores y uno solo tiene 1–2 cartas, de todos modos saldrá muy pronto. Juega igualmente primero para ti, aunque eso le haga salir: mejor un jugador menos, tú conservas tus cartas altas y probablemente no serás el Shithead. Concéntrate en los demás jugadores.",
+        "<strong>El reset y tomar el montón abren el juego.</strong> Después de un 2 (y también después de un 4, la carta normal más baja) el siguiente jugador puede jugar cualquier carta, así que también cualquier carta boca abajo. Lo mismo vale cuando tienes que tomar el montón.",
+        "<strong>Las cartas boca abajo son pura suerte.</strong> Aquí no hay estrategia, solo esperanza; aunque algunos dicen que es habilidad 😉"
+      ]
+    }
+  ],
+  "spH": "Usar bien las cartas especiales",
+  "spLead": "Cada poder cambia el juego a su manera. Quien domina el momento justo se distingue de los demás y no será el Shithead.",
+  "spNav": "Cartas especiales",
+  "sp": [
+    {
+      "rank": "2",
+      "h": "2 – Reset",
+      "p": "Se puede jugar siempre, pero es la carta más baja, y después el siguiente jugador puede poner cualquier cosa. Guárdala para los momentos en que el montón esté demasiado alto."
+    },
+    {
+      "rank": "3",
+      "h": "3 – Invisible",
+      "p": "Muy infravalorada. Con ella puedes pasar un montón con cartas altas. Es bastante posible que tu rival tenga una carta más alta como una reina o un rey, así que mejor juega primero otras cartas antes de jugar el 3. Además, es tu red de seguridad contra un 7."
+    },
+    {
+      "rank": "7",
+      "h": "7 – Más bajo",
+      "p": "El siguiente jugador tiene que poner una carta de igual o menor valor. El 7 se puede jugar de forma increíblemente táctica. Quien lo domina a menudo decide quién será el Shithead."
+    },
+    {
+      "rank": "8",
+      "h": "8 – Saltar",
+      "p": "Se vuelve más fuerte cuantos menos jugadores quedan. Salta al jugador que está a punto de salir, o a alguien que está jugando bien. Varios 8 saltan a varios jugadores. También puedes saltar de forma que te toque otra vez directamente y luego jugar, por ejemplo, una carta más baja como el 9. Pero eso solo funciona si el orden encaja."
+    },
+    {
+      "rank": "10",
+      "h": "10 – Burn",
+      "p": "La carta más fuerte. Quema el montón y vuelves a jugar.",
+      "items": [
+        "Mejor intenta jugar la carta al final, como reserva, y no quemes pronto un montón grande. Así tu rival tiene que tomar un montón grande.",
+        "Después de quemar, pon tu carta más baja.",
+        "Como vuelves a jugar después del burn, más adelante te deshaces muy bien de tus cartas (bajas) boca arriba y boca abajo."
+      ]
+    },
+    {
+      "rank": "four",
+      "h": "Four of a Kind Burn",
+      "p": "Cuatro cartas iguales seguidas queman el montón. Si has contado o sabes que las cuatro cartas están en tu mano, no las juegues todas, sino intenta mejor quemar con la última carta; así completas el Four of a Kind Burn a propósito."
+    }
+  ],
+  "mistakes": [
+    "<strong>Ignorar las cartas boca arriba de los rivales.</strong> Si todos tienen solo cartas bajas boca arriba, mantén el montón alto y oblígalos a tomarlo. Sobre todo con el 7 puedes jugar aquí con táctica. Si un rival tiene, por ejemplo, un rey boca arriba, sabes que tu Four of a Kind Burn con reyes ahora no va a funcionar.",
+    "<strong>No contar.</strong> Cuando ya se han jugado los cuatro 2, nadie puede hacer reset, y eso cambia toda la partida. Recuerda también qué cartas toman tus rivales del montón. ¡Sobre todo las cartas especiales!",
+    "<strong>Poner cartas bajas boca arriba.</strong> El 4, el 5 y el 6 son difíciles de jugar al final de la partida.",
+    "<strong>Regalar cartas especiales.</strong> Un 2, un 3 o un 10 es tu salida de emergencia. No lo regales si también puedes jugar normalmente.",
+    "<strong>Separar parejas.</strong> Jugar juntas cartas iguales ahorra movimientos, y con la cuarta igual quemas el montón.",
+    "<strong>Jugar mal cartas iguales.</strong> Tienes dos reyes, tu rival uno y nadie tiene nada más alto: si juegas los dos a la vez, él pone su rey y tú tienes que tomar el montón. Si los juegas de uno en uno (tú K, él K, tú K), es él quien tiene que tomarlo."
+  ],
+  "ctaPlayH": "¿Listo para jugar?",
+  "ctaPlayP": "Empieza una partida y pon en práctica estas estrategias.",
+  "ctaPlayBtn": "Jugar contra bots",
+  "ctaRulesP": "Lee primero las reglas."
+}

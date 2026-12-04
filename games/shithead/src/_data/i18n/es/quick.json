@@ -1,0 +1,17 @@
+{
+  "h": "Chuleta",
+  "ruleH": "Cómo jugar",
+  "rule": "Juega cartas cuyo valor sea igual o mayor que el del montón. Si no puedes, toma el montón.",
+  "sp2": "Reinicia",
+  "sp3": "Invisible",
+  "sp7": "El siguiente juega más bajo",
+  "sp8": "El siguiente pierde el turno",
+  "sp10": "Quema el montón",
+  "sp4": "Cuatro iguales seguidas queman el montón",
+  "rankH": "Orden",
+  "tagAny": "Se juega siempre",
+  "tagOrder": "Según el valor",
+  "default": "Default",
+  "sp4extra": "Puedes «meter» en cualquier momento cartas del mismo valor para completar, aunque en realidad no sea tu turno. Quien completa el burn sigue jugando enseguida.",
+  "tryH": "¿Todavía con dudas? ¡Pruébalo ahora mismo!"
+}

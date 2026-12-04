@@ -1,0 +1,11 @@
+{
+  "h": "Kniffel de un vistazo",
+  "ruleH": "Cómo funciona",
+  "rule": "Hasta <strong>3 tiradas</strong> por turno, aparta los dados que quieras. Luego rellena <strong>una casilla</strong>. <strong>13 rondas</strong>, gana quien tenga más puntos.",
+  "upper": "Solo cuentan los dados del mismo número. <strong>63</strong> o más arriba dan un bonus de <strong>+35</strong>.",
+  "sigma": "Σ = suma de los cinco dados",
+  "strike": "Si no encaja nada, anota un 0 en cualquier casilla libre.",
+  "ctaSheetH": "¿Sin hoja de puntuación?",
+  "ctaSheetP": "La hoja de puntuación online lo suma todo por ti.",
+  "ctaStratP": "Consigue el bonus, aparta los dados adecuados y tacha con cabeza."
+}

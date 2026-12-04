@@ -1,0 +1,40 @@
+{
+  "principleItems": [
+    "<strong>Acuerden las reglas antes de la primera carta.</strong> Repasen las trece cartas y sus variantes, para que nadie discuta a mitad del juego.",
+    "<strong>Atento aunque no sea tu turno.</strong> Piso, Cielo, la Cascada y el Maestro de preguntas atrapan a cualquiera que esté mirando el celular.",
+    "<strong>No pierdas la cuenta.</strong> Cada jota agrega una regla, cada reina trae un nuevo Maestro de preguntas y cada 8 un nuevo compañero."
+  ],
+  "ringItems": [
+    "<strong>Roba donde las cartas se encimen menos.</strong> Una carta que apenas toca a sus vecinas sale sin moverlas.",
+    "<strong>Desliza, no levantes.</strong> Sostén la carta vecina con un dedo y saca la tuya de lado.",
+    "<strong>Tómate tu tiempo.</strong> No hay límite de tiempo: robar con cuidado sale más barato que un trago de castigo.",
+    "<strong>Arreglen el círculo entre todos.</strong> Si alguna carta se movió, regrésenla a su lugar antes del siguiente turno, para que luego nadie discuta quién abrió el hueco."
+  ],
+  "c_a": "Si la robas, tú marcas el ritmo: para tras un trago corto y toda la mesa podrá parar. ¿Estás al final de la Cascada? Toma tragos mínimos: eres quien toma por más tiempo.",
+  "c_8": "Elige a alguien que tome más o menos a tu ritmo. Ve cambiando: elegir siempre a la misma persona deja de ser divertido muy rápido.",
+  "c_j": "Las mejores reglas son fáciles de recordar y fáciles de romper sin querer, como «prohibido señalar» o «decir salud antes de cada trago». Evita reglas que dejen fuera a alguien o hagan sentir incómodo a alguien.",
+  "c_q": "Mete tus preguntas en la plática: «¿Te traigo agua?» funciona mejor que un concurso obvio. Y cuando otro sea Maestro de preguntas, ten listo «¡Olvídate, Maestro de preguntas!».",
+  "kingsLead": "El vaso del centro crece con cada rey: lo que se sirve decide qué tan duro será el cuarto rey.",
+  "kingsItems": [
+    "<strong>Sirve solo un poco.</strong> Un chorrito basta. El cuarto rey debe dar risa, no ser un castigo, y te puede tocar a ti.",
+    "<strong>Solo bebidas que combinen.</strong> Nunca sirvas nada que alguien de la mesa no pueda o no quiera tomar.",
+    "<strong>Cuenta los reyes.</strong> Tras el tercer rey, cada carta es una apuesta: ahí es cuando la mesa se pone ruidosa.",
+    "<strong>El cuarto rey no tiene que terminarse el vaso.</strong> Tantos tragos como haga falta, y siempre se puede parar."
+  ],
+  "paceLead": "Los mejores jugadores son los que siguen en la mesa en la segunda ronda.",
+  "paceItems": [
+    "<strong>Siempre tragos pequeños.</strong> Casi cada carta puede significar un trago y, en una hora, se acumula.",
+    "<strong>Ten agua junto a tu bebida</strong> y toma entre turnos.",
+    "<strong>Cámbiate a sin alcohol cuando quieras.</strong> Los refrescos cuentan igual en todas las reglas.",
+    "<strong>Come antes de jugar.</strong> Una ronda con el estómago vacío termina pronto para todos."
+  ],
+  "paceWarn": "<strong>Quien ya tuvo suficiente, deja de jugar, sin discusión.</strong> Nunca presiones a nadie para tomar y nunca manejes después de jugar.",
+  "mistakes": [
+    "<strong>Empezar sin acordar las reglas.</strong> Diez minutos discutiendo qué significa el 7 matan el ambiente.",
+    "<strong>Agarrar una carta con prisa.</strong> Robar rápido rompe el círculo y te cuesta un trago.",
+    "<strong>Olvidar tu propia regla.</strong> Nada divierte más a la mesa que ver a quien inventó la regla romperla.",
+    "<strong>Responder al Maestro de preguntas.</strong> Basta un «¿Qué?» para caer.",
+    "<strong>Llenar el vaso hasta el tope.</strong> Alguien tendrá que tomárselo con el cuarto rey, quizá tú.",
+    "<strong>Tomar a grandes sorbos.</strong> El juego es largo y las cartas no paran: tragos pequeños, no grandes."
+  ]
+}

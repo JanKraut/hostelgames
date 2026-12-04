@@ -9,6 +9,9 @@
 // dead #links are errors in every language.
 // Part of @hostelgames/core; every game runs it in `npm run check` (also part of its build):
 //
+// Texts: one folder per language, one file per page (src/_data/i18n/<code>/common.json, rules.json …,
+// see lib/texts.js). Messages name the key: rules.setupH lives in <code>/rules.json, h1 in <code>/common.json.
+//
 //   hostelgames-check-i18n [--dir src/_data/i18n] [--languages <file>] [--templates a.njk,b.njk]
 //                          [--default en] [--strict en,de]
 //
@@ -39,6 +42,7 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { standardTexts } from "../lib/languages.js";
+import { COMMON, readTexts, textFiles, textLanguages } from "../lib/texts.js";
 
 const { values: args } = parseArgs({
   options: {
@@ -82,9 +86,24 @@ const report = (code, key, message) => problems.push(line(code, key, message));
 // Incomplete translations: error for strict languages, warning for all others.
 const incomplete = (code, key, message) => (STRICT.has(code) ? problems : warnings).push(line(code, key, message));
 
-const files = readdirSync(DIR).filter((name) => name.endsWith(".json")).map((name) => name.slice(0, -5));
-const load = (code) => JSON.parse(readFileSync(new URL(`${code}.json`, DIR), "utf8"));
-const texts = Object.fromEntries(files.map((code) => [code, load(code)]));
+// One folder per language, one file per page (lib/texts.js): de/common.json, de/rules.json …
+const files = textLanguages(DIR);
+const texts = {};
+for (const code of files) {
+  try {
+    texts[code] = readTexts(DIR, code);
+  } catch (error) {
+    report(code, null, error.message);
+  }
+}
+// Page texts get their own file, so a text change only opens that page's file.
+const PAGE_KEYS = ["rules", "strategy", "quick", "sheet", "quiz"];
+for (const code of files) {
+  const common = textFiles(DIR, code).find((f) => f.name === COMMON);
+  if (!common || !common.url.pathname.endsWith(`/${COMMON}.json`)) continue;
+  const keys = Object.keys(JSON.parse(readFileSync(common.url, "utf8")));
+  for (const key of PAGE_KEYS.filter((k) => keys.includes(k))) report(code, key, `move to ${args.dir}/${code}/${key}.json (one file per page)`);
+}
 
 /** Flattens {a: "x", quiz: {b: "y"}} to {"a": "x", "quiz.b": "y"}. */
 function flatten(object, prefix = "") {
@@ -124,8 +143,8 @@ const sectionIds = new Set(
 // ---------- languages file and JSON files match ----------
 
 const codes = LANGUAGES.map((lang) => lang.code);
-for (const code of codes) if (!texts[code]) report(code, null, `listed in ${args.languages ?? "game.json"} but ${code}.json is missing in ${args.dir}`);
-for (const code of files) if (!codes.includes(code)) report(code, null, `${args.dir}/${code}.json is not listed in ${args.languages ?? "game.json"}`);
+for (const code of codes) if (!files.includes(code)) report(code, null, `listed in ${args.languages ?? "game.json"} but ${code}/ is missing in ${args.dir}`);
+for (const code of files) if (!codes.includes(code)) report(code, null, `${args.dir}/${code}/ is not listed in ${args.languages ?? "game.json"}`);
 for (const lang of LANGUAGES) {
   for (const fallback of lang.fallback ?? []) {
     if (!codes.includes(fallback)) report(lang.code, null, `fallback "${fallback}" is not a language`);

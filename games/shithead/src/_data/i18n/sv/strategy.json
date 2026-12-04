@@ -1,0 +1,113 @@
+{
+  "h1": "Don’t be the Shithead",
+  "sub": "Den ultimata strategiguiden för Shithead. Spelet är lätt att lära sig, men blandningen av tur och strategi ger det ett överraskande djup.",
+  "principle": "I Shithead handlar det inte om att vinna. Det handlar om att <strong>inte förlora</strong>. Spela taktiskt för dig själv, för i slutändan vill du bara en sak: inte vara Shithead.",
+  "swapH": "Före spelet: bytet",
+  "swapLead": "Kortbytet i början är ett av de viktigaste strategiska besluten. Alla andra spelare ser dina öppna kort, och de ligger fast. Välj därför med omsorg.",
+  "swapNav": "Byte",
+  "upH": "Det här ska ligga överst (öppet):",
+  "up": [
+    "<strong>10:an – alltid.</strong> Har du en 10:a före start lägger du den som öppet kort. Spela den som det sista av dina öppna kort. Tack vare burn får du spela igen direkt och kan genast spela ett dolt kort.",
+    "<strong>Flera 10:or:</strong> Lägg inte nödvändigtvis båda öppna. Spelade tillsammans är de visserligen ett enda drag i stället för flera. Behåll hellre en på handen som reserv.",
+    "<strong>Specialkort:</strong> Varje kort med en förmåga är bra. Den osynliga 3:an och 10:an är starkast i slutet av spelet. 2:an är också bra, men efteråt får nästa spelare lägga vad som helst.",
+    "<strong>Höga kort (K, D, Kn):</strong> De är lätta att spela, eftersom bara få kort slår dem.",
+    "<strong>Par:</strong> Två lika öppna kort spelar du samtidigt. Ligger det en 10:a bredvid, ta hellre två låga lika kort än två olika höga. Med 10:an bakom spelar det låga värdet ingen roll."
+  ],
+  "notUp": "<strong>Det här ska inte ligga överst:</strong> låga kort som 4, 5 och 6. I slutspelet kan du knappt lägga dem längre, och då måste du spela dem utan handkort.",
+  "exH": "Exempel på byte",
+  "exBefore": "Utdelat",
+  "exAfter": "Efter bytet",
+  "exHand": "Hand",
+  "exUp": "Öppna",
+  "exAlt": "Exempel på byte. Utdelat: öppna 4, 8 och dam, på handen 10, 5 och kung. Efter bytet: öppna 10, kung och dam, på handen 4, 5 och 8.",
+  "exWhy": "<strong>Varför?</strong> De låga korten blir du av med tidigt, medan man fortfarande drar kort. Överst ligger bara starka kort, och i slutet ger 10:an dig den direkta vägen till dina dolda kort.",
+  "exVariant": "<strong>Variant:</strong> öppna 10 · 6 · 6. Paret plus 10:an sparar drag.",
+  "exVariantAlt": "Variant: öppna 10, 6 och 6",
+  "phases": [
+    {
+      "id": "fruehes-spiel",
+      "h": "Början av spelet",
+      "items": [
+        "<strong>Att ta upp tidigt är okej.</strong> En liten hög i början gör knappt ont och ger ibland bra kort. En stor hög med låga kort i slutet är det verkliga problemet.",
+        "<strong>Dålig starthand:</strong> Försök dra kort så snabbt som möjligt, eller ta upp högen. Ligger det bara 3–4 kort i den och de förbättrar din hand, är det ofta bättre att ta upp den än att slösa ett specialkort. Försök att bryta spelets flyt medan motståndaren drar, genom att ta upp högen.",
+        "<strong>Spela inte höga kort samtidigt</strong> så länge man fortfarande drar kort. Chansen att bättre kort kommer är liten.",
+        "<strong>Spara specialkort.</strong> 2, 3 och 10 är värda mycket mer sent i spelet, så slösa inte bort dem tidigt.",
+        "<strong>Håll koll på högen.</strong> Ligger det redan två lika kort överst kan du kanske fullborda en Four of a Kind Burn."
+      ]
+    },
+    {
+      "id": "mittleres-spiel",
+      "h": "Mitten av spelet",
+      "items": [
+        "<strong>Bli av med låga kort.</strong> Spela ut 4, 5, 6 och 9 så snabbt som möjligt. Att behålla en 7:a på handen kan vara taktiskt klokt. Har din medspelare bara höga kort kvar måste hen ta upp högen.",
+        "<strong>Tänk på dina öppna kort.</strong> Har du ett lågt (öppet) kort som du inte kan lägga, spela en 2:a och hoppas att de andra också bara lägger låga kort.",
+        "<strong>Räkna kort.</strong> Kom ihåg vilka specialkort som redan har spelats. Är alla 10:or borta kan högen bara brännas med en Four of a Kind Burn.",
+        "<strong>Svaga öppna kort först.</strong> När du har kontroll över högen blir du tidigt av med dina sämsta öppna kort."
+      ]
+    },
+    {
+      "id": "endspiel",
+      "h": "Slutspelet",
+      "items": [
+        "<strong>Kombinera handkort med öppna kort.</strong> I slutet kan du spela dina sista handkort tillsammans med lika öppna kort, till exempel som avslutning på en Four of a Kind Burn.",
+        "<strong>Ta höga kort ur spelet.</strong> Har du mycket dåliga öppna kort kan till och med en burn med fyra 2:or eller fyra 3:or på höga kort vara vettig, så att de höga korten försvinner. Annars bör du hellre låta bli.",
+        "<strong>Ta upp frivilligt.</strong> Innan du spelar ett bra kort som 10:an och sedan inte blir av med dina öppna eller dolda kort, ta hellre upp en hög med bra kort.",
+        "<strong>Håll koll på motståndarna.</strong> Är det fortfarande flera spelare med och en av dem har bara 1–2 kort kvar, är hen ändå ute väldigt snabbt. Spela ändå i första hand för dig själv, även om hen går ut på det: hellre en spelare mindre, så behåller du dina höga kort och blir troligen inte Shithead. Koncentrera dig på de andra medspelarna.",
+        "<strong>Reset och att ta upp högen öppnar spelet.</strong> Efter en 2:a (och likaså efter en 4:a, det lägsta vanliga kortet) får nästa spelare lägga vilket kort som helst, alltså också vilket dolt kort som helst. Detsamma gäller när du måste ta upp högen.",
+        "<strong>Dolda kort är ren tur.</strong> Här finns ingen strategi, bara hopp – även om en del säger att det är skill 😉"
+      ]
+    }
+  ],
+  "spH": "Använd specialkorten rätt",
+  "spLead": "Varje förmåga förändrar spelet på sitt eget sätt. Den som behärskar timingen sticker ut från de andra och blir inte Shithead.",
+  "spNav": "Specialkort",
+  "sp": [
+    {
+      "rank": "2",
+      "h": "2 – Reset",
+      "p": "Kan alltid spelas, men är det lägsta kortet, och efteråt får nästa spelare lägga vad som helst. Spara den till lägen där högen är för hög."
+    },
+    {
+      "rank": "3",
+      "h": "3 – Osynlig",
+      "p": "Kraftigt underskattad. Med den kan du skicka vidare en hög med höga kort. Det finns en verklig chans att motståndaren har ett högre kort som dam eller kung, så spela hellre andra kort först innan du spelar 3:an. Dessutom är den ditt skyddsnät mot en 7:a."
+    },
+    {
+      "rank": "7",
+      "h": "7 – Lägre",
+      "p": "Nästa spelare måste lägga ett kort med samma eller lägre valör. 7:an kan spelas otroligt taktiskt. Den som behärskar den avgör ofta vem som blir Shithead."
+    },
+    {
+      "rank": "8",
+      "h": "8 – Hoppa över",
+      "p": "Blir starkare ju färre spelare som är kvar. Hoppa över spelaren som är på väg att gå ut, eller någon som spelar starkt just nu. Flera 8:or hoppar över flera spelare. Du kan också hoppa över så att det direkt blir din tur igen, och sedan till exempel lägga ett lägre kort som 9:an. Det fungerar dock bara om ordningen stämmer."
+    },
+    {
+      "rank": "10",
+      "h": "10 – Burn",
+      "p": "Det starkaste kortet. Det bränner högen och du får spela igen.",
+      "items": [
+        "Försök hellre spela kortet sist, som reserv, och bränn inte en stor hög tidigt. Då måste din medspelare ta upp en stor hög.",
+        "När du har bränt högen, lägg ditt lägsta kort.",
+        "Eftersom du får spela igen efter burn blir du senare väldigt bra av med dina (låga) öppna och dolda kort."
+      ]
+    },
+    {
+      "rank": "four",
+      "h": "Four of a Kind Burn",
+      "p": "Fyra lika kort i rad bränner högen. Har du räknat eller vet du att alla fyra korten finns på din hand, spela inte alla, utan försök hellre bränna med det sista kortet – så fullbordar du Four of a Kind Burn med flit."
+    }
+  ],
+  "mistakes": [
+    "<strong>Att ignorera motståndarnas öppna kort.</strong> Har alla bara låga kort öppna, håll högen hög och tvinga dem att ta upp. Särskilt med 7:an kan du spela taktiskt här. Ligger det till exempel en kung öppen hos en motståndare vet du att din Four of a Kind Burn med kungar inte fungerar just nu.",
+    "<strong>Att inte räkna.</strong> När alla fyra 2:or har spelats kan ingen nollställa längre, och det förändrar hela spelet. Kom också ihåg vilka kort motståndarna tar upp från högen. Särskilt specialkort!",
+    "<strong>Att lägga låga kort öppna.</strong> 4:or, 5:or och 6:or är svåra att spela i slutspelet.",
+    "<strong>Att slösa bort specialkort.</strong> En 2:a, 3:a eller 10:a är din nödutgång. Slösa inte bort den om du kan lägga vanligt.",
+    "<strong>Att dela upp par.</strong> Att spela lika kort tillsammans sparar drag, och med det fjärde lika kortet bränner du högen.",
+    "<strong>Att spela lika kort fel.</strong> Har du två kungar, motståndaren en och ingen annan något högre: spelar du båda på en gång lägger hen sin kung och du måste ta upp högen. Spelar du dem en i taget (du K, hen K, du K) måste hen ta upp den."
+  ],
+  "ctaPlayH": "Redo att spela?",
+  "ctaPlayP": "Starta ett spel och använd de här strategierna.",
+  "ctaPlayBtn": "Spela mot bottar",
+  "ctaRulesP": "Läs reglerna först."
+}

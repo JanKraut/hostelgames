@@ -1,0 +1,17 @@
+{
+  "h": "Czy mogę to położyć?",
+  "lead": "Krótki test. Na wierzchu leży karta, ty masz jedną w ręce.",
+  "top": "na wierzchu",
+  "mine": "twoja karta",
+  "q": "Możesz ją położyć?",
+  "next": "Następna karta",
+  "always2": "2 można zagrać zawsze – resetuje stos.",
+  "always3": "3 można zagrać zawsze – jest niewidzialna.",
+  "always10": "10 można zagrać zawsze – pali stos.",
+  "after2": "Po dwójce można wszystko.",
+  "after7ok": "Po siódemce musi być 7 lub niżej – pasuje.",
+  "after7no": "Po siódemce musi być 7 lub niżej.",
+  "same": "Ta sama wartość pasuje zawsze.",
+  "higher": "{mine} jest wyżej niż {top}.",
+  "lower": "{mine} jest niżej niż {top} – musiał(a)byś wziąć stos."
+}

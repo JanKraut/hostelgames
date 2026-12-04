@@ -1,0 +1,26 @@
+{
+  "h1": "Cambio",
+  "sub": "Vier Karten verdeckt, ein kurzer Blick, danach zählt nur dein Gedächtnis. Ein Hostel-Klassiker, den du in zwei Minuten lernst.",
+  "goal": "<strong>Das Ziel:</strong> Am Ende der Runde die niedrigste Summe in deinen Karten haben. Du siehst sie fast nie – also merk dir, was du angeschaut hast, tausch hohe Karten aus und behalte die anderen im Blick.",
+  "seo": {
+    "rulesT": "Cambio – Kartenspiel-Regeln",
+    "rulesD": "So spielst du Cambio mit einem normalen Kartenspiel: Austeilen, Kartenwerte, Fähigkeiten, Abwerfen gleicher Karten, „Cambio“ ansagen und Punkte – kurz und klar.",
+    "strategyT": "Cambio Strategie – Tipps fürs Abwerfen und Gewinnen",
+    "strategyD": "Cambio-Strategie-Guide: Karten merken, den schwarzen König nutzen, fremde Karten abwerfen, deinen Stand sichern und im besten Moment „Cambio“ rufen.",
+    "quickT": "Cambio Quickstart – Spickzettel, Werte und Fähigkeiten",
+    "quickD": "Cambio auf einen Blick: Kartenwerte mit rotem König minus 1, Fähigkeiten, eigenes und fremdes Abwerfen sowie „Cambio“ ansagen auf einem Bildschirm.",
+    "sheetT": "Cambio Punktezettel online – kostenlos, Runde für Runde",
+    "sheetD": "Der Cambio-Block im Browser: Kartensummen jeder Runde eintragen, der Gesamtstand wird automatisch gerechnet, auch mit rotem König bei −1. Ohne Anmeldung, gespeichert auf deinem Gerät."
+  },
+  "info": {
+    "players1": "2–3",
+    "mode1": "Gedächtnis-Duell",
+    "players2": "4–6",
+    "mode2": "schnelles Abwerfen",
+    "timeN": "20",
+    "similar": "Cabo, Tamalou, Golf",
+    "gearN": "54 Karten (mit Jokern)",
+    "gearAlt": "Ein Kartenspiel mit 52 Karten plus zwei Jokern",
+    "intro": "Cambio ist die schnellere, chaotischere Schwester von Cabo: vier verdeckte Karten, Sonderkarten zum Spicken und Tauschen und blitzschnelles Draufwerfen bei gleichem Wert. In zwei Minuten gelernt, und bei einer Runde bleibt es nie."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "h": "Mau-Mau at a glance",
+  "ruleH": "Your turn",
+  "rule": "<strong>5 cards</strong> each (32-card pack). Play 1 card matching the top card’s <strong>suit</strong> or <strong>rank</strong> – or draw 1 (play right away if it fits). First empty hand wins.",
+  "sp7": "<strong>Draw 2</strong> – stackable with another 7 (+4, +6…)",
+  "sp8": "<strong>Skip</strong> the next player (2 players: go again)",
+  "spJ": "<strong>Make a wish:</strong> fits any card (not an open 7) – choose the next suit",
+  "mau1": "<strong>“Mau!”</strong> – say it on your second-to-last card (forgot = penalty card)",
+  "mau2": "<strong>“Mau-Mau!”</strong> – say it on your last card to win the round",
+  "ctaStratP": "Card order, saving 7s and jacks and wishing smart suits.",
+  "ctaRulesP": "All details, examples, variants and FAQ."
+}

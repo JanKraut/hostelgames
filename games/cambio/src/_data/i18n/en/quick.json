@@ -1,0 +1,16 @@
+{
+  "h": "Cambio at a glance",
+  "ruleH": "Your turn",
+  "rule": "4 cards face down, peek at the <strong>2 nearest</strong> once. Draw 1: <strong>swap</strong> it face down (no power) <strong>or</strong> discard it &amp; use its power. Lowest total wins.",
+  "pow7": "<strong>Peek:</strong> look at 1 own card",
+  "pow9": "<strong>Spy:</strong> look at 1 opponent’s card",
+  "powJ": "<strong>Blind swap:</strong> yours ↔ opponent’s unseen",
+  "powK": "<strong>Look &amp; swap:</strong> peek 1 own + 1 other, then choose",
+  "powNote": "Only cards drawn and discarded straight away trigger a power. Red kings have no power (−1).",
+  "endH": "Stacking & calling “Cambio!”",
+  "stackOwn": "<strong>Stack own card:</strong> matching rank on pile? Throw it on anytime → 1 fewer card!",
+  "stackOther": "<strong>Stack opponent’s card:</strong> throw theirs on &amp; give them 1 of yours face down. Wrong = back + <strong>1 penalty card</strong>.",
+  "cambio": "<strong>Call “Cambio!”:</strong> instead of drawing → your cards are <strong>locked</strong>, 1 last turn each. <strong>Tie: the other player wins.</strong>",
+  "ctaStratP": "Cross-stacking, black king tactics and calling timing.",
+  "ctaRulesP": "All details, scoring example, variants and FAQ."
+}

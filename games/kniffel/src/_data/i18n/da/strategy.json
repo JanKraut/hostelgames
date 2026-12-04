@@ -1,0 +1,81 @@
+{
+  "h1": "Kniffel strategi",
+  "sub": "Held afgør hvert kast – men ikke hvad du får ud af det. Med disse tips rammer du oftere bonussen, vælger bedre felter og spilder færre point.",
+  "bonusNav": "Bonus",
+  "keepNav": "Beholde",
+  "boxesNav": "Vælg felt",
+  "strikeNav": "Strege",
+  "endNav": "Slutspil",
+  "principle": "Du har 13 ture til 13 felter. Hvert kast stiller ét spørgsmål: <strong>Hvor er dette kast mest værd – nu og for resten af spillet?</strong>",
+  "principleItems": [
+    "<strong>Bonussen afgør de fleste spil.</strong> Du får 35 point for en helt almindelig øverste del – mere end for et Fuldt hus.",
+    "<strong>Hold mulighederne åbne.</strong> Efter første kast bør du gemme terninger, der passer til flere felter: tre 6’ere hjælper til Seksere, 3 og 4 ens samt Kniffel.",
+    "<strong>Chance er dit sikkerhedsnet.</strong> Bruger du den for tidligt, ender du senere med at måtte strege et godt felt."
+  ],
+  "bonusH": "Sådan får du bonussen",
+  "bonusLead": "Til 63 point i øverste del skal du have tre terninger af hvert tal. Lad være med at regne summen med – hold bare øje med, hvor langt du er <strong>over eller under målet</strong>.",
+  "parH": "Eksempel: plus-minus-regnskab",
+  "parSum": "Øverste del",
+  "parP": "Fire 5’ere og fire 6’ere opvejer mere end rigeligt de svage Firere og Enere: <strong>+6 betyder, at bonussen er i hus.</strong> Får du kun to 6’ere (−6), skal de point hentes ind et andet sted.",
+  "bonusItems": [
+    "<strong>Høje tal tæller mest.</strong> Én 6’er over målet vejer lige så tungt som seks 1’ere. Gå derfor tidligt efter Femmere og Seksere i øverste del.",
+    "<strong>Tre er nok, fire er bedre.</strong> At skrive tre af et tal i øverste del er aldrig en fejl; kun to er kun okay ved Enere eller Toere.",
+    "<strong>Enere og Toere er din buffer.</strong> At mangle der koster højst 3 eller 6 point i forhold til målet."
+  ],
+  "keepH": "Hvilke terninger skal du gemme?",
+  "keepLead": "Efter første kast beslutter du, hvad du går efter. Tommelfingerregler fra top til bund:",
+  "keepItems": [
+    "<strong>Tre eller fire ens:</strong> gem dem. De passer i øverste del, til 3 eller 4 ens og til Kniffel.",
+    "<strong>Fire i træk (2-3-4-5 eller 3-4-5-6):</strong> gem dem og gå efter Stor straight – du har allerede den Lille.",
+    "<strong>To par:</strong> gem begge, hvis Fuldt hus stadig er frit. Ellers gem det højeste par.",
+    "<strong>Ét par:</strong> gem det, hvis det tilsvarende felt øverst stadig er frit. Ofr hellere et par 1’ere for en 5’er eller 6’er.",
+    "<strong>Intet brugbart:</strong> gem 5’ere og 6’ere og slå igen – det holder Seksere, 3 ens og Chance åbne."
+  ],
+  "oddsH": "Dine chancer med to kast tilbage",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Fuldt hus",
+    "Stor straight",
+    "Stor straight",
+    "Lille straight"
+  ],
+  "oddsNote": "Guld: gem, stiplet: slå to gange mere. En Kniffel fra bunden lykkes i knap 5 % af alle ture – regn ikke med den, men tag den, når den kommer.",
+  "boxesH": "Vælg det rigtige felt",
+  "boxesLead": "I slutningen af en tur passer et kast ofte i flere felter. Sådan vælger du:",
+  "boxes": [
+    "<strong>Tag faste point, når de kommer.</strong> Fuldt hus, straights og Kniffel giver altid det samme – uanset tallene.",
+    "<strong>Høje kast i 3 ens, lave øverst.</strong> Tre 6’ere er meget værd i 3 ens; tre 2’ere giver næsten ingenting der, men under Toere rammer de præcis målet.",
+    "<strong>4 ens med lave tal?</strong> Fire 2’ere hører til under Toere (+2 over målet), ikke i 4 ens.",
+    "<strong>Chance først fra cirka 22 point.</strong> Under det er den for værdifuld – gem den til en tur, der ikke passer andre steder.",
+    "<strong>En tidlig Kniffel i 1’ere?</strong> Skriv den som Kniffel alligevel: 50 point slår ethvert felt øverst."
+  ],
+  "strikeH": "Hvilket felt skal du strege?",
+  "strikeLead": "Skal du skrive 0, så læg det der, hvor det koster dig mindst. Gode ofre, nogenlunde i denne rækkefølge:",
+  "strike": [
+    "<strong>Enere</strong> – højst 5 point, og du mister kun 3 i forhold til bonusmålet.",
+    "<strong>Kniffel</strong> – når der kun er få runder tilbage, er chancen for at slå én lille.",
+    "<strong>Stor straight</strong> – hvis Lille straight allerede er udfyldt, og terningerne ikke passer.",
+    "<strong>Toere</strong> – så længe bonussen stadig er inden for rækkevidde."
+  ],
+  "strikeNever": "<strong>Streg aldrig tidligt:</strong> Femmere, Seksere og Chance. De giver flest point – og bonussen afhænger af de høje tal.",
+  "endH": "Slutspillet",
+  "end": [
+    "<strong>Tæl de frie felter.</strong> Mangler du både Fuldt hus og Stor straight i de sidste runder, så gå efter den sværeste først.",
+    "<strong>Regn på bonussen.</strong> Mangler du kun få point op til 63, så gå målrettet efter det sidste felt øverst.",
+    "<strong>Bagud? Tag chancer.</strong> En Kniffel eller Stor straight kan vende spillet – små sikre point kan ikke.",
+    "<strong>Foran? Spil sikkert.</strong> Tag faste point med, og hold Chance åben til det sidste."
+  ],
+  "mistakes": [
+    "<strong>At bruge Chance på første tur</strong> – så er sikkerhedsnettet væk.",
+    "<strong>At skrive to 6’ere under Seksere</strong> – det er allerede 6 point under målet.",
+    "<strong>At tage 3 ens med lave tal</strong>, mens feltet øverst stadig er frit.",
+    "<strong>At jagte Kniffel stædigt</strong>, når et Fuldt hus eller en straight næsten er der.",
+    "<strong>Ikke at regne efter</strong> – om bonussen stadig kan nås, afgør hvad du streger."
+  ],
+  "ctaSheetH": "Prøv det af",
+  "ctaSheetP": "Online-pointblokken viser dig, hvor langt du er fra bonussen.",
+  "ctaSheetBtn": "Åbn pointblokken",
+  "ctaRulesH": "Læs reglerne",
+  "ctaRulesP": "Alle felter, point og varianter i detaljer."
+}

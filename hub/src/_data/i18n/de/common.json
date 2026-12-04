@@ -1,0 +1,54 @@
+{
+  "seo": {
+    "title": "Hostel Games – Kartenspiele aus allen Hostels der Welt",
+    "description": "Regeln, Strategie, Spickzettel und Spiele gegen Bots für die Kartenspiele, die in Hostels auf der ganzen Welt gespielt werden."
+  },
+  "h1": "Die Kartenspiele aus den Hostels der Welt",
+  "sub": "Regeln in ein paar Minuten lernen, dann losspielen.",
+  "catsNav": "Kategorien",
+  "categories": {
+    "cards": {
+      "name": "Kartenspiele",
+      "lead": "Ein Kartenspiel, ein paar Regeln – und der Abend ist gerettet."
+    },
+    "drinking": {
+      "name": "Trinkspiele",
+      "lead": "Für den Gemeinschaftsraum und die Bar, mit allem, was im Glas ist."
+    },
+    "dice": {
+      "name": "Würfelspiele",
+      "lead": "Eine Handvoll Würfel, etwas Glück und viel Geschrei."
+    }
+  },
+  "catSoon": "Kommt bald.",
+  "mLanguages": "{n} Sprachen",
+  "mBots": "gegen Bots spielen",
+  "mPlayers": "{min}–{max} Spieler",
+  "mSheet": "mit Online-Block",
+  "sheetOpen": "Online-Block öffnen →",
+  "draft": "Entwurf – nur Vorschau",
+  "games": {
+    "asshole": {
+      "name": "Arschloch",
+      "tagline": "Gewinnen und König werden – verlieren und die besten Karten abgeben"
+    },
+    "cabo": {
+      "name": "Cabo",
+      "tagline": "Anschauen, tauschen, merken – sag Cabo mit der niedrigsten Hand"
+    },
+    "cambio": {
+      "name": "Cambio",
+      "tagline": "Vier verdeckte Karten, ein gutes Gedächtnis – die niedrigste Summe gewinnt"
+    },
+    "president": {
+      "name": "President",
+      "tagline": "Als Erster alle Karten loswerden, President werden – und den Bettler seine besten Karten abgeben lassen"
+    },
+    "shithead": {
+      "name": "Shithead",
+      "tagline": "Das Kartenspiel aus allen Hostels der Welt"
+    }
+  },
+  "shH": "Seite teilen",
+  "shLead": "Lass die anderen am Tisch den Code scannen. Jeder kann sich dann ein Spiel und seine eigene Sprache aussuchen."
+}

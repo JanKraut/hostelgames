@@ -20,6 +20,7 @@
 //   import { createLanguages } from "@hostelgames/core/languages";
 //   export default createLanguages(site, new URL("./i18n/", import.meta.url));
 import { existsSync, readFileSync } from "node:fs";
+import { readTexts } from "./texts.js";
 
 export const DEFAULT_LANGUAGE = "en";
 
@@ -87,11 +88,11 @@ export function languageList(codes, baseUrl) {
  * The languages of a site, in menu order, each with its texts: for English, then each
  * fallback, then the language itself, first the standard texts, then the site's own.
  * @param {object} site      from createSite(); site.game.languages are the codes
- * @param {URL} i18nDir      folder with one <code>.json per language
+ * @param {URL} i18nDir      folder with one <code>/ folder per language (see lib/texts.js)
  */
 export function createLanguages(site, i18nDir) {
   const codes = site.game?.languages ?? [DEFAULT_LANGUAGE];
-  const load = (code) => JSON.parse(readFileSync(new URL(`${code}.json`, i18nDir), "utf8"));
+  const load = (code) => readTexts(i18nDir, code);
 
   return languageList(codes, site.origin + site.pathPrefix).map((lang) => {
     // A fallback the site doesn't offer is skipped: English then fills the gap.

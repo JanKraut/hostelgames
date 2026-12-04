@@ -1,0 +1,28 @@
+{
+  "h": "King’s Cup v kostce",
+  "ruleH": "Tvůj tah",
+  "rule": "Vytáhni <strong>jednu kartu</strong> z kruhu kolem kelímku, ukaž ji a splň její pravidlo. <strong>Protržený kruh</strong> = doušek. Hraje se po směru hodinových ručiček.",
+  "cardsH": "Karty",
+  "c_a": "pijí všichni; přestaneš až po člověku po tvé pravici",
+  "c_2": "urči někoho, kdo si dá doušek",
+  "c_3": "doušek si dáš ty",
+  "c_4": "kdo se poslední dotkne země, pije",
+  "c_5": "pijí všichni kluci",
+  "c_6": "pijí všechny holky",
+  "c_7": "kdo poslední ukáže nahoru, pije",
+  "c_8": "pije pokaždé, když piješ ty",
+  "c_9": "kdo první zaváhá, pije",
+  "c_10": "kdo první zaváhá, pije",
+  "c_j": "nové pravidlo do konce hry",
+  "c_q": "odpověď na otázku = doušek",
+  "c_k": "nalij trochu svého pití do kelímku",
+  "kings1": "<strong>1. až 3. král:</strong> nalít trochu do kelímku",
+  "kings4": "<strong>4. král:</strong> vypít kelímek – na tolik doušků, kolik je potřeba. Konec hry.",
+  "safe": [
+    "<strong>Doušky, nikdy panáky</strong> – a nikdo nemusí pít alkohol.",
+    "<strong>Voda na stole</strong>, pauzy jsou v pohodě, po hře nikdy za volant.",
+    "<strong>Máš dost?</strong> Tak končíš – bez diskuze."
+  ],
+  "ctaStratP": "Bezpečné tahání, záludné karty, králové a vlastní tempo.",
+  "ctaRulesP": "Každá karta podrobně, varianty a FAQ."
+}

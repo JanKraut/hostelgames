@@ -1,0 +1,81 @@
+{
+  "h1": "Estratégia de Kniffel",
+  "sub": "A sorte decide cada lançamento – mas não o que fazes com ele. Com estas dicas consegues o bónus mais vezes, escolhes melhores casas e desperdiças menos pontos.",
+  "bonusNav": "Bónus",
+  "keepNav": "Guardar dados",
+  "boxesNav": "Escolher casas",
+  "strikeNav": "Riscar",
+  "endNav": "Fim do jogo",
+  "principle": "Tens 13 jogadas para 13 casas. Cada lançamento faz uma pergunta: <strong>Onde é que este lançamento vale mais – agora e para o resto do jogo?</strong>",
+  "principleItems": [
+    "<strong>O bónus decide a maioria dos jogos.</strong> Recebes 35 pontos por uma parte superior perfeitamente normal – mais do que por um Full house.",
+    "<strong>Mantém-te flexível.</strong> Depois do primeiro lançamento, guarda dados que sirvam para várias casas: três 6 ajudam em Seis, Trio, Quadra e Kniffel.",
+    "<strong>A Sorte é a tua rede de segurança.</strong> Se a gastares cedo, mais tarde vais ter de riscar uma casa boa."
+  ],
+  "bonusH": "Conseguir o bónus",
+  "bonusLead": "Para 63 pontos na parte superior precisas de três dados de cada número. Não acompanhes a soma total – apenas o quanto estás <strong>acima ou abaixo da meta</strong>.",
+  "parH": "Exemplo: conta de mais e menos",
+  "parSum": "Parte superior",
+  "parP": "Quatro 5 e quatro 6 compensam de sobra os Quatros e Uns fracos: <strong>+6 significa que o bónus está seguro.</strong> Com apenas dois 6 (−6), tens de recuperar esses pontos noutro lado.",
+  "bonusItems": [
+    "<strong>Os números altos contam mais.</strong> Um 6 acima da meta vale tanto como seis 1. Por isso joga cedo para os Cincos e Seis em cima.",
+    "<strong>Três chegam, quatro é melhor.</strong> Apontar três de um número na parte superior nunca é um erro; dois só nos Uns ou Dois.",
+    "<strong>Uns e Dois são a tua margem.</strong> Ficar abaixo da meta aí custa no máximo 3 ou 6 pontos."
+  ],
+  "keepH": "Que dados guardar?",
+  "keepLead": "Depois do primeiro lançamento decides para o que vais jogar. Regras práticas, de cima para baixo:",
+  "keepItems": [
+    "<strong>Três ou quatro iguais:</strong> guarda-os. Servem para a parte superior, Trio ou Quadra e Kniffel.",
+    "<strong>Quatro seguidos (2-3-4-5 ou 3-4-5-6):</strong> guarda-os e tenta a Sequência grande – a pequena já está garantida.",
+    "<strong>Dois pares:</strong> guarda ambos se o Full house ainda estiver livre. Caso contrário, guarda o par mais alto.",
+    "<strong>Um par:</strong> guarda-o se a casa superior correspondente ainda estiver livre. Mais vale abdicar de um par de 1 por um 5 ou 6.",
+    "<strong>Nada de útil:</strong> guarda os 5 e os 6 e volta a lançar – isso mantém abertas Seis, Trio e Sorte."
+  ],
+  "oddsH": "As tuas hipóteses com dois lançamentos",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Full house",
+    "Sequência grande",
+    "Sequência grande",
+    "Sequência pequena"
+  ],
+  "oddsNote": "Dourado: guardar; tracejado: lançar mais duas vezes. Um Kniffel do zero acontece em apenas cerca de 5 % das jogadas completas – não contes com ele, mas aproveita-o quando sair.",
+  "boxesH": "Escolher a casa certa",
+  "boxesLead": "No fim de uma jogada, um lançamento serve muitas vezes para várias casas. Eis como decidir:",
+  "boxes": [
+    "<strong>Aproveita pontos fixos quando saem.</strong> Full house, sequências e Kniffel valem sempre o mesmo – quaisquer que sejam os números.",
+    "<strong>Lançamentos altos para Trio, baixos para cima.</strong> Três 6 valem muito em Trio; três 2 mal dão pontos aí, mas em Dois atingem exatamente a meta.",
+    "<strong>Quadra com números baixos?</strong> Quatro 2 pertencem a Dois (+2 na meta), não à Quadra.",
+    "<strong>Sorte só a partir de cerca de 22 pontos.</strong> Abaixo disso é demasiado valiosa – guarda-a para uma jogada que não sirva em mais lado nenhum.",
+    "<strong>Um Kniffel cedo de 1?</strong> Aponta-o mesmo assim como Kniffel: 50 pontos batem qualquer casa superior."
+  ],
+  "strikeH": "Que casa riscar?",
+  "strikeLead": "Se tiveres de apontar um 0, põe-no onde te custe menos. Bons sacrifícios, mais ou menos por esta ordem:",
+  "strike": [
+    "<strong>Uns</strong> – no máximo 5 pontos, e só ficas 3 abaixo da meta para o bónus.",
+    "<strong>Kniffel</strong> – quando já faltam poucas rondas, a probabilidade de sair um é pequena.",
+    "<strong>Sequência grande</strong> – se a Sequência pequena já estiver preenchida e os dados não ajudarem.",
+    "<strong>Dois</strong> – desde que o bónus ainda esteja ao alcance."
+  ],
+  "strikeNever": "<strong>Nunca risques cedo:</strong> Cincos, Seis e Sorte. Dão mais pontos – e o bónus depende dos números altos.",
+  "endH": "O fim do jogo",
+  "end": [
+    "<strong>Conta as casas livres.</strong> Se nas últimas rondas ainda precisares de Full house e Sequência grande, tenta primeiro a mais difícil.",
+    "<strong>Faz as contas ao bónus.</strong> Se te faltarem poucos pontos para os 63, joga de propósito para a última casa superior.",
+    "<strong>Estás atrás? Arrisca.</strong> Um Kniffel ou uma Sequência grande podem virar o jogo – pontos pequenos e seguros não.",
+    "<strong>Estás à frente? Joga pelo seguro.</strong> Aproveita pontos fixos e mantém a Sorte aberta até ao fim."
+  ],
+  "mistakes": [
+    "<strong>Usar a Sorte na primeira jogada</strong> – depois ficas sem rede de segurança.",
+    "<strong>Apontar dois 6 em Seis</strong> – já são 6 pontos abaixo da meta.",
+    "<strong>Usar Trio com números baixos</strong> quando a casa superior ainda está livre.",
+    "<strong>Insistir no Kniffel</strong> quando um Full house ou uma sequência já está quase lá.",
+    "<strong>Não fazer contas</strong> – saber se o bónus ainda é possível decide o que riscas."
+  ],
+  "ctaSheetH": "Experimenta",
+  "ctaSheetP": "A folha de pontuação online mostra quanto te falta para o bónus.",
+  "ctaSheetBtn": "Abrir folha de pontos",
+  "ctaRulesH": "Lê as regras",
+  "ctaRulesP": "Todas as casas, pontos e variantes em detalhe."
+}

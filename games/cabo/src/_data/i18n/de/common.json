@@ -1,0 +1,26 @@
+{
+  "h1": "Cabo",
+  "sub": "Anschauen, tauschen, merken: ein schnelles Gedächtnis-Kartenspiel für 2 bis 5 Leute mit normalen Spielkarten. Einmal lesen, eine Runde spielen, fertig.",
+  "seo": {
+    "rulesT": "Cabo Regeln – So geht das Kartenspiel",
+    "rulesD": "Cabo mit normalen Spielkarten erklärt: Austeilen, Kartenwerte, Anschauen, Spionieren und Tauschen, „Cabo“ ansagen, Punkte und Varianten.",
+    "strategyT": "Cabo Strategie – Tipps für die niedrigste Summe",
+    "strategyD": "Cabo-Strategie-Guide: Merktricks, Nachzieh- oder Ablagestapel, Fähigkeiten klug nutzen, mehrere Karten tauschen und im richtigen Moment „Cabo“ sagen.",
+    "quickT": "Cabo Quickstart – Spickzettel und Fähigkeiten",
+    "quickD": "Cabo auf einen Blick: Kartenwerte, Fähigkeiten von 7 bis Dame, Multi-Tausch und „Cabo“ ansagen auf einem Bildschirm.",
+    "sheetT": "Cabo Punktezettel online – kostenlos, Runde für Runde",
+    "sheetD": "Der Cabo-Block im Browser: Kartensummen jeder Runde eintragen, Strafpunkte und die 100-Punkte-Regel werden automatisch gerechnet. Ohne Anmeldung, gespeichert auf deinem Gerät."
+  },
+  "info": {
+    "players1": "2–3",
+    "mode1": "knappes Duell",
+    "players2": "4–5",
+    "mode2": "wildes Tauschen",
+    "timeN": "20",
+    "similar": "Cambio, Golf, Skyjo",
+    "gearN": "52 Karten (ohne Joker)",
+    "gearAlt": "Ein normales Kartenspiel mit 52 Karten",
+    "intro": "Cabo ist ein flottes Gedächtnis-Kartenspiel, bei dem deine vier Karten verdeckt liegen und du sie nur kurz siehst. Tausche klug, behalte den Tisch im Blick und sag Cabo an, bevor jemand weniger Punkte hat – einfach mit einem normalen Kartenspiel."
+  },
+  "goal": "<strong>Das Ziel:</strong> Am Ende jeder Runde möglichst wenige Punkte vor dir liegen haben. Der Haken: Deine vier Karten liegen verdeckt, und du kennst sie nur, wenn du sie dir merkst."
+}

@@ -1,0 +1,24 @@
+{
+  "h1": "Jule",
+  "sub": "Ein Würfel, Zettel und Stift: Würfle die Zahlen <strong>1 bis 6 der Reihe nach</strong> und streiche sie danach von 6 bis 1 wieder weg. Die leise Fassung, die <strong>Stumme Jule</strong>, geht genauso – nur wer einen Ton von sich gibt, fängt von vorn an.",
+  "seo": {
+    "rulesT": "Jule Würfelspiel Regeln – auch Stumme Jule",
+    "rulesD": "So geht Jule: mit einem Würfel 1 bis 6 der Reihe nach würfeln, dann zurück von 6 bis 1. Aufbau, Beispielrunde, Rückweg, Wertung, Stumme Jule, Varianten und FAQ.",
+    "strategyT": "Jule Strategie – Chancen und Stumme-Jule-Taktik",
+    "strategyD": "Ehrlicher Jule-Strategie-Guide: echte Würfelchancen, warum Pechsträhnen normal sind, wie du bei der Stummen Jule ernst bleibst und welche Variante zur Runde passt.",
+    "quickT": "Jule Quickstart – Spickzettel und Stumme Jule",
+    "quickD": "Jule auf einen Blick: Hinweg 1 bis 6, Rückweg 6 bis 1, neue 6 zum Umdrehen und die Stumme Jule auf einem Bildschirm."
+  },
+  "goal": "<strong>Das Ziel:</strong> Würfle als Erste oder Erster alle Zahlen von 1 bis 6 in der richtigen Reihenfolge – und danach den ganzen Weg zurück von 6 bis 1.",
+  "info": {
+    "players1": "2–4",
+    "mode1": "schnelle Runde",
+    "players2": "5+",
+    "mode2": "je mehr, desto lustiger",
+    "timeN": "15",
+    "similar": "Schocken, Mäxchen, Kniffel",
+    "gearN": "1 Würfel, Zettel & Stift",
+    "gearAlt": "Ein Würfel, ein Zettel und ein Stift",
+    "intro": "Jule ist reines Glück und in einer Minute erklärt – ideal für Kinder, für die Wartezeit in der Hostelküche und für alle, die einfach nur würfeln wollen. Das Spiel steht in fast jeder deutschen Spielesammlung, meist zusammen mit seiner hinterlistigen Schwester, der Stummen Jule."
+  }
+}

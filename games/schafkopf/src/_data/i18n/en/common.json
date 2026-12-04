@@ -1,0 +1,26 @@
+{
+  "h1": "Schafkopf",
+  "sub": "Bavaria's national card game: four players, 32 cards and a set of trumps unlike any other – the Ober and Unter always win. Two against two, or one against all.",
+  "goal": "<strong>The goal:</strong> together with your partner – or alone in a Solo – take tricks worth at least <strong>61 of the 120 card points</strong>.",
+  "seo": {
+    "rulesT": "Schafkopf rules – the Bavarian card game explained",
+    "rulesD": "How to play Schafkopf: dealing, the 14 trumps, card points, Sauspiel, Wenz and Solo, announcing, tricks, scoring with Schneider and Laufende, variants and FAQ.",
+    "strategyT": "Schafkopf Strategy – Tips for the Player and the Defenders",
+    "strategyD": "Play Schafkopf better: when a Sauspiel, Wenz or Solo is worth it, which ace to call, pulling trumps, smearing points, counting card points and common mistakes.",
+    "quickT": "Schafkopf Quick Start – Cheat Sheet with Trumps and Card Points",
+    "quickD": "Schafkopf at a glance: the 14 trumps, card points, Sauspiel, Wenz and Solo, following suit and the tariff with Schneider, Schwarz and Laufende on one screen.",
+    "sheetT": "Schafkopf Score Sheet Online – Free, for Four Players",
+    "sheetD": "The Schafkopf score sheet in your browser: enter each game, the value with Schneider, Laufende and Kontra is worked out and shared out automatically. No sign-up, saved on your device."
+  },
+  "info": {
+    "players1": "4",
+    "mode1": "the classic table",
+    "players2": "5",
+    "mode2": "dealer sits out",
+    "timeN": "90",
+    "similar": "Doppelkopf, Skat, Watten",
+    "gearN": "32 cards, paper & pen",
+    "gearAlt": "A pack of 32 playing cards",
+    "intro": "In Bavarian pubs Schafkopf is as much part of the table as the beer. It takes an evening to learn and a lifetime to master. This page explains the standard rules – and you can play with an ordinary French-suited Skat pack if you don't have Bavarian cards."
+  }
+}

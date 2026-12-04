@@ -1,0 +1,114 @@
+{
+  "h1": "Don’t be the Shithead",
+  "sub": "The ultimate Shithead strategy guide. The game is easy to learn, but its mix of luck and strategy gives it surprising depth.",
+  "principle": "Shithead isn’t about winning. It’s about <strong>not losing</strong>. Play tactically for yourself, because in the end you only want one thing: not to be the Shithead.",
+  "principleNav": "Basic principle",
+  "swapH": "Before the game: the swap",
+  "swapLead": "The card swap at the start is one of the most important strategic decisions. All the other players see your face-up cards, and they’re locked in. So choose wisely.",
+  "swapNav": "Swap",
+  "upH": "What goes on top (face-up):",
+  "up": [
+    "<strong>The 10 – always.</strong> If you have a 10 before the start, put it down as a face-up card. Play it as the last of your face-up cards. Thanks to the burn you go again right away and can immediately play a face-down card.",
+    "<strong>Several 10s:</strong> Don’t necessarily put both face-up. Played together they are one single move instead of several. Better keep one in your hand as a backup.",
+    "<strong>Special cards:</strong> Any card with an ability is good. The invisible 3 and the 10 are the strongest in the late game. The 2 is good too, but the next player can play anything after it.",
+    "<strong>High cards (K, Q, J):</strong> They’re easy to play, because only a few cards beat them.",
+    "<strong>Pairs:</strong> You play two matching face-up cards at the same time. If there’s a 10 next to them, take two low matching cards rather than two different high ones. With the 10 behind them, the low value doesn’t matter."
+  ],
+  "notUp": "<strong>What doesn’t go on top:</strong> low cards like 4, 5 and 6. In the endgame you can hardly play them, and then you have to play them without any hand cards.",
+  "exH": "Example swap",
+  "exBefore": "Dealt",
+  "exAfter": "After the swap",
+  "exHand": "Hand",
+  "exUp": "Face-up",
+  "exAlt": "Example swap. Dealt: face-up 4, 8 and queen, in hand 10, 5 and king. After the swap: face-up 10, king and queen, in hand 4, 5 and 8.",
+  "exWhy": "<strong>Why?</strong> You get rid of the low cards early, while there are still cards to draw. Only strong cards lie on top, and in the end the 10 gives you a direct path to your face-down cards.",
+  "exVariant": "<strong>Variant:</strong> face-up 10 · 6 · 6. The pair plus the 10 saves moves.",
+  "exVariantAlt": "Variant: face-up 10, 6 and 6",
+  "phases": [
+    {
+      "id": "fruehes-spiel",
+      "h": "Early game",
+      "items": [
+        "<strong>Picking up early is okay.</strong> A small pile at the start hardly hurts and sometimes brings good cards. A big pile of low cards at the end is the real problem.",
+        "<strong>Bad starting hand:</strong> Try to draw as quickly as possible, or pick up the pile. If it only has 3–4 cards and they improve your hand, picking up is often better than wasting a special card. Try to break the flow of the game while your opponent is drawing by picking up the pile.",
+        "<strong>Don’t play high cards at the same time</strong> while there are still cards to draw. The chance that better cards will come is low.",
+        "<strong>Hoard special cards.</strong> 2, 3 and 10 are worth much more in the late game, so don’t waste them early.",
+        "<strong>Keep an eye on the pile.</strong> If two matching cards are already on top, you might be able to complete a Four of a Kind Burn."
+      ]
+    },
+    {
+      "id": "mittleres-spiel",
+      "h": "Middle game",
+      "items": [
+        "<strong>Get rid of low cards.</strong> Play 4, 5, 6 and 9 as quickly as possible. Keeping a 7 in your hand can make tactical sense. If your opponent only has high cards left, they have to pick up.",
+        "<strong>Think of your face-up cards.</strong> If you have a low (face-up) card you can’t play, play a 2 and hope the others also only play low cards.",
+        "<strong>Count cards.</strong> Remember which special cards have already been played. If all the 10s are gone, the pile can only be burned with a Four of a Kind Burn.",
+        "<strong>Weak face-up cards first.</strong> When you control the pile, you get rid of your worst face-up cards early."
+      ]
+    },
+    {
+      "id": "endspiel",
+      "h": "Endgame",
+      "items": [
+        "<strong>Combine hand cards with face-up cards.</strong> At the end you can play your last hand cards together with matching face-up cards, for example to finish a Four of a Kind Burn.",
+        "<strong>Take high cards out of the game.</strong> If you have very bad face-up cards, even a burn with four 2s or four 3s on high cards can make sense, so the high cards are gone. Otherwise you’d better not play it.",
+        "<strong>Pick up voluntarily.</strong> Before you play a good card like the 10 and then can’t get rid of your face-up or face-down cards, rather pick up a pile with good cards.",
+        "<strong>Watch your opponents.</strong> If several players are still in the game and one of them only has 1–2 cards left, they’ll be out very quickly anyway. Still play for yourself first, even if that lets them go out: better one player fewer, while you keep your high cards and probably won’t be the Shithead. Focus on the other players.",
+        "<strong>Reset and picking up open up the game.</strong> After a 2 (and likewise after a 4, the lowest normal card) the next player can play any card, including any face-down card. The same applies when you have to pick up.",
+        "<strong>Face-down cards are pure luck.</strong> There’s no strategy here, only hope – although some say it’s skill 😉"
+      ]
+    }
+  ],
+  "spH": "Using special cards well",
+  "spLead": "Each ability changes the game in its own way. Whoever masters the timing stands out from the others and won’t be the Shithead.",
+  "spNav": "Special cards",
+  "sp": [
+    {
+      "rank": "2",
+      "h": "2 – Reset",
+      "p": "Can always be played, but it’s the lowest card, and the next player can play anything after it. Save it for moments when the pile is too high."
+    },
+    {
+      "rank": "3",
+      "h": "3 – Invisible",
+      "p": "Seriously underrated. With it you can pass on a pile with high cards. There’s a real chance your opponent has a higher card like a queen or king, so play other cards first before you play the 3. It’s also your safety net against a 7."
+    },
+    {
+      "rank": "7",
+      "h": "7 – Lower",
+      "p": "The next player has to play a card of the same or lower value. The 7 can be played incredibly tactically. Whoever masters it often decides who becomes the Shithead."
+    },
+    {
+      "rank": "8",
+      "h": "8 – Skip",
+      "p": "Gets stronger the fewer players are left. Skip the player who’s about to go out, or someone who’s playing well right now. Several 8s skip several players. You can also skip so that it’s your turn again right away, and then play a lower card like the 9, for example. But that only works if the order fits."
+    },
+    {
+      "rank": "10",
+      "h": "10 – Burn",
+      "p": "The strongest card. It burns the pile and you go again.",
+      "items": [
+        "Rather try to play the card last, as a backup, and don’t burn a big pile early. That way your opponent has to pick up a big pile.",
+        "After you’ve burned, put down your lowest card.",
+        "Because you go again after the burn, later on you can get rid of your (low) face-up and face-down cards very well."
+      ]
+    },
+    {
+      "rank": "four",
+      "h": "Four of a Kind Burn",
+      "p": "Four matching cards in a row burn the pile. If you’ve counted or know that all four cards are in your hand, don’t play them all, but rather try to burn with the last card – that’s how you complete the Four of a Kind Burn on purpose."
+    }
+  ],
+  "mistakes": [
+    "<strong>Ignoring your opponents’ face-up cards.</strong> If they all only have low cards face-up, keep the pile high and force them to pick up. Especially with the 7 you can play tactically here. If an opponent has a king face-up, for example, you know your Four of a Kind Burn with kings won’t work right now.",
+    "<strong>Not counting.</strong> Once all four 2s have been played, nobody can reset anymore, and that changes the whole game. Also remember which cards your opponents pick up from the pile. Especially special cards!",
+    "<strong>Putting low cards face-up.</strong> 4s, 5s and 6s are hard to play in the endgame.",
+    "<strong>Giving away special cards.</strong> A 2, 3 or 10 is your emergency exit. Don’t give it away if you can play normally.",
+    "<strong>Splitting up pairs.</strong> Playing matching cards together saves moves, and with the fourth matching card you burn the pile.",
+    "<strong>Playing matching cards wrong.</strong> You have two kings, your opponent one and nobody has anything higher: if you play both at once, they play their king and you have to pick up. If you play them one at a time (you K, them K, you K), they have to pick up."
+  ],
+  "ctaPlayH": "Ready to play?",
+  "ctaPlayP": "Start a game and put these strategies to work.",
+  "ctaPlayBtn": "Play against bots",
+  "ctaRulesP": "Read the rules first."
+}

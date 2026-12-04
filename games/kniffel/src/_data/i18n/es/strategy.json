@@ -1,0 +1,81 @@
+{
+  "h1": "Estrategia de Kniffel",
+  "sub": "La suerte decide cada tirada, pero no lo que haces con ella. Con estos consejos conseguirás el bonus más a menudo, elegirás mejores casillas y desperdiciarás menos puntos.",
+  "bonusNav": "Bonus",
+  "keepNav": "Apartar dados",
+  "boxesNav": "Elegir casilla",
+  "strikeNav": "Tachar",
+  "endNav": "Final",
+  "principle": "Tienes 13 turnos para 13 casillas. Cada tirada plantea una pregunta: <strong>¿Dónde vale más esta tirada, ahora y para el resto de la partida?</strong>",
+  "principleItems": [
+    "<strong>El bonus decide la mayoría de las partidas.</strong> Consigues 35 puntos por una parte superior normal y corriente: más que por un Full.",
+    "<strong>Mantente flexible.</strong> Tras la primera tirada, aparta dados que sirvan para varias casillas: tres 6 ayudan para Seises, Trío, Póker y Kniffel.",
+    "<strong>Suerte es tu red de seguridad.</strong> Si la gastas pronto, luego tendrás que tachar una casilla buena."
+  ],
+  "bonusH": "Conseguir el bonus",
+  "bonusLead": "Para llegar a 63 puntos en la parte superior necesitas tres dados de cada número. No vayas sumando el total: lleva solo la cuenta de cuánto estás <strong>por encima o por debajo del objetivo</strong>.",
+  "parH": "Ejemplo: cuenta de más y menos",
+  "parSum": "Parte superior",
+  "parP": "Cuatro 5 y cuatro 6 compensan de sobra los Cuatros y Unos flojos: <strong>+6 significa que el bonus está asegurado.</strong> Con solo dos 6 (−6), tendrás que recuperar esos puntos en otro sitio.",
+  "bonusItems": [
+    "<strong>Los números altos cuentan más.</strong> Un 6 por encima del objetivo vale tanto como seis 1. Así que apunta pronto a Cincos y Seises arriba.",
+    "<strong>Con tres basta, con cuatro mejor.</strong> Anotar tres iguales en la parte superior nunca es un error; dos, solo en Unos o Doses.",
+    "<strong>Unos y Doses son tu colchón.</strong> Quedarte corto ahí cuesta como mucho 3 o 6 puntos respecto al objetivo."
+  ],
+  "keepH": "¿Qué dados apartar?",
+  "keepLead": "Tras la primera tirada decides a qué vas. Reglas prácticas, de arriba abajo:",
+  "keepItems": [
+    "<strong>Tres o cuatro iguales:</strong> apártalos. Sirven para la parte superior, Trío o Póker y Kniffel.",
+    "<strong>Cuatro seguidos (2-3-4-5 o 3-4-5-6):</strong> apártalos y ve a por la Escalera grande: la pequeña ya la tienes asegurada.",
+    "<strong>Dos parejas:</strong> aparta ambas si el Full sigue libre. Si no, quédate con la pareja más alta.",
+    "<strong>Una pareja:</strong> apártala si su casilla superior sigue libre. Mejor sacrificar una pareja de 1 por un 5 o un 6.",
+    "<strong>Nada útil:</strong> aparta los 5 y los 6 y vuelve a tirar: así mantienes abiertas Seises, Trío y Suerte."
+  ],
+  "oddsH": "Tus probabilidades con dos tiradas restantes",
+  "odds": [
+    "Kniffel",
+    "Kniffel",
+    "Full",
+    "Escalera grande",
+    "Escalera grande",
+    "Escalera pequeña"
+  ],
+  "oddsNote": "Dorado: apartar; discontinuo: tirar dos veces más. Un Kniffel desde cero sale en apenas un 5 % de los turnos completos: no cuentes con él, pero aprovéchalo cuando llegue.",
+  "boxesH": "Elegir la casilla adecuada",
+  "boxesLead": "Al final de un turno, una tirada suele encajar en varias casillas. Así decides:",
+  "boxes": [
+    "<strong>Coge los puntos fijos cuando salgan.</strong> Full, escaleras y Kniffel siempre valen lo mismo, sean cuales sean los números.",
+    "<strong>Tiradas altas a Trío, bajas arriba.</strong> Tres 6 valen mucho en Trío; tres 2 casi no dan puntos ahí, pero en Doses son justo el objetivo.",
+    "<strong>¿Póker con números bajos?</strong> Cuatro 2 van en Doses (+2 sobre el objetivo), no en Póker.",
+    "<strong>Suerte solo a partir de unos 22 puntos.</strong> Por debajo es demasiado valiosa: guárdala para un turno que no encaje en ningún otro sitio.",
+    "<strong>¿Un Kniffel temprano de 1?</strong> Anótalo igual como Kniffel: 50 puntos superan cualquier casilla superior."
+  ],
+  "strikeH": "¿Qué casilla tachar?",
+  "strikeLead": "Si tienes que anotar un 0, ponlo donde menos te duela. Buenos sacrificios, más o menos en este orden:",
+  "strike": [
+    "<strong>Unos</strong> – 5 puntos como máximo, y solo te quedas 3 por debajo del objetivo para el bonus.",
+    "<strong>Kniffel</strong> – cuando quedan pocas rondas, la probabilidad de sacarlo es pequeña.",
+    "<strong>Escalera grande</strong> – si la Escalera pequeña ya está llena y los dados no acompañan.",
+    "<strong>Doses</strong> – siempre que el bonus siga estando a tu alcance."
+  ],
+  "strikeNever": "<strong>Nunca taches al principio:</strong> Cincos, Seises y Suerte. Son las que más puntos dan, y el bonus depende de los números altos.",
+  "endH": "El final de la partida",
+  "end": [
+    "<strong>Cuenta las casillas libres.</strong> Si en las últimas rondas aún te faltan Full y Escalera grande, ve primero a por la más difícil.",
+    "<strong>Calcula el bonus.</strong> Si solo te faltan unos pocos puntos para llegar a 63, ve a propósito a por la última casilla superior.",
+    "<strong>¿Vas perdiendo? Arriesga.</strong> Un Kniffel o una Escalera grande pueden dar la vuelta a la partida; unos pocos puntos seguros, no.",
+    "<strong>¿Vas ganando? Juega seguro.</strong> Asegura puntos fijos y deja Suerte libre hasta el final."
+  ],
+  "mistakes": [
+    "<strong>Gastar Suerte en el primer turno</strong>: luego te quedas sin red de seguridad.",
+    "<strong>Anotar dos 6 en Seises</strong>: ya son 6 puntos por debajo del objetivo.",
+    "<strong>Anotar Trío con números bajos</strong> cuando su casilla superior sigue libre.",
+    "<strong>Perseguir el Kniffel a toda costa</strong> cuando ya casi tienes un Full o una escalera.",
+    "<strong>No echar cuentas</strong>: saber si el bonus aún es posible decide qué casilla tachas."
+  ],
+  "ctaSheetH": "Pruébalo",
+  "ctaSheetP": "La hoja de puntuación online te muestra cuánto te falta para el bonus.",
+  "ctaSheetBtn": "Abrir hoja de puntos",
+  "ctaRulesH": "Lee las reglas",
+  "ctaRulesP": "Todas las casillas, puntos y variantes en detalle."
+}

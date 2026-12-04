@@ -1,0 +1,62 @@
+{
+  "h1": "King’s Cup -strategia",
+  "h1sub": "",
+  "sub": "King’s Cup on enimmäkseen tuuria. Mutta se, miten nostat, miten hoidat hankalat kortit ja millaista tahtia pidät, ratkaisee, onko sinulla vielä hauskaa neljännen kuninkaan kohdalla.",
+  "principleNav": "Periaate",
+  "ringNav": "Kehä",
+  "cardsNav": "Hankalat kortit",
+  "kingsNav": "Kuninkaat",
+  "paceNav": "Tahti",
+  "principle": "Et voi valita, minkä kortin saat – mutta voit valita, <strong>miten hyvin reagoit</strong>. Nopeat refleksit, hyvä muisti pöydän säännöille ja järkevä tahti tekevät eron.",
+  "principleItems": [
+    "<strong>Sopikaa säännöt ennen ensimmäistä korttia.</strong> Käykää kaikki kolmetoista korttia ja omat muunnelmanne läpi etukäteen, ettei kukaan väittele kesken pelin.",
+    "<strong>Pysy hereillä, vaikka ei olisi vuorosi.</strong> Lattia, Taivas, Vesiputous ja Kysymysmestari nappaavat jokaisen, joka tuijottaa puhelintaan.",
+    "<strong>Pidä kirjaa siitä, mikä on voimassa.</strong> Jokainen jätkä tuo uuden säännön, jokainen kuningatar uuden Kysymysmestarin ja jokainen 8 uuden kaverin."
+  ],
+  "ringH": "Nosta rikkomatta kehää",
+  "ringLead": "Kehä on ainoa asia, jota todella hallitset vuorollasi.",
+  "ringItems": [
+    "<strong>Nosta kohdasta, jossa kortit ovat vähiten päällekkäin.</strong> Kortti, joka tuskin koskee naapureitaan, irtoaa liikuttamatta niitä.",
+    "<strong>Liu’uta, älä nosta ylös.</strong> Pidä naapurikorttia paikallaan sormella ja liu’uta omasi ulos sivuttain.",
+    "<strong>Ota aikaa.</strong> Aikarajaa ei ole – varovainen nosto on halvempi kuin rangaistushörppy.",
+    "<strong>Korjatkaa kehä yhdessä.</strong> Jos kortteja on siirtynyt, työntäkää ne takaisin ennen seuraavaa vuoroa, ettei myöhemmin riidellä siitä, kuka teki aukon."
+  ],
+  "cardsH": "Vinkit hankaliin kortteihin",
+  "cardsLead": "Useimmat kortit hoituvat sekunnissa. Näiden kanssa vähän suunnittelua kannattaa.",
+  "c_a": "Jos nostat sen, sinä määräät tahdin: lopeta lyhyen hörpyn jälkeen, niin koko pöytä voi lopettaa. Istutko Vesiputouksen lopussa? Ota pikkuruisia hörppyjä – juot pisimpään.",
+  "c_8": "Valitse joku, joka juo suunnilleen samaa tahtia kuin sinä. Vaihtele: saman ihmisen valitseminen joka kerta lakkaa nopeasti olemasta hauskaa.",
+  "c_9": "Aloita sanalla, johon on paljon helppoja riimejä, jotta kierros kestää, tai harvinaisella sanalla, jotta se loppuu nopeasti. Keksi riimisi, kun muut vielä puhuvat.",
+  "c_10": "Valitse kategoria, jonka tunnet hyvin ja jossa on paljon vastauksia. Älä koskaan valitse sellaista, jossa itse jäät ensimmäisenä tyhjin käsin.",
+  "c_j": "Parhaat säännöt on helppo muistaa ja helppo rikkoa vahingossa, kuten ”ei saa osoittaa” tai ”sano kippis ennen jokaista hörppyä”. Jätä pois säännöt, jotka sulkevat jonkun ulkopuolelle tai tuntuvat jostakusta epämukavilta.",
+  "c_q": "Piilota kysymyksesi tavalliseen juttelyyn – ”Haenko sinulle vettä?” toimii paremmin kuin ilmeinen tietovisa. Ja kun joku muu on Kysymysmestari, pidä ”Unohda, Kysymysmestari” valmiina.",
+  "kingsH": "Kuninkaiden pelaaminen",
+  "kingsLead": "Keskellä oleva kuppi kasvaa jokaisen kuninkaan myötä – se, mitä siihen kaadetaan, ratkaisee, kuinka rankka neljäs kuningas on.",
+  "kingsItems": [
+    "<strong>Kaada vain vähän.</strong> Pieni loraus riittää. Neljännen kuninkaan pitää naurattaa, ei rangaista – ja se voi osua sinuun.",
+    "<strong>Vain juomia, jotka sopivat yhteen.</strong> Älä koskaan kaada mitään, mitä joku pöydässä ei voi tai halua juoda.",
+    "<strong>Laske kuninkaat.</strong> Kolmannen kuninkaan jälkeen jokainen nosto on uhkapeliä – silloin pöydässä alkaa meteli.",
+    "<strong>Neljännen kuninkaan ei tarvitse tyhjentää kuppia.</strong> Niin monta hörppyä kuin tarvitaan, ja lopettaa saa aina."
+  ],
+  "paceH": "Oma tahti",
+  "paceLead": "Parhaat pelaajat ovat niitä, jotka istuvat pöydässä vielä toisella kierroksella.",
+  "paceItems": [
+    "<strong>Aina pieniä hörppyjä.</strong> Melkein jokainen kortti voi tarkoittaa hörppyä – tunnissa sitä kertyy.",
+    "<strong>Pidä vettä juomasi vieressä</strong> ja juo sitä vuorojen välillä.",
+    "<strong>Vaihda alkoholittomaan milloin haluat.</strong> Limsat käyvät jokaisessa säännössä yhtä hyvin.",
+    "<strong>Syö ennen peliä.</strong> Tyhjällä vatsalla pelattu peli loppuu kaikilta aikaisin."
+  ],
+  "paceWarn": "<strong>Kun joku on saanut tarpeekseen, hän lopettaa – ei keskustelua.</strong> Älä koskaan painosta ketään juomaan, äläkä koskaan aja autoa pelin jälkeen.",
+  "paceWarnLink": "Pelaa vastuullisesti",
+  "mistakesH": "Tyypilliset virheet",
+  "mistakes": [
+    "<strong>Aloittaminen ilman sovittuja sääntöjä.</strong> Kymmenen minuutin väittely siitä, mitä 7 tarkoittaa, tappaa tunnelman.",
+    "<strong>Kortin nappaaminen kiireessä.</strong> Hätäinen nosto rikkoo kehän – ja maksaa hörpyn.",
+    "<strong>Oman säännön unohtaminen.</strong> Mikään ei huvita pöytää enemmän kuin säännön keksijä, joka rikkoo sen itse.",
+    "<strong>Kysymysmestarille vastaaminen.</strong> Nopea ”Häh?” riittää.",
+    "<strong>Kupin täyttäminen piripintaan.</strong> Neljännen kuninkaan kohdalla jonkun on juotava se – ehkä sinun.",
+    "<strong>Isot kulaukset.</strong> Peli on pitkä ja kortteja tulee koko ajan: hörppyjä, ei kulauksia."
+  ],
+  "ctaQuickP": "Kaikki kolmetoista korttia ja neljä kuningasta yhdellä näytöllä.",
+  "ctaRulesP": "Lue ensin kaikki säännöt, muunnelmat ja UKK.",
+  "ctaRulesBtn": "Sääntöihin"
+}

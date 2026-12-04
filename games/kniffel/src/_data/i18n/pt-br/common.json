@@ -1,0 +1,26 @@
+{
+  "h1": "Kniffel",
+  "sub": "Cinco dados, três jogadas por turno, treze casas na folha de pontuação: o clássico de dados para 1 a 6 jogadores. Leia uma vez, jogue e pronto.",
+  "seo": {
+    "rulesT": "Regras do Kniffel – Como jogar o jogo de dados",
+    "rulesD": "Kniffel explicado: jogar e separar dados, todas as 13 casas da folha de pontuação, o bônus de 35 pontos, riscar uma casa, pontuação e variantes.",
+    "sheetT": "Folha de pontuação de Kniffel online – Grátis, para até 8 jogadores",
+    "sheetD": "A folha de pontuação de Kniffel no seu navegador: toque para anotar os pontos, as somas e o bônus de 35 pontos são calculados automaticamente. Sem cadastro, salvo no seu aparelho.",
+    "strategyT": "Estratégia de Kniffel – Dicas para fazer mais pontos",
+    "strategyD": "Estratégia de Kniffel: como conseguir o bônus, quais dados separar, qual casa escolher e qual riscar – com probabilidades.",
+    "quickT": "Regras rápidas do Kniffel – Cola para o celular",
+    "quickD": "Kniffel num piscar de olhos: como funciona um turno, as 13 casas com pontos, o bônus a partir de 63 e riscar uma casa – cabe numa tela de celular."
+  },
+  "goal": "<strong>O objetivo:</strong> Preencher todas as 13 casas da sua folha de pontuação com as melhores jogadas possíveis e terminar a partida com mais pontos.",
+  "info": {
+    "players1": "1",
+    "mode1": "recorde",
+    "players2": "2–6",
+    "mode2": "contra outros",
+    "timeN": "30",
+    "similar": "Yahtzee, Yatzy, Generala",
+    "gearN": "5 dados, folha e caneta",
+    "gearAlt": "Cinco dados, uma folha de pontuação e uma caneta",
+    "intro": "Kniffel se explica em cinco minutos e diverte todo mundo, das crianças aos avós. A sorte decide cada jogada, mas se você separar os dados certos e escolher bem as casas, ganha com mais frequência. Só precisa de cinco dados e um pedaço de papel."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "h": "Est-ce que je peux la poser ?",
+  "lead": "Petit test. Une carte est sur la défausse, tu en as une en main.",
+  "top": "sur la défausse",
+  "mine": "ta carte",
+  "q": "Peux-tu la poser ?",
+  "next": "Carte suivante",
+  "always2": "Le 2 passe toujours – il remet la défausse à zéro.",
+  "always3": "Le 3 passe toujours – il est invisible.",
+  "always10": "Le 10 passe toujours – il brûle la défausse.",
+  "after2": "Après un 2, tout passe.",
+  "after7ok": "Après un 7, il faut 7 ou moins – ça passe.",
+  "after7no": "Après un 7, il faut 7 ou moins.",
+  "same": "La même valeur passe toujours.",
+  "higher": "{mine} est plus fort que {top}.",
+  "lower": "{mine} est plus faible que {top} – tu devrais prendre la défausse."
+}

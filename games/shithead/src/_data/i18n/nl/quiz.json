@@ -1,0 +1,17 @@
+{
+  "h": "Mag ik deze leggen?",
+  "lead": "Korte test. Er ligt een kaart bovenop, jij hebt er een in je hand.",
+  "top": "ligt bovenop",
+  "mine": "jouw kaart",
+  "q": "Mag je hem leggen?",
+  "next": "Volgende kaart",
+  "always2": "Een 2 mag altijd – die reset de stapel.",
+  "always3": "Een 3 mag altijd – die is onzichtbaar.",
+  "always10": "Een 10 mag altijd – die verbrandt de stapel.",
+  "after2": "Na een 2 mag alles.",
+  "after7ok": "Na een 7 moet het 7 of lager zijn – klopt.",
+  "after7no": "Na een 7 moet het 7 of lager zijn.",
+  "same": "Dezelfde waarde mag altijd.",
+  "higher": "{mine} is hoger dan {top}.",
+  "lower": "{mine} is lager dan {top} – je zou de stapel moeten pakken."
+}

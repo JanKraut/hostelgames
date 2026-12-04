@@ -1,0 +1,113 @@
+{
+  "h1": "Don’t be the Shithead",
+  "sub": "Lopullinen Shithead-strategiaopas. Peli on helppo oppia, mutta tuurin ja strategian yhdistelmä tekee siitä yllättävän syvällisen.",
+  "principle": "Shitheadissa ei ole kyse voittamisesta. Kyse on siitä, ettet <strong>häviä</strong>. Pelaa taktisesti omaksi hyödyksesi, sillä lopulta haluat vain yhtä: ettet ole Shithead.",
+  "swapH": "Ennen peliä: vaihto",
+  "swapLead": "Korttien vaihto alussa on yksi tärkeimmistä strategisista päätöksistä. Kaikki muut pelaajat näkevät avoimet korttisi, ja ne ovat lukittuja. Valitse siis viisaasti.",
+  "swapNav": "Vaihto",
+  "upH": "Mitä laitetaan päälle (avoimeksi):",
+  "up": [
+    "<strong>10 – aina.</strong> Jos sinulla on kymppi ennen aloitusta, laita se avoimeksi kortiksi. Pelaa se viimeisenä avoimista korteistasi. Polton ansiosta pelaat heti uudelleen ja voit saman tien pelata piilokortin.",
+    "<strong>Useita kymppejä:</strong> Älä välttämättä laita molempia avoimiksi. Yhdessä pelattuina ne ovat yksi ainoa siirto useamman sijaan. Pidä mieluummin yksi kädessä varalla.",
+    "<strong>Erikoiskortit:</strong> Jokainen kortti, jolla on erityiskyky, on hyvä. Näkymätön 3 ja 10 ovat loppupelissä vahvimmat. Myös 2 on hyvä, mutta seuraava pelaaja voi pelata sen jälkeen mitä tahansa.",
+    "<strong>Korkeat kortit (K, Q, J):</strong> Ne on helppo pelata, koska vain harva kortti voittaa ne.",
+    "<strong>Parit:</strong> Kaksi samanarvoista avointa korttia pelaat yhtä aikaa. Jos niiden vieressä on kymppi, ota mieluummin kaksi pientä samanarvoista korttia kuin kaksi erilaista korkeaa. Kun kymppi on niiden takana, pienellä arvolla ei ole merkitystä."
+  ],
+  "notUp": "<strong>Mitä ei laiteta päälle:</strong> pieniä kortteja kuten 4, 5 ja 6. Loppupelissä niitä tuskin pystyy pelaamaan, ja silloin ne on pelattava ilman käsikortteja.",
+  "exH": "Esimerkkivaihto",
+  "exBefore": "Jaettu",
+  "exAfter": "Vaihdon jälkeen",
+  "exHand": "Käsi",
+  "exUp": "Avoimet",
+  "exAlt": "Esimerkkivaihto. Jaettu: avoimina 4, 8 ja rouva, kädessä 10, 5 ja kuningas. Vaihdon jälkeen: avoimina 10, kuningas ja rouva, kädessä 4, 5 ja 8.",
+  "exWhy": "<strong>Miksi?</strong> Pääset pienistä korteista eroon aikaisin, kun nostettavaa on vielä jäljellä. Päällä on vain vahvoja kortteja, ja lopussa kymppi vie sinut suoraan piilokortteihisi.",
+  "exVariant": "<strong>Muunnelma:</strong> avoimina 10 · 6 · 6. Pari ja kymppi säästävät siirtoja.",
+  "exVariantAlt": "Muunnelma: avoimina 10, 6 ja 6",
+  "phases": [
+    {
+      "id": "fruehes-spiel",
+      "h": "Alkupeli",
+      "items": [
+        "<strong>Aikainen nostaminen on ok.</strong> Pieni pino alussa tuskin haittaa ja tuo joskus hyviä kortteja. Iso pino pieniä kortteja lopussa on se oikea ongelma.",
+        "<strong>Huono aloituskäsi:</strong> Yritä nostaa mahdollisimman nopeasti tai nosta pino. Jos siinä on vain 3–4 korttia ja ne parantavat kättäsi, nostaminen on usein parempi kuin erikoiskortin tuhlaaminen. Yritä katkaista pelin rytmi vastustajan nostaessa ottamalla pino.",
+        "<strong>Älä pelaa korkeita kortteja yhtä aikaa</strong>, kun nostettavaa on vielä jäljellä. Todennäköisyys paremmille korteille on pieni.",
+        "<strong>Säästä erikoiskortit.</strong> 2, 3 ja 10 ovat loppupelissä paljon arvokkaampia, joten älä tuhlaa niitä alussa.",
+        "<strong>Pidä silmällä pinoa.</strong> Jos päällä on jo kaksi samanarvoista korttia, saatat pystyä täydentämään Four of a Kind Burnin."
+      ]
+    },
+    {
+      "id": "mittleres-spiel",
+      "h": "Keskipeli",
+      "items": [
+        "<strong>Pääse eroon pienistä korteista.</strong> Pelaa 4, 5, 6 ja 9 mahdollisimman nopeasti. Seiskan pitäminen kädessä voi olla taktisesti järkevää. Jos vastustajalla on enää vain korkeita kortteja, hänen on nostettava.",
+        "<strong>Muista avoimet korttisi.</strong> Jos sinulla on pieni (avoin) kortti, jota et voi pelata, pelaa 2 ja toivo, että muutkin pelaavat vain pieniä kortteja.",
+        "<strong>Laske kortteja.</strong> Muista, mitkä erikoiskortit on jo pelattu. Jos kaikki kympit ovat poissa, pinon voi polttaa enää vain Four of a Kind Burnilla.",
+        "<strong>Heikot avoimet kortit ensin.</strong> Kun hallitset pinoa, pääse huonoimmista avoimista korteistasi eroon aikaisin."
+      ]
+    },
+    {
+      "id": "endspiel",
+      "h": "Loppupeli",
+      "items": [
+        "<strong>Yhdistä käsikortit avoimiin kortteihin.</strong> Lopussa voit pelata viimeiset käsikorttisi yhdessä samanarvoisten avointen korttien kanssa, esimerkiksi viimeistelläksesi Four of a Kind Burnin.",
+        "<strong>Poista korkeita kortteja pelistä.</strong> Jos avoimet korttisi ovat hyvin huonoja, jopa poltto neljällä kakkosella tai kolmosella korkeiden korttien päälle voi olla järkevä, jotta korkeat kortit katoavat. Muuten sitä ei kannata pelata.",
+        "<strong>Nosta vapaaehtoisesti.</strong> Ennen kuin pelaat hyvän kortin kuten kympin etkä sitten pääse eroon avoimista tai piilokorteistasi, nosta mieluummin pino, jossa on hyviä kortteja.",
+        "<strong>Tarkkaile vastustajia.</strong> Jos pelissä on vielä useita pelaajia ja yhdellä heistä on enää 1–2 korttia, hän pääsee joka tapauksessa pian ulos. Pelaa silti ensin omaksi hyödyksesi, vaikka hän pääsisi sen takia ulos: parempi yksi pelaaja vähemmän, kun säilytät korkeat korttisi etkä todennäköisesti ole Shithead. Keskity muihin pelaajiin.",
+        "<strong>Nollaus ja nostaminen avaavat pelin.</strong> 2:n jälkeen (ja samoin 4:n, pienimmän tavallisen kortin, jälkeen) seuraava pelaaja voi pelata minkä tahansa kortin, myös minkä tahansa piilokortin. Sama pätee, kun joudut nostamaan.",
+        "<strong>Piilokortit ovat puhdasta tuuria.</strong> Tässä ei ole strategiaa, vain toivoa – vaikka jotkut sanovat sen olevan taitoa 😉"
+      ]
+    }
+  ],
+  "spH": "Erikoiskorttien taitava käyttö",
+  "spLead": "Jokainen erityiskyky muuttaa peliä omalla tavallaan. Se, joka hallitsee ajoituksen, erottuu muista eikä ole Shithead.",
+  "spNav": "Erikoiskortit",
+  "sp": [
+    {
+      "rank": "2",
+      "h": "2 – Reset",
+      "p": "Voidaan pelata aina, mutta se on pienin kortti, ja seuraava pelaaja voi pelata sen jälkeen mitä tahansa. Säästä se hetkiin, jolloin pino on liian korkea."
+    },
+    {
+      "rank": "3",
+      "h": "3 – Invisible",
+      "p": "Todella aliarvostettu. Sillä voit siirtää korkeita kortteja sisältävän pinon eteenpäin. On todellinen mahdollisuus, että vastustajallasi on korkeampi kortti kuten rouva tai kuningas, joten pelaa ensin muita kortteja ennen kolmosta. Se on myös turvaverkkosi seiskaa vastaan."
+    },
+    {
+      "rank": "7",
+      "h": "7 – Lower",
+      "p": "Seuraavan pelaajan on pelattava samanarvoinen tai pienempi kortti. Seiskaa voi pelata uskomattoman taktisesti. Se, joka hallitsee sen, ratkaisee usein, kuka on Shithead."
+    },
+    {
+      "rank": "8",
+      "h": "8 – Skip",
+      "p": "Vahvistuu, mitä vähemmän pelaajia on jäljellä. Ohita pelaaja, joka on pääsemässä ulos, tai joku, joka pelaa juuri nyt hyvin. Useat kasit ohittavat useita pelaajia. Voit myös ohittaa niin, että vuoro tulee heti takaisin sinulle, ja pelata sitten pienemmän kortin, esimerkiksi ysin. Mutta se toimii vain, jos järjestys sopii."
+    },
+    {
+      "rank": "10",
+      "h": "10 – Burn",
+      "p": "Vahvin kortti. Se polttaa pinon ja pelaat uudelleen.",
+      "items": [
+        "Yritä mieluummin pelata kortti viimeisenä, varalla, äläkä polta isoa pinoa aikaisin. Näin vastustajasi joutuu nostamaan ison pinon.",
+        "Kun olet polttanut pinon, laita pöytään pienin korttisi.",
+        "Koska pelaat polton jälkeen uudelleen, myöhemmin pääset sillä hyvin eroon (pienistä) avoimista ja piilokorteistasi."
+      ]
+    },
+    {
+      "rank": "four",
+      "h": "Four of a Kind Burn",
+      "p": "Neljä samanarvoista korttia peräkkäin polttaa pinon. Jos olet laskenut tai tiedät, että kaikki neljä korttia ovat kädessäsi, älä pelaa niitä kaikkia, vaan yritä polttaa viimeisellä kortilla – näin täydennät Four of a Kind Burnin tarkoituksella."
+    }
+  ],
+  "mistakes": [
+    "<strong>Vastustajien avointen korttien sivuuttaminen.</strong> Jos kaikilla on avoimina vain pieniä kortteja, pidä pino korkeana ja pakota heidät nostamaan. Varsinkin seiskalla voit pelata tässä taktisesti. Jos vastustajalla on avoimena esimerkiksi kuningas, tiedät, että Four of a Kind Burn kuninkailla ei nyt onnistu.",
+    "<strong>Korttien laskematta jättäminen.</strong> Kun kaikki neljä kakkosta on pelattu, kukaan ei voi enää nollata, ja se muuttaa koko pelin. Muista myös, mitä kortteja vastustajasi nostavat pinosta. Varsinkin erikoiskortit!",
+    "<strong>Pienten korttien laittaminen avoimiksi.</strong> Neloset, vitoset ja kutoset on vaikea pelata loppupelissä.",
+    "<strong>Erikoiskorttien tuhlaaminen.</strong> 2, 3 tai 10 on hätäuloskäyntisi. Älä tuhlaa sitä, jos voit pelata normaalisti.",
+    "<strong>Parien hajottaminen.</strong> Samanarvoisten korttien pelaaminen yhdessä säästää siirtoja, ja neljännellä samanarvoisella kortilla poltat pinon.",
+    "<strong>Samanarvoisten korttien pelaaminen väärin.</strong> Sinulla on kaksi kuningasta, vastustajallasi yksi eikä kenelläkään ole mitään korkeampaa: jos pelaat molemmat kerralla, hän pelaa kuninkaansa ja sinä joudut nostamaan. Jos pelaat ne yksi kerrallaan (sinä K, hän K, sinä K), hänen on nostettava."
+  ],
+  "ctaPlayH": "Valmis pelaamaan?",
+  "ctaPlayP": "Aloita peli ja pane nämä strategiat käytäntöön.",
+  "ctaPlayBtn": "Pelaa botteja vastaan",
+  "ctaRulesP": "Lue ensin säännöt."
+}

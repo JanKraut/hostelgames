@@ -1,0 +1,115 @@
+{
+  "h1": "Don’t be the Shithead",
+  "sub": "Nejlepší strategický průvodce Shitheadem. Hru se sice snadno naučíš, ale kombinace štěstí a strategie jí dává překvapivou hloubku.",
+  "principle": "V Shitheadu nejde o vítězství. Jde o to <strong>neprohrát</strong>. Hraj takticky sám za sebe, protože nakonec chceš jen jedno: nebýt Shithead.",
+  "principleNav": "Základní princip",
+  "swapH": "Před hrou: výměna",
+  "swapLead": "Výměna karet na začátku je jedno z nejdůležitějších strategických rozhodnutí. Tvoje karty lícem nahoru vidí všichni ostatní hráči a už se nemění. Vybírej tedy dobře.",
+  "swapNav": "Výměna",
+  "upH": "Co patří nahoru (lícem nahoru):",
+  "up": [
+    "<strong>Desítka – vždycky.</strong> Máš-li před začátkem desítku, polož ji jako kartu lícem nahoru. Zahraj ji jako poslední ze svých karet lícem nahoru. Díky burnu hned hraješ znovu a můžeš rovnou zahrát kartu lícem dolů.",
+    "<strong>Víc desítek:</strong> nemusíš dávat nahoru obě. Zahrané spolu jsou sice jeden jediný tah místo několika. Radši si jednu nech v ruce jako zálohu.",
+    "<strong>Speciální karty:</strong> každá karta se schopností je dobrá. Neviditelná trojka a desítka jsou v pozdní fázi hry nejsilnější. I dvojka je dobrá, jenže další hráč pak smí vyložit cokoli.",
+    "<strong>Vysoké karty (K, Q, J):</strong> dají se snadno zahrát, protože je přebije jen málo karet.",
+    "<strong>Páry:</strong> dvě stejné karty lícem nahoru zahraješ současně. Pokud vedle leží desítka, vezmi radši dvě nízké stejné karty než dvě různé vysoké. S desítkou za nimi nízká hodnota nehraje roli."
+  ],
+  "notUp": "<strong>Co nahoru nepatří:</strong> nízké karty jako 4, 5 a 6. V závěru hry je skoro nevyložíš a pak je musíš hrát bez karet v ruce.",
+  "exH": "Příklad výměny",
+  "exBefore": "Rozdáno",
+  "exAfter": "Po výměně",
+  "exHand": "Ruka",
+  "exUp": "Lícem nahoru",
+  "exAlt": "Příklad výměny. Rozdáno: lícem nahoru 4, 8 a dáma, v ruce 10, 5 a král. Po výměně: lícem nahoru 10, král a dáma, v ruce 4, 5 a 8.",
+  "exWhy": "<strong>Proč?</strong> Nízkých karet se zbavíš brzy, dokud se ještě dobírá. Nahoře leží jen silné karty a desítka ti na konci zajistí přímou cestu ke kartám lícem dolů.",
+  "exVariant": "<strong>Varianta:</strong> lícem nahoru 10 · 6 · 6. Pár a desítka ušetří tahy.",
+  "exVariantAlt": "Varianta: lícem nahoru 10, 6 a 6",
+  "phases": [
+    {
+      "id": "fruehes-spiel",
+      "h": "Začátek hry",
+      "items": [
+        "<strong>Brát brzy je v pohodě.</strong> Malý balíček na začátku skoro nebolí a někdy přinese dobré karty. Velký balíček nízkých karet na konci je ten skutečný problém.",
+        "<strong>Špatná startovní ruka:</strong> snaž se co nejrychleji dobírat, nebo si vezmi balíček. Pokud v něm leží jen 3–4 karty a zlepší ti ruku, je vzít si ho často lepší než promarnit speciální kartu. Zkus vzetím balíčku narušit plynulost hry, když soupeř dobírá.",
+        "<strong>Nehraj vysoké karty najednou</strong>, dokud se ještě dobírá. Šance, že přijdou lepší karty, je malá.",
+        "<strong>Šetři speciální karty.</strong> 2, 3 a 10 mají v pozdní fázi hry mnohem větší cenu, tak je neplýtvej brzy.",
+        "<strong>Sleduj balíček.</strong> Pokud nahoře už leží dvě stejné karty, možná dokážeš doplnit Four of a Kind Burn."
+      ]
+    },
+    {
+      "id": "mittleres-spiel",
+      "h": "Střed hry",
+      "items": [
+        "<strong>Zbav se nízkých karet.</strong> Zahraj 4, 5, 6 a 9 co nejdřív. Nechat si v ruce sedmičku může mít taktický smysl. Pokud má tvůj spoluhráč už jen vysoké karty, musí si vzít balíček.",
+        "<strong>Mysli na své karty lícem nahoru.</strong> Máš-li nízkou kartu (lícem nahoru), kterou nemůžeš vyložit, zahraj dvojku a doufej, že i ostatní budou vykládat jen nízké karty.",
+        "<strong>Počítej karty.</strong> Pamatuj si, které speciální karty už padly. Jsou-li pryč všechny desítky, dá se balíček spálit už jen pomocí Four of a Kind Burn.",
+        "<strong>Nejdřív slabé karty lícem nahoru.</strong> Když máš balíček pod kontrolou, zbavíš se brzy svých nejhorších karet lícem nahoru."
+      ]
+    },
+    {
+      "id": "endspiel",
+      "h": "Konec hry",
+      "items": [
+        "<strong>Kombinuj karty z ruky s kartami lícem nahoru.</strong> Na konci můžeš své poslední karty z ruky zahrát spolu se stejnými kartami lícem nahoru, třeba jako zakončení Four of a Kind Burn.",
+        "<strong>Vyřaď vysoké karty ze hry.</strong> Máš-li hodně špatné karty lícem nahoru, může dávat smysl i burn čtyřmi dvojkami nebo čtyřmi trojkami na vysoké karty, aby vysoké karty zmizely. Jinak to spíš nedělej.",
+        "<strong>Ber dobrovolně.</strong> Než zahraješ dobrou kartu jako desítku a pak se nezbavíš karet lícem nahoru ani lícem dolů, vezmi si radši balíček s dobrými kartami.",
+        "<strong>Sleduj soupeře.</strong> Pokud je ve hře ještě víc hráčů a jeden z nich má už jen 1–2 karty, stejně bude velmi rychle venku. I tak hraj především za sebe, i kdyby díky tomu skončil: radši o hráče méně, ty si necháš vysoké karty a nejspíš nebudeš Shithead. Soustřeď se na ostatní spoluhráče.",
+        "<strong>Reset a vzetí balíčku otevírají hru.</strong> Po dvojce (a stejně tak po čtyřce, nejnižší normální kartě) smí další hráč vyložit jakoukoli kartu, tedy i libovolnou kartu lícem dolů. Totéž platí, když si musíš vzít balíček.",
+        "<strong>Karty lícem dolů jsou čisté štěstí.</strong> Tady žádná strategie není, jen naděje – i když někteří tvrdí, že je to skill 😉"
+      ]
+    }
+  ],
+  "spH": "Jak dobře využít speciální karty",
+  "spLead": "Každá schopnost mění hru po svém. Kdo zvládne správné načasování, odliší se od ostatních a nebude Shithead.",
+  "spNav": "Speciální karty",
+  "sp": [
+    {
+      "rank": "2",
+      "h": "2 – Reset",
+      "p": "Dá se zahrát vždycky, ale je to nejnižší karta a další hráč pak smí vyložit cokoli. Nech si ji na chvíle, kdy je balíček příliš vysoko."
+    },
+    {
+      "rank": "3",
+      "h": "3 – Neviditelná",
+      "p": "Silně podceňovaná. Můžeš jí poslat dál balíček s vysokými kartami. Je dost možné, že soupeř má vyšší kartu jako dámu nebo krále, proto radši nejdřív zahraj jiné karty, než zahraješ trojku. Navíc je to tvoje záchranná síť proti sedmičce."
+    },
+    {
+      "rank": "7",
+      "h": "7 – Níž",
+      "p": "Další hráč musí vyložit kartu stejné nebo nižší hodnoty. Sedmička se dá hrát neuvěřitelně takticky. Kdo ji zvládne, často rozhoduje o tom, kdo bude Shithead."
+    },
+    {
+      "rank": "8",
+      "h": "8 – Vynechání",
+      "p": "Je tím silnější, čím méně hráčů zbývá. Nech vynechat hráče, který se chystá skončit, nebo někoho, kdo právě hraje dobře. Víc osmiček vynechá víc hráčů. Můžeš také vynechat tak, že jsi hned zase na tahu, a pak třeba vyložit nižší kartu jako devítku. To ale funguje jen tehdy, když sedí pořadí."
+    },
+    {
+      "rank": "10",
+      "h": "10 – Burn",
+      "p": "Nejsilnější karta. Spálí balíček a hraješ znovu.",
+      "items": [
+        "Zkus tu kartu radši zahrát jako zálohu na konec a nespaluj brzy velký balíček. Tak si tvůj spoluhráč musí vzít velký balíček.",
+        "Když jsi spálil balíček, vylož svou nejnižší kartu.",
+        "Protože po burnu hraješ znovu, později se velmi dobře zbavíš svých (nízkých) karet lícem nahoru i lícem dolů."
+      ]
+    },
+    {
+      "rank": "four",
+      "h": "Four of a Kind Burn",
+      "p": "Čtyři stejné karty za sebou spálí balíček. Pokud jsi počítal nebo víš, že máš v ruce všechny čtyři karty, nehraj je všechny, ale zkus radši spálit balíček poslední kartou – tak cíleně doplníš Four of a Kind Burn."
+    }
+  ],
+  "mistakes": [
+    "<strong>Ignorovat karty soupeřů lícem nahoru.</strong> Pokud mají všichni lícem nahoru jen nízké karty, drž balíček vysoko a nuť je brát. Hlavně se sedmičkou tu můžeš hrát takticky. Leží-li soupeři lícem nahoru například král, víš, že tvůj Four of a Kind Burn s králi teď nevyjde.",
+    "<strong>Nepočítat.</strong> Když padly všechny čtyři dvojky, nikdo už nemůže resetovat, a to mění celou hru. Pamatuj si také, které karty soupeři berou z balíčku. Hlavně speciální karty!",
+    "<strong>Dávat nízké karty lícem nahoru.</strong> Čtyřky, pětky a šestky se v závěru hry hrají těžko.",
+    "<strong>Plýtvat speciálními kartami.</strong> Dvojka, trojka nebo desítka je tvůj nouzový východ. Neplýtvej jí, když můžeš vyložit normálně.",
+    "<strong>Rozdělovat páry.</strong> Hrát stejné karty společně šetří tahy a čtvrtou stejnou kartou spálíš balíček.",
+    "<strong>Hrát stejné karty špatně.</strong> Máš dva krále, soupeř jednoho a nikdo nic vyššího: zahraješ-li oba najednou, on vyloží svého krále a ty si musíš vzít balíček. Zahraješ-li je po jednom (ty K, on K, ty K), musí si ho vzít on."
+  ],
+  "ctaPlayH": "Připraven hrát?",
+  "ctaPlayP": "Začni hru a vyzkoušej tyto strategie v praxi.",
+  "ctaPlayBtn": "Hrát proti botům",
+  "ctaRulesH": "Nový ve hře?",
+  "ctaRulesP": "Nejdřív si přečti pravidla."
+}

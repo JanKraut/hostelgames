@@ -1,0 +1,114 @@
+{
+  "h1": "Don’t be the Shithead",
+  "sub": "De ultieme Shithead-strategiegids. Het spel is makkelijk te leren, maar door de mix van geluk en strategie heeft het verrassend veel diepgang.",
+  "principle": "Bij Shithead gaat het niet om winnen. Het gaat erom <strong>niet te verliezen</strong>. Speel tactisch voor jezelf, want uiteindelijk wil je maar één ding: niet de Shithead zijn.",
+  "principleNav": "Basisprincipe",
+  "swapH": "Voor het spel: het ruilen",
+  "swapLead": "Het ruilen van kaarten aan het begin is een van de belangrijkste strategische beslissingen. Alle andere spelers zien je open kaarten, en die liggen vast. Kies dus goed.",
+  "swapNav": "Ruilen",
+  "upH": "Dit hoort bovenop (open):",
+  "up": [
+    "<strong>De 10 – altijd.</strong> Heb je voor de start een 10, leg hem dan als open kaart neer. Speel hem als laatste van je open kaarten. Door de burn ben je meteen nog een keer aan de beurt en kun je direct een dichte kaart spelen.",
+    "<strong>Meerdere 10en:</strong> leg ze niet per se allebei open. Samen gespeeld zijn ze weliswaar één enkele zet in plaats van meerdere. Hou er liever eentje als reserve in je hand.",
+    "<strong>Speciale kaarten:</strong> elke kaart met een eigenschap is goed. De onzichtbare 3 en de 10 zijn in het late spel het sterkst. Ook de 2 is goed, maar daarna mag de volgende speler alles leggen.",
+    "<strong>Hoge kaarten (H, V, B):</strong> die zijn makkelijk te spelen, omdat maar weinig kaarten ze verslaan.",
+    "<strong>Paren:</strong> twee gelijke open kaarten speel je tegelijk. Ligt er een 10 naast, neem dan liever twee lage gelijke kaarten dan twee verschillende hoge. Met de 10 erachter maakt de lage waarde niets uit."
+  ],
+  "notUp": "<strong>Dit hoort niet bovenop:</strong> lage kaarten zoals 4, 5 en 6. In het eindspel kun je ze nauwelijks nog leggen, en dan moet je ze zonder handkaarten spelen.",
+  "exH": "Voorbeeld ruilen",
+  "exBefore": "Gedeeld",
+  "exAfter": "Na het ruilen",
+  "exHand": "Hand",
+  "exUp": "Open",
+  "exAlt": "Voorbeeld ruilen. Gedeeld: open 4, 8 en vrouw, in de hand 10, 5 en heer. Na het ruilen: open 10, heer en vrouw, in de hand 4, 5 en 8.",
+  "exWhy": "<strong>Waarom?</strong> De lage kaarten raak je vroeg kwijt, zolang er nog bijgetrokken wordt. Bovenop liggen alleen sterke kaarten, en aan het eind zorgt de 10 voor de directe weg naar je dichte kaarten.",
+  "exVariant": "<strong>Variant:</strong> open 10 · 6 · 6. Het paar plus de 10 scheelt zetten.",
+  "exVariantAlt": "Variant: open 10, 6 en 6",
+  "phases": [
+    {
+      "id": "fruehes-spiel",
+      "h": "Begin van het spel",
+      "items": [
+        "<strong>Vroeg pakken is oké.</strong> Een kleine stapel aan het begin doet nauwelijks pijn en levert soms goede kaarten op. Een grote stapel met lage kaarten aan het eind is het echte probleem.",
+        "<strong>Slechte starthand:</strong> probeer zo snel mogelijk bij te trekken, of pak de stapel. Liggen er maar 3–4 kaarten in en maken ze je hand beter, dan is pakken vaak beter dan een speciale kaart verspillen. Probeer door de stapel te pakken de spelflow te onderbreken terwijl je tegenstander bijtrekt.",
+        "<strong>Speel hoge kaarten niet tegelijk</strong> zolang er nog bijgetrokken wordt. De kans dat er betere kaarten komen, is klein.",
+        "<strong>Spaar speciale kaarten.</strong> 2, 3 en 10 zijn in het late spel veel meer waard, dus verspil ze niet vroeg.",
+        "<strong>Hou de stapel in de gaten.</strong> Liggen er bovenop al twee gelijke kaarten, dan kun je misschien een Four of a Kind Burn compleet maken."
+      ]
+    },
+    {
+      "id": "mittleres-spiel",
+      "h": "Middenspel",
+      "items": [
+        "<strong>Raak lage kaarten kwijt.</strong> Speel 4, 5, 6 en 9 zo snel mogelijk uit. Een 7 in je hand houden kan tactisch slim zijn. Heeft je medespeler alleen nog hoge kaarten, dan moet hij de stapel pakken.",
+        "<strong>Denk aan je open kaarten.</strong> Heb je een lage (open) kaart die je niet kunt leggen, speel dan een 2 en hoop dat de anderen ook alleen lage kaarten leggen.",
+        "<strong>Tel mee.</strong> Onthoud welke speciale kaarten al gespeeld zijn. Zijn alle 10en weg, dan kan de stapel alleen nog met een Four of a Kind Burn verbrand worden.",
+        "<strong>Zwakke open kaarten eerst.</strong> Als jij de stapel in handen hebt, raak je je slechtste open kaarten vroeg kwijt."
+      ]
+    },
+    {
+      "id": "endspiel",
+      "h": "Eindspel",
+      "items": [
+        "<strong>Combineer handkaarten met open kaarten.</strong> Aan het eind kun je je laatste handkaarten samen met gelijke open kaarten spelen, bijvoorbeeld als afsluiter van een Four of a Kind Burn.",
+        "<strong>Haal hoge kaarten uit het spel.</strong> Heb je hele slechte open kaarten, dan kan zelfs een burn met vier 2en of vier 3en op hoge kaarten zinvol zijn, zodat de hoge kaarten weg zijn. Anders speel je hem liever niet.",
+        "<strong>Vrijwillig pakken.</strong> Voordat je een goede kaart zoals de 10 speelt en daarna je open of dichte kaarten niet meer kwijtraakt, pak je liever een stapel met goede kaarten.",
+        "<strong>Hou je tegenstanders in de gaten.</strong> Zijn er nog meerdere spelers in het spel en heeft een van hen nog maar 1–2 kaarten, dan is hij sowieso heel snel uit. Speel toch in de eerste plaats voor jezelf, ook als hij daardoor uitgaat: liever een speler minder, terwijl jij je hoge kaarten houdt en waarschijnlijk niet de Shithead wordt. Concentreer je op de andere medespelers.",
+        "<strong>Reset en pakken openen het spel.</strong> Na een 2 (en net zo na een 4, de laagste gewone kaart) mag de volgende speler elke kaart leggen, dus ook elke willekeurige dichte kaart. Hetzelfde geldt als jij de stapel moet pakken.",
+        "<strong>Dichte kaarten zijn puur geluk.</strong> Hier is geen strategie, alleen hoop – al zeggen sommigen dat het skill is 😉"
+      ]
+    }
+  ],
+  "spH": "Speciale kaarten goed inzetten",
+  "spLead": "Elke eigenschap verandert het spel op haar eigen manier. Wie de timing beheerst, onderscheidt zich van de anderen en wordt niet de Shithead.",
+  "spNav": "Speciale kaarten",
+  "sp": [
+    {
+      "rank": "2",
+      "h": "2 – Reset",
+      "p": "Kan altijd gespeeld worden, maar is de laagste kaart, en daarna mag de volgende speler alles leggen. Bewaar hem voor momenten waarop de stapel te hoog is."
+    },
+    {
+      "rank": "3",
+      "h": "3 – Onzichtbaar",
+      "p": "Flink onderschat. Zo kun je een stapel met hoge kaarten doorgeven. De kans dat je tegenstander een hogere kaart zoals een vrouw of heer heeft, is reëel, dus speel liever eerst andere kaarten voordat je de 3 speelt. Bovendien is hij je vangnet tegen een 7."
+    },
+    {
+      "rank": "7",
+      "h": "7 – Lager",
+      "p": "De volgende speler moet een gelijke of lagere kaart leggen. De 7 laat zich ongelooflijk tactisch spelen. Wie hem beheerst, bepaalt vaak wie de Shithead wordt."
+    },
+    {
+      "rank": "8",
+      "h": "8 – Overslaan",
+      "p": "Wordt sterker naarmate er minder spelers over zijn. Sla de speler over die bijna uit is, of iemand die net sterk speelt. Meerdere 8en slaan meerdere spelers over. Je kunt ook zo overslaan dat je direct weer aan de beurt bent en dan bijvoorbeeld een lagere kaart zoals de 9 legt. Dat lukt alleen als de volgorde klopt."
+    },
+    {
+      "rank": "10",
+      "h": "10 – Burn",
+      "p": "De sterkste kaart. Hij verbrandt de stapel en je bent nog een keer aan de beurt.",
+      "items": [
+        "Probeer de kaart liever als reserve als laatste te spelen en verbrand niet vroeg een grote stapel. Zo moet je medespeler een grote stapel pakken.",
+        "Als je verbrand hebt, leg dan je laagste kaart af.",
+        "Omdat je na de burn nog een keer aan de beurt bent, raak je later je (lage) open en dichte kaarten heel goed kwijt."
+      ]
+    },
+    {
+      "rank": "four",
+      "h": "Four of a Kind Burn",
+      "p": "Vier gelijke kaarten na elkaar verbranden de stapel. Heb je meegeteld of weet je dat alle vier kaarten in je hand zitten, speel ze dan niet allemaal, maar probeer liever met de laatste kaart te verbranden – zo maak je de Four of a Kind Burn gericht compleet."
+    }
+  ],
+  "mistakes": [
+    "<strong>De open kaarten van tegenstanders negeren.</strong> Hebben ze allemaal alleen lage kaarten open liggen, hou de stapel dan hoog en dwing ze om te pakken. Vooral met de 7 kun je hier tactisch spelen. Ligt bij een tegenstander bijvoorbeeld een heer open, dan weet je dat je Four of a Kind Burn met heren nu niet lukt.",
+    "<strong>Niet meetellen.</strong> Zijn alle vier de 2en gespeeld, dan kan niemand meer resetten, en dat verandert het hele spel. Onthoud ook welke kaarten je tegenstanders van de stapel pakken. Vooral speciale kaarten!",
+    "<strong>Lage kaarten open neerleggen.</strong> 4en, 5en en 6en zijn in het eindspel lastig te spelen.",
+    "<strong>Speciale kaarten weggeven.</strong> Een 2, 3 of 10 is je nooduitgang. Geef hem niet weg als je ook gewoon kunt leggen.",
+    "<strong>Paren uit elkaar halen.</strong> Gelijke kaarten samen spelen scheelt zetten, en met de vierde gelijke verbrand je de stapel.",
+    "<strong>Gelijke kaarten verkeerd spelen.</strong> Heb je twee heren, je tegenstander één en verder niemand iets hogers: speel je ze allebei tegelijk, dan legt hij zijn heer en moet jij pakken. Speel je ze één voor één (jij H, hij H, jij H), dan moet hij pakken."
+  ],
+  "ctaPlayH": "Klaar om te spelen?",
+  "ctaPlayP": "Start een potje en zet deze strategieën in de praktijk.",
+  "ctaPlayBtn": "Speel tegen bots",
+  "ctaRulesP": "Lees eerst de regels."
+}
