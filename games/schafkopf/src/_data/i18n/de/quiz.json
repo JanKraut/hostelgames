@@ -1,0 +1,11 @@
+{
+  "h": "Trumpf oder nicht?",
+  "lead": "Kurzer Test fürs Sauspiel. Eine Karte – ist sie einer der 14 Trümpfe?",
+  "card": "deine Karte",
+  "q": "Ist sie Trumpf?",
+  "next": "Nächste Karte",
+  "ober": "Jeder Ober ist Trumpf – die höchsten überhaupt.",
+  "unter": "Jeder Unter ist Trumpf, direkt unter den Obern.",
+  "heart": "Im Sauspiel ist Herz Trumpf.",
+  "plain": "Kein Ober, kein Unter und kein Herz – kein Trumpf."
+}

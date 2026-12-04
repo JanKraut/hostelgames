@@ -1,0 +1,12 @@
+{
+  "h": "Trumpf oder nicht?",
+  "lead": "Kurzer Test fürs Normalspiel. Eine Karte – ist sie einer der 26 Trümpfe?",
+  "card": "deine Karte",
+  "q": "Ist sie Trumpf?",
+  "next": "Nächste Karte",
+  "dulle": "Die Herz-10 ist die Dulle – der höchste Trumpf.",
+  "queen": "Jede Dame ist Trumpf.",
+  "jack": "Jeder Bube ist Trumpf.",
+  "diamond": "Karo ist komplett Trumpf.",
+  "plain": "Keine Dame, kein Bube, kein Karo und nicht die Dulle – eine Fehlfarbe."
+}

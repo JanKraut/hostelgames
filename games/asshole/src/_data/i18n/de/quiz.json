@@ -1,0 +1,14 @@
+{
+  "h": "Darf ich das legen?",
+  "lead": "Kurzer Test. Oben liegen eine oder mehrere gleiche Karten – schlagen deine Karten sie?",
+  "top": "liegt oben",
+  "mine": "deine Karten",
+  "q": "Darfst du sie legen?",
+  "next": "Nächste Karten",
+  "count": "Du musst genau so viele Karten legen, wie oben liegen.",
+  "topHighest": "Ein Ass schlägt nichts mehr – du musst passen.",
+  "equal": "Gleich hoch reicht nicht – es muss höher sein.",
+  "lower": "Zu niedrig – deine Karten müssen höher sein.",
+  "higher": "Gleich viele Karten und höher – passt. Die Farbe spielt keine Rolle.",
+  "highest": "Asse sind die höchsten Karten – bei gleicher Anzahl schlagen sie alles."
+}

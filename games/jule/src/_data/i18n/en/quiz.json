@@ -1,0 +1,16 @@
+{
+  "h": "Does this roll count?",
+  "lead": "Quick test. Your sheet so far and the number you just rolled – does it get you a step further?",
+  "card": "you roll",
+  "q": "Does it count?",
+  "next": "Next roll",
+  "sheetEmpty": "Nothing written down yet",
+  "sheetThere": "Written down: {list}",
+  "sheetTurn": "1 to 6 written down, nothing struck off yet",
+  "sheetBack": "1 to 6 written down · struck off: {list}",
+  "write": "You need the {need} – write it down.",
+  "strike": "On the way back you need the {need} – strike it off.",
+  "miss": "You need the {need} – any other number counts for nothing.",
+  "turnOk": "A new 6 starts the way back – strike off the 6.",
+  "turnNo": "To start the way back you need a new 6 – the 6 from the way there doesn't count twice."
+}

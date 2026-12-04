@@ -54,7 +54,7 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
   Sprachen aus dem englischen Begriff übersetzen und auf allen Seiten gleich verwenden.
 - Einheitliches Key-Schema in jedem Spiel: oben `h1`, `sub`, `goal`, `seo`, `info`;
   alle Texte der Regelseite unter `rules` (Navigation `nSetup`, `nPlay` … `nVar`, `nFaq`,
-  Abschnitte `setupH`, `setupLead` …, Listen `var1…`, `faq1q/faq1a`; im Template
+  Abschnitte `setupH`, `setupLead` …, Listen `var1…`, `faq1q/faq1a`, Schritte `<abschnitt>S1h/S1p` mit der Anker-ID des Abschnitts (`setupS`, `playS` für `how-to-play`, `swapS` …); im Template
   `r = t.rules`); weitere Seiten unter `strategy`, `quick`, `sheet`; Quiz alles unter `quiz` (`h`, `lead`, `q`, `next` …), 404 `nf…`.
 - Standardtexte (Überschriften wie Aufbau, Varianten, FAQ, Fehler, Weiter-Kästen usw.) kommen aus
   `packages/core/i18n/standard/`. Im Spiel nur eintragen, wenn es etwas anderes sagt.

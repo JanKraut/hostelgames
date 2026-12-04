@@ -1,0 +1,12 @@
+{
+  "h": "Darf ich das legen?",
+  "lead": "Kurzer Test. Auf dem Ablagestapel liegt eine Karte, du hast eine in der Hand.",
+  "top": "liegt oben",
+  "mine": "deine Karte",
+  "q": "Darfst du sie legen?",
+  "next": "Nächste Karte",
+  "jack": "Ein Bube passt auf jede Karte – und du darfst dir eine Farbe wünschen.",
+  "suit": "Gleiche Farbe – passt.",
+  "rank": "Gleicher Wert – passt.",
+  "none": "Weder Farbe noch Wert passen – du musst eine Karte ziehen."
+}

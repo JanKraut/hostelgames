@@ -1,0 +1,14 @@
+{
+  "h": "Can I play this?",
+  "lead": "Quick test. On top are one or more cards of the same rank – can your cards beat them?",
+  "top": "on top",
+  "mine": "your cards",
+  "q": "Can you play them?",
+  "next": "Next cards",
+  "count": "You have to play exactly as many cards as lie on top.",
+  "topHighest": "Nothing beats an ace – you have to pass.",
+  "equal": "The same rank is not enough – it has to be higher.",
+  "lower": "Too low – your cards have to be higher.",
+  "higher": "Same number of cards and a higher rank – it beats. Suits don't matter.",
+  "highest": "Aces are the highest cards – with the same number of cards they beat everything."
+}

@@ -1,0 +1,13 @@
+{
+  "h": "Darf ich das bieten?",
+  "lead": "Kurzer Test für die Reizung. Das letzte Gebot und das Gebot, das du abgeben willst – ist es hoch genug?",
+  "top": "letztes Gebot",
+  "mine": "dein Gebot",
+  "q": "Darfst du es bieten?",
+  "next": "Nächstes Gebot",
+  "higherLevel": "Eine höhere Stufe geht immer – egal in welcher Farbe.",
+  "lowerLevel": "Eine niedrigere Stufe geht nie – jedes Gebot muss höher sein.",
+  "same": "Das gleiche Gebot ist nicht höher – jedes Gebot muss höher sein.",
+  "higherStrain": "Gleiche Stufe, höhere Farbe: ♣ < ♦ < ♥ < ♠ < {nt}.",
+  "lowerStrain": "Auf gleicher Stufe brauchst du eine höhere Farbe: ♣ < ♦ < ♥ < ♠ < {nt}."
+}

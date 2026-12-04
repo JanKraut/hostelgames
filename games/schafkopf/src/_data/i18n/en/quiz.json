@@ -1,0 +1,11 @@
+{
+  "h": "Trump or not?",
+  "lead": "Quick test for the Sauspiel. One card – is it one of the 14 trumps?",
+  "card": "your card",
+  "q": "Is it a trump?",
+  "next": "Next card",
+  "ober": "Every Ober is a trump – the highest ones.",
+  "unter": "Every Unter is a trump, right below the Ober.",
+  "heart": "In the Sauspiel hearts are trumps.",
+  "plain": "No Ober, no Unter and no heart – not a trump."
+}

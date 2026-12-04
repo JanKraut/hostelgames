@@ -97,13 +97,13 @@
     </div>
 
     <h3 class="sub">{{ r.bidH }}</h3>
-    {{ steps(r, "b") }}
+    {{ steps(r, "gamesS") }}
   </section>
 
   <section id="how-to-play">
     <h2>{{ r.playH }}</h2>
     <p class="lead">{{ r.playLead | safe }}</p>
-    {{ steps(r, "t") }}
+    {{ steps(r, "playS") }}
 
     {#- Ein Stich im Sauspiel: Gras wird angespielt, Cem sticht mit Herz 7, Dana übersticht mit
         dem Schellen-Unter und gewinnt. -#}
