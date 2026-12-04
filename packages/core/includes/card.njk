@@ -17,3 +17,9 @@
 {% macro cardRow(cards, size="") -%}
 {%- for c in cards %}{{ card(c[0], c[1], size, c[2]) }}{% endfor -%}
 {%- endmacro %}
+
+{#- Mini playing card for quick start cheat sheets (.ch-card in 10-quickstart.css).
+    suit is optional (e.g. "♠" or "♥♦"); extra adds classes (e.g. "top"); hidden adds aria-hidden="true". -#}
+{% macro chCard(rank, suit="", extra="", hidden=false) -%}
+<span class="ch-card{% if suit and ('♥' in suit or '♦' in suit) %} r{% endif %}{% if extra %} {{ extra }}{% endif %}"{% if hidden %} aria-hidden="true"{% endif %}>{{ rank }}{% if suit %}<small>{{ suit }}</small>{% endif %}</span>
+{%- endmacro %}

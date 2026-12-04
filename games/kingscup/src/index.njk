@@ -49,7 +49,7 @@
     <h2>{{ r.cardsH }}</h2>
     <p class="lead">{{ r.cardsLead | safe }}</p>
     {#- Eine Box pro Rang: Karte, Name, was passiert. -#}
-    <div class="rulecards">
+    <div class="rulecards two">
       {%- for c in CARDS %}
       <div class="rulecard" id="card-{{ c[1] }}">
         {{ card(c[0], c[2], "sm") }}

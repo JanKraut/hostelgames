@@ -78,7 +78,7 @@
   <section id="solo">
     <h2>{{ s.soloH }}</h2>
     <p class="lead">{{ s.soloLead | safe }}</p>
-    <div class="rulecards">
+    <div class="rulecards two">
       {%- for g in [["Q", "♣"], ["J", "♣"], ["A", "♦"], ["A", "♠"]] %}
       <div class="rulecard">
         {{ card(g[0], g[1], "sm") }}

@@ -120,23 +120,6 @@
   height: 34px;
 }
 
-.rules strong {
-  color: var(--ink-strong);
-}
-
-/* ---------- Die Karten: eine Box pro Rang ---------- */
-
-@media (min-width: 34rem) {
-  .rulecards {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.note {
-  margin-top: 1rem;
-  color: var(--muted);
-}
-
 /* ---------- Die Könige: drei schütten nach, der vierte trinkt ---------- */
 
 .kings {

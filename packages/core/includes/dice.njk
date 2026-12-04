@@ -15,3 +15,12 @@
   {%- for d in list %}{% if d.length %}{{ die(d[0], size, d[1]) }}{% else %}{{ die(d, size) }}{% endif %}{% endfor -%}
 </span>
 {%- endmacro %}
+
+{#- Score pad and pen icon for the fact sheet box "What you need" (styles: .fs-sheet in 03-cards-dice.css). -#}
+{% macro sheetIcon() -%}
+<svg class="fs-sheet" viewBox="0 0 40 44" aria-hidden="true">
+  <rect x="3" y="3" width="26" height="36" rx="3"/>
+  <path d="M8 11h16M8 17h16M8 23h16M8 29h10"/>
+  <path class="fs-pen" d="M36 10l3 3-14 22-5 2 1-5z"/>
+</svg>
+{%- endmacro %}

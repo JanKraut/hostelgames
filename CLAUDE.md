@@ -19,6 +19,7 @@ Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.m
 
 Neues Spiel: `npm run new-game -- <slug> --name "Name" [--category dice] [--domain https://…]`, dann nur die
 `TODO`-Texte (de + en, `npm run check -- <slug>` listet sie), `CLAUDE.md` und Bilder füllen. Kein anderes Spiel als Vorlage lesen.
+Verfügbare Core-Makros, CSS-Klassen, Tokens, Standard-Keys und Quiz-/Block-Helfer: `docs/core-components.md` (statt `packages/core/` einzeln zu lesen).
 
 Vor jedem Commit: `npm run check -- <slug>`, `npm run build -- <slug>`, `npm test -- <slug>`.
 

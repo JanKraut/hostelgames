@@ -186,6 +186,16 @@
   color: var(--muted);
 }
 
+.rulecard.wide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 34rem) {
+  .rulecards.two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 ol.steps {
   margin: 1rem 0;
   padding: 0;
@@ -628,7 +638,8 @@ ol.steps p {
 }
 
 .strats strong,
-.notup strong {
+.notup strong,
+.rules strong {
   color: var(--ink-strong);
 }
 
@@ -827,4 +838,243 @@ ol.steps p {
 
 .ck-cards .card + .card {
   margin-left: -24px;
+}
+
+/* ---------- Muted note below a block ---------- */
+
+.note {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+/* ---------- Two-column info tiles (e.g. player count and deck size) ---------- */
+
+.decks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.decks li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+
+.decks b {
+  color: var(--ink-strong);
+  font-size: 1.05rem;
+}
+
+.decks span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ---------- Scoring / announcement tables (.tariff; override --tariff-col for value column width) ---------- */
+
+.tariff {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+}
+
+.tariff th,
+.tariff td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tariff thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tariff tbody th {
+  font-weight: 400;
+}
+
+.tariff tbody th strong {
+  color: var(--ink-strong);
+}
+
+.tariff td {
+  width: var(--tariff-col, auto);
+  color: var(--ink-strong);
+  font-weight: 800;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 24rem) {
+  .tariff td {
+    white-space: normal;
+  }
+}
+
+/* ---------- Trump rows on felt (.trumps; override --tp-label / --tp-n for label width and max cards per row) ---------- */
+
+.trumps {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.8rem 0 0.35rem;
+  padding: 1rem 0.9rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.tp-row {
+  display: grid;
+  grid-template-columns: var(--tp-label, 5.5rem) 1fr;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.tp-label {
+  margin: 0;
+  color: var(--felt-soft);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.tp-cards {
+  display: flex;
+  min-width: 0;
+}
+
+.tp-cards .card {
+  box-shadow: -2px 0 4px var(--shade-18), 0 4px 10px var(--shade-25);
+}
+
+/* Cards overlap on narrow phones so the row always fits (default 4 cards). */
+.tp-cards .card + .card {
+  margin-left: min(5px, calc((100% - var(--w)) / (var(--tp-n, 4) - 1) - var(--w)));
+}
+
+@media (max-width: 24rem) {
+  .tp-row {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
+
+/* ---------- Example hands on strategy pages (.hands; override --hand-n for card count, default 12) ---------- */
+
+.hands {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.hand {
+  padding: 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+
+.hand h3 {
+  margin: 0 0 0.6rem;
+}
+
+.hand p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
+.hand-cards {
+  display: flex;
+  min-width: 0;
+}
+
+.hand-cards .card {
+  box-shadow: -2px 0 4px var(--shade-18), 0 4px 10px var(--shade-25);
+}
+
+.hand-cards .card + .card {
+  margin-left: min(5px, calc((100% - var(--w)) / (var(--hand-n, 12) - 1) - var(--w)));
+}
+
+/* ---------- Dice games: example rolls on felt (.rolls) and probability list (.odds) ---------- */
+
+.rolls {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0.8rem 0 1rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.roll {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.roll-n {
+  margin: 0;
+  font-weight: 800;
+}
+
+@media (max-width: 24rem) {
+  .roll {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
+
+.odds {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.odds li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.4rem 0.9rem;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+}
+
+.odds .dicerow {
+  flex-wrap: nowrap;
+}
+
+.odds-goal {
+  font-weight: 700;
+}
+
+.odds-pct {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink-strong);
+  white-space: nowrap;
+}
+
+@media (max-width: 26rem) {
+  .odds li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .odds .dicerow {
+    grid-column: 1 / -1;
+  }
 }
