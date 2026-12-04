@@ -245,4 +245,4 @@ test.describe("practice quiz rules", () => {
 });
 
 // Tests every game needs; Shithead has the practice quiz on the rules page and the quick start.
-siteTests({ languages, site, quiz: ["rules", "quickstart"] });
+siteTests({ languages, site });

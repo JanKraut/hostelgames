@@ -140,8 +140,9 @@ Varianten, FAQ, Weiter-Kästen), Teilen-Box, Quiz, 404-Seite, Footer und Trackin
 Core. Standardtexte (Teilen-Box, Seitennamen, Quiz, 404, Steckbrief-Beschriftungen,
 Standardüberschriften, Weiter-Kästen) stehen in `packages/core/i18n/standard/`; in die Texte des
 Spiels gehört nur, was es anders sagt. Tests: `siteTests({ languages, site })` aus
-`@hostelgames/core/testing` prüft alles, was jedes Spiel braucht (mit Quiz:
-`quiz: ["rules"]`); die eigene Spec testet nur, was das Spiel besonders macht.
+`@hostelgames/core/testing` prüft alles, was jedes Spiel braucht – auch Überschriften,
+Abschnittsleiste, Standard-Anker der Regelseite, FAQ, Varianten und Fehler (gezählt aus den Texten)
+und das Quiz (findet es selbst); die eigene Spec testet nur, was das Spiel besonders macht.
 
 ### `game.json`
 

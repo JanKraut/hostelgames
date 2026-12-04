@@ -1,5 +1,6 @@
 // What is special about President. Head, menus, links, share box, narrow phones, tabs, fact sheet,
-// FAQ, language redirect and 404 are tested for every game in @hostelgames/core/testing.
+// FAQ, language redirect and 404 are tested for every game in @hostelgames/core/testing, and so are
+// the headings, the section bar, FAQ, variants and mistakes (counted from the texts).
 import { test, expect, open, siteTests } from "@hostelgames/core/testing";
 import { languages, site } from "@hostelgames/core/game";
 
@@ -11,7 +12,6 @@ const SECTIONS = ["setup", "how-to-play", "scoring", "swap", "variants", "faq"];
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header, all sections, card order and ranks`, async ({ page }) => {
     await open(page, lang);
-    await expect(page.locator(".hero h1")).toHaveText(`${lang.t.rules.h1} ${lang.t.rules.h1sub}`);
     for (const id of SECTIONS) {
       const section = page.locator(`main section#${id}`);
       await expect(section, `section #${id}`).toHaveCount(1);
@@ -26,14 +26,12 @@ for (const lang of languages) {
     await expect(page.locator(".ranks .card")).toHaveCount(13);
     await expect(page.locator(".ladder li")).toHaveCount(5);
     await expect(page.locator(".variants li")).toHaveCount(7);
-    await expect(page.locator(".faq details")).toHaveCount(8);
     await expect(page.locator(".hero #factsheet .fs-cards .card")).toHaveCount(2);
   });
 
   test(`${lang.code}: strategy page with its own texts, graphics and sections`, async ({ page }) => {
     const s = lang.t.strategy;
     await open(page, lang, "strategy/");
-    await expect(page.locator(".hero h1")).toHaveText(s.h1);
     await expect(page.locator(".hero > .wrap > p").first()).toHaveText(s.sub);
     await expect(page.locator(".hero .fan .card")).toHaveCount(4);
     await expect(page.locator(".hero .goal")).toBeVisible();
@@ -49,7 +47,6 @@ for (const lang of languages) {
       await expect(page.locator(`#${phase.id} .strats li`)).toHaveCount(phase.items.length);
     }
     await expect(page.locator("#key-cards .sp")).toHaveCount(s.cards.length);
-    await expect(page.locator("#mistakes .variants li")).toHaveCount(s.mistakes.length);
     await expect(page.locator("#next-steps .cta a")).toHaveText(s.ctaRulesBtn);
 
     const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
@@ -58,8 +55,6 @@ for (const lang of languages) {
 
   test(`${lang.code}: quick start page with cheat sheet, card order and swap`, async ({ page }) => {
     await open(page, lang, "quickstart/");
-    await expect(page.locator(".hero h1")).toHaveText(lang.t.h1);
-    await expect(page.locator(".cheat h2")).toHaveText(lang.t.quick.h);
     await expect(page.locator(".ch-ranks .ch-card")).toHaveCount(13);
     await expect(page.locator(".ch-rows li")).toHaveCount(3);
     await expect(page.locator(`#next-steps a[href$="${lang.path}strategy/"]`)).toBeVisible();
