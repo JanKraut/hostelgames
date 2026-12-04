@@ -11,7 +11,9 @@
 {%- set f = t.footer -%}
 {%- set lt = legal.texts[lang.code] or legal.texts.en -%}
 {%- set randomGames = [] -%}
-{%- for g in games %}{% set randomGames = (randomGames.push(gameHref(g, lang, site) | trim), randomGames) %}{% endfor -%}
+{#- Plain strings (a macro returns a SafeString, which dump turns into {"val": …}); a root-relative
+    address gets the path prefix (HtmlBasePlugin only fixes href, not data-games). -#}
+{%- for g in games %}{% set u = (gameHref(g, lang, site) | trim) + "" %}{% set randomGames = (randomGames.push(site.pathPrefix.slice(0, -1) + u if u[0] == "/" else u), randomGames) %}{% endfor -%}
 {%- set onlineUrl = hubpages.url("online", lang) or (gameHref(menu.play, lang, site, "play/") | trim if menu.play else "") -%}
 {%- macro findLabel(key) %}{% for i in m.findItems %}{% if i.key == key %}{{ i.label }}{% endif %}{% endfor %}{% endmacro -%}
 {%- macro link(label, url="", soon=false) -%}
