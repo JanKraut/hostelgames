@@ -90,12 +90,15 @@
     "h1": "Online blok"
   },
   "rules": {
-    "nSetup": "Příprava",
+    "nav": {
+      "setup": "Příprava",
+      "variants": "Varianty",
+      "faq": "FAQ",
+      "practice": "Procvičení"
+    },
     "setupH": "Příprava",
     "dealH": "Rozdávání",
-    "nVar": "Varianty",
     "varH": "Varianty",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Otevřít online blok"
   },

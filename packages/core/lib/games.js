@@ -17,6 +17,11 @@
 //   pages      the pages it has, e.g. ["rules", "strategy", "quickstart", "play"];
 //              "play" = a game against bots, "scoresheet" = an online score sheet (e.g. Kniffel).
 //              Must match the files in src/ (see PAGES).
+//   sections   anchors of the rules page in the order of its section bar, e.g.
+//              ["setup", "how-to-play", "swap", "scoring", "variants", "faq"]. The only place they are
+//              listed: the layout makes the section bar from it (label rules.nav.<id>), check-i18n and
+//              the tests check the page against it. setup, how-to-play, variants and faq always;
+//              scoring if there is one, after how-to-play; "practice" = the quiz.
 //   related    slugs of similar games, e.g. ["president"] for Arschloch (optional)
 //   players    { "min": 3, "max": 6 } (optional)
 //   duration   e.g. "20–30 min" (optional)
@@ -57,6 +62,9 @@ export const PAGES = {
 export const STATUSES = ["draft", "live"];
 // Sections of the hub page, in this order. Names and intros: categories.<key> in the hub's i18n.
 export const CATEGORIES = ["cards", "dice", "drinking"];
+// Standard anchors of the rules page (CLAUDE.md "Einheitliches Spiel"): always there, and the old names.
+export const REQUIRED_SECTIONS = ["setup", "how-to-play", "variants", "faq"];
+export const OLD_SECTIONS = { turn: "how-to-play", winning: "scoring", "round-end": "scoring", endgame: "scoring" };
 // Always complete in every game (see the rules in CLAUDE.md and check-i18n --strict).
 const REQUIRED_LANGUAGES = ["en", "de"];
 
@@ -92,6 +100,16 @@ export function readGame(file) {
     if (game.pages.includes(page) && !exists) fail(`"pages" contains "${page}" but src/${template} is missing`);
     if (!game.pages.includes(page) && exists) fail(`src/${template} exists, so "pages" must contain "${page}"`);
   }
+
+  if (!list(game.sections)) fail(`"sections" must list the anchors of the rules page, e.g. ["setup", "how-to-play", "scoring", "variants", "faq"]`);
+  for (const id of game.sections) {
+    if (!/^[a-z][a-z0-9-]*$/.test(id)) fail(`section "${id}": lowercase letters, digits and dashes`);
+    if (id in OLD_SECTIONS) fail(`section "${id}": use "${OLD_SECTIONS[id]}" (standard anchors of the rules page)`);
+  }
+  if (new Set(game.sections).size !== game.sections.length) fail(`"sections" lists an anchor twice`);
+  for (const id of REQUIRED_SECTIONS) if (!game.sections.includes(id)) fail(`"sections" must contain "${id}"`);
+  const flow = ["setup", "how-to-play", "scoring"].map((id) => game.sections.indexOf(id)).filter((i) => i >= 0);
+  if (flow.some((i, n) => n && i < flow[n - 1])) fail(`"sections": setup, how-to-play and scoring in this order`);
 
   game.related ??= [];
   if (!list(game.related)) fail(`"related" must be a list of game slugs`);

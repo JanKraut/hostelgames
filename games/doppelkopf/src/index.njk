@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import secnav, steps, variants, faq -%}
+{%- from "blocks.njk" import steps, variants, faq -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Trümpfe, Augen,
     Parteien, Spielablauf, Ansagen, Abrechnung, Solos, Varianten, FAQ, Teilen.
     Texte in src/_data/i18n/*.json (unter "rules"). Karten aus card.njk im Core mit den
@@ -6,19 +6,6 @@
 {%- from "card.njk" import card, cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-
-{{ secnav(t.navLabel, [
-  ["setup", r.nSetup],
-  ["trumps", r.nTrumps],
-  ["points", r.nPoints],
-  ["teams", r.nTeams],
-  ["how-to-play", r.nPlay],
-  ["announcements", r.nAnn],
-  ["scoring", r.nScore],
-  ["solos", r.nSolo],
-  ["variants", r.nVar],
-  ["faq", r.nFaq]
-]) }}
 
 <main class="wrap">
 

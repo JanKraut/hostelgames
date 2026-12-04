@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Regras do jogo de beber e significado de cada carta",
-  "nPlay": "A tua vez",
-  "nCards": "As cartas",
-  "nKings": "Os reis",
-  "nSafe": "Jogar seguro",
+  "nav": {
+    "how-to-play": "A tua vez",
+    "cards": "As cartas",
+    "kings": "Os reis",
+    "safe": "Jogar seguro"
+  },
   "setupLead": "Dois minutos e está tudo pronto.",
   "setup1": "<strong>Um baralho normal</strong> de 52 cartas, sem jokers.",
   "setup2": "<strong>Um copo grande vazio</strong> no meio da mesa – o King’s Cup.",

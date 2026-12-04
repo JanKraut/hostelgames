@@ -90,12 +90,15 @@
     "h1": "Feuille de score en ligne"
   },
   "rules": {
-    "nSetup": "Mise en place",
+    "nav": {
+      "setup": "Mise en place",
+      "variants": "Variantes",
+      "faq": "FAQ",
+      "practice": "S’entraîner"
+    },
     "setupH": "Mise en place",
     "dealH": "Distribuer",
-    "nVar": "Variantes",
     "varH": "Variantes",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Ouvrir la feuille de score"
   },

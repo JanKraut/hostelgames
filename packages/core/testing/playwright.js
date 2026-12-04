@@ -6,10 +6,10 @@
 // test       Playwright's test, but every test fails if the page throws a JavaScript error
 // pathOf     relative path of a language page, "./" for English, "de/" for German …
 // open       opens a page of a language without being sent elsewhere by the saved language
-// siteTests  the tests every game needs, driven by game.json (pages, status) and the texts – see
-//            below: also headings, section bar, standard anchors of the rules page, FAQ, variants
-//            and mistakes. The game's own spec only tests what is special about the game
-//            (its sections, graphics, counts of its own lists).
+// siteTests  the tests every game needs, driven by game.json (pages, sections, status) and the texts –
+//            see below: also headings, the section bar of the rules page (exactly "sections" of
+//            game.json), FAQ, variants, steps and mistakes. The game's own spec only tests what is
+//            special about the game (graphics, counts of its own lists).
 import { existsSync, readFileSync } from "node:fs";
 import { test as base, expect } from "@playwright/test";
 import { SUBPATHS } from "../lib/sitemap.js";
@@ -41,17 +41,16 @@ const TITLES = { rules: "rulesT", strategy: "strategyT", quickstart: "quickT", s
 const TABS = { rules: "pgRules", strategy: "pgStrategy", quickstart: "pgQuick", scoresheet: "pgSheet" };
 // Template of each page in src/ (lib/games.js PAGES).
 const TEMPLATES = { rules: "index.njk", strategy: "strategy.njk", quickstart: "quickstart.njk" };
-// Standard anchors of the rules page, in this order (scoring is optional).
-const RULES_SECTIONS = ["setup", "how-to-play", "scoring", "variants", "faq"];
 // Text of an HTML string, as the page shows it.
 const plain = (html = "") => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&").trim();
 
 /**
- * Pages that show the practice quiz: with src/assets/quiz.js, every content page whose template
- * includes quiz.njk (rules page; the quick start too, if it includes it).
+ * Pages that show the practice quiz: with src/assets/quiz.js or questions in the texts
+ * (quiz.questions), every content page whose template includes quiz.njk (rules page; the quick
+ * start too, if it includes it).
  */
-function quizPages(game) {
-  if (!existsSync("src/assets/quiz.js")) return [];
+function quizPages(game, languages) {
+  if (!existsSync("src/assets/quiz.js") && !languages[0]?.t.quiz?.questions) return [];
   return Object.entries(TEMPLATES)
     .filter(([name, file]) => game.pages.includes(name) && existsSync(`src/${file}`) && readFileSync(`src/${file}`, "utf8").includes('include "quiz.njk"'))
     .map(([name]) => name);
@@ -78,7 +77,7 @@ const LEFTOVERS = /undefined|\[object|\{\{|\{%/;
  */
 export function siteTests({ languages, site, quiz, redirects }) {
   const game = site.game;
-  quiz ??= quizPages(game);
+  quiz ??= quizPages(game, languages);
   const pages = game.pages.map((name) => ({ name, sub: SUBPATHS[name] }));
   // Tools (game against bots, score sheet) are their own world: no share box, no sections.
   const TOOLS = ["play", "scoresheet"];
@@ -152,13 +151,21 @@ export function siteTests({ languages, site, quiz, redirects }) {
             await expect(h1, name).toContainText(plain(r.h1));
             await expect(h1.locator(".h1-sub"), `${name}: second line only if rules.h1sub`).toHaveCount(r.h1sub ? 1 : 0);
             if (r.h1sub) await expect(h1.locator(".h1-sub")).toHaveText(plain(r.h1sub));
-            // Standard anchors: all there (scoring optional); setup, how-to-play, scoring in this order.
-            for (const id of RULES_SECTIONS.filter((id) => id !== "scoring")) expect(ids, `rules page: section #${id}`).toContain(id);
-            const flow = ["setup", "how-to-play", "scoring"].filter((id) => ids.includes(id)).map((id) => ids.indexOf(id));
-            expect(flow, "rules page: setup, how-to-play, scoring in this order").toEqual([...flow].sort((a, b) => a - b));
+            // Section bar = "sections" of game.json, labelled rules.nav.<id>; each one a section with a
+            // heading (lib/games.js checks the standard anchors and their order).
+            const bar = page.locator('.secnav a[href^="#"]');
+            expect(await bar.evaluateAll((links) => links.map((a) => a.getAttribute("href"))), "section bar = sections in game.json").toEqual(game.sections.map((id) => `#${id}`));
+            await expect(bar).toHaveText(game.sections.map((id) => plain(r.nav[id])));
+            for (const id of game.sections) expect(ids, `rules page: section #${id}`).toContain(id);
+            await expect(page.locator('.secnav a[href$="play/"]'), "link to the game against bots").toHaveCount(hasPlay ? 1 : 0);
             // FAQ and variants: one entry per list entry.
             await expect(page.locator("#faq details"), "FAQ: one entry per rules.faq").toHaveCount(r.faq?.length ?? 0);
             await expect(page.locator("#variants .variants li"), "variants: one entry per rules.variants").toHaveCount(r.variants?.length ?? 0);
+            // Steps: one entry per list entry (r.<section>S, playS = #how-to-play).
+            for (const [key, list] of Object.entries(r).filter(([key, value]) => /^[a-z][a-zA-Z]*S$/.test(key) && Array.isArray(value))) {
+              const id = key === "playS" ? "how-to-play" : key.slice(0, -1);
+              if (await page.locator(`section#${id} .steps`).count()) await expect(page.locator(`section#${id} .steps > li`), `steps r.${key}`).toHaveCount(list.length);
+            }
           } else if (name === "quickstart") {
             await expect(h1, name).toHaveText(plain(t.h1));
             if (t.quick?.h && (await page.locator(".cheat h2").count())) await expect(page.locator(".cheat h2").first()).toHaveText(plain(t.quick.h));

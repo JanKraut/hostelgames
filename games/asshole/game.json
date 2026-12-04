@@ -7,6 +7,7 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart"],
+  "sections": ["setup", "how-to-play", "scoring", "swap", "variants", "faq"],
   "related": ["president"],
   "players": { "min": 3, "max": 8 },
   "duration": "15–30 min",

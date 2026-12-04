@@ -1,10 +1,12 @@
 {
   "h1": "President",
   "h1sub": "Kartenspiel: Regeln & Anleitung",
-  "nPlay": "Spielablauf",
-  "nScoring": "Rundenende",
-  "nSwap": "Kartentausch",
-  "nVar": "Hausregeln",
+  "nav": {
+    "how-to-play": "Spielablauf",
+    "scoring": "Rundenende",
+    "swap": "Kartentausch",
+    "variants": "Hausregeln"
+  },
   "setupLead": "Ein normales Kartenspiel mit 52 Karten, ohne Joker, und 4 bis 7 Leute. Zu dritt geht es auch; ab etwa 8 Leuten mischt ihr zwei Decks zusammen.",
   "rankH": "Reihenfolge der Karten",
   "rankLead": "Die Farben sind egal, es zählt nur der Wert. Die 3 ist die niedrigste Karte – und die <strong>2 ist die höchste</strong>, sogar noch über dem Ass.",

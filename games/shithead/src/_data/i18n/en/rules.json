@@ -43,11 +43,13 @@
       "a": "Shithead has lots of names. The most common are <strong>Palace</strong>, <strong>Karma</strong> and <strong>Shed</strong>; you may also hear <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> or <strong>Zweeds pesten</strong>. The basic idea is the same everywhere, only the house rules differ – see <a href=\"#variants\">Variants</a>."
     }
   ],
-  "nSwap": "Swap",
-  "nPlay": "Play",
-  "nSpecial": "Special cards",
-  "nScoring": "Later",
-  "nPractice": "Practice",
+  "nav": {
+    "swap": "Swap",
+    "how-to-play": "Play",
+    "special-cards": "Special cards",
+    "scoring": "Later",
+    "practice": "Practice"
+  },
   "setupLead": "You play with a standard 52-card deck, without jokers. The game is easy to learn, but its mix of luck and tactics gives it surprising depth.",
   "dealP": "Everyone gets 9 cards in three layers.",
   "setupAlt": "In front of each player are three piles, each with one face-down and one face-up card, plus three cards in hand.",

@@ -1,9 +1,11 @@
 {
   "h1": "Arschloch-Kartenspiel",
   "h1sub": "Regeln & Anleitung",
-  "nPlay": "Spielen",
-  "nScoring": "Ränge",
-  "nSwap": "Kartentausch",
+  "nav": {
+    "how-to-play": "Spielen",
+    "scoring": "Ränge",
+    "swap": "Kartentausch"
+  },
   "setupLead": "Du brauchst ein normales Kartenspiel ohne Joker und 3 bis 8 Leute. Am meisten Spaß macht es zu viert bis zu sechst. In Deutschland spielt man meist mit 32 Skatkarten.",
   "deck1n": "3–5 Spieler",
   "deck1": "32 Karten (7 bis Ass)",

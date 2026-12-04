@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Zasady gry imprezowej i znaczenia kart",
-  "nPlay": "Twój ruch",
-  "nCards": "Karty",
-  "nKings": "Królowie",
-  "nSafe": "Graj z głową",
+  "nav": {
+    "how-to-play": "Twój ruch",
+    "cards": "Karty",
+    "kings": "Królowie",
+    "safe": "Graj z głową"
+  },
   "setupLead": "Dwie minuty i możecie zaczynać.",
   "setup1": "<strong>Jedna standardowa talia</strong> 52 kart, bez jokerów.",
   "setup2": "<strong>Duży pusty kubek</strong> na środku stołu – King’s Cup.",

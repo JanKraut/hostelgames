@@ -90,12 +90,15 @@
     "h1": "Arkusz online"
   },
   "rules": {
-    "nSetup": "Przygotowanie",
+    "nav": {
+      "setup": "Przygotowanie",
+      "variants": "Warianty",
+      "faq": "FAQ",
+      "practice": "Ćwiczenie"
+    },
     "setupH": "Przygotowanie",
     "dealH": "Rozdawanie",
-    "nVar": "Warianty",
     "varH": "Warianty",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Otwórz arkusz online"
   },

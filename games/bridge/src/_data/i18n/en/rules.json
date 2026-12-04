@@ -1,9 +1,11 @@
 {
   "h1": "Bridge Card Game",
   "h1sub": "Rules & how to play",
-  "nBid": "Bidding",
-  "nPlay": "Playing",
-  "nScore": "Scoring",
+  "nav": {
+    "bidding": "Bidding",
+    "how-to-play": "Playing",
+    "scoring": "Scoring"
+  },
   "setupLead": "Bridge is played by <strong>exactly four players</strong> in <strong>two fixed partnerships</strong>: North–South against East–West. Partners sit directly across from each other.",
   "tableAlt": "Bridge table layout: North and South sit opposite each other as one pair, East and West sit opposite each other as the other pair, with 13 cards each.",
   "seatN": "North",

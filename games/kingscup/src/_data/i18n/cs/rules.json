@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Pravidla pitné hry a význam všech karet",
-  "nPlay": "Tvůj tah",
-  "nCards": "Karty",
-  "nKings": "Králové",
-  "nSafe": "Hraj s mírou",
+  "nav": {
+    "how-to-play": "Tvůj tah",
+    "cards": "Karty",
+    "kings": "Králové",
+    "safe": "Hraj s mírou"
+  },
   "setupLead": "Dvě minuty a můžete začít.",
   "setup1": "<strong>Jeden běžný balíček</strong> 52 karet bez žolíků.",
   "setup2": "<strong>Velký prázdný kelímek</strong> doprostřed stolu – King’s Cup.",

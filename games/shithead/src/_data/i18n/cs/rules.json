@@ -43,11 +43,13 @@
       "a": "Shithead má spoustu jmen. Nejčastěji se mu říká <strong>Palace</strong>, <strong>Karma</strong> nebo <strong>Shed</strong>, občas také <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> nebo <strong>Zweeds pesten</strong>. Základ hry je všude stejný, liší se jen domácí pravidla – víc v části <a href=\"#variants\">Varianty</a>."
     }
   ],
-  "nSwap": "Výměna",
-  "nPlay": "Hra",
-  "nSpecial": "Speciální karty",
-  "nScoring": "Později",
-  "nPractice": "Procvičení",
+  "nav": {
+    "swap": "Výměna",
+    "how-to-play": "Hra",
+    "special-cards": "Speciální karty",
+    "scoring": "Později",
+    "practice": "Procvičení"
+  },
   "setupLead": "Hraje se se standardním balíčkem 52 karet, bez žolíků. Hru se snadno naučíš, ale kombinace štěstí a taktiky jí dává překvapivou hloubku.",
   "dealP": "Každý dostane 9 karet ve třech vrstvách.",
   "setupAlt": "Před každým hráčem leží tři hromádky, každá s jednou kartou lícem dolů a jednou lícem nahoru, k tomu tři karty v ruce.",

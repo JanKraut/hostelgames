@@ -1,10 +1,12 @@
 {
   "h1": "President",
   "h1sub": "card game: rules & how to play",
-  "nPlay": "How to play",
-  "nScoring": "End of round",
-  "nSwap": "Card swap",
-  "nVar": "House rules",
+  "nav": {
+    "how-to-play": "How to play",
+    "scoring": "End of round",
+    "swap": "Card swap",
+    "variants": "House rules"
+  },
   "setupLead": "One normal deck of 52 cards, no jokers, and 4 to 7 players. Three players work too; from about 8 players, shuffle two decks together.",
   "rankH": "Card order",
   "rankLead": "Suits don't matter, only the rank counts. The 3 is the lowest card – and the <strong>2 is the highest</strong>, even above the ace.",

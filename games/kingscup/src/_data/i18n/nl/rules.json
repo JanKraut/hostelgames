@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Drankspel regels & alle kaartbetekenissen",
-  "nPlay": "Jouw beurt",
-  "nCards": "De kaarten",
-  "nKings": "De heren",
-  "nSafe": "Speel veilig",
+  "nav": {
+    "how-to-play": "Jouw beurt",
+    "cards": "De kaarten",
+    "kings": "De heren",
+    "safe": "Speel veilig"
+  },
   "setupLead": "Twee minuten en je kunt beginnen.",
   "setup1": "<strong>Eén standaard kaartspel</strong> van 52 kaarten, zonder jokers.",
   "setup2": "<strong>Een grote lege beker</strong> in het midden van de tafel – de King’s Cup.",

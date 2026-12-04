@@ -90,12 +90,15 @@
     "h1": "Online score sheet"
   },
   "rules": {
-    "nSetup": "Setup",
+    "nav": {
+      "setup": "Setup",
+      "variants": "Variants",
+      "faq": "FAQ",
+      "practice": "Practice"
+    },
     "setupH": "Setup",
     "dealH": "Dealing",
-    "nVar": "Variants",
     "varH": "Variants",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Open the score sheet"
   },

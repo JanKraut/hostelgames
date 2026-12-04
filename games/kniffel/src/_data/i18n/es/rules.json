@@ -1,10 +1,12 @@
 {
   "h1": "Kniffel",
   "h1sub": "Reglas del juego de dados y cómo jugar",
-  "nPlay": "Tu turno",
-  "nUpper": "Parte superior",
-  "nLower": "Parte inferior",
-  "nScoring": "Puntuación",
+  "nav": {
+    "how-to-play": "Tu turno",
+    "upper": "Parte superior",
+    "lower": "Parte inferior",
+    "scoring": "Puntuación"
+  },
   "setupLead": "No hace falta mucho, y una partida con amigos dura alrededor de media hora.",
   "setup1": "<strong>5 dados</strong> – idealmente con un cubilete.",
   "setup2": "<strong>Una hoja de puntuación por jugador</strong> con las 13 casillas de esta página (sirve cualquier papel) y un bolígrafo.",

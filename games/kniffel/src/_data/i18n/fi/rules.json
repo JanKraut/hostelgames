@@ -1,10 +1,12 @@
 {
   "h1": "Kniffel",
   "h1sub": "Noppapelin säännöt & peliohjeet",
-  "nPlay": "Vuorosi",
-  "nUpper": "Yläosa",
-  "nLower": "Alaosa",
-  "nScoring": "Pistelasku",
+  "nav": {
+    "how-to-play": "Vuorosi",
+    "upper": "Yläosa",
+    "lower": "Alaosa",
+    "scoring": "Pistelasku"
+  },
   "setupLead": "Et tarvitse paljoa, ja yksi peli kavereiden kanssa kestää noin puoli tuntia.",
   "setup1": "<strong>5 noppaa</strong> – mieluiten noppakupin kanssa.",
   "setup2": "<strong>Yksi pistelappu per pelaaja</strong>, jossa on tämän sivun 13 ruutua (tavallinen paperikin käy), sekä kynä.",

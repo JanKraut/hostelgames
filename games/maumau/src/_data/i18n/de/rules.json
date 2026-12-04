@@ -1,10 +1,12 @@
 {
   "h1": "Mau-Mau-Kartenspiel",
   "h1sub": "Regeln & Spielablauf",
-  "nPlay": "Spielablauf",
-  "nSpecial": "Sonderkarten",
-  "nMau": "Mau!",
-  "nScore": "Punkte",
+  "nav": {
+    "how-to-play": "Spielablauf",
+    "special": "Sonderkarten",
+    "mau": "Mau!",
+    "scoring": "Punkte"
+  },
   "setupLead": "Mau-Mau wird meist mit einem Skatblatt mit 32 Karten (7 bis Ass in vier Farben) und 2 bis 6 Leuten gespielt. Kein Wert sticht einen anderen – es zählt nur, ob eine Karte <strong>passt</strong>.",
   "deck1n": "2–5 Spieler",
   "deck1": "32 Karten (7 bis Ass)",

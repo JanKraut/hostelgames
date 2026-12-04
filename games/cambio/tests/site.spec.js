@@ -6,18 +6,11 @@ import { languages, site } from "@hostelgames/core/game";
 
 siteTests({ languages, site });
 
-// Sections of the rules page in the order of the section navigation (without the share box).
-const SECTIONS = ["setup", "values", "how-to-play", "powers", "stacking", "cambio", "scoring", "variants", "faq"];
 const STRATEGY_SECTIONS = ["principle", "memory", "powers", "stacking", "calling", "mistakes"];
 
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header, all sections and card graphics`, async ({ page }) => {
     await open(page, lang);
-    for (const id of SECTIONS) {
-      await expect(page.locator(`main section#${id} h2`).first(), `#${id}`).toBeVisible();
-    }
-    const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(nav).toEqual(SECTIONS.map((id) => `#${id}`));
     // Card graphics from the core macros.
     await expect(page.locator(".fan .card")).toHaveCount(4);
     await expect(page.locator("#setup .g4 .card")).toHaveCount(4);

@@ -1,20 +1,9 @@
-{%- from "blocks.njk" import secnav, steps, variants, faq, sheetCta -%}
+{%- from "blocks.njk" import steps, variants, faq, sheetCta -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Kartenwerte,
     Spielzug, Fähigkeiten, „Cabo“ ansagen, Punkte, Varianten, FAQ, Teilen. -#}
 {%- from "card.njk" import card, back, cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-
-{{ secnav(t.navLabel, [
-  ["setup", r.nSetup],
-  ["values", r.nValues],
-  ["how-to-play", r.nPlay],
-  ["powers", r.nPowers],
-  ["cabo", r.nCabo],
-  ["scoring", r.nScoring],
-  ["variants", r.nVar],
-  ["faq", r.nFaq]
-]) }}
 
 <main class="wrap">
 

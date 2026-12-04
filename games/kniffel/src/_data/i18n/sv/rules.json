@@ -1,10 +1,12 @@
 {
   "h1": "Kniffel",
   "h1sub": "Tärningsspel – regler & instruktioner",
-  "nPlay": "Din tur",
-  "nUpper": "Övre delen",
-  "nLower": "Nedre delen",
-  "nScoring": "Poäng",
+  "nav": {
+    "how-to-play": "Din tur",
+    "upper": "Övre delen",
+    "lower": "Nedre delen",
+    "scoring": "Poäng"
+  },
   "setupLead": "Det behövs inte mycket, och en omgång med vänner tar ungefär en halvtimme.",
   "setup1": "<strong>5 tärningar</strong> – gärna med en tärningsbägare.",
   "setup2": "<strong>Ett poängblock per spelare</strong> med de 13 rutorna från den här sidan (ett vanligt papper räcker) och en penna.",

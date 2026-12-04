@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Regole del gioco alcolico e significato di tutte le carte",
-  "nPlay": "Il tuo turno",
-  "nCards": "Le carte",
-  "nKings": "I re",
-  "nSafe": "Gioca sicuro",
+  "nav": {
+    "how-to-play": "Il tuo turno",
+    "cards": "Le carte",
+    "kings": "I re",
+    "safe": "Gioca sicuro"
+  },
   "setupLead": "Due minuti e siete pronti a partire.",
   "setup1": "<strong>Un mazzo standard</strong> da 52 carte, senza jolly.",
   "setup2": "<strong>Un grande bicchiere vuoto</strong> al centro del tavolo – il King’s Cup.",

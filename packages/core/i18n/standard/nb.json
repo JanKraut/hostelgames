@@ -90,12 +90,15 @@
     "h1": "Poengblokk på nett"
   },
   "rules": {
-    "nSetup": "Oppsett",
+    "nav": {
+      "setup": "Oppsett",
+      "variants": "Varianter",
+      "faq": "FAQ",
+      "practice": "Øv"
+    },
     "setupH": "Oppsett",
     "dealH": "Dele ut",
-    "nVar": "Varianter",
     "varH": "Varianter",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Åpne poengblokken"
   },

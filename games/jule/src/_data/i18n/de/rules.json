@@ -1,10 +1,12 @@
 {
   "h1": "Jule",
   "h1sub": "Würfelspiel-Regeln & Stumme Jule",
-  "nPlay": "Dein Zug",
-  "nBack": "Rückweg",
-  "nScoring": "Gewinnen",
-  "nSilent": "Stumme Jule",
+  "nav": {
+    "how-to-play": "Dein Zug",
+    "back": "Rückweg",
+    "scoring": "Gewinnen",
+    "silent": "Stumme Jule"
+  },
   "setupLead": "Jule geht mit beliebig vielen Mitspielern ab zwei. Ihr braucht nur:",
   "setup1": "<strong>Einen Würfel</strong> – ein Würfelbecher ist schön, aber kein Muss.",
   "setup2": "<strong>Zettel und Stift</strong> für jeden, oder einen Zettel mit einer Spalte pro Name.",

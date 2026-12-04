@@ -90,12 +90,15 @@
     "h1": "Poängblock online"
   },
   "rules": {
-    "nSetup": "Förberedelse",
+    "nav": {
+      "setup": "Förberedelse",
+      "variants": "Varianter",
+      "faq": "FAQ",
+      "practice": "Öva"
+    },
     "setupH": "Förberedelse",
     "dealH": "Dela ut",
-    "nVar": "Varianter",
     "varH": "Varianter",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Öppna poängblocket"
   },

@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Drinking game rules & all card meanings",
-  "nPlay": "Your turn",
-  "nCards": "The cards",
-  "nKings": "The Kings",
-  "nSafe": "Play safe",
+  "nav": {
+    "how-to-play": "Your turn",
+    "cards": "The cards",
+    "kings": "The Kings",
+    "safe": "Play safe"
+  },
   "setupLead": "Two minutes and you’re ready to go.",
   "setup1": "<strong>One standard deck</strong> of 52 cards, without Jokers.",
   "setup2": "<strong>A big empty cup</strong> in the middle of the table – the King’s Cup.",

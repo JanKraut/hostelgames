@@ -10,10 +10,11 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 {%- from "dice.njk" import die, dice, sheetIcon -%}
 ```
 
-- `secnav(t.navLabel, [["setup", r.nSetup], …])` – Abschnittsleiste; Ziel ohne `/` oder `#` wird zu `#<ziel>`, optional 3. Element = CSS-Klasse am `<li>`.
-- `steps(r, "playS")` – nummerierte Liste aus `<prefix>1h` + `<prefix>1p` …; Präfix **immer** `<abschnitt>S` (`setupS`, `playS`, `swapS` …).
-- `variants(r, id="variants")` – `varH`, optional `varLead`, `var1` …
-- `faq(r, id="faq")` – `faqH`, `faq1q` + `faq1a` …
+- Abschnittsleiste der **Regelseite**: kommt vom Layout (`sectionNav`) aus `sections` der `game.json`, Beschriftung `rules.nav.<anker-id>` – nicht selbst einbauen.
+- `secnav(t.navLabel, [["principle", s.principleNav], …])` – Abschnittsleiste anderer Seiten; Ziel ohne `/` oder `#` wird zu `#<ziel>`, optional 3. Element = CSS-Klasse am `<li>`.
+- `steps(r.playS)` – nummerierte Liste aus dem Array `[{ h, p }, …]`; Name **immer** `<abschnitt>S` (`setupS`, `playS` für `how-to-play`, `swapS` …).
+- `variants(r, id="variants")` – `varH`, optional `varLead`, Array `variants`.
+- `faq(r, id="faq")` – `faqH`, Array `faq: [{ q, a }]`.
 - `strats(s.tipsItems)` – Strategieliste aus Array von HTML-Strings.
 - `mistakes(s, id="mistakes")` – `mistakesH` + `mistakes`-Array.
 - `nextSteps([[h, p, href, btn], …], id="next-steps")` – nur nötig, wenn `standardNextSteps` (automatisch im Layout) nicht reicht.
@@ -57,15 +58,20 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 Müssen im Spiel **nicht** angelegt werden (nur bei Abweichung überschreiben):
 - **Oberste Ebene (`common.json`):** `themeSwitch`, `shH`, `shLead`, `shBtn`, `shCopy`, `shCopied`, `shClose`, `shAlt`, `pgLabel`, `pgRules`, `pgStrategy`, `pgQuick`, `pgSheet`, `navLabel`, `nfT`, `nfH`, `nfBtn`.
 - **`info.*`:** `label`, `luck`, `skill`, `easy`, `complex`, `kids`, `adults`, `playersH`, `timeH`, `timeU`, `similarH`, `introH`, `gearH`.
-- **`rules.*`:** `nSetup`, `setupH`, `dealH`, `nVar`, `varH`, `nFaq`, `faqH`, `sheetCtaBtn`.
+- **`rules.*`:** `nav.setup`, `nav.variants`, `nav.faq`, `nav.practice`, `setupH`, `dealH`, `varH`, `faqH`, `sheetCtaBtn`.
 - **`strategy.*`:** `principleNav`, `principleH`, `mistakesNav`, `mistakesH`, `ctaRulesH`, `ctaRulesBtn`, `ctaQuickH`, `ctaQuickBtn`.
 - **`quick.*`:** `ctaStratH`, `ctaStratBtn`, `ctaRulesH`, `ctaRulesBtn`.
 - **`quiz.*`:** `yesBtn`, `noBtn`, `right`, `wrong`, `yes`, `no`, `score`.
 - **`sheet.*`:** `h1`, `noJs`, `newH`, `playersH`, `playerLabel`, `playerDefault`, `add`, `remove`, `start`, `recentH`, `finished`, `resume`, `view`, `delete`, `deleteConfirm`, `storageNote`, `saved`, `allDone`, `turn`, `undo`, `finish`, `newGame`, `enter`, `cancel`, `resultH`, `winner`, `tie`, `points`, `again`, `back`, `allGames`, `playersFixedH`, `running`, `round`, `roundRow`, `total`, `addRound`, `noRounds`, `saveRound`, `deleteRound`, `roundsDone`, `valueInvalid`, `nobody`, `optLimit`, `optPenalty`, `optReset`, `over`.
 
-## Übungsquiz (`src/assets/quiz.js` + `i18n/<code>/quiz.json`)
+## Übungsquiz (`i18n/<code>/quiz.json`, optional `src/assets/quiz.js`)
 
-Erscheint automatisch am Ende der Regelseite, sobald `src/assets/quiz.js` existiert:
+Erscheint automatisch am Ende der Regelseite, sobald `quiz.json` Fragen hat oder `src/assets/quiz.js` existiert.
+
+**Feste Fragen, ohne JavaScript** (Core-Skript `quiz-list.js`): `"questions": [{ "q": "…?", "a": true, "why": "…", "cards": ["7♥", "8♥"] }]` –
+`a` true = Ja, Bild optional: `cards` (Rang + ♠ ♥ ♦ ♣), `dice` (1–6), `claim` (Text darunter). `a`, `cards`, `dice` in allen Sprachen gleich.
+
+**Erzeugte Fragen** (`src/assets/quiz.js`, gewinnt über `questions`):
 - **Imports:** `import { startQuiz, cardHTML, cardsHTML, dieHTML, claim, quizData, pick, fill, RANKS, SUITS } from "./core/quiz.js";`
 - **Vertrag:** `startQuiz({ deal: (text) => state, judge: (state, text) => [allowed, why] })`.
 - **Stage (`quiz-stage.njk`):**
@@ -81,4 +87,4 @@ Erscheint automatisch am Ende der Regelseite, sobald `src/assets/quiz.js` existi
 ## Überschreibbare Includes & Tests
 
 - **Includes (`src/_includes/`):** `hero-art.njk`, `factsheet-art.njk` (oder `factsheet-gear.njk` / `factsheet-players.njk`), `quiz-stage.njk`, `quiz-data.njk`, `notfound-art.njk`.
-- **Tests (`tests/site.spec.js`):** `import { test, expect, pathOf, open, siteTests } from "@hostelgames/core/testing";` + `siteTests({ languages, site })` deckt Head, Menüs, Tabs, Steckbrief, Standard-Anker, Überschriften, Abschnittsleiste, FAQ/Varianten/Fehler, Quiz, 320/390px-Breite, Offline, 404 und Weiterleitung automatisch ab.
+- **Tests (`tests/site.spec.js`):** `import { test, expect, pathOf, open, siteTests } from "@hostelgames/core/testing";` + `siteTests({ languages, site })` deckt Head, Menüs, Tabs, Steckbrief, Abschnittsleiste = `sections` der game.json, Überschriften, Abschnittsleiste, FAQ/Varianten/Fehler, Quiz, 320/390px-Breite, Offline, 404 und Weiterleitung automatisch ab.

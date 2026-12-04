@@ -1,11 +1,13 @@
 {
   "h1": "Cabo",
   "h1sub": "Kartenspiel-Regeln & Anleitung",
-  "nValues": "Kartenwerte",
-  "nPlay": "Dein Zug",
-  "nPowers": "Fähigkeiten",
-  "nCabo": "Cabo!",
-  "nScoring": "Punkte",
+  "nav": {
+    "values": "Kartenwerte",
+    "how-to-play": "Dein Zug",
+    "powers": "Fähigkeiten",
+    "cabo": "Cabo!",
+    "scoring": "Punkte"
+  },
   "setupLead": "Ihr braucht ein normales Kartenspiel mit 52 Karten ohne Joker und 2 bis 5 Leute. Eine Runde dauert nur ein paar Minuten.",
   "dealP": "Mischen und jedem <strong>4 Karten verdeckt</strong> geben. Ohne hinzusehen legt jeder seine Karten als Quadrat in zwei Reihen vor sich.",
   "setupAlt": "In der Mitte liegen der verdeckte Nachziehstapel und der offene Ablagestapel. Vor dem Spieler vier verdeckte Karten im Quadrat; die beiden vorderen wurden angesehen.",

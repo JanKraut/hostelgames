@@ -105,14 +105,30 @@ Alles auf `github.io` bekommt `noindex` und keine Sitemap.
 ## Neues Spiel anlegen
 
 ```sh
-npm run new-game -- <slug> --name "Name" [--category cards|dice|drinking] [--domain https://…] [--tagline "…"]
+npm run new-game -- <slug> --name "Name" [--family trick|shedding|climbing|golf|dice|drinking]
+                   [--category cards|dice|drinking] [--domain https://…] [--tagline "…"]
+npm run new-game -- --families    # Familien mit Kurzbeschreibung
 ```
 
-Das Script (`scripts/new-game.js`, Vorlage in `scripts/template/`) legt `games/<slug>/` fertig an:
-`game.json` (`draft`, `en` + `de`, Seiten Regeln, Strategie, Kurzanleitung), `package.json`,
-Configs, `CLAUDE.md`, `README.md`, die drei Seiten in der einheitlichen Gliederung, Texte de/en,
-Kopf- und Steckbrief-Bild passend zur Kategorie, ein Platzhalter-Favicon mit den App-Icons und
-`tests/site.spec.js`. Danach aktualisiert es `package-lock.json` (`npm install`) und die Tabelle
+Das Script (`scripts/new-game.js`, Vorlage in `scripts/template/`, Familien in `scripts/families.js`)
+legt `games/<slug>/` fertig an: `game.json` (`draft`, `en` + `de`, Seiten, `sections`), `package.json`,
+Configs, `CLAUDE.md`, `README.md`, die Seiten in der einheitlichen Gliederung, Texte de/en,
+Kopf- und Steckbrief-Bild, ein Platzhalter-Favicon mit den App-Icons und `tests/site.spec.js`.
+
+Die **Familie** bestimmt die Regelseite: Abschnitte mit passenden Bausteinen und ersten Texten, Quizfragen
+(nur in `quiz.json`, ohne JavaScript), Steckbrief-Werte und Zusatzseiten. Ohne `--family`: Aufbau,
+Spielablauf, Wertung (`--category dice`/`drinking` = Familie `dice`/`drinking`).
+
+| Familie | Für | Abschnitte und Bausteine |
+| --- | --- | --- |
+| `trick` | Stichspiele (Schafkopf, Doppelkopf, Bridge) | Kartenreihenfolge, Trümpfe, Spielablauf mit Beispiel-Stich, Wertung |
+| `shedding` | Karten loswerden (Mau-Mau, Shithead) | Kartenreihenfolge, Spielablauf, Sonderkarten, Wertung |
+| `climbing` | Höher legen, Ränge (Arschloch, President) | Kartenreihenfolge, Spielablauf, Ränge, Tauschen |
+| `golf` | Wenigste Punkte, Fähigkeiten (Cabo, Cambio) | Kartenwerte, Spielablauf, Fähigkeiten, Rundenende, Wertung mit Online-Block (Seite `scoresheet`) |
+| `dice` | Würfelspiele (Kniffel, Jule) | Spielablauf mit Beispielwurf, Wertung, Würfel im Kopf und im Quiz |
+| `drinking` | Trinkspiele (King’s Cup) | Spielablauf, Kartenregeln, Verantwortungsvoll spielen |
+
+Ein neuer Baustein oder eine neue Familie: `SECTIONS` bzw. `FAMILIES` in `scripts/families.js`. Danach aktualisiert es `package-lock.json` (`npm install`) und die Tabelle
 „Alle Spiele“. Im Root muss sonst nichts geändert werden, in `ci.yml` auch nicht.
 
 Danach nur noch Inhalt:
@@ -124,15 +140,18 @@ Danach nur noch Inhalt:
 2. Bilder: `src/_includes/hero-art.njk` (Kopf), `factsheet-art.njk` (Steckbrief), Favicon
    `src/assets/favicon.svg` (danach `node scripts/generate-icons.js <slug> --force`).
 3. Spielspezifische Abschnitte der Regelseite kommen zwischen Spielablauf (`how-to-play`) und
-   Wertung (`scoring`); eigene Styles nur in `src/assets/styles.css`.
+   Wertung (`scoring`): `<section id="…">` in `src/index.njk`, die ID in `sections` der `game.json`,
+   die Beschriftung in `rules.nav.<id>` – sonst nichts (Leiste und Tests kommen von selbst).
+   Eigene Styles nur in `src/assets/styles.css`.
 4. `npm run build -- <slug>` und `npm test -- <slug>`.
 
 Seiten brauchen kein Front Matter und binden Kopf, Teilen-Box und Footer nicht selbst ein: Der
 Core macht jede Seite aus `pages` einmal pro Sprache, mit Adresse, Titel/Beschreibung aus
 `seo.<seite>T`/`D` und dem Layout, das Kopf (`hero.njk`), die Standard-Weiter-Kästen (wenn die Seite
 keine eigenen hat), die Teilen-Box am Ende von `<main>` und den Footer ergänzt. Das Quiz
-(`{% include "quiz.njk" %}` nach der FAQ, steht schon in jeder Regelseite) erscheint, sobald es
-`src/assets/quiz.js` gibt. Kurzanleitung: `{% call cheatSheet(k.h) %}…{% endcall %}` und
+(`{% include "quiz.njk" %}` nach der FAQ, steht schon in jeder Regelseite) erscheint, sobald
+`quiz.json` Fragen hat (`questions`, ohne JavaScript; Format oben in `packages/core/assets/quiz-list.js`)
+oder es `src/assets/quiz.js` gibt (Fragen, die das Spiel selbst erzeugt). Kurzanleitung: `{% call cheatSheet(k.h) %}…{% endcall %}` und
 `chRule(icon, überschrift, text)` aus `blocks.njk`.
 
 Alles Gemeinsame – Layout (`layout: game`), Kopf (`hero.njk`), Sprachmenü, Seitenreiter, Karten
@@ -159,6 +178,7 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | `status` | `"draft"` / `"live"` | `draft`: nur in der Vorschau (GitHub Pages, mit Hinweis), nicht auf hostelgames.com, kein Deploy auf die eigene Domain |
 | `languages` | `["en", "de", "fr"]` | angebotene Sprachen, `en` und `de` immer. Flagge, Name, Fallback und Reihenfolge im Menü: `packages/core/lib/languages.js` |
 | `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots. Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien in `src/` passen (`index.njk`, `strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk`) |
+| `sections` | `["setup", "how-to-play", "swap", "scoring", "variants", "faq", "practice"]` | Abschnitte (Anker-IDs) der Regelseite in der Reihenfolge der Abschnittsleiste – die einzige Stelle, an der sie stehen. Das Layout baut daraus die Leiste (Beschriftung `rules.nav.<id>`), `npm run check` und die Tests prüfen die Seite dagegen. Immer `setup`, `how-to-play`, `variants`, `faq`; `scoring` nach `how-to-play`; `practice` = Quiz |
 | `related` | `["president"]` | ähnliche Spiele (Slugs), optional |
 | `players`, `duration` | `{ "min": 3, "max": 6 }`, `"20–30 min"` | optional, für die Startseite |
 | `factsheet` | `{ "scales": [["luck", "skill", 35], ["easy", "complex", 20], ["kids", "adults", 15]], "people": [2, 3] }` | optional: Steckbrief im Kopf der Regelseite (`packages/core/includes/factsheet.njk`). `scales`: zwei Texte aus `info` und ein Wert 0–100; `people`: Personen im Symbol der beiden Spielergruppen (1–3); `id`: Anker (Standard `factsheet`) |

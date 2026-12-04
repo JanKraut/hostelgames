@@ -4,7 +4,8 @@
   "rule": "TODO",
   "setup": "TODO",
   "play": "TODO",
-  "scoring": "TODO",
+  "endH": "End of the game",
+  "end": "TODO",
   "ctaStratP": "TODO",
   "ctaRulesP": "TODO"
 }

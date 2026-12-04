@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Drickspel – regler & alla kortbetydelser",
-  "nPlay": "Din tur",
-  "nCards": "Korten",
-  "nKings": "Kungarna",
-  "nSafe": "Spela säkert",
+  "nav": {
+    "how-to-play": "Din tur",
+    "cards": "Korten",
+    "kings": "Kungarna",
+    "safe": "Spela säkert"
+  },
   "setupLead": "Två minuter, sedan är ni redo att köra.",
   "setup1": "<strong>En vanlig kortlek</strong> med 52 kort, utan jokrar.",
   "setup2": "<strong>En stor tom bägare</strong> mitt på bordet – själva King’s Cup.",

@@ -1,19 +1,7 @@
-{%- from "blocks.njk" import secnav, steps, faq, variants, nextSteps -%}
+{%- from "blocks.njk" import steps, faq, variants, nextSteps -%}
 {%- from "card.njk" import card, back, stack, cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-
-{{ secnav(t.navLabel, [
-  ["setup", r.nSetup],
-  ["variants", r.nVar],
-  ["swap", r.nSwap],
-  ["how-to-play", r.nPlay],
-  ["special-cards", r.nSpecial],
-  ["scoring", r.nScoring],
-  ["faq", r.nFaq],
-  ["practice", r.nPractice, "js-only"],
-  [lang.path + "play/", t.game.ctaBtn]
-]) }}
 
 <main class="wrap">
 

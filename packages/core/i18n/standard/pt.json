@@ -90,12 +90,15 @@
     "h1": "Folha de pontuação online"
   },
   "rules": {
-    "nSetup": "Preparação",
+    "nav": {
+      "setup": "Preparação",
+      "variants": "Variantes",
+      "faq": "FAQ",
+      "practice": "Praticar"
+    },
     "setupH": "Preparação",
     "dealH": "Dar as cartas",
-    "nVar": "Variantes",
     "varH": "Variantes",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Abrir folha de pontos"
   },

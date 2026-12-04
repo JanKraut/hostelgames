@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Drikkelek – regler & alle kortbetydninger",
-  "nPlay": "Din tur",
-  "nCards": "Kortene",
-  "nKings": "Kongene",
-  "nSafe": "Spill trygt",
+  "nav": {
+    "how-to-play": "Din tur",
+    "cards": "Kortene",
+    "kings": "Kongene",
+    "safe": "Spill trygt"
+  },
   "setupLead": "To minutter, så er dere klare til å starte.",
   "setup1": "<strong>En vanlig kortstokk</strong> med 52 kort, uten jokere.",
   "setup2": "<strong>Et stort tomt beger</strong> midt på bordet – selve King’s Cup.",

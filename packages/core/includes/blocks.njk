@@ -1,10 +1,11 @@
 {#- Building blocks of the game pages (styles in assets/css/09-blocks.css). Import what a page needs:
-      {%- from "blocks.njk" import secnav, steps, variants, faq, strats, mistakes, nextSteps, sheetCta -%}
-    (standardNextSteps is used by the layout.)
+      {%- from "blocks.njk" import steps, variants, faq, strats, mistakes, nextSteps, sheetCta -%}
+    (sectionNav and standardNextSteps are used by the layout; secnav by pages with their own bar.)
     Lists are arrays in the game's i18n (faq: [{ q, a }], variants: […], playS: [{ h, p }] …):
     one more FAQ, variant or step is only a new entry in the array, no change to the page. -#}
 
-{#- Section navigation below the header. items: [["setup", r.nSetup], ["faq", r.nFaq], …] (r = t.rules)
+{#- Section navigation below the header. items: [["principle", s.principleNav], ["faq", o.faqNav], …]
+    (the rules page gets it from the layout, see sectionNav).
     Targets starting with "/" or "#" are used as href directly (e.g. a link to another page);
     otherwise "#" is prepended. An optional third element sets a CSS class on the <li>. -#}
 {% macro secnav(label, items) -%}
@@ -16,6 +17,16 @@
     {%- endfor %}
   </ul>
 </nav>
+{%- endmacro %}
+
+{#- Section bar of the rules page, set by the layout: the anchors in "sections" of game.json, in that
+    order, labelled rules.nav.<id> (standard texts for setup, variants, faq, practice). The quiz
+    (practice) is marked js-only; a game against bots ("play" in pages) gets a link at the end (game.ctaBtn). -#}
+{% macro sectionNav(t, path, game) -%}
+{%- set items = [] -%}
+{%- for id in game.sections %}{% set _ = items.push([id, t.rules.nav[id], ("js-only" if id == "practice" else "")]) %}{% endfor -%}
+{%- if "play" in game.pages %}{% set _ = items.push([path + "play/", t.game.ctaBtn]) %}{% endif -%}
+{{ secnav(t.navLabel, items) }}
 {%- endmacro %}
 
 {#- Numbered steps: items = [{ h, p }, …] (h heading, p text). The list is named after the section it

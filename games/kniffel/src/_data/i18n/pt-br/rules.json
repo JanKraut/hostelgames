@@ -1,10 +1,12 @@
 {
   "h1": "Kniffel",
   "h1sub": "Regras do jogo de dados e como jogar",
-  "nPlay": "Sua vez",
-  "nUpper": "Parte superior",
-  "nLower": "Parte inferior",
-  "nScoring": "Pontuação",
+  "nav": {
+    "how-to-play": "Sua vez",
+    "upper": "Parte superior",
+    "lower": "Parte inferior",
+    "scoring": "Pontuação"
+  },
   "setupLead": "Você não precisa de muita coisa, e uma partida com amigos leva cerca de meia hora.",
   "setup1": "<strong>5 dados</strong> – de preferência com um copo de dados.",
   "setup2": "<strong>Uma folha de pontuação por jogador</strong> com as 13 casas desta página (qualquer papel serve) e uma caneta.",

@@ -1,10 +1,12 @@
 {
   "h1": "King’s Cup",
   "h1sub": "Règles du jeu à boire et signification de chaque carte",
-  "nPlay": "Ton tour",
-  "nCards": "Les cartes",
-  "nKings": "Les rois",
-  "nSafe": "Prudence",
+  "nav": {
+    "how-to-play": "Ton tour",
+    "cards": "Les cartes",
+    "kings": "Les rois",
+    "safe": "Prudence"
+  },
   "setupLead": "Deux minutes et vous êtes prêts.",
   "setup1": "<strong>Un jeu standard</strong> de 52 cartes, sans jokers.",
   "setup2": "<strong>Un grand gobelet vide</strong> au milieu de la table – le King’s Cup.",

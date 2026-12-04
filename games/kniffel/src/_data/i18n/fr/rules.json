@@ -1,10 +1,12 @@
 {
   "h1": "Kniffel",
   "h1sub": "Règles du jeu de dés et explications",
-  "nPlay": "Ton tour",
-  "nUpper": "Partie sup.",
-  "nLower": "Partie inf.",
-  "nScoring": "Décompte",
+  "nav": {
+    "how-to-play": "Ton tour",
+    "upper": "Partie sup.",
+    "lower": "Partie inf.",
+    "scoring": "Décompte"
+  },
   "setupLead": "Il ne faut pas grand-chose, et une partie entre amis dure environ une demi-heure.",
   "setup1": "<strong>5 dés</strong> – idéalement avec un gobelet à dés.",
   "setup2": "<strong>Une feuille de score par joueur</strong> avec les 13 cases de cette page (une simple feuille suffit) et un stylo.",

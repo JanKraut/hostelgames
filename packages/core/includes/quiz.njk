@@ -1,11 +1,14 @@
 {#- Practice quiz of every game, from @hostelgames/core: a block at the end of the rules page, after
     the FAQ ({% include "quiz.njk" %}, already in every rules page and in scripts/template/).
-    It only shows when the game has src/assets/quiz.js (the rules), which starts the core engine
-    /assets/core/quiz.js – a new quiz is quiz.js + the texts under `quiz`, no change to the page.
+    Two kinds, no change to the page for either:
+    - questions in the texts only (quiz.questions, no JavaScript in the game): the core's
+      /assets/core/quiz-list.js asks them in random order – format at the top of assets/quiz-list.js;
+    - generated questions: the game's src/assets/quiz.js (its rules) starts the core engine
+      /assets/core/quiz.js; it wins over quiz.questions.
     Hidden without JavaScript. Tests: siteTests({ …, quiz: ["rules"] }).
 
     Texts (i18n), all under `quiz`: h heading (on the quick start quick.tryH, if the game has it),
-    lead, q (question), next (button to the next question) and the game's explanations;
+    lead, q (question; with quiz.questions each question has its own), next (button to the next question) and the game's explanations;
     yesBtn, noBtn, right, wrong, yes, no and score are standard texts of the core.
 
     The picture of the question comes from quiz-stage.njk: two places ("on top" quiz.top in
@@ -13,9 +16,9 @@
     with another picture puts its own quiz-stage.njk into its _includes.
     Data the rules need from other texts (rank letters, card names …): the game's optional
     _includes/quiz-data.njk writes <script type="application/json" id="quiz-data">, read with quizData(). -#}
-{%- if siteFiles.quiz -%}
 {%- set t = lang.t -%}
-{%- set q = t.quiz -%}
+{%- set q = t.quiz or {} -%}
+{%- if siteFiles.quiz or q.questions -%}
 {%- set quizH = q.h -%}
 {%- if subpath == "quickstart/" and t.quick and t.quick.tryH %}{% set quizH = t.quick.tryH %}{% endif -%}
 <section id="practice" class="js-only">
@@ -34,6 +37,6 @@
   </div>
   {%- include "quiz-data.njk" ignore missing %}
   <script type="application/json" id="quiz-text">{{ t.quiz | dump | safe }}</script>
-  <script type="module" src="/assets/quiz.js?v={{ assetVersion }}"></script>
+  <script type="module" src="{{ '/assets/quiz.js' if siteFiles.quiz else '/assets/core/quiz-list.js' }}?v={{ assetVersion }}"></script>
 </section>
 {%- endif %}

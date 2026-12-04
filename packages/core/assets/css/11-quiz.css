@@ -43,6 +43,22 @@
   --d: clamp(52px, 16vw, 68px);
 }
 
+/* Several dice in one place (questions in the texts, assets/quiz-list.js) */
+.trainer .quiz-dice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.trainer .quiz-dice .die {
+  --d: clamp(40px, 12vw, 56px);
+}
+
+.trainer .quiz-stage[hidden] {
+  display: none;
+}
+
 .trainer .quiz-claim {
   max-width: 22rem;
   padding: 0.35rem 1rem;

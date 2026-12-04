@@ -43,11 +43,13 @@
       "a": "Shitheadilla on monta nimeä. Yleisimmät ovat <strong>Palace</strong>, <strong>Karma</strong> ja <strong>Shed</strong>, mutta voit kuulla myös nimet <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> tai <strong>Zweeds pesten</strong>. Perusidea on kaikkialla sama, vain talon säännöt vaihtelevat – katso <a href=\"#variants\">Muunnelmat</a>."
     }
   ],
-  "nSwap": "Vaihto",
-  "nPlay": "Pelaaminen",
-  "nSpecial": "Erikoiskortit",
-  "nScoring": "Myöhemmin",
-  "nPractice": "Harjoittele",
+  "nav": {
+    "swap": "Vaihto",
+    "how-to-play": "Pelaaminen",
+    "special-cards": "Erikoiskortit",
+    "scoring": "Myöhemmin",
+    "practice": "Harjoittele"
+  },
   "setupLead": "Peliä pelataan tavallisella 52 kortin pakalla ilman jokereita. Peli on helppo oppia, mutta tuurin ja taktiikan yhdistelmä tekee siitä yllättävän syvällisen.",
   "dealP": "Jokainen saa 9 korttia kolmessa kerroksessa.",
   "setupAlt": "Jokaisen pelaajan edessä on kolme pinoa, joissa kussakin on yksi piilokortti ja yksi avoin kortti, sekä kolme korttia kädessä.",

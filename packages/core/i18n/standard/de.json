@@ -90,12 +90,15 @@
     "h1": "Online-Block"
   },
   "rules": {
-    "nSetup": "Aufbau",
+    "nav": {
+      "setup": "Aufbau",
+      "variants": "Varianten",
+      "faq": "FAQ",
+      "practice": "Üben"
+    },
     "setupH": "Aufbau",
     "dealH": "Austeilen",
-    "nVar": "Varianten",
     "varH": "Varianten",
-    "nFaq": "FAQ",
     "faqH": "FAQ",
     "sheetCtaBtn": "Block öffnen"
   },

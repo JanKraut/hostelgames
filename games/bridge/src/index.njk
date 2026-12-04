@@ -1,19 +1,10 @@
-{%- from "blocks.njk" import secnav, steps, variants, faq -%}
+{%- from "blocks.njk" import steps, variants, faq -%}
 {%- from "card.njk" import card, cardRow -%}
 {#- Regelseite, eine pro Sprache. Abschnitte: Aufbau & Tisch, Reizen, Spielablauf & Dummy,
     Wertung & Rubber, Varianten, FAQ, Teilen.
     Texte in src/_data/i18n/*.json (unter "rules"). Karten aus card.njk im Core. -#}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-
-{{ secnav(t.navLabel, [
-  ["setup", r.nSetup],
-  ["bidding", r.nBid],
-  ["how-to-play", r.nPlay],
-  ["scoring", r.nScore],
-  ["variants", r.nVar],
-  ["faq", r.nFaq]
-]) }}
 
 <main class="wrap">
 

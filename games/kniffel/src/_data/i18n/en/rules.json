@@ -1,11 +1,13 @@
 {
   "h1": "Kniffel",
   "h1sub": "Dice game rules & how to play",
-  "nPlay": "Your turn",
-  "nUpper": "Upper section",
-  "nLower": "Lower section",
-  "nScoring": "Scoring",
-  "nPractice": "Practice",
+  "nav": {
+    "how-to-play": "Your turn",
+    "upper": "Upper section",
+    "lower": "Lower section",
+    "scoring": "Scoring",
+    "practice": "Practice"
+  },
   "setupLead": "You don’t need much, and a round with friends takes about half an hour.",
   "setup1": "<strong>5 dice</strong> – ideally with a dice cup.",
   "setup2": "<strong>One score sheet per player</strong> with the 13 boxes from this page (any piece of paper will do) and a pen.",

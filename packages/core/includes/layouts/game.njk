@@ -6,7 +6,8 @@
     the footer. Pages may set styles, classicScripts and scripts (ES modules) as lists of
     /assets/… paths; notFound marks the 404 page.
     The game's own /assets/styles.css is always loaded after core.css (and sheet.css on the page scoresheet/). Name, languages, pages and
-    optional alternateName come from game.json (site.game). Optional files detected by the core plugin
+    optional alternateName come from game.json (site.game); its "sections" make the section bar
+    of the rules page (blocks.njk sectionNav). Optional files detected by the core plugin
     (siteFiles): src/favicon.ico, src/manifest.webmanifest, src/assets/apple-touch-icon.png,
     src/assets/og-image.png and src/assets/site.js. -#}
 {%- set sub = subpath or "" -%}
@@ -103,6 +104,10 @@
 {%- include "tracking-body.njk" %}
 {%- if hero %}
 {% include "hero.njk" %}
+{%- endif %}
+{%- if sub == "" and game.sections and not notFound %}
+{%- from "blocks.njk" import sectionNav %}
+{{ sectionNav(lang.t, lang.path, game) }}
 {%- endif %}
 {%- if share %}
 {#- End of <main> on the rules, strategy and quick start pages: the standard next steps (unless the

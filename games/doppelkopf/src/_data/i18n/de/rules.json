@@ -1,13 +1,15 @@
 {
   "h1": "Doppelkopf-Kartenspiel",
   "h1sub": "Regeln & Spielablauf",
-  "nTrumps": "Trümpfe",
-  "nPoints": "Augen",
-  "nTeams": "Parteien",
-  "nPlay": "Spielablauf",
-  "nAnn": "Ansagen",
-  "nScore": "Abrechnung",
-  "nSolo": "Solos",
+  "nav": {
+    "trumps": "Trümpfe",
+    "points": "Augen",
+    "teams": "Parteien",
+    "how-to-play": "Spielablauf",
+    "announcements": "Ansagen",
+    "scoring": "Abrechnung",
+    "solos": "Solos"
+  },
   "setupLead": "Doppelkopf spielen <strong>vier Leute</strong> mit <strong>48 Karten</strong>: Ass, 10, König, Dame, Bube und 9 in vier Farben – und <strong>jede Karte gibt es zweimal</strong>.",
   "setupAlt": "Die sechs Werte einer Farbe: Ass, 10, König, Dame, Bube, 9 in Pik. Jede Karte ist zweimal im Spiel.",
   "setupP": "Es gibt fertige Doppelkopfblätter. Oder du nimmst zwei normale Kartenspiele und sortierst alles von 2 bis 8 aus. Aus zwei Skatblättern fliegen die 7er und 8er raus.",

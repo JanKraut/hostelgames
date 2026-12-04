@@ -43,11 +43,13 @@
       "a": "Shithead har mange navn. De vanligste er <strong>Palace</strong>, <strong>Karma</strong> og <strong>Shed</strong>, men du kan også høre <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> eller <strong>Zweeds pesten</strong>. Grunnideen er den samme overalt, bare husreglene varierer – se <a href=\"#variants\">Varianter</a>."
     }
   ],
-  "nSwap": "Bytte",
-  "nPlay": "Spille",
-  "nSpecial": "Spesialkort",
-  "nScoring": "Senere",
-  "nPractice": "Øv",
+  "nav": {
+    "swap": "Bytte",
+    "how-to-play": "Spille",
+    "special-cards": "Spesialkort",
+    "scoring": "Senere",
+    "practice": "Øv"
+  },
   "setupLead": "Det spilles med en vanlig kortstokk med 52 kort, uten jokere. Spillet er lett å lære, men kombinasjonen av flaks og taktikk gir det overraskende mye dybde.",
   "dealP": "Alle får 9 kort i tre lag.",
   "setupAlt": "Foran hver spiller ligger tre bunker med ett kort med baksiden opp og ett med forsiden opp i hver, pluss tre kort på hånden.",
