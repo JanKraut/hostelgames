@@ -605,7 +605,8 @@
   overflow: hidden;
   border-radius: 8px;
   background: var(--surface);
-  box-shadow: 0 8px 24px var(--shade-16);
+  /* Line around it, so the panel stands out from the page also in dark mode */
+  box-shadow: 0 0 0 1px var(--line), 0 8px 24px var(--shade-16);
   color: var(--ink);
   text-align: left;
 }
@@ -960,7 +961,8 @@ a.hm-chip:not([href]) {
   overflow: hidden;
   border-radius: 8px;
   background: var(--surface);
-  box-shadow: 0 8px 24px var(--shade-16);
+  /* Line around it, so the panel stands out from the page also in dark mode */
+  box-shadow: 0 0 0 1px var(--line), 0 8px 24px var(--shade-16);
   color: var(--ink);
   text-align: left;
 }
