@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Dobbelspel regels & uitleg",
-    "nTurn": "Jouw beurt",
+    "nPlay": "Jouw beurt",
     "nUpper": "Bovenste helft",
     "nLower": "Onderste helft",
     "nScoring": "Telling",

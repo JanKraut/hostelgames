@@ -6,7 +6,7 @@ import { languages, site } from "@hostelgames/core/game";
 siteTests({ languages, site });
 
 // Sections of the rules page in the order of the section navigation (without the share box).
-const SECTIONS = ["setup", "values", "turn", "powers", "stacking", "cambio", "scoring", "variants", "faq"];
+const SECTIONS = ["setup", "values", "how-to-play", "powers", "stacking", "cambio", "scoring", "variants", "faq"];
 const STRATEGY_SECTIONS = ["principle", "memory", "powers", "stacking", "calling", "mistakes"];
 
 for (const lang of languages) {

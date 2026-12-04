@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Würfelspiel-Regeln & Anleitung",
-    "nTurn": "Dein Zug",
+    "nPlay": "Dein Zug",
     "nUpper": "Oberer Block",
     "nLower": "Unterer Block",
     "nScoring": "Wertung",

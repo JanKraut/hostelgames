@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Dice game rules & how to play",
-    "nTurn": "Your turn",
+    "nPlay": "Your turn",
     "nUpper": "Upper section",
     "nLower": "Lower section",
     "nScoring": "Scoring",

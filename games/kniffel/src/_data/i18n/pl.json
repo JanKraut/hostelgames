@@ -3,7 +3,7 @@
   "rules": {
     "h1": "Kniffel",
     "h1sub": "Zasady i instrukcja gry w kości",
-    "nTurn": "Twój ruch",
+    "nPlay": "Twój ruch",
     "nUpper": "Górna część",
     "nLower": "Dolna część",
     "nScoring": "Punktacja",

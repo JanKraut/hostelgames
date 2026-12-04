@@ -3,7 +3,7 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Zasady gry imprezowej i znaczenia kart",
-    "nTurn": "Twój ruch",
+    "nPlay": "Twój ruch",
     "nCards": "Karty",
     "nKings": "Królowie",
     "nSafe": "Graj z głową",

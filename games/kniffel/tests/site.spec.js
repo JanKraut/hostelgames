@@ -9,7 +9,7 @@ const byCode = Object.fromEntries(languages.map((lang) => [lang.code, lang]));
 siteTests({ languages, site, quiz: ["rules", "quickstart"] });
 
 // Alle Abschnitte der Regelseite, in der Reihenfolge der Abschnittsnavigation.
-const SECTIONS = ["setup", "turn", "upper", "lower", "scoring", "variants", "faq", "practice"];
+const SECTIONS = ["setup", "how-to-play", "upper", "lower", "scoring", "variants", "faq", "practice"];
 
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header and all sections`, async ({ page }) => {

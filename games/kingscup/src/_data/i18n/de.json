@@ -3,7 +3,7 @@
   "rules": {
     "h1": "King’s Cup",
     "h1sub": "Trinkspiel-Regeln & alle Karten erklärt",
-    "nTurn": "Dein Zug",
+    "nPlay": "Dein Zug",
     "nCards": "Die Karten",
     "nKings": "Die Könige",
     "nSafe": "Sicher spielen",

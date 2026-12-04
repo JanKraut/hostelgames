@@ -27,6 +27,10 @@
 //     no second line under the heading);
 //   - HTML tags are balanced and the same tags as in the default language are used;
 //   - links to #sections point to sections that exist in one of the --templates.
+// The rules page (src/index.njk) uses the standard anchors: setup, how-to-play, scoring, variants, faq
+// (setup, how-to-play, variants and faq missing is a warning; scoring is optional – a section
+// without content is left out); the old ones (turn,
+// winning, round-end, endgame) are an error.
 // Texts that still start with "TODO" (new games, scripts/template/) are listed as open, not an error.
 // It also checks that the languages file and the JSON files match.
 
@@ -177,6 +181,21 @@ for (const [code, own] of Object.entries(texts)) {
       if (!sectionIds.has(id)) report(code, key, `link to #${id}, but there is no such section`);
     }
   }
+}
+
+// ---------- standard anchors of the rules page ----------
+
+const RULES_PAGE = resolve("src/index.njk");
+if (!args.languages && existsSync(RULES_PAGE)) {
+  const page = readFileSync(RULES_PAGE, "utf8");
+  const ids = new Set([
+    ...[...page.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]),
+    ...[...page.matchAll(/\{\{\s*(faq|variants)\(\s*[\w.]+\s*(?:,\s*"([^"]+)")?\s*\)/g)].map((m) => m[2] ?? m[1]),
+  ]);
+  const OLD = { turn: "how-to-play", winning: "scoring", "round-end": "scoring", endgame: "scoring" };
+  for (const [old, now] of Object.entries(OLD)) if (ids.has(old)) report("src/index.njk", null, `section #${old}: use #${now} (standard anchors of the rules page)`);
+  const missing = ["setup", "how-to-play", "variants", "faq"].filter((id) => !ids.has(id));
+  if (missing.length) console.warn(`⚠ src/index.njk: no section ${missing.map((id) => `#${id}`).join(", ")} (standard anchors of the rules page)`);
 }
 
 // Open texts of a new game (scripts/new-game.js): listed, so they are easy to find.

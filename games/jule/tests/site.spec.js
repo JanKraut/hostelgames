@@ -6,7 +6,7 @@ import { languages, site } from "@hostelgames/core/game";
 siteTests({ languages, site });
 
 // Alle Abschnitte der Regelseite, in der Reihenfolge der Abschnittsnavigation.
-const SECTIONS = ["setup", "turn", "back", "winning", "silent", "variants", "faq"];
+const SECTIONS = ["setup", "how-to-play", "back", "scoring", "silent", "variants", "faq"];
 const STRATEGY_SECTIONS = ["principle", "odds", "silent-tactics", "variants-guide", "mistakes"];
 
 for (const lang of languages) {
@@ -25,9 +25,9 @@ for (const lang of languages) {
     await open(page, lang);
     const faces = await page.locator(".hero .throw .die").evaluateAll((all) => all.map((d) => d.dataset.n));
     expect(faces).toEqual(["1", "2", "3", "4", "5", "6"]);
-    await expect(page.locator("#turn .steps li")).toHaveCount(3);
-    await expect(page.locator("#turn .roll")).toHaveCount(4);
-    await expect(page.locator("#turn .roll.hit")).toHaveCount(2);
+    await expect(page.locator("#how-to-play .steps li")).toHaveCount(3);
+    await expect(page.locator("#how-to-play .roll")).toHaveCount(4);
+    await expect(page.locator("#how-to-play .roll.hit")).toHaveCount(2);
     await expect(page.locator(".jsheet .js-nums").first().locator("li.done")).toHaveCount(6);
     await expect(page.locator(".jsheet li.struck")).toHaveCount(2);
     await expect(page.locator(".jsheet li.next")).toHaveText("4");

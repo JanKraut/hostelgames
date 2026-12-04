@@ -8,7 +8,7 @@
 {{ secnav(t.navLabel, [
   ["setup", r.nSetup],
   ["how-to-play", r.nPlay],
-  ["round-end", r.nEnd],
+  ["scoring", r.nScoring],
   ["swap", r.nSwap],
   ["variants", r.nVar],
   ["faq", r.nFaq]
@@ -73,7 +73,7 @@
     <p>{{ r.trickP | safe }}</p>
   </section>
 
-  <section id="round-end">
+  <section id="scoring">
     <h2>{{ r.endH }}</h2>
     <p class="lead">{{ r.endLead | safe }}</p>
     <ol class="ladder">

@@ -6,7 +6,7 @@ import { languages, site } from "@hostelgames/core/game";
 siteTests({ languages, site });
 
 // Alle Abschnitte der Regelseite, in der Reihenfolge der Abschnittsnavigation.
-const SECTIONS = ["setup", "turn", "cards", "kings", "safe", "variants", "faq"];
+const SECTIONS = ["setup", "how-to-play", "cards", "kings", "safe", "variants", "faq"];
 const STRATEGY_SECTIONS = ["principle", "ring", "cards", "kings", "pace", "mistakes"];
 
 for (const lang of languages) {
