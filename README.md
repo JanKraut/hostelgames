@@ -161,9 +161,16 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | `languages` | `["en", "de", "fr"]` | angebotene Sprachen, `en` und `de` immer. Flagge, Name, Fallback und Reihenfolge im Menü: `packages/core/lib/languages.js` |
 | `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots. Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien in `src/` passen (`index.njk`, `strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk`) |
 | `related` | `["president"]` | ähnliche Spiele (Slugs), optional |
-| `players`, `duration` | `{ "min": 3, "max": 6 }`, `"20–30 min"` | optional, für die Startseite |
+| `players`, `duration` | `{ "min": 3, "max": 6 }`, `"20–30 min"` | optional, für die Startseite und die Filterseiten (siehe unten) |
 | `factsheet` | `{ "scales": [["luck", "skill", 35], ["easy", "complex", 20], ["kids", "adults", 15]], "people": [2, 3] }` | optional: Steckbrief im Kopf der Regelseite (`packages/core/includes/factsheet.njk`). `scales`: zwei Texte aus `info` und ein Wert 0–100; `people`: Personen im Symbol der beiden Spielergruppen (1–3); `id`: Anker (Standard `factsheet`) |
 | `testShards`, `deploy.environment` | `3` | nur für die CI, siehe unten |
+
+**Filter-Tags** (Seiten „Alle Spiele A–Z“, „Schnelle Spiele“, „Für 2 Personen“, „Für große Gruppen“,
+„Nach Sprache“ auf hostelgames.com) entstehen automatisch aus diesen Feldern (`gameTags` in
+`packages/core/lib/games.js`): Kategorie, `two` (2 Personen möglich), `groups` (ab `GROUP_MIN` = 7 Personen),
+`quick` (oberer Wert von `duration` höchstens `QUICK_MAX` = 20 Minuten), `scoresheet`, `online` (`play`).
+Ein neues Spiel erscheint so ohne weitere Arbeit auf allen passenden Seiten (`hub/src/_data/filters.js`).
+Auf hostelgames.com stehen Spiele im Entwurf dort mit „bald“ und ohne Link.
 
 Eine neue Sprache, die noch kein Spiel hat, kommt zuerst nach `packages/core/lib/languages.js`
 (und ihre Flagge nach `packages/core/includes/flags.njk`), dann in `languages` des Spiels.

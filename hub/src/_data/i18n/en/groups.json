@@ -1,0 +1,25 @@
+{
+  "slug": "games-for-large-groups",
+  "seoT": "Games for Large Groups: Card, Dice & Drinking Games for Many Players | Hostelgames",
+  "seoD": "Card, dice and drinking games for big groups – for the common room, the hostel bar or a whole dorm that wants to play together.",
+  "h1": "Games for large groups",
+  "sub": "For the common room, the hostel bar or a whole dorm that wants to play together.",
+  "aboutNav": "How we pick",
+  "lead": "The whole table wants to join in? These games still work when lots of people play at once.",
+  "aboutH": "Which games count as large-group games?",
+  "about": [
+    "A game appears here when {min} or more people can play it at the same table, going by the number of players shown for the game.",
+    "In a big group you wait longer for your turn. Games where everyone has something to do on every turn – like many drinking games – keep the energy up."
+  ],
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "How many people can play at most?",
+      "a": "Each tile shows the number of players a game is made for. Beyond that, turns get long – so it’s often better to split up."
+    },
+    {
+      "q": "What if we’re too many for one game?",
+      "a": "Split into two tables and swap players after each round – that mixes the group, too."
+    }
+  ]
+}

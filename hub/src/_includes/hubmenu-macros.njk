@@ -42,7 +42,8 @@
 {% macro gameName(game, t) -%}{{ t.games[game.slug].name if (t.games and t.games[game.slug] and t.games[game.slug].name) else game.name }}{%- endmacro %}
 
 {% macro players(game, t) -%}
-{%- if game.players %}{{ t.mPlayers | replace("{min}", game.players.min) | replace("{max}", game.players.max) }}{% endif -%}
+{%- if game.players and game.players.min == game.players.max %}{{ t.mPlayersN | replace("{n}", game.players.min) }}
+{%- elif game.players %}{{ t.mPlayers | replace("{min}", game.players.min) | replace("{max}", game.players.max) }}{% endif -%}
 {%- endmacro %}
 
 {#- Small picture of a game: cards [rank, suit] as mini cards, numbers as dice. -#}

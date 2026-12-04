@@ -1,0 +1,61 @@
+{#- Game tiles of the filter pages (allgames.njk, filter.njk, bylanguage.njk), same look as on
+    the start page (.games / .game in hub.css). list: games from _data/filters.js.
+    A game coming soon (not live on hostelgames.com) has no link and a "soon" badge.
+    langCode: link to this language version of the game (language page); default: the page's language. -#}
+{%- from "hubmenu-macros.njk" import gameHref, players -%}
+
+{% macro gameTile(game, lang, t, site, langCode="") -%}
+{%- set gt = t.games[game.slug] or {} -%}
+{%- set inner -%}
+  <span class="game-name">{{ game.label or gt.name or game.name }}</span>
+  {%- if gt.tagline or game.tagline %}
+  <span class="game-tagline">{{ gt.tagline or game.tagline }}</span>
+  {%- endif %}
+  <span class="game-meta">
+    {{- players(game, t) }}{% if game.players and game.duration %} · {% endif %}{{ game.duration }}
+  </span>
+  {%- if game.soon %}
+  <span class="game-soonbadge">{{ t.menu.soonBadge }}</span>
+  {%- elif "scoresheet" in game.pages %}
+  <span class="game-sheet">{{ t.mSheet }}</span>
+  {%- endif %}
+  {%- if game.status == "draft" and not game.soon %}
+  <span class="game-draft">{{ t.draft }}</span>
+  {%- endif %}
+{%- endset -%}
+{%- if game.soon -%}
+<div class="game game-soon">{{ inner | safe }}</div>
+{%- else -%}
+{#- Link to another language version: the start page of the game in that language. -#}
+{%- set href = gameHref(game, lang, site) | trim -%}
+{%- if langCode and langCode != lang.code -%}
+{%- set base = (game.domain + '/' if (site.indexable and game.domain) else '/' + game.path + '/') -%}
+{%- set href = base + ('' if langCode == 'en' else langCode + '/') -%}
+{%- endif -%}
+<a class="game" href="{{ href }}"{% if langCode %} hreflang="{{ langCode }}"{% endif %}>{{ inner | safe }}</a>
+{%- endif -%}
+{%- endmacro %}
+
+{#- Compact version for long pages (games by language): names only, as small links. -#}
+{% macro gameLinks(list, lang, t, site, langCode="") -%}
+<ul class="glinks">
+  {%- for game in list %}
+  {%- set name = game.label or (t.games[game.slug].name if t.games[game.slug]) or game.name %}
+  <li>
+    {%- if game.soon %}<span class="glink glink-soon">{{ name }} <small>{{ t.menu.soonBadge }}</small></span>
+    {%- else %}
+    {%- set base = (game.domain + '/' if (site.indexable and game.domain) else '/' + game.path + '/') %}
+    <a class="glink" href="{{ base + ('' if langCode == 'en' else langCode + '/') }}" hreflang="{{ langCode }}">{{ name }}</a>
+    {%- endif -%}
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro gameTiles(list, lang, t, site, langCode="") -%}
+<ul class="games">
+  {%- for game in list %}
+  <li data-tags="{{ game.tags | join(' ') }}">{{ gameTile(game, lang, t, site, langCode) }}</li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}

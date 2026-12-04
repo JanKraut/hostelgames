@@ -1,0 +1,23 @@
+{
+  "slug": "games-by-language",
+  "seoT": "Games by Language: Card Game Rules in Your Language | Hostelgames",
+  "seoD": "Find card, dice and drinking game rules in your language – or in the language of the person next to you. See which games are available in which language.",
+  "h1": "Games by language",
+  "sub": "Find the rules in your language – or in the language of the person sitting next to you.",
+  "listNav": "Languages",
+  "listH": "Rules in {n} languages",
+  "lead": "Many games on Hostelgames are available in several languages. Pick a language to see which games you can read in it – the links take you straight to that version.",
+  "inOne": "1 game in this language",
+  "inMany": "{n} games in this language",
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "Can I switch the language on a game page?",
+      "a": "Yes. Every game page has a language menu at the top, so everyone at the table can read the rules in their own language."
+    },
+    {
+      "q": "My language is missing – what now?",
+      "a": "We add languages game by game. English and German are always there; more languages follow, starting with the most popular games."
+    }
+  ]
+}

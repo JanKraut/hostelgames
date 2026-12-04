@@ -131,5 +131,38 @@ export default function games() {
   return all;
 }
 
+// Filter tags (hub pages "Quick games", "For 2 players" …). Most come from game.json on their
+// own, so a new game shows up on every page it fits without extra work:
+//   cards, dice, drinking  its "category"
+//   two        playable with 2 people (players.min ≤ 2 ≤ players.max)
+//   groups     large groups: players.max ≥ GROUP_MIN
+//   quick      a round takes at most QUICK_MAX minutes (upper end of "duration")
+//   scoresheet has an online score sheet ("scoresheet" in pages)
+//   online     can be played online ("play" in pages)
+export const QUICK_MAX = 20;
+export const GROUP_MIN = 7;
+export const TAGS = [...CATEGORIES, "two", "groups", "quick", "scoresheet", "online"];
+
+/** Minutes of "duration" as [from, to], e.g. "10–20 min" → [10, 20], "30 min" → [30, 30]; null without. */
+export function minutesOf(duration) {
+  const numbers = (duration ?? "").match(/\d+/g)?.map(Number) ?? [];
+  if (!numbers.length) return null;
+  return [numbers[0], numbers[numbers.length - 1]];
+}
+
+/** The filter tags of one game (see TAGS), in the order of TAGS. */
+export function gameTags(game) {
+  const minutes = minutesOf(game.duration);
+  const has = {
+    [game.category]: true,
+    two: game.players ? game.players.min <= 2 && game.players.max >= 2 : false,
+    groups: game.players ? game.players.max >= GROUP_MIN : false,
+    quick: minutes ? minutes[1] <= QUICK_MAX : false,
+    scoresheet: game.pages.includes("scoresheet"),
+    online: game.pages.includes("play"),
+  };
+  return TAGS.filter((tag) => has[tag]);
+}
+
 /** Games shown on a site: in the preview all of them, live only those with status "live". */
 export const visibleGames = (site) => games().filter((game) => !site.indexable || game.status === "live");

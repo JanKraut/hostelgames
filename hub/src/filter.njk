@@ -1,0 +1,48 @@
+---
+pagination:
+  data: filters.entries
+  size: 1
+  alias: entry
+permalink: "{{ entry.lang.path }}{{ entry.lang.t[entry.key].slug }}/"
+layout: layouts/hubpage.njk
+---
+{%- from "blocks.njk" import secnav, faq -%}
+{%- from "gametiles.njk" import gameTiles -%}
+{#- Filter page listing every game with one tag (_data/filters.js, tags from game.json via
+    gameTags in @hostelgames/core/games): "Quick games", "For 2 players", "For large groups".
+    Same template for every such page; texts under <key> in the hub's i18n plus the shared
+    texts under `filter`. Thresholds ({max}, {min}) come from core (QUICK_MAX, GROUP_MIN). -#}
+{%- set t = lang.t -%}
+{%- set p = t[entry.key] -%}
+{%- set f = t.filter -%}
+{%- set list = filters.withTag(lang.code, entry.tag) -%}
+{%- set live = list | rejectattr("soon") | length -%}
+{%- set n = list.length -%}
+
+{{ secnav(t.navLabel, [
+  ["games", f.gamesNav],
+  ["about", p.aboutNav],
+  ["faq", f.faqNav]
+]) }}
+
+<main class="wrap">
+  <section id="games">
+    <h2>{{ (f.countOne if n == 1 else f.count) | replace("{n}", n) }}</h2>
+    <p class="lead">{{ p.lead | safe }}</p>
+    {{ gameTiles(list, lang, t, site) }}
+    {%- if live < list.length %}
+    <p class="hubnote">{{ f.soonNote }}</p>
+    {%- endif %}
+  </section>
+
+  <section id="about">
+    <h2>{{ p.aboutH }}</h2>
+    {%- for para in p.about %}
+    <p>{{ para | replace("{max}", filterLimits.quickMax) | replace("{min}", filterLimits.groupMin) | safe }}</p>
+    {%- endfor %}
+  </section>
+
+  {{ faq(p) }}
+
+  {% include "filterlinks.njk" %}
+</main>

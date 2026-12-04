@@ -21,7 +21,7 @@
       <summary class="hm-sum hn-sm">{{ m.find }}{{ icon("chev", 14) }}</summary>
       <div class="hm-body">
         {%- for grp in [m.findItems.slice(0, 3), m.findItems.slice(3, 6), m.findItems.slice(6, 9)] %}
-        <div class="hm-grp">{% for f in grp %}{{ item(f.key, f.label, "", f.sub, f.key == "finder", m) }}{% endfor %}</div>
+        <div class="hm-grp">{% for f in grp %}{{ item(f.key, f.label, hubpages.url(f.key, lang), f.sub, f.key == "finder", m) }}{% endfor %}</div>
         {%- endfor %}
         <a class="hn-item hm-random js-random" href="{{ lang.path }}" data-games='{{ randomGames | dump | safe }}'><span class="hn-ic">{{ icon("shuffle") }}</span><span class="hn-tx">{{ m.randomK }}<small>{{ m.randomH }}</small></span><span class="hn-arr" aria-hidden="true">→</span></a>
       </div>
