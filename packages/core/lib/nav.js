@@ -5,14 +5,16 @@
 //                    doesn't have comes from its fallback, e.g. es for es-419, then English)
 //   nav.links("de")  where each menu entry points, for a page in that language
 //
-// Every entry gets its own overview page on hostelgames.com later; until then they point to the
-// hub start page (categories to its sections). Links to other games only name games the site may show: in the preview (GitHub Pages)
+// Entries point to the overview pages of hostelgames.com (hub/src/_data/hubpages.js), in the page's
+// language if the hub has it, otherwise in English; their folders are translated per language
+// (<key>.slug in hub/src/_data/i18n/<code>/<key>.json). "Find a game" (game finder) has no page
+// yet and points to the hub start page. Links to other games only name games the site may show: in the preview (GitHub Pages)
 // all of them, live only those with status "live" (see visibleGames).
 import { readFileSync } from "node:fs";
-import { CATEGORIES, visibleGames } from "./games.js";
+import { CATEGORIES, ROOT, visibleGames } from "./games.js";
 import { readTexts } from "./texts.js";
 import { DEFAULT_LANGUAGE, LANGUAGES } from "./languages.js";
-import { PAGES_ORIGIN, PAGES_PREFIX } from "./site.js";
+import { HUB, PAGES_ORIGIN, PAGES_PREFIX } from "./site.js";
 
 /** The search in the header: markup and texts are there, switched on once it works. */
 export const SEARCH = false;
@@ -29,6 +31,22 @@ const load = (code) => {
   }
 };
 const english = load(DEFAULT_LANGUAGE);
+
+// Overview pages of the hub used by the menu: menu entry → key of the hub page.
+export const HUB_PAGES = { az: "az", players: "players", noGear: "nogear", play: "online", sheets: "sheets" };
+const HUB_I18N = new URL("hub/src/_data/i18n/", ROOT);
+const hubSlugs = new Map();
+
+/** Folder of a hub page in a hub language, e.g. hubSlug("az", "de") → "alle-spiele/". */
+export function hubSlug(key, code) {
+  const id = `${code}/${key}`;
+  if (!hubSlugs.has(id)) {
+    const slug = JSON.parse(readFileSync(new URL(`${code}/${key}.json`, HUB_I18N), "utf8")).slug;
+    if (!slug) throw new Error(`nav: hub page ${key} has no slug (${code})`);
+    hubSlugs.set(id, `${slug}/`);
+  }
+  return hubSlugs.get(id);
+}
 
 /** Header texts of a language: English <- its fallbacks <- its own (like lib/languages.js). */
 export function navTexts(code) {
@@ -105,17 +123,15 @@ export function createNav(site, all = visibleGames(site)) {
     similar,
     links(code) {
       const hub = site.hubUrl(code);
+      const hubLang = code && HUB.languages.includes(code) ? code : DEFAULT_LANGUAGE;
+      const page = (key) => hub + hubSlug(key, hubLang);
       const others = all.filter((game) => game.slug !== site.game?.slug);
       return {
         hub,
-        az: hub,
         find: hub,
-        players: hub,
+        ...Object.fromEntries(Object.entries(HUB_PAGES).map(([entry, key]) => [entry, page(key)])),
         random: others.map((game) => gameUrl(game, code)),
-        categories: CATEGORIES.map((key) => ({ key, href: `${hub}#${key}` })),
-        noGear: hub,
-        play: hub,
-        sheets: hub,
+        categories: CATEGORIES.map((key) => ({ key, href: page(key) })),
         popular: POPULAR.map((slug) => all.find((game) => game.slug === slug))
           .filter(Boolean)
           .map((game) => ({ name: game.name, href: gameUrl(game, code), current: game.slug === site.game?.slug })),

@@ -13,7 +13,7 @@ export const PAGES_ORIGIN = "https://jankraut.github.io";
 export const PAGES_PREFIX = "/hostelgames/";
 
 // The hub (hostelgames.com): domain and languages from hub/hub.json.
-const HUB = JSON.parse(readFileSync(new URL("hub/hub.json", ROOT), "utf8"));
+export const HUB = JSON.parse(readFileSync(new URL("hub/hub.json", ROOT), "utf8"));
 
 /**
  * @param {URL|string|null} gameFile  the game's game.json, or null for the hub
