@@ -97,13 +97,13 @@
     </div>
 
     <h3 class="sub">{{ r.resH }}</h3>
-    {{ steps(r, "teamsS") }}
+    {{ steps(r.teamsS) }}
   </section>
 
   <section id="how-to-play">
     <h2>{{ r.playH }}</h2>
     <p class="lead">{{ r.playLead | safe }}</p>
-    {{ steps(r, "playS") }}
+    {{ steps(r.playS) }}
 
     {#- Ein Stich im Normalspiel: Pik-Ass wird angespielt, Ben bedient, Cem hat kein Pik und
         sticht mit dem Karo-Buben, Dana übersticht mit der Herz-Dame und gewinnt. -#}

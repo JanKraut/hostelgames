@@ -14,12 +14,20 @@
   "setupCtaBtn": "Scoreblok openen",
   "turnH": "Jouw beurt",
   "turnLead": "In jouw beurt mag je maximaal drie keer gooien. Daarna moet je een score in een vakje invullen.",
-  "playS1h": "Gooi alle vijf dobbelstenen",
-  "playS1p": "Je eerste worp is altijd met alle vijf dobbelstenen.",
-  "playS2h": "Stenen laten liggen, opnieuw gooien",
-  "playS2p": "Leg de dobbelstenen apart die je wilt houden en gooi de rest opnieuw. Dat mag twee keer. Stenen die je apart hebt gelegd, mogen bij een volgende worp gewoon weer terug in de beker.",
-  "playS3h": "Score opschrijven",
-  "playS3p": "Uiterlijk na de derde worp kies je <strong>één vrij vakje</strong> en schrijf je de punten op. Je mag ook eerder stoppen.",
+  "playS": [
+    {
+      "h": "Gooi alle vijf dobbelstenen",
+      "p": "Je eerste worp is altijd met alle vijf dobbelstenen."
+    },
+    {
+      "h": "Stenen laten liggen, opnieuw gooien",
+      "p": "Leg de dobbelstenen apart die je wilt houden en gooi de rest opnieuw. Dat mag twee keer. Stenen die je apart hebt gelegd, mogen bij een volgende worp gewoon weer terug in de beker."
+    },
+    {
+      "h": "Score opschrijven",
+      "p": "Uiterlijk na de derde worp kies je <strong>één vrij vakje</strong> en schrijf je de punten op. Je mag ook eerder stoppen."
+    }
+  ],
   "exH": "Voorbeeld",
   "exAlt": "Drie worpen: eerst blijven drie vijven liggen, daarna worden de 3 en 6 opnieuw gegooid, uiteindelijk liggen er vier vijven en een 2.",
   "exR1": "1e worp",
@@ -68,27 +76,47 @@
   "endH": "Wie wint?",
   "endP": "Na 13 rondes heeft iedereen alle vakjes gevuld. De speler met het hoogste eindtotaal wint. Gelijkspel? Deel dan de winst – of gooi een korte beslissing: ieder één worp, het hoogste totaal wint.",
   "varLead": "Kniffel wordt aan elke tafel weer net iets anders gespeeld. Spreek voor de eerste worp af welke van deze regels gelden:",
-  "var1": "<strong>Extra Kniffels:</strong> Gooi je nog een Kniffel terwijl het vakje Kniffel al met 50 gevuld is, dan krijg je elke keer 50 bonuspunten.",
-  "var2": "<strong>Jokerregel:</strong> Een extra Kniffel mag als joker gebruikt worden voor Full house, Kleine of Grote straat en levert daar de volle punten op – maar alleen als het bijbehorende vakje in de bovenste helft al vol is.",
-  "var3": "<strong>Van boven naar beneden:</strong> Vul de vakjes strikt op volgorde in, van Enen tot Kans. Veel meer geluk, veel minder plannen.",
-  "var4": "<strong>Blind:</strong> Voor je eerste worp zeg je voor welk vakje je speelt. Lukt het niet? Dan schrijf je daar een 0 op.",
-  "var5": "<strong>Driedubbel Kniffel:</strong> Iedereen heeft drie kolommen; de tweede telt dubbel, de derde driedubbel. 39 rondes – voor lange avonden.",
-  "var6": "<strong>Worpen opsparen:</strong> Worpen die je niet gebruikt, mag je bewaren voor een latere beurt (maximaal 3 in totaal).",
-  "var7": "<strong>Yatzy-regels:</strong> De Scandinavische versie heeft ook Eén paar en Twee paar, de Kleine straat is alleen 1‑2‑3‑4‑5 (15 punten), de Grote alleen 2‑3‑4‑5‑6 (20) en de bovenbonus is 50.",
-  "faq1q": "Moet ik drie keer gooien?",
-  "faq1a": "Nee. Je mag al na de eerste of tweede worp stoppen en je score meteen opschrijven.",
-  "faq2q": "Mag ik apart gelegde dobbelstenen weer oppakken?",
-  "faq2a": "Ja. Voor elke worp beslis je opnieuw welke stenen blijven liggen en welke terug in de beker gaan.",
-  "faq3q": "Telt een Grote straat ook als Kleine straat?",
-  "faq3a": "Ja. In 1‑2‑3‑4‑5 zitten vier getallen op een rij, dus je mag hem als Kleine straat voor 30 opschrijven – handig als de Grote straat al gevuld is.",
-  "faq4q": "Is een Kniffel ook een Full house?",
-  "faq4a": "Volgens de basisregels niet: een Full house heeft twee verschillende getallen nodig. Met de jokerregel (zie <a href=\"#variants\">Varianten</a>) mag een extra Kniffel wel als Full house tellen.",
-  "faq5q": "Mag ik een score invullen in een vakje dat niet past?",
-  "faq5a": "Alleen als 0. Dat heet doorstrepen, en je kunt dat vakje in dit potje niet meer gebruiken.",
-  "faq6q": "Wat is de hoogst mogelijke score?",
-  "faq6a": "Zonder extra Kniffels is dat 375 punten: 105 in de bovenste helft (vijf van elk getal), 35 bonus en 235 in de onderste helft.",
-  "faq7q": "Is Kniffel hetzelfde als Yahtzee?",
-  "faq7a": "Bijna. Yahtzee is de Amerikaanse naam, Yatzy de Scandinavische; de vakjes zijn in de basis gelijk, maar bonussen en straten verschillen een beetje (zie <a href=\"#variants\">Varianten</a>). Kniffel en Yahtzee zijn ook merknamen van commerciële dobbelspellen; deze pagina legt uit hoe je met vijf gewone dobbelstenen speelt.",
-  "faq8q": "Hoe word ik beter in Kniffel?",
-  "faq8a": "Mik vroeg op de bonus van 63: drie 5en of 6en bovenin zijn veel waard. Bewaar Kans zo lang mogelijk voor noodgevallen en streep liever Enen door dan een duur vakje. Meer in de <a href=\"strategy/\">strategiegids</a>."
+  "variants": [
+    "<strong>Extra Kniffels:</strong> Gooi je nog een Kniffel terwijl het vakje Kniffel al met 50 gevuld is, dan krijg je elke keer 50 bonuspunten.",
+    "<strong>Jokerregel:</strong> Een extra Kniffel mag als joker gebruikt worden voor Full house, Kleine of Grote straat en levert daar de volle punten op – maar alleen als het bijbehorende vakje in de bovenste helft al vol is.",
+    "<strong>Van boven naar beneden:</strong> Vul de vakjes strikt op volgorde in, van Enen tot Kans. Veel meer geluk, veel minder plannen.",
+    "<strong>Blind:</strong> Voor je eerste worp zeg je voor welk vakje je speelt. Lukt het niet? Dan schrijf je daar een 0 op.",
+    "<strong>Driedubbel Kniffel:</strong> Iedereen heeft drie kolommen; de tweede telt dubbel, de derde driedubbel. 39 rondes – voor lange avonden.",
+    "<strong>Worpen opsparen:</strong> Worpen die je niet gebruikt, mag je bewaren voor een latere beurt (maximaal 3 in totaal).",
+    "<strong>Yatzy-regels:</strong> De Scandinavische versie heeft ook Eén paar en Twee paar, de Kleine straat is alleen 1‑2‑3‑4‑5 (15 punten), de Grote alleen 2‑3‑4‑5‑6 (20) en de bovenbonus is 50."
+  ],
+  "faq": [
+    {
+      "q": "Moet ik drie keer gooien?",
+      "a": "Nee. Je mag al na de eerste of tweede worp stoppen en je score meteen opschrijven."
+    },
+    {
+      "q": "Mag ik apart gelegde dobbelstenen weer oppakken?",
+      "a": "Ja. Voor elke worp beslis je opnieuw welke stenen blijven liggen en welke terug in de beker gaan."
+    },
+    {
+      "q": "Telt een Grote straat ook als Kleine straat?",
+      "a": "Ja. In 1‑2‑3‑4‑5 zitten vier getallen op een rij, dus je mag hem als Kleine straat voor 30 opschrijven – handig als de Grote straat al gevuld is."
+    },
+    {
+      "q": "Is een Kniffel ook een Full house?",
+      "a": "Volgens de basisregels niet: een Full house heeft twee verschillende getallen nodig. Met de jokerregel (zie <a href=\"#variants\">Varianten</a>) mag een extra Kniffel wel als Full house tellen."
+    },
+    {
+      "q": "Mag ik een score invullen in een vakje dat niet past?",
+      "a": "Alleen als 0. Dat heet doorstrepen, en je kunt dat vakje in dit potje niet meer gebruiken."
+    },
+    {
+      "q": "Wat is de hoogst mogelijke score?",
+      "a": "Zonder extra Kniffels is dat 375 punten: 105 in de bovenste helft (vijf van elk getal), 35 bonus en 235 in de onderste helft."
+    },
+    {
+      "q": "Is Kniffel hetzelfde als Yahtzee?",
+      "a": "Bijna. Yahtzee is de Amerikaanse naam, Yatzy de Scandinavische; de vakjes zijn in de basis gelijk, maar bonussen en straten verschillen een beetje (zie <a href=\"#variants\">Varianten</a>). Kniffel en Yahtzee zijn ook merknamen van commerciële dobbelspellen; deze pagina legt uit hoe je met vijf gewone dobbelstenen speelt."
+    },
+    {
+      "q": "Hoe word ik beter in Kniffel?",
+      "a": "Mik vroeg op de bonus van 63: drie 5en of 6en bovenin zijn veel waard. Bewaar Kans zo lang mogelijk voor noodgevallen en streep liever Enen door dan een duur vakje. Meer in de <a href=\"strategy/\">strategiegids</a>."
+    }
+  ]
 }

@@ -21,12 +21,20 @@
   "startH": "Wer fängt an?",
   "startP": "In der allerersten Runde beginnt, wer die Kreuz 7 hat (bei 52 Karten: die Kreuz 2), und spielt sie direkt aus (allein oder mit weiteren 7ern bzw. 2ern). Ab der zweiten Runde fängt immer das Arschloch der letzten Runde an.",
   "turnH": "Ein Spielzug",
-  "playS1h": "Ausspielen",
-  "playS1p": "Wer einen Stich beginnt, legt eine einzelne Karte oder mehrere gleiche Karten offen in die Mitte, zum Beispiel zwei 8er oder drei Buben.",
-  "playS2h": "Überbieten",
-  "playS2p": "Der Nächste im Uhrzeigersinn muss <strong>gleich viele Karten</strong> legen, aber <strong>höhere</strong>. Auf zwei 8er kannst du zwei 10er oder zwei Könige legen, aber kein einzelnes Ass.",
-  "playS3h": "Oder passen",
-  "playS3p": "Du darfst stattdessen immer passen, auch wenn du könntest. Wer passt, ist nicht raus: Bist du im selben Stich wieder dran, darfst du wieder mitspielen.",
+  "playS": [
+    {
+      "h": "Ausspielen",
+      "p": "Wer einen Stich beginnt, legt eine einzelne Karte oder mehrere gleiche Karten offen in die Mitte, zum Beispiel zwei 8er oder drei Buben."
+    },
+    {
+      "h": "Überbieten",
+      "p": "Der Nächste im Uhrzeigersinn muss <strong>gleich viele Karten</strong> legen, aber <strong>höhere</strong>. Auf zwei 8er kannst du zwei 10er oder zwei Könige legen, aber kein einzelnes Ass."
+    },
+    {
+      "h": "Oder passen",
+      "p": "Du darfst stattdessen immer passen, auch wenn du könntest. Wer passt, ist nicht raus: Bist du im selben Stich wieder dran, darfst du wieder mitspielen."
+    }
+  ],
   "ckQ": "In der Mitte liegen zwei 9er. Was darfst du legen?",
   "ckTop": "liegt in der Mitte",
   "ckYes": "zwei höhere Karten",
@@ -65,39 +73,67 @@
   "swAlt": "Das Arschloch gibt das Pik Ass und den Herz König an den König. Der König gibt die Karo 7 und die Kreuz 8 zurück.",
   "swGive": "die 2 höchsten Karten",
   "swBack": "2 Karten nach Wahl des Königs",
-  "swapS1h": "Austeilen",
-  "swapS1p": "Das Arschloch mischt und teilt alle Karten aus, genau wie am Anfang.",
-  "swapS2h": "Beste Karten abgeben",
-  "swapS2p": "Das Arschloch gibt seine <strong>2 höchsten Karten</strong> an den König, das Vize-Arschloch seine <strong>1 höchste Karte</strong> an den Vize-König. Aussuchen gilt nicht: Es müssen die höchsten sein.",
-  "swapS3h": "Zurückgeben",
-  "swapS3p": "Der König gibt dem Arschloch 2 Karten zurück, der Vize-König dem Vize-Arschloch 1. Welche, darf er frei wählen – meistens die niedrigsten.",
-  "swapS4h": "Losspielen",
-  "swapS4p": "Bürger tauschen nicht. Das Arschloch spielt den ersten Stich aus, danach geht es weiter wie gehabt.",
+  "swapS": [
+    {
+      "h": "Austeilen",
+      "p": "Das Arschloch mischt und teilt alle Karten aus, genau wie am Anfang."
+    },
+    {
+      "h": "Beste Karten abgeben",
+      "p": "Das Arschloch gibt seine <strong>2 höchsten Karten</strong> an den König, das Vize-Arschloch seine <strong>1 höchste Karte</strong> an den Vize-König. Aussuchen gilt nicht: Es müssen die höchsten sein."
+    },
+    {
+      "h": "Zurückgeben",
+      "p": "Der König gibt dem Arschloch 2 Karten zurück, der Vize-König dem Vize-Arschloch 1. Welche, darf er frei wählen – meistens die niedrigsten."
+    },
+    {
+      "h": "Losspielen",
+      "p": "Bürger tauschen nicht. Das Arschloch spielt den ersten Stich aus, danach geht es weiter wie gehabt."
+    }
+  ],
   "swWhy": "Zu dritt tauschen nur König und Arschloch, je 1 Karte. Tipp fürs Arschloch: Du spielst als Erstes aus, also leg zuerst deine niedrigsten Karten, solange alle noch drüber können.",
   "varLead": "Kaum ein Kartenspiel hat so viele Hausregeln wie Arschloch. Sprecht sie vor dem Start ab. Ein paar verbreitete:",
-  "var1": "<strong>10 hoch:</strong> Die 10 steht zwischen König und Ass, die Reihenfolge ist also 7, 8, 9, B, D, K, 10, A. In manchen Gegenden mit Skatkarten üblich.",
-  "var2": "<strong>Die 2 ist die höchste Karte:</strong> Im englischsprachigen Raum geht die Reihenfolge mit 52 Karten oft von 3 bis Ass und danach kommt die 2 ganz oben.",
-  "var3": "<strong>Gleiche Karten erlaubt:</strong> Du darfst auch den gleichen Wert legen, zum Beispiel eine 9 auf eine 9. Manche lassen dann den nächsten Spieler aussetzen.",
-  "var4": "<strong>Wer passt, ist raus:</strong> Wer passt, muss bis zum Ende des Stichs zusehen.",
-  "var5": "<strong>Bombe:</strong> Vier gleiche Karten gewinnen sofort jeden Stich, egal was liegt.",
-  "var6": "<strong>Revolution:</strong> Wer vier gleiche Karten legt, dreht die Reihenfolge für den Rest der Runde um: Jetzt ist die 7 (bei 52 Karten die 2) die höchste Karte und das Ass die niedrigste.",
-  "var7": "<strong>Kein Ass zum Schluss:</strong> Wer mit einem Ass rausgeht, wird automatisch zum Arschloch.",
-  "var8": "<strong>Der König fragt:</strong> Statt die höchsten Karten zu bekommen, fragt der König nach einem Wert („Hast du ein Ass?“). Hat das Arschloch eins, muss es die Karte abgeben.",
-  "var9": "<strong>Neue Sitzordnung:</strong> Nach jeder Runde setzen sich alle nach Rang hin. Der König bleibt sitzen, links von ihm der Vize-König und so weiter bis zum Arschloch rechts vom König.",
-  "var10": "<strong>Mit Joker:</strong> Joker schlagen jede andere Karte, manchmal dürfen sie auch für jeden beliebigen Wert stehen.",
-  "var11": "<strong>Asse behalten:</strong> Asse sind beim Kartentausch geschützt – das Arschloch darf sie behalten und gibt stattdessen die nächsthöheren Karten ab.",
-  "faq1q": "Darf ich mehr Karten legen als mein Vorgänger?",
-  "faq1a": "Nein. Du legst immer genau so viele Karten, wie ausgespielt wurden. Hast du drei Buben und es liegt ein Paar, darfst du zwei davon legen und den dritten behalten.",
-  "faq2q": "Muss ich legen, wenn ich kann?",
-  "faq2a": "Nein, passen ist immer erlaubt. Oft ist es sogar klug, hohe Karten aufzuheben und lieber zu passen.",
-  "faq3q": "Ich habe gepasst – darf ich im selben Stich wieder mitspielen?",
-  "faq3a": "Ja, nach den Grundregeln schon. Nur bei der Variante <a href=\"#variants\">Wer passt, ist raus</a> musst du bis zum nächsten Stich warten.",
-  "faq4q": "Muss das Arschloch wirklich Asse und Könige abgeben?",
-  "faq4a": "Ja, immer die höchsten Karten, auch wenn es wehtut. Manche Runden vereinbaren, dass Asse behalten werden dürfen – siehe <a href=\"#variants\">Varianten</a>.",
-  "faq5q": "Was ist der Unterschied zu President?",
-  "faq5a": "Es ist dieselbe Spielfamilie. Arschloch ist der übliche deutsche Name, oft mit 32 Karten und dem Ass als höchster Karte. President spielt man meist mit 52 Karten, oft mit der 2 als höchster Karte und mit noch mehr Hausregeln.",
-  "faq6q": "Unter welchen Namen ist das Spiel noch bekannt?",
-  "faq6a": "Neben <strong>President</strong> heißt es auch <strong>Scum</strong>, <strong>Bum</strong>, <strong>Rich Man Poor Man</strong> oder in Frankreich <strong>Trou du cul</strong>. Eine Kaufversion ist zum Beispiel <strong>Der große Dalmuti</strong>.",
-  "faq7q": "Wie viele Leute brauche ich?",
-  "faq7a": "Mindestens 3, am besten 4 bis 6. Ab 6 Leuten nehmt ihr 52 Karten, damit jeder genug auf die Hand bekommt."
+  "variants": [
+    "<strong>10 hoch:</strong> Die 10 steht zwischen König und Ass, die Reihenfolge ist also 7, 8, 9, B, D, K, 10, A. In manchen Gegenden mit Skatkarten üblich.",
+    "<strong>Die 2 ist die höchste Karte:</strong> Im englischsprachigen Raum geht die Reihenfolge mit 52 Karten oft von 3 bis Ass und danach kommt die 2 ganz oben.",
+    "<strong>Gleiche Karten erlaubt:</strong> Du darfst auch den gleichen Wert legen, zum Beispiel eine 9 auf eine 9. Manche lassen dann den nächsten Spieler aussetzen.",
+    "<strong>Wer passt, ist raus:</strong> Wer passt, muss bis zum Ende des Stichs zusehen.",
+    "<strong>Bombe:</strong> Vier gleiche Karten gewinnen sofort jeden Stich, egal was liegt.",
+    "<strong>Revolution:</strong> Wer vier gleiche Karten legt, dreht die Reihenfolge für den Rest der Runde um: Jetzt ist die 7 (bei 52 Karten die 2) die höchste Karte und das Ass die niedrigste.",
+    "<strong>Kein Ass zum Schluss:</strong> Wer mit einem Ass rausgeht, wird automatisch zum Arschloch.",
+    "<strong>Der König fragt:</strong> Statt die höchsten Karten zu bekommen, fragt der König nach einem Wert („Hast du ein Ass?“). Hat das Arschloch eins, muss es die Karte abgeben.",
+    "<strong>Neue Sitzordnung:</strong> Nach jeder Runde setzen sich alle nach Rang hin. Der König bleibt sitzen, links von ihm der Vize-König und so weiter bis zum Arschloch rechts vom König.",
+    "<strong>Mit Joker:</strong> Joker schlagen jede andere Karte, manchmal dürfen sie auch für jeden beliebigen Wert stehen.",
+    "<strong>Asse behalten:</strong> Asse sind beim Kartentausch geschützt – das Arschloch darf sie behalten und gibt stattdessen die nächsthöheren Karten ab."
+  ],
+  "faq": [
+    {
+      "q": "Darf ich mehr Karten legen als mein Vorgänger?",
+      "a": "Nein. Du legst immer genau so viele Karten, wie ausgespielt wurden. Hast du drei Buben und es liegt ein Paar, darfst du zwei davon legen und den dritten behalten."
+    },
+    {
+      "q": "Muss ich legen, wenn ich kann?",
+      "a": "Nein, passen ist immer erlaubt. Oft ist es sogar klug, hohe Karten aufzuheben und lieber zu passen."
+    },
+    {
+      "q": "Ich habe gepasst – darf ich im selben Stich wieder mitspielen?",
+      "a": "Ja, nach den Grundregeln schon. Nur bei der Variante <a href=\"#variants\">Wer passt, ist raus</a> musst du bis zum nächsten Stich warten."
+    },
+    {
+      "q": "Muss das Arschloch wirklich Asse und Könige abgeben?",
+      "a": "Ja, immer die höchsten Karten, auch wenn es wehtut. Manche Runden vereinbaren, dass Asse behalten werden dürfen – siehe <a href=\"#variants\">Varianten</a>."
+    },
+    {
+      "q": "Was ist der Unterschied zu President?",
+      "a": "Es ist dieselbe Spielfamilie. Arschloch ist der übliche deutsche Name, oft mit 32 Karten und dem Ass als höchster Karte. President spielt man meist mit 52 Karten, oft mit der 2 als höchster Karte und mit noch mehr Hausregeln."
+    },
+    {
+      "q": "Unter welchen Namen ist das Spiel noch bekannt?",
+      "a": "Neben <strong>President</strong> heißt es auch <strong>Scum</strong>, <strong>Bum</strong>, <strong>Rich Man Poor Man</strong> oder in Frankreich <strong>Trou du cul</strong>. Eine Kaufversion ist zum Beispiel <strong>Der große Dalmuti</strong>."
+    },
+    {
+      "q": "Wie viele Leute brauche ich?",
+      "a": "Mindestens 3, am besten 4 bis 6. Ab 6 Leuten nehmt ihr 52 Karten, damit jeder genug auf die Hand bekommt."
+    }
+  ]
 }

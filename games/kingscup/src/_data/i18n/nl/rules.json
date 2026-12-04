@@ -13,12 +13,20 @@
   "setupP": "Schud de kaarten en leg ze dicht in een <strong>gesloten cirkel</strong> rond de beker, zodat elke kaart zijn buren raakt. De jongste speler begint, daarna gaat het met de klok mee.",
   "turnH": "Jouw beurt",
   "turnLead": "In jouw beurt trek je één kaart uit de cirkel en doe je wat erbij hoort.",
-  "playS1h": "Trek een kaart",
-  "playS1p": "Pak een willekeurige kaart uit de cirkel – voorzichtig, zonder een gat te maken.",
-  "playS2h": "Laat hem zien",
-  "playS2p": "Draai hem open zodat iedereen hem kan zien.",
-  "playS3h": "Volg de regel",
-  "playS3p": "Elke waarde heeft een eigen regel (zie <a href=\"#cards\">De kaarten</a>). Daarna is de volgende speler aan de beurt.",
+  "playS": [
+    {
+      "h": "Trek een kaart",
+      "p": "Pak een willekeurige kaart uit de cirkel – voorzichtig, zonder een gat te maken."
+    },
+    {
+      "h": "Laat hem zien",
+      "p": "Draai hem open zodat iedereen hem kan zien."
+    },
+    {
+      "h": "Volg de regel",
+      "p": "Elke waarde heeft een eigen regel (zie <a href=\"#cards\">De kaarten</a>). Daarna is de volgende speler aan de beurt."
+    }
+  ],
   "breakH": "Breek de cirkel niet",
   "breakP": "Maak je bij het trekken een gat in de cirkel, dan neem je een slok als straf. In veel groepen moet wie de cirkel breekt meteen de King’s Cup leegdrinken – spreek dit vooraf af.",
   "cardsH": "De kaarten van aas tot heer",
@@ -71,27 +79,47 @@
   "safe4": "<strong>Niets vies in de beker.</strong> Schenk alleen drankjes bij elkaar die samengaan, en mix er nooit iets doorheen waar anderen niet van weten.",
   "safe5": "<strong>Zet water op tafel</strong>, neem pauzes en rijd nooit na het spelen. Als iemand genoeg heeft, stopt die – zonder discussie.",
   "varLead": "King’s Cup wordt aan elke tafel weer anders gespeeld. Spreek voor de eerste kaart af welke van deze regels jullie gebruiken:",
-  "var1": "<strong>5 en 6 voor iedereen:</strong> de 5 wordt <em>Duimkoning</em> (leg op elk moment je duim op tafel, wie het laatst meedoet neemt een slok), de 6 wordt <em>Ik heb nog nooit</em>.",
-  "var2": "<strong>4 = Proost:</strong> in plaats van de vloer aan te raken heft iedereen het glas en drinken jullie samen.",
-  "var3": "<strong>7 = Zeven-elf-dubbel:</strong> tel de kring rond; bij elk getal met een 7 of 11 en bij dubbele getallen zoals 22 klap je in plaats daarvan. Wie een fout maakt, drinkt.",
-  "var4": "<strong>8 = Slangenogen:</strong> tot de volgende 8 ben jij de slang – iedereen die je in de ogen kijkt, neemt een slok.",
-  "var5": "<strong>Boer = Ik heb nog nooit:</strong> iedereen steekt drie vingers op; wie heeft gedaan wat jij noemt, doet er één omlaag en neemt een slok.",
-  "var6": "<strong>Cirkel breken, beker drinken:</strong> wie een gat maakt, moet meteen de King’s Cup drinken, ook al vóór de vierde heer.",
-  "var7": "<strong>Zonder alcohol:</strong> in plaats van slokken verzamelen spelers punten of doen ze kleine opdrachten; de vierde heer zingt een liedje of vertelt een gênant verhaal.",
-  "faq1q": "Is King’s Cup hetzelfde als Ring of Fire en Circle of Death?",
-  "faq1a": "Ja. Het is hetzelfde spel onder verschillende namen – afhankelijk van land en groep ook simpelweg “Kings”. Alleen de regels voor losse kaarten verschillen.",
-  "faq2q": "Hoeveel spelers heb je nodig?",
-  "faq2a": "Minstens drie, en vanaf vijf wordt het echt leuk. Met meer dan twaalf duurt het lang voordat je weer aan de beurt bent – maak dan liever twee cirkels.",
-  "faq3q": "Hoe lang duurt een potje?",
-  "faq3a": "Meestal 30 tot 60 minuten, afhankelijk van het aantal spelers en hoe snel de heren vallen.",
-  "faq4q": "Moet ik de hele beker in één keer leegdrinken?",
-  "faq4a": "Nee. Neem zoveel slokken als je nodig hebt – en als je hem niet leeg wilt drinken, hoeft dat niet. Zie <a href=\"#safe\">Speel verantwoord</a>.",
-  "faq5q": "Hoe werkt de Waterval precies?",
-  "faq5a": "Wie de aas trekt begint met drinken, daarna doet iedereen in de kring mee. Je mag pas stoppen zodra de persoon vóór jou is gestopt. De laatste in de kring drinkt dus het langst – neem kleine slokken.",
-  "faq6q": "Wat gebeurt er als de regel van de boer botst met een andere regel?",
-  "faq6a": "De nieuwste regel wint. Komt de tafel er niet uit, dan beslist een stemming.",
-  "faq7q": "Kun je King’s Cup zonder alcohol spelen?",
-  "faq7a": "Absoluut. Met frisdrank, water of alcoholvrij bier werkt het spel precies hetzelfde – of jullie gebruiken kleine opdrachten in plaats van slokken (zie <a href=\"#variants\">Varianten</a>).",
-  "faq8q": "Maakt de kleur van de kaart uit?",
-  "faq8a": "Nee, alleen de waarde telt. Sommige groepen maken wel onderscheid tussen rode en zwarte kaarten, bijv. rode 2 = slok uitdelen, zwarte 2 = zelf een slok nemen."
+  "variants": [
+    "<strong>5 en 6 voor iedereen:</strong> de 5 wordt <em>Duimkoning</em> (leg op elk moment je duim op tafel, wie het laatst meedoet neemt een slok), de 6 wordt <em>Ik heb nog nooit</em>.",
+    "<strong>4 = Proost:</strong> in plaats van de vloer aan te raken heft iedereen het glas en drinken jullie samen.",
+    "<strong>7 = Zeven-elf-dubbel:</strong> tel de kring rond; bij elk getal met een 7 of 11 en bij dubbele getallen zoals 22 klap je in plaats daarvan. Wie een fout maakt, drinkt.",
+    "<strong>8 = Slangenogen:</strong> tot de volgende 8 ben jij de slang – iedereen die je in de ogen kijkt, neemt een slok.",
+    "<strong>Boer = Ik heb nog nooit:</strong> iedereen steekt drie vingers op; wie heeft gedaan wat jij noemt, doet er één omlaag en neemt een slok.",
+    "<strong>Cirkel breken, beker drinken:</strong> wie een gat maakt, moet meteen de King’s Cup drinken, ook al vóór de vierde heer.",
+    "<strong>Zonder alcohol:</strong> in plaats van slokken verzamelen spelers punten of doen ze kleine opdrachten; de vierde heer zingt een liedje of vertelt een gênant verhaal."
+  ],
+  "faq": [
+    {
+      "q": "Is King’s Cup hetzelfde als Ring of Fire en Circle of Death?",
+      "a": "Ja. Het is hetzelfde spel onder verschillende namen – afhankelijk van land en groep ook simpelweg “Kings”. Alleen de regels voor losse kaarten verschillen."
+    },
+    {
+      "q": "Hoeveel spelers heb je nodig?",
+      "a": "Minstens drie, en vanaf vijf wordt het echt leuk. Met meer dan twaalf duurt het lang voordat je weer aan de beurt bent – maak dan liever twee cirkels."
+    },
+    {
+      "q": "Hoe lang duurt een potje?",
+      "a": "Meestal 30 tot 60 minuten, afhankelijk van het aantal spelers en hoe snel de heren vallen."
+    },
+    {
+      "q": "Moet ik de hele beker in één keer leegdrinken?",
+      "a": "Nee. Neem zoveel slokken als je nodig hebt – en als je hem niet leeg wilt drinken, hoeft dat niet. Zie <a href=\"#safe\">Speel verantwoord</a>."
+    },
+    {
+      "q": "Hoe werkt de Waterval precies?",
+      "a": "Wie de aas trekt begint met drinken, daarna doet iedereen in de kring mee. Je mag pas stoppen zodra de persoon vóór jou is gestopt. De laatste in de kring drinkt dus het langst – neem kleine slokken."
+    },
+    {
+      "q": "Wat gebeurt er als de regel van de boer botst met een andere regel?",
+      "a": "De nieuwste regel wint. Komt de tafel er niet uit, dan beslist een stemming."
+    },
+    {
+      "q": "Kun je King’s Cup zonder alcohol spelen?",
+      "a": "Absoluut. Met frisdrank, water of alcoholvrij bier werkt het spel precies hetzelfde – of jullie gebruiken kleine opdrachten in plaats van slokken (zie <a href=\"#variants\">Varianten</a>)."
+    },
+    {
+      "q": "Maakt de kleur van de kaart uit?",
+      "a": "Nee, alleen de waarde telt. Sommige groepen maken wel onderscheid tussen rode en zwarte kaarten, bijv. rode 2 = slok uitdelen, zwarte 2 = zelf een slok nemen."
+    }
+  ]
 }

@@ -9,12 +9,20 @@
   "homeNav": "Startbildschirm",
   "faqNav": "FAQ",
   "howH": "So funktioniert’s",
-  "how1h": "Spiel einmal online öffnen",
-  "how1p": "Solange du Internet hast, rufst du das Spiel auf, das du unterwegs brauchst – zum Beispiel im Café oder vor der Abreise. Eine Seite des Spiels reicht.",
-  "how2h": "Fertig – alles ist gespeichert",
-  "how2p": "Im Hintergrund legt dein Browser das ganze Spiel auf deinem Gerät ab: alle Seiten und alle Sprachen. Du musst nichts herunterladen oder installieren.",
-  "how3h": "Offline weiterspielen",
-  "how3p": "Ohne Netz öffnest du die Seite einfach wieder – über den Browser-Verlauf, ein Lesezeichen oder den Startbildschirm. Sie lädt dann aus dem Speicher deines Geräts.",
+  "how": [
+    {
+      "h": "Spiel einmal online öffnen",
+      "p": "Solange du Internet hast, rufst du das Spiel auf, das du unterwegs brauchst – zum Beispiel im Café oder vor der Abreise. Eine Seite des Spiels reicht."
+    },
+    {
+      "h": "Fertig – alles ist gespeichert",
+      "p": "Im Hintergrund legt dein Browser das ganze Spiel auf deinem Gerät ab: alle Seiten und alle Sprachen. Du musst nichts herunterladen oder installieren."
+    },
+    {
+      "h": "Offline weiterspielen",
+      "p": "Ohne Netz öffnest du die Seite einfach wieder – über den Browser-Verlauf, ein Lesezeichen oder den Startbildschirm. Sie lädt dann aus dem Speicher deines Geräts."
+    }
+  ],
   "canH": "Was offline funktioniert",
   "can": [
     "<strong>Regeln</strong> mit Varianten und häufigen Fragen",
@@ -47,18 +55,32 @@
     "Öffnest du ein Spiel sehr lange nicht, kann der Browser es aus dem Speicher löschen. Vom Startbildschirm aus bleibt es zuverlässiger gespeichert."
   ],
   "faqH": "Häufige Fragen",
-  "faq1q": "Muss ich eine App installieren?",
-  "faq1a": "Nein. Hostelgames läuft im Browser. Das Symbol auf dem Startbildschirm ist nur eine Abkürzung, keine App aus dem Store.",
-  "faq2q": "Kostet das mobile Daten?",
-  "faq2a": "Nur einmal beim ersten Öffnen, wenige Megabyte pro Spiel. Danach lädt die Seite aus dem Speicher deines Geräts.",
-  "faq3q": "Funktioniert der Spielblock ohne Internet?",
-  "faq3a": "Ja. Die Punkte werden nur auf deinem Gerät gespeichert, nie auf einem Server – mit und ohne Netz.",
-  "faq4q": "Bekomme ich neue Regeln und Korrekturen?",
-  "faq4a": "Ja, automatisch. Bist du online, lädt die Seite die neueste Version und ersetzt damit die gespeicherte.",
-  "faq5q": "Wie lösche ich die gespeicherten Daten?",
-  "faq5a": "In den Einstellungen deines Browsers unter Website-Daten die Seite auswählen und ihre Daten löschen. Vom Startbildschirm entfernst du das Symbol wie jede App.",
-  "faq6q": "Welche Browser unterstützen das?",
-  "faq6a": "Alle aktuellen Browser, zum Beispiel Safari, Chrome, Firefox, Edge und Samsung Internet. Im privaten Modus speichern manche Browser nichts dauerhaft.",
+  "faq": [
+    {
+      "q": "Muss ich eine App installieren?",
+      "a": "Nein. Hostelgames läuft im Browser. Das Symbol auf dem Startbildschirm ist nur eine Abkürzung, keine App aus dem Store."
+    },
+    {
+      "q": "Kostet das mobile Daten?",
+      "a": "Nur einmal beim ersten Öffnen, wenige Megabyte pro Spiel. Danach lädt die Seite aus dem Speicher deines Geräts."
+    },
+    {
+      "q": "Funktioniert der Spielblock ohne Internet?",
+      "a": "Ja. Die Punkte werden nur auf deinem Gerät gespeichert, nie auf einem Server – mit und ohne Netz."
+    },
+    {
+      "q": "Bekomme ich neue Regeln und Korrekturen?",
+      "a": "Ja, automatisch. Bist du online, lädt die Seite die neueste Version und ersetzt damit die gespeicherte."
+    },
+    {
+      "q": "Wie lösche ich die gespeicherten Daten?",
+      "a": "In den Einstellungen deines Browsers unter Website-Daten die Seite auswählen und ihre Daten löschen. Vom Startbildschirm entfernst du das Symbol wie jede App."
+    },
+    {
+      "q": "Welche Browser unterstützen das?",
+      "a": "Alle aktuellen Browser, zum Beispiel Safari, Chrome, Firefox, Edge und Samsung Internet. Im privaten Modus speichern manche Browser nichts dauerhaft."
+    }
+  ],
   "nextH": "Jetzt ein Spiel speichern",
   "nextP": "Such dir ein Spiel aus und öffne es einmal – dann hast du es auch im Funkloch dabei.",
   "nextBtn": "Zu den Spielen"

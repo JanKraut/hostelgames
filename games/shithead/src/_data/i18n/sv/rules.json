@@ -4,25 +4,45 @@
   "bnFree": "Det får du också göra frivilligt, även om du har ett kort som passar.",
   "varH": "Antal spelare och varianter",
   "varLead": "Shithead är extremt flexibelt och passar alla gruppstorlekar:",
-  "var1": "<strong>4 spelare:</strong> Det här är det optimala antalet spelare för bästa dynamik, strategi och lagom mycket tur.",
-  "var2": "<strong>6 spelare:</strong> Här spelar man med bara två dolda/öppna kort i stället för tre, så att kortleken räcker.",
-  "var3": "<strong>7+ spelare:</strong> Dags för en andra kortlek! Reglerna är desamma, och “four of a kind”-regeln gäller också över båda kortlekarna.",
-  "faq1q": "Kan jag spela flera kort samtidigt?",
-  "faq1a": "Ja! Har du två, tre eller till och med fyra kort med samma valör (t.ex. tre damer) kan du spela alla i ett enda drag. Det passar perfekt för att fullborda en Four of a Kind Burn.",
-  "faq2q": "Vad händer när jag tar upp högen?",
-  "faq2a": "Alla kort hamnar på din hand och din tur är slut. Nästa spelare står på tur och får spela vilket kort som helst.",
-  "faq3q": "Får jag ta upp högen även om jag kan spela?",
-  "faq3a": "Ja, som standard! Det kan vara ett smart taktiskt drag – om högen till exempel är liten och innehåller många användbara kort (som ess eller specialkort) kan det löna sig att ta upp den för att stå bättre rustad inför slutspelet.",
-  "faq4q": "Får jag byta mina öppna kort?",
-  "faq4a": "Ja! Innan spelet börjar får du byta dina tre öppna kort mot dina handkort hur du vill. Dina starkaste kort bör ligga öppna på bordet.",
-  "faq5q": "Får jag titta på mina dolda kort?",
-  "faq5a": "Nej! Dolda kort förblir okända tills du spelar dem. Du måste visa dem, även om du måste ta upp högen. Det ger spänning och oförutsägbarhet ända till slutet av spelet.",
-  "faq6q": "Spelar man vidare när en spelare inte har några kort kvar?",
-  "faq6a": "Ja! Det handlar inte om att vinna, utan om att inte förlora. Don’t be the shithead!",
-  "faq7q": "Hur lång tid tar ett parti?",
-  "faq7a": "De flesta partier tar ungefär 10 till 15 minuter. Nya spelare har oftast förstått spelet redan efter en omgång.",
-  "faq8q": "Vilka andra namn har spelet?",
-  "faq8a": "Shithead har många namn. De vanligaste är <strong>Palace</strong>, <strong>Karma</strong> och <strong>Shed</strong>, men man hör också <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> eller <strong>Zweeds pesten</strong>. Grundidén är densamma överallt, bara husreglerna skiljer sig – se <a href=\"#variants\">Varianter</a>.",
+  "variants": [
+    "<strong>4 spelare:</strong> Det här är det optimala antalet spelare för bästa dynamik, strategi och lagom mycket tur.",
+    "<strong>6 spelare:</strong> Här spelar man med bara två dolda/öppna kort i stället för tre, så att kortleken räcker.",
+    "<strong>7+ spelare:</strong> Dags för en andra kortlek! Reglerna är desamma, och “four of a kind”-regeln gäller också över båda kortlekarna."
+  ],
+  "faq": [
+    {
+      "q": "Kan jag spela flera kort samtidigt?",
+      "a": "Ja! Har du två, tre eller till och med fyra kort med samma valör (t.ex. tre damer) kan du spela alla i ett enda drag. Det passar perfekt för att fullborda en Four of a Kind Burn."
+    },
+    {
+      "q": "Vad händer när jag tar upp högen?",
+      "a": "Alla kort hamnar på din hand och din tur är slut. Nästa spelare står på tur och får spela vilket kort som helst."
+    },
+    {
+      "q": "Får jag ta upp högen även om jag kan spela?",
+      "a": "Ja, som standard! Det kan vara ett smart taktiskt drag – om högen till exempel är liten och innehåller många användbara kort (som ess eller specialkort) kan det löna sig att ta upp den för att stå bättre rustad inför slutspelet."
+    },
+    {
+      "q": "Får jag byta mina öppna kort?",
+      "a": "Ja! Innan spelet börjar får du byta dina tre öppna kort mot dina handkort hur du vill. Dina starkaste kort bör ligga öppna på bordet."
+    },
+    {
+      "q": "Får jag titta på mina dolda kort?",
+      "a": "Nej! Dolda kort förblir okända tills du spelar dem. Du måste visa dem, även om du måste ta upp högen. Det ger spänning och oförutsägbarhet ända till slutet av spelet."
+    },
+    {
+      "q": "Spelar man vidare när en spelare inte har några kort kvar?",
+      "a": "Ja! Det handlar inte om att vinna, utan om att inte förlora. Don’t be the shithead!"
+    },
+    {
+      "q": "Hur lång tid tar ett parti?",
+      "a": "De flesta partier tar ungefär 10 till 15 minuter. Nya spelare har oftast förstått spelet redan efter en omgång."
+    },
+    {
+      "q": "Vilka andra namn har spelet?",
+      "a": "Shithead har många namn. De vanligaste är <strong>Palace</strong>, <strong>Karma</strong> och <strong>Shed</strong>, men man hör också <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> eller <strong>Zweeds pesten</strong>. Grundidén är densamma överallt, bara husreglerna skiljer sig – se <a href=\"#variants\">Varianter</a>."
+    }
+  ],
   "nSwap": "Byta",
   "nPlay": "Spela",
   "nSpecial": "Specialkort",
@@ -40,12 +60,20 @@
   "swAlt": "Den öppna 4:an på bordet byts mot esset från handen.",
   "swHand": "<b>hand</b>bara du ser dem",
   "swUp": "<b>öppna</b>på bordet",
-  "swapS1h": "Titta på dina kort",
-  "swapS1p": "Titta på dina 3 handkort och dina 3 öppna kort. De dolda förblir dolda.",
-  "swapS2h": "Byt",
-  "swapS2p": "Byt så många kort du vill mellan handen och dina öppna kort.",
-  "swapS3h": "Gör dig redo",
-  "swapS3p": "Till slut ligger det 3 öppna kort framför dig och du har 3 på handen. När alla är klara börjar spelet.",
+  "swapS": [
+    {
+      "h": "Titta på dina kort",
+      "p": "Titta på dina 3 handkort och dina 3 öppna kort. De dolda förblir dolda."
+    },
+    {
+      "h": "Byt",
+      "p": "Byt så många kort du vill mellan handen och dina öppna kort."
+    },
+    {
+      "h": "Gör dig redo",
+      "p": "Till slut ligger det 3 öppna kort framför dig och du har 3 på handen. När alla är klara börjar spelet."
+    }
+  ],
   "swWhy": "Dina öppna kort spelar du först i slutet, utan hand att falla tillbaka på. Lägg därför starka kort öppna: höga kort som ess och kungar, eller specialkort som 2:an, 3:an och 10:an. Kort med samma valör kan du spela samtidigt. Vad specialkorten gör får du veta längre ner under <a href=\"#special-cards\">specialkort</a>.",
   "playH": "Så spelar du",
   "rankH": "Kortens ordning",

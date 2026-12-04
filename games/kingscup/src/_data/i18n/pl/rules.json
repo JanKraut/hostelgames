@@ -13,12 +13,20 @@
   "setupP": "Potasujcie karty i rozłóżcie je zakryte w <strong>zamknięty krąg</strong> wokół kubka tak, aby każda karta stykała się z sąsiednimi. Zaczyna najmłodsza osoba, a potem gra toczy się zgodnie z ruchem wskazówek zegara.",
   "turnH": "Twój ruch",
   "turnLead": "W swojej kolejce wyciągasz jedną kartę z kręgu i robisz to, co oznacza.",
-  "playS1h": "Wyciągnij kartę",
-  "playS1p": "Weź dowolną kartę z kręgu – ostrożnie, żeby nie zrobić przerwy.",
-  "playS2h": "Pokaż ją",
-  "playS2p": "Odwróć ją odkrytą, żeby wszyscy ją widzieli.",
-  "playS3h": "Wykonaj zasadę",
-  "playS3p": "Każda figura ma własną zasadę (zobacz <a href=\"#cards\">Karty</a>). Potem kolej na następnego gracza.",
+  "playS": [
+    {
+      "h": "Wyciągnij kartę",
+      "p": "Weź dowolną kartę z kręgu – ostrożnie, żeby nie zrobić przerwy."
+    },
+    {
+      "h": "Pokaż ją",
+      "p": "Odwróć ją odkrytą, żeby wszyscy ją widzieli."
+    },
+    {
+      "h": "Wykonaj zasadę",
+      "p": "Każda figura ma własną zasadę (zobacz <a href=\"#cards\">Karty</a>). Potem kolej na następnego gracza."
+    }
+  ],
   "breakH": "Nie przerywaj kręgu",
   "breakP": "Jeśli przy wyciąganiu zrobisz lukę w kręgu, bierzesz karny łyk. W wielu grupach ten, kto przerwie krąg, musi od razu wypić King’s Cup – ustalcie to wcześniej.",
   "cardsH": "Karty od asa do króla",
@@ -71,27 +79,47 @@
   "safe4": "<strong>Nic obrzydliwego do kubka.</strong> Dolewajcie tylko pasujące do siebie napoje i nigdy nie mieszajcie czegoś, o czym inni nie wiedzą.",
   "safe5": "<strong>Postawcie na stole wodę</strong>, róbcie przerwy i nigdy nie prowadźcie po grze. Jeśli ktoś ma dość, kończy – bez dyskusji.",
   "varLead": "Przy każdym stole w King’s Cup gra się trochę inaczej. Ustalcie przed pierwszą kartą, z których zasad korzystacie:",
-  "var1": "<strong>5 i 6 dla wszystkich:</strong> 5 to <em>Mistrz kciuka</em> (w dowolnym momencie połóż kciuk na stole – kto zrobi to ostatni, bierze łyk), a 6 to <em>Nigdy przenigdy</em>.",
-  "var2": "<strong>4 = Na zdrowie:</strong> zamiast dotykać podłogi, wszyscy podnoszą szklanki i piją razem.",
-  "var3": "<strong>7 = Siedem-jedenaście-duble:</strong> liczycie w kółko; przy każdej liczbie z 7 lub 11 oraz przy dublach jak 22 zamiast mówić, klaszczecie. Kto się pomyli, pije.",
-  "var4": "<strong>8 = Wężowe spojrzenie:</strong> do następnej 8 jesteś wężem – każdy, kto spojrzy ci w oczy, bierze łyk.",
-  "var5": "<strong>Walet = Nigdy przenigdy:</strong> wszyscy podnoszą trzy palce; kto zrobił to, co powiesz, opuszcza jeden i bierze łyk.",
-  "var6": "<strong>Przerwiesz krąg, pijesz kubek:</strong> kto zrobi lukę, musi wypić King’s Cup natychmiast, nawet przed czwartym królem.",
-  "var7": "<strong>Bez alkoholu:</strong> zamiast łyków gracze zbierają punkty albo wykonują drobne zadania; czwarty król śpiewa piosenkę albo opowiada zabawną wpadkę.",
-  "faq1q": "Czy King’s Cup to to samo co Ring of Fire i Circle of Death?",
-  "faq1a": "Tak. To ta sama gra pod różnymi nazwami – zależnie od kraju i ekipy także po prostu „Kings”. Różnią się tylko zasady dla pojedynczych kart.",
-  "faq2q": "Ilu graczy potrzeba?",
-  "faq2a": "Co najmniej trzech, a najlepiej bawi się od pięciu osób. Przy ponad dwunastu długo czeka się na swoją kolej – wtedy lepiej ułożyć dwa kręgi.",
-  "faq3q": "Jak długo trwa jedna partia?",
-  "faq3a": "Zwykle od 30 do 60 minut, zależnie od liczby graczy i tego, jak szybko wypadną królowie.",
-  "faq4q": "Czy muszę wypić cały kubek na raz?",
-  "faq4a": "Nie. Pij w tylu łykach, ilu potrzebujesz – a jeśli nie chcesz dopić do końca, nie musisz. Zobacz <a href=\"#safe\">Graj odpowiedzialnie</a>.",
-  "faq5q": "Jak dokładnie działa Wodospad?",
-  "faq5a": "Osoba, która wyciągnęła asa, zaczyna pić, a potem po kolei dołączają pozostali w kręgu. Możesz przestać dopiero wtedy, gdy przestanie osoba przed tobą. Ostatni w kręgu pije więc najdłużej – bierzcie małe łyki.",
-  "faq6q": "Co się dzieje, gdy zasada z waleta kłóci się z inną zasadą?",
-  "faq6a": "Wygrywa nowsza zasada. Jeśli stół nie może się dogadać, decyduje głosowanie.",
-  "faq7q": "Czy w King’s Cup można grać bez alkoholu?",
-  "faq7a": "Jak najbardziej. Z napojami bezalkoholowymi, wodą czy piwem 0 % gra działa dokładnie tak samo – albo możecie zamienić łyki na drobne zadania (zobacz <a href=\"#variants\">Warianty</a>).",
-  "faq8q": "Czy kolor karty ma znaczenie?",
-  "faq8a": "Nie, liczy się tylko wartość. Niektóre grupy rozróżniają jednak karty czerwone i czarne, np. czerwona 2 = rozdaj łyk, czarna 2 = sam weź łyk."
+  "variants": [
+    "<strong>5 i 6 dla wszystkich:</strong> 5 to <em>Mistrz kciuka</em> (w dowolnym momencie połóż kciuk na stole – kto zrobi to ostatni, bierze łyk), a 6 to <em>Nigdy przenigdy</em>.",
+    "<strong>4 = Na zdrowie:</strong> zamiast dotykać podłogi, wszyscy podnoszą szklanki i piją razem.",
+    "<strong>7 = Siedem-jedenaście-duble:</strong> liczycie w kółko; przy każdej liczbie z 7 lub 11 oraz przy dublach jak 22 zamiast mówić, klaszczecie. Kto się pomyli, pije.",
+    "<strong>8 = Wężowe spojrzenie:</strong> do następnej 8 jesteś wężem – każdy, kto spojrzy ci w oczy, bierze łyk.",
+    "<strong>Walet = Nigdy przenigdy:</strong> wszyscy podnoszą trzy palce; kto zrobił to, co powiesz, opuszcza jeden i bierze łyk.",
+    "<strong>Przerwiesz krąg, pijesz kubek:</strong> kto zrobi lukę, musi wypić King’s Cup natychmiast, nawet przed czwartym królem.",
+    "<strong>Bez alkoholu:</strong> zamiast łyków gracze zbierają punkty albo wykonują drobne zadania; czwarty król śpiewa piosenkę albo opowiada zabawną wpadkę."
+  ],
+  "faq": [
+    {
+      "q": "Czy King’s Cup to to samo co Ring of Fire i Circle of Death?",
+      "a": "Tak. To ta sama gra pod różnymi nazwami – zależnie od kraju i ekipy także po prostu „Kings”. Różnią się tylko zasady dla pojedynczych kart."
+    },
+    {
+      "q": "Ilu graczy potrzeba?",
+      "a": "Co najmniej trzech, a najlepiej bawi się od pięciu osób. Przy ponad dwunastu długo czeka się na swoją kolej – wtedy lepiej ułożyć dwa kręgi."
+    },
+    {
+      "q": "Jak długo trwa jedna partia?",
+      "a": "Zwykle od 30 do 60 minut, zależnie od liczby graczy i tego, jak szybko wypadną królowie."
+    },
+    {
+      "q": "Czy muszę wypić cały kubek na raz?",
+      "a": "Nie. Pij w tylu łykach, ilu potrzebujesz – a jeśli nie chcesz dopić do końca, nie musisz. Zobacz <a href=\"#safe\">Graj odpowiedzialnie</a>."
+    },
+    {
+      "q": "Jak dokładnie działa Wodospad?",
+      "a": "Osoba, która wyciągnęła asa, zaczyna pić, a potem po kolei dołączają pozostali w kręgu. Możesz przestać dopiero wtedy, gdy przestanie osoba przed tobą. Ostatni w kręgu pije więc najdłużej – bierzcie małe łyki."
+    },
+    {
+      "q": "Co się dzieje, gdy zasada z waleta kłóci się z inną zasadą?",
+      "a": "Wygrywa nowsza zasada. Jeśli stół nie może się dogadać, decyduje głosowanie."
+    },
+    {
+      "q": "Czy w King’s Cup można grać bez alkoholu?",
+      "a": "Jak najbardziej. Z napojami bezalkoholowymi, wodą czy piwem 0 % gra działa dokładnie tak samo – albo możecie zamienić łyki na drobne zadania (zobacz <a href=\"#variants\">Warianty</a>)."
+    },
+    {
+      "q": "Czy kolor karty ma znaczenie?",
+      "a": "Nie, liczy się tylko wartość. Niektóre grupy rozróżniają jednak karty czerwone i czarne, np. czerwona 2 = rozdaj łyk, czarna 2 = sam weź łyk."
+    }
+  ]
 }

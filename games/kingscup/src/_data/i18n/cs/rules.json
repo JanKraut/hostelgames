@@ -13,12 +13,20 @@
   "setupP": "Zamíchejte karty a rozložte je lícem dolů do <strong>uzavřeného kruhu</strong> kolem kelímku tak, aby se každá karta dotýkala sousedních. Začíná nejmladší hráč, pak se pokračuje po směru hodinových ručiček.",
   "turnH": "Tvůj tah",
   "turnLead": "Ve svém tahu vytáhneš jednu kartu z kruhu a uděláš, co říká.",
-  "playS1h": "Vytáhni kartu",
-  "playS1p": "Vezmi libovolnou kartu z kruhu – opatrně, abys v něm neudělal mezeru.",
-  "playS2h": "Ukaž ji",
-  "playS2p": "Otoč ji lícem nahoru, aby ji viděli všichni.",
-  "playS3h": "Splň pravidlo",
-  "playS3p": "Každá hodnota má vlastní pravidlo (viz <a href=\"#cards\">Karty</a>). Pak je na tahu další hráč.",
+  "playS": [
+    {
+      "h": "Vytáhni kartu",
+      "p": "Vezmi libovolnou kartu z kruhu – opatrně, abys v něm neudělal mezeru."
+    },
+    {
+      "h": "Ukaž ji",
+      "p": "Otoč ji lícem nahoru, aby ji viděli všichni."
+    },
+    {
+      "h": "Splň pravidlo",
+      "p": "Každá hodnota má vlastní pravidlo (viz <a href=\"#cards\">Karty</a>). Pak je na tahu další hráč."
+    }
+  ],
   "breakH": "Neprotrhni kruh",
   "breakP": "Pokud při tahání vytvoříš v kruhu mezeru, dáš si za trest doušek. V mnoha partách musí ten, kdo kruh protrhne, rovnou vypít King’s Cup – domluvte se na tom předem.",
   "cardsH": "Karty od esa po krále",
@@ -71,27 +79,47 @@
   "safe4": "<strong>Nic nechutného do kelímku.</strong> Přilévejte jen nápoje, které k sobě sedí, a nikdy do nich nepřimíchávejte nic, o čem ostatní nevědí.",
   "safe5": "<strong>Mějte na stole vodu</strong>, dělejte pauzy a po hře nikdy neřiďte. Když má někdo dost, končí – bez řečí.",
   "varLead": "King’s Cup se u každého stolu hraje trochu jinak. Před první kartou se domluvte, která z těchto pravidel použijete:",
-  "var1": "<strong>Neutrální 5 a 6:</strong> z 5 se stane <em>Mistr palce</em> (kdykoli polož palec na stůl, kdo tě napodobí jako poslední, dá si doušek), ze 6 <em>Nikdy jsem</em>.",
-  "var2": "<strong>4 = Na zdraví:</strong> místo dotyku země všichni zvednou sklenici a napijí se společně.",
-  "var3": "<strong>7 = Sedm-jedenáct-stejné:</strong> počítejte dokola; u každého čísla se 7 nebo 11 a u dvojic jako 22 se místo toho tleskne. Kdo se splete, pije.",
-  "var4": "<strong>8 = Hadí oči:</strong> až do další 8 jsi had – každý, kdo se ti podívá do očí, si dá doušek.",
-  "var5": "<strong>Kluk = Nikdy jsem:</strong> všichni zvednou tři prsty; kdo už udělal to, co řekneš, jeden prst sklopí a dá si doušek.",
-  "var6": "<strong>Protrhneš kruh, piješ kelímek:</strong> kdo udělá mezeru, musí vypít King’s Cup okamžitě, i před čtvrtým králem.",
-  "var7": "<strong>Bez alkoholu:</strong> místo doušků hráči sbírají body nebo plní drobné úkoly; čtvrtý král zazpívá písničku nebo řekne trapnou historku.",
-  "faq1q": "Je King’s Cup totéž co Ring of Fire a Circle of Death?",
-  "faq1a": "Ano. Je to ta samá hra pod různými názvy – podle země a party také prostě „Kings“. Liší se jen pravidla pro jednotlivé karty.",
-  "faq2q": "Kolik hráčů je potřeba?",
-  "faq2a": "Alespoň tři, pořádně se rozjede od pěti. Nad dvanáct hráčů trvá dlouho, než na tebe zase přijde řada – pak radši udělejte dva kruhy.",
-  "faq3q": "Jak dlouho trvá jedna hra?",
-  "faq3a": "Obvykle 30 až 60 minut, podle počtu hráčů a toho, jak rychle přijdou králové.",
-  "faq4q": "Musím vypít celý kelímek na jeden zátah?",
-  "faq4a": "Ne. Pij na tolik doušků, kolik potřebuješ – a když ho nechceš dopít, nemusíš. Viz <a href=\"#safe\">Hraj zodpovědně</a>.",
-  "faq5q": "Jak přesně funguje Vodopád?",
-  "faq5a": "Kdo vytáhne eso, začne pít, a postupně dokola se přidají všichni ostatní. Přestat smíš teprve tehdy, když přestal člověk před tebou. Poslední v kruhu tedy pije nejdéle – proto dělejte malé doušky.",
-  "faq6q": "Co se stane, když pravidlo od kluka odporuje jinému pravidlu?",
-  "faq6a": "Platí novější pravidlo. Pokud se stůl neshodne, rozhodne hlasování.",
-  "faq7q": "Dá se King’s Cup hrát bez alkoholu?",
-  "faq7a": "Určitě. S limonádou, vodou nebo nealko pivem hra funguje úplně stejně – nebo můžete místo doušků dávat malé úkoly (viz <a href=\"#variants\">Varianty</a>).",
-  "faq8q": "Záleží na barvě karty?",
-  "faq8a": "Ne, rozhoduje jen hodnota. Některé party ale rozlišují červené a černé karty, např. červená 2 = rozdej doušek, černá 2 = napij se sám."
+  "variants": [
+    "<strong>Neutrální 5 a 6:</strong> z 5 se stane <em>Mistr palce</em> (kdykoli polož palec na stůl, kdo tě napodobí jako poslední, dá si doušek), ze 6 <em>Nikdy jsem</em>.",
+    "<strong>4 = Na zdraví:</strong> místo dotyku země všichni zvednou sklenici a napijí se společně.",
+    "<strong>7 = Sedm-jedenáct-stejné:</strong> počítejte dokola; u každého čísla se 7 nebo 11 a u dvojic jako 22 se místo toho tleskne. Kdo se splete, pije.",
+    "<strong>8 = Hadí oči:</strong> až do další 8 jsi had – každý, kdo se ti podívá do očí, si dá doušek.",
+    "<strong>Kluk = Nikdy jsem:</strong> všichni zvednou tři prsty; kdo už udělal to, co řekneš, jeden prst sklopí a dá si doušek.",
+    "<strong>Protrhneš kruh, piješ kelímek:</strong> kdo udělá mezeru, musí vypít King’s Cup okamžitě, i před čtvrtým králem.",
+    "<strong>Bez alkoholu:</strong> místo doušků hráči sbírají body nebo plní drobné úkoly; čtvrtý král zazpívá písničku nebo řekne trapnou historku."
+  ],
+  "faq": [
+    {
+      "q": "Je King’s Cup totéž co Ring of Fire a Circle of Death?",
+      "a": "Ano. Je to ta samá hra pod různými názvy – podle země a party také prostě „Kings“. Liší se jen pravidla pro jednotlivé karty."
+    },
+    {
+      "q": "Kolik hráčů je potřeba?",
+      "a": "Alespoň tři, pořádně se rozjede od pěti. Nad dvanáct hráčů trvá dlouho, než na tebe zase přijde řada – pak radši udělejte dva kruhy."
+    },
+    {
+      "q": "Jak dlouho trvá jedna hra?",
+      "a": "Obvykle 30 až 60 minut, podle počtu hráčů a toho, jak rychle přijdou králové."
+    },
+    {
+      "q": "Musím vypít celý kelímek na jeden zátah?",
+      "a": "Ne. Pij na tolik doušků, kolik potřebuješ – a když ho nechceš dopít, nemusíš. Viz <a href=\"#safe\">Hraj zodpovědně</a>."
+    },
+    {
+      "q": "Jak přesně funguje Vodopád?",
+      "a": "Kdo vytáhne eso, začne pít, a postupně dokola se přidají všichni ostatní. Přestat smíš teprve tehdy, když přestal člověk před tebou. Poslední v kruhu tedy pije nejdéle – proto dělejte malé doušky."
+    },
+    {
+      "q": "Co se stane, když pravidlo od kluka odporuje jinému pravidlu?",
+      "a": "Platí novější pravidlo. Pokud se stůl neshodne, rozhodne hlasování."
+    },
+    {
+      "q": "Dá se King’s Cup hrát bez alkoholu?",
+      "a": "Určitě. S limonádou, vodou nebo nealko pivem hra funguje úplně stejně – nebo můžete místo doušků dávat malé úkoly (viz <a href=\"#variants\">Varianty</a>)."
+    },
+    {
+      "q": "Záleží na barvě karty?",
+      "a": "Ne, rozhoduje jen hodnota. Některé party ale rozlišují červené a černé karty, např. červená 2 = rozdej doušek, černá 2 = napij se sám."
+    }
+  ]
 }

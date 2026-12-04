@@ -39,7 +39,7 @@
   <section id="how-to-play">
     <h2>{{ r.turnH }}</h2>
     <p class="lead">{{ r.turnLead | safe }}</p>
-    {{ steps(r, "playS") }}
+    {{ steps(r.playS) }}
 
     <h3 class="sub">{{ r.breakH }}</h3>
     <p>{{ r.breakP | safe }}</p>

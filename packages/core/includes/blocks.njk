@@ -1,8 +1,8 @@
 {#- Building blocks of the game pages (styles in assets/css/09-blocks.css). Import what a page needs:
       {%- from "blocks.njk" import secnav, steps, variants, faq, strats, mistakes, nextSteps, sheetCta -%}
     (standardNextSteps is used by the layout.)
-    The lists end with the last text that exists: one more FAQ, variant or step is only a
-    new text in the game's i18n (faq9q + faq9a, var12, playS5h + playS5p …), no change to the page. -#}
+    Lists are arrays in the game's i18n (faq: [{ q, a }], variants: […], playS: [{ h, p }] …):
+    one more FAQ, variant or step is only a new entry in the array, no change to the page. -#}
 
 {#- Section navigation below the header. items: [["setup", r.nSetup], ["faq", r.nFaq], …] (r = t.rules)
     Targets starting with "/" or "#" are used as href directly (e.g. a link to another page);
@@ -18,18 +18,18 @@
 </nav>
 {%- endmacro %}
 
-{#- Numbered steps: texts[prefix + n + "h"] (heading) and texts[prefix + n + "p"] (text), n = 1, 2, …
-    prefix = the section it stands in + "S": setupS, playS (how-to-play), swapS, caboS …
-    (npm run check rejects other prefixes). -#}
-{% macro steps(texts, prefix) -%}
+{#- Numbered steps: items = [{ h, p }, …] (h heading, p text). The list is named after the section it
+    stands in + "S": r.setupS, r.playS (how-to-play), r.swapS, r.caboS …
+    (npm run check rejects other names). -#}
+{% macro steps(items) -%}
 <ol class="steps">
-  {%- for n in range(1, 40) %}{% if texts[prefix ~ n ~ "h"] %}
-  <li><h3>{{ texts[prefix ~ n ~ "h"] }}</h3><p>{{ texts[prefix ~ n ~ "p"] | safe }}</p></li>
-  {%- endif %}{% endfor %}
+  {%- for item in items %}
+  <li><h3>{{ item.h }}</h3><p>{{ item.p | safe }}</p></li>
+  {%- endfor %}
 </ol>
 {%- endmacro %}
 
-{#- Section "Variants": texts.varH, texts.varLead (optional), texts.var1, var2, … -#}
+{#- Section "Variants": texts.varH, texts.varLead (optional), texts.variants (array of HTML strings) -#}
 {% macro variants(texts, id="variants") -%}
 <section id="{{ id }}">
   <h2>{{ texts.varH }}</h2>
@@ -37,24 +37,24 @@
   <p class="lead">{{ texts.varLead | safe }}</p>
   {%- endif %}
   <ul class="variants">
-    {%- for n in range(1, 40) %}{% if texts["var" ~ n] %}
-    <li>{{ texts["var" ~ n] | safe }}</li>
-    {%- endif %}{% endfor %}
+    {%- for item in texts.variants %}
+    <li>{{ item | safe }}</li>
+    {%- endfor %}
   </ul>
 </section>
 {%- endmacro %}
 
-{#- Section "FAQ": texts.faqH, texts.faq1q + faq1a, faq2q + faq2a, … (answers open on tap, no JavaScript) -#}
+{#- Section "FAQ": texts.faqH and texts.faq = [{ q, a }, …] (answers open on tap, no JavaScript) -#}
 {% macro faq(texts, id="faq") -%}
 <section id="{{ id }}">
   <h2>{{ texts.faqH }}</h2>
   <div class="faq">
-    {%- for n in range(1, 40) %}{% if texts["faq" ~ n ~ "q"] %}
+    {%- for item in texts.faq %}
     <details>
-      <summary>{{ texts["faq" ~ n ~ "q"] }}</summary>
-      <p>{{ texts["faq" ~ n ~ "a"] | safe }}</p>
+      <summary>{{ item.q }}</summary>
+      <p>{{ item.a | safe }}</p>
     </details>
-    {%- endif %}{% endfor %}
+    {%- endfor %}
   </div>
 </section>
 {%- endmacro %}

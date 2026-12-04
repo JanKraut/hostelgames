@@ -34,7 +34,7 @@
   <section id="how-to-play">
     <h2>{{ r.turnH }}</h2>
     <p class="lead">{{ r.turnLead | safe }}</p>
-    {{ steps(r, "playS") }}
+    {{ steps(r.playS) }}
 
     {#- Beispielzug: Fünfen sammeln. Gold = beiseitegelegt. -#}
     <h3 class="sub">{{ r.exH }}</h3>

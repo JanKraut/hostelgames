@@ -4,25 +4,45 @@
   "bnFree": "También puedes hacerlo voluntariamente, aunque tuvieras una carta que vale.",
   "varH": "Número de jugadores y variantes",
   "varLead": "Shithead es muy flexible y se adapta a cualquier tamaño de grupo:",
-  "var1": "<strong>4 jugadores:</strong> es el número ideal para la mejor dinámica, estrategia y la dosis justa de suerte.",
-  "var2": "<strong>6 jugadores:</strong> aquí se juega solo con dos cartas boca abajo/boca arriba en lugar de tres, para que alcance la baraja.",
-  "var3": "<strong>7 jugadores o más:</strong> ¡toca una segunda baraja! Las reglas son las mismas, y la regla de «four of a kind» también vale con las dos barajas.",
-  "faq1q": "¿Puedo jugar varias cartas a la vez?",
-  "faq1a": "¡Sí! Si tienes dos, tres o incluso cuatro cartas del mismo valor (p. ej. tres reinas), puedes jugarlas todas en un solo turno. Es ideal para completar un Four of a Kind Burn.",
-  "faq2q": "¿Qué pasa cuando tomo el montón?",
-  "faq2a": "Todas las cartas pasan a tu mano y tu turno termina. Le toca al siguiente jugador, que puede jugar cualquier carta.",
-  "faq3q": "¿Puedo tomar el montón aunque pudiera jugar?",
-  "faq3a": "¡Sí, por defecto! Puede ser una jugada táctica inteligente: por ejemplo, si el montón es pequeño y tiene muchas cartas útiles (como ases o cartas especiales), puede valer la pena tomarlo para estar mejor preparado para el final.",
-  "faq4q": "¿Puedo cambiar mis cartas boca arriba?",
-  "faq4a": "¡Sí! Antes de que empiece la partida, puedes cambiar como quieras tus tres cartas boca arriba con las de tu mano. Tus cartas más fuertes deberían estar boca arriba en la mesa.",
-  "faq5q": "¿Puedo mirar mis cartas boca abajo?",
-  "faq5a": "¡No! Las cartas boca abajo siguen siendo desconocidas hasta que las juegas. Tienes que enseñarlas, aunque tengas que tomar el montón. Así la partida es emocionante e imprevisible hasta el final.",
-  "faq6q": "Cuando un jugador se queda sin cartas, ¿se sigue jugando?",
-  "faq6a": "¡Sí! No se trata de ganar, sino de no perder. Don’t be the shithead!",
-  "faq7q": "¿Cuánto dura una partida?",
-  "faq7a": "La mayoría de las partidas duran entre 10 y 15 minutos. Los jugadores nuevos suelen entender el juego después de una sola ronda.",
-  "faq8q": "¿Con qué otros nombres se conoce el juego?",
-  "faq8a": "Shithead tiene muchos nombres. Los más comunes son <strong>Palace</strong>, <strong>Karma</strong> y <strong>Shed</strong>, aunque también se oye <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> o <strong>Zweeds pesten</strong>. La idea básica es la misma en todas partes; solo cambian las reglas de la casa – mira las <a href=\"#variants\">Variantes</a>.",
+  "variants": [
+    "<strong>4 jugadores:</strong> es el número ideal para la mejor dinámica, estrategia y la dosis justa de suerte.",
+    "<strong>6 jugadores:</strong> aquí se juega solo con dos cartas boca abajo/boca arriba en lugar de tres, para que alcance la baraja.",
+    "<strong>7 jugadores o más:</strong> ¡toca una segunda baraja! Las reglas son las mismas, y la regla de «four of a kind» también vale con las dos barajas."
+  ],
+  "faq": [
+    {
+      "q": "¿Puedo jugar varias cartas a la vez?",
+      "a": "¡Sí! Si tienes dos, tres o incluso cuatro cartas del mismo valor (p. ej. tres reinas), puedes jugarlas todas en un solo turno. Es ideal para completar un Four of a Kind Burn."
+    },
+    {
+      "q": "¿Qué pasa cuando tomo el montón?",
+      "a": "Todas las cartas pasan a tu mano y tu turno termina. Le toca al siguiente jugador, que puede jugar cualquier carta."
+    },
+    {
+      "q": "¿Puedo tomar el montón aunque pudiera jugar?",
+      "a": "¡Sí, por defecto! Puede ser una jugada táctica inteligente: por ejemplo, si el montón es pequeño y tiene muchas cartas útiles (como ases o cartas especiales), puede valer la pena tomarlo para estar mejor preparado para el final."
+    },
+    {
+      "q": "¿Puedo cambiar mis cartas boca arriba?",
+      "a": "¡Sí! Antes de que empiece la partida, puedes cambiar como quieras tus tres cartas boca arriba con las de tu mano. Tus cartas más fuertes deberían estar boca arriba en la mesa."
+    },
+    {
+      "q": "¿Puedo mirar mis cartas boca abajo?",
+      "a": "¡No! Las cartas boca abajo siguen siendo desconocidas hasta que las juegas. Tienes que enseñarlas, aunque tengas que tomar el montón. Así la partida es emocionante e imprevisible hasta el final."
+    },
+    {
+      "q": "Cuando un jugador se queda sin cartas, ¿se sigue jugando?",
+      "a": "¡Sí! No se trata de ganar, sino de no perder. Don’t be the shithead!"
+    },
+    {
+      "q": "¿Cuánto dura una partida?",
+      "a": "La mayoría de las partidas duran entre 10 y 15 minutos. Los jugadores nuevos suelen entender el juego después de una sola ronda."
+    },
+    {
+      "q": "¿Con qué otros nombres se conoce el juego?",
+      "a": "Shithead tiene muchos nombres. Los más comunes son <strong>Palace</strong>, <strong>Karma</strong> y <strong>Shed</strong>, aunque también se oye <strong>China Hand</strong>, <strong>Ten-Two Slide</strong> o <strong>Zweeds pesten</strong>. La idea básica es la misma en todas partes; solo cambian las reglas de la casa – mira las <a href=\"#variants\">Variantes</a>."
+    }
+  ],
   "nSwap": "Cambiar",
   "nPlay": "Jugar",
   "nSpecial": "Cartas especiales",
@@ -40,12 +60,20 @@
   "swAlt": "El 4 boca arriba de la mesa se cambia por el as de la mano.",
   "swHand": "<b>mano</b>solo las ves tú",
   "swUp": "<b>boca arriba</b>sobre la mesa",
-  "swapS1h": "Mira tus cartas",
-  "swapS1p": "Mira tus 3 cartas de la mano y tus 3 cartas boca arriba. Las de boca abajo se quedan boca abajo.",
-  "swapS2h": "Cambia",
-  "swapS2p": "Cambia tantas cartas como quieras entre tu mano y tus cartas boca arriba.",
-  "swapS3h": "Prepárate",
-  "swapS3p": "Al final tienes 3 cartas boca arriba delante de ti y 3 en la mano. Cuando todos estén listos, empieza la partida.",
+  "swapS": [
+    {
+      "h": "Mira tus cartas",
+      "p": "Mira tus 3 cartas de la mano y tus 3 cartas boca arriba. Las de boca abajo se quedan boca abajo."
+    },
+    {
+      "h": "Cambia",
+      "p": "Cambia tantas cartas como quieras entre tu mano y tus cartas boca arriba."
+    },
+    {
+      "h": "Prepárate",
+      "p": "Al final tienes 3 cartas boca arriba delante de ti y 3 en la mano. Cuando todos estén listos, empieza la partida."
+    }
+  ],
   "swWhy": "Tus cartas boca arriba solo las juegas al final, sin la mano como respaldo. Así que pon boca arriba cartas fuertes: cartas altas como ases y reyes, o cartas especiales como el 2, el 3 y el 10. Puedes jugar a la vez cartas del mismo valor. Lo que hacen las cartas especiales lo verás más abajo en <a href=\"#special-cards\">cartas especiales</a>.",
   "playH": "Cómo se juega",
   "rankH": "Orden de las cartas",

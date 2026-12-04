@@ -13,12 +13,20 @@
   "setupP": "Barajad las cartas y colocadlas boca abajo formando un <strong>círculo cerrado</strong> alrededor del vaso, de modo que cada carta toque a sus vecinas. Empieza el jugador más joven y luego se sigue en el sentido de las agujas del reloj.",
   "turnH": "Tu turno",
   "turnLead": "En tu turno robas una carta del círculo y haces lo que indica.",
-  "playS1h": "Roba una carta",
-  "playS1p": "Coge cualquier carta del círculo – con cuidado, sin abrir ningún hueco.",
-  "playS2h": "Enséñala",
-  "playS2p": "Dale la vuelta boca arriba para que todos puedan verla.",
-  "playS3h": "Cumple la regla",
-  "playS3p": "Cada valor tiene su propia regla (mira <a href=\"#cards\">Las cartas</a>). Después le toca al siguiente jugador.",
+  "playS": [
+    {
+      "h": "Roba una carta",
+      "p": "Coge cualquier carta del círculo – con cuidado, sin abrir ningún hueco."
+    },
+    {
+      "h": "Enséñala",
+      "p": "Dale la vuelta boca arriba para que todos puedan verla."
+    },
+    {
+      "h": "Cumple la regla",
+      "p": "Cada valor tiene su propia regla (mira <a href=\"#cards\">Las cartas</a>). Después le toca al siguiente jugador."
+    }
+  ],
   "breakH": "No rompas el círculo",
   "breakP": "Si abres un hueco en el círculo al robar, bebes un trago como penalización. En muchos grupos, quien rompe el círculo tiene que beberse el King’s Cup enseguida: acordadlo antes.",
   "cardsH": "Las cartas del as al rey",
@@ -71,27 +79,47 @@
   "safe4": "<strong>Nada asqueroso en el vaso.</strong> Echad solo bebidas que peguen entre sí y nunca mezcléis nada sin que los demás lo sepan.",
   "safe5": "<strong>Ten agua en la mesa</strong>, haz pausas y nunca conduzcas después de jugar. Si alguien ya tuvo suficiente, deja de jugar – sin discusión.",
   "varLead": "King’s Cup se juega distinto en cada mesa. Acordad antes de la primera carta cuáles de estas reglas usáis:",
-  "var1": "<strong>5 y 6 para todos:</strong> el 5 pasa a ser <em>Maestro del pulgar</em> (pon el pulgar en la mesa en cualquier momento; el último en imitarte bebe un trago) y el 6 pasa a ser <em>Yo nunca</em>.",
-  "var2": "<strong>4 = Brindis:</strong> En vez de tocar el suelo, todos levantan su vaso y beben juntos.",
-  "var3": "<strong>7 = Siete, once y dobles:</strong> Contad en círculo; en cada número que lleve 7 u 11, y en los dobles como el 22, se da una palmada en vez de decirlo. Quien se equivoque bebe.",
-  "var4": "<strong>8 = Ojos de serpiente:</strong> Eres la serpiente hasta el siguiente 8: quien te mire a los ojos bebe un trago.",
-  "var5": "<strong>J = Yo nunca:</strong> Todos levantan tres dedos; quien haya hecho lo que digas baja uno y bebe un trago.",
-  "var6": "<strong>Círculo roto, vaso entero:</strong> Quien abra un hueco tiene que beberse el King’s Cup enseguida, incluso antes del cuarto rey.",
-  "var7": "<strong>Sin alcohol:</strong> En vez de tragos, se suman puntos o se hacen pequeños retos; quien saque el cuarto rey canta una canción o cuenta una historia vergonzosa.",
-  "faq1q": "¿King’s Cup es lo mismo que Ring of Fire y Circle of Death?",
-  "faq1a": "Sí. Es el mismo juego con distintos nombres – según el país y el grupo, también simplemente «Kings». Solo cambian las reglas de algunas cartas.",
-  "faq2q": "¿Cuántos jugadores hacen falta?",
-  "faq2a": "Al menos tres, y a partir de cinco se pone realmente divertido. Con más de doce se tarda mucho en volver a jugar: entonces mejor haced dos círculos.",
-  "faq3q": "¿Cuánto dura una partida?",
-  "faq3a": "Normalmente de 30 a 60 minutos, según cuántos jugadores seáis y lo rápido que salgan los reyes.",
-  "faq4q": "¿Tengo que beberme todo el vaso de golpe?",
-  "faq4a": "No. Bebe en los tragos que necesites – y si no quieres terminarlo, no tienes por qué hacerlo. Mira <a href=\"#safe\">Juega con responsabilidad</a>.",
-  "faq5q": "¿Cómo funciona exactamente la Cascada?",
-  "faq5a": "Quien roba el as empieza a beber y luego se van sumando todos alrededor del círculo. Solo puedes parar cuando haya parado la persona anterior. Así que el último del círculo bebe más tiempo: mejor dar tragos pequeños.",
-  "faq6q": "¿Qué pasa si la regla de la jota contradice otra regla?",
-  "faq6a": "Gana la regla más nueva. Si la mesa no se pone de acuerdo, se vota.",
-  "faq7q": "¿Se puede jugar a King’s Cup sin alcohol?",
-  "faq7a": "Por supuesto. Con refrescos, agua o cerveza sin alcohol el juego funciona igual – o usáis pequeños retos en vez de tragos (mira <a href=\"#variants\">Variantes</a>).",
-  "faq8q": "¿Importa el palo de la carta?",
-  "faq8a": "No, solo cuenta el valor. Algunos grupos diferencian entre cartas rojas y negras, p. ej. 2 rojo = repartir un trago, 2 negro = beber un trago."
+  "variants": [
+    "<strong>5 y 6 para todos:</strong> el 5 pasa a ser <em>Maestro del pulgar</em> (pon el pulgar en la mesa en cualquier momento; el último en imitarte bebe un trago) y el 6 pasa a ser <em>Yo nunca</em>.",
+    "<strong>4 = Brindis:</strong> En vez de tocar el suelo, todos levantan su vaso y beben juntos.",
+    "<strong>7 = Siete, once y dobles:</strong> Contad en círculo; en cada número que lleve 7 u 11, y en los dobles como el 22, se da una palmada en vez de decirlo. Quien se equivoque bebe.",
+    "<strong>8 = Ojos de serpiente:</strong> Eres la serpiente hasta el siguiente 8: quien te mire a los ojos bebe un trago.",
+    "<strong>J = Yo nunca:</strong> Todos levantan tres dedos; quien haya hecho lo que digas baja uno y bebe un trago.",
+    "<strong>Círculo roto, vaso entero:</strong> Quien abra un hueco tiene que beberse el King’s Cup enseguida, incluso antes del cuarto rey.",
+    "<strong>Sin alcohol:</strong> En vez de tragos, se suman puntos o se hacen pequeños retos; quien saque el cuarto rey canta una canción o cuenta una historia vergonzosa."
+  ],
+  "faq": [
+    {
+      "q": "¿King’s Cup es lo mismo que Ring of Fire y Circle of Death?",
+      "a": "Sí. Es el mismo juego con distintos nombres – según el país y el grupo, también simplemente «Kings». Solo cambian las reglas de algunas cartas."
+    },
+    {
+      "q": "¿Cuántos jugadores hacen falta?",
+      "a": "Al menos tres, y a partir de cinco se pone realmente divertido. Con más de doce se tarda mucho en volver a jugar: entonces mejor haced dos círculos."
+    },
+    {
+      "q": "¿Cuánto dura una partida?",
+      "a": "Normalmente de 30 a 60 minutos, según cuántos jugadores seáis y lo rápido que salgan los reyes."
+    },
+    {
+      "q": "¿Tengo que beberme todo el vaso de golpe?",
+      "a": "No. Bebe en los tragos que necesites – y si no quieres terminarlo, no tienes por qué hacerlo. Mira <a href=\"#safe\">Juega con responsabilidad</a>."
+    },
+    {
+      "q": "¿Cómo funciona exactamente la Cascada?",
+      "a": "Quien roba el as empieza a beber y luego se van sumando todos alrededor del círculo. Solo puedes parar cuando haya parado la persona anterior. Así que el último del círculo bebe más tiempo: mejor dar tragos pequeños."
+    },
+    {
+      "q": "¿Qué pasa si la regla de la jota contradice otra regla?",
+      "a": "Gana la regla más nueva. Si la mesa no se pone de acuerdo, se vota."
+    },
+    {
+      "q": "¿Se puede jugar a King’s Cup sin alcohol?",
+      "a": "Por supuesto. Con refrescos, agua o cerveza sin alcohol el juego funciona igual – o usáis pequeños retos en vez de tragos (mira <a href=\"#variants\">Variantes</a>)."
+    },
+    {
+      "q": "¿Importa el palo de la carta?",
+      "a": "No, solo cuenta el valor. Algunos grupos diferencian entre cartas rojas y negras, p. ej. 2 rojo = repartir un trago, 2 negro = beber un trago."
+    }
+  ]
 }

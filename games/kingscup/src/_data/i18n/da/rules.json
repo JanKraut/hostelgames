@@ -13,12 +13,20 @@
   "setupP": "Bland kortene og bred dem ud med bagsiden opad i en <strong>lukket ring</strong> omkring bægeret, så hvert kort rører sine naboer. Den yngste spiller starter, og derefter går det med uret.",
   "turnH": "Din tur",
   "turnLead": "På din tur trækker du ét kort fra ringen og gør det, reglen siger.",
-  "playS1h": "Træk et kort",
-  "playS1p": "Tag et valgfrit kort fra ringen – forsigtigt, uden at åbne et hul.",
-  "playS2h": "Vis det",
-  "playS2p": "Vend kortet med billedsiden opad, så alle kan se det.",
-  "playS3h": "Følg reglen",
-  "playS3p": "Hver værdi har sin egen regel (se <a href=\"#cards\">Kortene</a>). Derefter er det næste spillers tur.",
+  "playS": [
+    {
+      "h": "Træk et kort",
+      "p": "Tag et valgfrit kort fra ringen – forsigtigt, uden at åbne et hul."
+    },
+    {
+      "h": "Vis det",
+      "p": "Vend kortet med billedsiden opad, så alle kan se det."
+    },
+    {
+      "h": "Følg reglen",
+      "p": "Hver værdi har sin egen regel (se <a href=\"#cards\">Kortene</a>). Derefter er det næste spillers tur."
+    }
+  ],
   "breakH": "Bryd ikke ringen",
   "breakP": "Åbner du et hul i ringen, mens du trækker, tager du en slurk som straf. I mange grupper skal den, der bryder ringen, drikke King’s Cup med det samme – aftal det på forhånd.",
   "cardsH": "Kortene fra es til konge",
@@ -71,27 +79,47 @@
   "safe4": "<strong>Intet ulækkert i bægeret.</strong> Hæld kun drikkevarer i, der passer sammen, og bland aldrig noget i, som de andre ikke kender til.",
   "safe5": "<strong>Sæt vand på bordet</strong>, hold pauser, og kør aldrig bil efter spillet. Har nogen fået nok, er de ude – uden diskussion.",
   "varLead": "King’s Cup spilles forskelligt ved hvert bord. Aftal før første kort, hvilke af disse regler I bruger:",
-  "var1": "<strong>Kønsneutrale 5 og 6:</strong> 5 bliver til <em>Tommelmester</em> (læg når som helst din tommelfinger på bordet, den sidste, der gør det samme, tager en slurk), 6 bliver til <em>Jeg har aldrig</em>.",
-  "var2": "<strong>4 = Skål:</strong> I stedet for at røre gulvet løfter alle glasset og drikker sammen.",
-  "var3": "<strong>7 = Syv-elleve-dobbelt:</strong> Tæl rundt i cirklen; ved hvert tal med 7 eller 11 i, og ved dobbelttal som 22, klapper I i stedet. Den, der tager fejl, tager en slurk.",
-  "var4": "<strong>8 = Slangeblik:</strong> Du bliver slangen indtil næste 8’er: alle, der kigger dig i øjnene, tager en slurk.",
-  "var5": "<strong>Knægt = Jeg har aldrig:</strong> Alle holder tre fingre oppe; den, der har prøvet det, du nævner, tager én finger ned og tager en slurk.",
-  "var6": "<strong>Bryd ringen, drik bægeret:</strong> Den, der åbner et hul, skal drikke King’s Cup med det samme, også før den fjerde konge.",
-  "var7": "<strong>Uden alkohol:</strong> I stedet for slurke samler spillerne point eller laver små udfordringer; den fjerde konge skal synge en sang eller fortælle en pinlig historie.",
-  "faq1q": "Er King’s Cup det samme som Ring of Fire og Circle of Death?",
-  "faq1a": "Ja. Det er det samme spil med forskellige navne – afhængigt af land og gruppe også blot “Kings”. Kun reglerne for de enkelte kort varierer.",
-  "faq2q": "Hvor mange spillere skal man være?",
-  "faq2a": "Mindst tre, men det bliver først rigtig sjovt fra fem og opefter. Med flere end tolv tager det lang tid, før det bliver din tur igen – så lav hellere to ringe.",
-  "faq3q": "Hvor lang tid varer et spil?",
-  "faq3a": "Som regel 30 til 60 minutter, alt efter antallet af spillere og hvor hurtigt kongerne dukker op.",
-  "faq4q": "Skal jeg drikke hele bægeret i ét hug?",
-  "faq4a": "Nej. Tag så mange slurke, du har brug for – og har du ikke lyst til at drikke det hele, behøver du ikke. Se <a href=\"#safe\">Spil ansvarligt</a>.",
-  "faq5q": "Hvordan fungerer Vandfald helt præcist?",
-  "faq5a": "Den, der trækker esset, begynder at drikke, og så følger alle andre efter rundt i cirklen. Du må først stoppe, når personen før dig er stoppet. Den sidste i cirklen drikker altså længst – så tag små slurke.",
-  "faq6q": "Hvad sker der, hvis reglen fra knægten modsiger en anden regel?",
-  "faq6a": "Den nyeste regel vinder. Kan bordet ikke blive enige, afgør en afstemning det.",
-  "faq7q": "Kan man spille King’s Cup uden alkohol?",
-  "faq7a": "Helt sikkert. Med sodavand, vand eller alkoholfri øl fungerer spillet nøjagtig lige så godt – eller I kan bruge små udfordringer i stedet for slurke (se <a href=\"#variants\">Varianter</a>).",
-  "faq8q": "Spiller kortets kulør nogen rolle?",
-  "faq8a": "Nej, kun værdien tæller. Nogle grupper gør forskel på røde og sorte kort, fx rød 2 = giv en slurk, sort 2 = tag selv en slurk."
+  "variants": [
+    "<strong>Kønsneutrale 5 og 6:</strong> 5 bliver til <em>Tommelmester</em> (læg når som helst din tommelfinger på bordet, den sidste, der gør det samme, tager en slurk), 6 bliver til <em>Jeg har aldrig</em>.",
+    "<strong>4 = Skål:</strong> I stedet for at røre gulvet løfter alle glasset og drikker sammen.",
+    "<strong>7 = Syv-elleve-dobbelt:</strong> Tæl rundt i cirklen; ved hvert tal med 7 eller 11 i, og ved dobbelttal som 22, klapper I i stedet. Den, der tager fejl, tager en slurk.",
+    "<strong>8 = Slangeblik:</strong> Du bliver slangen indtil næste 8’er: alle, der kigger dig i øjnene, tager en slurk.",
+    "<strong>Knægt = Jeg har aldrig:</strong> Alle holder tre fingre oppe; den, der har prøvet det, du nævner, tager én finger ned og tager en slurk.",
+    "<strong>Bryd ringen, drik bægeret:</strong> Den, der åbner et hul, skal drikke King’s Cup med det samme, også før den fjerde konge.",
+    "<strong>Uden alkohol:</strong> I stedet for slurke samler spillerne point eller laver små udfordringer; den fjerde konge skal synge en sang eller fortælle en pinlig historie."
+  ],
+  "faq": [
+    {
+      "q": "Er King’s Cup det samme som Ring of Fire og Circle of Death?",
+      "a": "Ja. Det er det samme spil med forskellige navne – afhængigt af land og gruppe også blot “Kings”. Kun reglerne for de enkelte kort varierer."
+    },
+    {
+      "q": "Hvor mange spillere skal man være?",
+      "a": "Mindst tre, men det bliver først rigtig sjovt fra fem og opefter. Med flere end tolv tager det lang tid, før det bliver din tur igen – så lav hellere to ringe."
+    },
+    {
+      "q": "Hvor lang tid varer et spil?",
+      "a": "Som regel 30 til 60 minutter, alt efter antallet af spillere og hvor hurtigt kongerne dukker op."
+    },
+    {
+      "q": "Skal jeg drikke hele bægeret i ét hug?",
+      "a": "Nej. Tag så mange slurke, du har brug for – og har du ikke lyst til at drikke det hele, behøver du ikke. Se <a href=\"#safe\">Spil ansvarligt</a>."
+    },
+    {
+      "q": "Hvordan fungerer Vandfald helt præcist?",
+      "a": "Den, der trækker esset, begynder at drikke, og så følger alle andre efter rundt i cirklen. Du må først stoppe, når personen før dig er stoppet. Den sidste i cirklen drikker altså længst – så tag små slurke."
+    },
+    {
+      "q": "Hvad sker der, hvis reglen fra knægten modsiger en anden regel?",
+      "a": "Den nyeste regel vinder. Kan bordet ikke blive enige, afgør en afstemning det."
+    },
+    {
+      "q": "Kan man spille King’s Cup uden alkohol?",
+      "a": "Helt sikkert. Med sodavand, vand eller alkoholfri øl fungerer spillet nøjagtig lige så godt – eller I kan bruge små udfordringer i stedet for slurke (se <a href=\"#variants\">Varianter</a>)."
+    },
+    {
+      "q": "Spiller kortets kulør nogen rolle?",
+      "a": "Nej, kun værdien tæller. Nogle grupper gør forskel på røde og sorte kort, fx rød 2 = giv en slurk, sort 2 = tag selv en slurk."
+    }
+  ]
 }

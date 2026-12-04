@@ -9,12 +9,20 @@
   "homeNav": "Home screen",
   "faqNav": "FAQ",
   "howH": "How it works",
-  "how1h": "Open the game once while online",
-  "how1p": "While you have internet, open the game you want to take along – at a café or before you set off, for example. One page of the game is enough.",
-  "how2h": "Done – everything is saved",
-  "how2p": "In the background, your browser stores the whole game on your device: every page and every language. Nothing to download or install.",
-  "how3h": "Keep playing offline",
-  "how3p": "Without a connection, just open the page again – from your browser history, a bookmark or your home screen. It then loads from your device’s storage.",
+  "how": [
+    {
+      "h": "Open the game once while online",
+      "p": "While you have internet, open the game you want to take along – at a café or before you set off, for example. One page of the game is enough."
+    },
+    {
+      "h": "Done – everything is saved",
+      "p": "In the background, your browser stores the whole game on your device: every page and every language. Nothing to download or install."
+    },
+    {
+      "h": "Keep playing offline",
+      "p": "Without a connection, just open the page again – from your browser history, a bookmark or your home screen. It then loads from your device’s storage."
+    }
+  ],
   "canH": "What works offline",
   "can": [
     "<strong>Rules</strong> with variations and frequently asked questions",
@@ -47,18 +55,32 @@
     "If you don’t open a game for a very long time, your browser may remove it from storage. From the home screen it stays saved more reliably."
   ],
   "faqH": "Frequently asked questions",
-  "faq1q": "Do I need to install an app?",
-  "faq1a": "No. Hostelgames runs in your browser. The icon on your home screen is just a shortcut, not an app from the store.",
-  "faq2q": "Does it use mobile data?",
-  "faq2a": "Only once, when you first open a game – a few megabytes per game. After that the page loads from your device’s storage.",
-  "faq3q": "Does the score sheet work without internet?",
-  "faq3a": "Yes. Scores are only stored on your device, never on a server – with or without a connection.",
-  "faq4q": "Will I get new rules and fixes?",
-  "faq4a": "Yes, automatically. When you are online, the page loads the latest version and replaces the saved one.",
-  "faq5q": "How do I delete the saved data?",
-  "faq5a": "In your browser settings, find the site under website data and delete its data. Remove the home screen icon like any app.",
-  "faq6q": "Which browsers support this?",
-  "faq6a": "All current browsers, for example Safari, Chrome, Firefox, Edge and Samsung Internet. In private mode some browsers don’t keep anything.",
+  "faq": [
+    {
+      "q": "Do I need to install an app?",
+      "a": "No. Hostelgames runs in your browser. The icon on your home screen is just a shortcut, not an app from the store."
+    },
+    {
+      "q": "Does it use mobile data?",
+      "a": "Only once, when you first open a game – a few megabytes per game. After that the page loads from your device’s storage."
+    },
+    {
+      "q": "Does the score sheet work without internet?",
+      "a": "Yes. Scores are only stored on your device, never on a server – with or without a connection."
+    },
+    {
+      "q": "Will I get new rules and fixes?",
+      "a": "Yes, automatically. When you are online, the page loads the latest version and replaces the saved one."
+    },
+    {
+      "q": "How do I delete the saved data?",
+      "a": "In your browser settings, find the site under website data and delete its data. Remove the home screen icon like any app."
+    },
+    {
+      "q": "Which browsers support this?",
+      "a": "All current browsers, for example Safari, Chrome, Firefox, Edge and Samsung Internet. In private mode some browsers don’t keep anything."
+    }
+  ],
   "nextH": "Save a game now",
   "nextP": "Pick a game and open it once – then you have it with you even where there’s no signal.",
   "nextBtn": "Browse the games"

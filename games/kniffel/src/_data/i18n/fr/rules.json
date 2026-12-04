@@ -14,12 +14,20 @@
   "setupCtaBtn": "Ouvrir la feuille de score",
   "turnH": "Ton tour",
   "turnLead": "À ton tour, tu lances jusqu’à trois fois. Ensuite, tu dois inscrire un score dans une case.",
-  "playS1h": "Lancer les cinq dés",
-  "playS1p": "Pour ton premier lancer, tu utilises toujours les cinq dés.",
-  "playS2h": "Garder des dés, relancer",
-  "playS2p": "Mets de côté les dés que tu veux garder et relance le reste. Tu peux le faire deux fois. Les dés mis de côté peuvent retourner dans le gobelet au lancer suivant.",
-  "playS3h": "Inscrire un score",
-  "playS3p": "Après le troisième lancer au plus tard, choisis <strong>une case libre</strong> et inscris les points. Tu peux aussi t’arrêter plus tôt.",
+  "playS": [
+    {
+      "h": "Lancer les cinq dés",
+      "p": "Pour ton premier lancer, tu utilises toujours les cinq dés."
+    },
+    {
+      "h": "Garder des dés, relancer",
+      "p": "Mets de côté les dés que tu veux garder et relance le reste. Tu peux le faire deux fois. Les dés mis de côté peuvent retourner dans le gobelet au lancer suivant."
+    },
+    {
+      "h": "Inscrire un score",
+      "p": "Après le troisième lancer au plus tard, choisis <strong>une case libre</strong> et inscris les points. Tu peux aussi t’arrêter plus tôt."
+    }
+  ],
   "exH": "Exemple",
   "exAlt": "Trois lancers : d’abord trois 5 sont gardés, puis le 3 et le 6 sont relancés, à la fin il y a quatre 5 et un 2.",
   "exR1": "1er lancer",
@@ -68,27 +76,47 @@
   "endH": "Qui gagne ?",
   "endP": "Après 13 tours, tout le monde a rempli toutes ses cases. Le joueur avec le plus grand total gagne. Égalité ? Partagez la victoire – ou départagez-vous vite fait : un lancer chacun, la plus haute somme l’emporte.",
   "varLead": "Le Kniffel se joue légèrement différemment à chaque table. Mettez-vous d’accord avant le premier lancer sur les règles utilisées :",
-  "var1": "<strong>Kniffel supplémentaires :</strong> si tu réussis un autre Kniffel alors que la case Kniffel est déjà remplie avec 50, tu gagnes 50 points de bonus à chaque fois.",
-  "var2": "<strong>Règle du joker :</strong> un Kniffel supplémentaire peut servir de joker pour le Full, la Petite ou la Grande suite et y rapporter tous les points – mais seulement si la case correspondante de la partie supérieure est déjà remplie.",
-  "var3": "<strong>De haut en bas :</strong> remplis les cases strictement dans l’ordre, des As jusqu’à Chance. Beaucoup plus de chance, beaucoup moins de stratégie.",
-  "var4": "<strong>À l’aveugle :</strong> avant ton premier lancer, annonce la case que tu vises. Raté ? Tu inscris 0 dedans.",
-  "var5": "<strong>Triple Kniffel :</strong> chaque joueur a trois colonnes ; la deuxième compte double, la troisième triple. 39 tours – pour les longues soirées.",
-  "var6": "<strong>Lancers économisés :</strong> les lancers non utilisés peuvent être gardés pour un tour suivant (3 au maximum au total).",
-  "var7": "<strong>Règles du Yatzy :</strong> la version scandinave ajoute Une paire et Deux paires, la Petite suite est uniquement 1‑2‑3‑4‑5 (15 points), la Grande uniquement 2‑3‑4‑5‑6 (20), et le bonus du haut vaut 50.",
-  "faq1q": "Suis-je obligé de lancer trois fois ?",
-  "faq1a": "Non. Tu peux t’arrêter après le premier ou le deuxième lancer et noter ton score tout de suite.",
-  "faq2q": "Puis-je reprendre des dés déjà mis de côté ?",
-  "faq2a": "Oui. Avant chaque lancer, tu décides à nouveau quels dés tu gardes et lesquels retournent dans le gobelet.",
-  "faq3q": "Une Grande suite compte-t-elle aussi comme Petite suite ?",
-  "faq3a": "Oui. 1‑2‑3‑4‑5 contient quatre valeurs qui se suivent, tu peux donc l’inscrire en Petite suite pour 30 points – pratique si la Grande suite est déjà remplie.",
-  "faq4q": "Un Kniffel compte-t-il aussi comme Full ?",
-  "faq4a": "Avec les règles de base, non : un Full demande deux valeurs différentes. Avec la règle du joker (voir <a href=\"#variants\">Variantes</a>), un Kniffel supplémentaire peut compter comme Full.",
-  "faq5q": "Puis-je écrire un score dans une case qui ne correspond pas ?",
-  "faq5a": "Seulement en mettant 0. On appelle ça barrer une case, et tu ne peux plus l’utiliser pour cette partie.",
-  "faq6q": "Quel est le score maximum possible ?",
-  "faq6a": "Sans Kniffel supplémentaires, c’est 375 points : 105 dans la partie supérieure (cinq de chaque valeur), 35 de bonus et 235 dans la partie inférieure.",
-  "faq7q": "Le Kniffel est-il identique au Yahtzee ?",
-  "faq7a": "Presque. Yahtzee est le nom américain, Yatzy le nom scandinave (et on connaît aussi le Yams en français) ; les cases sont quasiment les mêmes, mais les bonus et les suites diffèrent un peu (voir <a href=\"#variants\">Variantes</a>). Kniffel et Yahtzee sont aussi des marques commerciales de jeux de dés ; cette page explique comment jouer avec cinq dés ordinaires.",
-  "faq8q": "Comment devenir meilleur au Kniffel ?",
-  "faq8a": "Vise tôt le bonus de 63 : trois 5 ou trois 6 en haut valent cher. Garde Chance le plus longtemps possible en cas d’urgence, et barre les As plutôt qu’une case qui rapporte gros. Plus de conseils dans le <a href=\"strategy/\">guide stratégique</a>."
+  "variants": [
+    "<strong>Kniffel supplémentaires :</strong> si tu réussis un autre Kniffel alors que la case Kniffel est déjà remplie avec 50, tu gagnes 50 points de bonus à chaque fois.",
+    "<strong>Règle du joker :</strong> un Kniffel supplémentaire peut servir de joker pour le Full, la Petite ou la Grande suite et y rapporter tous les points – mais seulement si la case correspondante de la partie supérieure est déjà remplie.",
+    "<strong>De haut en bas :</strong> remplis les cases strictement dans l’ordre, des As jusqu’à Chance. Beaucoup plus de chance, beaucoup moins de stratégie.",
+    "<strong>À l’aveugle :</strong> avant ton premier lancer, annonce la case que tu vises. Raté ? Tu inscris 0 dedans.",
+    "<strong>Triple Kniffel :</strong> chaque joueur a trois colonnes ; la deuxième compte double, la troisième triple. 39 tours – pour les longues soirées.",
+    "<strong>Lancers économisés :</strong> les lancers non utilisés peuvent être gardés pour un tour suivant (3 au maximum au total).",
+    "<strong>Règles du Yatzy :</strong> la version scandinave ajoute Une paire et Deux paires, la Petite suite est uniquement 1‑2‑3‑4‑5 (15 points), la Grande uniquement 2‑3‑4‑5‑6 (20), et le bonus du haut vaut 50."
+  ],
+  "faq": [
+    {
+      "q": "Suis-je obligé de lancer trois fois ?",
+      "a": "Non. Tu peux t’arrêter après le premier ou le deuxième lancer et noter ton score tout de suite."
+    },
+    {
+      "q": "Puis-je reprendre des dés déjà mis de côté ?",
+      "a": "Oui. Avant chaque lancer, tu décides à nouveau quels dés tu gardes et lesquels retournent dans le gobelet."
+    },
+    {
+      "q": "Une Grande suite compte-t-elle aussi comme Petite suite ?",
+      "a": "Oui. 1‑2‑3‑4‑5 contient quatre valeurs qui se suivent, tu peux donc l’inscrire en Petite suite pour 30 points – pratique si la Grande suite est déjà remplie."
+    },
+    {
+      "q": "Un Kniffel compte-t-il aussi comme Full ?",
+      "a": "Avec les règles de base, non : un Full demande deux valeurs différentes. Avec la règle du joker (voir <a href=\"#variants\">Variantes</a>), un Kniffel supplémentaire peut compter comme Full."
+    },
+    {
+      "q": "Puis-je écrire un score dans une case qui ne correspond pas ?",
+      "a": "Seulement en mettant 0. On appelle ça barrer une case, et tu ne peux plus l’utiliser pour cette partie."
+    },
+    {
+      "q": "Quel est le score maximum possible ?",
+      "a": "Sans Kniffel supplémentaires, c’est 375 points : 105 dans la partie supérieure (cinq de chaque valeur), 35 de bonus et 235 dans la partie inférieure."
+    },
+    {
+      "q": "Le Kniffel est-il identique au Yahtzee ?",
+      "a": "Presque. Yahtzee est le nom américain, Yatzy le nom scandinave (et on connaît aussi le Yams en français) ; les cases sont quasiment les mêmes, mais les bonus et les suites diffèrent un peu (voir <a href=\"#variants\">Variantes</a>). Kniffel et Yahtzee sont aussi des marques commerciales de jeux de dés ; cette page explique comment jouer avec cinq dés ordinaires."
+    },
+    {
+      "q": "Comment devenir meilleur au Kniffel ?",
+      "a": "Vise tôt le bonus de 63 : trois 5 ou trois 6 en haut valent cher. Garde Chance le plus longtemps possible en cas d’urgence, et barre les As plutôt qu’une case qui rapporte gros. Plus de conseils dans le <a href=\"strategy/\">guide stratégique</a>."
+    }
+  ]
 }

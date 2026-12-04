@@ -13,12 +13,20 @@
   "setupP": "Mélangez les cartes et disposez-les face cachée en un <strong>cercle fermé</strong> autour du gobelet, de sorte que chaque carte touche ses voisines. Le plus jeune commence, puis on joue dans le sens des aiguilles d’une montre.",
   "turnH": "Ton tour",
   "turnLead": "À ton tour, tu tires une carte du cercle et tu fais ce qu’elle indique.",
-  "playS1h": "Tirer une carte",
-  "playS1p": "Prends n’importe quelle carte du cercle – prudemment, sans créer de trou.",
-  "playS2h": "La montrer",
-  "playS2p": "Retourne-la face visible pour que tout le monde la voie.",
-  "playS3h": "Suivre la règle",
-  "playS3p": "Chaque valeur a sa propre règle (voir <a href=\"#cards\">Les cartes</a>). Puis c’est au joueur suivant.",
+  "playS": [
+    {
+      "h": "Tirer une carte",
+      "p": "Prends n’importe quelle carte du cercle – prudemment, sans créer de trou."
+    },
+    {
+      "h": "La montrer",
+      "p": "Retourne-la face visible pour que tout le monde la voie."
+    },
+    {
+      "h": "Suivre la règle",
+      "p": "Chaque valeur a sa propre règle (voir <a href=\"#cards\">Les cartes</a>). Puis c’est au joueur suivant."
+    }
+  ],
   "breakH": "Ne casse pas le cercle",
   "breakP": "Si tu crées un trou dans le cercle en piochant, tu bois une gorgée de pénalité. Dans beaucoup de groupes, celui qui casse le cercle doit boire le King’s Cup tout de suite – mettez-vous d’accord avant.",
   "cardsH": "Les cartes de l’as au roi",
@@ -71,27 +79,47 @@
   "safe4": "<strong>Rien de dégoûtant dans le gobelet.</strong> Ne versez que des boissons qui vont ensemble, et ne mélangez jamais quelque chose à l’insu des autres.",
   "safe5": "<strong>Gardez de l’eau sur la table</strong>, faites des pauses et ne conduisez jamais après avoir joué. Si quelqu’un en a assez, il arrête – sans discussion.",
   "varLead": "Le King’s Cup se joue différemment à chaque table. Mettez-vous d’accord avant la première carte sur les règles choisies :",
-  "var1": "<strong>5 et 6 non genrés :</strong> le 5 devient <em>Maître du pouce</em> (pose ton pouce sur la table à tout moment, le dernier à t’imiter boit une gorgée), le 6 devient <em>Je n’ai jamais</em>.",
-  "var2": "<strong>4 = Santé :</strong> au lieu de toucher le sol, tout le monde lève son verre et boit ensemble.",
-  "var3": "<strong>7 = Sept-onze-doubles :</strong> comptez autour du cercle ; pour chaque nombre contenant un 7 ou un 11, et pour les doubles comme 22, on frappe dans ses mains à la place. Celui qui se trompe boit une gorgée.",
-  "var4": "<strong>8 = Regard de serpent :</strong> tu es le serpent jusqu’au prochain 8 : quiconque te regarde dans les yeux boit une gorgée.",
-  "var5": "<strong>Valet = Je n’ai jamais :</strong> tout le monde lève trois doigts ; quiconque a déjà fait ce que tu dis baisse un doigt et boit une gorgée.",
-  "var6": "<strong>Cercle cassé, gobelet bu :</strong> celui qui crée un trou doit boire le King’s Cup immédiatement, même avant le quatrième roi.",
-  "var7": "<strong>Sans alcool :</strong> à la place des gorgées, on compte des points ou on fait de petits gages ; le quatrième roi doit chanter une chanson ou raconter une anecdote gênante.",
-  "faq1q": "Le King’s Cup est-il le même jeu que Ring of Fire et Circle of Death ?",
-  "faq1a": "Oui. C’est le même jeu sous différents noms – selon les pays et les groupes, on l’appelle aussi simplement « Kings ». Seules les règles de certaines cartes changent.",
-  "faq2q": "Combien de joueurs faut-il ?",
-  "faq2a": "Au moins trois, et ça devient vraiment amusant à partir de cinq. Au-delà de douze, l’attente entre deux tours devient longue – faites alors deux cercles.",
-  "faq3q": "Combien de temps dure une partie ?",
-  "faq3a": "En général de 30 à 60 minutes, selon le nombre de joueurs et la vitesse à laquelle sortent les rois.",
-  "faq4q": "Suis-je obligé de boire tout le gobelet d’un seul coup ?",
-  "faq4a": "Non. Prends autant de gorgées que nécessaire – et si tu ne veux pas le finir, tu n’es pas obligé. Voir <a href=\"#safe\">Jouer de manière responsable</a>.",
-  "faq5q": "Comment fonctionne exactement la Cascade ?",
-  "faq5a": "Celui qui tire l’as commence à boire, puis tous les autres suivent en faisant le tour du cercle. Tu ne peux t’arrêter que lorsque la personne avant toi s’est arrêtée. Le dernier du cercle boit donc le plus longtemps – prenez de petites gorgées.",
-  "faq6q": "Que se passe-t-il si la règle du valet contredit une autre règle ?",
-  "faq6a": "La règle la plus récente l’emporte. Si la table n’est pas d’accord, on tranche par un vote.",
-  "faq7q": "Peut-on jouer au King’s Cup sans alcool ?",
-  "faq7a": "Tout à fait. Avec des sodas, de l’eau ou de la bière sans alcool, le jeu marche exactement pareil – ou vous utilisez de petits gages à la place des gorgées (voir <a href=\"#variants\">Variantes</a>).",
-  "faq8q": "La couleur de la carte a-t-elle une importance ?",
-  "faq8a": "Non, seule la valeur compte. Certains groupes différencient les cartes rouges et noires, par exemple 2 rouge = donner une gorgée, 2 noir = boire soi-même une gorgée."
+  "variants": [
+    "<strong>5 et 6 non genrés :</strong> le 5 devient <em>Maître du pouce</em> (pose ton pouce sur la table à tout moment, le dernier à t’imiter boit une gorgée), le 6 devient <em>Je n’ai jamais</em>.",
+    "<strong>4 = Santé :</strong> au lieu de toucher le sol, tout le monde lève son verre et boit ensemble.",
+    "<strong>7 = Sept-onze-doubles :</strong> comptez autour du cercle ; pour chaque nombre contenant un 7 ou un 11, et pour les doubles comme 22, on frappe dans ses mains à la place. Celui qui se trompe boit une gorgée.",
+    "<strong>8 = Regard de serpent :</strong> tu es le serpent jusqu’au prochain 8 : quiconque te regarde dans les yeux boit une gorgée.",
+    "<strong>Valet = Je n’ai jamais :</strong> tout le monde lève trois doigts ; quiconque a déjà fait ce que tu dis baisse un doigt et boit une gorgée.",
+    "<strong>Cercle cassé, gobelet bu :</strong> celui qui crée un trou doit boire le King’s Cup immédiatement, même avant le quatrième roi.",
+    "<strong>Sans alcool :</strong> à la place des gorgées, on compte des points ou on fait de petits gages ; le quatrième roi doit chanter une chanson ou raconter une anecdote gênante."
+  ],
+  "faq": [
+    {
+      "q": "Le King’s Cup est-il le même jeu que Ring of Fire et Circle of Death ?",
+      "a": "Oui. C’est le même jeu sous différents noms – selon les pays et les groupes, on l’appelle aussi simplement « Kings ». Seules les règles de certaines cartes changent."
+    },
+    {
+      "q": "Combien de joueurs faut-il ?",
+      "a": "Au moins trois, et ça devient vraiment amusant à partir de cinq. Au-delà de douze, l’attente entre deux tours devient longue – faites alors deux cercles."
+    },
+    {
+      "q": "Combien de temps dure une partie ?",
+      "a": "En général de 30 à 60 minutes, selon le nombre de joueurs et la vitesse à laquelle sortent les rois."
+    },
+    {
+      "q": "Suis-je obligé de boire tout le gobelet d’un seul coup ?",
+      "a": "Non. Prends autant de gorgées que nécessaire – et si tu ne veux pas le finir, tu n’es pas obligé. Voir <a href=\"#safe\">Jouer de manière responsable</a>."
+    },
+    {
+      "q": "Comment fonctionne exactement la Cascade ?",
+      "a": "Celui qui tire l’as commence à boire, puis tous les autres suivent en faisant le tour du cercle. Tu ne peux t’arrêter que lorsque la personne avant toi s’est arrêtée. Le dernier du cercle boit donc le plus longtemps – prenez de petites gorgées."
+    },
+    {
+      "q": "Que se passe-t-il si la règle du valet contredit une autre règle ?",
+      "a": "La règle la plus récente l’emporte. Si la table n’est pas d’accord, on tranche par un vote."
+    },
+    {
+      "q": "Peut-on jouer au King’s Cup sans alcool ?",
+      "a": "Tout à fait. Avec des sodas, de l’eau ou de la bière sans alcool, le jeu marche exactement pareil – ou vous utilisez de petits gages à la place des gorgées (voir <a href=\"#variants\">Variantes</a>)."
+    },
+    {
+      "q": "La couleur de la carte a-t-elle une importance ?",
+      "a": "Non, seule la valeur compte. Certains groupes différencient les cartes rouges et noires, par exemple 2 rouge = donner une gorgée, 2 noir = boire soi-même une gorgée."
+    }
+  ]
 }

@@ -15,12 +15,20 @@
   "setupCtaBtn": "Online-Block öffnen",
   "turnH": "Dein Zug",
   "turnLead": "In deinem Zug würfelst du bis zu dreimal. Danach musst du in ein Feld etwas eintragen.",
-  "playS1h": "Alle fünf Würfel werfen",
-  "playS1p": "Beim ersten Wurf würfelst du immer mit allen fünf Würfeln.",
-  "playS2h": "Würfel liegen lassen, nochmal werfen",
-  "playS2p": "Leg die Würfel beiseite, die du behalten willst, und wirf den Rest noch einmal. Das darfst du zweimal. Beiseitegelegte Würfel dürfen beim nächsten Wurf wieder in den Becher.",
-  "playS3h": "Punkte eintragen",
-  "playS3p": "Spätestens nach dem dritten Wurf wählst du <strong>ein freies Feld</strong> und trägst die Punkte ein. Du darfst auch früher aufhören.",
+  "playS": [
+    {
+      "h": "Alle fünf Würfel werfen",
+      "p": "Beim ersten Wurf würfelst du immer mit allen fünf Würfeln."
+    },
+    {
+      "h": "Würfel liegen lassen, nochmal werfen",
+      "p": "Leg die Würfel beiseite, die du behalten willst, und wirf den Rest noch einmal. Das darfst du zweimal. Beiseitegelegte Würfel dürfen beim nächsten Wurf wieder in den Becher."
+    },
+    {
+      "h": "Punkte eintragen",
+      "p": "Spätestens nach dem dritten Wurf wählst du <strong>ein freies Feld</strong> und trägst die Punkte ein. Du darfst auch früher aufhören."
+    }
+  ],
   "exH": "Beispiel",
   "exAlt": "Drei Würfe: Zuerst bleiben drei Fünfen liegen, dann werden die 3 und die 6 neu geworfen, am Ende liegen vier Fünfen und eine 2.",
   "exR1": "1. Wurf",
@@ -69,27 +77,47 @@
   "endH": "Wer gewinnt?",
   "endP": "Nach 13 Runden hat jeder alle Felder gefüllt. Wer die höchste Endsumme hat, gewinnt. Gleichstand? Dann teilt ihr euch den Sieg – oder würfelt ein Stechen: jeder einmal, die höchste Summe gewinnt.",
   "varLead": "Kniffel wird an jedem Tisch ein bisschen anders gespielt. Legt vor dem ersten Wurf fest, welche dieser Regeln gelten:",
-  "var1": "<strong>Weitere Kniffel:</strong> Wirfst du noch einen Kniffel, wenn das Kniffel-Feld schon mit 50 belegt ist, bekommst du jedes Mal 50 Bonuspunkte.",
-  "var2": "<strong>Joker-Regel:</strong> Ein weiterer Kniffel darf als Joker für Full House, Kleine oder Große Straße eingesetzt werden und zählt dort die vollen Punkte – aber nur, wenn das passende Feld im oberen Block schon belegt ist.",
-  "var3": "<strong>Von oben nach unten:</strong> Die Felder werden streng der Reihe nach gefüllt, von den Einsern bis zur Chance. Viel mehr Glück, viel weniger Planung.",
-  "var4": "<strong>Blind:</strong> Vor dem ersten Wurf sagst du an, auf welches Feld du spielst. Klappt es nicht, steht dort eine 0.",
-  "var5": "<strong>Dreifach-Kniffel:</strong> Jeder hat drei Spalten; die zweite zählt doppelt, die dritte dreifach. 39 Runden – für lange Abende.",
-  "var6": "<strong>Würfe sparen:</strong> Nicht genutzte Würfe dürfen für einen späteren Zug aufgehoben werden (höchstens 3 insgesamt).",
-  "var7": "<strong>Yatzy-Regeln:</strong> Die skandinavische Fassung kennt zusätzlich Ein Paar und Zwei Paare, die Kleine Straße ist nur 1‑2‑3‑4‑5 (15 Punkte), die Große nur 2‑3‑4‑5‑6 (20), und der Bonus oben beträgt 50.",
-  "faq1q": "Muss ich dreimal würfeln?",
-  "faq1a": "Nein. Du darfst nach dem ersten oder zweiten Wurf aufhören und sofort eintragen.",
-  "faq2q": "Darf ich beiseitegelegte Würfel wieder aufnehmen?",
-  "faq2a": "Ja. Vor jedem Wurf entscheidest du neu, welche Würfel liegen bleiben und welche zurück in den Becher kommen.",
-  "faq3q": "Zählt eine Große Straße auch als Kleine Straße?",
-  "faq3a": "Ja. In 1‑2‑3‑4‑5 stecken vier Zahlen in Folge, also darfst du sie als Kleine Straße für 30 eintragen – praktisch, wenn die Große Straße schon belegt ist.",
-  "faq4q": "Ist ein Kniffel auch ein Full House?",
-  "faq4a": "Nach den Grundregeln nicht: Ein Full House braucht zwei verschiedene Zahlen. Mit der Joker-Regel (siehe <a href=\"#variants\">Varianten</a>) kann ein weiterer Kniffel als Full House zählen.",
-  "faq5q": "Darf ich in ein Feld eintragen, das nicht passt?",
-  "faq5a": "Nur als 0. Das heißt Streichen, und das Feld ist für diese Partie verbraucht.",
-  "faq6q": "Wie viele Punkte sind höchstens möglich?",
-  "faq6a": "Ohne weitere Kniffel sind es 375 Punkte: 105 im oberen Block (von jeder Zahl fünf), 35 Bonus und 235 im unteren Block.",
-  "faq7q": "Ist Kniffel dasselbe wie Yahtzee?",
-  "faq7a": "Fast. Yahtzee ist der amerikanische Name, Yatzy der skandinavische; die Felder sind im Kern gleich, aber Bonus und Straßen unterscheiden sich etwas (siehe <a href=\"#variants\">Varianten</a>). Kniffel und Yahtzee sind außerdem Marken kommerzieller Würfelspiele; diese Seite erklärt das Spiel mit fünf normalen Würfeln.",
-  "faq8q": "Wie werde ich besser im Kniffel?",
-  "faq8a": "Spiel früh auf den Bonus von 63: drei Fünfen oder Sechsen oben sind viel wert. Heb dir die Chance so lange wie möglich als Notlösung auf, und streich lieber die Einser als ein teures Feld. Mehr dazu in der <a href=\"strategy/\">Strategie</a>."
+  "variants": [
+    "<strong>Weitere Kniffel:</strong> Wirfst du noch einen Kniffel, wenn das Kniffel-Feld schon mit 50 belegt ist, bekommst du jedes Mal 50 Bonuspunkte.",
+    "<strong>Joker-Regel:</strong> Ein weiterer Kniffel darf als Joker für Full House, Kleine oder Große Straße eingesetzt werden und zählt dort die vollen Punkte – aber nur, wenn das passende Feld im oberen Block schon belegt ist.",
+    "<strong>Von oben nach unten:</strong> Die Felder werden streng der Reihe nach gefüllt, von den Einsern bis zur Chance. Viel mehr Glück, viel weniger Planung.",
+    "<strong>Blind:</strong> Vor dem ersten Wurf sagst du an, auf welches Feld du spielst. Klappt es nicht, steht dort eine 0.",
+    "<strong>Dreifach-Kniffel:</strong> Jeder hat drei Spalten; die zweite zählt doppelt, die dritte dreifach. 39 Runden – für lange Abende.",
+    "<strong>Würfe sparen:</strong> Nicht genutzte Würfe dürfen für einen späteren Zug aufgehoben werden (höchstens 3 insgesamt).",
+    "<strong>Yatzy-Regeln:</strong> Die skandinavische Fassung kennt zusätzlich Ein Paar und Zwei Paare, die Kleine Straße ist nur 1‑2‑3‑4‑5 (15 Punkte), die Große nur 2‑3‑4‑5‑6 (20), und der Bonus oben beträgt 50."
+  ],
+  "faq": [
+    {
+      "q": "Muss ich dreimal würfeln?",
+      "a": "Nein. Du darfst nach dem ersten oder zweiten Wurf aufhören und sofort eintragen."
+    },
+    {
+      "q": "Darf ich beiseitegelegte Würfel wieder aufnehmen?",
+      "a": "Ja. Vor jedem Wurf entscheidest du neu, welche Würfel liegen bleiben und welche zurück in den Becher kommen."
+    },
+    {
+      "q": "Zählt eine Große Straße auch als Kleine Straße?",
+      "a": "Ja. In 1‑2‑3‑4‑5 stecken vier Zahlen in Folge, also darfst du sie als Kleine Straße für 30 eintragen – praktisch, wenn die Große Straße schon belegt ist."
+    },
+    {
+      "q": "Ist ein Kniffel auch ein Full House?",
+      "a": "Nach den Grundregeln nicht: Ein Full House braucht zwei verschiedene Zahlen. Mit der Joker-Regel (siehe <a href=\"#variants\">Varianten</a>) kann ein weiterer Kniffel als Full House zählen."
+    },
+    {
+      "q": "Darf ich in ein Feld eintragen, das nicht passt?",
+      "a": "Nur als 0. Das heißt Streichen, und das Feld ist für diese Partie verbraucht."
+    },
+    {
+      "q": "Wie viele Punkte sind höchstens möglich?",
+      "a": "Ohne weitere Kniffel sind es 375 Punkte: 105 im oberen Block (von jeder Zahl fünf), 35 Bonus und 235 im unteren Block."
+    },
+    {
+      "q": "Ist Kniffel dasselbe wie Yahtzee?",
+      "a": "Fast. Yahtzee ist der amerikanische Name, Yatzy der skandinavische; die Felder sind im Kern gleich, aber Bonus und Straßen unterscheiden sich etwas (siehe <a href=\"#variants\">Varianten</a>). Kniffel und Yahtzee sind außerdem Marken kommerzieller Würfelspiele; diese Seite erklärt das Spiel mit fünf normalen Würfeln."
+    },
+    {
+      "q": "Wie werde ich besser im Kniffel?",
+      "a": "Spiel früh auf den Bonus von 63: drei Fünfen oder Sechsen oben sind viel wert. Heb dir die Chance so lange wie möglich als Notlösung auf, und streich lieber die Einser als ein teures Feld. Mehr dazu in der <a href=\"strategy/\">Strategie</a>."
+    }
+  ]
 }

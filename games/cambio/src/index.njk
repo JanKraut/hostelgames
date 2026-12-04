@@ -35,7 +35,7 @@
       <p class="g4-note g4-near">{{ r.setupNear | safe }}</p>
     </div>
 
-    {{ steps(r, "setupS") }}
+    {{ steps(r.setupS) }}
   </section>
 
   <section id="values">
@@ -114,7 +114,7 @@
   <section id="cambio">
     <h2>{{ r.cambioH }}</h2>
     <p class="lead">{{ r.cambioLead | safe }}</p>
-    {{ steps(r, "cambioS") }}
+    {{ steps(r.cambioS) }}
     <h3 class="sub">{{ r.cambioTieH }}</h3>
     <p>{{ r.cambioTieP | safe }}</p>
     <h3 class="sub">{{ r.cambioEmptyH }}</h3>

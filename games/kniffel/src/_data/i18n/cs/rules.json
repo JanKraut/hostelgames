@@ -14,12 +14,20 @@
   "setupCtaBtn": "Otevřít online blok",
   "turnH": "Tvůj tah",
   "turnLead": "Ve svém tahu házíš až třikrát. Potom musíš zapsat výsledek do jednoho pole.",
-  "playS1h": "Hoď všemi pěti kostkami",
-  "playS1p": "První hod vždycky házíš všemi pěti kostkami.",
-  "playS2h": "Odlož kostky a hoď znovu",
-  "playS2p": "Kostky, které si chceš nechat, dej stranou a zbytkem hoď znovu. To můžeš udělat dvakrát. Už odložené kostky smíš při dalším hodu zase vrátit do kelímku.",
-  "playS3h": "Zapiš body",
-  "playS3p": "Nejpozději po třetím hodu vyber <strong>jedno volné pole</strong> a zapiš do něj body. Můžeš ale skončit i dřív.",
+  "playS": [
+    {
+      "h": "Hoď všemi pěti kostkami",
+      "p": "První hod vždycky házíš všemi pěti kostkami."
+    },
+    {
+      "h": "Odlož kostky a hoď znovu",
+      "p": "Kostky, které si chceš nechat, dej stranou a zbytkem hoď znovu. To můžeš udělat dvakrát. Už odložené kostky smíš při dalším hodu zase vrátit do kelímku."
+    },
+    {
+      "h": "Zapiš body",
+      "p": "Nejpozději po třetím hodu vyber <strong>jedno volné pole</strong> a zapiš do něj body. Můžeš ale skončit i dřív."
+    }
+  ],
   "exH": "Příklad",
   "exAlt": "Tři hody: nejdřív zůstávají tři pětky, pak se znovu hází 3 a 6, na konci padnou čtyři pětky a 2.",
   "exR1": "1. hod",
@@ -68,27 +76,47 @@
   "endH": "Kdo vyhrává?",
   "endP": "Po 13 kolech má každý vyplněná všechna pole. Vyhrává hráč s nejvyšším celkovým součtem. Remíza? Podělte se o výhru – nebo si dejte rychlý rozhoz: každý hodí jednou, nejvyšší součet vyhrává.",
   "varLead": "Kniffel se u každého stolu hraje trochu jinak. Před prvním hodem se domluvte, která z těchto pravidel platí:",
-  "var1": "<strong>Další Kniffely:</strong> Když hodíš další Kniffel poté, co už máš v poli Kniffel zapsáno 50, dostaneš pokaždé 50 bonusových bodů.",
-  "var2": "<strong>Pravidlo žolíka:</strong> Další Kniffel můžeš použít jako žolíka pro Full house, Malou nebo Velkou postupku a získat tam plný počet bodů – ale jen když už máš vyplněné odpovídající pole v horní části.",
-  "var3": "<strong>Shora dolů:</strong> Pole se vyplňují přísně po pořadí od Jedniček po Šanci. Mnohem víc štěstí, mnohem míň plánování.",
-  "var4": "<strong>Naslepo:</strong> Před prvním hodem nahlásíš, na které pole hraješ. Nevyjde to? Zapíšeš tam 0.",
-  "var5": "<strong>Trojitý Kniffel:</strong> Každý má tři sloupce; druhý se počítá dvakrát, třetí třikrát. 39 kol – na dlouhé večery.",
-  "var6": "<strong>Šetření hodů:</strong> Nevyužité hody si můžeš ušetřit na pozdější tah (dohromady maximálně 3).",
-  "var7": "<strong>Pravidla Yatzy:</strong> Skandinávská verze má navíc Jeden pár a Dva páry, Malá postupka je jen 1‑2‑3‑4‑5 (15 bodů), Velká jen 2‑3‑4‑5‑6 (20) a horní bonus je 50.",
-  "faq1q": "Musím házet třikrát?",
-  "faq1a": "Ne. Můžeš skončit už po prvním nebo druhém hodu a rovnou zapsat body.",
-  "faq2q": "Smím znovu vzít kostky, které jsem už odložil?",
-  "faq2a": "Ano. Před každým hodem se znovu rozhoduješ, které kostky necháš ležet a které vrátíš do kelímku.",
-  "faq3q": "Počítá se Velká postupka i jako Malá postupka?",
-  "faq3a": "Ano. V 1‑2‑3‑4‑5 jsou čtyři čísla po sobě, takže ji smíš zapsat jako Malou postupku za 30 – praktické, když už máš Velkou postupku vyplněnou.",
-  "faq4q": "Je Kniffel zároveň i Full house?",
-  "faq4a": "Podle základních pravidel ne: Full house potřebuje dvě různá čísla. S pravidlem žolíka (viz <a href=\"#variants\">Varianty</a>) může další Kniffel platit jako Full house.",
-  "faq5q": "Můžu zapsat body do pole, do kterého hod nesedí?",
-  "faq5a": "Jen jako 0. Říká se tomu škrtnutí pole a v této hře už ho znovu použít nemůžeš.",
-  "faq6q": "Jaké je nejvyšší možné skóre?",
-  "faq6a": "Bez dalších Kniffelů je to 375 bodů: 105 v horní části (pět od každého čísla), 35 bonus a 235 v dolní části.",
-  "faq7q": "Je Kniffel totéž co Yahtzee?",
-  "faq7a": "Téměř. Yahtzee je americký název, Yatzy skandinávský; pole jsou v základu stejná, ale bonusy a postupky se trochu liší (viz <a href=\"#variants\">Varianty</a>). Kniffel a Yahtzee jsou také ochranné známky komerčních kostkových her; tahle stránka vysvětluje hru s pěti obyčejnými kostkami.",
-  "faq8q": "Jak se v Kniffelu zlepšit?",
-  "faq8a": "Jdi po bonusu 63 bodů už od začátku: tři pětky nebo šestky nahoře mají velkou cenu. Šanci si šetři co nejdéle pro případ nouze a radši škrtej Jedničky než drahé pole. Víc najdeš v <a href=\"strategy/\">průvodci strategií</a>."
+  "variants": [
+    "<strong>Další Kniffely:</strong> Když hodíš další Kniffel poté, co už máš v poli Kniffel zapsáno 50, dostaneš pokaždé 50 bonusových bodů.",
+    "<strong>Pravidlo žolíka:</strong> Další Kniffel můžeš použít jako žolíka pro Full house, Malou nebo Velkou postupku a získat tam plný počet bodů – ale jen když už máš vyplněné odpovídající pole v horní části.",
+    "<strong>Shora dolů:</strong> Pole se vyplňují přísně po pořadí od Jedniček po Šanci. Mnohem víc štěstí, mnohem míň plánování.",
+    "<strong>Naslepo:</strong> Před prvním hodem nahlásíš, na které pole hraješ. Nevyjde to? Zapíšeš tam 0.",
+    "<strong>Trojitý Kniffel:</strong> Každý má tři sloupce; druhý se počítá dvakrát, třetí třikrát. 39 kol – na dlouhé večery.",
+    "<strong>Šetření hodů:</strong> Nevyužité hody si můžeš ušetřit na pozdější tah (dohromady maximálně 3).",
+    "<strong>Pravidla Yatzy:</strong> Skandinávská verze má navíc Jeden pár a Dva páry, Malá postupka je jen 1‑2‑3‑4‑5 (15 bodů), Velká jen 2‑3‑4‑5‑6 (20) a horní bonus je 50."
+  ],
+  "faq": [
+    {
+      "q": "Musím házet třikrát?",
+      "a": "Ne. Můžeš skončit už po prvním nebo druhém hodu a rovnou zapsat body."
+    },
+    {
+      "q": "Smím znovu vzít kostky, které jsem už odložil?",
+      "a": "Ano. Před každým hodem se znovu rozhoduješ, které kostky necháš ležet a které vrátíš do kelímku."
+    },
+    {
+      "q": "Počítá se Velká postupka i jako Malá postupka?",
+      "a": "Ano. V 1‑2‑3‑4‑5 jsou čtyři čísla po sobě, takže ji smíš zapsat jako Malou postupku za 30 – praktické, když už máš Velkou postupku vyplněnou."
+    },
+    {
+      "q": "Je Kniffel zároveň i Full house?",
+      "a": "Podle základních pravidel ne: Full house potřebuje dvě různá čísla. S pravidlem žolíka (viz <a href=\"#variants\">Varianty</a>) může další Kniffel platit jako Full house."
+    },
+    {
+      "q": "Můžu zapsat body do pole, do kterého hod nesedí?",
+      "a": "Jen jako 0. Říká se tomu škrtnutí pole a v této hře už ho znovu použít nemůžeš."
+    },
+    {
+      "q": "Jaké je nejvyšší možné skóre?",
+      "a": "Bez dalších Kniffelů je to 375 bodů: 105 v horní části (pět od každého čísla), 35 bonus a 235 v dolní části."
+    },
+    {
+      "q": "Je Kniffel totéž co Yahtzee?",
+      "a": "Téměř. Yahtzee je americký název, Yatzy skandinávský; pole jsou v základu stejná, ale bonusy a postupky se trochu liší (viz <a href=\"#variants\">Varianty</a>). Kniffel a Yahtzee jsou také ochranné známky komerčních kostkových her; tahle stránka vysvětluje hru s pěti obyčejnými kostkami."
+    },
+    {
+      "q": "Jak se v Kniffelu zlepšit?",
+      "a": "Jdi po bonusu 63 bodů už od začátku: tři pětky nebo šestky nahoře mají velkou cenu. Šanci si šetři co nejdéle pro případ nouze a radši škrtej Jedničky než drahé pole. Víc najdeš v <a href=\"strategy/\">průvodci strategií</a>."
+    }
+  ]
 }

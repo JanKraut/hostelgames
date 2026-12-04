@@ -48,12 +48,20 @@
   "powRhyme": "Als Merkhilfe: <strong>Sieben, acht – selbst geschaut; neun, zehn – beim Nachbarn späh’n; Bube, Dame – umgebaut.</strong>",
   "caboH": "„Cabo“ ansagen und Rundenende",
   "caboLead": "Wenn du glaubst, dass du die niedrigste Summe am Tisch hast, kannst du die Runde beenden.",
-  "caboS1h": "„Cabo“ sagen",
-  "caboS1p": "Statt eine Karte zu nehmen, sagst du am Anfang deines Zugs „Cabo“. Das ist dein ganzer Zug.",
-  "caboS2h": "Ein letzter Zug für alle anderen",
-  "caboS2p": "Jede andere Person hat noch einen normalen Zug. Du spielst nicht mehr mit – deine Karten dürfen in diesem letzten Zug aber weiterhin spioniert oder getauscht werden.",
-  "caboS3h": "Aufdecken",
-  "caboS3p": "Jetzt drehen alle ihre Karten um und zählen die Punkte zusammen.",
+  "caboS": [
+    {
+      "h": "„Cabo“ sagen",
+      "p": "Statt eine Karte zu nehmen, sagst du am Anfang deines Zugs „Cabo“. Das ist dein ganzer Zug."
+    },
+    {
+      "h": "Ein letzter Zug für alle anderen",
+      "p": "Jede andere Person hat noch einen normalen Zug. Du spielst nicht mehr mit – deine Karten dürfen in diesem letzten Zug aber weiterhin spioniert oder getauscht werden."
+    },
+    {
+      "h": "Aufdecken",
+      "p": "Jetzt drehen alle ihre Karten um und zählen die Punkte zusammen."
+    }
+  ],
   "caboEmpty": "Ist der Nachziehstapel leer, bevor jemand „Cabo“ gesagt hat, endet die Runde sofort und wird genauso gewertet – nur ohne Ansager.",
   "scoreH": "Punkte",
   "scoreLead": "Nach jeder Runde schreibt ihr die Punkte auf. Sie werden von Runde zu Runde zusammengezählt.",
@@ -69,27 +77,45 @@
   "endH": "Spielende",
   "endP": "Ihr spielt so lange Runden, bis jemand <strong>über 100 Punkte</strong> kommt. Dann ist das Spiel vorbei, und wer insgesamt am wenigsten hat, gewinnt. Genau 100 erreicht? Glück gehabt: Dein Stand fällt auf 50 – aber nur einmal pro Spiel.",
   "varLead": "Cabo wird an vielen Tischen anders gespielt. Legt vor der ersten Runde fest, welche dieser Regeln gelten:",
-  "var1": "<strong>Nur ein König zählt 0:</strong> Nur der Karo-König (der „einäugige König“) zählt 0, die anderen drei Könige zählen 13.",
-  "var2": "<strong>Einfacher tauschen:</strong> Mit Bube oder Dame tauschst du immer eine deiner Karten mit einer Karte einer anderen Person.",
-  "var3": "<strong>Ältere Wertung:</strong> Wer am wenigsten hat, bekommt immer 0 Punkte, auch ohne Ansage. Ein Ansager, der nicht vorn liegt, bekommt nur 5 statt 10 Strafpunkte.",
-  "var4": "<strong>Anderer Start:</strong> Schau dir zwei beliebige deiner Karten an statt der zwei vorderen – oder für ein schwereres Spiel nur eine.",
-  "var5": "<strong>Jederzeit abwerfen:</strong> Sobald eine Karte auf dem Ablagestapel landet, darf jeder eine Karte mit demselben Wert darauf werfen. Ein Irrtum kostet eine Strafkarte. Diese Regel ist typisch für <strong>Cambio</strong>.",
-  "var6": "<strong>Leerer Nachziehstapel:</strong> Statt die Runde zu beenden, mischt ihr den Ablagestapel (ohne die oberste Karte) und spielt weiter.",
-  "var7": "<strong>Mit Jokern:</strong> Nehmt die zwei Joker dazu; sie zählen 0 Punkte und haben keine Fähigkeit.",
-  "var8": "<strong>Kamikaze:</strong> Wer die Runde mit zwei Damen und zwei schwarzen Königen beendet (zwei 12er und zwei 13er), bekommt 0 Punkte – und alle anderen bekommen 50.",
-  "faq1q": "Darf ich meine Karten später noch einmal ansehen?",
-  "faq1a": "Nein. Nach dem Start siehst du deine eigenen Karten nur noch mit einer 7 oder 8 – oder wenn du sie ablegst. Alles andere musst du dir merken.",
-  "faq2q": "Darf ich eine Fähigkeit nutzen, wenn ich die Karte vom Ablagestapel nehme?",
-  "faq2a": "Nein. Fähigkeiten gelten nur für Karten vom Nachziehstapel, die du sofort ablegst. Vom Ablagestapel musst du immer tauschen.",
-  "faq3q": "Darf ich eine 7 behalten, statt ihre Fähigkeit zu nutzen?",
-  "faq3a": "Ja. Dann tauschst du sie einfach gegen eine deiner Karten, und am Ende zählt sie wie jede andere Karte 7 Punkte.",
-  "faq4q": "Wann sollte ich „Cabo“ sagen?",
-  "faq4a": "Eine feste Regel gibt es nicht. Bist du dir ziemlich sicher, nur wenige Punkte zu haben – etwa 5 oder weniger –, ist oft ein guter Moment. Denk aber an die 10 Strafpunkte, falls jemand weniger hat.",
-  "faq5q": "Was passiert, wenn jemand keine Karten mehr hat?",
-  "faq5a": "Nach den Cabo-Grundregeln behältst du immer mindestens eine Karte, weil die neue Karte die getauschten ersetzt. Spielst du mit der Variante <a href=\"#variants\">Jederzeit abwerfen</a> und hast keine Karten mehr, ist deine Summe 0 – niedriger geht es nicht, damit bist du in dieser Runde kaum zu schlagen.",
-  "faq6q": "Ist Cabo dasselbe wie Cambio?",
-  "faq6a": "Die beiden sind eng verwandt. Die Idee ist dieselbe, bekannt ist das Spiel auch als <strong>Pablo</strong> oder <strong>Cactus</strong>. Die Details unterscheiden sich von Tisch zu Tisch – bei Cambio darf zum Beispiel meist jeder jederzeit passende Karten auf den Ablagestapel werfen (siehe <a href=\"#variants\">Varianten</a>).",
-  "faq7q": "Kann man Cabo kaufen?",
-  "faq7a": "Ja, Cabo gibt es auch als Kartenspiel im Handel mit eigenem Deck, erfunden 2010 von Melissa Limes und Mandy Henning. Diese Seite erklärt, wie man es mit normalen Spielkarten spielt.",
+  "variants": [
+    "<strong>Nur ein König zählt 0:</strong> Nur der Karo-König (der „einäugige König“) zählt 0, die anderen drei Könige zählen 13.",
+    "<strong>Einfacher tauschen:</strong> Mit Bube oder Dame tauschst du immer eine deiner Karten mit einer Karte einer anderen Person.",
+    "<strong>Ältere Wertung:</strong> Wer am wenigsten hat, bekommt immer 0 Punkte, auch ohne Ansage. Ein Ansager, der nicht vorn liegt, bekommt nur 5 statt 10 Strafpunkte.",
+    "<strong>Anderer Start:</strong> Schau dir zwei beliebige deiner Karten an statt der zwei vorderen – oder für ein schwereres Spiel nur eine.",
+    "<strong>Jederzeit abwerfen:</strong> Sobald eine Karte auf dem Ablagestapel landet, darf jeder eine Karte mit demselben Wert darauf werfen. Ein Irrtum kostet eine Strafkarte. Diese Regel ist typisch für <strong>Cambio</strong>.",
+    "<strong>Leerer Nachziehstapel:</strong> Statt die Runde zu beenden, mischt ihr den Ablagestapel (ohne die oberste Karte) und spielt weiter.",
+    "<strong>Mit Jokern:</strong> Nehmt die zwei Joker dazu; sie zählen 0 Punkte und haben keine Fähigkeit.",
+    "<strong>Kamikaze:</strong> Wer die Runde mit zwei Damen und zwei schwarzen Königen beendet (zwei 12er und zwei 13er), bekommt 0 Punkte – und alle anderen bekommen 50."
+  ],
+  "faq": [
+    {
+      "q": "Darf ich meine Karten später noch einmal ansehen?",
+      "a": "Nein. Nach dem Start siehst du deine eigenen Karten nur noch mit einer 7 oder 8 – oder wenn du sie ablegst. Alles andere musst du dir merken."
+    },
+    {
+      "q": "Darf ich eine Fähigkeit nutzen, wenn ich die Karte vom Ablagestapel nehme?",
+      "a": "Nein. Fähigkeiten gelten nur für Karten vom Nachziehstapel, die du sofort ablegst. Vom Ablagestapel musst du immer tauschen."
+    },
+    {
+      "q": "Darf ich eine 7 behalten, statt ihre Fähigkeit zu nutzen?",
+      "a": "Ja. Dann tauschst du sie einfach gegen eine deiner Karten, und am Ende zählt sie wie jede andere Karte 7 Punkte."
+    },
+    {
+      "q": "Wann sollte ich „Cabo“ sagen?",
+      "a": "Eine feste Regel gibt es nicht. Bist du dir ziemlich sicher, nur wenige Punkte zu haben – etwa 5 oder weniger –, ist oft ein guter Moment. Denk aber an die 10 Strafpunkte, falls jemand weniger hat."
+    },
+    {
+      "q": "Was passiert, wenn jemand keine Karten mehr hat?",
+      "a": "Nach den Cabo-Grundregeln behältst du immer mindestens eine Karte, weil die neue Karte die getauschten ersetzt. Spielst du mit der Variante <a href=\"#variants\">Jederzeit abwerfen</a> und hast keine Karten mehr, ist deine Summe 0 – niedriger geht es nicht, damit bist du in dieser Runde kaum zu schlagen."
+    },
+    {
+      "q": "Ist Cabo dasselbe wie Cambio?",
+      "a": "Die beiden sind eng verwandt. Die Idee ist dieselbe, bekannt ist das Spiel auch als <strong>Pablo</strong> oder <strong>Cactus</strong>. Die Details unterscheiden sich von Tisch zu Tisch – bei Cambio darf zum Beispiel meist jeder jederzeit passende Karten auf den Ablagestapel werfen (siehe <a href=\"#variants\">Varianten</a>)."
+    },
+    {
+      "q": "Kann man Cabo kaufen?",
+      "a": "Ja, Cabo gibt es auch als Kartenspiel im Handel mit eigenem Deck, erfunden 2010 von Melissa Limes und Mandy Henning. Diese Seite erklärt, wie man es mit normalen Spielkarten spielt."
+    }
+  ],
   "sheetCta": "Punkte zählen geht mit dem kostenlosen Online-Block: Er addiert die Runden und rechnet die Strafpunkte für dich."
 }

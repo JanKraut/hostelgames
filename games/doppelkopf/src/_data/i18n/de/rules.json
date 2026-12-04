@@ -37,20 +37,36 @@
   "tm_weddingH": "Hochzeit – beide Kreuz-Damen",
   "tm_weddingP": "Hast du beide Kreuz-Damen, kannst du eine <strong>Hochzeit</strong> ansagen: Wer als Erster einen der ersten drei Stiche macht, wird dein Partner. Machst du alle drei selbst, spielst du allein gegen die anderen drei. Oder du schweigst und spielst ein <strong>stilles Solo</strong>.",
   "resH": "Vor der ersten Karte: Vorbehalt",
-  "teamsS1h": "Gesund oder Vorbehalt",
-  "teamsS1p": "Reihum, beginnend links vom Geber, sagt jeder „gesund“ (ich bin mit einem Normalspiel zufrieden) oder „<strong>Vorbehalt</strong>“ (ich will etwas Besonderes: ein Solo oder eine Hochzeit).",
-  "teamsS2h": "Solo vor Hochzeit",
-  "teamsS2p": "Wer einen Vorbehalt hat, sagt jetzt, welchen. Ein <a href=\"#solos\">Solo</a> geht vor der Hochzeit; bei zwei Solos spielt, wer zuerst an der Reihe war.",
-  "teamsS3h": "Alle gesund",
-  "teamsS3p": "Haben alle „gesund“ gesagt, gibt es ein Normalspiel: Die Kreuz-Damen bestimmen die Parteien.",
+  "teamsS": [
+    {
+      "h": "Gesund oder Vorbehalt",
+      "p": "Reihum, beginnend links vom Geber, sagt jeder „gesund“ (ich bin mit einem Normalspiel zufrieden) oder „<strong>Vorbehalt</strong>“ (ich will etwas Besonderes: ein Solo oder eine Hochzeit)."
+    },
+    {
+      "h": "Solo vor Hochzeit",
+      "p": "Wer einen Vorbehalt hat, sagt jetzt, welchen. Ein <a href=\"#solos\">Solo</a> geht vor der Hochzeit; bei zwei Solos spielt, wer zuerst an der Reihe war."
+    },
+    {
+      "h": "Alle gesund",
+      "p": "Haben alle „gesund“ gesagt, gibt es ein Normalspiel: Die Kreuz-Damen bestimmen die Parteien."
+    }
+  ],
   "playH": "Spielablauf",
   "playLead": "Wer links vom Geber sitzt, spielt den ersten Stich aus. Dann legt jeder reihum im Uhrzeigersinn eine Karte.",
-  "playS1h": "Bedienen",
-  "playS1p": "Du musst <strong>bedienen</strong>: Wird Trumpf gespielt, spielst du Trumpf; wird eine Fehlfarbe gespielt, diese Farbe. Damen, Buben und Karo zählen nicht als ihre Farbe – sie sind Trumpf.",
-  "playS2h": "Kannst du nicht bedienen?",
-  "playS2p": "Dann darfst du jede Karte spielen: abstechen oder eine andere Farbe abwerfen. Es gibt keinen Stichzwang.",
-  "playS3h": "Stich gewinnen",
-  "playS3p": "Der höchste Trumpf gewinnt. Ohne Trumpf gewinnt die höchste Karte der ausgespielten Farbe. Bei zwei gleichen Karten gewinnt die zuerst gespielte. Wer gewinnt, nimmt die vier Karten und spielt als Nächster aus.",
+  "playS": [
+    {
+      "h": "Bedienen",
+      "p": "Du musst <strong>bedienen</strong>: Wird Trumpf gespielt, spielst du Trumpf; wird eine Fehlfarbe gespielt, diese Farbe. Damen, Buben und Karo zählen nicht als ihre Farbe – sie sind Trumpf."
+    },
+    {
+      "h": "Kannst du nicht bedienen?",
+      "p": "Dann darfst du jede Karte spielen: abstechen oder eine andere Farbe abwerfen. Es gibt keinen Stichzwang."
+    },
+    {
+      "h": "Stich gewinnen",
+      "p": "Der höchste Trumpf gewinnt. Ohne Trumpf gewinnt die höchste Karte der ausgespielten Farbe. Bei zwei gleichen Karten gewinnt die zuerst gespielte. Wer gewinnt, nimmt die vier Karten und spielt als Nächster aus."
+    }
+  ],
   "trickH": "Beispielstich",
   "trickAlt": "Beispielstich im Normalspiel mit vier Spielern",
   "pA": "Anna",
@@ -115,28 +131,48 @@
   "so_noneP": "Gar keine Trümpfe. Jede Farbe läuft Ass, 10, König, Dame, Bube, 9.",
   "soP": "Im Solo spielt der Solist zum ersten Stich aus. Es gibt keine Hochzeit, kein „gegen die Alten“ und keine Sonderpunkte. Der Solist bekommt den Spielwert <strong>dreifach</strong> (von jedem Gegner einmal) – oder zahlt ihn dreifach.",
   "varLead": "Die Turnierregeln sind nur der Anfang – fast jeder Tisch hat eigene Extras. Sprecht sie vor dem ersten Geben ab. Die häufigsten:",
-  "var1": "<strong>Ohne Neunen:</strong> 40 Karten, 10 pro Person. Schneller und voller Trümpfe – viele Runden spielen nur so.",
-  "var2": "<strong>Zweite Dulle sticht die erste:</strong> Fallen beide Herz-10 im selben Stich, gewinnt die zweite (oft nicht im letzten Stich).",
-  "var3": "<strong>Schweinchen:</strong> Wer beide Karo-Asse hat, zeigt sie – sie werden die höchsten Trümpfe, noch über den Dullen.",
-  "var4": "<strong>Armut:</strong> Mit drei Trümpfen oder weniger darfst du sie einem Mitspieler geben, der sie nimmt. Er gibt dir gleich viele Karten zurück und wird dein Partner.",
-  "var5": "<strong>Pflichtsolo:</strong> Jeder muss in einer Runde von Spielen (z. B. je 24 Spiele) ein Solo spielen.",
-  "var6": "<strong>Bockrunden:</strong> Nach 120 zu 120, einem verlorenen Re oder ähnlichen Ereignissen zählt die nächste Runde doppelt.",
-  "var7": "<strong>Schmeißen:</strong> Mit fünf oder mehr Neunen oder zu wenig Trümpfen darfst du die Karten hinwerfen, und es wird neu gegeben.",
-  "var8": "<strong>Zu fünft:</strong> Der Geber setzt jedes Spiel aus, und der Platz wandert weiter.",
-  "faq1q": "Warum heißt das Spiel Doppelkopf?",
-  "faq1a": "Jede Karte ist doppelt im Spiel, und es ist ein Verwandter des Schafkopf. Ein Stich mit 40 Augen oder mehr heißt ebenfalls Doppelkopf, siehe <a href=\"#scoring\">Abrechnung</a>.",
-  "faq2q": "Was passiert bei 120 zu 120?",
-  "faq2a": "Re braucht 121. Mit genau 120 gewinnt Kontra – und bekommt den Extrapunkt für „gegen die Alten“.",
-  "faq3q": "Und wenn nur Kontra angesagt hat?",
-  "faq3a": "Dann braucht Kontra selbst 121, und Re gewinnt mit 120. Wer zuerst ansagt, muss die 121 schaffen.",
-  "faq4q": "Muss ich stechen, wenn ich nicht bedienen kann?",
-  "faq4a": "Nein. Beim Doppelkopf musst du nur bedienen. Kannst du nicht, darfst du abstechen oder jede beliebige Karte abwerfen.",
-  "faq5q": "Wer gewinnt bei zwei gleichen Karten im Stich?",
-  "faq5a": "Die zuerst gespielte. Viele Runden machen bei der Dulle eine Ausnahme, siehe <a href=\"#variants\">Varianten</a>.",
-  "faq6q": "Ist die Karo-Dame ein Karo?",
-  "faq6a": "Sie ist Trumpf, wie alle Damen und Buben. Wird Kreuz gespielt, darfst du nicht mit der Kreuz-Dame bedienen – sie zählt nicht als Kreuz. Siehe <a href=\"#trumps\">Trümpfe</a>.",
-  "faq7q": "Wie finde ich heraus, wer mein Partner ist?",
-  "faq7a": "Am Spiel: Wer eine Kreuz-Dame legt, ist Re. Wer Re oder Kontra ansagt, zeigt seine Partei. Bis dahin: genau hinschauen, wer wem hilft.",
-  "faq8q": "Kann man zu dritt spielen?",
-  "faq8a": "Richtiger Doppelkopf braucht vier. Zu dritt passt <strong>Skat</strong>. Zu fünft <a href=\"#variants\">setzt der Geber aus</a>."
+  "variants": [
+    "<strong>Ohne Neunen:</strong> 40 Karten, 10 pro Person. Schneller und voller Trümpfe – viele Runden spielen nur so.",
+    "<strong>Zweite Dulle sticht die erste:</strong> Fallen beide Herz-10 im selben Stich, gewinnt die zweite (oft nicht im letzten Stich).",
+    "<strong>Schweinchen:</strong> Wer beide Karo-Asse hat, zeigt sie – sie werden die höchsten Trümpfe, noch über den Dullen.",
+    "<strong>Armut:</strong> Mit drei Trümpfen oder weniger darfst du sie einem Mitspieler geben, der sie nimmt. Er gibt dir gleich viele Karten zurück und wird dein Partner.",
+    "<strong>Pflichtsolo:</strong> Jeder muss in einer Runde von Spielen (z. B. je 24 Spiele) ein Solo spielen.",
+    "<strong>Bockrunden:</strong> Nach 120 zu 120, einem verlorenen Re oder ähnlichen Ereignissen zählt die nächste Runde doppelt.",
+    "<strong>Schmeißen:</strong> Mit fünf oder mehr Neunen oder zu wenig Trümpfen darfst du die Karten hinwerfen, und es wird neu gegeben.",
+    "<strong>Zu fünft:</strong> Der Geber setzt jedes Spiel aus, und der Platz wandert weiter."
+  ],
+  "faq": [
+    {
+      "q": "Warum heißt das Spiel Doppelkopf?",
+      "a": "Jede Karte ist doppelt im Spiel, und es ist ein Verwandter des Schafkopf. Ein Stich mit 40 Augen oder mehr heißt ebenfalls Doppelkopf, siehe <a href=\"#scoring\">Abrechnung</a>."
+    },
+    {
+      "q": "Was passiert bei 120 zu 120?",
+      "a": "Re braucht 121. Mit genau 120 gewinnt Kontra – und bekommt den Extrapunkt für „gegen die Alten“."
+    },
+    {
+      "q": "Und wenn nur Kontra angesagt hat?",
+      "a": "Dann braucht Kontra selbst 121, und Re gewinnt mit 120. Wer zuerst ansagt, muss die 121 schaffen."
+    },
+    {
+      "q": "Muss ich stechen, wenn ich nicht bedienen kann?",
+      "a": "Nein. Beim Doppelkopf musst du nur bedienen. Kannst du nicht, darfst du abstechen oder jede beliebige Karte abwerfen."
+    },
+    {
+      "q": "Wer gewinnt bei zwei gleichen Karten im Stich?",
+      "a": "Die zuerst gespielte. Viele Runden machen bei der Dulle eine Ausnahme, siehe <a href=\"#variants\">Varianten</a>."
+    },
+    {
+      "q": "Ist die Karo-Dame ein Karo?",
+      "a": "Sie ist Trumpf, wie alle Damen und Buben. Wird Kreuz gespielt, darfst du nicht mit der Kreuz-Dame bedienen – sie zählt nicht als Kreuz. Siehe <a href=\"#trumps\">Trümpfe</a>."
+    },
+    {
+      "q": "Wie finde ich heraus, wer mein Partner ist?",
+      "a": "Am Spiel: Wer eine Kreuz-Dame legt, ist Re. Wer Re oder Kontra ansagt, zeigt seine Partei. Bis dahin: genau hinschauen, wer wem hilft."
+    },
+    {
+      "q": "Kann man zu dritt spielen?",
+      "a": "Richtiger Doppelkopf braucht vier. Zu dritt passt <strong>Skat</strong>. Zu fünft <a href=\"#variants\">setzt der Geber aus</a>."
+    }
+  ]
 }

@@ -12,12 +12,20 @@
   "setupP": "Jeder schreibt seinen Namen oben auf den Zettel. Darunter notiert ihr die erreichten Zahlen, eine unter der anderen.",
   "turnH": "Dein Zug",
   "turnLead": "Jeder braucht immer genau eine Zahl: am Anfang die 1, dann die 2, die 3 und so weiter bis zur 6.",
-  "playS1h": "Würfeln",
-  "playS1p": "Würfle einmal.",
-  "playS2h": "Treffer? Aufschreiben",
-  "playS2p": "Hast du die Zahl gewürfelt, die du brauchst, schreibst du sie auf. Beim nächsten Mal brauchst du die nächste: nach der 1 die 2, nach der 2 die 3.",
-  "playS3h": "Würfel weitergeben",
-  "playS3p": "Jede andere Zahl zählt nichts – auch keine höhere. So oder so geht der Würfel an deinen linken Nachbarn.",
+  "playS": [
+    {
+      "h": "Würfeln",
+      "p": "Würfle einmal."
+    },
+    {
+      "h": "Treffer? Aufschreiben",
+      "p": "Hast du die Zahl gewürfelt, die du brauchst, schreibst du sie auf. Beim nächsten Mal brauchst du die nächste: nach der 1 die 2, nach der 2 die 3."
+    },
+    {
+      "h": "Würfel weitergeben",
+      "p": "Jede andere Zahl zählt nichts – auch keine höhere. So oder so geht der Würfel an deinen linken Nachbarn."
+    }
+  ],
   "exH": "Beispielrunde",
   "exAlt": "Beispielrunde: Anna braucht die 3 und würfelt eine 3, Ben braucht die 1 und würfelt eine 4, Cem braucht die 5 und würfelt eine 5, Anna braucht die 4 und würfelt eine 2.",
   "pA": "Anna",
@@ -47,22 +55,38 @@
   "silent3": "Gesten, Grimassen und Zeigen sind erlaubt. Die anderen zum Lachen zu bringen, gehört ausdrücklich dazu.",
   "silentP": "Die Stumme Jule ist bei Eltern und Großeltern beliebt, wenn es im Zimmer zu laut wird – und macht aus einem einfachen Glücksspiel eine echte Nervenprobe.",
   "varLead": "Einigt euch vor dem ersten Wurf. Verbreitete Hausregeln:",
-  "var1": "<strong>Drei Würfe:</strong> Jeder hat pro Zug bis zu drei Würfe und hört beim ersten Treffer auf. Macht das Spiel mit vielen Mitspielern deutlich schneller.",
-  "var2": "<strong>Weiterwürfeln:</strong> Nach einem Treffer darfst du sofort noch einmal würfeln, solange du triffst.",
-  "var3": "<strong>Nur Hinweg:</strong> Ohne Rückweg – wer zuerst die 6 aufschreibt, gewinnt. Gut für kleine Kinder.",
-  "var4": "<strong>Milde Stille:</strong> Bei der Stummen Jule kostet ein Ton nur die letzte Zahl statt des ganzen Zettels.",
-  "var5": "<strong>Zwei Würfel, 2 bis 12:</strong> Gewürfelt wird mit zwei Würfeln, es zählt die Summe. Ihr braucht 2, 3, 4 … bis 12 und zurück. Dauert länger – die 2 und die 12 sind selten.",
-  "var6": "<strong>Schlusslicht fängt an:</strong> Wer am Ende einer Runde am weitesten zurückliegt, beginnt die nächste und hat damit einen kleinen Vorsprung.",
-  "faq1q": "Zählt eine höhere Zahl, zum Beispiel eine 5, wenn ich die 3 brauche?",
-  "faq1a": "Nein. Es zählt nur genau die Zahl, die du brauchst. Alles andere ist ein Fehlwurf, und der Würfel geht weiter.",
-  "faq2q": "Wie lange dauert ein Spiel?",
-  "faq2a": "Im Schnitt brauchst du sechs Würfe pro Zahl, bei zwölf Zahlen also rund 70 Würfe pro Person. Zu viert sind das etwa 15 Minuten. Mit vielen Mitspielern lohnt sich die <a href=\"#variants\">Variante mit drei Würfen</a>.",
-  "faq3q": "Brauche ich die 6 noch einmal, um den Rückweg zu beginnen?",
-  "faq3a": "Ja. Die 6, die den Hinweg vollständig macht, wird aufgeschrieben, danach musst du noch eine 6 würfeln, um sie zu streichen – siehe <a href=\"#back\">Der Rückweg</a>.",
-  "faq4q": "Was zählt bei der Stummen Jule als Ton?",
-  "faq4a": "Alles, was man hört: Wörter, Lachen, absichtliches Husten, Summen. Ob Niesen zählt, sprecht ihr vorher ab – die meisten Runden sind da gnädig.",
-  "faq5q": "Warum heißt das Spiel Jule?",
-  "faq5a": "So genau weiß das niemand – Jule ist einfach ein Mädchenname. In manchen Gegenden heißt auch das Würfelspiel <strong>Schocken</strong> Jule, fragt also nach, welches Spiel eure Runde meint.",
-  "faq6q": "Kann ich Jule allein spielen?",
-  "faq6a": "Ja, als Herausforderung: Zähl, wie viele Würfe du für Hin- und Rückweg brauchst, und versuch, deinen Rekord zu schlagen."
+  "variants": [
+    "<strong>Drei Würfe:</strong> Jeder hat pro Zug bis zu drei Würfe und hört beim ersten Treffer auf. Macht das Spiel mit vielen Mitspielern deutlich schneller.",
+    "<strong>Weiterwürfeln:</strong> Nach einem Treffer darfst du sofort noch einmal würfeln, solange du triffst.",
+    "<strong>Nur Hinweg:</strong> Ohne Rückweg – wer zuerst die 6 aufschreibt, gewinnt. Gut für kleine Kinder.",
+    "<strong>Milde Stille:</strong> Bei der Stummen Jule kostet ein Ton nur die letzte Zahl statt des ganzen Zettels.",
+    "<strong>Zwei Würfel, 2 bis 12:</strong> Gewürfelt wird mit zwei Würfeln, es zählt die Summe. Ihr braucht 2, 3, 4 … bis 12 und zurück. Dauert länger – die 2 und die 12 sind selten.",
+    "<strong>Schlusslicht fängt an:</strong> Wer am Ende einer Runde am weitesten zurückliegt, beginnt die nächste und hat damit einen kleinen Vorsprung."
+  ],
+  "faq": [
+    {
+      "q": "Zählt eine höhere Zahl, zum Beispiel eine 5, wenn ich die 3 brauche?",
+      "a": "Nein. Es zählt nur genau die Zahl, die du brauchst. Alles andere ist ein Fehlwurf, und der Würfel geht weiter."
+    },
+    {
+      "q": "Wie lange dauert ein Spiel?",
+      "a": "Im Schnitt brauchst du sechs Würfe pro Zahl, bei zwölf Zahlen also rund 70 Würfe pro Person. Zu viert sind das etwa 15 Minuten. Mit vielen Mitspielern lohnt sich die <a href=\"#variants\">Variante mit drei Würfen</a>."
+    },
+    {
+      "q": "Brauche ich die 6 noch einmal, um den Rückweg zu beginnen?",
+      "a": "Ja. Die 6, die den Hinweg vollständig macht, wird aufgeschrieben, danach musst du noch eine 6 würfeln, um sie zu streichen – siehe <a href=\"#back\">Der Rückweg</a>."
+    },
+    {
+      "q": "Was zählt bei der Stummen Jule als Ton?",
+      "a": "Alles, was man hört: Wörter, Lachen, absichtliches Husten, Summen. Ob Niesen zählt, sprecht ihr vorher ab – die meisten Runden sind da gnädig."
+    },
+    {
+      "q": "Warum heißt das Spiel Jule?",
+      "a": "So genau weiß das niemand – Jule ist einfach ein Mädchenname. In manchen Gegenden heißt auch das Würfelspiel <strong>Schocken</strong> Jule, fragt also nach, welches Spiel eure Runde meint."
+    },
+    {
+      "q": "Kann ich Jule allein spielen?",
+      "a": "Ja, als Herausforderung: Zähl, wie viele Würfe du für Hin- und Rückweg brauchst, und versuch, deinen Rekord zu schlagen."
+    }
+  ]
 }

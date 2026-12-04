@@ -65,7 +65,7 @@
     <h3 class="sub">{{ r.lvlH }}</h3>
     <p>{{ r.lvlP | safe }}</p>
 
-    {{ steps(r, "biddingS") }}
+    {{ steps(r.biddingS) }}
 
     {#- Beispiel-Reizung: Nord eröffnet 1♥, Süd hebt auf 2♥, Nord reizt Vollspiel 4♥, drei Pässe. -#}
     <h3 class="sub">{{ r.aucH }}</h3>
@@ -101,7 +101,7 @@
   <section id="how-to-play">
     <h2>{{ r.playH }}</h2>
     <p class="lead">{{ r.playLead | safe }}</p>
-    {{ steps(r, "playS") }}
+    {{ steps(r.playS) }}
 
     {#- Beispielstich im Kontrakt 4♥: Ost spielt K♠, Süd (Dummy) legt 4♠, West übernimmt mit A♠,
         Nord (Alleinspieler) hat kein Pik und sticht mit 3♥. -#}

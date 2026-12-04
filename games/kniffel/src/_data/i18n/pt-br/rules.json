@@ -14,12 +14,20 @@
   "setupCtaBtn": "Abrir folha de pontos",
   "turnH": "Sua vez",
   "turnLead": "Na sua vez, você joga os dados até três vezes. Depois precisa anotar uma pontuação em uma casa.",
-  "playS1h": "Jogue os cinco dados",
-  "playS1p": "Na primeira jogada, você sempre usa os cinco dados.",
-  "playS2h": "Separe dados e jogue de novo",
-  "playS2p": "Deixe de lado os dados que quiser guardar e jogue o resto de novo. Você pode fazer isso duas vezes. Os dados separados podem voltar para o copo na jogada seguinte.",
-  "playS3h": "Anote uma pontuação",
-  "playS3p": "No máximo depois da terceira jogada, escolha <strong>uma casa livre</strong> e anote os pontos. Você também pode parar antes.",
+  "playS": [
+    {
+      "h": "Jogue os cinco dados",
+      "p": "Na primeira jogada, você sempre usa os cinco dados."
+    },
+    {
+      "h": "Separe dados e jogue de novo",
+      "p": "Deixe de lado os dados que quiser guardar e jogue o resto de novo. Você pode fazer isso duas vezes. Os dados separados podem voltar para o copo na jogada seguinte."
+    },
+    {
+      "h": "Anote uma pontuação",
+      "p": "No máximo depois da terceira jogada, escolha <strong>uma casa livre</strong> e anote os pontos. Você também pode parar antes."
+    }
+  ],
   "exH": "Exemplo",
   "exAlt": "Três jogadas: primeiro três cincos são separados, depois o 3 e o 6 são jogados de novo, e no final há quatro cincos e um 2.",
   "exR1": "1ª jogada",
@@ -68,27 +76,47 @@
   "endH": "Quem ganha?",
   "endP": "Depois de 13 rodadas, todo mundo preencheu todas as casas. Quem tiver o maior total geral ganha. Empatou? Dividam a vitória – ou façam um desempate rápido: uma jogada cada um, a maior soma vence.",
   "varLead": "Kniffel é jogado um pouco diferente em cada mesa. Combinem antes da primeira jogada quais destas regras vocês vão usar:",
-  "var1": "<strong>Kniffels extras:</strong> Se você tirar outro Kniffel depois que a casa Kniffel já estiver preenchida com 50, ganha 50 pontos de bônus toda vez.",
-  "var2": "<strong>Regra do coringa:</strong> Um Kniffel extra pode ser usado como coringa para Full house, Sequência pequena ou Sequência grande e vale a pontuação máxima ali – mas só se a casa correspondente da parte superior já estiver preenchida.",
-  "var3": "<strong>De cima para baixo:</strong> Preencha as casas rigorosamente na ordem, de Uns até Chance. Muito mais sorte, muito menos planejamento.",
-  "var4": "<strong>No escuro:</strong> Antes da primeira jogada, você anuncia em qual casa vai jogar. Não deu certo? Então anota 0 lá.",
-  "var5": "<strong>Kniffel triplo:</strong> Cada jogador tem três colunas; a segunda vale o dobro e a terceira o triplo. 39 rodadas – para noites longas.",
-  "var6": "<strong>Jogadas guardadas:</strong> As jogadas que você não usar podem ser guardadas para um turno futuro (no máximo 3 no total).",
-  "var7": "<strong>Regras de Yatzy:</strong> A versão escandinava tem também Um par e Dois pares, a Sequência pequena é só 1‑2‑3‑4‑5 (15 pontos), a grande só 2‑3‑4‑5‑6 (20) e o bônus superior é de 50.",
-  "faq1q": "Eu tenho que jogar os dados três vezes?",
-  "faq1a": "Não. Você pode parar depois da primeira ou da segunda jogada e anotar os pontos na hora.",
-  "faq2q": "Posso pegar de volta dados que já separei?",
-  "faq2a": "Sim. Antes de cada jogada, você decide de novo quais dados guarda e quais voltam para o copo.",
-  "faq3q": "Uma Sequência grande também conta como Sequência pequena?",
-  "faq3a": "Sim. 1‑2‑3‑4‑5 tem quatro números seguidos, então você pode anotar como Sequência pequena por 30 pontos – útil se a Sequência grande já estiver preenchida.",
-  "faq4q": "Um Kniffel também é um Full house?",
-  "faq4a": "Pelas regras básicas, não: um Full house precisa de dois números diferentes. Com a regra do coringa (veja <a href=\"#variants\">Variantes</a>), um Kniffel extra pode valer como Full house.",
-  "faq5q": "Posso anotar pontos em uma casa que não combina?",
-  "faq5a": "Só como 0. Isso se chama riscar a casa, e você não pode mais usá-la nessa partida.",
-  "faq6q": "Qual é a maior pontuação possível?",
-  "faq6a": "Sem Kniffels extras são 375 pontos: 105 na parte superior (cinco de cada número), 35 de bônus e 235 na parte inferior.",
-  "faq7q": "Kniffel é igual ao Yahtzee?",
-  "faq7a": "Quase. Yahtzee é o nome americano e Yatzy o escandinavo; as casas são basicamente as mesmas, mas os bônus e as sequências mudam um pouco (veja <a href=\"#variants\">Variantes</a>). Kniffel e Yahtzee também são marcas de jogos de dados comerciais; esta página explica como jogar com cinco dados comuns.",
-  "faq8q": "Como ficar melhor no Kniffel?",
-  "faq8a": "Mire cedo no bônus de 63: três 5 ou três 6 na parte superior valem muito. Guarde a Chance o máximo possível para uma emergência e risque os Uns antes de uma casa valiosa. Mais no <a href=\"strategy/\">guia de estratégia</a>."
+  "variants": [
+    "<strong>Kniffels extras:</strong> Se você tirar outro Kniffel depois que a casa Kniffel já estiver preenchida com 50, ganha 50 pontos de bônus toda vez.",
+    "<strong>Regra do coringa:</strong> Um Kniffel extra pode ser usado como coringa para Full house, Sequência pequena ou Sequência grande e vale a pontuação máxima ali – mas só se a casa correspondente da parte superior já estiver preenchida.",
+    "<strong>De cima para baixo:</strong> Preencha as casas rigorosamente na ordem, de Uns até Chance. Muito mais sorte, muito menos planejamento.",
+    "<strong>No escuro:</strong> Antes da primeira jogada, você anuncia em qual casa vai jogar. Não deu certo? Então anota 0 lá.",
+    "<strong>Kniffel triplo:</strong> Cada jogador tem três colunas; a segunda vale o dobro e a terceira o triplo. 39 rodadas – para noites longas.",
+    "<strong>Jogadas guardadas:</strong> As jogadas que você não usar podem ser guardadas para um turno futuro (no máximo 3 no total).",
+    "<strong>Regras de Yatzy:</strong> A versão escandinava tem também Um par e Dois pares, a Sequência pequena é só 1‑2‑3‑4‑5 (15 pontos), a grande só 2‑3‑4‑5‑6 (20) e o bônus superior é de 50."
+  ],
+  "faq": [
+    {
+      "q": "Eu tenho que jogar os dados três vezes?",
+      "a": "Não. Você pode parar depois da primeira ou da segunda jogada e anotar os pontos na hora."
+    },
+    {
+      "q": "Posso pegar de volta dados que já separei?",
+      "a": "Sim. Antes de cada jogada, você decide de novo quais dados guarda e quais voltam para o copo."
+    },
+    {
+      "q": "Uma Sequência grande também conta como Sequência pequena?",
+      "a": "Sim. 1‑2‑3‑4‑5 tem quatro números seguidos, então você pode anotar como Sequência pequena por 30 pontos – útil se a Sequência grande já estiver preenchida."
+    },
+    {
+      "q": "Um Kniffel também é um Full house?",
+      "a": "Pelas regras básicas, não: um Full house precisa de dois números diferentes. Com a regra do coringa (veja <a href=\"#variants\">Variantes</a>), um Kniffel extra pode valer como Full house."
+    },
+    {
+      "q": "Posso anotar pontos em uma casa que não combina?",
+      "a": "Só como 0. Isso se chama riscar a casa, e você não pode mais usá-la nessa partida."
+    },
+    {
+      "q": "Qual é a maior pontuação possível?",
+      "a": "Sem Kniffels extras são 375 pontos: 105 na parte superior (cinco de cada número), 35 de bônus e 235 na parte inferior."
+    },
+    {
+      "q": "Kniffel é igual ao Yahtzee?",
+      "a": "Quase. Yahtzee é o nome americano e Yatzy o escandinavo; as casas são basicamente as mesmas, mas os bônus e as sequências mudam um pouco (veja <a href=\"#variants\">Variantes</a>). Kniffel e Yahtzee também são marcas de jogos de dados comerciais; esta página explica como jogar com cinco dados comuns."
+    },
+    {
+      "q": "Como ficar melhor no Kniffel?",
+      "a": "Mire cedo no bônus de 63: três 5 ou três 6 na parte superior valem muito. Guarde a Chance o máximo possível para uma emergência e risque os Uns antes de uma casa valiosa. Mais no <a href=\"strategy/\">guia de estratégia</a>."
+    }
+  ]
 }
