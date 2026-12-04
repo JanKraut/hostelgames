@@ -199,42 +199,8 @@
   font-weight: 600;
 }
 
-/* ---------- Scoring: tariff table ---------- */
-
-.tariff {
-  width: 100%;
-  margin: 1rem 0;
-  border-collapse: collapse;
-}
-
-.tariff th,
-.tariff td {
-  padding: 0.55rem 0.6rem;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-
-.tariff thead th {
-  color: var(--muted);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.tariff tbody th {
-  font-weight: 400;
-}
-
 .tariff tbody th strong {
   color: var(--ink-strong);
-}
-
-.tariff td {
-  color: var(--ink-strong);
-  font-weight: 800;
-  text-align: right;
-  white-space: nowrap;
 }
 
 @media (max-width: 24rem) {

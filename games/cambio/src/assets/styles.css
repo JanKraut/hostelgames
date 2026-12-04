@@ -23,21 +23,6 @@
   color: var(--felt-text);
 }
 
-/* Beschriftung mit fettem Titel und kleiner Zeile darunter (aus Shithead) */
-.dv-note {
-  margin: 0;
-  max-width: 11rem;
-  color: var(--felt-soft);
-  font-size: 0.88rem;
-  line-height: 1.3;
-}
-
-.dv-note b {
-  display: block;
-  color: var(--felt-text);
-  font-size: 1rem;
-}
-
 /* ---------- Aufbau: vier Karten im Quadrat ---------- */
 
 .grid4vis {
