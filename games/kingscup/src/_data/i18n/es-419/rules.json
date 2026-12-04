@@ -1,7 +1,7 @@
 {
   "h1sub": "Reglas del juego de tomar y significado de cada carta",
   "setupP": "Barajen las cartas y colóquenlas boca abajo formando un <strong>círculo cerrado</strong> alrededor del vaso, de modo que cada carta toque a sus vecinas. Empieza el jugador más joven y luego se sigue en sentido horario.",
-  "s1p": "Toma cualquier carta del círculo – con cuidado, sin abrir ningún hueco.",
+  "playS1p": "Toma cualquier carta del círculo – con cuidado, sin abrir ningún hueco.",
   "breakP": "Si abres un hueco en el círculo al robar, tomas un trago como penalización. En muchos grupos, quien rompe el círculo tiene que tomarse el King’s Cup enseguida: acuerden esto antes.",
   "cardsLead": "El valor decide qué ocurre; el palo no importa. Estas son las reglas más comunes:",
   "c_aP": "Todos empiezan a tomar a la vez, empezando por ti. Nadie puede parar antes de que pare la persona a su derecha – tú puedes parar cuando quieras.",

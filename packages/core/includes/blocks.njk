@@ -2,7 +2,7 @@
       {%- from "blocks.njk" import secnav, steps, variants, faq, strats, mistakes, nextSteps, sheetCta -%}
     (standardNextSteps is used by the layout.)
     The lists end with the last text that exists: one more FAQ, variant or step is only a
-    new text in the game's i18n (faq9q + faq9a, var12, s5h + s5p …), no change to the page. -#}
+    new text in the game's i18n (faq9q + faq9a, var12, playS5h + playS5p …), no change to the page. -#}
 
 {#- Section navigation below the header. items: [["setup", r.nSetup], ["faq", r.nFaq], …] (r = t.rules)
     Targets starting with "/" or "#" are used as href directly (e.g. a link to another page);
@@ -18,7 +18,9 @@
 </nav>
 {%- endmacro %}
 
-{#- Numbered steps: texts[prefix + n + "h"] (heading) and texts[prefix + n + "p"] (text), n = 1, 2, … -#}
+{#- Numbered steps: texts[prefix + n + "h"] (heading) and texts[prefix + n + "p"] (text), n = 1, 2, …
+    prefix = the section it stands in + "S": setupS, playS (how-to-play), swapS, caboS …
+    (npm run check rejects other prefixes). -#}
 {% macro steps(texts, prefix) -%}
 <ol class="steps">
   {%- for n in range(1, 40) %}{% if texts[prefix ~ n ~ "h"] %}

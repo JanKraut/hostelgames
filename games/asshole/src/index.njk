@@ -44,7 +44,7 @@
     <p>{{ r.startP | safe }}</p>
 
     <h3 class="sub">{{ r.turnH }}</h3>
-    {{ steps(r, "t") }}
+    {{ steps(r, "playS") }}
 
     {#- What may go on a pair of nines: a higher pair yes, a single ace or three of a kind no. -#}
     <div class="check">
@@ -137,7 +137,7 @@
       </div>
     </div>
 
-    {{ steps(r, "s") }}
+    {{ steps(r, "swapS") }}
     <p>{{ r.swWhy | safe }}</p>
   </section>
 

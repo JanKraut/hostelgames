@@ -33,7 +33,7 @@
 // The rules page (src/index.njk) uses the standard anchors: setup, how-to-play, scoring, variants, faq
 // (setup, how-to-play, variants and faq missing is a warning; scoring is optional – a section
 // without content is left out); the old ones (turn,
-// winning, round-end, endgame) are an error.
+// winning, round-end, endgame) are an error. Numbered steps use the prefix <section>S (setupS, playS …).
 // Texts that still start with "TODO" (new games, scripts/template/) are listed as open, not an error.
 // It also checks that the languages file and the JSON files match.
 
@@ -213,6 +213,10 @@ if (!args.languages && existsSync(RULES_PAGE)) {
   ]);
   const OLD = { turn: "how-to-play", winning: "scoring", "round-end": "scoring", endgame: "scoring" };
   for (const [old, now] of Object.entries(OLD)) if (ids.has(old)) report("src/index.njk", null, `section #${old}: use #${now} (standard anchors of the rules page)`);
+  // Numbered steps: prefix = anchor of the section + "S" (setupS, playS for how-to-play, swapS …).
+  for (const [, prefix] of page.matchAll(/\{\{\s*steps\(\s*[\w.]+\s*,\s*"([^"]*)"/g)) {
+    if (!/^[a-z][a-zA-Z]*S$/.test(prefix)) report("src/index.njk", null, `steps(…, "${prefix}"): use <section>S, e.g. "setupS", "playS" (how-to-play), "swapS"`);
+  }
   const missing = ["setup", "how-to-play", "variants", "faq"].filter((id) => !ids.has(id));
   if (missing.length) console.warn(`⚠ src/index.njk: no section ${missing.map((id) => `#${id}`).join(", ")} (standard anchors of the rules page)`);
 }
