@@ -25,37 +25,6 @@
   column-gap: 0.7rem;
 }
 
-/* ---------- Dein Zug: Beispiel mit drei Würfen ---------- */
-
-.rolls {
-  display: grid;
-  gap: 0.8rem;
-  margin: 0.8rem 0 1rem;
-  padding: 1rem;
-  border-radius: 18px;
-  background: var(--felt);
-  color: var(--felt-text);
-}
-
-.roll {
-  display: grid;
-  grid-template-columns: 4.6rem 1fr;
-  gap: 0.6rem;
-  align-items: center;
-}
-
-.roll-n {
-  margin: 0;
-  font-weight: 800;
-}
-
-@media (max-width: 24rem) {
-  .roll {
-    grid-template-columns: 1fr;
-    gap: 0.3rem;
-  }
-}
-
 .rules strong {
   color: var(--ink-strong);
 }
@@ -90,15 +59,6 @@
   font-size: 0.88rem;
 }
 
-.bonus {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  padding: 0.9rem 1rem;
-  border: 2px solid var(--line);
-  border-radius: 16px;
-}
-
 .bonus-n {
   flex: none;
   display: grid;
@@ -111,10 +71,6 @@
   font-family: var(--font-cards);
   font-weight: var(--font-cards-weight);
   font-size: 1.15rem;
-}
-
-.bonus p {
-  margin: 0;
 }
 
 /* ---------- Unterer Block ---------- */
@@ -285,50 +241,6 @@
 
   .par-got {
     display: none;
-  }
-}
-
-/* ---------- Strategie: Chancen mit zwei Würfen ---------- */
-
-.odds {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0.8rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.odds li {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 0.4rem 0.9rem;
-  align-items: center;
-  padding: 0.6rem 0.8rem;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-}
-
-.odds .dicerow {
-  flex-wrap: nowrap;
-}
-
-.odds-goal {
-  font-weight: 700;
-}
-
-.odds-pct {
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: var(--ink-strong);
-}
-
-@media (max-width: 26rem) {
-  .odds li {
-    grid-template-columns: 1fr auto;
-  }
-
-  .odds .dicerow {
-    grid-column: 1 / -1;
   }
 }
 

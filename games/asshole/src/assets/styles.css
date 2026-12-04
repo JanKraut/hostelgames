@@ -1,39 +1,4 @@
-/* ==========================================================================
-   Asshole: only what this game needs on top of @hostelgames/core (core.css).
-   Sections follow the page from top to bottom.
-   Shared building blocks (fan, goal, section nav, steps, variants, FAQ, fact sheet …)
-   live in core.css; this file only holds what this game does differently.
-   ========================================================================== */
 
-/* ---------- Setup: player count and pack ---------- */
-
-.decks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.6rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.decks li {
-  display: grid;
-  gap: 0.15rem;
-  padding: 0.8rem 1rem;
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line) inset;
-}
-
-.decks b {
-  color: var(--ink-strong);
-  font-size: 1.05rem;
-}
-
-.decks span {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
 
 /* ---------- Setup: card order (8 cards) ---------- */
 

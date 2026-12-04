@@ -183,22 +183,9 @@
   }
 }
 
-.bonus {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  padding: 0.9rem 1rem;
-  border: 2px solid var(--line);
-  border-radius: 16px;
-}
-
 .bonus .cup {
   width: 3.6rem;
   height: 4rem;
-}
-
-.bonus p {
-  margin: 0;
 }
 
 /* ---------- Verantwortungsvoll spielen ---------- */

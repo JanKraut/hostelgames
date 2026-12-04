@@ -7,7 +7,7 @@ seinem eigenen `_includes/` anlegt.
 | Pfad | Inhalt |
 | --- | --- |
 | `eleventy.js` | Eleventy-Plugin, bindet alles unten ein (siehe Kommentar oben in der Datei) |
-| `assets/css/` | Gemeinsames Design, aufgeteilt nach Bereichen: `01-tokens` (Farben hell/dunkel, Schrift), `02-base` (Basis, Layout), `03-cards-dice` (Spielkarten, Holztisch, Würfel), `04-hero`, `05-sitehead` (Kopfzeile, Menüs, Anhänger, Sprachmenü, Flaggen), `06-footer-consent`, `07-switch-share-cta` (Hell/Dunkel, Teilen-Box, QR-Popup, CTA-Knöpfe), `08-factsheet`, `09-blocks` (Kartenfächer, Ziel, Abschnittsnavigation, Schritte, Entscheidung, FAQ …), `10-quickstart`, `11-quiz`. Das Plugin fügt die `NN-*.css` nach jedem Build zu `/assets/core/core.css` zusammen. `sheet.css` (Online-Block) wird einzeln veröffentlicht und nur auf `scoresheet/` geladen. Nur die Datei des Bereichs öffnen, den man ändert. Ein Spiel ändert Styles in seiner `styles.css` |
+| `assets/css/` | Gemeinsames Design, aufgeteilt nach Bereichen: `01-tokens` (Farben hell/dunkel, Schrift), `02-base` (Basis, Layout), `03-cards-dice` (Spielkarten, Holztisch, Würfel), `04-hero`, `05-sitehead` (Kopfzeile, Menüs, Anhänger, Sprachmenü, Flaggen), `06-footer-consent`, `07-switch-share-cta` (Hell/Dunkel, Teilen-Box, QR-Popup, CTA-Knöpfe), `08-factsheet`, `09-blocks` (Kartenfächer, Ziel, Abschnittsnavigation, Schritte, Entscheidung, FAQ …), `10-quickstart`, `11-quiz`, `12-components` (Grafik-Bausteine mehrerer Spiele, siehe „Grafik-Bausteine“). Das Plugin fügt die `NN-*.css` nach jedem Build zu `/assets/core/core.css` zusammen. `sheet.css` (Online-Block) wird einzeln veröffentlicht und nur auf `scoresheet/` geladen. Nur die Datei des Bereichs öffnen, den man ändert. Ein Spiel ändert Styles in seiner `styles.css` |
 | `assets/core.js` | Hell/Dunkel-Schalter, Menüs der Kopfzeile (Sprache merkt es sich), zufälliges Spiel, registriert den Service Worker |
 | `assets/sw.js` | Vorlage des Service Workers (offline), wird pro Seite mit Dateiliste und Hash gefüllt |
 | `includes/` | `sitehead.njk` (Kopf jeder Seite: Menü „Alle Spiele“, QR-Button, Hell/Dunkel, Sprachmenü; bei Spielen Name, Anhänger und Links zu den Seiten aus `pages` der game.json), `gamelogo.njk`, `langmenu.njk`, `themeswitch.njk`, `flags.njk`, `footer.njk` (mit Impressum/Datenschutz), `tracking-head.njk`, `tracking-body.njk` (Einwilligungsbanner), dazu für die Spiele: `card.njk` (Spielkarten-Makros), `share.njk` + `sharebox.njk` (Teilen-Box mit QR-Code, setzt das Layout auf Regeln, Strategie und Kurzanleitung), `redirect.njk` (englische Startseite → gespeicherte Sprache), `hero.njk` (Kopf jeder Spielseite, vom Layout eingefügt: Titel, Einleitung, Bild aus `hero-art.njk` des Spiels, Ziel, auf der Regelseite der Steckbrief), `factsheet.njk` (Steckbrief, gesteuert über `factsheet` in der game.json; Teile `factsheet-players.njk`, `factsheet-gear.njk`, `factsheet-art.njk` kann ein Spiel ersetzen), `quiz.njk` (Übungsquiz als Block am Ende der Regelseite, nur mit `src/assets/quiz.js` des Spiels: Rahmen mit Frage, Ja/Nein, Rückmeldung, Punktestand; Bild der Frage aus `quiz-stage.njk`, Standard zwei Karten „liegt oben“/„deine Karte“, ein Spiel kann es ersetzen), `dice.njk` (Würfel-Makros), `blocks.njk` (Makros `secnav`, `steps`, `variants`, `faq`, `strats`, `mistakes`, `nextSteps`, `standardNextSteps` (vom Layout), `cheatSheet`, `chRule` (Kurzanleitung), `sheetCta`: Abschnittsnavigation, nummerierte Schritte, Varianten, FAQ, Strategielisten, Fehler-Abschnitt, CTA-Karten, Block-CTA; Listen enden mit dem letzten vorhandenen Text) |
@@ -53,6 +53,28 @@ Daten (aus `lib/game.js`).
   Ein Spiel mit anderen Rangnamen setzt nur die Buchstaben über seine Texte (z. B. Schafkopf
   `rules.rO`/`rU`).
 - Würfel (`dice.njk`) zeigen 1–6 Augen.
+
+## Grafik-Bausteine
+
+Grafiken, die mehrere Spiele zeigen, liegen in `assets/css/12-components.css`. Ein Spiel schreibt nur
+das Markup (steht als Kommentar über jedem Block) und setzt höchstens eine Variable in seiner `styles.css`.
+Vor einer eigenen Grafik hier nachsehen:
+
+| Klasse | Was | Variablen | Genutzt von |
+|---|---|---|---|
+| `.decks` | Kästen nebeneinander (Name + Text), z. B. welches Blatt | – | Arschloch, Mau-Mau |
+| `.bonus` | Kasten mit Zahl/Bild links, Text rechts | – | Kniffel, King’s Cup |
+| `.dv-note` | Notiz neben Karten auf dem Filz (fett + Text) | – | Cambio, Shithead |
+| `.tariff` | Punkte-/Tariftabelle, Wert rechtsbündig | `--tariff-col` | Bridge, Doppelkopf, Schafkopf |
+| `.trumps` / `.tp-row` | Trumpfreihenfolge auf dem Filz, Zeile = Gruppe | `--tp-label`, `--tp-gaps` | Doppelkopf, Schafkopf |
+| `.hands` / `.hand` | Beispielhände mit überlappenden Karten | `--hand-gaps` | Doppelkopf, Schafkopf |
+| `.ch-trumps` / `.ch-run` | Trumpfreihenfolge in der Kurzanleitung | – | Doppelkopf, Schafkopf |
+| `.rolls` / `.roll` | Beispielwürfe auf dem Filz | – | Jule, Kniffel |
+| `.odds` | Wahrscheinlichkeiten: Ziel, Würfel, Prozent | – | Jule, Kniffel |
+
+Gleiche Klassennamen mit anderem Aussehen gibt es noch bei `.ladder` (Arschloch, Bridge, President),
+`.values` (Cabo, Cambio) und `.suits` (Bridge, Schafkopf). Das sind verschiedene Grafiken, sie bleiben
+im Spiel. Neue Bausteine bekommen eindeutige Namen.
 
 ## Offene Punkte
 

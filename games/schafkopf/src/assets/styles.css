@@ -42,53 +42,6 @@
   font-size: 0.88rem;
 }
 
-/* ---------- Trumps: 4 Ober, 4 Unter, 6 hearts ---------- */
-
-.trumps {
-  display: grid;
-  gap: 0.7rem;
-  margin: 0.8rem 0 0.35rem;
-  padding: 1rem 0.9rem;
-  border-radius: 18px;
-  background: var(--felt);
-  color: var(--felt-text);
-}
-
-.tp-row {
-  display: grid;
-  grid-template-columns: 5rem 1fr;
-  gap: 0.6rem;
-  align-items: center;
-}
-
-.tp-label {
-  margin: 0;
-  color: var(--felt-soft);
-  font-size: 0.88rem;
-  font-weight: 800;
-}
-
-.tp-cards {
-  display: flex;
-  min-width: 0;
-}
-
-.tp-cards .card {
-  box-shadow: -2px 0 4px var(--shade-18), 0 4px 10px var(--shade-25);
-}
-
-/* Six cards overlap on narrow phones so the row always fits. */
-.tp-cards .card + .card {
-  margin-left: min(5px, calc((100% - var(--w)) / 5 - var(--w)));
-}
-
-@media (max-width: 24rem) {
-  .tp-row {
-    grid-template-columns: 1fr;
-    gap: 0.3rem;
-  }
-}
-
 /* ---------- Trumps: card order (6 cards per suit) ---------- */
 
 .ranks {
@@ -98,78 +51,6 @@
 
 .ranks .card {
   --w: 58px;
-}
-
-/* ---------- Scoring: tariff ---------- */
-
-.tariff {
-  width: 100%;
-  margin: 1rem 0;
-  border-collapse: collapse;
-}
-
-.tariff th,
-.tariff td {
-  padding: 0.55rem 0.7rem;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-
-.tariff thead th {
-  color: var(--muted);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.tariff tbody th {
-  font-weight: 400;
-}
-
-.tariff td {
-  width: 5.5rem;
-  color: var(--ink-strong);
-  font-weight: 800;
-  text-align: right;
-  white-space: nowrap;
-}
-
-/* ---------- Strategy: three example hands (8 cards each) ---------- */
-
-.hands {
-  display: grid;
-  gap: 0.9rem;
-  margin-top: 1rem;
-}
-
-.hand {
-  padding: 0.9rem;
-  border: 2px solid var(--line);
-  border-radius: 16px;
-}
-
-.hand h3 {
-  margin: 0 0 0.6rem;
-}
-
-.hand p {
-  margin: 0.6rem 0 0;
-  color: var(--muted);
-}
-
-.hand-cards {
-  display: flex;
-  min-width: 0;
-}
-
-.hand-cards .card {
-  box-shadow: -2px 0 4px var(--shade-18), 0 4px 10px var(--shade-25);
-}
-
-/* Eight cards overlap on narrow phones so the row always fits. */
-.hand-cards .card + .card {
-  margin-left: min(5px, calc((100% - var(--w)) / 7 - var(--w)));
 }
 
 /* ---------- Strategy: Wenz and Solo ---------- */
@@ -186,32 +67,20 @@
   font-size: 1.2rem;
 }
 
-/* The 14 trumps: label and a row of small cards */
-.ch-trumps {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ch-trumps li {
-  display: grid;
-  grid-template-columns: 4.6rem 1fr;
-  gap: 0.5rem;
-  align-items: center;
-  padding: 0.35rem 0.5rem;
-  border-radius: 10px;
-  background: var(--head-well);
-  font-size: 0.86rem;
-}
-
-.ch-run {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
 .ch-badge {
   font-family: var(--font-cards);
+}
+
+/* Core graphics (12-components.css): width of the label column, cards per row/hand minus one, value column */
+.trumps {
+  --tp-label: 5rem;
+  --tp-gaps: 5;
+}
+
+.hands {
+  --hand-gaps: 7;
+}
+
+.tariff {
+  --tariff-col: 5.5rem;
 }
