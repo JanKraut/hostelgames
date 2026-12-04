@@ -101,9 +101,7 @@
     "ph2b": "2. Face-up",
     "ph2s": "like hand cards",
     "ph3b": "3. Face-down",
-    "ph3s": "flip blind",
-    "stH": "Strategies",
-    "chH": "Cheat sheet"
+    "ph3s": "flip blind"
   },
   "foot": "Have fun at the table. And remember: you’re only the Shithead if you can’t laugh about it.",
   "nfCode": "Error 404",
@@ -324,6 +322,7 @@
     "intro": "Shithead is easy to learn and fun at any age. It takes a bit of skill, but to win you also need some luck. With these simple rules you’ll learn Shithead in a few minutes."
   },
   "quick": {
+    "h": "Cheat sheet",
     "ruleH": "How to play a card",
     "rule": "Play cards whose value is equal to or higher than the pile. If you can’t, pick up the pile.",
     "sp2": "Resets",

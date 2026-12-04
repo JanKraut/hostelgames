@@ -100,9 +100,7 @@
     "ph2b": "2. Avoimet",
     "ph2s": "kuten käsikortit",
     "ph3b": "3. Piilossa",
-    "ph3s": "käännä sokkona",
-    "stH": "Strategiat",
-    "chH": "Lunttilappu"
+    "ph3s": "käännä sokkona"
   },
   "foot": "Hauskoja hetkiä pöydän ääressä. Ja muista: olet Shithead vain, jos et osaa nauraa sille.",
   "quiz": {
@@ -316,6 +314,7 @@
     "intro": "Shithead on helppo oppia ja hauska kaikenikäisille. Se vaatii hieman taitoa, mutta voittaaksesi tarvitset myös vähän tuuria. Näillä yksinkertaisilla säännöillä opit Shitheadin muutamassa minuutissa."
   },
   "quick": {
+    "h": "Lunttilappu",
     "ruleH": "Näin pelaat kortin",
     "rule": "Pelaa kortteja, joiden arvo on yhtä suuri tai suurempi kuin pinon. Jos et voi, nosta pino.",
     "sp2": "Nollaa",

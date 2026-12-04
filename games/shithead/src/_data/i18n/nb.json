@@ -100,9 +100,7 @@
     "ph2b": "2. Åpne",
     "ph2s": "som håndkort",
     "ph3b": "3. Skjulte",
-    "ph3s": "snu blindt",
-    "stH": "Strategier",
-    "chH": "Jukselapp"
+    "ph3s": "snu blindt"
   },
   "foot": "Kos deg ved bordet. Og husk: du er bare Shithead hvis du ikke kan le av det.",
   "quiz": {
@@ -203,6 +201,7 @@
     "intro": "Shithead er lett å lære og morsomt i alle aldre. Litt ferdighet hører med, men for å vinne trenger man også litt flaks. Med disse enkle reglene lærer du Shithead på noen få minutter."
   },
   "quick": {
+    "h": "Jukselapp",
     "ruleH": "Slik legger du",
     "rule": "Spill kort med samme eller høyere verdi enn bunken. Går ikke det, tar du bunken.",
     "sp2": "Nullstiller",

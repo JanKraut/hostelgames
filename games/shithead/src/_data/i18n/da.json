@@ -100,9 +100,7 @@
     "ph2b": "2. Åbne",
     "ph2s": "som håndkort",
     "ph3b": "3. Skjulte",
-    "ph3s": "vend blindt",
-    "stH": "Strategier",
-    "chH": "Snydeseddel"
+    "ph3s": "vend blindt"
   },
   "foot": "God fornøjelse ved bordet. Og husk: du er kun Shithead, hvis du ikke kan grine af det.",
   "quiz": {
@@ -203,6 +201,7 @@
     "intro": "Shithead er let at lære og sjovt i alle aldre. Lidt evner hører med, men for at vinde skal man også have lidt held. Med disse enkle regler lærer du Shithead på få minutter."
   },
   "quick": {
+    "h": "Snydeseddel",
     "ruleH": "Sådan lægger du",
     "rule": "Spil kort, hvis værdi er den samme som eller højere end bunkens. Kan du ikke det, så tag bunken.",
     "sp2": "Nulstiller",

@@ -1,8 +1,7 @@
 {
   "rules": {
     "dnext": "En ambos casos, después le toca al siguiente, en sentido horario.",
-    "startP": "Quien tenga un 4 en la mano lo juega y empieza. Si nadie tiene un 4, empieza la siguiente carta más alta, o sea un 5, y así sucesivamente. Después se sigue en sentido horario.",
-    "chH": "Resumen"
+    "startP": "Quien tenga un 4 en la mano lo juega y empieza. Si nadie tiene un 4, empieza la siguiente carta más alta, o sea un 5, y así sucesivamente. Después se sigue en sentido horario."
   },
   "game": {
     "ctaH": "¿Quieres jugar una partida de verdad?",
@@ -13,5 +12,8 @@
     "quickD": "Todas las reglas clave de Shithead de un vistazo: la regla básica, las cartas especiales y el orden – cabe en una pantalla de celular, ideal junto al juego.",
     "playD": "Juega Shithead gratis en tu navegador contra 1–4 rivales de la computadora. Sin registro, también funciona sin conexión.",
     "playT": "Juega Shithead online – gratis contra bots"
+  },
+  "quick": {
+    "h": "Resumen"
   }
 }

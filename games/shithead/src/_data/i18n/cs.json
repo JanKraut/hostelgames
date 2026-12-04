@@ -100,9 +100,7 @@
     "ph2b": "2. Nahoru",
     "ph2s": "jako z ruky",
     "ph3b": "3. Dolů",
-    "ph3s": "naslepo",
-    "stH": "Strategie",
-    "chH": "Tahák"
+    "ph3s": "naslepo"
   },
   "foot": "Bav se u stolu. A pamatuj: Shithead jsi jen tehdy, když se tomu nedokážeš zasmát.",
   "quiz": {
@@ -203,6 +201,7 @@
     "intro": "Shithead se snadno naučíš a baví v každém věku. Trocha dovednosti k tomu patří, ale k výhře potřebuješ i kus štěstí. S těmito jednoduchými pravidly se Shithead naučíš za pár minut."
   },
   "quick": {
+    "h": "Tahák",
     "ruleH": "Jak vykládat",
     "rule": "Hraj karty, jejichž hodnota je stejná nebo vyšší než na balíčku. Když to nejde, vezmi si balíček.",
     "sp2": "Vynuluje",
