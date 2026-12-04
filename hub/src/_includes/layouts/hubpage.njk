@@ -15,6 +15,8 @@ layout: layouts/hub.njk
 <header class="hero hero-small hubhero">
   <div class="wrap">
     {% set headlogo = "logo.njk" %}
+    {% set headnav = "hubnav.njk" %}
+    {% set headmenu = "hubmenu.njk" %}
     {% include "sitehead.njk" %}
     <h1>{{ p.h1 | safe }}</h1>
     {%- if p.sub %}

@@ -74,8 +74,9 @@ if (themeSwitches.length) {
 // ---------- Menus in the top row: "All games" and the language menu ----------
 // Both are <details>, so they work without JavaScript. Here: only one open at a time,
 // closed on outside click or Escape. The language menu remembers the chosen language.
+// Sections inside a menu (class "nested", e.g. the hub's accordion) are left alone.
 
-const menus = [...document.querySelectorAll(".sitehead details")];
+const menus = [...document.querySelectorAll(".sitehead details:not(.nested)")];
 
 for (const menu of menus) {
   menu.addEventListener("toggle", () => {

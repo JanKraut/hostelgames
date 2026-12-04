@@ -14,9 +14,11 @@ eleventyComputed:
 {%- set t = lang.t -%}
 <header class="hero">
   <div class="wrap">
-    {#- Top row as on every game page (sitehead.njk), without the menu "All games":
-        the hub gets its own menu later. The big logo on the left of that row. -#}
+    {#- Top row as on every game page (sitehead.njk), with the hub's own menu instead of
+        "All games" (hubnav.njk, phones: hubmenu.njk). The big logo on the left of that row. -#}
     {% set headlogo = "logo.njk" %}
+    {% set headnav = "hubnav.njk" %}
+    {% set headmenu = "hubmenu.njk" %}
     {% include "sitehead.njk" %}
     <h1>{{ t.h1 }}</h1>
     <p>{{ t.sub }}</p>
