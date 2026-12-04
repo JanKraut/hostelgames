@@ -1,22 +1,9 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}"
-layout: game
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.rulesT }}"
-  pageDescription: "{{ lang.t.seo.rulesD }}"
----
-{%- from "blocks.njk" import secnav, steps, variants, faq, nextSteps -%}
+{%- from "blocks.njk" import secnav, steps, variants, faq -%}
 {#- Regelseite, eine pro Sprache, in der einheitlichen Gliederung mit festen Anker-IDs:
     Aufbau (setup), Spielablauf (how-to-play), Spielspezifisches (eigene IDs, zwischen Ablauf und
     Wertung), Spielende & Wertung (scoring), Varianten, FAQ. Texte unter `rules`. -#}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{% include "hero.njk" %}
 
 {{ secnav(t.navLabel, [
   ["setup", r.nSetup],
@@ -52,12 +39,5 @@ eleventyComputed:
 
   {{ faq(r) }}
 
-  {{ nextSteps([
-    [t.strategy.ctaQuickH, t.strategy.ctaQuickP, lang.path + "quickstart/", t.strategy.ctaQuickBtn],
-    [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn]
-  ]) }}
-
-  {% include "share.njk" %}
+  {% include "quiz.njk" %}
 </main>
-
-{% include "footer.njk" %}

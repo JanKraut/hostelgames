@@ -1,32 +1,12 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}quickstart/"
-layout: game
-subpath: "quickstart/"
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.quickT }}"
-  pageDescription: "{{ lang.t.seo.quickD }}"
----
 {#- Kurzanleitung: Spickzettel für einen Handybildschirm – Aufbau, Ablauf und Wertung in je
     zwei bis drei Zeilen. Kurzer Titel (`h1`) ohne Unterzeile. Texte unter `quick`. -#}
-{%- from "blocks.njk" import nextSteps -%}
+{%- from "blocks.njk" import cheatSheet, chRule -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
-{% include "hero.njk" %}
 
 <main class="wrap quick">
-  <section id="cheat-sheet">
-    <div class="cheat cheat2">
-      <h2>{{ k.h }}</h2>
-
-      <div class="ch-block ch-rule">
-        <div class="ch-icon" aria-hidden="true">!</div>
-        <div><h3>{{ k.ruleH }}</h3><p>{{ k.rule | safe }}</p></div>
-      </div>
+  {% call cheatSheet(k.h) %}
+      {{ chRule("!", k.ruleH, k.rule) }}
 
       <div class="ch-block">
         <h3>{{ t.rules.setupH }}</h3>
@@ -42,15 +22,5 @@ eleventyComputed:
         <h3>{{ t.rules.scoringH }}</h3>
         <p>{{ k.scoring | safe }}</p>
       </div>
-    </div>
-  </section>
-
-  {{ nextSteps([
-    [k.ctaStratH, k.ctaStratP, lang.path + "strategy/", k.ctaStratBtn],
-    [k.ctaRulesH, k.ctaRulesP, lang.path, k.ctaRulesBtn]
-  ]) }}
-
-  {% include "share.njk" %}
+  {% endcall %}
 </main>
-
-{% include "footer.njk" %}

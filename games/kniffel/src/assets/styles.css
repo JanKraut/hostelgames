@@ -6,20 +6,7 @@
    „Core-Kandidat“: ähnlich wie bei Shithead, aber noch nicht gleich.
    ========================================================================== */
 
-/* ---------- Kopfbereich: fünf geworfene Würfel ---------- */
-
-.throw {
-  display: flex;
-  gap: 0.6rem;
-  justify-content: center;
-  margin: 1.2rem auto 1.5rem;
-}
-
-.throw .die:nth-child(1) { transform: rotate(-14deg) translateY(4px); }
-.throw .die:nth-child(2) { transform: rotate(8deg) translateY(-6px); }
-.throw .die:nth-child(3) { transform: rotate(-4deg); }
-.throw .die:nth-child(4) { transform: rotate(12deg) translateY(-4px); }
-.throw .die:nth-child(5) { transform: rotate(-9deg) translateY(5px); }
+/* ---------- Kopfbereich: fünf geworfene Würfel (Grundform im Core, .throw) ---------- */
 
 @media (max-width: 24rem) {
   .throw {
@@ -31,59 +18,11 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .throw .die {
-    animation: roll 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-
-  .throw .die:nth-child(2) { animation-delay: 0.08s; }
-  .throw .die:nth-child(3) { animation-delay: 0.16s; }
-  .throw .die:nth-child(4) { animation-delay: 0.24s; }
-  .throw .die:nth-child(5) { animation-delay: 0.32s; }
-
-  @keyframes roll {
-    from {
-      transform: translateY(-50px) rotate(-200deg);
-      opacity: 0;
-    }
-  }
-}
-
 /* ---------- Kopfbereich: Steckbrief (nur Abweichungen vom Core) ---------- */
 
 /* Was ihr braucht: fünf Würfel, Block und Stift */
 .fs-gear {
   column-gap: 0.7rem;
-}
-
-.fs-dice {
-  display: flex;
-  gap: 4px;
-}
-
-.die.fs {
-  --d: 24px;
-  padding: 3px;
-  border-radius: 6px;
-  box-shadow: 0 0 0 2px var(--card-ink) inset;
-}
-
-.fs-sheet {
-  width: 34px;
-  height: 38px;
-  fill: var(--paper);
-  stroke: var(--card-ink);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.fs-sheet path {
-  fill: none;
-}
-
-.fs-sheet .fs-pen {
-  fill: var(--red);
 }
 
 /* ---------- Dein Zug: Beispiel mit drei Würfen ---------- */
@@ -266,16 +205,6 @@
   color: var(--felt-text);
   font-size: 1.1rem;
   font-weight: 800;
-}
-
-/* ---------- Würfel: noch zu werfen (gestrichelt, ohne Augen) ---------- */
-
-.die.open {
-  background: transparent;
-  box-shadow: none;
-  outline: 2px dashed currentColor;
-  outline-offset: -2px;
-  opacity: 0.55;
 }
 
 /* ---------- Strategie: Hinweis ---------- */

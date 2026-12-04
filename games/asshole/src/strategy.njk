@@ -1,23 +1,9 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}strategy/"
-layout: game
-subpath: "strategy/"
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.strategyT }}"
-  pageDescription: "{{ lang.t.seo.strategyD }}"
----
-{%- from "blocks.njk" import secnav, strats, mistakes, nextSteps -%}
+{%- from "blocks.njk" import secnav, strats, mistakes -%}
 {#- Strategieseite für Arschloch, einmal pro Sprache. Grundregeln: 32 Karten (7 bis Ass),
     Ass hoch, Arschloch spielt ab Runde 2 aus. Kein Spiel gegen Bots. -#}
 {%- from "card.njk" import card, cardRow -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
-{% include "hero.njk" %}
 
 {%- set navItems = [["principle", s.principleNav], ["swap", s.swapNav]] -%}
 {%- for phase in s.phases %}{% set navItems = (navItems.push([phase.id, phase.h]), navItems) %}{% endfor -%}
@@ -124,13 +110,4 @@ eleventyComputed:
   </section>
 
   {{ mistakes(s) }}
-
-  {{ nextSteps([
-    [s.ctaQuickH, s.ctaQuickP, lang.path + "quickstart/", s.ctaQuickBtn],
-    [s.ctaRulesH, s.ctaRulesP, lang.path, s.ctaRulesBtn]
-  ]) }}
-
-  {% include "share.njk" %}
 </main>
-
-{% include "footer.njk" %}

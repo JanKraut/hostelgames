@@ -40,9 +40,17 @@ import tracking from "./data/tracking.js";
 import { createNav } from "./lib/nav.js";
 import { fontFiles, fontsCss } from "./lib/fonts-css.js";
 import { buildManifest } from "./lib/manifest.js";
-import { sitemapFiles } from "./lib/sitemap.js";
+import { PAGES } from "./lib/games.js";
+import { SUBPATHS, sitemapFiles } from "./lib/sitemap.js";
 
 const CORE = dirname(fileURLToPath(import.meta.url));
+// Pages with header, share box and sections; the tools (scoresheet, play) have their own frame.
+const CONTENT_PAGES = ["rules", "strategy", "quickstart"];
+// Title and description of each page: seo.<key>T and seo.<key>D in the game's i18n.
+export const PAGE_SEO = { rules: "rules", strategy: "strategy", quickstart: "quick", scoresheet: "sheet", play: "play" };
+// Data of the core's own templates (sitemap, manifest, 404): one page (size larger than the
+// number of languages), no layout of a page.
+const NOT_A_PAGE = { pagination: { size: 1000 }, layout: false, eleventyExcludeFromCollections: true };
 const CORE_ASSETS = join(CORE, "assets");
 const INCLUDES = join(CORE, "includes");
 const require = createRequire(import.meta.url);
@@ -89,6 +97,8 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
     manifest: Boolean(site.game) || customManifest,
     ogImage: existsSync(join(assets, "og-image.png")) ? "assets/og-image.png" : null,
     siteScript: existsSync(join(assets, "site.js")),
+    // The practice quiz shows (includes/quiz.njk) as soon as the game has its rules in assets/quiz.js.
+    quiz: existsSync(join(assets, "quiz.js")),
   };
 
   // ---------- Assets ----------
@@ -135,10 +145,44 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
   // in the site's own _includes, so the alias points from there to the core file.
   eleventyConfig.addLayoutAlias("game", relative(join(process.cwd(), includes), join(INCLUDES, "layouts/game.njk")));
 
+  // ---------- Pages of a game: no front matter needed ----------
+  // Every page that game.json can list (src/index.njk, strategy.njk, quickstart.njk, scoresheet.njk,
+  // play.njk) is made once per language, with layout "game", its address (lib/sitemap.js SUBPATHS)
+  // and title / description from seo.<key>T / <key>D (PAGE_SEO). Content pages (rules, strategy,
+  // quick start) also get the header (hero.njk), the share box at the end of <main> and the footer
+  // from the layout. A page's front matter only sets what is special (scripts, styles, its own
+  // eleventyComputed …) and wins over these defaults.
+  if (site.game && languages) {
+    const pageOf = (data) => {
+      const input = data.page?.inputPath;
+      if (!input || basename(dirname(input)) !== basename(srcDir)) return undefined;
+      return Object.keys(PAGES).find((page) => PAGES[page] === basename(input));
+    };
+    const content = (data) => CONTENT_PAGES.includes(pageOf(data));
+    const seo = (data, end) => {
+      const page = pageOf(data);
+      return page ? data.lang?.t.seo?.[`${PAGE_SEO[page]}${end}`] : undefined;
+    };
+    eleventyConfig.addGlobalData("pagination", { data: "languages", size: 1, alias: "lang" });
+    eleventyConfig.addGlobalData("layout", "game");
+    eleventyConfig.addGlobalData("permalink", () => (data) => {
+      const page = pageOf(data);
+      if (!page) throw new Error(`${data.page.inputPath}: not a page of game.json (${Object.values(PAGES).join(", ")}) – set a permalink`);
+      return `${data.lang.path}${SUBPATHS[page]}`;
+    });
+    eleventyConfig.addGlobalData("eleventyComputed", {
+      subpath: (data) => (pageOf(data) ? SUBPATHS[pageOf(data)] : undefined),
+      hero: content,
+      share: content,
+      pageTitle: (data) => seo(data, "T"),
+      pageDescription: (data) => seo(data, "D"),
+    });
+  }
+
   // ---------- sitemap.xml and robots.txt of a game ----------
   if (site.game && languages) {
     for (const [file, text] of Object.entries(sitemapFiles(site, languages))) {
-      eleventyConfig.addTemplate(`hostelgames-${file}.11ty.js`, () => text, { permalink: `/${file}`, eleventyExcludeFromCollections: true });
+      eleventyConfig.addTemplate(`hostelgames-${file}.11ty.js`, () => text, { permalink: `/${file}`, ...NOT_A_PAGE });
     }
   }
 
@@ -147,7 +191,7 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
     const manifestJson = JSON.stringify(buildManifest(site.game, assets), null, 2) + "\n";
     eleventyConfig.addTemplate("hostelgames-manifest.11ty.js", () => manifestJson, {
       permalink: "/manifest.webmanifest",
-      eleventyExcludeFromCollections: true,
+      ...NOT_A_PAGE,
     });
   }
 
@@ -155,9 +199,9 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
   if (site.game) {
     eleventyConfig.addTemplate("404.njk", readFileSync(join(CORE, "pages/404.njk"), "utf8"), {
       permalink: "/404.html",
+      ...NOT_A_PAGE,
       layout: notFoundLayout,
       notFound: true,
-      eleventyExcludeFromCollections: true,
       eleventyComputed: {
         lang: (data) => data.languages[0],
         pageTitle: (data) => `${data.languages[0].t.nfT} · ${data.site.game.name}`,

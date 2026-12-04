@@ -1,23 +1,9 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}strategy/"
-layout: game
-subpath: "strategy/"
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.strategyT }}"
-  pageDescription: "{{ lang.t.seo.strategyD }}"
----
-{%- from "blocks.njk" import secnav, strats, mistakes, nextSteps -%}
+{%- from "blocks.njk" import secnav, strats, mistakes -%}
 {#- Strategieseite für Jule: ehrlich über reines Würfelglück, echte Wahrscheinlichkeiten
     mit Würfeln aus dice.njk, Taktik für die Stumme Jule, passende Varianten und Fehler. -#}
 {%- from "dice.njk" import die, dice -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
-{% include "hero.njk" %}
 
 {{ secnav(t.navLabel, [
   ["principle", s.principleNav],
@@ -73,13 +59,4 @@ eleventyComputed:
   </section>
 
   {{ mistakes(s) }}
-
-  {{ nextSteps([
-    [s.ctaQuickH, s.ctaQuickP, lang.path + "quickstart/", s.ctaQuickBtn],
-    [s.ctaRulesH, s.ctaRulesP, lang.path, s.ctaRulesBtn]
-  ]) }}
-
-  {% include "share.njk" %}
 </main>
-
-{% include "footer.njk" %}

@@ -1,33 +1,13 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}quickstart/"
-layout: game
-subpath: "quickstart/"
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.quickT }}"
-  pageDescription: "{{ lang.t.seo.quickD }}"
----
 {#- Quickstart: kompakter Spickzettel für Mau-Mau – Grundregel, Sonderkarten (7, 8, Bube),
     „Mau!“ / „Mau-Mau!“ und Kartenpunkte. Texte unter `quick`. -#}
-{%- from "blocks.njk" import nextSteps -%}
+{%- from "blocks.njk" import cheatSheet, chRule -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set k = t.quick -%}
-{% include "hero.njk" %}
 
 <main class="wrap quick">
-  <section id="cheat-sheet">
-    <div class="cheat cheat2">
-      <h2>{{ k.h }}</h2>
-
-      <div class="ch-block ch-rule">
-        <div class="ch-icon" aria-hidden="true">5</div>
-        <div><h3>{{ k.ruleH }}</h3><p>{{ k.rule | safe }}</p></div>
-      </div>
+  {% call cheatSheet(k.h) %}
+      {{ chRule("5", k.ruleH, k.rule) }}
 
       <div class="ch-block">
         <h3>{{ r.spH }}</h3>
@@ -54,15 +34,5 @@ eleventyComputed:
           {%- endfor %}
         </ul>
       </div>
-    </div>
-  </section>
-
-  {{ nextSteps([
-    [k.ctaStratH, k.ctaStratP, lang.path + "strategy/", k.ctaStratBtn],
-    [k.ctaRulesH, k.ctaRulesP, lang.path, k.ctaRulesBtn]
-  ]) }}
-
-  {% include "share.njk" %}
+  {% endcall %}
 </main>
-
-{% include "footer.njk" %}

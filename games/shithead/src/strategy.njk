@@ -1,16 +1,3 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}strategy/"
-layout: game
-subpath: "strategy/"
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.strategyT }}"
-  pageDescription: "{{ lang.t.seo.strategyD }}"
----
 {%- from "blocks.njk" import secnav, strats, mistakes, nextSteps -%}
 {%- from "card.njk" import card, stack -%}
 {%- set t = lang.t -%}
@@ -20,8 +7,6 @@ eleventyComputed:
 {%- macro fan(cards) -%}
 <div class="dv-fan">{% for c in cards %}{{ card(c[0], c[1], "sm", c[2]) }}{% endfor %}</div>
 {%- endmacro -%}
-
-{% include "hero.njk" %}
 
 {%- set navItems = [["principle", s.principleNav], ["swap", s.swapNav]] -%}
 {%- for phase in s.phases %}{% set navItems = (navItems.push([phase.id, phase.h]), navItems) %}{% endfor -%}
@@ -116,8 +101,4 @@ eleventyComputed:
     [s.ctaPlayH, s.ctaPlayP, lang.path + "play/", s.ctaPlayBtn],
     [s.ctaRulesH, s.ctaRulesP, lang.path, s.ctaRulesBtn]
   ]) }}
-
-  {% include "share.njk" %}
 </main>
-
-{% include "footer.njk" %}

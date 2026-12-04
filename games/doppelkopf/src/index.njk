@@ -1,16 +1,4 @@
----
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}"
-layout: game
-share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.rulesT }}"
-  pageDescription: "{{ lang.t.seo.rulesD }}"
----
-{%- from "blocks.njk" import secnav, steps, variants, faq, nextSteps -%}
+{%- from "blocks.njk" import secnav, steps, variants, faq -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Trümpfe, Augen,
     Parteien, Spielablauf, Ansagen, Abrechnung, Solos, Varianten, FAQ, Teilen.
     Texte in src/_data/i18n/*.json (unter "rules"). Karten aus card.njk im Core mit den
@@ -18,7 +6,6 @@ eleventyComputed:
 {%- from "card.njk" import card, cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{% include "hero.njk" %}
 
 {{ secnav(t.navLabel, [
   ["setup", r.nSetup],
@@ -203,12 +190,5 @@ eleventyComputed:
 
   {{ faq(r) }}
 
-  {{ nextSteps([
-    [t.strategy.ctaQuickH, t.strategy.ctaQuickP, lang.path + "quickstart/", t.strategy.ctaQuickBtn],
-    [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn]
-  ]) }}
-
-  {% include "share.njk" %}
+  {% include "quiz.njk" %}
 </main>
-
-{% include "footer.njk" %}

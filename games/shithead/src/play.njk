@@ -1,14 +1,4 @@
 ---
-pagination:
-  data: languages
-  size: 1
-  alias: lang
-permalink: "{{ lang.path }}play/"
-layout: game
-subpath: "play/"
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.playT }}"
-  pageDescription: "{{ lang.t.seo.playD }}"
 styles: ["/assets/game/game.css"]
 scripts: ["/assets/game/ui.js"]
 ---
@@ -113,5 +103,3 @@ scripts: ["/assets/game/ui.js"]
 
   <script type="application/json" id="game-text">{{ g | dump | safe }}</script>
 </main>
-
-{% include "footer.njk" %}

@@ -1,7 +1,8 @@
-{#- Practice quiz of every game, from @hostelgames/core. Include it where the quiz belongs
-    ({% include "quiz.njk" %}, usually rules page and quick start). Hidden without JavaScript.
-    It loads the game's own /assets/quiz.js (the rules), which starts the core engine
-    /assets/core/quiz.js. Tests: siteTests({ …, quiz: ["rules", "quickstart"] }).
+{#- Practice quiz of every game, from @hostelgames/core: a block at the end of the rules page, after
+    the FAQ ({% include "quiz.njk" %}, already in every rules page and in scripts/template/).
+    It only shows when the game has src/assets/quiz.js (the rules), which starts the core engine
+    /assets/core/quiz.js – a new quiz is quiz.js + the texts under `quiz`, no change to the page.
+    Hidden without JavaScript. Tests: siteTests({ …, quiz: ["rules"] }).
 
     Texts (i18n), all under `quiz`: h heading (on the quick start quick.tryH, if the game has it),
     lead, q (question), next (button to the next question) and the game's explanations;
@@ -10,6 +11,7 @@
     The picture of the question comes from quiz-stage.njk: core default two cards ("on top"
     quiz.top in #topCard, "your card" quiz.mine in #myCard). A game with another picture (dice …)
     puts its own quiz-stage.njk into its _includes. -#}
+{%- if siteFiles.quiz -%}
 {%- set t = lang.t -%}
 {%- set q = t.quiz -%}
 {%- set quizH = q.h -%}
@@ -31,3 +33,4 @@
   <script type="application/json" id="quiz-text">{{ t.quiz | dump | safe }}</script>
   <script type="module" src="/assets/quiz.js?v={{ assetVersion }}"></script>
 </section>
+{%- endif %}

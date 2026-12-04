@@ -1,7 +1,10 @@
 {#- Frame for every page of a game, from @hostelgames/core (`layout: game`, alias set by the core plugin).
-    Pages set: subpath ("" or "strategy/" …), pageTitle, pageDescription, and optionally
-    share (true: share box with QR code at the bottom, loads qrcode.js right away), styles, classicScripts and scripts (ES modules) as
-    lists of /assets/… paths, notFound (404 page).
+    The core plugin sets for every page of game.json (no front matter needed): layout, address,
+    subpath ("" or "strategy/" …), pageTitle, pageDescription (seo.<page>T / D), and on the rules,
+    strategy and quick start pages hero (header, hero.njk) and share (standard next steps unless the
+    page has its own, share box at the end of <main>, loads qrcode.js right away). Every page gets
+    the footer. Pages may set styles, classicScripts and scripts (ES modules) as lists of
+    /assets/… paths; notFound marks the 404 page.
     The game's own /assets/styles.css is always loaded after core.css (and sheet.css on the page scoresheet/). Name, languages, pages and
     optional alternateName come from game.json (site.game). Optional files detected by the core plugin
     (siteFiles): src/favicon.ico, src/manifest.webmanifest, src/assets/apple-touch-icon.png,
@@ -98,6 +101,23 @@
 </head>
 <body>
 {%- include "tracking-body.njk" %}
+{%- if hero %}
+{% include "hero.njk" %}
+{%- endif %}
+{%- if share %}
+{#- End of <main> on the rules, strategy and quick start pages: the standard next steps (unless the
+    page has its own #next-steps or #play-bots, blocks.njk standardNextSteps) and the share box. -#}
+{%- from "blocks.njk" import standardNextSteps -%}
+{%- set pageEnd %}
+{%- if 'id="next-steps"' not in content and 'id="play-bots"' not in content %}
+  {{ standardNextSteps(lang.t, lang.path, sub, game.pages) }}
+{% endif %}
+{% include "share.njk" %}
+{%- endset %}
+{{ content | replace("</main>", pageEnd + "\n</main>") | safe }}
+{%- else %}
 {{ content | safe }}
+{%- endif %}
+{% include "footer.njk" %}
 </body>
 </html>
