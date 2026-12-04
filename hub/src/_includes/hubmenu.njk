@@ -3,7 +3,7 @@
     Find, the game categories and More as accordion sections (<details name="hubacc">: one open
     at a time, class "nested" so core.js leaves them alone); at the bottom "Play online" and the
     light / dark switch. Same content as hubnav.njk (wide screens), stacked. -#}
-{%- from "hubmenu-macros.njk" import icon, gameHref, href, gameName, players, art, item, sheetList -%}
+{%- from "hubmenu-macros.njk" import icon, gameHref, href, gameName, players, art, item -%}
 {%- set t = lang.t -%}
 {%- set m = t.menu -%}
 {%- set whoUrl = lang.path + hubpages.subpaths("whoStarts")[lang.code] -%}
@@ -71,11 +71,11 @@
             {%- endfor %}
           </div>
           {%- if cat.sheets.length %}
-          <a class="hn-item"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ m.sheets if cat.sheets.length > 1 else m.sheet }}<small>{{ sheetList(cat.sheets, t, m) }}</small></span><span class="hn-arr" aria-hidden="true">→</span></a>
+          <a class="hn-item" href="{{ hubpages.url('sheets', lang) }}#{{ cat.key }}"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ m.sheets if cat.sheets.length > 1 else m.sheet }}</span><span class="hn-arr" aria-hidden="true">→</span></a>
           {%- endif %}
           {%- if cat.key == "dice" %}{{ item("print", m.printSheets, "", m.printSheetsSub, true, m) }}{% endif %}
         </div>
-        <a class="hn-all hm-all">{{ m.all[cat.key] }} <span aria-hidden="true">→</span></a>
+        <a class="hn-all hm-all" href="{{ hubpages.url(cat.key, lang) }}">{{ m.all[cat.key] }} <span aria-hidden="true">→</span></a>
       </div>
     </details>
     {%- endfor %}
@@ -84,7 +84,7 @@
       <summary class="hm-sum hn-sm">{{ m.more }}{{ icon("chev", 14) }}</summary>
       <div class="hm-body">
         <span class="hn-cap">{{ m.helpersH }}</span>
-        <div class="hm-grp">{{ item("hand", m.moreItems.whoStarts, whoUrl) }}{{ item("sheet", m.moreItems.sheetsOnline) }}{{ item("die", m.moreItems.diceOnline, "", "", true, m) }}</div>
+        <div class="hm-grp">{{ item("hand", m.moreItems.whoStarts, whoUrl) }}{{ item("sheet", m.moreItems.sheetsOnline, hubpages.url("sheets", lang)) }}{{ item("die", m.moreItems.diceOnline, "", "", true, m) }}</div>
         <span class="hn-cap">{{ m.learnH }}</span>
         <div class="hm-grp">{{ item("print", m.moreItems.print, "", m.moreItems.printSub, true, m) }}{{ item("quiz", m.moreItems.quiz, "", m.moreItems.quizSub, true, m) }}</div>
         <span class="hn-cap">{{ m.hostelgamesH }}</span>
@@ -93,9 +93,7 @@
     </details>
 
     <div class="hm-foot">
-      {%- if menu.play %}
-      <a class="hn-play" href="{{ gameHref(menu.play, lang, site, 'play/') }}">{{ icon("play", 14) }}{{ m.play }}</a>
-      {%- endif %}
+      <a class="hn-play" href="{{ hubpages.url('online', lang) }}">{{ icon("play", 14) }}{{ m.play }}</a>
       <span class="hm-theme">{% include "themeswitch.njk" %}</span>
     </div>
   </nav>

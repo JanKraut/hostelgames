@@ -57,7 +57,7 @@ function category(key) {
     popular,
     popularSoon: c.popularSoon ?? [],
     more,
-    // Games of this category with an online score sheet (for "Online score sheets for …")
+    // Games of this category with an online score sheet (entry "Online score sheet(s)" if any)
     sheets: games.filter((game) => game.category === key && game.pages.includes("scoresheet")),
   };
 }
@@ -65,6 +65,4 @@ function category(key) {
 export default {
   categories: Object.keys(CONFIG).map(category),
   art: ART,
-  // "Play online": the first game with a game against bots
-  play: games.find((game) => game.pages.includes("play")) ?? null,
 };
