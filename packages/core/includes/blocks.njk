@@ -1,5 +1,6 @@
 {#- Building blocks of the game pages (styles in assets/css/09-blocks.css). Import what a page needs:
       {%- from "blocks.njk" import secnav, steps, variants, faq, strats, mistakes, nextSteps, sheetCta -%}
+    (standardNextSteps is used by the layout.)
     The lists end with the last text that exists: one more FAQ, variant or step is only a
     new text in the game's i18n (faq9q + faq9a, var12, s5h + s5p …), no change to the page. -#}
 
@@ -89,6 +90,49 @@
   </div>
   {%- endfor %}
 </section>
+{%- endmacro %}
+
+{#- Quick start (styles in assets/css/10-quickstart.css). The cheat sheet card with its heading:
+      {% call cheatSheet(k.h) %} … blocks … {% endcall %}      (two=false: one column on wide screens)
+    A highlighted rule with a big icon (text or emoji; extra: more classes on the icon, e.g. "ch-emoji"):
+      {{ chRule("1×", k.ruleH, k.rule) }} -#}
+{% macro cheatSheet(heading, two=true) -%}
+<section id="cheat-sheet">
+    <div class="cheat{% if two %} cheat2{% endif %}">
+      <h2>{{ heading }}</h2>
+{{ caller() }}
+    </div>
+  </section>
+{%- endmacro %}
+
+{% macro chRule(icon, heading, text, extra="") -%}
+<div class="ch-block ch-rule">
+        <div class="ch-icon{% if extra %} {{ extra }}{% endif %}" aria-hidden="true">{{ icon | safe }}</div>
+        <div><h3>{{ heading }}</h3><p>{{ text | safe }}</p></div>
+      </div>
+{%- endmacro %}
+
+{#- The standard next steps of a content page; the layout adds them before the share box when the
+    page has no next steps of its own (no #next-steps or #play-bots). Only pages that game.json has.
+      rules        quick start (strategy.ctaQuick*), strategy (quick.ctaStrat*)
+      strategy     quick start (strategy.ctaQuick*), rules (strategy.ctaRules*)
+      quick start  strategy (quick.ctaStrat*), rules (quick.ctaRules*)
+    Headings and buttons are standard texts; the game only writes the …P texts. -#}
+{% macro standardNextSteps(t, path, sub, pages) -%}
+{%- set items = [] -%}
+{%- set s = t.strategy -%}
+{%- set k = t.quick -%}
+{%- if sub == "" -%}
+  {%- if "quickstart" in pages %}{% set _ = items.push([s.ctaQuickH, s.ctaQuickP, path + "quickstart/", s.ctaQuickBtn]) %}{% endif -%}
+  {%- if "strategy" in pages %}{% set _ = items.push([k.ctaStratH, k.ctaStratP, path + "strategy/", k.ctaStratBtn]) %}{% endif -%}
+{%- elif sub == "strategy/" -%}
+  {%- if "quickstart" in pages %}{% set _ = items.push([s.ctaQuickH, s.ctaQuickP, path + "quickstart/", s.ctaQuickBtn]) %}{% endif -%}
+  {%- set _ = items.push([s.ctaRulesH, s.ctaRulesP, path, s.ctaRulesBtn]) -%}
+{%- elif sub == "quickstart/" -%}
+  {%- if "strategy" in pages %}{% set _ = items.push([k.ctaStratH, k.ctaStratP, path + "strategy/", k.ctaStratBtn]) %}{% endif -%}
+  {%- set _ = items.push([k.ctaRulesH, k.ctaRulesP, path, k.ctaRulesBtn]) -%}
+{%- endif -%}
+{%- if items.length %}{{ nextSteps(items) }}{% endif -%}
 {%- endmacro %}
 
 {#- Compact inline CTA box linking to the online score sheet (rules pages). -#}
