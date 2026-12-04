@@ -124,6 +124,8 @@
     "printSub": "Rules & score sheets",
     "quiz": "Quiz",
     "quizSub": "Test your rules knowledge",
+    "guide": "Guide",
+    "guideSub": "Lists, comparisons & tips",
     "offline": "Play offline",
     "offlineSub": "Rules without Wi-Fi"
   }

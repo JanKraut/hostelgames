@@ -1,0 +1,79 @@
+---
+pagination:
+  data: guide.entries
+  size: 1
+  alias: entry
+permalink: "{{ entry.lang.path }}{{ entry.lang.t[entry.key].slug }}/"
+layout: layouts/hubpage.njk
+---
+{%- from "blocks.njk" import secnav, faq -%}
+{%- from "hubmenu-macros.njk" import gameHref, players -%}
+{#- Guide article (_data/guide.js; texts: <key> in the hub's i18n, labels under `guide`).
+    Top: breadcrumb to the Guide with type and date. Then intro, the games in the article's order
+    (a list: numbered ranking, one text per game under games.<slug>), "How we chose" (outro),
+    FAQ, related articles and "Find more games". Structured data: Article and, for lists, ItemList. -#}
+{%- set t = lang.t -%}
+{%- set p = t[entry.key] -%}
+{%- set g = t.guide -%}
+{%- set a = entry.article -%}
+{%- set games = guide.games(a, lang.code) -%}
+
+{{ secnav(t.navLabel, [
+  ["games", g.gamesNav],
+  ["about", p.outroH],
+  ["faq", t.filter.faqNav]
+]) }}
+
+<main class="wrap article">
+  <p class="crumbs">
+    <a href="{{ hubpages.url('guide', lang) }}">{{ g.name }}</a><span aria-hidden="true"> › </span>{{ g.types[a.type] }}
+    · <time datetime="{{ a.updated }}">{{ g.updated | replace("{date}", guide.dateText(a.updated, lang.code)) }}</time>
+  </p>
+  {%- for para in p.intro %}
+  <p{% if loop.first %} class="lead"{% endif %}>{{ para | safe }}</p>
+  {%- endfor %}
+
+  <section id="games">
+    <ol class="ranking{% if a.type != 'list' %} ranking-plain{% endif %}">
+      {%- for game in games %}
+      <li id="{{ game.slug }}">
+        <h2><span class="rank" aria-hidden="true">{{ loop.index }}</span>{{ game.label }}</h2>
+        <p class="game-meta">
+          {{- t.categories[game.category].name }}{% if game.players %} · {{ players(game, t) }}{% endif %}{% if game.duration %} · {{ game.duration }}{% endif -%}
+        </p>
+        <p>{{ p.games[game.slug] | safe }}</p>
+        {%- if game.soon %}
+        <span class="game-soonbadge">{{ t.menu.soonBadge }}</span>
+        {%- else %}
+        <a class="ctabtn go" href="{{ gameHref(game, lang, site) | trim }}">{{ g.rulesBtn | replace("{game}", game.label) }}<span class="go-ic" aria-hidden="true"></span></a>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section id="about">
+    <h2>{{ p.outroH }}</h2>
+    {%- for para in p.outro %}
+    <p>{{ para | replace("{az}", hubpages.url("az", lang)) | safe }}</p>
+    {%- endfor %}
+  </section>
+
+  {{ faq(p) }}
+
+  {%- set related = guide.relatedTo(a) %}
+  {% include "guidelinks.njk" %}
+
+  {% include "filterlinks.njk" %}
+</main>
+
+{%- set items = [] %}
+{%- for game in games %}{% set items = (items.push({ "@type": "ListItem", "position": loop.index, "name": game.label }), items) %}{% endfor %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", "headline": p.h1, "description": p.seoD, "inLanguage": lang.htmlLang, "datePublished": a.date, "dateModified": a.updated,
+      "author": { "@type": "Organization", "name": "Hostelgames" }, "publisher": { "@type": "Organization", "name": "Hostelgames" } },
+    { "@type": "ItemList", "name": p.h1, "itemListOrder": "https://schema.org/ItemListOrderAscending" if a.type == "list" else "https://schema.org/ItemListUnordered", "itemListElement": items }
+  ]
+} | dump | safe }}</script>

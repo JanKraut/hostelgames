@@ -88,7 +88,7 @@
         <span class="hn-cap">{{ m.learnH }}</span>
         <div class="hm-grp">{{ item("print", m.moreItems.print, "", m.moreItems.printSub, true, m) }}{{ item("quiz", m.moreItems.quiz, "", m.moreItems.quizSub, true, m) }}</div>
         <span class="hn-cap">{{ m.hostelgamesH }}</span>
-        <div class="hm-grp">{{ item("offline", m.moreItems.offline, offUrl, m.moreItems.offlineSub) }}</div>
+        <div class="hm-grp">{{ item("book", m.moreItems.guide, hubpages.url("guide", lang) if guide.list.length else "", m.moreItems.guideSub, not guide.list.length, m) }}{{ item("offline", m.moreItems.offline, offUrl, m.moreItems.offlineSub) }}</div>
       </div>
     </details>
 

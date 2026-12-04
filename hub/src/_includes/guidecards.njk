@@ -1,0 +1,22 @@
+{#- Import with context (uses hubpages and guide). Article cards of the Guide (overview guide.njk, "Related" in guidelinks.njk and below articles):
+    small picture (art from _data/guide.js), type, title (h1 of the article), teaser, date. -#}
+{%- from "hubmenu-macros.njk" import art -%}
+
+{% macro guideCard(a, lang, t, h="h3") -%}
+{%- set at = t[a.key] -%}
+<a class="gcard" href="{{ hubpages.url(a.key, lang) }}" data-type="{{ a.type }}">
+  {{ art(a.art) }}
+  <span class="gcard-type">{{ t.guide.types[a.type] }}</span>
+  <{{ h }} class="gcard-title">{{ at.h1 }}</{{ h }}>
+  <span class="gcard-teaser">{{ at.teaser }}</span>
+  <time class="gcard-date" datetime="{{ a.updated }}">{{ guide.dateText(a.updated, lang.code) }}</time>
+</a>
+{%- endmacro %}
+
+{% macro guideCards(list, lang, t, h="h3") -%}
+<ul class="gcards">
+  {%- for a in list %}
+  <li data-type="{{ a.type }}">{{ guideCard(a, lang, t, h) }}</li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}

@@ -1,0 +1,38 @@
+---
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+layout: layouts/hubpage.njk
+textKey: guide
+script: guide.js
+eleventyComputed:
+  subpath: "{{ lang.t.guide.slug }}/"
+  pageTitle: "{{ lang.t.guide.seoT }}"
+  pageDescription: "{{ lang.t.guide.seoD }}"
+---
+{%- from "guidecards.njk" import guideCards with context -%}
+{#- Guide overview in blog view: every article shown on this site (_data/guide.js), newest
+    first, as cards. Filter buttons by type (assets/guide.js, choice kept as ?t=list), only types
+    that have articles. Without articles (none live yet) the page is not built at all
+    (guide.11tydata.js) and the menu shows the Guide as "soon". Texts under `guide`. -#}
+{%- set t = lang.t -%}
+{%- set g = t.guide -%}
+{%- set types = [] -%}
+{%- for type in guide.types %}{% for a in guide.list %}{% if a.type == type and type not in types %}{% set types = (types.push(type), types) %}{% endif %}{% endfor %}{% endfor -%}
+
+<main class="wrap guide">
+  {%- if types.length > 1 %}
+  <div class="fbar js-only">
+    <div class="fseg" role="group" aria-label="{{ g.typeLabel }}">
+      <button type="button" class="fbtn" data-type="" aria-pressed="true">{{ g.allTypes }}</button>
+      {%- for type in types %}
+      <button type="button" class="fbtn" data-type="{{ type }}" aria-pressed="false">{{ g.typesPl[type] }}</button>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endif %}
+  {{ guideCards(guide.list, lang, t, "h2") }}
+
+  {% include "filterlinks.njk" %}
+</main>

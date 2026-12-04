@@ -1,0 +1,42 @@
+{
+  "slug": "best-hostel-games",
+  "seoT": "The 8 Best Hostel Games: Card, Dice & Drinking Games for Backpackers | Hostelgames",
+  "seoD": "Shithead, King’s Cup, Asshole & more: the best games for hostels, common rooms and hostel bars – quick to learn, little gear needed, no shared language required.",
+  "h1": "The best hostel games",
+  "sub": "The games that bring strangers to one table – quick to explain, with hardly any gear.",
+  "teaser": "Our top 8 for the common room, the hostel bar and the night bus – from the classic card game to the drinking game.",
+  "intro": [
+    "In the common room, at the hostel bar or on the night bus: these games bring strangers to one table. They’re quick to explain, need hardly any gear and work even when not everyone speaks the same language.",
+    "Here is our ranking – from the classic you’ll find in almost every hostel to the dice game for in between."
+  ],
+  "games": {
+    "shithead": "The classic: travel through hostels and sooner or later you’ll run into a round of Shithead. The rules take a few minutes to explain, one standard deck is enough, and anyone from 2 to 10 people can join. Since the game ends with one loser rather than one winner, there’s always something to talk about.",
+    "kingscup": "The drinking game for the common room: the cards lie in a circle around a cup, and every card you draw brings a rule. Perfect for getting talking with lots of strangers – and it works just as well with alcohol-free drinks.",
+    "asshole": "Whoever gets rid of their cards first becomes king; whoever is left is the Asshole – and has to hand over their best cards in the next round. The changing ranks create rivalries that last all night. A very similar version is called President.",
+    "cabo": "A memory game with cards: you only know some of your face-down cards, peek, swap and call “Cabo” when you think you have the lowest total. Quick to explain, with real tactics.",
+    "kniffel": "Five dice, three rolls, thirteen boxes: Kniffel – the German take on Yahtzee – is learned in a single round. It even works solo or for two, and the score sheet is online in case nobody has a pad.",
+    "maumau": "Match the suit or the rank – that’s all you need to know to join in. That makes Mau-Mau perfect for mixed groups where not everyone speaks the same language. Many countries have similar games under another name.",
+    "cambio": "Cabo’s relative: four face-down cards, a good memory, and the lowest total wins. If you like Cabo, you should definitely try Cambio – and the other way round.",
+    "jule": "The simplest game on the list: with a single die you go for the numbers 1 to 6 in a row – and all the way back. Perfect for in between and for big groups of up to 10 people."
+  },
+  "outroH": "How we chose",
+  "outro": [
+    "This list is for games that really work in a hostel group: they take a few minutes to explain, need at most a deck of cards or a few dice, work with several people and can be explained with hands and feet.",
+    "Your favourite is missing? <a href=\"{az}\">All games A–Z</a> lists every game on Hostelgames – with filters for number of players, playing time and category."
+  ],
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "What is the most popular hostel game?",
+      "a": "Shithead – hardly any card game turns up in hostels around the world as often. Many people learn it on their first trip."
+    },
+    {
+      "q": "What should I pack for hostel games?",
+      "a": "A standard deck of cards covers most games on this list. Add a few dice for the dice games – the online score sheet replaces pen and paper."
+    },
+    {
+      "q": "Which games work for lots of people?",
+      "a": "Shithead and Jule work with up to 10 people, King’s Cup even with up to 12. Find more ideas under “Games for large groups”."
+    }
+  ]
+}

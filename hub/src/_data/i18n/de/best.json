@@ -1,0 +1,42 @@
+{
+  "slug": "die-besten-hostelspiele",
+  "seoT": "Die 8 besten Hostelspiele: Karten-, Würfel- & Trinkspiele für Backpacker | Hostelgames",
+  "seoD": "Shithead, King’s Cup, Arschloch & Co.: die besten Spiele für Hostel, Gemeinschaftsraum und Hostelbar – schnell erklärt, mit wenig Material und auch ohne gemeinsame Sprache.",
+  "h1": "Die besten Hostelspiele",
+  "sub": "Die Spiele, die Fremde an einen Tisch bringen – schnell erklärt, mit kaum Material.",
+  "teaser": "Unsere Top 8 für Gemeinschaftsraum, Hostelbar und Nachtbus – vom Kartenspiel-Klassiker bis zum Trinkspiel.",
+  "intro": [
+    "Ob im Gemeinschaftsraum, an der Hostelbar oder im Nachtbus: Diese Spiele bringen Fremde an einen Tisch. Sie sind schnell erklärt, brauchen kaum Material und funktionieren auch, wenn nicht alle dieselbe Sprache sprechen.",
+    "Hier ist unsere Rangliste – vom Klassiker, den man in fast jedem Hostel antrifft, bis zum Würfelspiel für zwischendurch."
+  ],
+  "games": {
+    "shithead": "Der Klassiker schlechthin: Wer in Hostels unterwegs ist, trifft früher oder später auf eine Runde Shithead. Die Regeln sind in ein paar Minuten erklärt, ein normales Kartendeck reicht, und von 2 bis 10 Leuten kann jeder mitspielen. Weil am Ende ein Verlierer statt eines Gewinners feststeht, ist für Gesprächsstoff gesorgt.",
+    "kingscup": "Das Trinkspiel für den Gemeinschaftsraum: Die Karten liegen im Kreis um einen Becher, jede gezogene Karte bringt eine Regel. Ideal, um mit vielen Fremden ins Gespräch zu kommen – und es funktioniert genauso gut mit alkoholfreien Getränken.",
+    "asshole": "Wer zuerst alle Karten los ist, wird König; wer übrig bleibt, ist das Arschloch – und muss in der nächsten Runde seine besten Karten abgeben. Die wechselnden Ränge sorgen für Rivalitäten, die den ganzen Abend halten. Eine sehr ähnliche Variante heißt President.",
+    "cabo": "Ein Gedächtnisspiel mit Karten: Du kennst nur einen Teil deiner verdeckten Karten, schaust nach, tauschst und rufst „Cabo“, wenn du glaubst, die niedrigste Summe zu haben. Schnell erklärt, aber mit echtem Taktik-Anteil.",
+    "kniffel": "Fünf Würfel, drei Würfe, dreizehn Felder: Kniffel kennen fast alle, und wer es nicht kennt, lernt es in einer Runde. Es geht sogar allein oder zu zweit – und den Spielblock gibt es online, falls kein Block dabei ist.",
+    "maumau": "Gleiche Farbe oder gleicher Wert – mehr muss man nicht wissen, um mitzuspielen. Deshalb passt Mau-Mau perfekt in gemischte Runden, in denen nicht alle dieselbe Sprache sprechen. In vielen Ländern gibt es ähnliche Spiele unter anderem Namen.",
+    "cambio": "Der Verwandte von Cabo: vier verdeckte Karten, ein gutes Gedächtnis, und am Ende gewinnt die niedrigste Summe. Wer Cabo mag, sollte Cambio unbedingt ausprobieren – und umgekehrt.",
+    "jule": "Das einfachste Spiel auf der Liste: Mit einem einzigen Würfel geht es um die Zahlen von 1 bis 6 der Reihe nach – und wieder zurück. Perfekt für zwischendurch und für große Runden bis 10 Leute."
+  },
+  "outroH": "Wie wir ausgewählt haben",
+  "outro": [
+    "Auf diese Liste kommen Spiele, die in einer Hostel-Runde wirklich funktionieren: Sie sind in wenigen Minuten erklärt, brauchen höchstens ein Kartendeck oder ein paar Würfel, gehen mit mehreren Leuten und lassen sich auch mit Händen und Füßen erklären.",
+    "Dein Lieblingsspiel fehlt? In der Liste <a href=\"{az}\">Alle Spiele A–Z</a> findest du alle Spiele auf Hostelgames – mit Filtern für Spieleranzahl, Dauer und Kategorie."
+  ],
+  "faqH": "Häufige Fragen",
+  "faq": [
+    {
+      "q": "Welches Hostelspiel ist am bekanntesten?",
+      "a": "Shithead – kaum ein Kartenspiel trifft man in Hostels auf der ganzen Welt so oft an. Viele lernen es auf ihrer ersten Reise."
+    },
+    {
+      "q": "Was sollte ich für Hostelspiele einpacken?",
+      "a": "Ein normales Kartendeck reicht für die meisten Spiele auf dieser Liste. Für Würfelspiele kommen ein paar Würfel dazu – Block und Stift ersetzt der Online-Spielblock."
+    },
+    {
+      "q": "Welche Spiele gehen mit vielen Leuten?",
+      "a": "Shithead und Jule gehen mit bis zu 10 Leuten, King’s Cup sogar mit bis zu 12. Mehr Ideen findest du unter „Spiele für große Gruppen“."
+    }
+  ]
+}
