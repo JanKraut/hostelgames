@@ -14,7 +14,7 @@ for (const lang of languages) {
     for (const href of targets) await expect(page.locator(`section${href}`), href).toHaveCount(1);
     await expect(page.locator(".hero .goal")).toBeVisible();
     await expect(page.locator(".ranks .card")).toHaveCount(13);
-    await expect(page.locator(".ladder li")).toHaveCount(5);
+    await expect(page.locator(".fig-ladder li")).toHaveCount(5);
     await expect(page.locator(".variants li")).toHaveCount(7);
     await expect(page.locator(".hero #factsheet .fs-cards .card")).toHaveCount(2);
   });
