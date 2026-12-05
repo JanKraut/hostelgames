@@ -45,26 +45,191 @@
   padding-bottom: 2rem;
 }
 
-/* Jump links to the categories, above the first section */
-.cats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+/* ---------- Start page: the big game in the header, cards, dice and a cup ---------- */
+
+/* Box of the most popular game (menu.js: HERO) and the picture next to it; phones: picture on top */
+.hub-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 1.6rem;
 }
 
-.cats a {
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  padding: 0.3rem 0.9rem;
+.hub-feature {
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+  padding: 1.1rem 1.3rem;
+  border-radius: 1rem;
   background: var(--surface);
   color: var(--ink);
+  box-shadow: 0 8px 24px var(--shade-12);
+}
+
+.hub-feature-card {
+  flex: none;
+}
+
+.hub-feature-card .card {
+  --w: 62px;
+  rotate: -6deg;
+}
+
+.hub-feature h2 {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.hero .hub-feature p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.hub-feature-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.hub-feature-btns .ctabtn.go,
+.pop .ctabtn.go {
+  margin-inline: 0;
+}
+
+/* Dark button next to the arrow button: play against bots */
+.hub-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 6px;
+  background: var(--card-ink);
+  color: var(--felt);
   font-weight: 700;
   text-decoration: none;
 }
 
-.cats a:hover {
+.hub-play:hover {
+  box-shadow: 0 4px 12px var(--shade-20);
+}
+
+/* Picture: card fan with the Shithead card, two dice, the cup of the drinking games */
+.hub-art {
+  position: relative;
+  width: 15rem;
+  height: 12rem;
+}
+
+.hub-art .fan {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 12rem;
+  height: 8.5rem;
+  margin: 0;
+  translate: -50% 0;
+}
+
+.hub-art .card {
+  --w: 62px;
+}
+
+.hub-art-dice {
+  position: absolute;
+  bottom: 0.3rem;
+  left: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hub-art-dice .die {
+  --d: 36px;
+}
+
+.hub-art-dice .die:first-child {
+  rotate: -12deg;
+}
+
+.hub-art-dice .die:last-child {
+  rotate: 9deg;
+  translate: 0 -6px;
+}
+
+.hub-art .hub-art-cup {
+  position: absolute;
+  right: 0.2rem;
+  bottom: 0;
+  width: 4.4rem;
+  height: 5rem;
+  rotate: 6deg;
+}
+
+@media (max-width: 40rem) {
+  .hub-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hub-art {
+    order: -1;
+    justify-self: center;
+  }
+}
+
+/* ---------- Start page: popular games ---------- */
+
+/* Heading, quick filters (wide screens only) and "All games A–Z", then the game tiles */
+.pop-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+}
+
+.pop-head h2 {
+  margin: 0;
+}
+
+.pop-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pop-filters a {
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pop-filters a:hover {
   border-color: var(--gold-line);
+}
+
+@media (max-width: 40rem) {
+  .pop-filters {
+    display: none;
+  }
+
+  .pop-links {
+    justify-content: flex-start;
+  }
 }
 
 /* One section per category (Card games, Drinking games, Dice games) */

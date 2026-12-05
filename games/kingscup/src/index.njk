@@ -2,7 +2,8 @@
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Die Karten (A–K), Die Könige, Verantwortungsvoll spielen, Varianten, FAQ, Teilen. -#}
 {%- from "card.njk" import card -%}
-{%- from "ring.njk" import ring, cup -%}
+{%- from "ring.njk" import ring -%}
+{%- from "cup.njk" import cup -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {#- Rang, Key in den Texten, Farbe für die Beispielkarte (Reihenfolge = Kartenwert). -#}

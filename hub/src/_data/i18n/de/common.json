@@ -3,9 +3,19 @@
     "title": "Hostel Games – Kartenspiele aus allen Hostels der Welt",
     "description": "Regeln, Strategie, Spickzettel und Spiele gegen Bots für die Kartenspiele, die in Hostels auf der ganzen Welt gespielt werden."
   },
-  "h1": "Die Kartenspiele aus den Hostels der Welt",
-  "sub": "Regeln in ein paar Minuten lernen, dann losspielen.",
-  "catsNav": "Kategorien",
+  "h1": "Die Spiele aus den Hostels der Welt",
+  "sub": "Karten-, Würfel- und Trinkspiele – Regeln in ein paar Minuten lernen, in bis zu 15 Sprachen. Kostenlos und ohne Anmeldung.",
+  "feature": {
+    "text": "Das beliebteste Kartenspiel in Hostels weltweit",
+    "rules": "Regeln lernen",
+    "bots": "Online gegen Bots"
+  },
+  "popular": {
+    "h": "Beliebt in den Hostels",
+    "lead": "Die Spiele, die man auf Reisen am häufigsten lernt.",
+    "filters": "Spiele finden",
+    "all": "Alle Spiele A–Z"
+  },
   "categories": {
     "cards": {
       "name": "Kartenspiele",
