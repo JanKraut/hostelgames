@@ -1,7 +1,8 @@
-{%- from "blocks.njk" import secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {#- Strategieseite für Cambio (52 + 2 Joker, roter König −1, schwarzer König anschauen & tauschen,
     Abwerfen eigener und fremder Karten, gesperrte Karten nach „Cambio“). Kein Spiel gegen Bots. -#}
 {%- from "card.njk" import card -%}
+{%- from "figures.njk" import specials -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
@@ -15,32 +16,24 @@
 ]) }}
 
 <main class="wrap">
-  <section id="principle">
-    <h2>{{ s.principleH }}</h2>
-    <p class="lead">{{ s.principle | safe }}</p>
+  {% call section("principle", s.principleH, s.principle) %}
     {{ strats(s.principleItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="memory">
-    <h2>{{ s.memH }}</h2>
-    <p class="lead">{{ s.memLead | safe }}</p>
+  {% call section("memory", s.memH, s.memLead) %}
     {{ strats(s.memItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="powers">
-    <h2>{{ s.powH }}</h2>
-    <p class="lead">{{ s.powLead | safe }}</p>
-    <div class="specials">
-      <div class="sp"><div class="v-pair">{{ card("7", "♥", "xs") }}{{ card("8", "♣", "xs") }}</div><div><h3>{{ s.pow7h }}</h3><p>{{ s.pow7p | safe }}</p></div></div>
-      <div class="sp"><div class="v-pair">{{ card("9", "♠", "xs") }}{{ card("10", "♦", "xs") }}</div><div><h3>{{ s.pow9h }}</h3><p>{{ s.pow9p | safe }}</p></div></div>
-      <div class="sp"><div class="v-pair">{{ card("J", "♦", "xs") }}{{ card("Q", "♠", "xs") }}</div><div><h3>{{ s.powJh }}</h3><p>{{ s.powJp | safe }}</p></div></div>
-      <div class="sp"><div class="v-pair">{{ card("K", "♣", "xs") }}{{ card("K", "♠", "xs") }}</div><div><h3>{{ s.powKh }}</h3><p>{{ s.powKp | safe }}</p></div></div>
-    </div>
-  </section>
+  {% call section("powers", s.powH, s.powLead) %}
+    {{ specials([
+      { cards: [["7", "♥"], ["8", "♣"]], h: s.pow7h, p: s.pow7p },
+      { cards: [["9", "♠"], ["10", "♦"]], h: s.pow9h, p: s.pow9p },
+      { cards: [["J", "♦"], ["Q", "♠"]], h: s.powJh, p: s.powJp },
+      { cards: [["K", "♣"], ["K", "♠"]], h: s.powKh, p: s.powKp }
+    ]) }}
+  {% endcall %}
 
-  <section id="stacking">
-    <h2>{{ s.stackH }}</h2>
-    <p class="lead">{{ s.stackLead | safe }}</p>
+  {% call section("stacking", s.stackH, s.stackLead) %}
 
     {#- Beispiel für fremdes Abwerfen: fremde 6 auf die offene 6 legen, eigene Dame (10) rübergeben. -#}
     <figure class="crossvis">
@@ -66,13 +59,11 @@
 
     {{ strats(s.stackItems) }}
     <p class="notup">{{ s.stackWarn | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="calling">
-    <h2>{{ s.callH }}</h2>
-    <p class="lead">{{ s.callLead | safe }}</p>
+  {% call section("calling", s.callH, s.callLead) %}
     {{ strats(s.callItems) }}
-  </section>
+  {% endcall %}
 
   {{ mistakes(s) }}
 </main>

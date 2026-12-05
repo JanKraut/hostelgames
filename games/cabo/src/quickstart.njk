@@ -1,6 +1,6 @@
 {#- Quickstart: kompakter Spickzettel für Cabo – Ablauf, Kartenwerte, Fähigkeiten,
     Multi-Tausch und „Cabo“ ansagen. Texte unter `quick`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 
@@ -8,8 +8,7 @@
   {% call cheatSheet(k.h) %}
       {{ chRule("4", k.ruleH, k.rule) }}
 
-      <div class="ch-block">
-        <h3>{{ t.rules.valH }}</h3>
+      {% call chBlock(t.rules.valH) %}
         <ul class="ch-vals" role="list">
           <li class="best"><span class="ch-card r" aria-hidden="true">K<small>♥♦</small></span><b>0</b></li>
           <li><span class="ch-card" aria-hidden="true">A<small>♠</small></span><b>1</b></li>
@@ -18,10 +17,9 @@
           <li><span class="ch-card r" aria-hidden="true">Q<small>♦</small></span><b>12</b></li>
           <li><span class="ch-card" aria-hidden="true">K<small>♠♣</small></span><b>13</b></li>
         </ul>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ t.rules.powH }}</h3>
+      {% call chBlock(t.rules.powH) %}
         <ul class="ch-powers" role="list">
           <li><span class="ch-pair" aria-hidden="true"><span class="ch-card">7<small>♣</small></span><span class="ch-card r">8<small>♦</small></span></span><span>{{ k.pow7 | safe }}</span></li>
           <li><span class="ch-pair" aria-hidden="true"><span class="ch-card r">9<small>♥</small></span><span class="ch-card">10<small>♠</small></span></span><span>{{ k.pow9 | safe }}</span></li>
@@ -29,15 +27,10 @@
           <li><span class="ch-pair" aria-hidden="true"><span class="ch-card">K<small>♣</small></span></span><span>{{ k.powK | safe }}</span></li>
         </ul>
         <p class="ch-note">{{ k.powNote | safe }}</p>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ k.endH }}</h3>
-        <ul class="ch-rows" role="list">
-          <li><span class="ch-badge" aria-hidden="true">2→1</span><span>{{ k.multi | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">📣</span><span>{{ k.cabo | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">100</span><span>{{ k.score | safe }}</span></li>
-        </ul>
-      </div>
+      {% call chBlock(k.endH) %}
+        {{ chRows([["2→1", k.multi], ["📣", k.cabo], ["100", k.score]]) }}
+      {% endcall %}
   {% endcall %}
 </main>

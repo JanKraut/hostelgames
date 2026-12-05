@@ -1,7 +1,7 @@
 {#- Quickstart: kompakter Spickzettel für Jule – Grundregel, Hin- und Rückweg mit
     Würfeln, Umdrehen & Gewinnen, Stumme Jule. Texte unter `quick`. -#}
 {%- from "dice.njk" import die -%}
-{%- from "blocks.njk" import cheatSheet, chRule -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 
@@ -9,8 +9,7 @@
   {% call cheatSheet(k.h) %}
       {{ chRule("1×", k.ruleH, k.rule) }}
 
-      <div class="ch-block">
-        <h3>{{ k.pathH }}</h3>
+      {% call chBlock(k.pathH) %}
         <div class="ch-path" role="img" aria-label="{{ k.pathAlt }}">
           <div class="ch-row">
             <span class="ch-dir">{{ t.rules.sheetUp }} →</span>
@@ -22,12 +21,11 @@
           </div>
         </div>
         <p class="ch-note">{{ k.turnaround | safe }}</p>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ t.rules.winH }}</h3>
+      {% call chBlock(t.rules.winH) %}
         <p>{{ k.win | safe }}</p>
-      </div>
+      {% endcall %}
 
       {{ chRule("🤫", t.rules.silentH, k.silent, "ch-emoji") }}
   {% endcall %}

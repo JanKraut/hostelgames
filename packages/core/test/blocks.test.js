@@ -28,6 +28,19 @@ test("decide: question, branches with optional text and steps, next line", () =>
   assert.doesNotMatch(html, /dqs/);
 });
 
+test("decide: branch kind and note", () => {
+  const html = render(`{% from "blocks.njk" import decide %}{{ decide(d) }}`, { d: { q: "Fits?", branches: [{ h: "Yes", kind: "yes" }, { h: "No", kind: "no", note: "Or pick up" }] } });
+  assert.match(html, /<div class="br yes-br">/);
+  assert.match(html, /<div class="br no-br">.*<p class="bp bnote">Or pick up<\/p>/);
+});
+
+test("chRows: badge rows, optional class and round badges", () => {
+  const html = render(`{% from "blocks.njk" import chRows %}{{ chRows([["1", "<b>one</b>"], ["→", "two", "last"]], round=true) }}`);
+  assert.equal(count(html, 'class="ch-badge round"'), 2);
+  assert.match(html, /<li><span class="ch-badge round" aria-hidden="true">1<\/span><span><b>one<\/b><\/span><\/li>/);
+  assert.match(html, /<li class="last">/);
+});
+
 test("chBlock: heading and text, or more content as call block", () => {
   assert.match(render(`{% from "blocks.njk" import chBlock %}{{ chBlock("Deal", "5 each") }}`), /^<div class="ch-block"> <h3>Deal<\/h3> <p>5 each<\/p> <\/div>$/);
   assert.match(render(`{% from "blocks.njk" import chBlock %}{% call chBlock("Values") %}<ul></ul>{% endcall %}`), /<h3>Values<\/h3> <ul><\/ul>/);
@@ -62,6 +75,8 @@ test("ruleCards, cardPoints, tariff", () => {
   assert.match(points, /<li class="best">/);
   assert.match(points, /class="pt-cards"/);
   assert.match(points, /<span class="pt-label">Face cards<\/span>/);
+  assert.match(points, /<ul class="points wide"/); // labels → wider boxes
+  assert.doesNotMatch(render(`{% from "figures.njk" import cardPoints %}{{ cardPoints([{ cards: [["A", "♠"]], value: "4" }], "sm") }}`), /wide/);
 
   const table = render(`{% from "figures.njk" import tariff %}{{ tariff(["Game", "Points"], [["Sauspiel", "20"], ["Solo", "50"]]) }}`);
   assert.equal(count(table, '<th scope="col">'), 2);

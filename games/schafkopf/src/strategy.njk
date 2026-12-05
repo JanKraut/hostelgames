@@ -1,9 +1,10 @@
-{%- from "blocks.njk" import secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {#- Strategieseite für Schafkopf: Grundprinzip, Hand bewerten (drei Beispielhände), Sau rufen,
     als Spieler, als Gegenspieler, Schmieren & Zählen, Wenz & Solo, Fehler. Texte unter
     `strategy`. Karten mit französischen Farben und den Rang-Buchstaben aus rules.rO/rU/rK/rA
     (wie auf der Regelseite). -#}
 {%- from "card.njk" import card, cardRow -%}
+{%- from "figures.njk" import ruleCards, hands -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 {%- set r = t.rules -%}
@@ -21,71 +22,43 @@
 ]) }}
 
 <main class="wrap">
-  <section id="principle">
-    <h2>{{ s.principleH }}</h2>
-    <p class="lead">{{ s.principle | safe }}</p>
+  {% call section("principle", s.principleH, s.principle) %}
     {{ strats(s.principleItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="hand">
-    <h2>{{ s.handH }}</h2>
-    <p class="lead">{{ s.handLead | safe }}</p>
+  {% call section("hand", s.handH, s.handLead) %}
     {#- Drei Beispielhände mit je acht Karten: Trümpfe links, dann die Farben. -#}
-    <div class="hands" role="group" aria-label="{{ s.handAlt }}">
-      {%- for h in [
+    {%- set hs = [] %}
+    {%- for h in [
         ["Sau", [[O, "♠"], [U, "♣"], [U, "♦"], [A, "♥"], ["9", "♥"], [A, "♣"], ["10", "♣"], ["7", "♠"]]],
         ["Wenz", [[U, "♣"], [U, "♠"], [A, "♦"], ["10", "♦"], [K, "♦"], ["9", "♦"], [A, "♣"], [A, "♠"]]],
         ["Solo", [[O, "♣"], [O, "♠"], [U, "♣"], [U, "♠"], [U, "♦"], [A, "♥"], ["10", "♥"], [A, "♣"]]]
-      ] %}
-      <div class="hand">
-        <h3>{{ s["hand" ~ h[0] ~ "H"] }}</h3>
-        <div class="hand-cards" aria-hidden="true">{{ cardRow(h[1], "xs") }}</div>
-        <p>{{ s["hand" ~ h[0] ~ "P"] | safe }}</p>
-      </div>
-      {%- endfor %}
-    </div>
+      ] %}{% set _ = hs.push({ h: s["hand" ~ h[0] ~ "H"], cards: h[1], p: s["hand" ~ h[0] ~ "P"] }) %}{% endfor %}
+    {{ hands(hs, s.handAlt) }}
     <p class="notup">{{ s.handNote | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="calling">
-    <h2>{{ s.callH }}</h2>
-    <p class="lead">{{ s.callLead | safe }}</p>
+  {% call section("calling", s.callH, s.callLead) %}
     {{ strats(s.callItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="player">
-    <h2>{{ s.playerH }}</h2>
-    <p class="lead">{{ s.playerLead | safe }}</p>
+  {% call section("player", s.playerH, s.playerLead) %}
     {{ strats(s.playerItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="defending">
-    <h2>{{ s.defH }}</h2>
-    <p class="lead">{{ s.defLead | safe }}</p>
+  {% call section("defending", s.defH, s.defLead) %}
     {{ strats(s.defItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="points">
-    <h2>{{ s.ptsH }}</h2>
-    <p class="lead">{{ s.ptsLead | safe }}</p>
+  {% call section("points", s.ptsH, s.ptsLead) %}
     {{ strats(s.ptsItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="wenz-solo">
-    <h2>{{ s.soloH }}</h2>
-    <p class="lead">{{ s.soloLead | safe }}</p>
-    <div class="rulecards two">
-      {%- for g in [[U, "♣"], [U, "♦"], [O, "♣"], [A, "♠"]] %}
-      <div class="rulecard">
-        {{ card(g[0], g[1], "sm") }}
-        <div>
-          <h3>{{ s["solo" ~ loop.index ~ "h"] }}</h3>
-          <p>{{ s["solo" ~ loop.index ~ "p"] | safe }}</p>
-        </div>
-      </div>
-      {%- endfor %}
-    </div>
-  </section>
+  {% call section("wenz-solo", s.soloH, s.soloLead) %}
+    {%- set rc = [] %}
+    {%- for g in [[U, "♣"], [U, "♦"], [O, "♣"], [A, "♠"]] %}{% set _ = rc.push({ card: [g[0], g[1]], h: s["solo" ~ loop.index ~ "h"], p: s["solo" ~ loop.index ~ "p"] }) %}{% endfor %}
+    {{ ruleCards(rc) }}
+  {% endcall %}
 
   {{ mistakes(s) }}
 </main>
