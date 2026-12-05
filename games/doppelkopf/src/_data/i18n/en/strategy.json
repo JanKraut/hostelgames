@@ -1,14 +1,16 @@
 {
+  "nav": {
+    "hand": "Your hand",
+    "announcing": "Announcing",
+    "partner": "Partner",
+    "re": "As Re",
+    "kontra": "As Kontra",
+    "points": "Smearing & counting",
+    "solo": "Solo"
+  },
   "h1": "Doppelkopf Strategy",
   "h1sub": "",
   "sub": "Good cards alone don't win a Doppelkopf evening. Judge your hand, announce at the right moment, find your partner early and count the card points, and you'll be on the winning side far more often.",
-  "handNav": "Your hand",
-  "annNav": "Announcing",
-  "partnerNav": "Partner",
-  "reNav": "As Re",
-  "kontraNav": "As Kontra",
-  "ptsNav": "Smearing & counting",
-  "soloNav": "Solo",
   "principle": "Doppelkopf is won with <strong>card points</strong>, not with the number of tricks. And you play in a team – one you don't know at the start.",
   "principleItems": [
     "<strong>Find your partner.</strong> As long as you don't know who is with you, you can't smear points safely. Every clue in the first tricks counts.",

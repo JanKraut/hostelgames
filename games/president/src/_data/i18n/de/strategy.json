@@ -1,10 +1,16 @@
 {
+  "nav": {
+    "swap": "Kartentausch",
+    "early-game": "Frühes Spiel",
+    "middle-game": "Mittleres Spiel",
+    "endgame": "Endspiel",
+    "key-cards": "Schlüsselkarten"
+  },
   "h1": "Präsident werden – und bleiben",
   "sub": "Der President-Strategie-Guide. Die Regeln sitzen in zwei Minuten, aber wann du passt, was du tauschst und wie du das Ausspiel hältst, macht den ganzen Unterschied.",
   "principle": "Bei President dreht sich alles um <strong>Kontrolle</strong>. Hohe Karten schlagen nicht nur einen Stich – sie kaufen dir das Ausspiel, und nur mit dem Ausspiel wirst du schwache Karten sicher los. Zähl mit, heb deine höchsten Karten für entscheidende Momente auf und lass dich am Ende nicht von einzelnen niedrigen Karten ausbremsen.",
   "swapH": "Vor der Runde: Der Kartentausch",
   "swapLead": "Der Bettler hat keine Wahl und muss seine zwei höchsten Karten abgeben. Als Präsident oder Vizepräsident ist die Wahl deiner Rückgabe dagegen die wichtigste Entscheidung, noch bevor die erste Karte fällt.",
-  "swapNav": "Kartentausch",
   "giveH": "Das gibst du dem Bettler zurück:",
   "give": [
     "<strong>Niedrige Einzelkarten zuerst (3, 4, 5, 6).</strong> Einzelne niedrige Karten wirst du später am schwersten los, weil du dafür das Ausspiel brauchst. Eine einzelne 5 und 7 zurückzugeben räumt deine Hand sofort auf.",
@@ -61,7 +67,6 @@
   ],
   "cardsH": "Schlüsselkarten & Kombinationen",
   "cardsLead": "Im Grundspiel hat keine Karte eine Sonderfunktion – trotzdem entscheiden bestimmte Werte und Kombinationen fast jede Runde. Wer weiß, wann man sie hält und wann man sie spielt, landet oben statt beim Bettler.",
-  "cardsNav": "Schlüsselkarten",
   "cards": [
     {
       "kind": "two",

@@ -1,11 +1,17 @@
 {
+  "nav": {
+    "principle": "Podstawowa zasada",
+    "swap": "Wymiana",
+    "fruehes-spiel": "Początek gry",
+    "mittleres-spiel": "Środek gry",
+    "endspiel": "Końcówka",
+    "using-special-cards": "Karty specjalne"
+  },
   "h1": "Don’t be the Shithead",
   "sub": "Najlepszy poradnik strategiczny do Shitheada. Gry łatwo się nauczyć, ale połączenie szczęścia i strategii daje jej zaskakującą głębię.",
   "principle": "W Shitheadzie nie chodzi o wygraną. Chodzi o to, żeby <strong>nie przegrać</strong>. Graj taktycznie dla siebie, bo na koniec chcesz tylko jednego: nie być Shitheadem.",
-  "principleNav": "Podstawowa zasada",
   "swapH": "Przed grą: wymiana",
   "swapLead": "Wymiana kart na początku to jedna z najważniejszych decyzji strategicznych. Twoje odkryte karty widzą wszyscy pozostali gracze i nie da się ich już zmienić. Wybieraj więc dobrze.",
-  "swapNav": "Wymiana",
   "upH": "Co kłaść na wierzch (odkryte):",
   "up": [
     "<strong>Dziesiątka – zawsze.</strong> Jeśli przed startem masz dziesiątkę, połóż ją jako odkrytą kartę. Zagraj ją jako ostatnią z odkrytych kart. Dzięki burnowi od razu grasz jeszcze raz i możesz natychmiast zagrać zakrytą kartę.",
@@ -61,7 +67,6 @@
   ],
   "spH": "Jak dobrze używać kart specjalnych",
   "spLead": "Każda zdolność zmienia grę na swój sposób. Kto opanuje odpowiedni moment, wyróżnia się na tle innych i nie zostanie Shitheadem.",
-  "spNav": "Karty specjalne",
   "sp": [
     {
       "rank": "2",

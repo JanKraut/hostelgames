@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "memory": "Memory",
+    "drawing": "Drawing",
+    "powers": "Powers",
+    "multiswap": "Multi-swap",
+    "calling": "Calling Cabo"
+  },
   "h1": "Cabo strategy",
   "sub": "Memory, timing and smart swaps. Cabo is easy to learn, yet knowing when to peek, when to ignore the discard pile and when to call “Cabo” wins far more rounds than lucky draws.",
-  "memNav": "Memory",
-  "drawNav": "Drawing",
-  "powNav": "Powers",
-  "multiNav": "Multi-swap",
-  "callNav": "Calling Cabo",
   "principle": "Cabo is a race for <strong>information and low totals</strong>. Every card you know is an advantage, every unknown card is a hidden risk – and shrinking your hand from four cards to three beats almost any single swap.",
   "principleItems": [
     "<strong>Information first, points second.</strong> Early in the round, turning unknown back-row cards into known low cards matters more than shaving a single point off a card you already know.",

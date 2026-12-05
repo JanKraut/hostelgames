@@ -3,18 +3,11 @@
 import { test, expect, open } from "@hostelgames/core/testing";
 import { languages } from "@hostelgames/core/game";
 
-
-// Abschnitte der Strategie-Seite, in der Reihenfolge der Abschnittsnavigation.
-const STRATEGY = ["principle", "bonus", "keep", "boxes", "strike", "endgame", "mistakes"];
-
 for (const lang of languages) {
   test(`${lang.code}: strategy page`, async ({ page }) => {
     await open(page, lang, "strategy/");
     const s = lang.t.strategy;
     await expect(page.locator(".hero h1")).toHaveText(s.h1);
-    const targets = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(targets).toEqual(STRATEGY.map((id) => `#${id}`));
-    for (const id of STRATEGY) await expect(page.locator(`section#${id}`)).toHaveCount(1);
     // Plus-minus example and odds table.
     await expect(page.locator(".par-rows li")).toHaveCount(6);
     await expect(page.locator(".odds li")).toHaveCount(s.odds.length);

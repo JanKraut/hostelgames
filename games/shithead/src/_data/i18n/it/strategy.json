@@ -1,11 +1,17 @@
 {
+  "nav": {
+    "principle": "Principio di base",
+    "swap": "Scambio",
+    "fruehes-spiel": "Inizio partita",
+    "mittleres-spiel": "Metà partita",
+    "endspiel": "Finale",
+    "using-special-cards": "Carte speciali"
+  },
   "h1": "Don’t be the Shithead",
   "sub": "La guida strategica definitiva di Shithead. Il gioco si impara facilmente, ma il mix di fortuna e strategia gli dà una profondità sorprendente.",
   "principle": "A Shithead non si tratta di vincere. Si tratta di <strong>non perdere</strong>. Gioca in modo tattico per te stesso, perché alla fine vuoi una cosa sola: non essere lo Shithead.",
-  "principleNav": "Principio di base",
   "swapH": "Prima della partita: lo scambio",
   "swapLead": "Lo scambio di carte all’inizio è una delle decisioni strategiche più importanti. Tutti gli altri vedono le tue carte scoperte, e restano quelle. Quindi scegli bene.",
-  "swapNav": "Scambio",
   "upH": "Cosa va sopra (scoperto):",
   "up": [
     "<strong>Il 10, sempre.</strong> Se hai un 10 prima di iniziare, mettilo come carta scoperta. Giocalo come ultima delle tue carte scoperte. Grazie al burn tocca subito di nuovo a te e puoi giocare direttamente una carta coperta.",
@@ -61,7 +67,6 @@
   ],
   "spH": "Usare bene le carte speciali",
   "spLead": "Ogni potere cambia il gioco a modo suo. Chi padroneggia il tempismo si distingue dagli altri e non diventa lo Shithead.",
-  "spNav": "Carte speciali",
   "sp": [
     {
       "rank": "2",

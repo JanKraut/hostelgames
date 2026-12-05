@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, strats, mistakes -%}
 {#- Strategieseite für Schafkopf: Grundprinzip, Hand bewerten (drei Beispielhände), Sau rufen,
     als Spieler, als Gegenspieler, Schmieren & Zählen, Wenz & Solo, Fehler. Texte unter
     `strategy`. Karten mit französischen Farben und den Rang-Buchstaben aus rules.rO/rU/rK/rA
@@ -10,16 +10,6 @@
 {%- set r = t.rules -%}
 {%- set O = r.rO -%}{%- set U = r.rU -%}{%- set K = r.rK -%}{%- set A = r.rA -%}
 
-{{ secnav(t.navLabel, [
-  ["principle", s.principleNav],
-  ["hand", s.handNav],
-  ["calling", s.callNav],
-  ["player", s.playerNav],
-  ["defending", s.defNav],
-  ["points", s.ptsNav],
-  ["wenz-solo", s.soloNav],
-  ["mistakes", s.mistakesNav]
-]) }}
 
 <main class="wrap">
   {% call section("principle", s.principleH, s.principle) %}

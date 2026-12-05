@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Abrir folha de pontos"
   },
   "strategy": {
-    "principleNav": "Princípio",
+    "nav": {
+      "principle": "Princípio",
+      "mistakes": "Erros"
+    },
     "principleH": "O princípio básico",
-    "mistakesNav": "Erros",
     "mistakesH": "Erros comuns",
     "ctaRulesH": "Novo no jogo?",
     "ctaRulesBtn": "Ir para as regras",

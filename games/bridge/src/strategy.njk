@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, strats, mistakes -%}
 {%- from "card.njk" import card, cardRow -%}
 {%- from "figures.njk" import cardPoints -%}
 {#- Strategieseite, eine pro Sprache. Abschnitte: Grundprinzip, Hand bewerten (FP & Fit),
@@ -7,14 +7,6 @@
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
-{{ secnav(t.navLabel, [
-  ["principle", s.principleNav],
-  ["hand-eval", s.evalNav],
-  ["bidding-basics", s.biddingNav],
-  ["declarer-play", s.declarerNav],
-  ["defense", s.defenseNav],
-  ["mistakes", s.mistakesNav]
-]) }}
 
 <main class="wrap">
   {% call section("principle", s.principleH, s.principle) %}

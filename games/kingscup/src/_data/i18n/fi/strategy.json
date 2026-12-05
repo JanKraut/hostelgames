@@ -1,12 +1,14 @@
 {
+  "nav": {
+    "principle": "Periaate",
+    "ring": "Kehä",
+    "cards": "Hankalat kortit",
+    "kings": "Kuninkaat",
+    "pace": "Tahti"
+  },
   "h1": "King’s Cup -strategia",
   "h1sub": "",
   "sub": "King’s Cup on enimmäkseen tuuria. Mutta se, miten nostat, miten hoidat hankalat kortit ja millaista tahtia pidät, ratkaisee, onko sinulla vielä hauskaa neljännen kuninkaan kohdalla.",
-  "principleNav": "Periaate",
-  "ringNav": "Kehä",
-  "cardsNav": "Hankalat kortit",
-  "kingsNav": "Kuninkaat",
-  "paceNav": "Tahti",
   "principle": "Et voi valita, minkä kortin saat – mutta voit valita, <strong>miten hyvin reagoit</strong>. Nopeat refleksit, hyvä muisti pöydän säännöille ja järkevä tahti tekevät eron.",
   "principleItems": [
     "<strong>Sopikaa säännöt ennen ensimmäistä korttia.</strong> Käykää kaikki kolmetoista korttia ja omat muunnelmanne läpi etukäteen, ettei kukaan väittele kesken pelin.",

@@ -1,10 +1,16 @@
 {
+  "nav": {
+    "swap": "Byte",
+    "fruehes-spiel": "Början av spelet",
+    "mittleres-spiel": "Mitten av spelet",
+    "endspiel": "Slutspelet",
+    "using-special-cards": "Specialkort"
+  },
   "h1": "Don’t be the Shithead",
   "sub": "Den ultimata strategiguiden för Shithead. Spelet är lätt att lära sig, men blandningen av tur och strategi ger det ett överraskande djup.",
   "principle": "I Shithead handlar det inte om att vinna. Det handlar om att <strong>inte förlora</strong>. Spela taktiskt för dig själv, för i slutändan vill du bara en sak: inte vara Shithead.",
   "swapH": "Före spelet: bytet",
   "swapLead": "Kortbytet i början är ett av de viktigaste strategiska besluten. Alla andra spelare ser dina öppna kort, och de ligger fast. Välj därför med omsorg.",
-  "swapNav": "Byte",
   "upH": "Det här ska ligga överst (öppet):",
   "up": [
     "<strong>10:an – alltid.</strong> Har du en 10:a före start lägger du den som öppet kort. Spela den som det sista av dina öppna kort. Tack vare burn får du spela igen direkt och kan genast spela ett dolt kort.",
@@ -60,7 +66,6 @@
   ],
   "spH": "Använd specialkorten rätt",
   "spLead": "Varje förmåga förändrar spelet på sitt eget sätt. Den som behärskar timingen sticker ut från de andra och blir inte Shithead.",
-  "spNav": "Specialkort",
   "sp": [
     {
       "rank": "2",

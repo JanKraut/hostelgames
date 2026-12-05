@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bónus",
+    "keep": "Guardar dados",
+    "boxes": "Escolher casas",
+    "strike": "Riscar",
+    "endgame": "Fim do jogo"
+  },
   "h1": "Estratégia de Kniffel",
   "sub": "A sorte decide cada lançamento – mas não o que fazes com ele. Com estas dicas consegues o bónus mais vezes, escolhes melhores casas e desperdiças menos pontos.",
-  "bonusNav": "Bónus",
-  "keepNav": "Guardar dados",
-  "boxesNav": "Escolher casas",
-  "strikeNav": "Riscar",
-  "endNav": "Fim do jogo",
   "principle": "Tens 13 jogadas para 13 casas. Cada lançamento faz uma pergunta: <strong>Onde é que este lançamento vale mais – agora e para o resto do jogo?</strong>",
   "principleItems": [
     "<strong>O bónus decide a maioria dos jogos.</strong> Recebes 35 pontos por uma parte superior perfeitamente normal – mais do que por um Full house.",

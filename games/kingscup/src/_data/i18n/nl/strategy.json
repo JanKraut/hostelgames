@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "ring": "De cirkel",
+    "cards": "Lastige kaarten",
+    "kings": "De heren",
+    "pace": "Tempo"
+  },
   "h1": "King’s Cup strategie",
   "h1sub": "",
   "sub": "King’s Cup is vooral geluk. Maar hoe je trekt, hoe je met de lastige kaarten omgaat en welk tempo je aanhoudt, bepaalt of je bij de vierde heer nog plezier hebt.",
-  "ringNav": "De cirkel",
-  "cardsNav": "Lastige kaarten",
-  "kingsNav": "De heren",
-  "paceNav": "Tempo",
   "principle": "Welke kaart je krijgt, kies je niet – maar wel <strong>Hoe goed je reageert</strong>. Snelle reflexen, een goed geheugen voor de regels op tafel en een verstandig tempo maken het verschil.",
   "principleItems": [
     "<strong>Spreek de regels af voor de eerste kaart.</strong> Loop alle dertien kaarten en jullie varianten vooraf door, zodat niemand halverwege gaat discussiëren.",

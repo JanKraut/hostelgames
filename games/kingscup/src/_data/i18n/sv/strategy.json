@@ -1,12 +1,14 @@
 {
+  "nav": {
+    "principle": "Princip",
+    "ring": "Ringen",
+    "cards": "Kluriga kort",
+    "kings": "Kungarna",
+    "pace": "Tempo"
+  },
   "h1": "King’s Cup strategi",
   "h1sub": "",
   "sub": "King’s Cup handlar mest om tur. Men hur du drar, hur du hanterar de kluriga korten och vilket tempo du håller avgör om du fortfarande har kul vid den fjärde kungen.",
-  "principleNav": "Princip",
-  "ringNav": "Ringen",
-  "cardsNav": "Kluriga kort",
-  "kingsNav": "Kungarna",
-  "paceNav": "Tempo",
   "principle": "Du kan inte välja vilket kort du får – men du kan välja <strong>hur bra du reagerar</strong>. Snabba reflexer, bra minne för reglerna på bordet och ett vettigt tempo gör skillnaden.",
   "principleItems": [
     "<strong>Kom överens om reglerna före första kortet.</strong> Gå igenom alla tretton kort och era varianter i förväg, så att ingen bråkar mitt i spelet.",

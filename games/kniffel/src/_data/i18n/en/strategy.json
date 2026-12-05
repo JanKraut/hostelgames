@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Keeping dice",
+    "boxes": "Choosing boxes",
+    "strike": "Striking",
+    "endgame": "Endgame"
+  },
   "h1": "Kniffel strategy",
   "sub": "Luck decides every roll – but not what you make of it. With these tips you’ll get the bonus more often, pick better boxes and waste fewer points.",
-  "bonusNav": "Bonus",
-  "keepNav": "Keeping dice",
-  "boxesNav": "Choosing boxes",
-  "strikeNav": "Striking",
-  "endNav": "Endgame",
   "principle": "You have 13 turns for 13 boxes. Every roll asks one question: <strong>Where is this roll worth the most – now and for the rest of the game?</strong>",
   "principleItems": [
     "<strong>The bonus decides most games.</strong> You get 35 points for a perfectly ordinary upper section – more than for a Full house.",

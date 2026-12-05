@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Otevřít online blok"
   },
   "strategy": {
-    "principleNav": "Princip",
+    "nav": {
+      "principle": "Princip",
+      "mistakes": "Chyby"
+    },
     "principleH": "Základní princip",
-    "mistakesNav": "Chyby",
     "mistakesH": "Časté chyby",
     "ctaRulesH": "Hraješ poprvé?",
     "ctaRulesBtn": "K pravidlům",

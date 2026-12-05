@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Odkładanie",
+    "boxes": "Wybór pól",
+    "strike": "Skreślanie",
+    "endgame": "Końcówka"
+  },
   "h1": "Strategia Kniffel",
   "sub": "Szczęście decyduje o każdym rzucie – ale nie o tym, co z nim zrobisz. Z tymi wskazówkami częściej zdobędziesz bonus, wybierzesz lepsze pola i stracisz mniej punktów.",
-  "bonusNav": "Bonus",
-  "keepNav": "Odkładanie",
-  "boxesNav": "Wybór pól",
-  "strikeNav": "Skreślanie",
-  "endNav": "Końcówka",
   "principle": "Masz 13 tur na 13 pól. Każdy rzut stawia jedno pytanie: <strong>Gdzie ten rzut jest najwięcej wart – teraz i dla reszty partii?</strong>",
   "principleItems": [
     "<strong>Bonus rozstrzyga większość gier.</strong> Dostajesz 35 punktów za zupełnie zwykłą górną część – więcej niż za Fulla.",

@@ -111,6 +111,9 @@
 {%- if sub == "" and game.sections and not notFound %}
 {%- from "blocks.njk" import sectionNav %}
 {{ sectionNav(lang.t, lang.path, game) }}
+{%- elif sub == "strategy/" and game.strategySections %}
+{%- from "blocks.njk" import sectionNav %}
+{{ sectionNav(lang.t, lang.path, game, "strategy") }}
 {%- endif %}
 {%- if share %}
 {#- End of <main> on every page of the game: the two "Weiter"-Kästen (always from the core,

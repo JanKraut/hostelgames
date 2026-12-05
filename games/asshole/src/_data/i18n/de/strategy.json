@@ -1,10 +1,16 @@
 {
+  "nav": {
+    "swap": "Kartentausch",
+    "early-game": "Frühes Spiel",
+    "middle-game": "Mittleres Spiel",
+    "endgame": "Endspiel",
+    "key-cards": "Schlüsselkarten"
+  },
   "h1": "König werden – und oben bleiben",
   "sub": "Der Arschloch-Strategie-Guide. Mit nur 32 Karten entscheiden Paare und Drillinge das Spiel – wer klug drückt, richtig passt und Asse mitzählt, bleibt dauerhaft oben.",
   "principle": "Bei Arschloch dreht sich alles um <strong>Tempo und Kontrolle</strong>. In einem 32er-Skatblatt gibt es nur acht Werte, deshalb fallen ständig Paare und Drillinge. Hohe Karten kaufen dir das Ausspiel – und nur mit dem Ausspiel wirst du niedrige Einzelkarten los, bevor sie dich im Endspiel festnageln.",
   "swapH": "Vor der Runde: Das Drücken",
   "swapLead": "Das Arschloch hat keine Wahl und muss seine zwei höchsten Karten abgeben. Als König oder Vize-König ist die Wahl deiner Rückgabe dagegen der wichtigste Zug der ganzen Runde.",
-  "swapNav": "Kartentausch",
   "giveH": "Das drückst du dem Arschloch zurück:",
   "give": [
     "<strong>Niedrige Einzelkarten zuerst (7, 8, 9).</strong> Lose niedrige Karten wirst du später am schwersten los, weil du dafür das Ausspiel brauchst. Eine einzelne 7 und 9 zurückzugeben räumt deine Hand sofort auf.",
@@ -61,7 +67,6 @@
   ],
   "cardsH": "Schlüsselkarten & Kombinationen",
   "cardsLead": "Im 32er-Grundspiel hat keine Karte eine Sonderfunktion – trotzdem entscheiden ein paar Werte und Kombinationen fast jede Runde.",
-  "cardsNav": "Schlüsselkarten",
   "cards": [
     {
       "kind": "ace",

@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, strats, mistakes -%}
 {#- Strategieseite für King’s Cup: Grundprinzip, Ziehen ohne den Ring zu brechen, Tipps für die
     kniffligen Karten (A, 8, 9, 10, J, Q), die Könige, das eigene Tempo und typische Fehler.
     Texte unter `strategy`, Kartennamen aus `rules` (feste Begriffe). -#}
@@ -10,14 +10,6 @@
 {#- Rang, Key, Farbe der Beispielkarte – dieselben Farben wie auf der Regelseite. -#}
 {%- set TRICKY = [["A", "a", "♠"], ["8", "8", "♦"], ["9", "9", "♠"], ["10", "10", "♥"], ["J", "j", "♣"], ["Q", "q", "♦"]] -%}
 
-{{ secnav(t.navLabel, [
-  ["principle", s.principleNav],
-  ["ring", s.ringNav],
-  ["cards", s.cardsNav],
-  ["kings", s.kingsNav],
-  ["pace", s.paceNav],
-  ["mistakes", s.mistakesNav]
-]) }}
 
 <main class="wrap">
   {% call section("principle", s.principleH, s.principle) %}

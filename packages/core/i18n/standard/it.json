@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Apri il segnapunti"
   },
   "strategy": {
-    "principleNav": "Principio",
+    "nav": {
+      "principle": "Principio",
+      "mistakes": "Errori"
+    },
     "principleH": "Il principio di base",
-    "mistakesNav": "Errori",
     "mistakesH": "Errori tipici",
     "ctaRulesH": "Nuovo del gioco?",
     "ctaRulesBtn": "Vai alle regole",
