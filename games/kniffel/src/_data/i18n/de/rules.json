@@ -13,8 +13,8 @@
   "setup2": "<strong>Ein Spielblock pro Person</strong> mit den 13 Feldern von dieser Seite (ein Zettel reicht) und ein Stift.",
   "setup3": "<strong>1 bis 6 Leute</strong>. Allein spielst du auf Rekord.",
   "setupP": "Jeder würfelt einmal mit allen fünf Würfeln: Die höchste Summe fängt an. Gespielt wird im Uhrzeigersinn, und die Partie dauert genau <strong>13 Runden</strong> – eine für jedes Feld.",
-  "setupCta": "Kein Block zur Hand? Nimm den Online-Block – er rechnet alles für dich zusammen.",
-  "setupCtaBtn": "Online-Block öffnen",
+  "sheetCta": "Kein Block zur Hand? Nimm den Online-Block – er rechnet alles für dich zusammen.",
+  "sheetCtaBtn": "Online-Block öffnen",
   "turnH": "Dein Zug",
   "turnLead": "In deinem Zug würfelst du bis zu dreimal. Danach musst du in ein Feld etwas eintragen.",
   "playS": [

@@ -5,7 +5,7 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 ## Nunjucks-Makros
 
 ```njk
-{%- from "blocks.njk" import secnav, section, steps, decide, variants, faq, strats, mistakes, nextSteps, sheetCta, cheatSheet, chRule, chBlock, chRows -%}
+{%- from "blocks.njk" import secnav, section, steps, decide, variants, faq, strats, mistakes, sheetCta, cheatSheet, chRule, chBlock, chRows -%}
 {%- from "figures.njk" import specials, ruleCards, cardPoints, tariff, trumpRows, hands, rolls, odds -%}
 {%- from "card.njk" import card, back, stack, cardRow, chCard -%}
 {%- from "dice.njk" import die, dice, sheetIcon -%}
@@ -20,7 +20,10 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 - `faq(r, id="faq")` – `faqH`, Array `faq: [{ q, a }]`.
 - `strats(s.tipsItems)` – Strategieliste aus Array von HTML-Strings.
 - `mistakes(s, id="mistakes")` – `mistakesH` + `mistakes`-Array.
-- `nextSteps([[h, p, href, btn], …], id="next-steps")` – nur nötig, wenn `standardNextSteps` (automatisch im Layout) nicht reicht.
+- **Weiter-Kästen** setzt immer das Layout, auf jeder Seite (Regeln, Strategie, Quickstart, Online-Block, Spielen) zwei Stück; ein Spiel baut nie eigene (`npm run check` bricht sonst ab, `siteTests` prüft die Links jeder Seite). Ziele (`packages/core/lib/next.js`):
+  Regeln → Strategie + Online-Block (sonst Spielen, sonst Quickstart); Strategie → Regeln + Online-Block (sonst Spielen, sonst Quickstart);
+  Quickstart → Regeln + Online-Block (sonst Strategie); Online-Block und Spielen → Regeln + Quickstart.
+  Texte `cta<Ziel>H/P/Btn` (Ziel `Rules`, `Strat`, `Quick`, `Sheet`, `Play`): zuerst die Texte der Seite selbst (`rules`, `strategy`, `quick`, `sheet`, `game`), dann Standard `next.*`, dann die anderen Seiten – jeder Text wird also nur einmal geschrieben.
 - `sheetCta(href, text, btn)` – Inline-Hinweis auf `scoresheet/`.
 - `cheatSheet(k.h, two=true)` (`{% call %}…{% endcall %}`) + `chRule(icon, heading, text, extra="")` + `chBlock(heading, text="", extra="")` (optional als `{% call %}` für Listen) + `chRows([[badge, text, klasse?], …], round=false)` (Zeilen mit Abzeichen) – Spickzettel auf `quickstart.njk`.
 
@@ -73,6 +76,7 @@ Müssen im Spiel **nicht** angelegt werden (nur bei Abweichung überschreiben):
 - **`rules.*`:** `nav.setup`, `nav.variants`, `nav.faq`, `nav.practice`, `setupH`, `dealH`, `varH`, `faqH`, `sheetCtaBtn`.
 - **`strategy.*`:** `principleNav`, `principleH`, `mistakesNav`, `mistakesH`, `ctaRulesH`, `ctaRulesBtn`, `ctaQuickH`, `ctaQuickBtn`.
 - **`quick.*`:** `ctaStratH`, `ctaStratBtn`, `ctaRulesH`, `ctaRulesBtn`.
+- **`next.*` (Weiter-Kästen zum Online-Block und zum Spiel gegen Bots):** `ctaSheetH`, `ctaSheetP`, `ctaSheetBtn`, `ctaPlayH`, `ctaPlayP`, `ctaPlayBtn`.
 - **`quiz.*`:** `yesBtn`, `noBtn`, `right`, `wrong`, `yes`, `no`, `score`.
 - **`game.*` (Spiel gegen Bots):** `h1`, `back`, `setupH`, `yourName`, `you`, `bots`, `level`, `easy`, `normal`, `start`, `overH`, `again`, `settings`, `ctaBtn`, `botNames` (typische Vornamen der Sprache, `Name/Ersatzname`), `statsH`, `statsGames`, `statsWins`, `statsTotal`, `statsReset`, `statsConfirm`, `statsNote`.
 - **`sheet.*`:** `h1`, `noJs`, `newH`, `playersH`, `playerLabel`, `playerDefault`, `add`, `remove`, `start`, `recentH`, `finished`, `resume`, `view`, `delete`, `deleteConfirm`, `storageNote`, `saved`, `allDone`, `turn`, `undo`, `finish`, `newGame`, `enter`, `cancel`, `resultH`, `winner`, `tie`, `points`, `again`, `back`, `allGames`, `playersFixedH`, `running`, `round`, `roundRow`, `total`, `addRound`, `noRounds`, `saveRound`, `deleteRound`, `roundsDone`, `valueInvalid`, `nobody`, `optLimit`, `optPenalty`, `optReset`, `over`.

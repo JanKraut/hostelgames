@@ -12,8 +12,8 @@
   "setup2": "<strong>En pointblok per spiller</strong> med de 13 felter fra denne side (et stykke papir er nok) og en kuglepen.",
   "setup3": "<strong>1 til 6 spillere</strong>. Alene spiller du på rekord.",
   "setupP": "Alle slår én gang med alle fem terninger: højeste sum starter. Turen går med uret, og spillet varer præcis <strong>13 runder</strong> – én for hvert felt.",
-  "setupCta": "Ingen blok ved hånden? Brug online-pointblokken – den lægger det hele sammen for dig.",
-  "setupCtaBtn": "Åbn pointblokken",
+  "sheetCta": "Ingen blok ved hånden? Brug online-pointblokken – den lægger det hele sammen for dig.",
+  "sheetCtaBtn": "Åbn pointblokken",
   "turnH": "Din tur",
   "turnLead": "På din tur slår du op til tre gange. Derefter skal du skrive et resultat i ét felt.",
   "playS": [

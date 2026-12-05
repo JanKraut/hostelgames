@@ -13,8 +13,8 @@
   "setup2": "<strong>One score sheet per player</strong> with the 13 boxes from this page (any piece of paper will do) and a pen.",
   "setup3": "<strong>1 to 6 players</strong>. Alone, you play for your high score.",
   "setupP": "Everyone rolls once with all five dice: the highest total starts. Play goes clockwise, and the game lasts exactly <strong>13 rounds</strong> – one for every box.",
-  "setupCta": "No score sheet at hand? Use the online score sheet – it adds everything up for you.",
-  "setupCtaBtn": "Open the score sheet",
+  "sheetCta": "No score sheet at hand? Use the online score sheet – it adds everything up for you.",
+  "sheetCtaBtn": "Open the score sheet",
   "turnH": "Your turn",
   "turnLead": "On your turn you roll up to three times. After that you must write a score in one box.",
   "playS": [

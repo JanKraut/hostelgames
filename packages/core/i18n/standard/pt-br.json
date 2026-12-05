@@ -49,5 +49,10 @@
     "statsReset": "Zerar estatísticas",
     "statsConfirm": "Apagar mesmo suas estatísticas?",
     "statsNote": "Salvo só neste aparelho."
+  },
+  "next": {
+    "ctaSheetP": "A folha de pontuação online soma tudo para você.",
+    "ctaPlayH": "Bora jogar de verdade?",
+    "ctaPlayP": "Jogue aqui contra 1–4 bots – eles seguem exatamente estas regras."
   }
 }

@@ -35,13 +35,5 @@ for (const lang of languages) {
     await open(page, lang, "quickstart/");
     await expect(page.locator(".ch-ranks .ch-card")).toHaveCount(8);
     await expect(page.locator(".ch-rows li")).toHaveCount(3);
-    await expect(page.locator(`#next-steps a[href$="${lang.path}strategy/"]`)).toBeVisible();
   });
 }
-
-test("next steps on the quick start lead back to the rules", async ({ page }) => {
-  const de = languages.find((l) => l.code === "de");
-  await open(page, de, "quickstart/");
-  await page.locator("#next-steps a", { hasText: de.t.quick.ctaRulesBtn }).click();
-  await expect(page).toHaveURL(/\/de\/$/);
-});

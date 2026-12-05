@@ -31,6 +31,7 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
 - **Bei Arbeit an einem Spiel nur Dateien in `games/<slug>/` ändern.** Fehlt etwas im Core, Jan fragen.
 - **Eigene Styles nur in `src/assets/styles.css`** (Ausnahme: Bot-Spiel in `src/assets/game/`).
 - **Neue Seite:** Datei in `src/` anlegen UND in `pages` der `game.json` eintragen (sonst bricht der Build ab).
+- **Weiter-Kästen und Teilen-Box** setzt der Core auf jeder Seite (`packages/core/lib/next.js`) – nie selbst bauen.
 - **Live gehen:** Neue Spiele bleiben `draft`, bis Jan sie freigibt (`status` in `game.json` nur auf Wunsch von Jan ändern).
 - **Kein Spiel gegen Bots (`play`, Engine, Bots), solange Jan es nicht ausdrücklich für dieses Spiel sagt** – auch nicht als Entwurf oder Vorbereitung.
 - **Eigene Grafik oder Funktion eines Spiels** (z. B. Becher bei King’s Cup, Block bei Kniffel) bleibt

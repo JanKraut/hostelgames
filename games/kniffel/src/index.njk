@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, steps, variants, faq, sheetCta, nextSteps -%}
+{%- from "blocks.njk" import section, steps, variants, faq, sheetCta -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Oberer Block, Unterer Block, Punkte & Ende, Varianten, FAQ, Teilen. -#}
 {%- from "dice.njk" import die, dice -%}
@@ -16,7 +16,7 @@
     </ul>
     <p>{{ r.setupP | safe }}</p>
     {#- Hinweis auf den Online-Block (scoresheet/) -#}
-    {{ sheetCta(lang.path + "scoresheet/", r.setupCta, r.setupCtaBtn) }}
+    {{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
   {% endcall %}
 
   {% call section("how-to-play", r.turnH, r.turnLead) %}
@@ -92,9 +92,4 @@
   {{ faq(r) }}
 
   {% include "quiz.njk" %}
-
-  {{ nextSteps([
-    [t.quick.ctaStratH, t.quick.ctaStratP, lang.path + "strategy/", t.quick.ctaStratBtn],
-    [t.strategy.ctaSheetH, t.strategy.ctaSheetP, lang.path + "scoresheet/", t.strategy.ctaSheetBtn]
-  ]) }}
 </main>

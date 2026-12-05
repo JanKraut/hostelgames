@@ -43,7 +43,7 @@
 // It also checks that the languages file and the JSON files match.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { standardTexts } from "../lib/languages.js";
@@ -279,6 +279,17 @@ if (GAME && existsSync(RULES_PAGE)) {
     else {
       const section = name === "playS" ? "how-to-play" : name.slice(0, -1);
       if (!ids.has(section)) report("src/index.njk", null, `steps(r.${name}): there is no section #${section}`);
+    }
+  }
+}
+
+// ---------- "Weiter"-Kästen: only from the core (lib/next.js), never built by a game ----------
+
+if (GAME) {
+  for (const file of njkFiles(resolve("src"))) {
+    const text = readFileSync(file, "utf8");
+    if (/\bnextSteps\(|id="(?:next-steps|play-bots)"/.test(text)) {
+      report(relative(process.cwd(), file), null, `remove the own "Weiter"-Kästen (nextSteps): the layout adds them on every page (packages/core/lib/next.js)`);
     }
   }
 }

@@ -141,5 +141,13 @@
     "statsReset": "Azzera statistiche",
     "statsConfirm": "Vuoi davvero cancellare le tue statistiche?",
     "statsNote": "Salvato solo su questo dispositivo."
+  },
+  "next": {
+    "ctaSheetH": "Senza foglio?",
+    "ctaSheetP": "Il segnapunti online calcola tutto al posto tuo.",
+    "ctaSheetBtn": "Apri il segnapunti",
+    "ctaPlayH": "Voglia di una partita vera?",
+    "ctaPlayP": "Gioca qui contro 1–4 bot – seguono esattamente queste regole.",
+    "ctaPlayBtn": "Gioca contro i bot"
   }
 }

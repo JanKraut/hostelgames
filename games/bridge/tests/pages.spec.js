@@ -26,8 +26,6 @@ for (const lang of languages) {
     // Finesse diagram: Dummy, East, Declarer.
     await expect(page.locator(".fn-pos")).toHaveCount(3);
     await expect(page.locator("#mistakes .variants li")).toHaveCount(s.mistakes.length);
-    await expect(page.locator(`#next-steps a[href="${hrefOf(lang, "quickstart/")}"]`)).toBeVisible();
-    await expect(page.locator(`#next-steps a[href="${hrefOf(lang)}"]`)).toBeVisible();
   });
 
   test(`${lang.code}: quick start cheat sheet fits the essentials`, async ({ page }) => {
@@ -39,8 +37,6 @@ for (const lang of languages) {
     await expect(page.locator(".ch-targets li")).toHaveCount(4);
     await expect(page.locator(".ch-score li")).toHaveCount(4);
     await expect(page.locator(".ch-ranks .ch-card")).toHaveCount(13);
-    await expect(page.locator(`#next-steps a[href="${hrefOf(lang)}"]`)).toBeVisible();
-    await expect(page.locator(`#next-steps a[href="${hrefOf(lang, "strategy/")}"]`)).toBeVisible();
   });
 
   test(`${lang.code}: FAQ on the rules page links to strategy and quick start`, async ({ page }) => {

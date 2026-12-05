@@ -148,8 +148,9 @@ Danach nur noch Inhalt:
 
 Seiten brauchen kein Front Matter und binden Kopf, Teilen-Box und Footer nicht selbst ein: Der
 Core macht jede Seite aus `pages` einmal pro Sprache, mit Adresse, Titel/Beschreibung aus
-`seo.<seite>T`/`D` und dem Layout, das Kopf (`hero.njk`), die Standard-Weiter-Kästen (wenn die Seite
-keine eigenen hat), die Teilen-Box am Ende von `<main>` und den Footer ergänzt. Das Quiz
+`seo.<seite>T`/`D` und dem Layout, das Kopf (`hero.njk`), die Weiter-Kästen (immer aus dem Core,
+`packages/core/lib/next.js`, auf jeder Seite – auch Online-Block und Spielen), die Teilen-Box am Ende
+von `<main>` und den Footer ergänzt. Das Quiz
 (`{% include "quiz.njk" %}` nach der FAQ, steht schon in jeder Regelseite) erscheint, sobald
 `quiz.json` Fragen hat (`questions`, ohne JavaScript; Format oben in `packages/core/assets/quiz-list.js`)
 oder es `src/assets/quiz.js` gibt (Fragen, die das Spiel selbst erzeugt). Kurzanleitung: `{% call cheatSheet(k.h) %}…{% endcall %}` und

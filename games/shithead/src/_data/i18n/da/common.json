@@ -40,8 +40,6 @@
     "won": "Du er ude – plads {place} af {total}!",
     "lost": "Du er Shithead. Gå i gang med at blande!",
     "shithead": "Shithead",
-    "ctaH": "Klar til et rigtigt spil?",
-    "ctaP": "Spil mod 1–4 bots lige her – de følger præcis disse regler.",
     "stalemate": "Uendelig løkke: de samme kort går rundt og rundt, og ingen kan komme ud. Uafgjort!",
     "statsShithead": "Shithead",
     "skipped": "{name} springes over.",

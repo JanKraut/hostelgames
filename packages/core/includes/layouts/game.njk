@@ -113,13 +113,11 @@
 {{ sectionNav(lang.t, lang.path, game) }}
 {%- endif %}
 {%- if share %}
-{#- End of <main> on the rules, strategy and quick start pages: the standard next steps (unless the
-    page has its own #next-steps or #play-bots, blocks.njk standardNextSteps) and the share box. -#}
-{%- from "blocks.njk" import standardNextSteps -%}
+{#- End of <main> on every page of the game: the two "Weiter"-Kästen (always from the core,
+    lib/next.js) and the share box. -#}
+{%- from "blocks.njk" import nextSteps -%}
 {%- set pageEnd %}
-{%- if 'id="next-steps"' not in content and 'id="play-bots"' not in content %}
-  {{ standardNextSteps(lang.t, lang.path, sub, game.pages) }}
-{% endif %}
+  {{ nextSteps(nextStepItems(lang.t, lang.path, sub, game.pages)) }}
 {% include "share.njk" %}
 {%- endset %}
 {{ content | replace("</main>", pageEnd + "\n</main>") | safe }}

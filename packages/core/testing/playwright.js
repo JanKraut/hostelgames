@@ -13,6 +13,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { test as base, expect } from "@playwright/test";
 import { SUBPATHS } from "../lib/sitemap.js";
+import { nextTargets } from "../lib/next.js";
 
 export { expect };
 
@@ -61,8 +62,9 @@ const LEFTOVERS = /undefined|\[object|\{\{|\{%/;
 
 /**
  * Tests every game needs, for every page in game.json and every language of the game:
- * title, lang, canonical, hreflang, noindex, language menu, share box and QR button,
- * no template leftovers, every #link works, no game against bots and no quiz where there is none,
+ * title, lang, canonical, hreflang, noindex, language menu, share box and QR button, exactly the
+ * "Weiter"-Kästen of lib/next.js (one of them clicked), no template leftovers, every #link works,
+ * no game against bots and no quiz where there is none,
  * nothing wider than a narrow phone; the tabs, fact sheet, FAQ, language redirect, 404 page and the quiz.
  *
  * @param {object} options
@@ -79,7 +81,8 @@ export function siteTests({ languages, site, quiz, redirects }) {
   const game = site.game;
   quiz ??= quizPages(game, languages);
   const pages = game.pages.map((name) => ({ name, sub: SUBPATHS[name] }));
-  // Tools (game against bots, score sheet) are their own world: no share box, no sections.
+  // Tools (game against bots, score sheet): share box and "Weiter"-Kästen like every page, but no
+  // section links, the game against bots only shows its table after the start.
   const TOOLS = ["play", "scoresheet"];
   const content = pages.filter((p) => !TOOLS.includes(p.name));
   const hasPlay = game.pages.includes("play");
@@ -108,13 +111,18 @@ export function siteTests({ languages, site, quiz, redirects }) {
 
           const text = await page.locator("body").innerText();
           expect(text).not.toMatch(LEFTOVERS);
-          if (TOOLS.includes(name)) return;
 
           // QR button at the top, share box with QR code, pointing to the page itself.
           await expect(page.locator(".qrbtn")).toBeVisible();
           await expect(page.locator("#share .qr svg")).toBeVisible();
           await expect(page.locator("#shurl")).toHaveAttribute("href", lang.url + sub);
           await expect(page.locator("#shCopy")).toBeVisible();
+          // "Weiter"-Kästen: exactly the pages of lib/next.js, in this order, only once on the page.
+          await expect(page.locator("#next-steps")).toHaveCount(1);
+          const next = await page.locator("#next-steps .cta a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+          expect(next, `${name}: "Weiter"-Kästen`).toEqual(nextTargets(name, game.pages).map((target) => expect.stringMatching(new RegExp(`${lang.path}${SUBPATHS[target]}$`))));
+          if (TOOLS.includes(name)) return;
+
           // Every #link (section bar and texts) leads to an element on the page.
           const anchors = await page.locator('a[href^="#"]').evaluateAll((links) => links.map((a) => a.getAttribute("href").slice(1)));
           for (const id of new Set(anchors)) await expect(page.locator(`[id="${id}"]`), `#${id}`).toHaveCount(1);
@@ -122,16 +130,23 @@ export function siteTests({ languages, site, quiz, redirects }) {
           for (const href of await page.locator('.secnav a[href^="#"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")))) {
             await expect(page.locator(`section${href}`), href).toHaveCount(1);
           }
-          // Every content page ends with next-step CTA cards (#next-steps or #play-bots).
-          await expect(page.locator("#next-steps .cta a, #play-bots .cta a").first()).toBeVisible();
           // No game against bots unless game.json has it, a quiz only where it is announced.
-          if (!hasPlay) {
-            await expect(page.locator('a[href*="play/"]')).toHaveCount(0);
-            await expect(page.locator("#play-bots")).toHaveCount(0);
-          }
+          if (!hasPlay) await expect(page.locator('a[href*="play/"]')).toHaveCount(0);
           await expect(page.locator("#practice")).toHaveCount(quiz.includes(name) ? 1 : 0);
         });
       }
+    }
+  });
+
+  // One click per page: the first "Weiter"-Kasten leads to its page (in German, or the first language).
+  test("\"Weiter\"-Kästen lead to their pages", async ({ page }) => {
+    const lang = languages.find((l) => l.code === "de") ?? languages[0];
+    for (const { name, sub } of pages) {
+      const [target] = nextTargets(name, game.pages);
+      if (!target) continue;
+      await open(page, lang, sub);
+      await page.locator("#next-steps .cta a").first().click();
+      await expect(page, `${name} → ${target}`).toHaveURL(new RegExp(`${site.pathPrefix}${lang.path.slice(1)}${SUBPATHS[target]}$`));
     }
   });
 

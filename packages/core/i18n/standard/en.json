@@ -141,5 +141,13 @@
     "statsReset": "Reset statistics",
     "statsConfirm": "Really delete your statistics?",
     "statsNote": "Saved only on this device."
+  },
+  "next": {
+    "ctaSheetH": "No score sheet?",
+    "ctaSheetP": "The online score sheet adds everything up for you.",
+    "ctaSheetBtn": "Open the score sheet",
+    "ctaPlayH": "Ready for a real round?",
+    "ctaPlayP": "Play against 1–4 bots right here – they play by exactly these rules.",
+    "ctaPlayBtn": "Play against bots"
   }
 }

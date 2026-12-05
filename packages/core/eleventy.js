@@ -45,6 +45,7 @@ import { fontFiles, fontsCss } from "./lib/fonts-css.js";
 import { buildManifest } from "./lib/manifest.js";
 import { PAGES } from "./lib/games.js";
 import { SUBPATHS, sitemapFiles } from "./lib/sitemap.js";
+import { nextStepItems } from "./lib/next.js";
 
 const CORE = dirname(fileURLToPath(import.meta.url));
 // Pages with header, share box and sections; the tools (scoresheet, play) have their own frame.
@@ -136,6 +137,8 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
   eleventyConfig.addGlobalData("coreFonts", ["manrope-latin-400-normal.woff2", "manrope-latin-800-normal.woff2"]);
   eleventyConfig.addGlobalData("assetVersion", hashFiles([CORE_ASSETS, assets]).slice(0, 10));
   eleventyConfig.addGlobalData("siteFiles", siteFiles);
+  // "Weiter"-Kästen at the end of every game page (lib/next.js, used by the layout)
+  eleventyConfig.addNunjucksGlobal("nextStepItems", nextStepItems);
 
   // ---------- Shared includes ----------
   // Nunjucks looks in the site's own _includes first, then in core/includes.
@@ -177,7 +180,8 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
     eleventyConfig.addGlobalData("eleventyComputed", {
       subpath: (data) => (pageOf(data) ? SUBPATHS[pageOf(data)] : undefined),
       hero: content,
-      share: content,
+      // Share box and "Weiter"-Kästen: on every page of the game (rules, strategy, quick start, score sheet, play)
+      share: (data) => Boolean(pageOf(data)),
       pageTitle: (data) => seo(data, "T"),
       pageDescription: (data) => seo(data, "D"),
     });

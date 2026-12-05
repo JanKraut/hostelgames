@@ -1,6 +1,6 @@
 {#- Quickstart: kompakter Spickzettel für den Tisch – Ablauf, Farbrangfolge & Stichpunkte,
     Figurenpunkte & Zielwerte, Rubber-Boni, Kartenrangfolge. Texte unter `quick` und `rules`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, nextSteps, chBlock -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set k = t.quick -%}
@@ -61,9 +61,4 @@
         <p>{{ k.rankNote | safe }}</p>
       {% endcall %}
   {% endcall %}
-
-  {{ nextSteps([
-    [k.ctaRulesH, k.ctaRulesP, lang.path, k.ctaRulesBtn],
-    [k.ctaStratH, k.ctaStratP, lang.path + "strategy/", k.ctaStratBtn]
-  ]) }}
 </main>
