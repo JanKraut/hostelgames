@@ -12,8 +12,8 @@
   "setup2": "<strong>Ett poängblock per spelare</strong> med de 13 rutorna från den här sidan (ett vanligt papper räcker) och en penna.",
   "setup3": "<strong>1 till 6 spelare</strong>. Ensam spelar du på rekord.",
   "setupP": "Alla kastar en gång med alla fem tärningar: högsta summan börjar. Turen går medurs, och spelet varar exakt <strong>13 rundor</strong> – en för varje ruta.",
-  "setupCta": "Inget block till hands? Använd poängblocket online – det räknar ihop allt åt dig.",
-  "setupCtaBtn": "Öppna poängblocket",
+  "sheetCta": "Inget block till hands? Använd poängblocket online – det räknar ihop allt åt dig.",
+  "sheetCtaBtn": "Öppna poängblocket",
   "turnH": "Din tur",
   "turnLead": "På din tur kastar du upp till tre gånger. Efteråt måste du skriva in ett resultat i en ruta.",
   "playS": [

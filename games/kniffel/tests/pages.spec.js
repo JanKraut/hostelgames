@@ -23,7 +23,6 @@ for (const lang of languages) {
     // Every die shows as many pips as its number (open dice: none).
     const dice = await page.locator(".die").evaluateAll((all) => all.map((d) => [Number(d.dataset.n), d.querySelectorAll("i.p").length]));
     for (const [n, pips] of dice) expect(pips).toBe(n);
-    await expect(page.locator(`#next-steps a[href$="${lang.path}scoresheet/"]`)).toBeVisible();
   });
 
   test(`${lang.code}: quick start fits the essentials`, async ({ page }) => {
@@ -32,7 +31,6 @@ for (const lang of languages) {
     await expect(page.locator(".ch-upper li")).toHaveCount(6);
     await expect(page.locator(".ch-lower li")).toHaveCount(7);
     await expect(page.locator(".ch-lower .die")).toHaveCount(35);
-    await expect(page.locator(`#next-steps a[href$="${lang.path}strategy/"]`)).toBeVisible();
   });
 
   test(`${lang.code}: FAQ on the rules page links to the strategy`, async ({ page }) => {

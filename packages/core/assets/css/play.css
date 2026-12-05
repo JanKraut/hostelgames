@@ -134,12 +134,14 @@
 }
 
 /* ==========================================================================
-   While a game runs (html.playing) the table takes the whole screen: header and
-   footer disappear, the game's table (game.css) sets its own height.
+   While a game runs (html.playing) the table takes the whole screen: header, footer,
+   "Weiter"-Kästen and share box disappear, the game's table (game.css) sets its own height.
    ========================================================================== */
 
 html.playing footer,
-html.playing .poweredby {
+html.playing .poweredby,
+html.playing #next-steps,
+html.playing #share {
   display: none;
 }
 

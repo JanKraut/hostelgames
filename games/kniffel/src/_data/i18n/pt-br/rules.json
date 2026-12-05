@@ -12,8 +12,8 @@
   "setup2": "<strong>Uma folha de pontuação por jogador</strong> com as 13 casas desta página (qualquer papel serve) e uma caneta.",
   "setup3": "<strong>De 1 a 6 jogadores</strong>. Sozinho, você joga para bater seu recorde.",
   "setupP": "Todo mundo joga uma vez os cinco dados: quem fizer a soma mais alta começa. O jogo segue em sentido horário e a partida dura exatamente <strong>13 rodadas</strong> – uma para cada casa.",
-  "setupCta": "Sem folha de pontuação por perto? Use a folha online – ela soma tudo para você.",
-  "setupCtaBtn": "Abrir folha de pontos",
+  "sheetCta": "Sem folha de pontuação por perto? Use a folha online – ela soma tudo para você.",
+  "sheetCtaBtn": "Abrir folha de pontos",
   "turnH": "Sua vez",
   "turnLead": "Na sua vez, você joga os dados até três vezes. Depois precisa anotar uma pontuação em uma casa.",
   "playS": [

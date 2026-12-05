@@ -12,8 +12,8 @@
   "setup2": "<strong>Une feuille de score par joueur</strong> avec les 13 cases de cette page (une simple feuille suffit) et un stylo.",
   "setup3": "<strong>1 à 6 joueurs</strong>. En solo, tu joues pour battre ton record.",
   "setupP": "Chacun lance une fois les cinq dés : le plus gros total commence. On joue dans le sens des aiguilles d’une montre, et la partie dure exactement <strong>13 tours</strong> – un pour chaque case.",
-  "setupCta": "Pas de feuille de score sous la main ? Utilise la feuille en ligne – elle calcule tout pour toi.",
-  "setupCtaBtn": "Ouvrir la feuille de score",
+  "sheetCta": "Pas de feuille de score sous la main ? Utilise la feuille en ligne – elle calcule tout pour toi.",
+  "sheetCtaBtn": "Ouvrir la feuille de score",
   "turnH": "Ton tour",
   "turnLead": "À ton tour, tu lances jusqu’à trois fois. Ensuite, tu dois inscrire un score dans une case.",
   "playS": [

@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, decide, steps, faq, variants, nextSteps -%}
+{%- from "blocks.njk" import section, decide, steps, faq, variants -%}
 {%- from "card.njk" import card, back, stack, cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
@@ -135,8 +135,4 @@
   {{ faq(r) }}
 
   {% include "quiz.njk" %}
-
-  {{ nextSteps([
-    [t.game.ctaH, t.game.ctaP, lang.path + "play/", t.game.ctaBtn]
-  ], "play-bots") }}
 </main>

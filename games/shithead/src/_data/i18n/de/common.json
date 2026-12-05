@@ -40,8 +40,6 @@
     "won": "Du bist raus – Platz {place} von {total}!",
     "lost": "Du bist der Shithead. Ab ans Mischen!",
     "shithead": "Shithead",
-    "ctaH": "Lust auf eine echte Runde?",
-    "ctaP": "Spiel hier direkt gegen 1–4 Bots – sie spielen genau nach diesen Regeln.",
     "stalemate": "Endlosschleife: Dieselben Karten wandern immer im Kreis, niemand kommt raus. Unentschieden!",
     "statsShithead": "Shithead",
     "skipped": "{name} setzt aus.",

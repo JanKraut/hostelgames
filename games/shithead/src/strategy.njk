@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes, nextSteps -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {%- from "card.njk" import card, stack -%}
 {%- from "figures.njk" import specials -%}
 {%- set t = lang.t -%}
@@ -69,9 +69,4 @@
   {% endcall %}
 
   {{ mistakes(s) }}
-
-  {{ nextSteps([
-    [s.ctaPlayH, s.ctaPlayP, lang.path + "play/", s.ctaPlayBtn],
-    [s.ctaRulesH, s.ctaRulesP, lang.path, s.ctaRulesBtn]
-  ]) }}
 </main>

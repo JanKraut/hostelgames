@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes, nextSteps -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {#- Strategie, eine pro Sprache. Abschnitte: Grundprinzip, Bonus (Plus-Minus-Rechnung),
     Liegen lassen (mit Chancen-Tabelle), Felder wählen, Streichen, Endspiel, Fehler, Weiter, Teilen.
     Texte unter `strategy` im i18n; Würfel aus dice.njk (gold = liegen lassen, 0 = noch zu werfen). -#}
@@ -80,9 +80,4 @@
   {% endcall %}
 
   {{ mistakes(s) }}
-
-  {{ nextSteps([
-    [s.ctaSheetH, s.ctaSheetP, lang.path + "scoresheet/", s.ctaSheetBtn],
-    [s.ctaRulesH, s.ctaRulesP, lang.path, s.ctaRulesBtn]
-  ]) }}
 </main>

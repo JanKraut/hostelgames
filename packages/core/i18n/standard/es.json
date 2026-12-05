@@ -141,5 +141,13 @@
     "statsReset": "Borrar estadísticas",
     "statsConfirm": "¿Seguro que quieres borrar tus estadísticas?",
     "statsNote": "Guardado solo en este dispositivo."
+  },
+  "next": {
+    "ctaSheetH": "¿Sin hoja de puntuación?",
+    "ctaSheetP": "La hoja de puntuación online lo suma todo por ti.",
+    "ctaSheetBtn": "Abrir hoja de puntos",
+    "ctaPlayH": "¿Te apetece una partida de verdad?",
+    "ctaPlayP": "Juega aquí mismo contra 1–4 bots: siguen exactamente estas reglas.",
+    "ctaPlayBtn": "Jugar contra bots"
   }
 }

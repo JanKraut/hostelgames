@@ -1,6 +1,6 @@
 {#- Same header as the rules page, then a compact cheat sheet (fits one phone screen),
     the special cards and the practice quiz. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, nextSteps, chBlock -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 
@@ -31,9 +31,4 @@
 
   {% include "specials.njk" %}
   {% include "quiz.njk" %}
-
-  {{ nextSteps([
-    [t.strategy.ctaPlayH, t.strategy.ctaPlayP, lang.path + "play/", t.strategy.ctaPlayBtn],
-    [t.strategy.ctaRulesH, t.strategy.ctaRulesP, lang.path, t.strategy.ctaRulesBtn]
-  ]) }}
 </main>

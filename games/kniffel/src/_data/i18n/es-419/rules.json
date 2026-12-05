@@ -5,8 +5,8 @@
   "setup2": "<strong>Una hoja de puntaje por jugador</strong> con las 13 casillas de esta página (sirve cualquier papel) y un lápiz.",
   "setup3": "<strong>De 1 a 6 jugadores</strong>. Si juegas solo, juegas a superar tu récord.",
   "setupP": "Todos tiran una vez los cinco dados: empieza quien saque la suma más alta. Se juega en sentido horario y la partida dura exactamente <strong>13 rondas</strong>, una por cada casilla.",
-  "setupCta": "¿No tienes hoja de puntaje a mano? Usa la hoja online: suma todo por ti.",
-  "setupCtaBtn": "Abrir hoja de puntaje",
+  "sheetCta": "¿No tienes hoja de puntaje a mano? Usa la hoja online: suma todo por ti.",
+  "sheetCtaBtn": "Abrir hoja de puntaje",
   "turnLead": "En tu turno puedes tirar hasta tres veces. Después tienes que anotar un puntaje en una casilla.",
   "playS": [
     {

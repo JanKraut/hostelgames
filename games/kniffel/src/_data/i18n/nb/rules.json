@@ -12,8 +12,8 @@
   "setup2": "<strong>Én poengblokk per spiller</strong> med de 13 feltene fra denne siden (et vanlig ark holder) og en penn.",
   "setup3": "<strong>1 til 6 spillere</strong>. Alene spiller du på rekord.",
   "setupP": "Alle kaster én gang med alle fem terningene: høyeste sum begynner. Turen går med klokka, og spillet varer nøyaktig <strong>13 runder</strong> – én for hvert felt.",
-  "setupCta": "Ingen blokk for hånden? Bruk poengblokken på nett – den regner ut alt for deg.",
-  "setupCtaBtn": "Åpne poengblokken",
+  "sheetCta": "Ingen blokk for hånden? Bruk poengblokken på nett – den regner ut alt for deg.",
+  "sheetCtaBtn": "Åpne poengblokken",
   "turnH": "Din tur",
   "turnLead": "På turen din kaster du opptil tre ganger. Etterpå må du føre opp et resultat i ett felt.",
   "playS": [
