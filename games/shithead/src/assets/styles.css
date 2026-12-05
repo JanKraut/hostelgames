@@ -5,43 +5,7 @@
    Sections follow the page from top to bottom.
    ========================================================================== */
 
-/* ---------- Playing cards: the Shithead card ---------- */
-
-/* The Shithead card card: the pile instead of rank and suit */
-.card.sh .c {
-  width: 0.62em;
-}
-
-.card.sh .c svg {
-  display: block;
-  width: 100%;
-}
-
-.card.sh .c2 {
-  top: auto;
-  left: auto;
-  right: 9%;
-  bottom: 6%;
-  transform: rotate(180deg);
-}
-
-.card.sh .pip {
-  align-content: center;
-  gap: calc(var(--w) * 0.05);
-}
-
-.card.sh .pip svg {
-  width: calc(var(--w) * 0.52);
-}
-
-.card.sh .pip b {
-  font-family: var(--font-body);
-  font-size: calc(var(--w) * 0.105);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--card-brown);
-}
+/* ---------- Fact sheet: players, decks and cards needed ---------- */
 
 /* Players and decks */
 

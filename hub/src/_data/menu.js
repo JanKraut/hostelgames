@@ -66,7 +66,11 @@ function category(key) {
 // yet (name: menu.soon.<key>, shown with "soon"). A game the site doesn't show is skipped.
 const FOOTER_POPULAR = ["shithead", "cambio", "president", "cabo", { soon: "bullshit" }, "kingscup"];
 
+// Start page: the game in the big header box (hostelgames.com/, index.njk); null = no box.
+const HERO = "shithead";
+
 export default {
+  hero: shown.get(HERO) ?? null,
   categories: Object.keys(CONFIG).map(category),
   footerPopular: FOOTER_POPULAR.map((e) => (typeof e === "string" ? (shown.has(e) ? { game: shown.get(e) } : null) : e)).filter(Boolean),
   art: ART,

@@ -3,9 +3,19 @@
     "title": "Hostel Games – card games from every hostel in the world",
     "description": "Rules, strategy, cheat sheets and games against bots for the card games people play in hostels all over the world."
   },
-  "h1": "Card games from hostels around the world",
-  "sub": "Learn the rules in minutes, then play.",
-  "catsNav": "Categories",
+  "h1": "The games from hostels around the world",
+  "sub": "Card, dice and drinking games – learn the rules in minutes, in up to 15 languages. Free, no sign-up.",
+  "feature": {
+    "text": "The most popular card game in hostels worldwide",
+    "rules": "Learn the rules",
+    "bots": "Play against bots"
+  },
+  "popular": {
+    "h": "Popular in hostels",
+    "lead": "The games you learn most often on the road.",
+    "filters": "Find games",
+    "all": "All games A–Z"
+  },
   "categories": {
     "cards": {
       "name": "Card games",

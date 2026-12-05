@@ -6,40 +6,6 @@
    „Core-Kandidat“: ähnlich wie bei Kniffel / Shithead, aber noch nicht gleich.
    ========================================================================== */
 
-/* ---------- Becher (Makro cup in _includes/ring.njk) ---------- */
-
-.cup {
-  flex: none;
-  width: 64px;
-  height: 72px;
-  overflow: visible;
-}
-
-.cup .cup-glass {
-  fill: var(--light-25);
-  stroke: var(--card-ink);
-  stroke-width: 3;
-  stroke-linejoin: round;
-}
-
-.cup .cup-drink {
-  fill: var(--gold);
-}
-
-.cup .cup-foam {
-  fill: var(--paper);
-  stroke: var(--card-ink);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-.cup .cup-shine {
-  fill: none;
-  stroke: var(--light-70);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
 /* ---------- Kopfbereich: Kartenring mit Becher (Makro ring) ---------- */
 
 .hero-ring {
