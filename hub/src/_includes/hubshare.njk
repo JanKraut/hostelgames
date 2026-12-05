@@ -4,7 +4,8 @@
     Same classes as the core share box (sharebox.njk), so core share.js draws the QR code and wires
     the buttons; qrcode.js is loaded through `share: true` in the front matter of index.njk.
     Without JavaScript only heading, text and the clickable address show.
-    Address and QR code always point to hostelgames.com (also in the GitHub Pages preview).
+    Address and QR code always point to hostelgames.com (also in the GitHub Pages preview);
+    shown as the brand with a capital H (Hostelgames.com).
     Texts: tableH, tableLead in the hub's i18n (common.json); shAlt, shBtn, shCopy, shCopied from
     the core standard texts. -#}
 {%- set t = lang.t -%}
@@ -17,7 +18,7 @@
     <h2 id="hubshare-h">{{ t.tableH }}</h2>
     <p class="shlead">{{ t.tableLead }}</p>
     <div class="hubshare-row">
-      <p class="shurl"><a href="{{ shareUrl }}">{{ shareUrl | replace("https://", "") | replace(r/\/$/, "") }}</a></p>
+      <p class="shurl"><a href="{{ shareUrl }}">{{ shareUrl | replace("https://h", "H") | replace(r/\/$/, "") }}</a></p>
       <button type="button" class="shbtn shcopy js-only" data-done="{{ t.shCopied }}">{{ t.shCopy }}</button>
       <button type="button" class="shbtn shshare js-only" hidden>{{ t.shBtn }}</button>
     </div>
