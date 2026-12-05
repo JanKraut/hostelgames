@@ -6,7 +6,7 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart"],
-  "sections": ["setup", "trumps", "points", "teams", "how-to-play", "announcements", "scoring", "solos", "variants", "faq"],
+  "sections": ["setup", "trumps", "points", "teams", "how-to-play", "announcements", "solos", "scoring", "variants", "faq", "practice"],
   "strategySections": ["principle", "hand", "announcing", "partner", "re", "kontra", "points", "solo", "mistakes"],
   "related": ["schafkopf"],
   "players": { "min": 4, "max": 5 },

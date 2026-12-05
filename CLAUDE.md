@@ -41,7 +41,9 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
 ## Einheitliches Spiel
 - **Regelseite** mit festen Anker-IDs in dieser Reihenfolge: `setup`, `how-to-play`, spielspezifische
   Abschnitte (eigene IDs), `scoring` (falls es eine Wertung/ein Spielende gibt), `variants`, `faq`,
-  danach das Quiz. **Die Abschnitte stehen nur in `sections` der `game.json`** – daraus entsteht die
+  danach das Quiz (`practice`, steht bei jedem Spiel in `sections`). Abweichen nur mit gutem Grund, z. B.
+  Grundlagen, ohne die man den Ablauf nicht versteht, vor `how-to-play` (Kartenwerte, Trümpfe, Reizen),
+  oder was erst nach der Wertung passiert (Kartentausch vor der nächsten Runde) nach `scoring`. **Die Abschnitte stehen nur in `sections` der `game.json`** – daraus entsteht die
   Abschnittsleiste (Beschriftung `rules.nav.<anker-id>`); `npm run check` und die Tests prüfen die Seite dagegen.
   Neuer Abschnitt: `{% call section("…", r.…H, r.…Lead) %}` in `src/index.njk`, ID in `sections`, Text in `rules.nav`.
 - **Strategieseite** genauso: Abschnitte nur in `strategySections` der `game.json` (Beschriftung
