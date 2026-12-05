@@ -41,6 +41,30 @@ test("chRows: badge rows, optional class and round badges", () => {
   assert.match(html, /<li class="last">/);
 });
 
+test("cheat sheet lists: values, special cards, powers, trumps, legend, note", () => {
+  const vals = render(`{% from "blocks.njk" import chVals %}{{ chVals([{ card: ["K", "♥♦"], value: "0", best: true }, { card: ["2–10"], value: "2–10" }, { card: ["★", "", "j"], value: "0" }]) }}`);
+  assert.equal(count(vals, "<li"), 3);
+  assert.match(vals, /<li class="best"><span class="ch-card r" aria-hidden="true">K<small>♥♦<\/small><\/span><b>0<\/b>/);
+  assert.match(vals, /<span class="ch-card" aria-hidden="true">2–10<\/span>/);
+  assert.match(vals, /<span class="ch-card j" aria-hidden="true">★<\/span>/);
+
+  const specials = render(`{% from "blocks.njk" import chSpecials %}{{ chSpecials(items) }}`, {
+    items: [{ cards: [["2", "♣"]], text: "<b>Reset</b>", kind: "any" }, { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], text: "Burn", wide: true }],
+  });
+  assert.match(specials, /<li class="any"><span class="ch-card" aria-hidden="true">2<small>♣<\/small><\/span><span><b>Reset<\/b><\/span><\/li>/);
+  assert.match(specials, /<li class="wide"><span class="ch-four" aria-hidden="true">/);
+
+  const powers = render(`{% from "blocks.njk" import chPowers %}{{ chPowers([{ cards: [["7", "♣"], ["8", "♦"]], text: "Peek" }]) }}`);
+  assert.equal(count(powers, 'class="ch-card'), 2);
+  assert.match(powers, /<span class="ch-pair" aria-hidden="true">/);
+
+  const trumps = render(`{% from "blocks.njk" import chTrumps %}{{ chTrumps([{ label: "Queens", cards: [["Q", "♣"], ["Q", "♠"]] }], "Trumps") }}`);
+  assert.match(trumps, /<ul class="ch-trumps" role="list" aria-label="Trumps"> <li><b>Queens<\/b><span class="ch-run" aria-hidden="true">/);
+
+  assert.match(render(`{% from "blocks.njk" import chLegend %}{{ chLegend([["Anytime", "any"], ["In order", "order"]]) }}`), /<p class="ch-legend"><span class="any">Anytime<\/span><span class="order">In order<\/span><\/p>/);
+  assert.match(render(`{% from "blocks.njk" import chLegend, chNote %}{{ chLegend("<b>Σ</b> = sum") }}{{ chNote("note") }}`), /<p class="ch-legend"><b>Σ<\/b> = sum<\/p><p class="ch-note">note<\/p>/);
+});
+
 test("chBlock: heading and text, or more content as call block", () => {
   assert.match(render(`{% from "blocks.njk" import chBlock %}{{ chBlock("Deal", "5 each") }}`), /^<div class="ch-block"> <h3>Deal<\/h3> <p>5 each<\/p> <\/div>$/);
   assert.match(render(`{% from "blocks.njk" import chBlock %}{% call chBlock("Values") %}<ul></ul>{% endcall %}`), /<h3>Values<\/h3> <ul><\/ul>/);

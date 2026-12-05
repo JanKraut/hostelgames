@@ -1,6 +1,6 @@
 {#- Quickstart: Spickzettel für King’s Cup – dein Zug, alle 13 Karten, die vier Könige und
     verantwortungsvoll spielen. Kartennamen aus `rules` (feste Begriffe), Kurztexte unter `quick`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows, chSpecials -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set k = t.quick -%}
@@ -16,11 +16,9 @@
       {{ chRule("1", k.ruleH, k.rule) }}
 
       {% call chBlock(k.cardsH) %}
-        <ul class="ch-specials" role="list">
-          {%- for c in CARDS %}
-          <li{% if c[0] == "K" %} class="order wide"{% endif %}><span class="ch-card{% if c[2] in '♥♦' %} r{% endif %}" aria-hidden="true">{{ c[0] }}<small>{{ c[2] }}</small></span><span><strong>{{ r["c_" ~ c[1] ~ "H"] }}</strong> – {{ k["c_" ~ c[1]] | safe }}</span></li>
-          {%- endfor %}
-        </ul>
+        {%- set sp = [] %}
+        {%- for c in CARDS %}{% set _ = sp.push({ cards: [[c[0], c[2]]], text: "<strong>" ~ (r["c_" ~ c[1] ~ "H"] | escape) ~ "</strong> – " ~ k["c_" ~ c[1]], kind: ("order" if c[0] == "K" else ""), wide: c[0] == "K" }) %}{% endfor %}
+        {{ chSpecials(sp) }}
       {% endcall %}
 
       {% call chBlock(r.kingsH) %}
@@ -35,4 +33,6 @@
         </ul>
       {% endcall %}
   {% endcall %}
+
+  {% include "quiz.njk" %}
 </main>

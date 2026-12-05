@@ -491,27 +491,6 @@
   opacity: 0.82;
 }
 
-.ch-honors {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.4rem;
-  margin-bottom: 0.55rem;
-}
-
-.ch-honors > span {
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-  justify-content: center;
-  padding: 0.3rem;
-  border-radius: 10px;
-  background: var(--head-well);
-}
-
-.ch-honors b {
-  font-size: 1.05rem;
-}
-
 .ch-targets {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -558,11 +537,6 @@
 .ch-score b {
   flex: none;
   white-space: nowrap;
-}
-
-.ch-honors .ch-card {
-  min-width: 28px;
-  height: 38px;
 }
 
 /* ---------- Übungsquiz: Gebote statt Karten (assets/quiz.js) ---------- */

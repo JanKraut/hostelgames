@@ -74,10 +74,12 @@ const LEFTOVERS = /undefined|\[object|\{\{|\{%/;
  *                                      #btns .yes/.no, #fb, #next, #score), e.g. ["rules", "quickstart"].
  *                                      Default: found by itself (src/assets/quiz.js and the pages that
  *                                      include quiz.njk).
+ * @param {boolean} [options.cheatSheetFits]  true: the cheat sheet of the quick start must fit on one phone
+ *                                          screen (390 × 844); default: only a warning in the report
  * @param {string[]} [options.redirects]  English pages that send visitors to their saved language
  *                                        (default: every page of the game)
  */
-export function siteTests({ languages, site, quiz, redirects }) {
+export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = false }) {
   const game = site.game;
   quiz ??= quizPages(game, languages);
   const pages = game.pages.map((name) => ({ name, sub: SUBPATHS[name] }));
@@ -209,6 +211,26 @@ export function siteTests({ languages, site, quiz, redirects }) {
       });
     }
   });
+
+  // Cheat sheet of the quick start on one phone screen (390 × 844). For now only a warning in the
+  // report (annotation "cheat sheet too long"); siteTests({ cheatSheetFits: true }) makes it a failure.
+  if (game.pages.includes("quickstart")) {
+    test("quick start: the cheat sheet fits on one phone screen", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const long = [];
+      for (const lang of languages) {
+        await open(page, lang, SUBPATHS.quickstart);
+        const height = await page.locator("#cheat-sheet").evaluate((el) => Math.round(el.getBoundingClientRect().height));
+        if (height > 844) long.push(`${lang.code}: ${height} px`);
+      }
+      if (long.length) {
+        const message = `cheat sheet higher than one phone screen (844 px) – ${long.join(", ")}`;
+        test.info().annotations.push({ type: "cheat sheet too long", description: message });
+        console.warn(`⚠ ${game.slug}: ${message}`);
+      }
+      if (cheatSheetFits) expect(long, "cheat sheet on one phone screen").toEqual([]);
+    });
+  }
 
   test.describe("narrow phones", () => {
     for (const lang of languages) {
