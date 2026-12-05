@@ -1,5 +1,5 @@
 {#- Strategieseite, einmal pro Sprache. Kein Spiel gegen Bots. -#}
-{%- from "blocks.njk" import section, secnav, strats, mistakes, nextSteps -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {%- from "card.njk" import card, cardRow -%}
 {%- from "figures.njk" import specials -%}
 {%- set t = lang.t -%}
@@ -76,8 +76,4 @@
   {% endcall %}
 
   {{ mistakes(s) }}
-
-  {{ nextSteps([
-    [s.ctaRulesH, s.ctaRulesP, lang.path, s.ctaRulesBtn]
-  ]) }}
 </main>

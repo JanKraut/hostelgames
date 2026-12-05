@@ -12,8 +12,8 @@
   "setup2": "<strong>Yksi pistelappu per pelaaja</strong>, jossa on tämän sivun 13 ruutua (tavallinen paperikin käy), sekä kynä.",
   "setup3": "<strong>1–6 pelaajaa</strong>. Yksin pelatessa tavoittelet omaa ennätystäsi.",
   "setupP": "Jokainen heittää kerran kaikilla viidellä nopalla: suurimman summan heittänyt aloittaa. Peli etenee myötäpäivään ja kestää täsmälleen <strong>13 kierrosta</strong> – yhden jokaista ruutua kohden.",
-  "setupCta": "Ei pistelappua käden ulottuvilla? Käytä netin pistelappua – se laskee kaiken puolestasi.",
-  "setupCtaBtn": "Avaa pistelappu",
+  "sheetCta": "Ei pistelappua käden ulottuvilla? Käytä netin pistelappua – se laskee kaiken puolestasi.",
+  "sheetCtaBtn": "Avaa pistelappu",
   "turnH": "Vuorosi",
   "turnLead": "Omalla vuorollasi heität enintään kolme kertaa. Sen jälkeen sinun on merkittävä tulos yhteen ruutuun.",
   "playS": [

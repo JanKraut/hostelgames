@@ -1,7 +1,7 @@
 {#- Building blocks of the game pages (styles in assets/css/09-blocks.css). Import what a page needs:
       {%- from "blocks.njk" import section, steps, decide, variants, faq, strats, mistakes, nextSteps, sheetCta, cheatSheet, chRule, chBlock -%}
     Blocks with cards or dice (special cards, card values, tables, trump rows …): figures.njk.
-    (sectionNav and standardNextSteps are used by the layout; secnav by pages with their own bar.)
+    (sectionNav and nextSteps are used by the layout – games never call nextSteps; secnav by pages with their own bar.)
     Lists are arrays in the game's i18n (faq: [{ q, a }], variants: […], playS: [{ h, p }] …):
     one more FAQ, variant or step is only a new entry in the array, no change to the page. -#}
 
@@ -92,7 +92,8 @@
 </section>
 {%- endmacro %}
 
-{#- Next-step CTA cards: items is [[heading, text, href, buttonLabel], …].
+{#- Next-step CTA cards ("Weiter"-Kästen): items is [[heading, text, href, buttonLabel], …]. On game pages only the
+    layout uses it (targets and texts: lib/next.js); the hub uses it for its own pages.
     Two or more cards get the two-column .ctas grid; a single card renders without it. -#}
 {% macro nextSteps(items, id="next-steps") -%}
 <section id="{{ id }}"{% if items.length > 1 %} class="ctas"{% endif %}>
@@ -126,28 +127,6 @@
       </div>
 {%- endmacro %}
 
-{#- The standard next steps of a content page; the layout adds them before the share box when the
-    page has no next steps of its own (no #next-steps or #play-bots). Only pages that game.json has.
-      rules        quick start (strategy.ctaQuick*), strategy (quick.ctaStrat*)
-      strategy     quick start (strategy.ctaQuick*), rules (strategy.ctaRules*)
-      quick start  strategy (quick.ctaStrat*), rules (quick.ctaRules*)
-    Headings and buttons are standard texts; the game only writes the …P texts. -#}
-{% macro standardNextSteps(t, path, sub, pages) -%}
-{%- set items = [] -%}
-{%- set s = t.strategy -%}
-{%- set k = t.quick -%}
-{%- if sub == "" -%}
-  {%- if "quickstart" in pages %}{% set _ = items.push([s.ctaQuickH, s.ctaQuickP, path + "quickstart/", s.ctaQuickBtn]) %}{% endif -%}
-  {%- if "strategy" in pages %}{% set _ = items.push([k.ctaStratH, k.ctaStratP, path + "strategy/", k.ctaStratBtn]) %}{% endif -%}
-{%- elif sub == "strategy/" -%}
-  {%- if "quickstart" in pages %}{% set _ = items.push([s.ctaQuickH, s.ctaQuickP, path + "quickstart/", s.ctaQuickBtn]) %}{% endif -%}
-  {%- set _ = items.push([s.ctaRulesH, s.ctaRulesP, path, s.ctaRulesBtn]) -%}
-{%- elif sub == "quickstart/" -%}
-  {%- if "strategy" in pages %}{% set _ = items.push([k.ctaStratH, k.ctaStratP, path + "strategy/", k.ctaStratBtn]) %}{% endif -%}
-  {%- set _ = items.push([k.ctaRulesH, k.ctaRulesP, path, k.ctaRulesBtn]) -%}
-{%- endif -%}
-{%- if items.length %}{{ nextSteps(items) }}{% endif -%}
-{%- endmacro %}
 
 {#- Compact inline CTA box linking to the online score sheet (rules pages). -#}
 {% macro sheetCta(href, text, btn) -%}

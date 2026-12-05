@@ -141,5 +141,13 @@
     "statsReset": "Wyzeruj statystyki",
     "statsConfirm": "Na pewno usunąć statystyki?",
     "statsNote": "Zapisane tylko na tym urządzeniu."
+  },
+  "next": {
+    "ctaSheetH": "Nie masz arkusza?",
+    "ctaSheetP": "Arkusz online wszystko policzy za ciebie.",
+    "ctaSheetBtn": "Otwórz arkusz online",
+    "ctaPlayH": "Masz ochotę na prawdziwą partię?",
+    "ctaPlayP": "Zagraj tutaj z 1–4 botami – grają dokładnie według tych zasad.",
+    "ctaPlayBtn": "Zagraj z botami"
   }
 }

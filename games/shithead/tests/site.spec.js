@@ -112,8 +112,6 @@ test("strategy page: big header, swap example and sections", async ({ page }) =>
   await expect(page.locator("#using-special-cards .sp")).toHaveCount(s.sp.length);
   await expect(page.locator("#mistakes li")).toHaveCount(s.mistakes.length);
   await expect(page.locator(".secnav a")).toHaveCount(s.phases.length + 5);
-  await page.locator("#next-steps a", { hasText: s.ctaRulesBtn }).click();
-  await expect(page).toHaveURL(/\/de\/$/);
 
   const fr = byCode.fr.t.strategy;
   await open(page, byCode.fr, "strategy/");

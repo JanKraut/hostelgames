@@ -141,5 +141,13 @@
     "statsReset": "Réinitialiser les statistiques",
     "statsConfirm": "Vraiment effacer tes statistiques ?",
     "statsNote": "Enregistré uniquement sur cet appareil."
+  },
+  "next": {
+    "ctaSheetH": "Pas de feuille ?",
+    "ctaSheetP": "La feuille de score en ligne calcule tout pour toi.",
+    "ctaSheetBtn": "Ouvrir la feuille de score",
+    "ctaPlayH": "Envie d’une vraie partie ?",
+    "ctaPlayP": "Joue ici contre 1 à 4 bots – ils suivent exactement ces règles.",
+    "ctaPlayBtn": "Jouer contre des bots"
   }
 }

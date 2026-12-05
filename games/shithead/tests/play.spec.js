@@ -30,10 +30,10 @@ test.describe("game page in every language", () => {
   }
 });
 
-test("the rules page links to the game", async ({ page }) => {
+test("the rules page links to the game (\"Weiter\"-Kasten)", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("lang", "de"));
   await page.goto("de/");
-  await page.locator("#play-bots a").click();
+  await page.locator('#next-steps a[href$="play/"]').click();
   await expect(page).toHaveURL(/\/de\/play\/$/);
 });
 

@@ -12,8 +12,8 @@
   "setup2": "<strong>Una hoja de puntuación por jugador</strong> con las 13 casillas de esta página (sirve cualquier papel) y un bolígrafo.",
   "setup3": "<strong>De 1 a 6 jugadores</strong>. Si juegas solo, juegas a batir tu récord.",
   "setupP": "Todos tiran una vez los cinco dados: empieza quien saque la suma más alta. Se juega en el sentido de las agujas del reloj y la partida dura exactamente <strong>13 rondas</strong>, una por cada casilla.",
-  "setupCta": "¿No tienes hoja de puntuación a mano? Usa la hoja online: lo suma todo por ti.",
-  "setupCtaBtn": "Abrir hoja de puntos",
+  "sheetCta": "¿No tienes hoja de puntuación a mano? Usa la hoja online: lo suma todo por ti.",
+  "sheetCtaBtn": "Abrir hoja de puntos",
   "turnH": "Tu turno",
   "turnLead": "En tu turno puedes tirar hasta tres veces. Después tienes que anotar una puntuación en una casilla.",
   "playS": [

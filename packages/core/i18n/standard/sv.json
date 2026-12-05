@@ -141,5 +141,13 @@
     "statsReset": "Nollställ statistik",
     "statsConfirm": "Vill du verkligen radera din statistik?",
     "statsNote": "Sparas bara på den här enheten."
+  },
+  "next": {
+    "ctaSheetH": "Inget block till hands?",
+    "ctaSheetP": "Poängblocket online räknar ihop allt åt dig.",
+    "ctaSheetBtn": "Öppna poängblocket",
+    "ctaPlayH": "Sugen på en riktig omgång?",
+    "ctaPlayP": "Spela mot 1–4 bottar här – de följer exakt de här reglerna.",
+    "ctaPlayBtn": "Spela mot bottar"
   }
 }

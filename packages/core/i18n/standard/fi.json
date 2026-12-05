@@ -141,5 +141,13 @@
     "statsReset": "Nollaa tilastot",
     "statsConfirm": "Poistetaanko tilastosi varmasti?",
     "statsNote": "Tallennettu vain tälle laitteelle."
+  },
+  "next": {
+    "ctaSheetH": "Ei pistelappua?",
+    "ctaSheetP": "Netin pistelappu laskee kaiken puolestasi.",
+    "ctaSheetBtn": "Avaa pistelappu",
+    "ctaPlayH": "Valmis oikeaan kierrokseen?",
+    "ctaPlayP": "Pelaa 1–4 bottia vastaan heti täällä – ne pelaavat juuri näillä säännöillä.",
+    "ctaPlayBtn": "Pelaa botteja vastaan"
   }
 }

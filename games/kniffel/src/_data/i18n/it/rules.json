@@ -12,8 +12,8 @@
   "setup2": "<strong>Un segnapunti a testa</strong> con le 13 caselle di questa pagina (basta un foglio qualsiasi) e una penna.",
   "setup3": "<strong>Da 1 a 6 giocatori</strong>. Da solo giochi per battere il tuo record.",
   "setupP": "Ognuno lancia una volta tutti e cinque i dadi: chi fa la somma più alta inizia. Si gioca in senso orario e la partita dura esattamente <strong>13 turni</strong> – uno per ogni casella.",
-  "setupCta": "Non hai un segnapunti a portata di mano? Usa il segnapunti online – somma tutto al posto tuo.",
-  "setupCtaBtn": "Apri il segnapunti",
+  "sheetCta": "Non hai un segnapunti a portata di mano? Usa il segnapunti online – somma tutto al posto tuo.",
+  "sheetCtaBtn": "Apri il segnapunti",
   "turnH": "Il tuo turno",
   "turnLead": "Nel tuo turno puoi lanciare fino a tre volte. Dopo devi segnare un punteggio in una casella.",
   "playS": [
