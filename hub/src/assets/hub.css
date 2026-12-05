@@ -1616,9 +1616,16 @@ a.glink:hover {
     margin-top: 2.25rem;
   }
 
+  .hf-legal {
+    align-self: stretch;
+  }
+
+  /* Own row, on the far right; the list opens right above the button, as in the header */
   .hf-lang {
     order: -1;
+    display: flex;
     flex-basis: 100%;
+    justify-content: flex-end;
   }
 }
 
