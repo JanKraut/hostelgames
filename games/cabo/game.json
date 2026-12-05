@@ -7,6 +7,7 @@
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart", "scoresheet"],
   "sections": ["setup", "values", "how-to-play", "powers", "cabo", "scoring", "variants", "faq"],
+  "strategySections": ["principle", "memory", "drawing", "powers", "multiswap", "calling", "mistakes"],
   "related": ["cambio"],
   "players": { "min": 2, "max": 5 },
   "duration": "15–30 min",

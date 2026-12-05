@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "ring": "El círculo",
+    "cards": "Cartas complicadas",
+    "kings": "Los reyes",
+    "pace": "Ritmo"
+  },
   "h1": "Estrategia de King’s Cup",
   "h1sub": "",
   "sub": "King’s Cup es sobre todo suerte. Pero cómo robas, cómo manejas las cartas complicadas y qué ritmo llevas decide si sigues pasándolo bien en el cuarto rey.",
-  "ringNav": "El círculo",
-  "cardsNav": "Cartas complicadas",
-  "kingsNav": "Los reyes",
-  "paceNav": "Ritmo",
   "principle": "No eliges qué carta te toca, pero sí <strong>Cómo reaccionas</strong>. Reflejos rápidos, buena memoria para las reglas en juego y un ritmo sensato marcan la diferencia.",
   "principleItems": [
     "<strong>Acordad las reglas antes de la primera carta.</strong> Repasad las trece cartas y vuestras variantes, para que nadie discuta a mitad de partida.",

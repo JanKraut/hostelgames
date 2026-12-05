@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Åbn pointblokken"
   },
   "strategy": {
-    "principleNav": "Grundprincip",
+    "nav": {
+      "principle": "Grundprincip",
+      "mistakes": "Fejl"
+    },
     "principleH": "Grundprincippet",
-    "mistakesNav": "Fejl",
     "mistakesH": "Typiske fejl",
     "ctaRulesH": "Ny i spillet?",
     "ctaRulesBtn": "Til reglerne",

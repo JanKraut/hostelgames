@@ -1,9 +1,11 @@
 {
+  "nav": {
+    "odds": "Chancen",
+    "silent-tactics": "Stumme Jule",
+    "variants-guide": "Varianten"
+  },
   "h1": "Jule-Strategie",
   "sub": "Ganz ehrlich vorweg: Klassisches Jule mit einem Würfel ist reines Glück. Wo du wirklich besser spielen – und jede Runde runder machen – kannst: die echten Chancen kennen, die passende Variante wählen und die Stumme Jule gewinnen.",
-  "oddsNav": "Chancen",
-  "silentNav": "Stumme Jule",
-  "varNav": "Varianten",
   "principle": "Im klassischen Jule würfelst du einmal und nimmst, was fällt – es gibt <strong>keinen geheimen Würfeltrick</strong>. Echtes Können kommt erst bei der <strong>Stummen Jule</strong> ins Spiel, wo Nerven, Timing und stumme Komik die Runde entscheiden.",
   "principleItems": [
     "<strong>Jede Zahl hat exakt dieselbe Chance.</strong> Zehn Würfe auf eine 1 zu warten fühlt sich verhext an, aber der Würfel hat kein Gedächtnis – auch der nächste Wurf steht wieder 1 zu 6.",

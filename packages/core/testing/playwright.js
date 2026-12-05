@@ -6,8 +6,8 @@
 // test       Playwright's test, but every test fails if the page throws a JavaScript error
 // pathOf     relative path of a language page, "./" for English, "de/" for German …
 // open       opens a page of a language without being sent elsewhere by the saved language
-// siteTests  the tests every game needs, driven by game.json (pages, sections, status) and the texts –
-//            see below: also headings, the section bar of the rules page (exactly "sections" of
+// siteTests  the tests every game needs, driven by game.json (pages, sections, strategySections, status) and the texts –
+//            see below: also headings, the section bars of the rules and strategy page (exactly "sections" / "strategySections" of
 //            game.json), FAQ, variants, steps and mistakes. The game's own spec only tests what is
 //            special about the game (graphics, counts of its own lists).
 import { existsSync, readFileSync } from "node:fs";
@@ -187,6 +187,14 @@ export function siteTests({ languages, site, quiz, redirects }) {
           } else {
             const texts = t[name] ?? {};
             await expect(h1, name).toContainText(plain(texts.h1));
+            if (name === "strategy") {
+              // Section bar = "strategySections" of game.json, labelled strategy.nav.<id>.
+              const bar = page.locator('.secnav a[href^="#"]');
+              expect(await bar.evaluateAll((links) => links.map((a) => a.getAttribute("href"))), "section bar = strategySections in game.json").toEqual(game.strategySections.map((id) => `#${id}`));
+              await expect(bar).toHaveText(game.strategySections.map((id) => plain(texts.nav[id])));
+              for (const id of game.strategySections) expect(ids, `strategy page: section #${id}`).toContain(id);
+              await expect(page.locator('.secnav a[href$="play/"]'), "link to the game against bots").toHaveCount(hasPlay ? 1 : 0);
+            }
             if (Array.isArray(texts.mistakes) && ids.includes("mistakes")) {
               await expect(page.locator("#mistakes li"), "mistakes: one entry per text").toHaveCount(texts.mistakes.length);
             }

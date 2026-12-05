@@ -1,10 +1,16 @@
 {
+  "nav": {
+    "swap": "Card swap",
+    "early-game": "Early game",
+    "middle-game": "Middle game",
+    "endgame": "Endgame",
+    "key-cards": "Key cards"
+  },
   "h1": "Become king – and stay on top",
   "sub": "The Asshole strategy guide. With only 32 cards, pairs and triples rule the table – knowing what to swap, when to pass and how to count aces makes all the difference.",
   "principle": "Asshole is all about <strong>tempo and control</strong>. In a 32-card Skat pack there are only eight ranks, so pairs and triples show up constantly. High cards buy you the lead – and the lead is how you dump low singletons before the endgame traps you.",
   "swapH": "Before the round: the card swap",
   "swapLead": "The asshole has no choice and must hand over their two highest cards. As king or vice king, picking what to send back is your most important move of the round.",
-  "swapNav": "Card swap",
   "giveH": "What to give back to the asshole:",
   "give": [
     "<strong>Loose low cards first (7, 8, 9).</strong> Unpaired low cards are the hardest to shed later because you need the lead to play them. Sending back a lone 7 and 9 cleans up your hand at once.",
@@ -61,7 +67,6 @@
   ],
   "cardsH": "Key cards & combinations",
   "cardsLead": "In the basic 32-card game no card has a special power, yet a few ranks and sets decide almost every round.",
-  "cardsNav": "Key cards",
   "cards": [
     {
       "kind": "ace",

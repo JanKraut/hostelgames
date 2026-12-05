@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Öppna poängblocket"
   },
   "strategy": {
-    "principleNav": "Grundprincip",
+    "nav": {
+      "principle": "Grundprincip",
+      "mistakes": "Misstag"
+    },
     "principleH": "Grundprincipen",
-    "mistakesNav": "Misstag",
     "mistakesH": "Vanliga misstag",
     "ctaRulesH": "Ny i spelet?",
     "ctaRulesBtn": "Till reglerna",

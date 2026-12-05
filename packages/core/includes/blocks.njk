@@ -5,8 +5,8 @@
     Lists are arrays in the game's i18n (faq: [{ q, a }], variants: […], playS: [{ h, p }] …):
     one more FAQ, variant or step is only a new entry in the array, no change to the page. -#}
 
-{#- Section navigation below the header. items: [["principle", s.principleNav], ["faq", o.faqNav], …]
-    (the rules page gets it from the layout, see sectionNav).
+{#- Section navigation below the header. items: [["setup", label], ["faq", label], …]
+    (rules and strategy pages get it from the layout, see sectionNav; the hub uses it directly).
     Targets starting with "/" or "#" are used as href directly (e.g. a link to another page);
     otherwise "#" is prepended. An optional third element sets a CSS class on the <li>. -#}
 {% macro secnav(label, items) -%}
@@ -20,12 +20,16 @@
 </nav>
 {%- endmacro %}
 
-{#- Section bar of the rules page, set by the layout: the anchors in "sections" of game.json, in that
-    order, labelled rules.nav.<id> (standard texts for setup, variants, faq, practice). The quiz
-    (practice) is marked js-only; a game against bots ("play" in pages) gets a link at the end (game.ctaBtn). -#}
-{% macro sectionNav(t, path, game) -%}
+{#- Section bar of the rules and the strategy page, set by the layout: the anchors in "sections"
+    (rules page) or "strategySections" (strategy page) of game.json, in that order, labelled
+    rules.nav.<id> / strategy.nav.<id> (standard texts for setup, variants, faq, practice, principle,
+    mistakes). The quiz (practice) is marked js-only; a game against bots ("play" in pages) gets a link
+    at the end (game.ctaBtn). -#}
+{% macro sectionNav(t, path, game, page="rules") -%}
 {%- set items = [] -%}
-{%- for id in game.sections %}{% set _ = items.push([id, t.rules.nav[id], ("js-only" if id == "practice" else "")]) %}{% endfor -%}
+{%- set ids = game.strategySections if page == "strategy" else game.sections -%}
+{%- set labels = t.strategy.nav if page == "strategy" else t.rules.nav -%}
+{%- for id in ids %}{% set _ = items.push([id, labels[id], ("js-only" if id == "practice" else "")]) %}{% endfor -%}
 {%- if "play" in game.pages %}{% set _ = items.push([path + "play/", t.game.ctaBtn]) %}{% endif -%}
 {{ secnav(t.navLabel, items) }}
 {%- endmacro %}

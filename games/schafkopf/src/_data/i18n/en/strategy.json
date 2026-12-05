@@ -1,14 +1,16 @@
 {
+  "nav": {
+    "principle": "Basics",
+    "hand": "Your hand",
+    "calling": "Calling",
+    "player": "As the player",
+    "defending": "Defending",
+    "points": "Smearing & counting",
+    "wenz-solo": "Wenz & Solo"
+  },
   "h1": "Schafkopf Strategy",
   "h1sub": "",
   "sub": "Good cards alone don't win a game. Judge your hand well, call the right ace, play together with your partner and count the card points, and you'll win far more often at the Schafkopf table.",
-  "principleNav": "Basics",
-  "handNav": "Your hand",
-  "callNav": "Calling",
-  "playerNav": "As the player",
-  "defNav": "Defending",
-  "ptsNav": "Smearing & counting",
-  "soloNav": "Wenz & Solo",
   "principleH": "The basic idea",
   "principle": "In Schafkopf you win with <strong>card points</strong>, not with the most tricks. The Ober and Unter are worth very little, but they decide who takes the aces and 10s.",
   "principleItems": [

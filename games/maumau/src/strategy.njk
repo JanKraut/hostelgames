@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, strats, mistakes -%}
 {#- Strategieseite für Mau-Mau (32er-Skatblatt, 7 = +2 stapelbar, 8 = aussetzen,
     Bube = Wünscher, Punkte: Bube 20, Ass 11, 10 = 10, 9/8/7, König 4, Dame 3). -#}
 {%- from "card.njk" import card -%}
@@ -6,14 +6,6 @@
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
-{{ secnav(t.navLabel, [
-  ["principle", s.principleNav],
-  ["hand", s.handNav],
-  ["specials", s.spNav],
-  ["wishing", s.wishNav],
-  ["endgame", s.endNav],
-  ["mistakes", s.mistakesNav]
-]) }}
 
 <main class="wrap">
   {% call section("principle", s.principleH, s.principle) %}

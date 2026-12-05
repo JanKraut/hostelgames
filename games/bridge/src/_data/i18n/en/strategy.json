@@ -1,10 +1,12 @@
 {
+  "nav": {
+    "hand-eval": "Hand points",
+    "bidding-basics": "Bidding",
+    "declarer-play": "Declarer play",
+    "defense": "Defense"
+  },
   "h1": "Bridge strategy",
   "sub": "Bridge rewards planning far more than lucky cards. Count your points, talk clearly with your partner in the auction, and pause for ten seconds before you play trick one.",
-  "evalNav": "Hand points",
-  "biddingNav": "Bidding",
-  "declarerNav": "Declarer play",
-  "defenseNav": "Defense",
   "principle": "Bridge is two linked skills: <strong>bidding finds the right contract</strong>, and <strong>card play squeezes every possible trick out of it</strong>. Great players don't memorize a hundred conventions – they master a handful of reliable habits.",
   "principleItems": [
     "<strong>Bidding is a partnership language.</strong> You aren't bidding your own hand in isolation – you are describing your strength and shape so the two of you can find a fit and the right level.",

@@ -1,10 +1,16 @@
 {
+  "nav": {
+    "swap": "Bytte",
+    "fruehes-spiel": "Starten av spillet",
+    "mittleres-spiel": "Midtspillet",
+    "endspiel": "Sluttspillet",
+    "using-special-cards": "Spesialkort"
+  },
   "h1": "Don’t be the Shithead",
   "sub": "Den ultimate Shithead-strategiguiden. Spillet er lett å lære, men kombinasjonen av flaks og strategi gir det overraskende mye dybde.",
   "principle": "I Shithead handler det ikke om å vinne. Det handler om å <strong>ikke tape</strong>. Spill taktisk for deg selv, for til syvende og sist vil du bare én ting: ikke være Shithead.",
   "swapH": "Før spillet: byttet",
   "swapLead": "Kortbyttet i starten er en av de viktigste strategiske avgjørelsene. Alle de andre spillerne ser de åpne kortene dine, og de ligger fast. Velg derfor med omhu.",
-  "swapNav": "Bytte",
   "upH": "Dette skal ligge øverst (åpent):",
   "up": [
     "<strong>10-eren – alltid.</strong> Har du en 10-er før start, legger du den som åpent kort. Spill den som det siste av de åpne kortene dine. Takket være burn er du på igjen med en gang og kan straks spille et skjult kort.",
@@ -60,7 +66,6 @@
   ],
   "spH": "Bruk spesialkortene riktig",
   "spLead": "Hver egenskap endrer spillet på sin egen måte. Den som mestrer timingen, skiller seg ut fra de andre og blir ikke Shithead.",
-  "spNav": "Spesialkort",
   "sp": [
     {
       "rank": "2",

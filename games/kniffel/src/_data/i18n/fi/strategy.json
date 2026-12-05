@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Säästäminen",
+    "boxes": "Ruudut",
+    "strike": "Yliviivaus",
+    "endgame": "Loppupeli"
+  },
   "h1": "Kniffel-strategia",
   "sub": "Tuuri ratkaisee jokaisen heiton – mutta ei sitä, mitä sillä teet. Näillä vinkeillä saat bonuksen useammin, valitset fiksummat ruudut ja hukkaat vähemmän pisteitä.",
-  "bonusNav": "Bonus",
-  "keepNav": "Säästäminen",
-  "boxesNav": "Ruudut",
-  "strikeNav": "Yliviivaus",
-  "endNav": "Loppupeli",
   "principle": "Sinulla on 13 vuoroa 13 ruudulle. Jokainen heitto herättää yhden kysymyksen: <strong>Missä tämä heitto on arvokkain – nyt ja loppupelin kannalta?</strong>",
   "principleItems": [
     "<strong>Bonus ratkaisee useimmat pelit.</strong> Saat 35 pistettä aivan tavallisesta yläosasta – enemmän kuin Täyskädestä.",

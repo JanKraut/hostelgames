@@ -6,6 +6,7 @@
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart"],
   "sections": ["setup", "how-to-play", "back", "scoring", "silent", "variants", "faq"],
+  "strategySections": ["principle", "odds", "silent-tactics", "variants-guide", "mistakes"],
   "related": [],
   "players": { "min": 2, "max": 10 },
   "duration": "10–20 min",

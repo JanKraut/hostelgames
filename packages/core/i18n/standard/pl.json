@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Otwórz arkusz online"
   },
   "strategy": {
-    "principleNav": "Zasada",
+    "nav": {
+      "principle": "Zasada",
+      "mistakes": "Błędy"
+    },
     "principleH": "Podstawowa zasada",
-    "mistakesNav": "Błędy",
     "mistakesH": "Częste błędy",
     "ctaRulesH": "Pierwszy raz?",
     "ctaRulesBtn": "Do zasad",

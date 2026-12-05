@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Beholde",
+    "boxes": "Vælg felt",
+    "strike": "Strege",
+    "endgame": "Slutspil"
+  },
   "h1": "Kniffel strategi",
   "sub": "Held afgør hvert kast – men ikke hvad du får ud af det. Med disse tips rammer du oftere bonussen, vælger bedre felter og spilder færre point.",
-  "bonusNav": "Bonus",
-  "keepNav": "Beholde",
-  "boxesNav": "Vælg felt",
-  "strikeNav": "Strege",
-  "endNav": "Slutspil",
   "principle": "Du har 13 ture til 13 felter. Hvert kast stiller ét spørgsmål: <strong>Hvor er dette kast mest værd – nu og for resten af spillet?</strong>",
   "principleItems": [
     "<strong>Bonussen afgør de fleste spil.</strong> Du får 35 point for en helt almindelig øverste del – mere end for et Fuldt hus.",

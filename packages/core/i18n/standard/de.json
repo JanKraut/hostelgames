@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Block öffnen"
   },
   "strategy": {
-    "principleNav": "Grundprinzip",
+    "nav": {
+      "principle": "Grundprinzip",
+      "mistakes": "Fehler"
+    },
     "principleH": "Das Grundprinzip",
-    "mistakesNav": "Fehler",
     "mistakesH": "Typische Fehler",
     "ctaRulesH": "Neu im Spiel?",
     "ctaRulesBtn": "Zu den Regeln",

@@ -1,12 +1,14 @@
 {
+  "nav": {
+    "principle": "Prinsipp",
+    "ring": "Ringen",
+    "cards": "Vriene kort",
+    "kings": "Kongene",
+    "pace": "Tempo"
+  },
   "h1": "King’s Cup strategi",
   "h1sub": "",
   "sub": "King’s Cup handler mest om flaks. Men hvordan du trekker, hvordan du takler de vriene kortene og hvilket tempo du holder, avgjør om du fortsatt har det gøy ved den fjerde kongen.",
-  "principleNav": "Prinsipp",
-  "ringNav": "Ringen",
-  "cardsNav": "Vriene kort",
-  "kingsNav": "Kongene",
-  "paceNav": "Tempo",
   "principle": "Du kan ikke velge hvilket kort du får – men du kan velge <strong>hvor godt du reagerer</strong>. Raske reflekser, god hukommelse for reglene på bordet og et fornuftig tempo utgjør forskjellen.",
   "principleItems": [
     "<strong>Avtal reglene før første kort.</strong> Gå gjennom alle tretten kortene og variantene deres på forhånd, så ingen krangler midt i spillet.",

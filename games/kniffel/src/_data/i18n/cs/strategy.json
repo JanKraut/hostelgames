@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Odkládání",
+    "boxes": "Výběr polí",
+    "strike": "Škrtání",
+    "endgame": "Závěr hry"
+  },
   "h1": "Kniffel strategie",
   "sub": "Štěstí rozhoduje o každém hodu – ale ne o tom, co z něj uděláš. S těmito tipy získáš bonus častěji, vybereš lepší pole a přijdeš o míň bodů.",
-  "bonusNav": "Bonus",
-  "keepNav": "Odkládání",
-  "boxesNav": "Výběr polí",
-  "strikeNav": "Škrtání",
-  "endNav": "Závěr hry",
   "principle": "Máš 13 tahů na 13 polí. Každý hod klade jednu otázku: <strong>Kde má tenhle hod největší cenu – teď i pro zbytek hry?</strong>",
   "principleItems": [
     "<strong>Bonus rozhoduje většinu partií.</strong> Za úplně normální horní část dostaneš 35 bodů – víc než za Full house.",

@@ -250,17 +250,18 @@ for (const [code, own] of Object.entries(texts)) {
 
 // ---------- sections of the rules page (game.json "sections") ----------
 
+// A page with the parts it includes from src/_includes/ (e.g. a section in its own file).
+const withParts = (text, seen = new Set()) =>
+  text + [...text.matchAll(/\{%-?\s*include\s+"([^"]+)"/g)].map(([, name]) => {
+    const file = resolve("src/_includes", name);
+    if (seen.has(file) || !existsSync(file)) return "";
+    seen.add(file);
+    return withParts(readFileSync(file, "utf8"), seen);
+  }).join("");
+
 const RULES_PAGE = resolve("src/index.njk");
 if (GAME && existsSync(RULES_PAGE)) {
   const page = readFileSync(RULES_PAGE, "utf8");
-  // The page with the parts it includes from src/_includes/ (e.g. a section in its own file).
-  const withParts = (text, seen = new Set()) =>
-    text + [...text.matchAll(/\{%-?\s*include\s+"([^"]+)"/g)].map(([, name]) => {
-      const file = resolve("src/_includes", name);
-      if (seen.has(file) || !existsSync(file)) return "";
-      seen.add(file);
-      return withParts(readFileSync(file, "utf8"), seen);
-    }).join("");
   const ids = new Set(idsIn(withParts(page)));
   for (const id of GAME.sections ?? []) {
     if (!ids.has(id)) report("game.json", "sections", `"${id}" is not a section of src/index.njk`);
@@ -281,6 +282,27 @@ if (GAME && existsSync(RULES_PAGE)) {
       if (!ids.has(section)) report("src/index.njk", null, `steps(r.${name}): there is no section #${section}`);
     }
   }
+}
+
+// ---------- sections of the strategy page (game.json "strategySections") ----------
+
+const STRATEGY_PAGE = resolve("src/strategy.njk");
+if (GAME?.strategySections && existsSync(STRATEGY_PAGE)) {
+  const page = readFileSync(STRATEGY_PAGE, "utf8");
+  const ids = new Set(idsIn(withParts(page)));
+  // Sections from a list in the texts: {% for phase in s.phases %}{% call section(phase.id, …) %} → ids of strategy.phases.
+  for (const [, item, list] of page.matchAll(/\{%-?\s*for\s+(\w+)\s+in\s+s\.(\w+)\s*-?%\}[\s\S]*?section\(\s*\1\.id\b/g)) {
+    for (const entry of texts[DEFAULT]?.strategy?.[list] ?? []) if (entry?.id) ids.add(entry.id);
+  }
+  for (const id of GAME.strategySections) {
+    if (!ids.has(id)) report("game.json", "strategySections", `"${id}" is not a section of src/strategy.njk`);
+    if (!english[`strategy.nav.${id}`]) report(DEFAULT, `strategy.nav.${id}`, `missing: label of section "${id}" in the section bar of the strategy page`);
+  }
+  for (const key of Object.keys(flatten(texts[DEFAULT] ?? {}))) {
+    const [, id] = key.match(/^strategy\.nav\.(.+)$/) ?? [];
+    if (id && !GAME.strategySections.includes(id)) report(DEFAULT, key, `"${id}" is not in "strategySections" of game.json`);
+  }
+  if (/\{\{\s*secnav\(/.test(page)) report("src/strategy.njk", null, `remove secnav(…): the section bar comes from "strategySections" in game.json`);
 }
 
 // ---------- "Weiter"-Kästen: only from the core (lib/next.js), never built by a game ----------

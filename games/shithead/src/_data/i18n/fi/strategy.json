@@ -1,10 +1,16 @@
 {
+  "nav": {
+    "swap": "Vaihto",
+    "fruehes-spiel": "Alkupeli",
+    "mittleres-spiel": "Keskipeli",
+    "endspiel": "Loppupeli",
+    "using-special-cards": "Erikoiskortit"
+  },
   "h1": "Don’t be the Shithead",
   "sub": "Lopullinen Shithead-strategiaopas. Peli on helppo oppia, mutta tuurin ja strategian yhdistelmä tekee siitä yllättävän syvällisen.",
   "principle": "Shitheadissa ei ole kyse voittamisesta. Kyse on siitä, ettet <strong>häviä</strong>. Pelaa taktisesti omaksi hyödyksesi, sillä lopulta haluat vain yhtä: ettet ole Shithead.",
   "swapH": "Ennen peliä: vaihto",
   "swapLead": "Korttien vaihto alussa on yksi tärkeimmistä strategisista päätöksistä. Kaikki muut pelaajat näkevät avoimet korttisi, ja ne ovat lukittuja. Valitse siis viisaasti.",
-  "swapNav": "Vaihto",
   "upH": "Mitä laitetaan päälle (avoimeksi):",
   "up": [
     "<strong>10 – aina.</strong> Jos sinulla on kymppi ennen aloitusta, laita se avoimeksi kortiksi. Pelaa se viimeisenä avoimista korteistasi. Polton ansiosta pelaat heti uudelleen ja voit saman tien pelata piilokortin.",
@@ -60,7 +66,6 @@
   ],
   "spH": "Erikoiskorttien taitava käyttö",
   "spLead": "Jokainen erityiskyky muuttaa peliä omalla tavallaan. Se, joka hallitsee ajoituksen, erottuu muista eikä ole Shithead.",
-  "spNav": "Erikoiskortit",
   "sp": [
     {
       "rank": "2",
