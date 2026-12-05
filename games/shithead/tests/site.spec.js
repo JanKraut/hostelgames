@@ -47,13 +47,14 @@ test.describe("strategy and quick start pages", () => {
     await page.goto("de/quickstart/");
     await expect(page.locator("#factsheet")).toHaveCount(0);
     await expect(page.locator("#cheat-sheet .ch-specials li")).toHaveCount(6);
-    await expect(page.locator("#special-cards .sp")).toHaveCount(6);
+    // The special cards are explained on the rules page; the quick start only has the cheat sheet.
+    await expect(page.locator("#special-cards")).toHaveCount(0);
 
     await open(page, byCode.en);
     await expect(page.locator("#factsheet")).toHaveCount(1);
     await page.goto("quickstart/");
     await expect(page.locator("#cheat-sheet .ch-specials li")).toHaveCount(6);
-    await expect(page.locator("#special-cards .sp-tag")).toHaveCount(5);
+    await expect(page.locator("#cheat-sheet .ch-legend span")).toHaveCount(2);
   });
 
   // The page starts with the same header as the rules; scrolled to, the cheat sheet fits one screen.
