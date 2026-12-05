@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Pictures on felt (includes/figures.njk): one look for every game.
+   .fig-scene    tableScene – table, dealing, an example move, a sequence of steps
+   .fig-swap     swapCards  – two players swap cards (give / get back)
+   .fig-score    scoreRows  – a scoring example (rows of cards, their sum, a total)
+   .fig-ladder   ladder     – ranks or a scale (badge, name, text)
+   Prüfbox (check): 09-blocks.css. Only core tokens.
+   ========================================================================== */
+
+.fig-scene,
+.fig-swap,
+.fig-score {
+  margin: 1.2rem 0;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.fig-scene figcaption,
+.fig-swap figcaption,
+.fig-score figcaption {
+  margin: 0 0 0.8rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Text under the felt picture, inside the figure */
+.sc-note {
+  margin: 0.9rem 0 0;
+  color: var(--felt-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+/* ---------- tableScene ---------- */
+
+.sc-zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.4rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-zone {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.45rem;
+  min-width: 0;
+  max-width: 14rem;
+}
+
+/* A zone of its own row (e.g. your cards under the piles) */
+.sc-zone.wide {
+  flex-basis: 100%;
+  max-width: none;
+  padding-top: 0.8rem;
+  border-top: 2px dashed var(--shade-18);
+}
+
+.sc-text {
+  margin: 0;
+  color: var(--felt-soft);
+  font-size: 0.88rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.sc-text b {
+  display: block;
+  color: var(--felt-text);
+  font-size: 0.98rem;
+}
+
+.sc-step {
+  margin: 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  background: var(--felt-chip);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sc-arrow {
+  color: var(--felt-text);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Cards of a zone */
+.sc-cards {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.sc-cards.sc-fan .card + .card,
+.sc-cards.sc-fan .stack + .stack {
+  margin-left: -22px;
+}
+
+.sc-cards.sc-pile .card + .card {
+  margin-left: -52px;
+  transform: translate(3px, -3px);
+}
+
+.sc-cards.sc-pile .card.xs + .card {
+  margin-left: -38px;
+}
+
+.sc-cards.sc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.6rem;
+}
+
+/* Face-down card with a face-up card on top, also in small size */
+.sc-cards .stack.xs {
+  width: 44px;
+  height: 62px;
+}
+
+/* ---------- swapCards ---------- */
+
+.sw-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.sw-who {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.sw-who span {
+  font-family: var(--font-emoji);
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.sw-mid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.sw-row {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.sw-row p {
+  margin: 0;
+  color: var(--felt-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sw-cards {
+  display: flex;
+  justify-content: center;
+}
+
+.sw-cards .card + .card {
+  margin-left: -22px;
+}
+
+.sw-arrow {
+  width: 60px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- scoreRows ---------- */
+
+.sr-rows {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.sr-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 0.8rem;
+  align-items: center;
+}
+
+.sr-name {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--felt-soft);
+  font-size: 0.9rem;
+}
+
+.sr-name b {
+  margin-inline-end: 0.4rem;
+  color: var(--felt-text);
+  font-size: 1rem;
+}
+
+.sr-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+/* A card with its points under it */
+.sr-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+}
+
+.sr-card b {
+  font-size: 0.9rem;
+}
+
+.sr-sum {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sr-sum b {
+  font-size: 1.15rem;
+}
+
+.sr-total {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  justify-content: space-between;
+  margin: 0.9rem 0 0;
+  padding-top: 0.7rem;
+  border-top: 2px dashed var(--shade-18);
+  font-weight: 700;
+}
+
+.sr-total b {
+  font-size: 1.15rem;
+}
+
+@media (max-width: 22rem) {
+  .sr-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- ladder ---------- */
+
+.fig-ladder {
+  margin: 1.2rem 0;
+}
+
+.fig-ladder figcaption {
+  margin: 0 0 0.6rem;
+  font-weight: 800;
+}
+
+.fig-ladder ol,
+.fig-ladder ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ld {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+  gap: 0.1rem 0.8rem;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+
+.ld:first-child {
+  background: var(--felt);
+  box-shadow: none;
+  color: var(--felt-text);
+}
+
+.ld-badge {
+  grid-row: span 2;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ld-badge.icon {
+  font-family: var(--font-emoji);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.ld-name {
+  font-weight: 800;
+}
+
+.ld-text {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.ld:first-child .ld-text {
+  color: var(--felt-soft);
+}
+
+/* Only a text (no name): in the middle of the row */
+.ld-text.solo {
+  grid-row: span 2;
+  color: inherit;
+  font-size: 0.95rem;
+}

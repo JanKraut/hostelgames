@@ -1,6 +1,6 @@
 {%- from "blocks.njk" import section, decide, steps, faq, variants -%}
 {%- from "card.njk" import card, back, stack, cardRow -%}
-{%- from "figures.njk" import specials -%}
+{%- from "figures.njk" import specials, tableScene -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 
@@ -21,28 +21,10 @@
 
     {#- Dealing: hand cards fanned on top, below three face-up cards on three
         face-down ones. Labels point at each layer with curved arrows. -#}
-    <div class="dealvis" role="img" aria-label="{{ r.setupAlt }}">
-      <div class="dv-hand">
-        <p class="dv-note dv-note-hand">{{ r.lgHand | safe }}</p>
-        <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 30 C 20 6, 40 4, 56 16"/><path d="M47 10 L57 17 L45 21"/></svg>
-        <div class="dv-fan">{{ back("sm") }}{{ back("sm") }}{{ back("sm") }}</div>
-      </div>
-      <div class="dv-table">
-        {{ stack("8", "♥") }}
-        {{ stack("10", "♣") }}
-        {{ stack("5", "♦") }}
-      </div>
-      <div class="dv-notes">
-        <div class="dv-up">
-          <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M10 36 C 6 20, 14 8, 30 4"/><path d="M20 1 L31 4 L23 12"/></svg>
-          <p class="dv-note">{{ r.lgUp | safe }}</p>
-        </div>
-        <div class="dv-down">
-          <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M54 36 C 58 20, 50 10, 36 6"/><path d="M44 1 L34 6 L42 13"/></svg>
-          <p class="dv-note">{{ r.lgDown | safe }}</p>
-        </div>
-      </div>
-    </div>
+    {{ tableScene({ zones: [
+      { cards: [["back"], ["back"], ["back"]], layout: "fan", p: r.lgHand },
+      { cards: [["8", "♥", "stack"], ["10", "♣", "stack"], ["5", "♦", "stack"]], p: r.lgUp, under: r.lgDown }
+    ] }, r.setupAlt) }}
 
     <p>{{ r.setupP | safe }}</p>
   {% endcall %}
@@ -50,28 +32,10 @@
   {% call section("swap", r.swH, r.swLead) %}
     {#- Swapping: same style as the dealing graphic. The ace from the hand
         and the 4 on the table (outlined) change places. -#}
-    <div class="dealvis swapvis" role="img" aria-label="{{ r.swAlt }}">
-      <div class="dv-hand">
-        <p class="dv-note dv-note-hand">{{ r.swHand | safe }}</p>
-        <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 30 C 20 6, 40 4, 56 16"/><path d="M47 10 L57 17 L45 21"/></svg>
-        <div class="dv-fan">{{ card("6", "♥", "sm") }}{{ card("A", "♠", "sm", "gold") }}{{ card("J", "♦", "sm") }}</div>
-      </div>
-      <svg class="dv-swap" viewBox="0 0 120 56" aria-hidden="true">
-        <path d="M84 6 C 60 6, 40 14, 34 44"/><path d="M26 36 L34 47 L42 36"/>
-        <path d="M46 50 C 70 50, 90 42, 96 12"/><path d="M88 20 L96 9 L104 20"/>
-      </svg>
-      <div class="dv-table">
-        {{ stack("4", "♦", "gold") }}
-        {{ stack("9", "♣") }}
-        {{ stack("K", "♥") }}
-      </div>
-      <div class="dv-notes">
-        <div class="dv-up">
-          <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M10 36 C 6 20, 14 8, 30 4"/><path d="M20 1 L31 4 L23 12"/></svg>
-          <p class="dv-note">{{ r.swUp | safe }}</p>
-        </div>
-      </div>
-    </div>
+    {{ tableScene({ zones: [
+      { cards: [["6", "♥"], ["A", "♠", "gold"], ["J", "♦"]], layout: "fan", p: r.swHand, arrow: "⇄" },
+      { cards: [["4", "♦", "stack gold"], ["9", "♣", "stack"], ["K", "♥", "stack"]], under: r.swUp }
+    ] }, r.swAlt) }}
 
     {{ steps(r.swapS) }}
     <p>{{ r.swWhy | safe }}</p>
@@ -113,25 +77,11 @@
     <p>{{ r.e2p | safe }}</p>
     {#- Order once the hand is empty: hand, then face-up, then face-down cards.
         Same style as the dealing graphic. -#}
-    <div class="dealvis phasevis">
-      <div class="pv-step">
-        <div class="pv-cards pv-fan" aria-hidden="true">{{ card("5", "♥", "xs", pip=false) }}{{ card("9", "♠", "xs", pip=false) }}</div>
-        <p class="dv-note"><b>{{ r.ph1b }}</b>{{ r.ph1s }}</p>
-      </div>
-      <svg class="pv-arrow" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 16 C 12 4, 26 4, 35 13"/><path d="M27 12 L36 14 L34 5"/></svg>
-      <div class="pv-step">
-        <div class="pv-cards" aria-hidden="true">
-          <div class="pv-stack">{{ back("xs") }}{{ card("K", "♠", "xs", pip=false) }}</div>
-          <div class="pv-stack">{{ back("xs") }}{{ card("A", "♦", "xs", pip=false) }}</div>
-        </div>
-        <p class="dv-note"><b>{{ r.ph2b }}</b>{{ r.ph2s }}</p>
-      </div>
-      <svg class="pv-arrow" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 16 C 12 4, 26 4, 35 13"/><path d="M27 12 L36 14 L34 5"/></svg>
-      <div class="pv-step">
-        <div class="pv-cards pv-backs" aria-hidden="true">{{ back("xs") }}{{ back("xs") }}</div>
-        <p class="dv-note"><b>{{ r.ph3b }}</b>{{ r.ph3s }}</p>
-      </div>
-    </div>
+    {{ tableScene({ size: "xs", arrows: "→", zones: [
+      { cards: [["5", "♥"], ["9", "♠"]], layout: "fan", below: true, h: r.ph1b, p: r.ph1s },
+      { cards: [["K", "♠", "stack"], ["A", "♦", "stack"]], below: true, h: r.ph2b, p: r.ph2s },
+      { cards: [["back"], ["back"]], below: true, h: r.ph3b, p: r.ph3s }
+    ] }) }}
 
     <h3 class="sub">{{ r.e3h }}</h3>
     <p>{{ r.e3p | safe }}</p>

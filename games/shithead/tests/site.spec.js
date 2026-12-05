@@ -71,20 +71,19 @@ test.describe("strategy and quick start pages", () => {
 
 test("dealing graphic: fanned hand, three stacks, three labels", async ({ page }) => {
   await open(page, byCode.de);
-  const vis = page.locator("#setup .dealvis");
-  await expect(vis.locator(".dv-fan .card.back")).toHaveCount(3);
-  await expect(vis.locator(".dv-table .stack")).toHaveCount(3);
-  await expect(vis.locator(".dv-note")).toHaveCount(3);
-  await expect(vis.locator(".dv-arrow")).toHaveCount(3);
+  const vis = page.locator("#setup .fig-scene");
+  await expect(vis.locator(".sc-cards.sc-fan .card.back")).toHaveCount(3);
+  await expect(vis.locator(".stack")).toHaveCount(3);
+  await expect(vis.locator(".sc-text")).toHaveCount(3);
 });
 
 test("swap graphic: same style, ace and 4 marked", async ({ page }) => {
   await open(page, byCode.de);
-  const vis = page.locator("#swap .dealvis");
-  await expect(vis.locator(".dv-fan .card")).toHaveCount(3);
-  await expect(vis.locator(".dv-table .stack")).toHaveCount(3);
+  const vis = page.locator("#swap .fig-scene");
+  await expect(vis.locator(".sc-cards.sc-fan .card")).toHaveCount(3);
+  await expect(vis.locator(".stack")).toHaveCount(3);
   await expect(vis.locator(".card.gold")).toHaveCount(2);
-  await expect(vis.locator(".dv-swap")).toBeVisible();
+  await expect(vis.locator(".sc-arrow")).toBeVisible();
 });
 
 test("variants and FAQ: in every language", async ({ page }) => {

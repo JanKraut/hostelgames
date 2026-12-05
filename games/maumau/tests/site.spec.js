@@ -23,7 +23,7 @@ for (const lang of languages) {
 
   test(`${lang.code}: strategy page with hand example, specials and sections`, async ({ page }) => {
     await open(page, lang, "strategy/");
-    await expect(page.locator(".playex .px-cards .card")).toHaveCount(4);
+    await expect(page.locator(".fig-scene .sc-zone").nth(1).locator(".card")).toHaveCount(4);
     await expect(page.locator("#specials .rulecard")).toHaveCount(3);
   });
 
