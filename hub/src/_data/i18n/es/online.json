@@ -1,0 +1,25 @@
+{
+  "slug": "jugar-online",
+  "seoT": "Jugar a las cartas online: gratis y sin registro | Hostelgames",
+  "seoD": "Juegos de cartas a los que puedes jugar directamente en tu navegador: gratis, sin cuenta ni app, en el móvil o en el portátil.",
+  "h1": "Jugar online",
+  "sub": "¿No llevas cartas? Juega directamente en tu navegador, gratis y sin registrarte.",
+  "aboutNav": "Cómo funciona",
+  "lead": "Estos juegos funcionan directamente en tu navegador, en el móvil o en el portátil: no hace falta baraja.",
+  "aboutH": "¿A qué juegos se puede jugar online?",
+  "about": [
+    "Un juego aparece aquí cuando puedes jugarlo directamente en Hostelgames. Por ahora juegas contra rivales del ordenador (bots), sin cuenta y sin app.",
+    "Las reglas están siempre a un toque, así que jugar online también es una buena forma de aprender un juego antes de probarlo en la mesa."
+  ],
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿Puedo jugar online contra amigos?",
+      "a": "Todavía no. Por ahora juegas contra bots; para una partida de verdad con amigos, las páginas de reglas y las guías rápidas te ayudan a empezar."
+    },
+    {
+      "q": "¿Necesito una cuenta?",
+      "a": "No. Todos los juegos online de Hostelgames son gratuitos y funcionan sin registro."
+    }
+  ]
+}

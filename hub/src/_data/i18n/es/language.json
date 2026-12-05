@@ -1,0 +1,23 @@
+{
+  "slug": "juegos-por-idioma",
+  "seoT": "Juegos por idioma: reglas de juegos de cartas en tu idioma | Hostelgames",
+  "seoD": "Encuentra las reglas de juegos de cartas, dados y para beber en tu idioma, o en el de la persona de al lado. Mira qué juegos están disponibles en cada idioma.",
+  "h1": "Juegos por idioma",
+  "sub": "Encuentra las reglas en tu idioma, o en el de la persona que tienes al lado.",
+  "listNav": "Idiomas",
+  "listH": "Reglas en {n} idiomas",
+  "lead": "Muchos juegos de Hostelgames están disponibles en varios idiomas. Elige un idioma para ver qué juegos puedes leer en él: los enlaces te llevan directamente a esa versión.",
+  "inOne": "1 juego en este idioma",
+  "inMany": "{n} juegos en este idioma",
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿Puedo cambiar el idioma en la página de un juego?",
+      "a": "Sí. Cada página de juego tiene un menú de idiomas arriba, para que todos en la mesa puedan leer las reglas en su propio idioma."
+    },
+    {
+      "q": "Falta mi idioma, ¿y ahora qué?",
+      "a": "Añadimos idiomas juego a juego. El inglés y el alemán siempre están; los demás idiomas llegan después, empezando por los juegos más populares."
+    }
+  ]
+}

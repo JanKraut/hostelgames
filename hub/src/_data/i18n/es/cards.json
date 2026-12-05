@@ -1,0 +1,29 @@
+{
+  "slug": "juegos-de-cartas",
+  "seoT": "Juegos de cartas: reglas de los mejores juegos de hostel | Hostelgames",
+  "seoD": "Juegos de cartas de hostels de todo el mundo: reglas, guías rápidas y hojas de puntuación para Shithead y muchos más, explicados en minutos.",
+  "h1": "Juegos de cartas",
+  "sub": "Una baraja, unas pocas reglas: los juegos de cartas que se juegan en hostels de todo el mundo.",
+  "aboutNav": "Sobre los juegos de cartas",
+  "lead": "Aprende las reglas en pocos minutos, reparte las cartas y a jugar: entre dos o con toda la sala común.",
+  "aboutH": "Juegos de cartas para viajeros",
+  "about": [
+    "Una baraja cabe en cualquier mochila y funciona sin electricidad, sin wifi y sin un idioma en común. Por eso los juegos de cartas son la forma clásica de conocer gente en un hostel.",
+    "Para la mayoría de los juegos de esta página basta con una baraja normal. Cada página de reglas indica exactamente qué cartas necesitas, cuántas personas pueden jugar y cuánto dura una partida."
+  ],
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿Qué juego de cartas es el más fácil de aprender?",
+      "a": "Busca un valor bajo en «fácil – complejo» en la ficha al principio de cada página de reglas. Las guías rápidas explican lo básico en una sola pantalla del móvil."
+    },
+    {
+      "q": "¿Podemos jugar con otra baraja?",
+      "a": "Muchas veces, sí. La página de reglas de cada juego indica qué baraja necesita y qué puedes usar en su lugar."
+    },
+    {
+      "q": "¿Puedo filtrar los juegos de cartas por número de jugadores?",
+      "a": "Sí: usa los enlaces de «Afinar la búsqueda» o los filtros de la lista de la A a la Z, por ejemplo juegos de cartas para 2 jugadores o para grupos grandes."
+    }
+  ]
+}

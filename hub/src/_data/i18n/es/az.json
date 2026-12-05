@@ -1,0 +1,27 @@
+{
+  "slug": "todos-los-juegos",
+  "seoT": "Todos los juegos de la A a la Z: cartas, dados y juegos de beber | Hostelgames",
+  "seoD": "Todos los juegos de cartas, dados y para beber de Hostelgames de la A a la Z: filtra por categoría, número de jugadores o duración y encuentra el juego ideal para tu grupo.",
+  "h1": "Todos los juegos de la A a la Z",
+  "sub": "Todos los juegos de cartas, dados y para beber de Hostelgames: filtra por categoría, tamaño del grupo o duración.",
+  "catLabel": "Categoría",
+  "allCats": "Todos",
+  "tagLabel": "Filtro",
+  "empty": "Ningún juego cumple todos estos filtros.",
+  "reset": "Quitar filtros",
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿Cómo encuentro el juego adecuado para mi grupo?",
+      "a": "Elige una categoría y añade filtros como «Para 2 jugadores» o «Rápido». En la lista solo quedan los juegos que cumplen todos los filtros. La dirección guarda tu selección, así que puedes compartir la lista filtrada con tu grupo."
+    },
+    {
+      "q": "¿Todo en Hostelgames es gratis?",
+      "a": "Sí. Las reglas, las guías rápidas y las hojas de puntuación online son gratuitas y funcionan sin cuenta ni app."
+    },
+    {
+      "q": "¿Qué juegos vienen a continuación?",
+      "a": "Los juegos marcados con «pronto» ya se están escribiendo. Los juegos nuevos aparecen en esta lista automáticamente en cuanto se publican."
+    }
+  ]
+}

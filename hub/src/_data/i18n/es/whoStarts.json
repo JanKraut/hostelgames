@@ -1,0 +1,66 @@
+{
+  "slug": "quien-empieza",
+  "seoT": "¿Quién empieza? Elige al azar quién sale primero | Hostelgames",
+  "seoD": "Todos ponen un dedo en el móvil y se elige a una persona al azar. O escribe los nombres y sortea quién empieza o el orden completo: gratis y sin app.",
+  "h1": "¿Quién empieza?",
+  "sub": "Todos ponen un dedo en la pantalla y el móvil decide. Más rápido que cualquier discusión.",
+  "toolNav": "Elegir",
+  "rulesNav": "Sin móvil",
+  "faqNav": "Preguntas",
+  "modeLabel": "Cómo elegir",
+  "modeFinger": "Dedos",
+  "modeNames": "Nombres",
+  "modeDice": "Dados",
+  "diceCount": "Número de jugadores",
+  "diceBtn": "Tirar los dados",
+  "diceTie": "Empate: {names} vuelven a tirar.",
+  "padHint": "Que todos pongan un dedo en la pantalla.",
+  "padMore": "Al menos un dedo más…",
+  "padHold": "Quietos…",
+  "padPicked": "¡Empiezas tú!",
+  "padAgain": "Levantad todos los dedos para una nueva ronda.",
+  "noTouch": "¿Tu dispositivo solo detecta un dedo a la vez? Entonces escribid vuestros nombres, o abre esta página en un móvil.",
+  "noJs": "Esta página necesita JavaScript para elegir a un jugador.",
+  "namesLabel": "Nombres (uno por línea)",
+  "namesPh": "Ana\nBeto\nCarla",
+  "countLabel": "Sin nombres: jugadores",
+  "pickBtn": "Elegir quién empieza",
+  "orderBtn": "Sortear el orden",
+  "resultStart": "¡Empieza {name}!",
+  "resultOrder": "Orden",
+  "playerN": "Jugador {n}",
+  "rulesH": "¿Quién empieza? Las reglas clásicas",
+  "rulesLead": "Sin móvil hay muchas formas de elegir quién empieza. Casi todos los grupos conocen estas:",
+  "rules": [
+    "<strong>A la izquierda de quien reparte:</strong> empieza quien está sentado al lado de la persona que ha repartido. Lo normal en muchos juegos de cartas.",
+    "<strong>Carta más alta:</strong> todos roban una carta y empieza la más alta.",
+    "<strong>Tirada más alta:</strong> todos tiran una vez y empieza el número más alto.",
+    "<strong>Quien perdió la última ronda:</strong> quien perdió la última vez empieza: una pequeña ayuda para remontar.",
+    "<strong>El más joven:</strong> el clásico de muchos juegos de mesa.",
+    "<strong>Regla del hostel:</strong> empieza quien haya viajado desde más lejos o quien haya hecho el check-in el último."
+  ],
+  "rulesNote": "Algunos juegos deciden por sí mismos quién empieza. En ese caso valen las reglas del juego.",
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿La elección es realmente al azar?",
+      "a": "Sí. La página usa el generador de números aleatorios de tu navegador. Cada dedo y cada nombre tienen la misma probabilidad."
+    },
+    {
+      "q": "¿Cuántos dedos funcionan a la vez?",
+      "a": "Depende del dispositivo, normalmente al menos cinco. Si sois más, escribid vuestros nombres."
+    },
+    {
+      "q": "¿Funciona en un ordenador?",
+      "a": "Con un ratón solo hay un «dedo». Ahí usa los nombres, o un dispositivo con pantalla táctil."
+    },
+    {
+      "q": "¿Se guardan los nombres?",
+      "a": "Solo en tu dispositivo, para que sigan ahí la próxima vez. No se envía nada a ningún servidor."
+    },
+    {
+      "q": "¿Qué pasa si hay empate al tirar los dados?",
+      "a": "Si varios jugadores sacan el número más alto, solo ellos vuelven a tirar, hasta que una sola persona quede por delante."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "label": "Menú principal",
+  "open": "Abrir menú",
+  "soonBadge": "pronto",
+  "find": "Buscar",
+  "cards": "Juegos de cartas",
+  "dice": "Juegos de dados",
+  "drinking": "Juegos para beber",
+  "more": "Más",
+  "play": "Jugar online",
+  "findItems": [
+    {
+      "key": "az",
+      "label": "Todos los juegos A–Z"
+    },
+    {
+      "key": "finder",
+      "label": "Encontrar un juego",
+      "sub": "Buscador de juegos"
+    },
+    {
+      "key": "quick",
+      "label": "Juegos rápidos",
+      "sub": "hasta 20 minutos"
+    },
+    {
+      "key": "players",
+      "label": "Por número de jugadores"
+    },
+    {
+      "key": "two",
+      "label": "Para 2 jugadores"
+    },
+    {
+      "key": "groups",
+      "label": "Para grupos grandes"
+    },
+    {
+      "key": "online",
+      "label": "Se puede jugar online"
+    },
+    {
+      "key": "nogear",
+      "label": "Sin cartas ni dados"
+    },
+    {
+      "key": "language",
+      "label": "Por idioma"
+    }
+  ],
+  "randomK": "Juego al azar",
+  "randomH": "Déjate sorprender",
+  "randomBtn": "¡Sorpréndeme!",
+  "popular": "Populares",
+  "moreH": {
+    "cards": "Más juegos de cartas",
+    "dice": "Más juegos de dados",
+    "drinking": "Más juegos para beber"
+  },
+  "all": {
+    "cards": "Todos los juegos de cartas",
+    "dice": "Todos los juegos de dados",
+    "drinking": "Todos los juegos para beber"
+  },
+  "sheetBadge": "Hoja de puntuación",
+  "sheets": "Hojas de puntuación online",
+  "sheet": "Hoja de puntuación online",
+  "printSheets": "Hojas de puntuación para imprimir",
+  "printSheetsSub": "en PDF",
+  "noPenH": "Sin libreta ni boli",
+  "noPenP": "La hoja de puntuación y los dados, online.",
+  "featured": {
+    "shithead": {
+      "k": "El juego de cartas más popular",
+      "p": "Juega contra bots directamente en tu navegador: sin registro y también sin conexión.",
+      "btn": "Jugar online ahora",
+      "sub": "contra bots"
+    },
+    "kingscup": {
+      "k": "El juego para beber más popular",
+      "p": "Cartas en círculo, una regla para cada carta… y el King’s Cup espera en el centro.",
+      "btn": "Leer las reglas"
+    },
+    "dice": {
+      "k": "¿No llevas dados?",
+      "h": "Dados online",
+      "sub": "Para cualquier juego de dados",
+      "p": "Tira los dados directamente en tu navegador: para Kniffel, Jule y cualquier otro juego de dados.",
+      "btn": "Tirar ahora"
+    }
+  },
+  "soon": {
+    "bullshit": "Bullshit",
+    "poker": "Póker",
+    "romme": "Rummy",
+    "skat": "Skat",
+    "maexchen": "Mia",
+    "perudo": "Perudo",
+    "schocken": "Schocken",
+    "zehntausend": "Farkle",
+    "busfahrer": "Ride the Bus",
+    "beerpong": "Beer Pong",
+    "neverhaveiever": "Yo nunca",
+    "flipcup": "Flip Cup",
+    "higherlower": "Mayor o menor",
+    "mostlikely": "Quién es más probable",
+    "paranoia": "Paranoia",
+    "maexchendrink": "Mia como juego para beber",
+    "assholedrink": "Asshole como juego para beber"
+  },
+  "soonSub": {
+    "busfahrer": "Con cartas",
+    "beerpong": "Con vasos y una pelota",
+    "neverhaveiever": "Sin material"
+  },
+  "helpersH": "Ayudas para jugar",
+  "learnH": "Aprender e imprimir",
+  "hostelgamesH": "Hostelgames",
+  "moreItems": {
+    "whoStarts": "¿Quién empieza?",
+    "sheetsOnline": "Hojas de puntuación online",
+    "diceOnline": "Dados online",
+    "print": "Para imprimir",
+    "printSub": "Reglas y hojas de puntuación",
+    "quiz": "Quiz",
+    "quizSub": "Pon a prueba lo que sabes de las reglas",
+    "offline": "Jugar sin conexión",
+    "offlineSub": "Reglas sin wifi"
+  }
+}

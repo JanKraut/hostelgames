@@ -1,0 +1,25 @@
+{
+  "slug": "juegos-para-grupos-grandes",
+  "seoT": "Juegos para grupos grandes: cartas, dados y juegos para beber para muchos jugadores | Hostelgames",
+  "seoD": "Juegos de cartas, dados y para beber para grupos grandes: para la sala común, el bar del hostel o una habitación entera que quiere jugar junta.",
+  "h1": "Juegos para grupos grandes",
+  "sub": "Para la sala común, el bar del hostel o una habitación entera que quiere jugar junta.",
+  "aboutNav": "Cómo elegimos",
+  "lead": "¿Toda la mesa quiere jugar? Estos juegos siguen funcionando cuando juega mucha gente a la vez.",
+  "aboutH": "¿Qué juegos cuentan como juegos para grupos grandes?",
+  "about": [
+    "Un juego aparece aquí cuando pueden jugarlo {min} o más personas en la misma mesa, según el número de jugadores indicado para el juego.",
+    "En un grupo grande se espera más hasta que te toca. Los juegos en los que todos tienen algo que hacer en cada turno, como muchos juegos para beber, mantienen el ambiente."
+  ],
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿Cuántas personas pueden jugar como máximo?",
+      "a": "Cada ficha indica para cuántos jugadores está pensado un juego. Si sois más, los turnos se hacen largos, así que muchas veces es mejor dividirse."
+    },
+    {
+      "q": "¿Y si somos demasiados para un juego?",
+      "a": "Dividíos en dos mesas y cambiad jugadores después de cada ronda: así además se mezcla el grupo."
+    }
+  ]
+}
