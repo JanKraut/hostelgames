@@ -1,0 +1,25 @@
+{
+  "slug": "juegos-rapidos",
+  "seoT": "Juegos rápidos: juegos de cartas y dados cortos para un rato | Hostelgames",
+  "seoD": "Juegos de cartas y dados con partidas cortas: se explican en minutos, perfectos antes del check-out, en el tren o mientras esperáis a los demás.",
+  "h1": "Juegos rápidos",
+  "sub": "Reglas cortas, partidas cortas: para el rato antes del check-out o mientras esperáis a los demás.",
+  "aboutNav": "Cómo elegimos",
+  "lead": "Estos juegos se explican en pocos minutos y una partida termina antes de que nadie se aburra.",
+  "aboutH": "¿Qué juegos cuentan como rápidos?",
+  "about": [
+    "Un juego cuenta como rápido cuando una partida dura como mucho {max} minutos, según el límite superior de la duración indicada para el juego.",
+    "Lo que dura de verdad depende de vuestro grupo: más jugadores y largas discusiones alargan cualquier juego. Los juegos rápidos se pueden dejar fácilmente después de una ronda, así que también sirven para calentar."
+  ],
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿Cuánto dura de verdad una partida?",
+      "a": "Los tiempos son una orientación para un grupo medio. Con menos jugadores y gente que ya conoce las reglas, normalmente estaréis en el límite inferior."
+    },
+    {
+      "q": "¿Podemos jugar varias partidas seguidas?",
+      "a": "Sí, los juegos rápidos están hechos para eso. Jugad hasta que alguien llegue a un número de victorias acordado, o hasta que llegue el autobús."
+    }
+  ]
+}

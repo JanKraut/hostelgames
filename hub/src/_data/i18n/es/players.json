@@ -1,0 +1,26 @@
+{
+  "slug": "juegos-por-numero-de-jugadores",
+  "seoT": "Juegos por número de jugadores: de 1 a más de 10 | Hostelgames",
+  "seoD": "¿Cuántos sois? Encuentra juegos de cartas, dados y para beber exactamente para el tamaño de tu grupo: desde uno solo hasta más de diez jugadores.",
+  "h1": "Juegos por número de jugadores",
+  "sub": "¿Cuántos sois? Encuentra los juegos pensados exactamente para vuestro grupo.",
+  "listNav": "Número de jugadores",
+  "listH": "¿Cuántos sois?",
+  "lead": "Elige el tamaño de tu grupo y mira qué juegos funcionan exactamente con ese número de personas.",
+  "oneH": "1 persona",
+  "nH": "{n} personas",
+  "moreH": "Más de {n} personas",
+  "moreShort": "{n}+",
+  "noGame": "Todavía no hay ningún juego para este número.",
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿De dónde salen los números?",
+      "a": "Del número de jugadores indicado para cada juego. Muchos juegos también funcionan con más gente, pero los turnos se hacen más lentos."
+    },
+    {
+      "q": "¿Y si somos más de lo que permite un juego?",
+      "a": "Dividíos en dos mesas o elegid un juego de «Para grupos grandes»."
+    }
+  ]
+}

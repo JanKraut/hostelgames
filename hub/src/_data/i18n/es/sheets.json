@@ -1,0 +1,29 @@
+{
+  "slug": "hojas-de-puntuacion-online",
+  "seoT": "Hojas de puntuación online: gratis para juegos de dados y cartas | Hostelgames",
+  "seoD": "¿Sin papel ni boli? Hojas de puntuación online gratuitas para juegos de dados y cartas: suman los puntos por ti y solo se guardan en tu móvil.",
+  "h1": "Hojas de puntuación online",
+  "sub": "¿Sin papel ni boli? Lleva la puntuación en tu móvil, gratis y sin registrarte.",
+  "lead": "Apunta los puntos ronda a ronda y la hoja de puntuación los suma por ti. Elige tu juego:",
+  "aboutNav": "Cómo funciona",
+  "aboutH": "Cómo funcionan las hojas de puntuación online",
+  "about": [
+    "Cada hoja de puntuación funciona en tu navegador: sin app y sin cuenta. Solo se guarda en tu dispositivo, así que puedes cerrar la página y seguir más tarde.",
+    "No se envía nada a ningún servidor ni se comparte: quien apunta los puntos tiene el móvil, igual que con una libreta de papel."
+  ],
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿La hoja de puntuación es gratis?",
+      "a": "Sí. Todas las hojas de puntuación online de Hostelgames son gratuitas y funcionan sin registro."
+    },
+    {
+      "q": "¿Se guarda mi partida?",
+      "a": "Sí, solo en tu dispositivo. Vuelve a abrir la hoja de puntuación en el mismo móvil y en el mismo navegador para seguir."
+    },
+    {
+      "q": "¿Pueden ver todos en la mesa la puntuación?",
+      "a": "Los puntos están en el móvil de quien los apunta: ponlo en el centro de la mesa o pásalo."
+    }
+  ]
+}

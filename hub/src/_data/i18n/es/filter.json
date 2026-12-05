@@ -1,0 +1,17 @@
+{
+  "gamesNav": "Juegos",
+  "faqNav": "Preguntas",
+  "count": "{n} juegos",
+  "countOne": "1 juego",
+  "soonNote": "Los juegos marcados con «pronto» se están escribiendo ahora mismo: aparecerán enlazados aquí en cuanto estén listos.",
+  "moreH": "Encontrar más juegos",
+  "tags": {
+    "two": "Para 2 jugadores",
+    "groups": "Grupos grandes",
+    "quick": "Rápido",
+    "scoresheet": "Hoja de puntuación online"
+  },
+  "refineH": "Afinar la búsqueda",
+  "comingH": "Próximamente",
+  "empty": "Todavía no hay juegos aquí: los primeros están en camino."
+}

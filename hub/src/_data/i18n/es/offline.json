@@ -1,0 +1,87 @@
+{
+  "slug": "sin-conexion",
+  "seoT": "Reglas de juegos de cartas sin conexión, incluso sin wifi | Hostelgames",
+  "seoD": "¿El wifi del hostel va fatal? Abre un juego una vez con conexión y llévate las reglas, la guía rápida y la hoja de puntuación sin internet, sin app.",
+  "h1": "Reglas sin wifi",
+  "sub": "¿Se ha caído el wifi del hostel y no tienes datos? Todos los juegos de Hostelgames funcionan sin conexión después de abrirlos una vez: sin app y sin registro.",
+  "howNav": "Cómo funciona",
+  "canNav": "Qué funciona sin conexión",
+  "homeNav": "Pantalla de inicio",
+  "faqNav": "Preguntas",
+  "howH": "Cómo funciona",
+  "how": [
+    {
+      "h": "Abre el juego una vez con conexión",
+      "p": "Mientras tengas internet, abre el juego que quieras llevarte, por ejemplo en una cafetería o antes de salir. Basta con una página del juego."
+    },
+    {
+      "h": "Listo: todo queda guardado",
+      "p": "En segundo plano, tu navegador guarda el juego entero en tu dispositivo: todas las páginas y todos los idiomas. No hay nada que descargar ni instalar."
+    },
+    {
+      "h": "Sigue jugando sin conexión",
+      "p": "Sin conexión, simplemente vuelve a abrir la página: desde el historial del navegador, un marcador o tu pantalla de inicio. Se carga desde la memoria de tu dispositivo."
+    }
+  ],
+  "canH": "Qué funciona sin conexión",
+  "can": [
+    "<strong>Reglas</strong> con variantes y preguntas frecuentes",
+    "<strong>Guía rápida</strong> para explicar el juego en la mesa",
+    "<strong>Consejos de estrategia</strong>, si el juego los tiene",
+    "<strong>Hoja de puntuación online</strong>, por ejemplo para Kniffel: los puntos se quedan en tu dispositivo",
+    "<strong>Quiz</strong> y <strong>partidas contra bots</strong>, si el juego los tiene",
+    "<strong>Todos los idiomas</strong> del juego: muy práctico cuando el grupo es variado"
+  ],
+  "canNote": "Se guarda el juego que has abierto. Así que abre una vez cada juego que quieras llevar contigo.",
+  "homeH": "Añadir a la pantalla de inicio",
+  "homeLead": "Así el juego queda en tu móvil como una app: un toque y tienes las reglas, incluso sin conexión.",
+  "iosH": "iPhone y iPad (Safari)",
+  "ios": [
+    "Abre el juego en Safari.",
+    "Toca <strong>Compartir</strong> (el cuadrado con una flecha hacia arriba).",
+    "Elige <strong>Añadir a pantalla de inicio</strong> y toca <strong>Añadir</strong>."
+  ],
+  "androidH": "Android (Chrome)",
+  "android": [
+    "Abre el juego en Chrome.",
+    "Abre el menú <strong>⋮</strong> arriba a la derecha.",
+    "Elige <strong>Añadir a pantalla de inicio</strong> o <strong>Instalar aplicación</strong>."
+  ],
+  "tipsH": "Pruébalo antes de viajar",
+  "tips": [
+    "Abre el juego, activa el modo avión y recarga la página: si se carga, ya está todo listo.",
+    "Las reglas nuevas y las correcciones llegan solas: en cuanto vuelvas a tener conexión, la página carga la última versión.",
+    "Un juego ocupa solo unos pocos megas, más o menos lo que unas cuantas fotos del móvil.",
+    "Si no abres un juego durante mucho tiempo, el navegador puede borrarlo de la memoria. Desde la pantalla de inicio se conserva de forma más fiable."
+  ],
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿Tengo que instalar una app?",
+      "a": "No. Hostelgames funciona en tu navegador. El icono de la pantalla de inicio es solo un acceso directo, no una app de la tienda."
+    },
+    {
+      "q": "¿Gasta datos móviles?",
+      "a": "Solo una vez, cuando abres un juego por primera vez: unos pocos megas por juego. Después la página se carga desde la memoria de tu dispositivo."
+    },
+    {
+      "q": "¿La hoja de puntuación funciona sin internet?",
+      "a": "Sí. Los puntos solo se guardan en tu dispositivo, nunca en un servidor, con o sin conexión."
+    },
+    {
+      "q": "¿Recibiré reglas nuevas y correcciones?",
+      "a": "Sí, automáticamente. Cuando tienes conexión, la página carga la última versión y sustituye a la guardada."
+    },
+    {
+      "q": "¿Cómo borro los datos guardados?",
+      "a": "En los ajustes del navegador, busca la página en los datos de sitios web y borra sus datos. Quita el icono de la pantalla de inicio como cualquier app."
+    },
+    {
+      "q": "¿Qué navegadores lo admiten?",
+      "a": "Todos los navegadores actuales, por ejemplo Safari, Chrome, Firefox, Edge y Samsung Internet. En modo privado algunos navegadores no guardan nada."
+    }
+  ],
+  "nextH": "Guarda un juego ahora",
+  "nextP": "Elige un juego y ábrelo una vez: así lo tendrás contigo incluso donde no haya cobertura.",
+  "nextBtn": "Ver los juegos"
+}

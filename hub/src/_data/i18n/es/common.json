@@ -1,0 +1,83 @@
+{
+  "seo": {
+    "title": "Hostel Games – juegos de cartas de todos los hostels del mundo",
+    "description": "Reglas, estrategia, chuletas y partidas contra bots de los juegos de cartas que se juegan en hostels de todo el mundo."
+  },
+  "h1": "Juegos de cartas de hostels de todo el mundo",
+  "sub": "Aprende las reglas en minutos y a jugar.",
+  "catsNav": "Categorías",
+  "categories": {
+    "cards": {
+      "name": "Juegos de cartas",
+      "lead": "Una baraja, unas pocas reglas y la noche está resuelta."
+    },
+    "drinking": {
+      "name": "Juegos para beber",
+      "lead": "Para la sala común y el bar, con lo que tengas en el vaso."
+    },
+    "dice": {
+      "name": "Juegos de dados",
+      "lead": "Un puñado de dados, algo de suerte y muchos gritos."
+    }
+  },
+  "catSoon": "Próximamente.",
+  "mLanguages": "{n} idiomas",
+  "mBots": "jugar contra bots",
+  "mPlayers": "{min}–{max} jugadores",
+  "mPlayersN": "{n} jugadores",
+  "mSheet": "con hoja de puntuación online",
+  "sheetOpen": "Abrir la hoja de puntuación →",
+  "draft": "Borrador – solo vista previa",
+  "games": {
+    "asshole": {
+      "name": "Asshole",
+      "tagline": "Gana y conviértete en rey; pierde y entrega tus mejores cartas"
+    },
+    "bridge": {
+      "name": "Bridge",
+      "tagline": "Cuatro jugadores, dos parejas, trece bazas: declara tu contrato y juega el muerto"
+    },
+    "cabo": {
+      "name": "Cabo",
+      "tagline": "Mira, cambia y recuerda: canta Cabo con la mano más baja"
+    },
+    "cambio": {
+      "name": "Cambio",
+      "tagline": "Cuatro cartas ocultas y buena memoria: gana la suma más baja"
+    },
+    "doppelkopf": {
+      "name": "Doppelkopf",
+      "tagline": "El juego de bazas favorito de Alemania: 48 cartas, Re contra Kontra, 121 puntos para ganar"
+    },
+    "jule": {
+      "name": "Jule",
+      "tagline": "Un dado, seis números seguidos… y vuelta atrás"
+    },
+    "kingscup": {
+      "name": "King’s Cup",
+      "tagline": "Una baraja, un vaso, trece reglas: no rompas el círculo"
+    },
+    "kniffel": {
+      "name": "Kniffel",
+      "tagline": "Cinco dados, tres tiradas, trece casillas: a por el Kniffel"
+    },
+    "maumau": {
+      "name": "Mau-Mau",
+      "tagline": "Echa el mismo palo o el mismo número, grita «Mau»: gana quien se quede sin cartas primero"
+    },
+    "president": {
+      "name": "President",
+      "tagline": "Quédate sin cartas primero, conviértete en President y haz que el Scum te dé sus mejores cartas"
+    },
+    "schafkopf": {
+      "name": "Schafkopf",
+      "tagline": "El clásico de Baviera: cuatro jugadores, Ober y Unter como triunfos, 61 puntos para ganar"
+    },
+    "shithead": {
+      "name": "Shithead",
+      "tagline": "El juego de cartas de todos los hostels del mundo"
+    }
+  },
+  "shH": "Compartir esta página",
+  "shLead": "Que los demás de la mesa escaneen el código. Así cada uno puede elegir un juego y su propio idioma."
+}

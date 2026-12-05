@@ -1,0 +1,25 @@
+{
+  "slug": "juegos-de-dados",
+  "seoT": "Juegos de dados: reglas de Kniffel, Jule y más | Hostelgames",
+  "seoD": "Juegos de dados para viajeros: reglas, guías rápidas y una hoja de puntuación online. Solo necesitas un puñado de dados, o simplemente tu móvil.",
+  "h1": "Juegos de dados",
+  "sub": "Un puñado de dados, algo de suerte y muchos gritos.",
+  "aboutNav": "Sobre los juegos de dados",
+  "lead": "Los juegos de dados se explican rápido y es fácil unirse: perfectos cuando la gente va y viene.",
+  "aboutH": "Juegos de dados para viajeros",
+  "about": [
+    "La mayoría de los juegos de dados no necesitan más que unos dados normales: Kniffel usa cinco, Jule solo uno. Quien tira ya está jugando, aunque no se sepa todas las reglas.",
+    "¿Sin papel ni boli? Algunos juegos tienen una hoja de puntuación online que suma los puntos por ti y se queda en tu móvil."
+  ],
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿Cuántos dados necesitamos?",
+      "a": "Depende del juego: cada ficha enlaza a la página de reglas, que indica exactamente cuántos dados necesitas."
+    },
+    {
+      "q": "¿Necesito papel y boli?",
+      "a": "No en los juegos con hoja de puntuación online: funciona en tu navegador, no necesita cuenta y solo guarda los datos en tu dispositivo."
+    }
+  ]
+}
