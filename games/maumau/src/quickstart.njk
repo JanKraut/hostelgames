@@ -1,6 +1,6 @@
 {#- Quickstart: kompakter Spickzettel für Mau-Mau – Grundregel, Sonderkarten (7, 8, Bube),
     „Mau!“ / „Mau-Mau!“ und Kartenpunkte. Texte unter `quick`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows, chSpecials, chVals -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set k = t.quick -%}
@@ -10,11 +10,10 @@
       {{ chRule("5", k.ruleH, k.rule) }}
 
       {% call chBlock(r.spH) %}
-        <ul class="ch-specials" role="list">
-          <li class="order"><span class="ch-card r" aria-hidden="true">7<small>♥</small></span><span>{{ k.sp7 | safe }}</span></li>
-          <li class="order"><span class="ch-card" aria-hidden="true">8<small>♠</small></span><span>{{ k.sp8 | safe }}</span></li>
-          <li class="any wide"><span class="ch-card" aria-hidden="true">J<small>♣</small></span><span>{{ k.spJ | safe }}</span></li>
-        </ul>
+        {{ chSpecials([
+          { cards: [["7", "♥"]], text: k.sp7, kind: "order" }, { cards: [["8", "♠"]], text: k.sp8, kind: "order" },
+          { cards: [["J", "♣"]], text: k.spJ, kind: "any", wide: true }
+        ]) }}
       {% endcall %}
 
       {% call chBlock(r.mauH) %}
@@ -22,11 +21,11 @@
       {% endcall %}
 
       {% call chBlock(r.scH) %}
-        <ul class="ch-pts" role="list">
-          {%- for p in [["J","♣","20"],["A","♥","11"],["10","♠","10"],["9","♥","9"],["8","♠","8"],["7","♦","7"],["K","♦","4"],["Q","♣","3"]] %}
-          <li><span class="ch-card{% if p[1] in '♥♦' %} r{% endif %}" aria-hidden="true">{{ p[0] }}<small>{{ p[1] }}</small></span><b>{{ p[2] }}</b></li>
-          {%- endfor %}
-        </ul>
+        {%- set vals = [] %}
+        {%- for p in [["J","♣","20"],["A","♥","11"],["10","♠","10"],["9","♥","9"],["8","♠","8"],["7","♦","7"],["K","♦","4"],["Q","♣","3"]] %}{% set _ = vals.push({ card: [p[0], p[1]], value: p[2] }) %}{% endfor %}
+        {{ chVals(vals) }}
       {% endcall %}
   {% endcall %}
+
+  {% include "quiz.njk" %}
 </main>

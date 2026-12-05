@@ -1,9 +1,10 @@
 {#- Building blocks of the game pages (styles in assets/css/09-blocks.css). Import what a page needs:
-      {%- from "blocks.njk" import section, steps, decide, variants, faq, strats, mistakes, nextSteps, sheetCta, cheatSheet, chRule, chBlock -%}
+      {%- from "blocks.njk" import section, steps, decide, variants, faq, strats, mistakes, sheetCta, cheatSheet, chRule, chBlock, chRows, chVals, chSpecials, chPowers, chTrumps, chLegend, chNote -%}
     Blocks with cards or dice (special cards, card values, tables, trump rows …): figures.njk.
     (sectionNav and nextSteps are used by the layout – games never call nextSteps; secnav by pages with their own bar.)
     Lists are arrays in the game's i18n (faq: [{ q, a }], variants: […], playS: [{ h, p }] …):
     one more FAQ, variant or step is only a new entry in the array, no change to the page. -#}
+{%- from "card.njk" import chCard -%}
 
 {#- Section navigation below the header. items: [["setup", label], ["faq", label], …]
     (rules and strategy pages get it from the layout, see sectionNav; the hub uses it directly).
@@ -206,4 +207,60 @@
           <li{% if item[2] %} class="{{ item[2] }}"{% endif %}><span class="ch-badge{% if round %} round{% endif %}" aria-hidden="true">{{ item[0] | safe }}</span><span>{{ item[1] | safe }}</span></li>
           {%- endfor %}
         </ul>
+{%- endmacro %}
+
+{#- Lists of the cheat sheet with mini cards (inside a chBlock; styles in 10-quickstart.css).
+    Cards are [rank, suit, extra class?]; a rank without suit is a range like "2–10". -#}
+
+{#- Card values: items [{ card: ["K", "♥♦"], value: "0", best? }, …]; best = highlighted. -#}
+{% macro chVals(items) -%}
+<ul class="ch-vals" role="list">
+          {%- for item in items %}
+          <li{% if item.best %} class="best"{% endif %}>{{ chCard(item.card[0], item.card[1], item.card[2], true) }}<b>{{ item.value }}</b></li>
+          {%- endfor %}
+        </ul>
+{%- endmacro %}
+
+{#- Special cards: items [{ cards: [["2", "♣"]], text, kind?: "any"|"order", wide? }, …];
+    four cards = fan of four (.ch-four). Text may contain HTML. -#}
+{% macro chSpecials(items) -%}
+<ul class="ch-specials" role="list">
+          {%- for item in items %}
+          {%- set cls = [item.kind, "wide" if item.wide else ""] | join(" ") | trim %}
+          <li{% if cls %} class="{{ cls }}"{% endif %}>
+            {%- if item.cards.length > 1 %}<span class="ch-four" aria-hidden="true">{% for c in item.cards %}{{ chCard(c[0], c[1], c[2]) }}{% endfor %}</span>
+            {%- else %}{{ chCard(item.cards[0][0], item.cards[0][1], item.cards[0][2], true) }}{% endif %}<span>{{ item.text | safe }}</span></li>
+          {%- endfor %}
+        </ul>
+{%- endmacro %}
+
+{#- Powers: items [{ cards: [["7", "♣"], ["8", "♦"]], text }, …] – one or two cards per row. -#}
+{% macro chPowers(items) -%}
+<ul class="ch-powers" role="list">
+          {%- for item in items %}
+          <li><span class="ch-pair" aria-hidden="true">{% for c in item.cards %}{{ chCard(c[0], c[1], c[2]) }}{% endfor %}</span><span>{{ item.text | safe }}</span></li>
+          {%- endfor %}
+        </ul>
+{%- endmacro %}
+
+{#- Trump order: rows [{ label, cards: [["Q", "♣"], …] }, …] from high to low; label = text for screen readers. -#}
+{% macro chTrumps(rows, label) -%}
+<ul class="ch-trumps" role="list" aria-label="{{ label }}">
+          {%- for row in rows %}
+          <li><b>{{ row.label }}</b><span class="ch-run" aria-hidden="true">{% for c in row.cards %}{{ chCard(c[0], c[1], c[2]) }}{% endfor %}</span></li>
+          {%- endfor %}
+        </ul>
+{%- endmacro %}
+
+{#- Legend under a list: text (HTML) or tags [[text, "any"|"order"], …] (coloured like chSpecials kinds). -#}
+{% macro chLegend(content) -%}
+<p class="ch-legend">
+  {%- if content is string %}{{ content | safe }}
+  {%- else %}{% for item in content %}<span class="{{ item[1] }}">{{ item[0] }}</span>{% endfor %}{% endif -%}
+</p>
+{%- endmacro %}
+
+{#- Small note under a list (HTML). -#}
+{% macro chNote(text) -%}
+<p class="ch-note">{{ text | safe }}</p>
 {%- endmacro %}
