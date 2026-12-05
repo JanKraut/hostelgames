@@ -1,7 +1,8 @@
-{%- from "blocks.njk" import secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {#- Strategieseite für Mau-Mau (32er-Skatblatt, 7 = +2 stapelbar, 8 = aussetzen,
     Bube = Wünscher, Punkte: Bube 20, Ass 11, 10 = 10, 9/8/7, König 4, Dame 3). -#}
 {%- from "card.njk" import card -%}
+{%- from "figures.njk" import ruleCards -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
@@ -15,15 +16,11 @@
 ]) }}
 
 <main class="wrap">
-  <section id="principle">
-    <h2>{{ s.principleH }}</h2>
-    <p class="lead">{{ s.principle | safe }}</p>
+  {% call section("principle", s.principleH, s.principle) %}
     {{ strats(s.principleItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="hand">
-    <h2>{{ s.handH }}</h2>
-    <p class="lead">{{ s.handLead | safe }}</p>
+  {% call section("hand", s.handH, s.handLead) %}
 
     {#- Beispielzug: oben liegt die Pik 9; auf der Hand Pik Ass, Pik Dame, Herz 9, Kreuz Bube.
         Das Pik Ass (umrandet) baut 11 Punkte ab, hält Pik und Herz offen und spart den Buben. -#}
@@ -48,39 +45,24 @@
     </figure>
 
     {{ strats(s.handItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="specials">
-    <h2>{{ s.spH }}</h2>
-    <p class="lead">{{ s.spLead | safe }}</p>
-    <div class="rulecards two">
-      <div class="rulecard">
-        {{ card("7", "♥", "sm") }}
-        <div><h3>{{ s.sp7h }}</h3><p>{{ s.sp7p | safe }}</p></div>
-      </div>
-      <div class="rulecard">
-        {{ card("8", "♠", "sm") }}
-        <div><h3>{{ s.sp8h }}</h3><p>{{ s.sp8p | safe }}</p></div>
-      </div>
-      <div class="rulecard wide">
-        {{ card("J", "♣", "sm", "gold") }}
-        <div><h3>{{ s.spJh }}</h3><p>{{ s.spJp | safe }}</p></div>
-      </div>
-    </div>
-  </section>
+  {% call section("specials", s.spH, s.spLead) %}
+    {{ ruleCards([
+      { card: ["7", "♥"], h: s.sp7h, p: s.sp7p },
+      { card: ["8", "♠"], h: s.sp8h, p: s.sp8p },
+      { card: ["J", "♣", "gold"], h: s.spJh, p: s.spJp, wide: true }
+    ]) }}
+  {% endcall %}
 
-  <section id="wishing">
-    <h2>{{ s.wishH }}</h2>
-    <p class="lead">{{ s.wishLead | safe }}</p>
+  {% call section("wishing", s.wishH, s.wishLead) %}
     {{ strats(s.wishItems) }}
     <p class="notup">{{ s.wishWarn | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="endgame">
-    <h2>{{ s.endH }}</h2>
-    <p class="lead">{{ s.endLead | safe }}</p>
+  {% call section("endgame", s.endH, s.endLead) %}
     {{ strats(s.endItems) }}
-  </section>
+  {% endcall %}
 
   {{ mistakes(s) }}
 </main>

@@ -1,7 +1,8 @@
-{%- from "blocks.njk" import steps, variants, faq -%}
+{%- from "blocks.njk" import section, steps, variants, faq -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Die Karten (A–K), Die Könige, Verantwortungsvoll spielen, Varianten, FAQ, Teilen. -#}
 {%- from "card.njk" import card -%}
+{%- from "figures.njk" import ruleCards -%}
 {%- from "ring.njk" import ring, cup -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
@@ -14,9 +15,7 @@
 
 <main class="wrap">
 
-  <section id="setup">
-    <h2>{{ r.setupH }}</h2>
-    <p class="lead">{{ r.setupLead | safe }}</p>
+  {% call section("setup", r.setupH, r.setupLead) %}
     <ul class="rules">
       <li>{{ r.setup1 | safe }}</li>
       <li>{{ r.setup2 | safe }}</li>
@@ -24,38 +23,24 @@
       <li>{{ r.setup4 | safe }}</li>
     </ul>
     <p>{{ r.setupP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="how-to-play">
-    <h2>{{ r.turnH }}</h2>
-    <p class="lead">{{ r.turnLead | safe }}</p>
+  {% call section("how-to-play", r.turnH, r.turnLead) %}
     {{ steps(r.playS) }}
 
     <h3 class="sub">{{ r.breakH }}</h3>
     <p>{{ r.breakP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="cards">
-    <h2>{{ r.cardsH }}</h2>
-    <p class="lead">{{ r.cardsLead | safe }}</p>
+  {% call section("cards", r.cardsH, r.cardsLead) %}
     {#- Eine Box pro Rang: Karte, Name, was passiert. -#}
-    <div class="rulecards two">
-      {%- for c in CARDS %}
-      <div class="rulecard" id="card-{{ c[1] }}">
-        {{ card(c[0], c[2], "sm") }}
-        <div>
-          <h3>{{ r["c_" ~ c[1] ~ "H"] }}</h3>
-          <p>{{ r["c_" ~ c[1] ~ "P"] | safe }}</p>
-        </div>
-      </div>
-      {%- endfor %}
-    </div>
+    {%- set rc = [] %}
+    {%- for c in CARDS %}{% set _ = rc.push({ card: [c[0], c[2]], id: c[1], h: r["c_" ~ c[1] ~ "H"], p: r["c_" ~ c[1] ~ "P"] }) %}{% endfor %}
+    {{ ruleCards(rc) }}
     <p class="note">{{ r.cardsP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="kings">
-    <h2>{{ r.kingsH }}</h2>
-    <p class="lead">{{ r.kingsLead | safe }}</p>
+  {% call section("kings", r.kingsH, r.kingsLead) %}
     {#- Die vier Könige: drei schütten nach, der vierte trinkt den Becher. -#}
     <ol class="kings" role="list">
       {%- for k in [["♠", "1"], ["♥", "2"], ["♣", "3"], ["♦", "4"]] %}
@@ -72,17 +57,15 @@
     </div>
     <h3 class="sub">{{ r.endH }}</h3>
     <p>{{ r.endP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="safe">
-    <h2>{{ r.safeH }}</h2>
-    <p class="lead">{{ r.safeLead | safe }}</p>
+  {% call section("safe", r.safeH, r.safeLead) %}
     <ul class="rules safe">
       {%- for i in range(1, 6) %}
       <li>{{ r["safe" ~ i] | safe }}</li>
       {%- endfor %}
     </ul>
-  </section>
+  {% endcall %}
 
   {{ variants(r) }}
 

@@ -1,7 +1,7 @@
 {#- Quickstart: kompakter Spickzettel für Doppelkopf – Ziel, die 13 Trümpfe (je doppelt), Augen,
     Parteien und Ansagen, Wertung mit Sonderpunkten. Texte unter `quick`, Überschriften teils aus
     `rules`. Karten mit den internationalen Buchstaben (Q = Dame, J = Bube). -#}
-{%- from "blocks.njk" import cheatSheet, chRule -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows -%}
 {%- from "card.njk" import chCard -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
@@ -11,8 +11,7 @@
   {% call cheatSheet(k.h, false) %}
       {{ chRule("121", k.ruleH, k.rule) }}
 
-      <div class="ch-block">
-        <h3>{{ k.trH }}</h3>
+      {% call chBlock(k.trH) %}
         {#- Die 13 verschiedenen Trümpfe von hoch nach niedrig, in vier Reihen. -#}
         <ul class="ch-trumps" role="list" aria-label="{{ r.trAlt }}">
           <li><b>{{ r.trDulle }}</b><span class="ch-run" aria-hidden="true">{{ chCard("10", "♥") }}</span></li>
@@ -21,10 +20,9 @@
           <li><b>{{ r.trDiamonds }}</b><span class="ch-run" aria-hidden="true">{% for rank in ["A", "10", "K", "9"] %}{{ chCard(rank, "♦") }}{% endfor %}</span></li>
         </ul>
         <p class="ch-note">{{ k.trSuit | safe }}</p>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ k.ptH }}</h3>
+      {% call chBlock(k.ptH) %}
         <ul class="ch-vals" role="list">
           <li class="best">{{ chCard("A", "♣") }}<b>11</b></li>
           <li class="best">{{ chCard("10", "♠") }}<b>10</b></li>
@@ -33,29 +31,15 @@
           <li>{{ chCard("J", "♣") }}<b>2</b></li>
           <li>{{ chCard("9", "♠") }}<b>0</b></li>
         </ul>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ k.anH }}</h3>
-        <ul class="ch-rows" role="list">
-          <li><span class="ch-badge" aria-hidden="true">11</span><span>{{ k.an1 | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">10</span><span>{{ k.an2 | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">9</span><span>{{ k.an3 | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">8</span><span>{{ k.an4 | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">7</span><span>{{ k.an5 | safe }}</span></li>
-        </ul>
+      {% call chBlock(k.anH) %}
+        {{ chRows([["11", k.an1], ["10", k.an2], ["9", k.an3], ["8", k.an4], ["7", k.an5]]) }}
         <p class="ch-note">{{ k.anNote | safe }}</p>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ k.scH }}</h3>
-        <ul class="ch-rows" role="list">
-          <li><span class="ch-badge" aria-hidden="true">1</span><span>{{ k.scWon | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">+1</span><span>{{ k.scLevels | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">+2</span><span>{{ k.scAnn | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">+1</span><span>{{ k.scExtra | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">×3</span><span>{{ k.scSolo | safe }}</span></li>
-        </ul>
-      </div>
+      {% call chBlock(k.scH) %}
+        {{ chRows([["1", k.scWon], ["+1", k.scLevels], ["+2", k.scAnn], ["+1", k.scExtra], ["×3", k.scSolo]]) }}
+      {% endcall %}
   {% endcall %}
 </main>

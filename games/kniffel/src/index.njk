@@ -1,15 +1,14 @@
-{%- from "blocks.njk" import steps, variants, faq, sheetCta, nextSteps -%}
+{%- from "blocks.njk" import section, steps, variants, faq, sheetCta, nextSteps -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Oberer Block, Unterer Block, Punkte & Ende, Varianten, FAQ, Teilen. -#}
 {%- from "dice.njk" import die, dice -%}
+{%- from "figures.njk" import rolls -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 
 <main class="wrap">
 
-  <section id="setup">
-    <h2>{{ r.setupH }}</h2>
-    <p class="lead">{{ r.setupLead | safe }}</p>
+  {% call section("setup", r.setupH, r.setupLead) %}
     <ul class="rules">
       <li>{{ r.setup1 | safe }}</li>
       <li>{{ r.setup2 | safe }}</li>
@@ -18,29 +17,25 @@
     <p>{{ r.setupP | safe }}</p>
     {#- Hinweis auf den Online-Block (scoresheet/) -#}
     {{ sheetCta(lang.path + "scoresheet/", r.setupCta, r.setupCtaBtn) }}
-  </section>
+  {% endcall %}
 
-  <section id="how-to-play">
-    <h2>{{ r.turnH }}</h2>
-    <p class="lead">{{ r.turnLead | safe }}</p>
+  {% call section("how-to-play", r.turnH, r.turnLead) %}
     {{ steps(r.playS) }}
 
     {#- Beispielzug: Fünfen sammeln. Gold = beiseitegelegt. -#}
     <h3 class="sub">{{ r.exH }}</h3>
-    <div class="rolls" role="img" aria-label="{{ r.exAlt }}">
-      <div class="roll"><p class="roll-n">{{ r.exR1 }}</p>{{ dice([2, [5, "held"], [5, "held"], 1, [5, "held"]], "sm") }}</div>
-      <div class="roll"><p class="roll-n">{{ r.exR2 }}</p>{{ dice([[5, "held"], [5, "held"], [5, "held"], 3, 6], "sm") }}</div>
-      <div class="roll"><p class="roll-n">{{ r.exR3 }}</p>{{ dice([[5, "held"], [5, "held"], [5, "held"], [5, "held"], 2], "sm") }}</div>
-    </div>
+    {{ rolls([
+      { n: r.exR1, dice: [2, [5, "held"], [5, "held"], 1, [5, "held"]] },
+      { n: r.exR2, dice: [[5, "held"], [5, "held"], [5, "held"], 3, 6] },
+      { n: r.exR3, dice: [[5, "held"], [5, "held"], [5, "held"], [5, "held"], 2] }
+    ], r.exAlt) }}
     <p>{{ r.exP | safe }}</p>
 
     <h3 class="sub">{{ r.strikeH }}</h3>
     <p>{{ r.strikeP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="upper">
-    <h2>{{ r.upH }}</h2>
-    <p class="lead">{{ r.upLead | safe }}</p>
+  {% call section("upper", r.upH, r.upLead) %}
     <ul class="upper" role="list">
       {%- for n in range(1, 7) %}
       <li>
@@ -55,11 +50,9 @@
       <div class="bonus-n">+35</div>
       <p>{{ r.bonusP | safe }}</p>
     </div>
-  </section>
+  {% endcall %}
 
-  <section id="lower">
-    <h2>{{ r.lowH }}</h2>
-    <p class="lead">{{ r.lowLead | safe }}</p>
+  {% call section("lower", r.lowH, r.lowLead) %}
     {#- Name, Bedingung, Beispielwurf (gold = zählt), Punkte. -#}
     <div class="boxes">
       {%- for b in [
@@ -81,11 +74,9 @@
       </div>
       {%- endfor %}
     </div>
-  </section>
+  {% endcall %}
 
-  <section id="scoring">
-    <h2>{{ r.scoreH }}</h2>
-    <p class="lead">{{ r.scoreLead | safe }}</p>
+  {% call section("scoring", r.scoreH, r.scoreLead) %}
     <ol class="sum">
       <li><span>{{ r.sum1 }}</span><b>{{ r.sum1v }}</b></li>
       <li><span>{{ r.sum2 }}</span><b>{{ r.sum2v }}</b></li>
@@ -94,7 +85,7 @@
     </ol>
     <h3 class="sub">{{ r.endH }}</h3>
     <p>{{ r.endP | safe }}</p>
-  </section>
+  {% endcall %}
 
   {{ variants(r) }}
 

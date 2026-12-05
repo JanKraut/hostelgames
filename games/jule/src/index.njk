@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import steps, variants, faq -%}
+{%- from "blocks.njk" import section, steps, variants, faq -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Rückweg, Gewinnen, Stumme Jule, Varianten, FAQ, Teilen. Texte in src/_data/i18n/*.json. -#}
 {%- from "dice.njk" import die, dice -%}
@@ -7,20 +7,16 @@
 
 <main class="wrap">
 
-  <section id="setup">
-    <h2>{{ r.setupH }}</h2>
-    <p class="lead">{{ r.setupLead | safe }}</p>
+  {% call section("setup", r.setupH, r.setupLead) %}
     <ul class="rules">
       <li>{{ r.setup1 | safe }}</li>
       <li>{{ r.setup2 | safe }}</li>
       <li>{{ r.setup3 | safe }}</li>
     </ul>
     <p>{{ r.setupP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="how-to-play">
-    <h2>{{ r.turnH }}</h2>
-    <p class="lead">{{ r.turnLead | safe }}</p>
+  {% call section("how-to-play", r.turnH, r.turnLead) %}
     {{ steps(r.playS) }}
 
     {#- Beispielrunde: Anna braucht die 3, Ben die 1, Cem die 5. Gold = Treffer, wird notiert. -#}
@@ -36,11 +32,9 @@
       {%- endfor %}
     </div>
     <p>{{ r.exP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="back">
-    <h2>{{ r.backH }}</h2>
-    <p class="lead">{{ r.backLead | safe }}</p>
+  {% call section("back", r.backH, r.backLead) %}
     {#- Zettel von Anna: Hinweg komplett, auf dem Rückweg 6 und 5 schon gestrichen. -#}
     <figure class="jsheet" role="img" aria-label="{{ r.sheetAlt }}">
       <p class="js-name">{{ r.pA }}</p>
@@ -59,22 +53,18 @@
       <figcaption>{{ r.sheetNote }}</figcaption>
     </figure>
     <p>{{ r.backP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="scoring">
-    <h2>{{ r.winH }}</h2>
-    <p class="lead">{{ r.winLead | safe }}</p>
+  {% call section("scoring", r.winH, r.winLead) %}
     <h3 class="sub">{{ r.scoreH }}</h3>
     <p>{{ r.scoreP | safe }}</p>
     <ul class="rules">
       <li>{{ r.score1 | safe }}</li>
       <li>{{ r.score2 | safe }}</li>
     </ul>
-  </section>
+  {% endcall %}
 
-  <section id="silent">
-    <h2>{{ r.silentH }}</h2>
-    <p class="lead">{{ r.silentLead | safe }}</p>
+  {% call section("silent", r.silentH, r.silentLead) %}
     <div class="silent">
       <div class="silent-icon" aria-hidden="true">🤫</div>
       <ul class="rules">
@@ -84,7 +74,7 @@
       </ul>
     </div>
     <p>{{ r.silentP | safe }}</p>
-  </section>
+  {% endcall %}
 
   {{ variants(r) }}
 

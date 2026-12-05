@@ -1,6 +1,6 @@
 {#- Kurzanleitung: Spickzettel für einen Handybildschirm – Aufbau, Ablauf und Wertung in je
     zwei bis drei Zeilen. Kurzer Titel (`h1`) ohne Unterzeile. Texte unter `quick`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 
@@ -8,19 +8,10 @@
   {% call cheatSheet(k.h) %}
       {{ chRule("!", k.ruleH, k.rule) }}
 
-      <div class="ch-block">
-        <h3>{{ t.rules.setupH }}</h3>
-        <p>{{ k.setup | safe }}</p>
-      </div>
+      {{ chBlock(t.rules.setupH, k.setup) }}
 
-      <div class="ch-block">
-        <h3>{{ t.rules.playH }}</h3>
-        <p>{{ k.play | safe }}</p>
-      </div>
+      {{ chBlock(t.rules.playH, k.play) }}
 
-      <div class="ch-block">
-        <h3>{{ k.endH }}</h3>
-        <p>{{ k.end | safe }}</p>
-      </div>
+      {{ chBlock(k.endH, k.end) }}
   {% endcall %}
 </main>

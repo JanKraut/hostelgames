@@ -1,13 +1,11 @@
-{%- from "blocks.njk" import steps, faq, variants, nextSteps -%}
+{%- from "blocks.njk" import section, decide, steps, faq, variants, nextSteps -%}
 {%- from "card.njk" import card, back, stack, cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 
 <main class="wrap">
 
-  <section id="setup">
-    <h2>{{ r.setupH }}</h2>
-    <p class="lead">{{ r.setupLead | safe }}</p>
+  {% call section("setup", r.setupH, r.setupLead) %}
 
     <h3 class="sub">{{ r.rankH }}</h3>
     <p class="lead">{{ r.rankLead | safe }}</p>
@@ -46,13 +44,11 @@
     </div>
 
     <p>{{ r.setupP | safe }}</p>
-  </section>
+  {% endcall %}
 
   {{ variants(r) }}
 
-  <section id="swap">
-    <h2>{{ r.swH }}</h2>
-    <p class="lead">{{ r.swLead | safe }}</p>
+  {% call section("swap", r.swH, r.swLead) %}
     {#- Swapping: same style as the dealing graphic. The ace from the hand
         and the 4 on the table (outlined) change places. -#}
     <div class="dealvis swapvis" role="img" aria-label="{{ r.swAlt }}">
@@ -80,41 +76,24 @@
 
     {{ steps(r.swapS) }}
     <p>{{ r.swWhy | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="how-to-play">
-    <h2>{{ r.playH }}</h2>
+  {% call section("how-to-play", r.playH) %}
 
     <h3 class="sub first">{{ r.startH }}</h3>
     <p>{{ r.startP | safe }}</p>
 
     <h3 class="sub">{{ r.turnH }}</h3>
     <p>{{ r.turnLead | safe }}</p>
-    <div class="decide">
-      <p class="dq">{{ r.dq }}</p>
-      <p class="dqs">{{ r.dqs | safe }}</p>
-      <div class="branches">
-        <div class="br yes-br">
-          <div class="bh">{{ r.byH }}</div>
-          <ol>
-            <li>{{ r.by1 | safe }}</li>
-            <li>{{ r.by2 | safe }}</li>
-          </ol>
-        </div>
-        <div class="br no-br">
-          <div class="bh">{{ r.bnH }}</div>
-          <p class="bp">{{ r.bn1 | safe }}</p>
-          <p class="bp bfree">{{ r.bnFree | safe }}</p>
-        </div>
-      </div>
-      <p class="dnext">{{ r.dnext | safe }}</p>
-    </div>
-  </section>
+    {{ decide({ q: r.dq, sub: r.dqs, next: r.dnext, branches: [
+      { h: r.byH, kind: "yes", steps: [r.by1, r.by2] },
+      { h: r.bnH, kind: "no", p: r.bn1, note: r.bnFree }
+    ] }) }}
+  {% endcall %}
 
   {% include "specials.njk" %}
 
-  <section id="scoring">
-    <h2>{{ r.endH }}</h2>
+  {% call section("scoring", r.endH) %}
 
     <h3 class="sub first">{{ r.e1h }}</h3>
     <p>{{ r.e1p | safe }}</p>
@@ -151,7 +130,7 @@
 
     <h3 class="sub">{{ r.e5h }}</h3>
     <p>{{ r.e5p | safe }}</p>
-  </section>
+  {% endcall %}
 
   {{ faq(r) }}
 
