@@ -397,6 +397,40 @@ ol.steps p {
   font-size: 0.95rem;
 }
 
+/* Label after the heading of a special card (figures.njk specials: tag.kind "any" / "order") */
+.sp-tag {
+  display: inline-block;
+  margin-inline-start: 0.3rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.sp-tag.any {
+  background: var(--card-green);
+  color: var(--on-green);
+}
+
+.sp-tag.order {
+  background: var(--gold);
+  color: var(--felt-text);
+}
+
+/* Small line under the text of a special card (e.g. "Default: 2") */
+.sp .sp-default {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 /* Example trick */
 .trick {
   display: grid;
@@ -476,6 +510,26 @@ ol.steps p {
 
 .points b {
   font-size: 1.1rem;
+}
+
+/* figures.njk cardPoints: several cards in one box, a label under the value, the best card */
+.pt-cards {
+  display: flex;
+}
+
+.pt-cards .card + .card {
+  margin-left: -18px;
+}
+
+.pt-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.points li.best {
+  border-color: var(--gold-line);
 }
 
 /* Swap example diagram on strategy pages */

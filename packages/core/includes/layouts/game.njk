@@ -5,7 +5,7 @@
     page has its own, share box at the end of <main>, loads qrcode.js right away). Every page gets
     the footer. Pages may set styles, classicScripts and scripts (ES modules) as lists of
     /assets/… paths; notFound marks the 404 page.
-    The game's own /assets/styles.css is always loaded after core.css (and sheet.css on the page scoresheet/). Name, languages, pages and
+    The game's own /assets/styles.css is always loaded after core.css (and sheet.css on the page scoresheet/, play.css on play/). Name, languages, pages and
     optional alternateName come from game.json (site.game); its "sections" make the section bar
     of the rules page (blocks.njk sectionNav). Optional files detected by the core plugin
     (siteFiles): src/favicon.ico, src/manifest.webmanifest, src/assets/apple-touch-icon.png,
@@ -80,6 +80,9 @@
 <link rel="stylesheet" href="/assets/core/core.css?v={{ assetVersion }}">
 {%- if sub == "scoresheet/" %}
 <link rel="stylesheet" href="/assets/core/sheet.css?v={{ assetVersion }}">
+{%- endif %}
+{%- if sub == "play/" %}
+<link rel="stylesheet" href="/assets/core/play.css?v={{ assetVersion }}">
 {%- endif %}
 <link rel="stylesheet" href="/assets/styles.css?v={{ assetVersion }}">
 {%- for href in styles %}

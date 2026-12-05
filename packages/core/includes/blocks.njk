@@ -1,5 +1,6 @@
 {#- Building blocks of the game pages (styles in assets/css/09-blocks.css). Import what a page needs:
-      {%- from "blocks.njk" import steps, variants, faq, strats, mistakes, nextSteps, sheetCta -%}
+      {%- from "blocks.njk" import section, steps, decide, variants, faq, strats, mistakes, nextSteps, sheetCta, cheatSheet, chRule, chBlock -%}
+    Blocks with cards or dice (special cards, card values, tables, trump rows …): figures.njk.
     (sectionNav and standardNextSteps are used by the layout; secnav by pages with their own bar.)
     Lists are arrays in the game's i18n (faq: [{ q, a }], variants: […], playS: [{ h, p }] …):
     one more FAQ, variant or step is only a new entry in the array, no change to the page. -#}
@@ -154,4 +155,56 @@
   <p>{{ text }}</p>
   <a class="ctabtn" href="{{ href }}">{{ btn }}</a>
 </div>
+{%- endmacro %}
+
+{#- A section of a content page with its heading and optional lead:
+      {% call section("swap", r.swapH, r.swapLead) %} … {% endcall %}
+    id = anchor (on the rules page one of "sections" in game.json). -#}
+{% macro section(id, heading, lead="") -%}
+<section id="{{ id }}">
+    <h2>{{ heading | safe }}</h2>
+    {%- if lead %}
+    <p class="lead">{{ lead | safe }}</p>
+    {%- endif %}
+{{ caller() if caller else "" }}
+  </section>
+{%- endmacro %}
+
+{#- Decision on felt: a question and two (or more) branches (Cabo, Cambio: "draw or take?").
+    d: { q, sub?, branches: [{ h, p?, steps?: [HTML …] }, …], next? } -#}
+{% macro decide(d) -%}
+<div class="decide">
+  <p class="dq">{{ d.q | safe }}</p>
+  {%- if d.sub %}
+  <p class="dqs">{{ d.sub | safe }}</p>
+  {%- endif %}
+  <div class="branches">
+    {%- for b in d.branches %}
+    <div class="br">
+      <div class="bh">{{ b.h | safe }}</div>
+      {%- if b.p %}
+      <p class="bp">{{ b.p | safe }}</p>
+      {%- endif %}
+      {%- if b.steps %}
+      <ol>{% for li in b.steps %}<li>{{ li | safe }}</li>{% endfor %}</ol>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </div>
+  {%- if d.next %}
+  <p class="dnext">{{ d.next | safe }}</p>
+  {%- endif %}
+</div>
+{%- endmacro %}
+
+{#- A block of the cheat sheet (quick start) with heading and text; more content as call block:
+      {{ chBlock(k.dealH, k.deal) }}   or   {% call chBlock(k.valuesH) %}<ul class="ch-vals">…</ul>{% endcall %} -#}
+{% macro chBlock(heading, text="") -%}
+<div class="ch-block">
+        <h3>{{ heading | safe }}</h3>
+        {%- if text %}
+        <p>{{ text | safe }}</p>
+        {%- endif %}
+{{ caller() if caller else "" }}
+      </div>
 {%- endmacro %}
