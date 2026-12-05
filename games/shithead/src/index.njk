@@ -46,8 +46,6 @@
     <p>{{ r.setupP | safe }}</p>
   {% endcall %}
 
-  {{ variants(r) }}
-
   {% call section("swap", r.swH, r.swLead) %}
     {#- Swapping: same style as the dealing graphic. The ace from the hand
         and the 4 on the table (outlined) change places. -#}
@@ -131,6 +129,8 @@
     <h3 class="sub">{{ r.e5h }}</h3>
     <p>{{ r.e5p | safe }}</p>
   {% endcall %}
+
+  {{ variants(r) }}
 
   {{ faq(r) }}
 

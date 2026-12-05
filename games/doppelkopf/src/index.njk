@@ -83,6 +83,13 @@
     <p>{{ r.anP | safe }}</p>
   {% endcall %}
 
+  {% call section("solos", r.soH, r.soLead) %}
+    {%- set rc = [] %}
+    {%- for g in [["queen", "Q", "♠"], ["jack", "J", "♠"], ["suit", "A", "♣"], ["none", "A", "♠"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["so_" ~ g[0] ~ "H"], p: r["so_" ~ g[0] ~ "P"] }) %}{% endfor %}
+    {{ ruleCards(rc, false) }}
+    <p>{{ r.soP | safe }}</p>
+  {% endcall %}
+
   {% call section("scoring", r.scH, r.scLead) %}
     {%- set rows = [] %}
     {%- for i in range(1, 7) %}{% set _ = rows.push([r["sc" ~ i], r["sc" ~ i ~ "v"]]) %}{% endfor %}
@@ -97,13 +104,6 @@
 
     <h3 class="sub">{{ r.payH }}</h3>
     <p>{{ r.payP | safe }}</p>
-  {% endcall %}
-
-  {% call section("solos", r.soH, r.soLead) %}
-    {%- set rc = [] %}
-    {%- for g in [["queen", "Q", "♠"], ["jack", "J", "♠"], ["suit", "A", "♣"], ["none", "A", "♠"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["so_" ~ g[0] ~ "H"], p: r["so_" ~ g[0] ~ "P"] }) %}{% endfor %}
-    {{ ruleCards(rc, false) }}
-    <p>{{ r.soP | safe }}</p>
   {% endcall %}
 
   {{ variants(r) }}

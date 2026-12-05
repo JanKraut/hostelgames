@@ -6,7 +6,7 @@
   "status": "draft",
   "languages": ["en", "cs", "da", "de", "es", "es-419", "fr", "it", "nl", "nb", "pl", "pt", "pt-br", "fi", "sv"],
   "pages": ["rules", "strategy", "quickstart"],
-  "sections": ["setup", "how-to-play", "cards", "kings", "safe", "variants", "faq"],
+  "sections": ["setup", "how-to-play", "cards", "kings", "safe", "variants", "faq", "practice"],
   "strategySections": ["principle", "ring", "cards", "kings", "pace", "mistakes"],
   "related": [],
   "players": { "min": 3, "max": 12 },
