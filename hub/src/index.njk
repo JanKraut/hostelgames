@@ -10,7 +10,7 @@ eleventyComputed:
   pageDescription: "{{ lang.t.seo.description }}"
 ---
 {#- Start page, one per language (languages in hub/hub.json). Names and taglines of the games
-    come from games.<slug> in the hub's i18n, otherwise from the game's game.json. -#}
+    (t.games.<slug>) come from the games' own texts, see _data/languages.js. -#}
 {%- set t = lang.t -%}
 <header class="hero">
   <div class="wrap">
@@ -52,8 +52,8 @@ eleventyComputed:
           the games are built next to the hub, under /<path>/. -#}
       <a class="game" href="{{ (game.domain + '/' if (site.indexable and game.domain) else '/' + game.path + '/') + langPath }}">
         <span class="game-name">{{ gt.name or game.name }}</span>
-        {%- if gt.tagline or game.tagline %}
-        <span class="game-tagline">{{ gt.tagline or game.tagline }}</span>
+        {%- if gt.tagline %}
+        <span class="game-tagline">{{ gt.tagline }}</span>
         {%- endif %}
         <span class="game-meta">
           {{- t.mLanguages | replace("{n}", game.languages.length) }}

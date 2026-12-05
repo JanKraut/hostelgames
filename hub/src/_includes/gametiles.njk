@@ -9,8 +9,8 @@
 {%- set gt = t.games[game.slug] or {} -%}
 {%- set inner -%}
   <span class="game-name">{{ game.label or gt.name or game.name }}</span>
-  {%- if gt.tagline or game.tagline %}
-  <span class="game-tagline">{{ gt.tagline or game.tagline }}</span>
+  {%- if gt.tagline %}
+  <span class="game-tagline">{{ gt.tagline }}</span>
   {%- endif %}
   <span class="game-meta">
     {{- players(game, t) }}{% if game.players and game.duration %} · {% endif %}{{ game.duration }}

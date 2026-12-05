@@ -58,7 +58,8 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
 - Feste Begriffe unter „Begriffe“ in der `CLAUDE.md` eines Spiels gelten in allen Sprachen: Ein
   Begriff ohne Übersetzung bleibt überall gleich (nicht übersetzen). Bei Paaren `en / de` die übrigen
   Sprachen aus dem englischen Begriff übersetzen und auf allen Seiten gleich verwenden.
-- Einheitliches Key-Schema in jedem Spiel: oben `h1`, `sub`, `goal`, `seo`, `info`;
+- Einheitliches Key-Schema in jedem Spiel: oben `h1`, `tagline` (Zeile auf hostelgames.com), `sub`, `goal`, `seo`, `info`;
+  Name und Tagline auf dem Hub kommen aus `h1` (bzw. `name`, wenn `h1` mehr als der Name ist) und `tagline` – nicht im Hub pflegen;
   alle Texte der Regelseite unter `rules` (Abschnittsleiste `nav.<anker-id>`, Standard für `setup`, `variants`, `faq`, `practice`;
   Abschnitte `setupH`, `setupLead` …; Listen sind Arrays, keine nummerierten Keys: `variants: ["…"]`,
   `faq: [{ "q", "a" }]`, Schritte `<abschnitt>S: [{ "h", "p" }]` mit der Anker-ID des Abschnitts (`setupS`, `playS` für `how-to-play`, `swapS` …,

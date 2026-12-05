@@ -28,56 +28,6 @@
   "mSheet": "mit Online-Block",
   "sheetOpen": "Online-Block öffnen →",
   "draft": "Entwurf – nur Vorschau",
-  "games": {
-    "asshole": {
-      "name": "Arschloch",
-      "tagline": "Gewinnen und König werden – verlieren und die besten Karten abgeben"
-    },
-    "bridge": {
-      "name": "Bridge",
-      "tagline": "Vier Spieler, zwei Paare, dreizehn Stiche – reiz deinen Kontrakt und spiel den Dummy"
-    },
-    "cabo": {
-      "name": "Cabo",
-      "tagline": "Anschauen, tauschen, merken – sag Cabo mit der niedrigsten Hand"
-    },
-    "cambio": {
-      "name": "Cambio",
-      "tagline": "Vier verdeckte Karten, ein gutes Gedächtnis – die niedrigste Summe gewinnt"
-    },
-    "doppelkopf": {
-      "name": "Doppelkopf",
-      "tagline": "Deutschlands Lieblings-Stichspiel: 48 Karten, Re gegen Kontra, 121 Augen zum Sieg"
-    },
-    "jule": {
-      "name": "Jule",
-      "tagline": "Ein Würfel, sechs Zahlen der Reihe nach – und wieder zurück"
-    },
-    "kingscup": {
-      "name": "King’s Cup",
-      "tagline": "Ein Deck, ein Becher, dreizehn Regeln – lass den Ring nicht reißen"
-    },
-    "kniffel": {
-      "name": "Kniffel",
-      "tagline": "Fünf Würfel, drei Würfe, dreizehn Felder – jag den Kniffel"
-    },
-    "maumau": {
-      "name": "Mau-Mau",
-      "tagline": "Gleiche Farbe oder gleicher Wert, „Mau“ rufen – wer zuerst keine Karten mehr hat, gewinnt"
-    },
-    "president": {
-      "name": "President",
-      "tagline": "Als Erster alle Karten loswerden, President werden – und den Bettler seine besten Karten abgeben lassen"
-    },
-    "schafkopf": {
-      "name": "Schafkopf",
-      "tagline": "Der bayerische Klassiker: vier Spieler, Ober und Unter als Trumpf, 61 Augen zum Sieg"
-    },
-    "shithead": {
-      "name": "Shithead",
-      "tagline": "Das Kartenspiel aus allen Hostels der Welt"
-    }
-  },
   "shH": "Seite teilen",
   "shLead": "Lass die anderen am Tisch den Code scannen. Jeder kann sich dann ein Spiel und seine eigene Sprache aussuchen."
 }

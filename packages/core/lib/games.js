@@ -6,8 +6,9 @@
 //            jankraut.github.io/hostelgames/<path>/, FTP subfolder). It is always the
 //            domain without its ending (https://shitheadgame.de → shitheadgame);
 //            without a domain the slug.
-//   name       shown on the hub page
-//   tagline    one line for the hub page
+//   name       its name in English (sorting, fallback). The localized name and the one line for the
+//              hub page live in the game's texts, src/_data/i18n/<code>/common.json: "name" (only if
+//              it differs from "h1", e.g. Shithead) or "h1", and "tagline" – see gameTitle().
 //   domain     the game's own domain, e.g. https://shitheadgame.de (optional, may not exist yet)
 //   category   its section on the hub page: "cards", "dice" or "drinking" (see CATEGORIES)
 //   status     "draft" while the game is being built: only in the preview (GitHub Pages),
@@ -29,7 +30,8 @@
 //   testShards, deploy.environment  only for CI, see scripts/ci-plan.js
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { LANGUAGE_CODES } from "./languages.js";
+import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES } from "./languages.js";
+import { COMMON, textFiles } from "./texts.js";
 
 export const ROOT = new URL("../../../", import.meta.url);
 export const GAMES_DIR = new URL("games/", ROOT);
@@ -79,6 +81,7 @@ export function readGame(file) {
   };
   if (!/^[a-z0-9-]+$/.test(game.slug ?? "")) fail(`"slug" must be lowercase letters, digits and dashes`);
   if ("path" in game) fail(`remove "path" – the folder is always the domain without its ending`);
+  if ("tagline" in game) fail(`remove "tagline" – it lives in src/_data/i18n/<code>/common.json ("tagline")`);
   game.path = folderOf(game.domain, file) ?? game.slug;
 
   if (!CATEGORIES.includes(game.category)) fail(`"category" must be one of ${CATEGORIES.join(", ")}`);
@@ -193,3 +196,27 @@ export function gameTags(game) {
 
 /** Games shown on a site: in the preview all of them, live only those with status "live". */
 export const visibleGames = (site) => games().filter((game) => !site.indexable || game.status === "live");
+
+/**
+ * Name and tagline of a game in one language, from its common.json (src/_data/i18n/<code>/):
+ * name = "name" or else "h1", tagline = "tagline". Each is looked up in the language, its
+ * fallbacks (lib/languages.js) and English; the name last of all from game.json.
+ * Used by the hub (lang.t.games) and the web app manifest.
+ * @param {object} game  from games() (needs `dir`)
+ * @param {string} code  language code, e.g. "de"
+ * @returns {{ name: string, tagline?: string }}
+ */
+export function gameTitle(game, code = DEFAULT_LANGUAGE) {
+  const fallback = LANGUAGES.find((lang) => lang.code === code)?.fallback ?? [];
+  const i18n = new URL("src/_data/i18n/", game.dir);
+  const texts = [code, ...fallback, DEFAULT_LANGUAGE]
+    .filter((c, i, all) => all.indexOf(c) === i)
+    .map((c) => textFiles(i18n, c).find((f) => f.name === COMMON))
+    .filter(Boolean)
+    .map((f) => JSON.parse(readFileSync(f.url, "utf8")));
+  const first = (key) => texts.find((t) => typeof t[key] === "string" && t[key].trim())?.[key];
+  const title = { name: first("name") ?? first("h1") ?? game.name };
+  const tagline = first("tagline");
+  if (tagline) title.tagline = tagline;
+  return title;
+}

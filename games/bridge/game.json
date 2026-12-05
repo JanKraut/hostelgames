@@ -1,7 +1,6 @@
 {
   "slug": "bridge",
   "name": "Bridge",
-  "tagline": "Four players, two pairs, thirteen tricks – bid your contract and play the dummy",
   "category": "cards",
   "status": "draft",
   "languages": ["en", "de"],

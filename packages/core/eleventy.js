@@ -42,6 +42,7 @@ import { createNav } from "./lib/nav.js";
 import { fontFiles, fontsCss } from "./lib/fonts-css.js";
 import { buildManifest } from "./lib/manifest.js";
 import { PAGES } from "./lib/games.js";
+import { DEFAULT_LANGUAGE } from "./lib/languages.js";
 import { SUBPATHS, sitemapFiles } from "./lib/sitemap.js";
 
 const CORE = dirname(fileURLToPath(import.meta.url));
@@ -189,7 +190,7 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
 
   // ---------- manifest.webmanifest of a game (unless the game provides its own) ----------
   if (site.game && !customManifest) {
-    const manifestJson = JSON.stringify(buildManifest(site.game, assets), null, 2) + "\n";
+    const manifestJson = JSON.stringify(buildManifest(site.game, assets, languages?.find((lang) => lang.code === DEFAULT_LANGUAGE)?.t), null, 2) + "\n";
     eleventyConfig.addTemplate("hostelgames-manifest.11ty.js", () => manifestJson, {
       permalink: "/manifest.webmanifest",
       ...NOT_A_PAGE,

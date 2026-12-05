@@ -72,7 +72,7 @@ export function createNav(site, all = visibleGames(site)) {
 
   const normalize = (s) => s.trim().toLowerCase();
 
-  /** Localized titles of a game (slug, name, alternateName, and h1 from its i18n files). */
+  /** Localized titles of a game (slug, name, alternateName, and h1 / name from its i18n files). */
   function aliasesOf(game, code) {
     const names = [game.slug, game.name, ...(game.alternateName ?? [])];
     if (game.dir) {
@@ -80,6 +80,7 @@ export function createNav(site, all = visibleGames(site)) {
         try {
           const json = readTexts(new URL("src/_data/i18n/", game.dir), langCode);
           if (json.h1) names.push(json.h1);
+          if (json.name) names.push(json.name);
         } catch {}
       }
     }
