@@ -55,38 +55,6 @@
   font-size: 1rem;
 }
 
-/* ---------- Kartenwerte ---------- */
-
-.values {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr));
-  gap: 0.7rem 0.4rem;
-  margin: 1rem 0;
-  padding: 1rem 0.8rem;
-  border-radius: 18px;
-  background: var(--felt);
-  color: var(--felt-text);
-  list-style: none;
-}
-
-.values li {
-  display: grid;
-  gap: 0.3rem;
-  justify-items: center;
-}
-
-.values span {
-  font-family: var(--font-cards);
-  font-weight: var(--font-cards-weight);
-  font-size: 1.05rem;
-}
-
-/* Der rote König: die beste Karte */
-.values .best .card {
-  outline: 3px solid var(--gold-line);
-  outline-offset: 2px;
-}
-
 /* Mehrere gleiche Karten tauschen */
 .multi {
   margin: 1rem 0;
@@ -113,16 +81,6 @@
 
 .sp p {
   margin-top: 0.2rem;
-}
-
-.pair {
-  display: flex;
-  justify-content: center;
-}
-
-.pair .card + .card {
-  margin-left: -12px;
-  transform: rotate(8deg);
 }
 
 .rhyme {

@@ -1,7 +1,8 @@
-{%- from "blocks.njk" import secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {#- Strategieseite für Arschloch, einmal pro Sprache. Grundregeln: 32 Karten (7 bis Ass),
     Ass hoch, Arschloch spielt ab Runde 2 aus. Kein Spiel gegen Bots. -#}
 {%- from "card.njk" import card, cardRow -%}
+{%- from "figures.njk" import specials -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
@@ -11,14 +12,9 @@
 {{ secnav(t.navLabel, navItems) }}
 
 <main class="wrap">
-  <section id="principle">
-    <h2>{{ s.principleH }}</h2>
-    <p class="lead">{{ s.principle | safe }}</p>
-  </section>
+  {{ section("principle", s.principleH, s.principle) }}
 
-  <section id="swap">
-    <h2>{{ s.swapH }}</h2>
-    <p class="lead">{{ s.swapLead | safe }}</p>
+  {% call section("swap", s.swapH, s.swapLead) %}
     <h3 class="sub first">{{ s.giveH }}</h3>
     {{ strats(s.give) }}
     <p class="notup">{{ s.notGive | safe }}</p>
@@ -60,54 +56,25 @@
         <p>{{ s.exVariant | safe }}</p>
       </div>
     </figure>
-  </section>
+  {% endcall %}
 
   {%- for phase in s.phases %}
 
-  <section id="{{ phase.id }}">
-    <h2>{{ phase.h }}</h2>
+  {% call section(phase.id, phase.h) %}
     {{ strats(phase.items) }}
-  </section>
+  {% endcall %}
   {%- endfor %}
 
-  <section id="key-cards">
-    <h2>{{ s.cardsH }}</h2>
-    <p class="lead">{{ s.cardsLead | safe }}</p>
-    <div class="specials">
-      {%- for sp in s.cards %}
-      <div class="sp">
-        {%- if sp.kind == "ace" %}
-        {{ card("A", "♠", "sm", "gold") }}
-        {%- elif sp.kind == "king" %}
-        {{ card("K", "♥", "sm") }}
-        {%- elif sp.kind == "pair" %}
-        <div class="sp-cards">{{ cardRow([["Q", "♣"], ["Q", "♦"]], "xs") }}</div>
-        {%- elif sp.kind == "triple" %}
-        <div class="sp-cards sp-triple">{{ cardRow([["J", "♠"], ["J", "♥"], ["J", "♦"]], "xs") }}</div>
-        {%- elif sp.kind == "low" %}
-        <div class="sp-cards">{{ cardRow([["7", "♣"], ["8", "♦"]], "xs") }}</div>
-        {%- elif sp.kind == "four" %}
-        <div class="four">
-          {%- for suit in ["♠", "♥", "♣", "♦"] %}
-          {{ card("10", suit, "xs") }}
-          {%- endfor %}
-        </div>
-        {%- endif %}
-        <div>
-          <h3>{{ sp.h }}</h3>
-          <p>{{ sp.p | safe }}</p>
-          {%- if sp.items %}
-          <ul class="sp-list">
-            {%- for item in sp.items %}
-            <li>{{ item | safe }}</li>
-            {%- endfor %}
-          </ul>
-          {%- endif %}
-        </div>
-      </div>
-      {%- endfor %}
-    </div>
-  </section>
+  {% call section("key-cards", s.cardsH, s.cardsLead) %}
+    {%- set kinds = {
+      ace: [["A", "♠", "gold"]], king: [["K", "♥"]],
+      pair: [["Q", "♣"], ["Q", "♦"]], triple: [["J", "♠"], ["J", "♥"], ["J", "♦"]], low: [["7", "♣"], ["8", "♦"]],
+      four: [["10", "♠"], ["10", "♥"], ["10", "♣"], ["10", "♦"]]
+    } %}
+    {%- set items = [] %}
+    {%- for sp in s.cards %}{% set _ = items.push({ cards: kinds[sp.kind], h: sp.h, p: sp.p, list: sp.items }) %}{% endfor %}
+    {{ specials(items) }}
+  {% endcall %}
 
   {{ mistakes(s) }}
 </main>

@@ -1,8 +1,9 @@
-{%- from "blocks.njk" import secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {#- Strategieseite für King’s Cup: Grundprinzip, Ziehen ohne den Ring zu brechen, Tipps für die
     kniffligen Karten (A, 8, 9, 10, J, Q), die Könige, das eigene Tempo und typische Fehler.
     Texte unter `strategy`, Kartennamen aus `rules` (feste Begriffe). -#}
 {%- from "card.njk" import card -%}
+{%- from "figures.njk" import ruleCards -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set s = t.strategy -%}
@@ -19,46 +20,28 @@
 ]) }}
 
 <main class="wrap">
-  <section id="principle">
-    <h2>{{ s.principleH }}</h2>
-    <p class="lead">{{ s.principle | safe }}</p>
+  {% call section("principle", s.principleH, s.principle) %}
     {{ strats(s.principleItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="ring">
-    <h2>{{ s.ringH }}</h2>
-    <p class="lead">{{ s.ringLead | safe }}</p>
+  {% call section("ring", s.ringH, s.ringLead) %}
     {{ strats(s.ringItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="cards">
-    <h2>{{ s.cardsH }}</h2>
-    <p class="lead">{{ s.cardsLead | safe }}</p>
-    <div class="rulecards two">
-      {%- for c in TRICKY %}
-      <div class="rulecard">
-        {{ card(c[0], c[2], "sm") }}
-        <div>
-          <h3>{{ r["c_" ~ c[1] ~ "H"] }}</h3>
-          <p>{{ s["c_" ~ c[1]] | safe }}</p>
-        </div>
-      </div>
-      {%- endfor %}
-    </div>
-  </section>
+  {% call section("cards", s.cardsH, s.cardsLead) %}
+    {%- set rc = [] %}
+    {%- for c in TRICKY %}{% set _ = rc.push({ card: [c[0], c[2]], h: r["c_" ~ c[1] ~ "H"], p: s["c_" ~ c[1]] }) %}{% endfor %}
+    {{ ruleCards(rc) }}
+  {% endcall %}
 
-  <section id="kings">
-    <h2>{{ s.kingsH }}</h2>
-    <p class="lead">{{ s.kingsLead | safe }}</p>
+  {% call section("kings", s.kingsH, s.kingsLead) %}
     {{ strats(s.kingsItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="pace">
-    <h2>{{ s.paceH }}</h2>
-    <p class="lead">{{ s.paceLead | safe }}</p>
+  {% call section("pace", s.paceH, s.paceLead) %}
     {{ strats(s.paceItems) }}
     <p class="notup">{{ s.paceWarn | safe }} <a href="{{ lang.path }}#safe">{{ s.paceWarnLink }}</a></p>
-  </section>
+  {% endcall %}
 
   {{ mistakes(s) }}
 </main>

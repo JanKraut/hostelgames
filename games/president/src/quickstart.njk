@@ -1,6 +1,6 @@
 {#- Quickstart: kompakter Spickzettel für einen Handybildschirm – Grundregel,
     Kartenfolge (3 niedrigste, 2 höchste), Ränge und Kartentausch. Texte unter `quick`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 
@@ -8,8 +8,7 @@
   {% call cheatSheet(k.h) %}
       {{ chRule("&gt;", k.ruleH, k.rule) }}
 
-      <div class="ch-block">
-        <h3>{{ t.rules.rankH }}</h3>
+      {% call chBlock(t.rules.rankH) %}
         <div class="ch-ranks" role="img" aria-label="{{ t.rules.rankAlt }}">
           {%- for c in [["3","♣"],["4","♥"],["5","♠"],["6","♦"],["7","♣"],["8","♥"],["9","♠"],["10","♦"],["J","♣"],["Q","♥"],["K","♠"],["A","♦"],["2","♠","top"]] %}
           <span class="ch-card{% if c[1] in '♥♦' %} r{% endif %}{% if c[2] %} {{ c[2] }}{% endif %}" aria-hidden="true">{{ c[0] }}<small>{{ c[1] }}</small></span>
@@ -17,15 +16,10 @@
         </div>
         <div class="ch-rankscale" aria-hidden="true"><span>{{ t.rules.rankLow }}</span><span>{{ t.rules.rankHigh }}</span></div>
         <p>{{ k.rankNote | safe }}</p>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ k.swapH }}</h3>
-        <ul class="ch-rows" role="list">
-          <li><span class="ch-badge" aria-hidden="true">👑↔🧹</span><span>{{ k.swap1 | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">🎩↔😬</span><span>{{ k.swap2 | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">🙂</span><span>{{ k.swap3 | safe }}</span></li>
-        </ul>
-      </div>
+      {% call chBlock(k.swapH) %}
+        {{ chRows([["👑↔🧹", k.swap1], ["🎩↔😬", k.swap2], ["🙂", k.swap3]]) }}
+      {% endcall %}
   {% endcall %}
 </main>

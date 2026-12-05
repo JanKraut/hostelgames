@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {#- Strategieseite: Grundprinzip, Tipps, typische Fehler. Texte unter `strategy`. -#}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
@@ -10,17 +10,13 @@
 ]) }}
 
 <main class="wrap">
-  <section id="principle">
-    <h2>{{ s.principleH }}</h2>
-    <p class="lead">{{ s.principle | safe }}</p>
+  {% call section("principle", s.principleH, s.principle) %}
     {{ strats(s.principleItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="tips">
-    <h2>{{ s.tipsH }}</h2>
-    <p class="lead">{{ s.tipsLead | safe }}</p>
+  {% call section("tips", s.tipsH, s.tipsLead) %}
     {{ strats(s.tipsItems) }}
-  </section>
+  {% endcall %}
 
   {{ mistakes(s) }}
 </main>

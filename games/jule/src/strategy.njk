@@ -1,7 +1,8 @@
-{%- from "blocks.njk" import secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {#- Strategieseite für Jule: ehrlich über reines Würfelglück, echte Wahrscheinlichkeiten
     mit Würfeln aus dice.njk, Taktik für die Stumme Jule, passende Varianten und Fehler. -#}
 {%- from "dice.njk" import die, dice -%}
+{%- from "figures.njk" import odds -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
@@ -14,49 +15,35 @@
 ]) }}
 
 <main class="wrap">
-  <section id="principle">
-    <h2>{{ s.principleH }}</h2>
-    <p class="lead">{{ s.principle | safe }}</p>
+  {% call section("principle", s.principleH, s.principle) %}
     {{ strats(s.principleItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="odds">
-    <h2>{{ s.oddsH }}</h2>
-    <p class="lead">{{ s.oddsLead | safe }}</p>
+  {% call section("odds", s.oddsH, s.oddsLead) %}
     {#- Exakte Wahrscheinlichkeiten für Jule und Varianten (1/6 ≈ 17 %, 1−(5/6)³ ≈ 42 %,
         (5/6)⁶ ≈ 33 %, 1/36 ≈ 3 %, 6/36 ≈ 17 %). -#}
-    <ul class="odds" role="list">
-      {%- for o in [
+    {%- set os = [] %}
+    {%- for o in [
         [[[1, "held"]], "17 %"],
         [[[3, "held"], 0, 0], "42 %"],
         [[[6, "held"], [6, "held"]], "3 %"],
         [[0], "33 %"],
         [[[1, "held"], [1, "held"]], "3 %"],
         [[[3, "held"], [4, "held"]], "17 %"]
-      ] %}
-      <li>
-        {{ dice(o[0], "xs") }}
-        <span class="odds-goal">{{ s.odds[loop.index0] }}</span>
-        <b class="odds-pct">{{ o[1] }}</b>
-      </li>
-      {%- endfor %}
-    </ul>
+      ] %}{% set _ = os.push({ dice: o[0], goal: s.odds[loop.index0], pct: o[1] }) %}{% endfor %}
+    {{ odds(os) }}
     <p class="note">{{ s.oddsNote | safe }}</p>
     {{ strats(s.oddsItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="silent-tactics">
-    <h2>{{ s.silentH }}</h2>
-    <p class="lead">{{ s.silentLead | safe }}</p>
+  {% call section("silent-tactics", s.silentH, s.silentLead) %}
     {{ strats(s.silentItems) }}
     <p class="notup">{{ s.silentWarn | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="variants-guide">
-    <h2>{{ s.varH }}</h2>
-    <p class="lead">{{ s.varLead | safe }}</p>
+  {% call section("variants-guide", s.varH, s.varLead) %}
     {{ strats(s.varItems) }}
-  </section>
+  {% endcall %}
 
   {{ mistakes(s) }}
 </main>

@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import steps, variants, faq -%}
+{%- from "blocks.njk" import section, steps, variants, faq -%}
 {#- Regelseite, einmal pro Sprache. Grundregeln wie international üblich,
     Hausregeln nur im Abschnitt „variants“. Kein Spiel gegen Bots. -#}
 {%- from "card.njk" import card, back, cardRow -%}
@@ -7,9 +7,7 @@
 
 <main class="wrap">
 
-  <section id="setup">
-    <h2>{{ r.setupH }}</h2>
-    <p class="lead">{{ r.setupLead | safe }}</p>
+  {% call section("setup", r.setupH, r.setupLead) %}
 
     <h3 class="sub">{{ r.rankH }}</h3>
     <p>{{ r.rankLead | safe }}</p>
@@ -20,10 +18,9 @@
 
     <h3 class="sub">{{ r.dealH }}</h3>
     <p>{{ r.dealP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="how-to-play">
-    <h2>{{ r.playH }}</h2>
+  {% call section("how-to-play", r.playH) %}
 
     <h3 class="sub first">{{ r.leadH }}</h3>
     <p>{{ r.leadP | safe }}</p>
@@ -62,11 +59,9 @@
 
     <h3 class="sub">{{ r.trickH }}</h3>
     <p>{{ r.trickP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="scoring">
-    <h2>{{ r.endH }}</h2>
-    <p class="lead">{{ r.endLead | safe }}</p>
+  {% call section("scoring", r.endH, r.endLead) %}
     <ol class="ladder">
       {%- for rk in [["👑", "r1"], ["🎩", "r2"], ["🙂", "r3"], ["😬", "r4"], ["🧹", "r5"]] %}
       <li><span class="ld-icon" aria-hidden="true">{{ rk[0] }}</span><p>{{ r[rk[1]] | safe }}</p></li>
@@ -76,11 +71,9 @@
 
     <h3 class="sub">{{ r.seatH }}</h3>
     <p>{{ r.seatP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="swap">
-    <h2>{{ r.swH }}</h2>
-    <p class="lead">{{ r.swLead | safe }}</p>
+  {% call section("swap", r.swH, r.swLead) %}
     {#- Tausch: der Bettler gibt seine zwei besten Karten (umrandet) ab,
         der Präsident gibt zwei beliebige zurück. -#}
     <div class="swapvis" role="img" aria-label="{{ r.swAlt }}">
@@ -102,7 +95,7 @@
 
     {{ steps(r.swapS) }}
     <p>{{ r.swWhy | safe }}</p>
-  </section>
+  {% endcall %}
 
   {{ variants(r) }}
 

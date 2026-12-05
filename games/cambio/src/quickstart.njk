@@ -1,6 +1,6 @@
 {#- Quickstart: kompakter Spickzettel für Cambio – Ablauf, Kartenwerte (roter König −1,
     Joker 0), Fähigkeiten, Abwerfen und „Cambio“ ansagen. Texte unter `quick`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 
@@ -8,8 +8,7 @@
   {% call cheatSheet(k.h) %}
       {{ chRule("4", k.ruleH, k.rule) }}
 
-      <div class="ch-block">
-        <h3>{{ t.rules.valuesH }}</h3>
+      {% call chBlock(t.rules.valuesH) %}
         <ul class="ch-vals" role="list">
           <li class="best"><span class="ch-card r" aria-hidden="true">K<small>♥♦</small></span><b>−1</b></li>
           <li><span class="ch-card j" aria-hidden="true">★</span><b>0</b></li>
@@ -18,10 +17,9 @@
           <li><span class="ch-card" aria-hidden="true">J/Q</span><b>10</b></li>
           <li><span class="ch-card" aria-hidden="true">K<small>♠♣</small></span><b>10</b></li>
         </ul>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ t.rules.powersH }}</h3>
+      {% call chBlock(t.rules.powersH) %}
         <ul class="ch-powers" role="list">
           <li><span class="ch-pair" aria-hidden="true"><span class="ch-card r">7<small>♥</small></span><span class="ch-card">8<small>♣</small></span></span><span>{{ k.pow7 | safe }}</span></li>
           <li><span class="ch-pair" aria-hidden="true"><span class="ch-card">9<small>♠</small></span><span class="ch-card r">10<small>♦</small></span></span><span>{{ k.pow9 | safe }}</span></li>
@@ -29,15 +27,10 @@
           <li><span class="ch-pair" aria-hidden="true"><span class="ch-card">K<small>♣</small></span><span class="ch-card">K<small>♠</small></span></span><span>{{ k.powK | safe }}</span></li>
         </ul>
         <p class="ch-note">{{ k.powNote | safe }}</p>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ k.endH }}</h3>
-        <ul class="ch-rows" role="list">
-          <li><span class="ch-badge" aria-hidden="true">⚡</span><span>{{ k.stackOwn | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">⇄</span><span>{{ k.stackOther | safe }}</span></li>
-          <li><span class="ch-badge" aria-hidden="true">🔒</span><span>{{ k.cambio | safe }}</span></li>
-        </ul>
-      </div>
+      {% call chBlock(k.endH) %}
+        {{ chRows([["⚡", k.stackOwn], ["⇄", k.stackOther], ["🔒", k.cambio]]) }}
+      {% endcall %}
   {% endcall %}
 </main>

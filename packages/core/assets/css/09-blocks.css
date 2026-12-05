@@ -329,6 +329,24 @@ ol.steps p {
   line-height: 1.45;
 }
 
+/* blocks.njk decide: branch kind "yes" / "no", dashed hint at the end of a branch */
+.yes-br .bh {
+  color: var(--card-green);
+}
+
+.no-br .bh {
+  color: var(--card-red);
+}
+
+.br .bnote {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--shade-18);
+  color: var(--decision-note);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
 .dnext {
   margin: 1rem 0 0;
   font-weight: 700;
@@ -530,6 +548,10 @@ ol.steps p {
 
 .points li.best {
   border-color: var(--gold-line);
+}
+
+.points.wide {
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
 }
 
 /* Swap example diagram on strategy pages */

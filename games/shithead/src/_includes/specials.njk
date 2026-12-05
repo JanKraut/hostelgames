@@ -1,24 +1,19 @@
-{#- Special cards, on the rules page and the quick start.
-    Each card has a tag (play anytime / in order). -#}
-{%- from "card.njk" import card -%}
+{#- Special cards, on the rules page and the quick start (core block specials, figures.njk).
+    Each card has a tag (play anytime / in order) and its default rank. -#}
+{%- from "blocks.njk" import section -%}
+{%- from "figures.njk" import specials -%}
 {%- set t = lang.t -%}
-<section id="special-cards">
-  <h2>{{ t.rules.spH }}</h2>
-  <p class="lead">{{ t.rules.spLead | safe }}</p>
-  <div class="specials">
-    <div class="sp">{{ card("2", "♣", "sm") }}<div><h3>{{ t.rules.sp2h }} <span class="sp-tag any">{{ t.quick.tagAny }}</span></h3><p>{{ t.rules.sp2p | safe }}</p><p class="sp-default">{{ t.quick.default }}: 2</p></div></div>
-    <div class="sp">{{ card("3", "♥", "sm") }}<div><h3>{{ t.rules.sp3h }} <span class="sp-tag any">{{ t.quick.tagAny }}</span></h3><p>{{ t.rules.sp3p | safe }}</p><p class="sp-default">{{ t.quick.default }}: 3</p></div></div>
-    <div class="sp">{{ card("7", "♠", "sm") }}<div><h3>{{ t.rules.sp7h }} <span class="sp-tag order">{{ t.quick.tagOrder }}</span></h3><p>{{ t.rules.sp7p | safe }}</p><p class="sp-default">{{ t.quick.default }}: 7</p></div></div>
-    <div class="sp">{{ card("8", "♥", "sm") }}<div><h3>{{ t.rules.sp8h }} <span class="sp-tag order">{{ t.quick.tagOrder }}</span></h3><p>{{ t.rules.sp8p | safe }}</p><p class="sp-default">{{ t.quick.default }}: 8</p></div></div>
-    <div class="sp">{{ card("10", "♦", "sm") }}<div><h3>{{ t.rules.sp10h }} <span class="sp-tag any">{{ t.quick.tagAny }}</span></h3><p>{{ t.rules.sp10p | safe }}</p><p class="sp-default">{{ t.quick.default }}: 10</p></div></div>
-    <div class="sp">
-      <div class="four">
-        {%- for s in ["♠","♥","♣","♦"] %}
-        {{ card("9", s, "xs") }}
-        {%- endfor %}
-      </div>
-      <div><h3>{{ t.rules.sp4h }}</h3><p>{{ t.rules.sp4p | safe }}</p></div>
-    </div>
-    <p class="sp-extra">{{ t.quick.sp4extra | safe }}</p>
-  </div>
-</section>
+{%- set r = t.rules -%}
+{%- set k = t.quick -%}
+{%- set any = { text: k.tagAny, kind: "any" } -%}
+{%- set order = { text: k.tagOrder, kind: "order" } -%}
+{% call section("special-cards", r.spH, r.spLead) %}
+  {{ specials([
+    { cards: [["2", "♣"]], h: r.sp2h, p: r.sp2p, tag: any, note: k.default ~ ": 2" },
+    { cards: [["3", "♥"]], h: r.sp3h, p: r.sp3p, tag: any, note: k.default ~ ": 3" },
+    { cards: [["7", "♠"]], h: r.sp7h, p: r.sp7p, tag: order, note: k.default ~ ": 7" },
+    { cards: [["8", "♥"]], h: r.sp8h, p: r.sp8p, tag: order, note: k.default ~ ": 8" },
+    { cards: [["10", "♦"]], h: r.sp10h, p: r.sp10p, tag: any, note: k.default ~ ": 10" },
+    { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], h: r.sp4h, p: r.sp4p }
+  ], k.sp4extra) }}
+{% endcall %}

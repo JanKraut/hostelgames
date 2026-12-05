@@ -123,8 +123,10 @@ writeFileSync(join(dir, "game.json"), `${json}\n`);
 
 const njk = blocks.map((block) => SECTIONS[block].njk).join("\n\n");
 const uses = (macro) => new RegExp(`\\b${macro}\\(`).test(njk);
+const FIGURES = ["specials", "ruleCards", "cardPoints", "tariff", "trumpRows", "hands", "rolls", "odds"];
 const imports = [
-  `{%- from "blocks.njk" import ${["steps", "variants", "faq", "sheetCta"].filter((m) => ["variants", "faq"].includes(m) || uses(m)).join(", ")} -%}`,
+  `{%- from "blocks.njk" import ${["section", "steps", "decide", "variants", "faq", "sheetCta"].filter((m) => ["variants", "faq"].includes(m) || uses(m)).join(", ")} -%}`,
+  FIGURES.some(uses) ? `{%- from "figures.njk" import ${FIGURES.filter(uses).join(", ")} -%}` : "",
   ["card", "cardRow"].some(uses) ? `{%- from "card.njk" import ${["card", "cardRow"].filter(uses).join(", ")} -%}` : "",
   uses("die") ? `{%- from "dice.njk" import die -%}` : "",
 ].filter(Boolean);
@@ -133,7 +135,8 @@ writeFileSync(
   `${imports.join("\n")}
 {#- Regelseite, eine pro Sprache. Die Abschnitte (Anker-IDs) und ihre Reihenfolge stehen nur in
     "sections" der game.json – daraus entsteht die Abschnittsleiste (Beschriftung rules.nav.<id>).
-    Neuer Abschnitt: <section id="…"> hier, die ID in "sections", den Text in rules.nav.
+    Neuer Abschnitt: {% call section("…", r.…H, r.…Lead) %} … {% endcall %} hier, die ID in "sections", den Text in rules.nav.
+    Bausteine: docs/core-components.md (blocks.njk, figures.njk).
     Listen (Schritte, Varianten, FAQ) sind Listen in den Texten: rules.<abschnitt>S (playS …), rules.variants, rules.faq.
     Familie: ${opts.family}. Texte unter \`rules\`. -#}
 {%- set t = lang.t -%}

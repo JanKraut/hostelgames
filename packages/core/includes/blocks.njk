@@ -162,7 +162,7 @@
     id = anchor (on the rules page one of "sections" in game.json). -#}
 {% macro section(id, heading, lead="") -%}
 <section id="{{ id }}">
-    <h2>{{ heading | safe }}</h2>
+    <h2>{{ heading }}</h2>
     {%- if lead %}
     <p class="lead">{{ lead | safe }}</p>
     {%- endif %}
@@ -170,23 +170,27 @@
   </section>
 {%- endmacro %}
 
-{#- Decision on felt: a question and two (or more) branches (Cabo, Cambio: "draw or take?").
-    d: { q, sub?, branches: [{ h, p?, steps?: [HTML …] }, …], next? } -#}
+{#- Decision on felt: a question and two (or more) branches (Shithead "does a card fit?", Cabo, Cambio).
+    d: { q, sub?, branches: [{ h, kind?, p?, steps?: [HTML …], note? }, …], next? }
+      kind  "yes" (green heading) or "no" (red heading); note = dashed hint at the end of the branch -#}
 {% macro decide(d) -%}
 <div class="decide">
-  <p class="dq">{{ d.q | safe }}</p>
+  <p class="dq">{{ d.q }}</p>
   {%- if d.sub %}
   <p class="dqs">{{ d.sub | safe }}</p>
   {%- endif %}
   <div class="branches">
     {%- for b in d.branches %}
-    <div class="br">
-      <div class="bh">{{ b.h | safe }}</div>
+    <div class="br{% if b.kind %} {{ b.kind }}-br{% endif %}">
+      <div class="bh">{{ b.h }}</div>
       {%- if b.p %}
       <p class="bp">{{ b.p | safe }}</p>
       {%- endif %}
       {%- if b.steps %}
       <ol>{% for li in b.steps %}<li>{{ li | safe }}</li>{% endfor %}</ol>
+      {%- endif %}
+      {%- if b.note %}
+      <p class="bp bnote">{{ b.note | safe }}</p>
       {%- endif %}
     </div>
     {%- endfor %}
@@ -198,13 +202,25 @@
 {%- endmacro %}
 
 {#- A block of the cheat sheet (quick start) with heading and text; more content as call block:
-      {{ chBlock(k.dealH, k.deal) }}   or   {% call chBlock(k.valuesH) %}<ul class="ch-vals">…</ul>{% endcall %} -#}
-{% macro chBlock(heading, text="") -%}
-<div class="ch-block">
-        <h3>{{ heading | safe }}</h3>
+      {{ chBlock(k.dealH, k.deal) }}   or   {% call chBlock(k.valuesH) %}<ul class="ch-vals">…</ul>{% endcall %}
+    extra: more classes on the block. -#}
+{% macro chBlock(heading, text="", extra="") -%}
+<div class="ch-block{% if extra %} {{ extra }}{% endif %}">
+        <h3>{{ heading }}</h3>
         {%- if text %}
         <p>{{ text | safe }}</p>
         {%- endif %}
 {{ caller() if caller else "" }}
       </div>
+{%- endmacro %}
+
+{#- Rows of the cheat sheet with a badge in front (inside a chBlock):
+      {{ chRows([["1", k.mau1], ["0", k.mau2, "last"]], round=true) }}
+    items: [[badge (text or emoji), text (HTML), class of the row?], …]; round = round badges. -#}
+{% macro chRows(items, round=false) -%}
+<ul class="ch-rows" role="list">
+          {%- for item in items %}
+          <li{% if item[2] %} class="{{ item[2] }}"{% endif %}><span class="ch-badge{% if round %} round{% endif %}" aria-hidden="true">{{ item[0] | safe }}</span><span>{{ item[1] | safe }}</span></li>
+          {%- endfor %}
+        </ul>
 {%- endmacro %}
