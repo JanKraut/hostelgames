@@ -79,5 +79,7 @@
     }
   },
   "shH": "Share this page",
-  "shLead": "Let the others at the table scan the code. Everyone can then pick a game and their own language."
+  "shLead": "Let the others at the table scan the code. Everyone can then pick a game and their own language.",
+  "tableH": "At the table? Share this page.",
+  "tableLead": "Everyone scans the code, picks a game and reads the rules in their own language."
 }

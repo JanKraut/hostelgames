@@ -79,5 +79,7 @@
     }
   },
   "shH": "Seite teilen",
-  "shLead": "Lass die anderen am Tisch den Code scannen. Jeder kann sich dann ein Spiel und seine eigene Sprache aussuchen."
+  "shLead": "Lass die anderen am Tisch den Code scannen. Jeder kann sich dann ein Spiel und seine eigene Sprache aussuchen.",
+  "tableH": "Am Tisch? Teil diese Seite.",
+  "tableLead": "Alle scannen den Code, suchen sich ein Spiel aus und lesen die Regeln in ihrer eigenen Sprache."
 }

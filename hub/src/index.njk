@@ -5,6 +5,7 @@ pagination:
   alias: lang
 permalink: "{{ lang.path }}"
 layout: layouts/hub.njk
+share: true
 eleventyComputed:
   pageTitle: "{{ lang.t.seo.title }}"
   pageDescription: "{{ lang.t.seo.description }}"
@@ -80,6 +81,8 @@ eleventyComputed:
   <a class="cat-all" href="{{ hubpages.url(cat.key, lang) }}">{{ t.menu.all[cat.key] }} <span aria-hidden="true">→</span></a>
   </section>
   {%- endfor %}
+  {#- Last block: QR code for the table (hubshare.njk, qrcode.js through `share: true`) -#}
+  {% include "hubshare.njk" %}
 </main>
 
 {% include "hubfooter.njk" %}
