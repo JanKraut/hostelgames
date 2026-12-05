@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Garder",
+    "boxes": "Choisir",
+    "strike": "Barrer",
+    "endgame": "Fin de partie"
+  },
   "h1": "Stratégie Kniffel",
   "sub": "La chance décide de chaque lancer – mais pas de ce que tu en fais. Avec ces conseils, tu décrocheras le bonus plus souvent, choisiras de meilleures cases et gâcheras moins de points.",
-  "bonusNav": "Bonus",
-  "keepNav": "Garder",
-  "boxesNav": "Choisir",
-  "strikeNav": "Barrer",
-  "endNav": "Fin de partie",
   "principle": "Tu as 13 tours pour 13 cases. Chaque lancer pose une seule question : <strong>où ce lancer rapporte-t-il le plus – maintenant et pour le reste de la partie ?</strong>",
   "principleItems": [
     "<strong>Le bonus décide de la plupart des parties.</strong> Tu gagnes 35 points pour une partie supérieure tout à fait normale – plus que pour un Full.",

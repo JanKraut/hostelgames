@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "ring": "The ring",
+    "cards": "Tricky cards",
+    "kings": "The Kings",
+    "pace": "Pace"
+  },
   "h1": "King’s Cup strategy",
   "h1sub": "",
   "sub": "King’s Cup is mostly luck. But how you draw, how you handle the tricky cards and how you pace yourself decides whether you’re still having fun at the fourth King.",
-  "ringNav": "The ring",
-  "cardsNav": "Tricky cards",
-  "kingsNav": "The Kings",
-  "paceNav": "Pace",
   "principle": "You can’t choose which card you get – but you can choose <strong>how well you react</strong>. Quick reflexes, a good memory for the rules on the table and a sensible pace make the difference.",
   "principleItems": [
     "<strong>Agree on the rules before the first card.</strong> Go through all thirteen cards and any variants up front, so nobody argues mid-game.",

@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "ring": "L’anello",
+    "cards": "Carte difficili",
+    "kings": "I re",
+    "pace": "Ritmo"
+  },
   "h1": "Strategia King’s Cup",
   "h1sub": "",
   "sub": "King’s Cup è soprattutto fortuna. Ma come peschi, come gestisci le carte difficili e che ritmo tieni decide se al quarto re ti stai ancora divertendo.",
-  "ringNav": "L’anello",
-  "cardsNav": "Carte difficili",
-  "kingsNav": "I re",
-  "paceNav": "Ritmo",
   "principle": "Non puoi scegliere quale carta ti capita, ma puoi scegliere <strong>Come reagisci</strong>. Riflessi pronti, buona memoria per le regole in gioco e un ritmo sensato fanno la differenza.",
   "principleItems": [
     "<strong>Decidete le regole prima della prima carta.</strong> Ripassate tutte e tredici le carte e le vostre varianti, così nessuno discute a metà partita.",

@@ -38,8 +38,6 @@ for (const lang of languages) {
     }
     await expect(page.locator("#key-cards .sp")).toHaveCount(s.cards.length);
 
-    const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(nav).toEqual(["#principle", "#swap", ...s.phases.map((p) => `#${p.id}`), "#key-cards", "#mistakes"]);
   });
 
   test(`${lang.code}: quick start page with cheat sheet, card order and swap`, async ({ page }) => {

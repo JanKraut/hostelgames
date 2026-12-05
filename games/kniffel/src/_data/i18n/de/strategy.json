@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Liegen lassen",
+    "boxes": "Felder wählen",
+    "strike": "Streichen",
+    "endgame": "Endspiel"
+  },
   "h1": "Kniffel-Strategie",
   "sub": "Glück entscheidet jeden Wurf – aber nicht, was du daraus machst. Mit diesen Tipps holst du öfter den Bonus, triffst die besseren Felder und verschenkst weniger Punkte.",
-  "bonusNav": "Bonus",
-  "keepNav": "Liegen lassen",
-  "boxesNav": "Felder wählen",
-  "strikeNav": "Streichen",
-  "endNav": "Endspiel",
   "principle": "Du hast 13 Züge für 13 Felder. Jeder Wurf ist eine Frage: <strong>Wofür ist dieser Wurf am meisten wert – jetzt und für den Rest der Partie?</strong>",
   "principleItems": [
     "<strong>Der Bonus entscheidet die meisten Partien.</strong> 35 Punkte gibt es für einen ganz normalen oberen Block – mehr als für ein Full House.",

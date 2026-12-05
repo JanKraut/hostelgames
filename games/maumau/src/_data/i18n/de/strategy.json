@@ -1,10 +1,12 @@
 {
+  "nav": {
+    "hand": "Reihenfolge",
+    "specials": "Sonderkarten",
+    "wishing": "Wünschen",
+    "endgame": "Endspiel"
+  },
   "h1": "Mau-Mau-Strategie",
   "sub": "Die erste passende Karte legen kann jeder. Wer seine Farben offen hält, 7 und Bube für den richtigen Moment aufhebt und beobachtet, was die anderen ziehen, gewinnt deutlich öfter.",
-  "handNav": "Reihenfolge",
-  "spNav": "Sonderkarten",
-  "wishNav": "Wünschen",
-  "endNav": "Endspiel",
   "principle": "Gutes Mau-Mau lebt von <strong>Flexibilität und Timing</strong>. Jede normale Karte, die du spielst, sollte entweder hohe Minuspunkte abbauen, deine Farben ausgewogen halten oder den Tisch weg von der Stärke deines Nachbarn lenken.",
   "principleItems": [
     "<strong>Früh viele Farben behalten.</strong> Wer drei oder vier Farben auf der Hand hat, muss nur selten ziehen.",

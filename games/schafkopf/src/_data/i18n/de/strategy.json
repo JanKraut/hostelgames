@@ -1,13 +1,15 @@
 {
+  "nav": {
+    "hand": "Hand bewerten",
+    "calling": "Sau rufen",
+    "player": "Als Spieler",
+    "defending": "Als Gegenspieler",
+    "points": "Schmieren & Zählen",
+    "wenz-solo": "Wenz & Solo"
+  },
   "h1": "Schafkopf-Strategie",
   "h1sub": "",
   "sub": "Gute Karten allein gewinnen kein Spiel. Wer seine Hand richtig einschätzt, die passende Sau ruft, mit dem Partner zusammenspielt und die Augen mitzählt, gewinnt am Schafkopftisch deutlich öfter.",
-  "handNav": "Hand bewerten",
-  "callNav": "Sau rufen",
-  "playerNav": "Als Spieler",
-  "defNav": "Als Gegenspieler",
-  "ptsNav": "Schmieren & Zählen",
-  "soloNav": "Wenz & Solo",
   "principle": "Schafkopf gewinnt, wer die <strong>Augen</strong> holt – nicht die meisten Stiche. Die Ober und Unter bringen kaum Augen, aber sie entscheiden, wer die Säue und Zehner bekommt.",
   "principleItems": [
     "<strong>Trümpfe sind Kontrolle.</strong> Wer die meisten hohen Trümpfe hat, bestimmt, wer am Ende die Stiche mit den Säuen und Zehnern macht.",

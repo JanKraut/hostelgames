@@ -1,10 +1,12 @@
 {
+  "nav": {
+    "memory": "Merken",
+    "powers": "Fähigkeiten",
+    "stacking": "Abwerfen",
+    "calling": "Cambio!"
+  },
   "h1": "Cambio-Strategie",
   "sub": "Schnelle Augen, gutes Gedächtnis und gnadenloses Abwerfen. Cambio belohnt alle, die ihre Auslage früh verkleinern, 10er an andere abschieben und ihren Stand mit „Cambio!“ rechtzeitig sperren.",
-  "memNav": "Merken",
-  "powNav": "Fähigkeiten",
-  "stackNav": "Abwerfen",
-  "callNav": "Cambio!",
   "principle": "Cambio gewinnst du über <strong>Kartenanzahl und Tempo</strong>. Tauschen spart ein paar Punkte pro Zug – Abwerfen streicht ganze Karten aus deinem Quadrat und drückt deine schlechtesten Karten den anderen auf.",
   "principleItems": [
     "<strong>Jede abgeworfene Karte bleibt weg.</strong> Von vier auf zwei oder eine Karte zu schrumpfen schlägt fast jede Vier-Karten-Hand.",

@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, strats, mistakes -%}
 {#- Strategieseite für Cabo (52er-Blatt, rote Könige 0, schwarze 13, Multi-Tausch,
     Ansager darf im letzten Zug noch getauscht werden). Kein Spiel gegen Bots. -#}
 {%- from "card.njk" import card, back -%}
@@ -6,15 +6,6 @@
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
-{{ secnav(t.navLabel, [
-  ["principle", s.principleNav],
-  ["memory", s.memNav],
-  ["drawing", s.drawNav],
-  ["powers", s.powNav],
-  ["multiswap", s.multiNav],
-  ["calling", s.callNav],
-  ["mistakes", s.mistakesNav]
-]) }}
 
 <main class="wrap">
   {% call section("principle", s.principleH, s.principle) %}

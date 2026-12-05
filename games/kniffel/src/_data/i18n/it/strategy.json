@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Tenere i dadi",
+    "boxes": "Caselle",
+    "strike": "Barrare",
+    "endgame": "Finale"
+  },
   "h1": "Strategia Kniffel",
   "sub": "La fortuna decide ogni lancio – ma non cosa ne fai. Con questi consigli prenderai il bonus più spesso, sceglierai caselle migliori e sprecherai meno punti.",
-  "bonusNav": "Bonus",
-  "keepNav": "Tenere i dadi",
-  "boxesNav": "Caselle",
-  "strikeNav": "Barrare",
-  "endNav": "Finale",
   "principle": "Hai 13 turni per 13 caselle. Ogni lancio pone una sola domanda: <strong>dove vale di più questo lancio – adesso e per il resto della partita?</strong>",
   "principleItems": [
     "<strong>Il bonus decide la maggior parte delle partite.</strong> Ottieni 35 punti per una parte superiore normalissima – più che per un Full.",

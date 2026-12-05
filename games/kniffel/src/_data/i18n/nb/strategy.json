@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Beholde",
+    "boxes": "Velg felt",
+    "strike": "Stryke",
+    "endgame": "Sluttspill"
+  },
   "h1": "Kniffel strategi",
   "sub": "Flaks avgjør hvert kast – men ikke hva du gjør ut av det. Med disse tipsene sikrer du bonusen oftere, velger bedre felt og kaster bort færre poeng.",
-  "bonusNav": "Bonus",
-  "keepNav": "Beholde",
-  "boxesNav": "Velg felt",
-  "strikeNav": "Stryke",
-  "endNav": "Sluttspill",
   "principle": "Du har 13 turer til 13 felt. Hvert kast stiller ett spørsmål: <strong>Hvor er dette kastet verdt mest – nå og for resten av spillet?</strong>",
   "principleItems": [
     "<strong>Bonusen avgjør de fleste partier.</strong> Du får 35 poeng for en helt vanlig øvre del – mer enn for et Hus.",

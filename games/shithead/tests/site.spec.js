@@ -111,13 +111,11 @@ test("strategy page: big header, swap example and sections", async ({ page }) =>
   }
   await expect(page.locator("#using-special-cards .sp")).toHaveCount(s.sp.length);
   await expect(page.locator("#mistakes li")).toHaveCount(s.mistakes.length);
-  await expect(page.locator(".secnav a")).toHaveCount(s.phases.length + 5);
 
   const fr = byCode.fr.t.strategy;
   await open(page, byCode.fr, "strategy/");
   await expect(page.locator("#principle h2")).toHaveText(fr.principleH);
   await expect(page.locator(".swapex .sx-panel")).toHaveCount(2);
-  await expect(page.locator(".secnav a")).toHaveCount(fr.phases.length + 5);
 });
 
 test("404 page: Shithead punch line and three cards side by side", async ({ page }) => {

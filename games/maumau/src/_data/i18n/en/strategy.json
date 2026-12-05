@@ -1,10 +1,12 @@
 {
+  "nav": {
+    "hand": "Hand order",
+    "specials": "Special cards",
+    "wishing": "Wishing",
+    "endgame": "Endgame"
+  },
   "h1": "Mau-Mau strategy",
   "sub": "Anyone can drop the first card that fits. Keeping suit options open, holding your 7 and jack for the right moment and reading what the others draw wins far more rounds.",
-  "handNav": "Hand order",
-  "spNav": "Special cards",
-  "wishNav": "Wishing",
-  "endNav": "Endgame",
   "principle": "Good Mau-Mau is about <strong>flexibility and timing</strong>. Every ordinary card you play should either shed high penalty points, keep your suits balanced or steer the table away from the next player’s strength.",
   "principleItems": [
     "<strong>Keep suit variety early.</strong> Holding three or four different suits means you rarely have to draw.",

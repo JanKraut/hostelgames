@@ -6,8 +6,6 @@ import { languages, site } from "@hostelgames/core/game";
 
 siteTests({ languages, site });
 
-const STRATEGY_SECTIONS = ["principle", "odds", "silent-tactics", "variants-guide", "mistakes"];
-
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header and all sections`, async ({ page }) => {
     await open(page, lang);
@@ -30,9 +28,6 @@ for (const lang of languages) {
   test(`${lang.code}: strategy page with odds, dice and Silent Jule tactics`, async ({ page }) => {
     const s = lang.t.strategy;
     await open(page, lang, "strategy/");
-    const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(nav).toEqual(STRATEGY_SECTIONS.map((id) => `#${id}`));
-    for (const id of STRATEGY_SECTIONS) await expect(page.locator(`main section#${id} h2`)).toBeVisible();
     await expect(page.locator(".odds li")).toHaveCount(s.odds.length);
     await expect(page.locator(".odds .die.open").first()).toBeVisible();
     // Every die shows as many pips as its number (open dice: none).

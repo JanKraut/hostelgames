@@ -43,7 +43,9 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
   Abschnitte (eigene IDs), `scoring` (falls es eine Wertung/ein Spielende gibt), `variants`, `faq`,
   danach das Quiz. **Die Abschnitte stehen nur in `sections` der `game.json`** – daraus entsteht die
   Abschnittsleiste (Beschriftung `rules.nav.<anker-id>`); `npm run check` und die Tests prüfen die Seite dagegen.
-  Neuer Abschnitt: `<section id="…">` in `src/index.njk`, ID in `sections`, Text in `rules.nav`.
+  Neuer Abschnitt: `{% call section("…", r.…H, r.…Lead) %}` in `src/index.njk`, ID in `sections`, Text in `rules.nav`.
+- **Strategieseite** genauso: Abschnitte nur in `strategySections` der `game.json` (Beschriftung
+  `strategy.nav.<anker-id>`, Standard für `principle` und `mistakes`), keine Mindestanzahl.
 - **Kopfbild:** jedes Spiel hat ein eigenes (`src/_includes/hero-art.njk`).
 - **Quiz:** Block am Ende der Regelseite, kein eigener Reiter. Feste Fragen nur in `quiz.json`
   (`questions`: `q`, `a` true/false, `why`, Bild `cards`/`dice`/`claim`), ohne JavaScript; nur für

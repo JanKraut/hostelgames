@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Ouvrir la feuille de score"
   },
   "strategy": {
-    "principleNav": "Principe",
+    "nav": {
+      "principle": "Principe",
+      "mistakes": "Erreurs"
+    },
     "principleH": "Le principe de base",
-    "mistakesNav": "Erreurs",
     "mistakesH": "Erreurs fréquentes",
     "ctaRulesH": "Nouveau dans le jeu ?",
     "ctaRulesBtn": "Vers les règles",

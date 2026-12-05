@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Scoreblok openen"
   },
   "strategy": {
-    "principleNav": "Principe",
+    "nav": {
+      "principle": "Principe",
+      "mistakes": "Fouten"
+    },
     "principleH": "Het basisprincipe",
-    "mistakesNav": "Fouten",
     "mistakesH": "Veelgemaakte fouten",
     "ctaRulesH": "Nieuw in het spel?",
     "ctaRulesBtn": "Naar de regels",

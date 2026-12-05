@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bônus",
+    "keep": "Separar dados",
+    "boxes": "Escolher casas",
+    "strike": "Riscar",
+    "endgame": "Fim de jogo"
+  },
   "h1": "Estratégia de Kniffel",
   "sub": "A sorte decide cada jogada – mas não o que você faz com ela. Com essas dicas você consegue o bônus com mais frequência, escolhe casas melhores e desperdiça menos pontos.",
-  "bonusNav": "Bônus",
-  "keepNav": "Separar dados",
-  "boxesNav": "Escolher casas",
-  "strikeNav": "Riscar",
-  "endNav": "Fim de jogo",
   "principle": "Você tem 13 turnos para 13 casas. Cada jogada faz uma pergunta: <strong>Onde essa jogada vale mais – agora e para o resto da partida?</strong>",
   "principleItems": [
     "<strong>O bônus decide a maioria das partidas.</strong> Você ganha 35 pontos por uma parte superior perfeitamente normal – mais do que por um Full house.",

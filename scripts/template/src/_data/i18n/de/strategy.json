@@ -1,8 +1,10 @@
 {
+  "nav": {
+    "tips": "Tipps"
+  },
   "h1": "__NAME__ Strategie",
   "h1sub": "",
   "sub": "TODO",
-  "tipsNav": "Tipps",
   "principle": "TODO",
   "principleItems": [
     "TODO"

@@ -1,10 +1,12 @@
 {
+  "nav": {
+    "memory": "Memory",
+    "powers": "Powers",
+    "stacking": "Stacking",
+    "calling": "Cambio!"
+  },
   "h1": "Cambio strategy",
   "sub": "Fast eyes, sharp memory and ruthless stacking. Cambio rewards players who shrink their hand early, dump 10s onto opponents and lock in their score with “Cambio!” before anyone can touch it.",
-  "memNav": "Memory",
-  "powNav": "Powers",
-  "stackNav": "Stacking",
-  "callNav": "Cambio!",
   "principle": "Cambio is won by <strong>card count and speed</strong>. Swapping cuts a few points at a time – stacking removes entire cards from your square and hands your worst cards to the other players.",
   "principleItems": [
     "<strong>Every card you shed is permanent.</strong> Dropping from four cards to two or one beats almost any four-card hand.",

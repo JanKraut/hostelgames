@@ -1,13 +1,8 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
-{#- Strategieseite: Grundprinzip, Tipps, typische Fehler. Texte unter `strategy`. -#}
+{%- from "blocks.njk" import section, strats, mistakes -%}
+{#- Strategieseite: Grundprinzip, Tipps, typische Fehler. Texte unter `strategy`.
+    Abschnittsleiste: "strategySections" in game.json (Beschriftung strategy.nav.<id>). -#}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
-
-{{ secnav(t.navLabel, [
-  ["principle", s.principleNav],
-  ["tips", s.tipsNav],
-  ["mistakes", s.mistakesNav]
-]) }}
 
 <main class="wrap">
   {% call section("principle", s.principleH, s.principle) %}

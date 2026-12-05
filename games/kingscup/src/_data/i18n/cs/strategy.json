@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "ring": "Kruh",
+    "cards": "Záludné karty",
+    "kings": "Králové",
+    "pace": "Tempo"
+  },
   "h1": "Strategie King’s Cup",
   "h1sub": "",
   "sub": "King’s Cup je hlavně o štěstí. Ale jak taháš, jak zvládáš záludné karty a jaké tempo držíš, rozhoduje, jestli se u čtvrtého krále pořád bavíš.",
-  "ringNav": "Kruh",
-  "cardsNav": "Záludné karty",
-  "kingsNav": "Králové",
-  "paceNav": "Tempo",
   "principle": "Jakou kartu dostaneš, neovlivníš – ale můžeš ovlivnit, <strong>jak dobře zareaguješ</strong>. Rychlé reflexy, dobrá paměť na pravidla ve hře a rozumné tempo dělají rozdíl.",
   "principleItems": [
     "<strong>Domluvte si pravidla před první kartou.</strong> Projděte všech třináct karet a vaše varianty, ať se nikdo nehádá uprostřed hry.",

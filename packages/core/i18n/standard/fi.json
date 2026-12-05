@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Avaa pistelappu"
   },
   "strategy": {
-    "principleNav": "Perusperiaate",
+    "nav": {
+      "principle": "Perusperiaate",
+      "mistakes": "Virheet"
+    },
     "principleH": "Perusperiaate",
-    "mistakesNav": "Virheet",
     "mistakesH": "Yleiset virheet",
     "ctaRulesH": "Uusi pelissä?",
     "ctaRulesBtn": "Siirry sääntöihin",

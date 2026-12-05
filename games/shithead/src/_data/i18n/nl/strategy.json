@@ -1,11 +1,17 @@
 {
+  "nav": {
+    "principle": "Basisprincipe",
+    "swap": "Ruilen",
+    "fruehes-spiel": "Begin van het spel",
+    "mittleres-spiel": "Middenspel",
+    "endspiel": "Eindspel",
+    "using-special-cards": "Speciale kaarten"
+  },
   "h1": "Don’t be the Shithead",
   "sub": "De ultieme Shithead-strategiegids. Het spel is makkelijk te leren, maar door de mix van geluk en strategie heeft het verrassend veel diepgang.",
   "principle": "Bij Shithead gaat het niet om winnen. Het gaat erom <strong>niet te verliezen</strong>. Speel tactisch voor jezelf, want uiteindelijk wil je maar één ding: niet de Shithead zijn.",
-  "principleNav": "Basisprincipe",
   "swapH": "Voor het spel: het ruilen",
   "swapLead": "Het ruilen van kaarten aan het begin is een van de belangrijkste strategische beslissingen. Alle andere spelers zien je open kaarten, en die liggen vast. Kies dus goed.",
-  "swapNav": "Ruilen",
   "upH": "Dit hoort bovenop (open):",
   "up": [
     "<strong>De 10 – altijd.</strong> Heb je voor de start een 10, leg hem dan als open kaart neer. Speel hem als laatste van je open kaarten. Door de burn ben je meteen nog een keer aan de beurt en kun je direct een dichte kaart spelen.",
@@ -61,7 +67,6 @@
   ],
   "spH": "Speciale kaarten goed inzetten",
   "spLead": "Elke eigenschap verandert het spel op haar eigen manier. Wie de timing beheerst, onderscheidt zich van de anderen en wordt niet de Shithead.",
-  "spNav": "Speciale kaarten",
   "sp": [
     {
       "rank": "2",

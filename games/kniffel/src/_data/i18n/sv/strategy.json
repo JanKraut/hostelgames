@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Behålla",
+    "boxes": "Välj ruta",
+    "strike": "Stryka",
+    "endgame": "Slutspel"
+  },
   "h1": "Kniffel strategi",
   "sub": "Turen avgör varje kast – men inte vad du gör av det. Med de här tipsen tar du bonusen oftare, väljer bättre rutor och tappar färre poäng.",
-  "bonusNav": "Bonus",
-  "keepNav": "Behålla",
-  "boxesNav": "Välj ruta",
-  "strikeNav": "Stryka",
-  "endNav": "Slutspel",
   "principle": "Du har 13 turer för 13 rutor. Varje kast ställer en fråga: <strong>Var är det här kastet värt mest – nu och för resten av spelet?</strong>",
   "principleItems": [
     "<strong>Bonusen avgör de flesta partier.</strong> Du får 35 poäng för en helt vanlig övre del – mer än för en Kåk.",

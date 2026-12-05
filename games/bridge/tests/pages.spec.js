@@ -5,17 +5,11 @@ import { languages, site } from "@hostelgames/core/game";
 
 const hrefOf = (lang, sub = "") => site.pathPrefix + (lang.path === "/" ? "" : lang.path.slice(1)) + sub;
 
-// Sections of the strategy page, in the order of the section bar.
-const STRATEGY = ["principle", "hand-eval", "bidding-basics", "declarer-play", "defense", "mistakes"];
-
 for (const lang of languages) {
   test(`${lang.code}: strategy page`, async ({ page }) => {
     await open(page, lang, "strategy/");
     const s = lang.t.strategy;
     await expect(page.locator(".hero h1")).toHaveText(s.h1);
-    const targets = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(targets).toEqual(STRATEGY.map((id) => `#${id}`));
-    for (const id of STRATEGY) await expect(page.locator(`section#${id}`)).toHaveCount(1);
     // High Card Points: 4 + 3 + 2 + 1 = 10 per suit = 40 total.
     const hcp = await page.locator(".points b").allTextContents();
     expect(hcp.map(Number).reduce((a, b) => a + b, 0) * 4).toBe(40);

@@ -1,11 +1,17 @@
 {
+  "nav": {
+    "principle": "Základní princip",
+    "swap": "Výměna",
+    "fruehes-spiel": "Začátek hry",
+    "mittleres-spiel": "Střed hry",
+    "endspiel": "Konec hry",
+    "using-special-cards": "Speciální karty"
+  },
   "h1": "Don’t be the Shithead",
   "sub": "Nejlepší strategický průvodce Shitheadem. Hru se sice snadno naučíš, ale kombinace štěstí a strategie jí dává překvapivou hloubku.",
   "principle": "V Shitheadu nejde o vítězství. Jde o to <strong>neprohrát</strong>. Hraj takticky sám za sebe, protože nakonec chceš jen jedno: nebýt Shithead.",
-  "principleNav": "Základní princip",
   "swapH": "Před hrou: výměna",
   "swapLead": "Výměna karet na začátku je jedno z nejdůležitějších strategických rozhodnutí. Tvoje karty lícem nahoru vidí všichni ostatní hráči a už se nemění. Vybírej tedy dobře.",
-  "swapNav": "Výměna",
   "upH": "Co patří nahoru (lícem nahoru):",
   "up": [
     "<strong>Desítka – vždycky.</strong> Máš-li před začátkem desítku, polož ji jako kartu lícem nahoru. Zahraj ji jako poslední ze svých karet lícem nahoru. Díky burnu hned hraješ znovu a můžeš rovnou zahrát kartu lícem dolů.",
@@ -61,7 +67,6 @@
   ],
   "spH": "Jak dobře využít speciální karty",
   "spLead": "Každá schopnost mění hru po svém. Kdo zvládne správné načasování, odliší se od ostatních a nebude Shithead.",
-  "spNav": "Speciální karty",
   "sp": [
     {
       "rank": "2",

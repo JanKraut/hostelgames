@@ -7,6 +7,7 @@
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart", "scoresheet"],
   "sections": ["setup", "trumps", "points", "games", "how-to-play", "scoring", "variants", "faq"],
+  "strategySections": ["principle", "hand", "calling", "player", "defending", "points", "wenz-solo", "mistakes"],
   "related": ["doppelkopf"],
   "players": { "min": 4, "max": 4 },
   "duration": "60–120 min",
