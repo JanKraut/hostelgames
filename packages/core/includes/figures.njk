@@ -1,0 +1,130 @@
+{#- Picture blocks of the game pages: cards and dice with text (styles in assets/css/09-blocks.css).
+    Import what a page needs:
+      {%- from "figures.njk" import specials, ruleCards, cardPoints, tariff, trumpRows, hands, rolls, odds -%}
+    Cards are written as [rank, suit, extra?] like cardRow (card.njk), dice like dice (dice.njk):
+    1–6, [n, "held"], 0 = open die. Texts come from the game's i18n; the page passes them in. -#}
+{%- from "card.njk" import card, cardRow -%}
+{%- from "dice.njk" import dice -%}
+
+{#- Special cards / powers (Shithead, Mau-Mau, Cabo, Cambio …): one box per card or group of cards.
+    items: [{ cards: [["2", "♣"]], h, p, tag?: { text, kind }, note?, list?: [HTML …] }, …]
+      cards  1 card = normal size, 2–3 overlap (.sp-cards), 4 = fan of four (.four)
+      tag    small label after the heading, kind "any" (green) or "order" (gold)
+      note   small line under the text (e.g. "Default: 2"), list = bullet points under the text
+    extra: a line under all boxes (HTML, optional). -#}
+{% macro specials(items, extra="") -%}
+<div class="specials">
+  {%- for item in items %}
+  {%- set n = item.cards.length %}
+  <div class="sp">
+    {%- if n == 1 %}{{ card(item.cards[0][0], item.cards[0][1], "sm", item.cards[0][2]) }}
+    {%- else %}<div class="{{ 'four' if n == 4 else 'sp-cards' }}">{{ cardRow(item.cards, "xs") }}</div>{% endif %}
+    <div>
+      <h3>{{ item.h | safe }}{% if item.tag %} <span class="sp-tag {{ item.tag.kind }}">{{ item.tag.text }}</span>{% endif %}</h3>
+      {%- if item.p %}<p>{{ item.p | safe }}</p>{% endif %}
+      {%- if item.list %}
+      <ul class="sp-list">{% for li in item.list %}<li>{{ li | safe }}</li>{% endfor %}</ul>
+      {%- endif %}
+      {%- if item.note %}<p class="sp-default">{{ item.note | safe }}</p>{% endif %}
+    </div>
+  </div>
+  {%- endfor %}
+  {%- if extra %}
+  <p class="sp-extra">{{ extra | safe }}</p>
+  {%- endif %}
+</div>
+{%- endmacro %}
+
+{#- Rule cards: one box per card with heading and text, two columns on wider screens (Mau-Mau,
+    King's Cup). items: [{ card: ["7", "♥"], id?, h, p }, …]; id → id="card-<id>" (link target). -#}
+{% macro ruleCards(items, two=true) -%}
+<div class="rulecards{% if two %} two{% endif %}">
+  {%- for item in items %}
+  <div class="rulecard"{% if item.id %} id="card-{{ item.id }}"{% endif %}>
+    {{ card(item.card[0], item.card[1], "sm", item.card[2]) }}
+    <div>
+      <h3>{{ item.h | safe }}</h3>
+      <p>{{ item.p | safe }}</p>
+    </div>
+  </div>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- Card values (Cabo, Cambio …): a grid of cards with their points.
+    items: [{ cards: [["K", "♥"]], value: "0", label?, best? }, …]; best = highlighted (best card). -#}
+{% macro cardPoints(items) -%}
+<ul class="points" role="list">
+  {%- for item in items %}
+  <li{% if item.best %} class="best"{% endif %}>
+    {%- if item.cards.length == 1 %}{{ card(item.cards[0][0], item.cards[0][1], "xs", item.cards[0][2]) }}
+    {%- else %}<span class="pt-cards">{{ cardRow(item.cards, "xs") }}</span>{% endif %}
+    <b>{{ item.value }}</b>
+    {%- if item.label %}<span class="pt-label">{{ item.label | safe }}</span>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
+
+{#- Table for scores, tariffs, announcements (Schafkopf, Doppelkopf, Bridge …).
+    head: ["What", "Points"]; rows: [["Sauspiel", "20"], …] – the first cell of a row is its heading. -#}
+{% macro tariff(head, rows) -%}
+<table class="tariff">
+  <thead>
+    <tr>{% for h in head %}<th scope="col">{{ h | safe }}</th>{% endfor %}</tr>
+  </thead>
+  <tbody>
+    {%- for row in rows %}
+    <tr>{% for cell in row %}{% if loop.first %}<th scope="row">{{ cell | safe }}</th>{% else %}<td>{{ cell | safe }}</td>{% endif %}{% endfor %}</tr>
+    {%- endfor %}
+  </tbody>
+</table>
+{%- endmacro %}
+
+{#- Trump order on felt, one row per group (Doppelkopf, Schafkopf …).
+    rows: [{ label, cards: [["Q", "♣"], …] }, …]; label: text for screen readers (whole picture). -#}
+{% macro trumpRows(rows, label, size="sm") -%}
+<div class="trumps" role="img" aria-label="{{ label }}">
+  {%- for row in rows %}
+  <div class="tp-row">
+    <p class="tp-label">{{ row.label | safe }}</p>
+    <div class="tp-cards">{{ cardRow(row.cards, size) }}</div>
+  </div>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- Example hands (strategy pages): items: [{ h, cards: [[…], …], p }, …]; label for the group. -#}
+{% macro hands(items, label) -%}
+<div class="hands" role="group" aria-label="{{ label }}">
+  {%- for item in items %}
+  <div class="hand">
+    <h3>{{ item.h | safe }}</h3>
+    <div class="hand-cards" aria-hidden="true">{{ cardRow(item.cards, "xs") }}</div>
+    <p>{{ item.p | safe }}</p>
+  </div>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- Example rolls on felt (dice games): items: [{ n: "1st roll", dice: [2, [5, "held"], …] }, …]. -#}
+{% macro rolls(items, label) -%}
+<div class="rolls" role="img" aria-label="{{ label }}">
+  {%- for item in items %}
+  <div class="roll"><p class="roll-n">{{ item.n }}</p>{{ dice(item.dice, "sm") }}</div>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- Chances (dice games): items: [{ dice: [[6, "held"], 0], goal: "a 6 with one die", pct: "17 %" }, …]. -#}
+{% macro odds(items) -%}
+<ul class="odds" role="list">
+  {%- for item in items %}
+  <li>
+    {{ dice(item.dice, "xs") }}
+    <span class="odds-goal">{{ item.goal | safe }}</span>
+    <b class="odds-pct">{{ item.pct }}</b>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}

@@ -117,5 +117,29 @@
     "ctaStratBtn": "Til strategien",
     "ctaRulesH": "Alle regler",
     "ctaRulesBtn": "Til reglene"
+  },
+  "game": {
+    "h1": "Spill mot boter",
+    "back": "Regler",
+    "setupH": "Nytt spill",
+    "yourName": "Navnet ditt",
+    "you": "Du",
+    "bots": "Boter",
+    "level": "Vanskelighetsgrad",
+    "easy": "Lett",
+    "normal": "Normal",
+    "start": "Start spillet",
+    "overH": "Spillet er over",
+    "again": "Spill igjen",
+    "settings": "Endre innstillinger",
+    "ctaBtn": "Spill mot boter",
+    "botNames": "Ola/Henrik, Kari/Nora, Jonas/Magnus, Ingrid/Sofie",
+    "statsH": "Statistikken din",
+    "statsGames": "Spill",
+    "statsWins": "Vunnet",
+    "statsTotal": "Totalt",
+    "statsReset": "Nullstill statistikk",
+    "statsConfirm": "Vil du virkelig slette statistikken?",
+    "statsNote": "Lagres bare på denne enheten."
   }
 }

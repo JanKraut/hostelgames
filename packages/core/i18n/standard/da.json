@@ -117,5 +117,29 @@
     "ctaStratBtn": "Til strategien",
     "ctaRulesH": "Alle regler",
     "ctaRulesBtn": "Til reglerne"
+  },
+  "game": {
+    "h1": "Spil mod bots",
+    "back": "Regler",
+    "setupH": "Nyt spil",
+    "yourName": "Dit navn",
+    "you": "Dig",
+    "bots": "Bots",
+    "level": "Sværhedsgrad",
+    "easy": "Let",
+    "normal": "Normal",
+    "start": "Start spil",
+    "overH": "Spillet er slut",
+    "again": "Spil igen",
+    "settings": "Skift indstillinger",
+    "ctaBtn": "Spil mod bots",
+    "botNames": "Mads/Oscar, Freja/Emma, Emil/William, Ida/Sofie",
+    "statsH": "Din statistik",
+    "statsGames": "Spil",
+    "statsWins": "Vundet",
+    "statsTotal": "I alt",
+    "statsReset": "Nulstil statistik",
+    "statsConfirm": "Vil du virkelig slette din statistik?",
+    "statsNote": "Gemmes kun på denne enhed."
   }
 }

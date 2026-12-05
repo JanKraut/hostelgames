@@ -117,5 +117,29 @@
     "ctaStratBtn": "Do strategii",
     "ctaRulesH": "Wszystkie zasady",
     "ctaRulesBtn": "Do zasad"
+  },
+  "game": {
+    "h1": "Zagraj z botami",
+    "back": "Zasady",
+    "setupH": "Nowa gra",
+    "yourName": "Twoje imię",
+    "you": "Ty",
+    "bots": "Boty",
+    "level": "Poziom",
+    "easy": "Łatwy",
+    "normal": "Normalny",
+    "start": "Rozpocznij grę",
+    "overH": "Koniec gry",
+    "again": "Zagraj jeszcze raz",
+    "settings": "Zmień ustawienia",
+    "ctaBtn": "Zagraj z botami",
+    "botNames": "Jakub/Antoni, Zuzanna/Julia, Kacper/Szymon, Maja/Hanna",
+    "statsH": "Twoje statystyki",
+    "statsGames": "Gry",
+    "statsWins": "Wygrane",
+    "statsTotal": "Razem",
+    "statsReset": "Wyzeruj statystyki",
+    "statsConfirm": "Na pewno usunąć statystyki?",
+    "statsNote": "Zapisane tylko na tym urządzeniu."
   }
 }

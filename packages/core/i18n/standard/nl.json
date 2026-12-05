@@ -117,5 +117,29 @@
     "ctaStratBtn": "Naar de strategie",
     "ctaRulesH": "Alle regels",
     "ctaRulesBtn": "Naar de regels"
+  },
+  "game": {
+    "h1": "Speel tegen bots",
+    "back": "Regels",
+    "setupH": "Nieuw spel",
+    "yourName": "Jouw naam",
+    "you": "Jij",
+    "bots": "Bots",
+    "level": "Moeilijkheid",
+    "easy": "Makkelijk",
+    "normal": "Normaal",
+    "start": "Spel starten",
+    "overH": "Spel voorbij",
+    "again": "Nog een keer",
+    "settings": "Instellingen wijzigen",
+    "ctaBtn": "Speel tegen bots",
+    "botNames": "Daan/Thijs, Sanne/Anouk, Bram/Lars, Lotte/Fleur",
+    "statsH": "Jouw statistieken",
+    "statsGames": "Potjes",
+    "statsWins": "Gewonnen",
+    "statsTotal": "Totaal",
+    "statsReset": "Statistieken wissen",
+    "statsConfirm": "Statistieken echt wissen?",
+    "statsNote": "Alleen op dit apparaat opgeslagen."
   }
 }

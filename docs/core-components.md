@@ -5,13 +5,16 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 ## Nunjucks-Makros
 
 ```njk
-{%- from "blocks.njk" import secnav, steps, variants, faq, strats, mistakes, nextSteps, sheetCta, cheatSheet, chRule -%}
+{%- from "blocks.njk" import secnav, section, steps, decide, variants, faq, strats, mistakes, nextSteps, sheetCta, cheatSheet, chRule, chBlock -%}
+{%- from "figures.njk" import specials, ruleCards, cardPoints, tariff, trumpRows, hands, rolls, odds -%}
 {%- from "card.njk" import card, back, stack, cardRow, chCard -%}
 {%- from "dice.njk" import die, dice, sheetIcon -%}
 ```
 
 - Abschnittsleiste der **Regelseite**: kommt vom Layout (`sectionNav`) aus `sections` der `game.json`, Beschriftung `rules.nav.<anker-id>` – nicht selbst einbauen.
 - `secnav(t.navLabel, [["principle", s.principleNav], …])` – Abschnittsleiste anderer Seiten; Ziel ohne `/` oder `#` wird zu `#<ziel>`, optional 3. Element = CSS-Klasse am `<li>`.
+- `{% call section("swap", r.swapH, r.swapLead) %}…{% endcall %}` – Abschnitt mit `h2` und optionalem `.lead` (statt `<section>` von Hand).
+- `decide({ q, sub?, branches: [{ h, p?, steps? }], next? })` – Entscheidung auf Filz (`.decide`, z. B. „ziehen oder nehmen?“).
 - `steps(r.playS)` – nummerierte Liste aus dem Array `[{ h, p }, …]`; Name **immer** `<abschnitt>S` (`setupS`, `playS` für `how-to-play`, `swapS` …).
 - `variants(r, id="variants")` – `varH`, optional `varLead`, Array `variants`.
 - `faq(r, id="faq")` – `faqH`, Array `faq: [{ q, a }]`.
@@ -19,7 +22,16 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 - `mistakes(s, id="mistakes")` – `mistakesH` + `mistakes`-Array.
 - `nextSteps([[h, p, href, btn], …], id="next-steps")` – nur nötig, wenn `standardNextSteps` (automatisch im Layout) nicht reicht.
 - `sheetCta(href, text, btn)` – Inline-Hinweis auf `scoresheet/`.
-- `cheatSheet(k.h, two=true)` (`{% call %}…{% endcall %}`) + `chRule(icon, heading, text, extra="")` – Spickzettel auf `quickstart.njk`.
+- `cheatSheet(k.h, two=true)` (`{% call %}…{% endcall %}`) + `chRule(icon, heading, text, extra="")` + `chBlock(heading, text="")` (optional als `{% call %}` für Listen) – Spickzettel auf `quickstart.njk`.
+
+**Bild-Blöcke (`figures.njk`)** – Karten als `[rang, farbe, extra?]`, Würfel wie bei `dice()`:
+- `specials([{ cards, h, p, tag?: { text, kind: "any"|"order" }, note?, list? }], extra="")` – Sonderkarten/Kräfte (`.specials`): 1 Karte normal, 2–3 überlappend, 4 als Fächer.
+- `ruleCards([{ card, id?, h, p }], two=true)` – eine Box pro Karte (`.rulecards`), `id` → `#card-<id>`.
+- `cardPoints([{ cards, value, label?, best? }])` – Kartenwerte (`.points`).
+- `tariff(["Spiel", "Punkte"], [["Sauspiel", "20"], …])` – Wertungs-/Ansagetabelle (`.tariff`).
+- `trumpRows([{ label, cards }], ariaLabel, size="sm")` – Trumpfreihen auf Filz (`.trumps`).
+- `hands([{ h, cards, p }], ariaLabel)` – Beispielhände (`.hands`).
+- `rolls([{ n, dice }], ariaLabel)` – Beispielwürfe (`.rolls`), `odds([{ dice, goal, pct }])` – Chancen (`.odds`).
 - `card(rank, suit, size="", extra="", pip=true)` – `size`: `"" | "sm" | "xs"`, `extra`: z. B. `"gold"`; rote Farben (`♥`, `♦`) automatisch `.r`.
 - `back(size="sm")`, `stack(rank, suit, extra="")`, `cardRow([[rank, suit, extra?], …], size="")`, `chCard(rank, suit="", extra="", hidden=false)` (Mini-Karte für `quickstart.njk`).
 - `die(n, size="", extra="")` – `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `dice([1, [5, "held"], 0], size="")`, `sheetIcon()` (Block-mit-Stift-SVG für `factsheet-art.njk`).
@@ -62,6 +74,7 @@ Müssen im Spiel **nicht** angelegt werden (nur bei Abweichung überschreiben):
 - **`strategy.*`:** `principleNav`, `principleH`, `mistakesNav`, `mistakesH`, `ctaRulesH`, `ctaRulesBtn`, `ctaQuickH`, `ctaQuickBtn`.
 - **`quick.*`:** `ctaStratH`, `ctaStratBtn`, `ctaRulesH`, `ctaRulesBtn`.
 - **`quiz.*`:** `yesBtn`, `noBtn`, `right`, `wrong`, `yes`, `no`, `score`.
+- **`game.*` (Spiel gegen Bots):** `h1`, `back`, `setupH`, `yourName`, `you`, `bots`, `level`, `easy`, `normal`, `start`, `overH`, `again`, `settings`, `ctaBtn`, `botNames` (typische Vornamen der Sprache, `Name/Ersatzname`), `statsH`, `statsGames`, `statsWins`, `statsTotal`, `statsReset`, `statsConfirm`, `statsNote`.
 - **`sheet.*`:** `h1`, `noJs`, `newH`, `playersH`, `playerLabel`, `playerDefault`, `add`, `remove`, `start`, `recentH`, `finished`, `resume`, `view`, `delete`, `deleteConfirm`, `storageNote`, `saved`, `allDone`, `turn`, `undo`, `finish`, `newGame`, `enter`, `cancel`, `resultH`, `winner`, `tie`, `points`, `again`, `back`, `allGames`, `playersFixedH`, `running`, `round`, `roundRow`, `total`, `addRound`, `noRounds`, `saveRound`, `deleteRound`, `roundsDone`, `valueInvalid`, `nobody`, `optLimit`, `optPenalty`, `optReset`, `over`.
 
 ## Übungsquiz (`i18n/<code>/quiz.json`, optional `src/assets/quiz.js`)
@@ -83,6 +96,17 @@ Erscheint automatisch am Ende der Regelseite, sobald `quiz.json` Fragen hat oder
 
 - Seite: Front Matter `scripts: ["/assets/scoresheet.js"]` und `{% include "sheet.njk" %}` (optional `{% set sheetExtra = { … } %}`).
 - Regeln: `startSheet(rules)` aus `./core/scoresheet.js`; für Rundenblöcke `roundsRules(config)` oder `cardRoundsRules(config)` aus `./core/scoresheet-rounds.js`.
+
+## Spiel gegen Bots (`src/play.njk` + `src/assets/game/`) – nur auf ausdrückliche Ansage von Jan
+
+- Seite: Front Matter `styles: ["/assets/game/game.css"]`, `scripts: ["/assets/game/ui.js"]`, dann `{% set playTable %}…Tisch…{% endset %}`
+  und `{% include "play.njk" %}`; optional vorher `{% set playOptions = { bots: [1, 2, 3, 4], botsDefault: 2, levels: ["easy", "normal"], levelDefault: "normal" } %}`.
+- Rahmen aus dem Core (`play.njk`, `play.css`): Kopf mit Zurück-Link, Einstellungen (Name, Bots, Schwierigkeit), Kopfzeile am Tisch, Spielende, Statistik.
+- Skript: `import { startPlay, fill, textItem } from "../core/play.js";` →
+  `const play = startPlay({ stats: [{ key: "wins", text: "statsWins" }], start({ bots, level, player, names }) {…}, stop() {…} })`,
+  am Ende `play.over({ text, ranking: [{ name, you, note }], result: { wins: true } })`, Texte in `play.texts`.
+  Einstellungen und Statistik speichert der Core (`localStorage` `game-settings`, `game-stats`).
+- Im Spiel nur den Tisch, Engine, Bots und die Spieltexte; Standardtexte unter `game.*` (siehe unten).
 
 ## Überschreibbare Includes & Tests
 

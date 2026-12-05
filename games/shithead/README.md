@@ -12,7 +12,7 @@ SITE_ORIGIN=https://shitheadgame.de SITE_PATH_PREFIX=/ npm run build:shithead
 
 | Pfad | Inhalt |
 | --- | --- |
-| `src/play.njk`, `src/assets/game/` | Spiel gegen Bots (`engine.js`, `bots.js`, `ui.js`, `fx.js`, `game.css`) |
+| `src/play.njk`, `src/assets/game/` | Spiel gegen Bots im Core-Rahmen (`play.njk`, `play.js`, `play.css` aus dem Core): hier nur der Tisch (`playTable`), `engine.js`, `bots.js`, `ui.js`, `fx.js`, `game.css` |
 | `src/assets/quiz.js` | Shithead-Regel (`deal`, `judge`) für das Übungsquiz aus dem Core |
 | `src/assets/site.js` | Weiterleitung alter deutscher `#abschnitt`-Links auf jeder Seite |
 | `src/_includes/factsheet-players.njk`, `factsheet-gear.njk` | Shithead-Steckbrief-Overrides (Decks statt Text, Karten mit Joker) |
@@ -32,7 +32,7 @@ Die Spielseite läuft komplett im Browser, ohne Server, auch offline.
   der 10 verbrennen, Vierlinge vollmachen, die 7 gezielt einsetzen. Im Endspiel legt er seine höchste
   Karte auf einen freien Stapel.
 - **Namen:** Du kannst deinen eigenen Namen eingeben (wird mit den Einstellungen gespeichert). Die Bots
-  heißen wie in der Sprache üblich: `game.botNames` in den i18n-Dateien enthält vier Paare
+  heißen wie in der Sprache üblich: `game.botNames` (Standardtext im Core, `packages/core/i18n/standard/`) enthält vier Paare
   `Name/Ersatzname`, z. B. `Lukas/Jonas`. Heißt du wie ein Bot (Groß-/Kleinschreibung und Akzente egal),
   spielt sein Ersatzname mit.
 - **Statistik:** Spiele, Siege und Shithead-Runden pro Schwierigkeit stehen nur im `localStorage`
