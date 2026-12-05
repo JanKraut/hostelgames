@@ -1,6 +1,6 @@
 {#- Quickstart: kompakter Spickzettel für den Tisch – Ablauf, Farbrangfolge & Stichpunkte,
     Figurenpunkte & Zielwerte, Rubber-Boni, Kartenrangfolge. Texte unter `quick` und `rules`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chLegend, chVals -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set k = t.quick -%}
@@ -26,16 +26,11 @@
           </li>
           {%- endfor %}
         </ul>
-        <p class="ch-legend">{{ k.suitsNote | safe }}</p>
+        {{ chLegend(k.suitsNote) }}
       {% endcall %}
 
       {% call chBlock(k.hcpH) %}
-        <div class="ch-honors" aria-hidden="true">
-          <span><span class="ch-card">A<small>♠</small></span><b>4</b></span>
-          <span><span class="ch-card r">K<small>♥</small></span><b>3</b></span>
-          <span><span class="ch-card r">Q<small>♦</small></span><b>2</b></span>
-          <span><span class="ch-card">J<small>♣</small></span><b>1</b></span>
-        </div>
+        {{ chVals([{ card: ["A", "♠"], value: "4" }, { card: ["K", "♥"], value: "3" }, { card: ["Q", "♦"], value: "2" }, { card: ["J", "♣"], value: "1" }]) }}
         <ul class="ch-targets">
           {%- for item in k.hcpTargets %}
           <li><b>{{ item.pts }}</b><span>{{ item.label }}</span></li>
@@ -61,4 +56,6 @@
         <p>{{ k.rankNote | safe }}</p>
       {% endcall %}
   {% endcall %}
+
+  {% include "quiz.njk" %}
 </main>

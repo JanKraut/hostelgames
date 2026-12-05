@@ -49,7 +49,7 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
 - **Strategieseite** genauso: Abschnitte nur in `strategySections` der `game.json` (Beschriftung
   `strategy.nav.<anker-id>`, Standard für `principle` und `mistakes`), keine Mindestanzahl.
 - **Kopfbild:** jedes Spiel hat ein eigenes (`src/_includes/hero-art.njk`).
-- **Quiz:** Block am Ende der Regelseite, kein eigener Reiter. Feste Fragen nur in `quiz.json`
+- **Quiz:** Block am Ende der Regelseite und der Kurzanleitung, kein eigener Reiter. Feste Fragen nur in `quiz.json`
   (`questions`: `q`, `a` true/false, `why`, Bild `cards`/`dice`/`claim`), ohne JavaScript; nur für
   Fragen, die das Spiel selbst erzeugt, `src/assets/quiz.js`.
 - **Design:** keine Akzentfarbe pro Spiel oder Kategorie, keine neuen Farben – nur Core-Tokens, auch für

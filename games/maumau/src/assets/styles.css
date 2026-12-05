@@ -145,35 +145,3 @@
   justify-content: center;
 }
 
-/* ---------- Quick start: compact cheat sheet ---------- */
-
-.ch-pts {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 0.3rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (max-width: 28rem) {
-  .ch-pts {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.ch-pts li {
-  display: grid;
-  justify-items: center;
-  gap: 0.2rem;
-  padding: 0.3rem 0.15rem;
-  border-radius: 9px;
-  background: var(--head-well);
-}
-
-.ch-pts b {
-  font-family: var(--font-cards);
-  font-weight: var(--font-cards-weight);
-  font-size: 0.88rem;
-}
-

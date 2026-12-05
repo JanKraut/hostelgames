@@ -27,7 +27,7 @@ for (const lang of languages) {
     await expect(page.locator(".hero h1")).toHaveText(lang.t.h1);
     await expect(page.locator(".cheat h2")).toHaveText(lang.t.quick.h);
     await expect(page.locator(".ch-suits li")).toHaveCount(5);
-    await expect(page.locator(".ch-honors > span")).toHaveCount(4);
+    await expect(page.locator(".ch-vals li")).toHaveCount(4);
     await expect(page.locator(".ch-targets li")).toHaveCount(4);
     await expect(page.locator(".ch-score li")).toHaveCount(4);
     await expect(page.locator(".ch-ranks .ch-card")).toHaveCount(13);
