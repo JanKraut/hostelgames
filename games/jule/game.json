@@ -1,7 +1,6 @@
 {
   "slug": "jule",
   "name": "Jule",
-  "tagline": "One die, six numbers in a row – and all the way back",
   "category": "dice",
   "status": "draft",
   "languages": ["en", "de"],

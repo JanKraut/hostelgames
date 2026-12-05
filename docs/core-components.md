@@ -53,6 +53,12 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 - **Transparenzen (statt `rgba()`):** `--shade-10`, `--shade-12`, `--shade-16`, `--shade-18`, `--shade-20`, `--shade-24`, `--shade-25`; `--light-14`, `--light-25`, `--light-35`, `--light-45`, `--light-70`.
 - **Schriften:** `--font-body`, `--font-display`, `--font-display-weight`, `--font-cards`, `--font-cards-weight`, `--font-emoji`.
 
+## Name und Tagline auf dem Hub
+
+Kommen aus `common.json` des Spiels (de + en Pflicht, Test in `packages/core/test/games.test.js`): `h1` als Name
+(oder `name`, wenn `h1` mehr als der Name ist, z. B. Shithead „in 3 Minuten“) und `tagline` als Zeile auf hostelgames.com
+und im Web-App-Manifest. Nicht in der `game.json` und nicht im Hub pflegen (`gameTitle()` in `lib/games.js`).
+
 ## Standard-i18n-Keys (`packages/core/i18n/standard/`)
 
 Müssen im Spiel **nicht** angelegt werden (nur bei Abweichung überschreiben):

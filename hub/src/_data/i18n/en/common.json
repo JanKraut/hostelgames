@@ -28,56 +28,6 @@
   "mSheet": "with online score sheet",
   "sheetOpen": "Open the score sheet →",
   "draft": "Draft – preview only",
-  "games": {
-    "asshole": {
-      "name": "Asshole",
-      "tagline": "Win and become king – lose and hand over your best cards"
-    },
-    "bridge": {
-      "name": "Bridge",
-      "tagline": "Four players, two pairs, thirteen tricks – bid your contract and play the dummy"
-    },
-    "cabo": {
-      "name": "Cabo",
-      "tagline": "Peek, swap and remember – call Cabo with the lowest hand"
-    },
-    "cambio": {
-      "name": "Cambio",
-      "tagline": "Four hidden cards, a good memory – the lowest total wins"
-    },
-    "doppelkopf": {
-      "name": "Doppelkopf",
-      "tagline": "Germany’s favourite trick-taking game: 48 cards, Re against Kontra, 121 points to win"
-    },
-    "jule": {
-      "name": "Jule",
-      "tagline": "One die, six numbers in a row – and all the way back"
-    },
-    "kingscup": {
-      "name": "King’s Cup",
-      "tagline": "One deck, one cup, thirteen rules – don’t break the ring"
-    },
-    "kniffel": {
-      "name": "Kniffel",
-      "tagline": "Five dice, three rolls, thirteen boxes – chase the Kniffel"
-    },
-    "maumau": {
-      "name": "Mau-Mau",
-      "tagline": "Match the suit or the rank, shout “Mau” – first to empty their hand wins"
-    },
-    "president": {
-      "name": "President",
-      "tagline": "Shed your cards first, become President – and make the Scum hand over their best cards"
-    },
-    "schafkopf": {
-      "name": "Schafkopf",
-      "tagline": "Bavaria’s classic: four players, Ober and Unter as trumps, 61 points to win"
-    },
-    "shithead": {
-      "name": "Shithead",
-      "tagline": "The card game from every hostel in the world"
-    }
-  },
   "shH": "Share this page",
   "shLead": "Let the others at the table scan the code. Everyone can then pick a game and their own language."
 }
