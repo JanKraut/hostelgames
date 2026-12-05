@@ -124,6 +124,50 @@ test("trumpRows, hands, rolls, odds", () => {
   assert.match(odds, /<span class="odds-goal">a six<\/span> <b class="odds-pct">17 %<\/b>/);
 });
 
+test("pictures on felt: tableScene, swapCards, scoreRows, ladder, check, rolls with a target", () => {
+  const scene = render(`{% from "figures.njk" import tableScene %}{{ tableScene(s, "Table") }}`, {
+    s: { caption: "Example", arrows: "→", note: "<b>Why</b>", zones: [
+      { cards: [["back"], ["back"]], layout: "fan", h: "Hand", p: "yours" },
+      { cards: [["4", "♦", "stack gold"]], below: true, under: "face up", step: "1." },
+    ] },
+  });
+  assert.match(scene, /<figure class="fig-scene"><figcaption>Example<\/figcaption> <div class="sc-zones" role="img" aria-label="Table">/);
+  assert.equal(count(scene, "card sm back"), 3); // two in the fan, one under the stack
+  assert.match(scene, /<div class="stack sm"><div class="card sm back"><\/div><div class="card r sm gold">/);
+  assert.equal(count(scene, 'class="sc-arrow"'), 1); // between the zones, not after the last
+  assert.match(scene, /<p class="sc-step">1\.<\/p>/);
+  assert.match(scene, /<p class="sc-note"><b>Why<\/b><\/p>/);
+  assert.doesNotMatch(render(`{% from "figures.njk" import tableScene %}{{ tableScene({ zones: [{ cards: [["9", "♠"]] }] }) }}`), /role="img"/);
+
+  const swap = render(`{% from "figures.njk" import swapCards %}{{ swapCards(s, "Swap") }}`, {
+    s: { from: { icon: "🧹", name: "Scum" }, to: { icon: "👑", name: "President" }, give: { cards: [["2", "♠", "gold"]], text: "best" }, back: { cards: [["4", "♣"]], text: "any" } },
+  });
+  assert.equal(count(swap, 'class="sw-row"'), 2);
+  assert.match(swap, /<div class="sw-who"><span aria-hidden="true">🧹<\/span>Scum<\/div>/);
+
+  const score = render(`{% from "figures.njk" import scoreRows %}{{ scoreRows(s) }}`, {
+    s: { rows: [{ h: "Mia", p: "calls", cards: [["A", "♣"], ["3", "♥"]], values: ["1", "3"], result: "Sum <b>4</b>" }], total: { text: "Total", value: "4" } },
+  });
+  assert.equal(count(score, 'class="sr-card"'), 2);
+  assert.match(score, /<p class="sr-sum">Sum <b>4<\/b><\/p>/);
+  assert.match(score, /<p class="sr-total"><span>Total<\/span><b>4<\/b><\/p>/);
+
+  const ranks = render(`{% from "figures.njk" import ladder %}{{ ladder([{ badge: "👑", icon: true, h: "King", p: "first" }, { badge: "12+", p: "Opening" }], "Ranks") }}`);
+  assert.match(ranks, /<figcaption>Ranks<\/figcaption>/);
+  assert.match(ranks, /<span class="ld-badge icon" aria-hidden="true">👑<\/span><span class="ld-name">King<\/span>/);
+  assert.match(ranks, /<span class="ld-text solo">Opening<\/span>/);
+
+  const box = render(`{% from "figures.njk" import check %}{{ check(c) }}`, {
+    c: { q: "May it go on?", top: { cards: [["9", "♠"]], text: "on the table" }, options: [{ cards: [["K", "♠"]], ok: true, text: "same suit" }, { cards: [["A", "♦"]], ok: false, text: "no" }] },
+  });
+  assert.match(box, /<div class="ck ck-yes">.*<b>✓<\/b> same suit/);
+  assert.match(box, /<div class="ck ck-no">.*<b>✗<\/b> no/);
+
+  const rolls = render(`{% from "figures.njk" import rolls %}{{ rolls([{ n: "Anna", need: "needs 3", dice: [[3, "held"]], result: "hit", hit: true }], "Rolls") }}`);
+  assert.match(rolls, /<div class="roll hit"><p class="roll-n">Anna<\/p><span class="roll-need">needs 3<\/span>/);
+  assert.match(rolls, /<span class="roll-res">hit<\/span>/);
+});
+
 test("play frame: settings from playOptions, the game's table, game over, texts for the script", () => {
   const page = (playOptions) =>
     env

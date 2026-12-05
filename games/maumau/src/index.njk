@@ -3,7 +3,7 @@
     Sonderkarten, Mau und Mau-Mau, Punkte, Varianten, FAQ, Teilen.
     Texte in src/_data/i18n/*.json (unter "rules"), Karten aus card.njk im Core. -#}
 {%- from "card.njk" import card, back, cardRow -%}
-{%- from "figures.njk" import ruleCards, cardPoints -%}
+{%- from "figures.njk" import ruleCards, cardPoints, tableScene, check -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 
@@ -18,47 +18,22 @@
     <h3 class="sub">{{ r.dealH }}</h3>
     <p>{{ r.dealP | safe }}</p>
     {#- Ziehstapel verdeckt, daneben die erste offene Karte. -#}
-    <div class="table" role="img" aria-label="{{ r.tableAlt }}">
-      <div class="tb">
-        <div class="tb-pile">{{ back() }}{{ back() }}{{ back() }}</div>
-        <p>{{ r.tableDraw }}</p>
-      </div>
-      <div class="tb">
-        <div class="tb-pile">{{ card("9", "♠", "sm") }}</div>
-        <p>{{ r.tableOpen }}</p>
-      </div>
-    </div>
+    {{ tableScene({ zones: [
+      { cards: [["back"], ["back"], ["back"]], layout: "pile", below: true, p: r.tableDraw },
+      { cards: [["9", "♠"]], below: true, p: r.tableOpen }
+    ] }, r.tableAlt) }}
   {% endcall %}
 
   {% call section("how-to-play", r.playH, r.playLead) %}
     {{ steps(r.playS) }}
 
     {#- Was darf auf die Pik 9? Gleiche Farbe, gleicher Wert, ein Bube – aber nicht das Karo-Ass. -#}
-    <div class="check">
-      <p class="ck-q">{{ r.ckQ | safe }}</p>
-      <div class="ck-row">
-        <div class="ck ck-top">
-          <div class="ck-cards" aria-hidden="true">{{ card("9", "♠", "xs", pip=false) }}</div>
-          <p>{{ r.ckTop }}</p>
-        </div>
-        <div class="ck ck-yes">
-          <div class="ck-cards" aria-hidden="true">{{ card("K", "♠", "xs", pip=false) }}</div>
-          <p><b>✓</b> {{ r.ckYes1 }}</p>
-        </div>
-        <div class="ck ck-yes">
-          <div class="ck-cards" aria-hidden="true">{{ card("9", "♥", "xs", pip=false) }}</div>
-          <p><b>✓</b> {{ r.ckYes2 }}</p>
-        </div>
-        <div class="ck ck-yes">
-          <div class="ck-cards" aria-hidden="true">{{ card("J", "♦", "xs", pip=false) }}</div>
-          <p><b>✓</b> {{ r.ckYes3 }}</p>
-        </div>
-        <div class="ck ck-no">
-          <div class="ck-cards" aria-hidden="true">{{ card("A", "♦", "xs", pip=false) }}</div>
-          <p><b>✗</b> {{ r.ckNo }}</p>
-        </div>
-      </div>
-    </div>
+    {{ check({ q: r.ckQ, top: { cards: [["9", "♠"]], text: r.ckTop }, options: [
+      { cards: [["K", "♠"]], ok: true, text: r.ckYes1 },
+      { cards: [["9", "♥"]], ok: true, text: r.ckYes2 },
+      { cards: [["J", "♦"]], ok: true, text: r.ckYes3 },
+      { cards: [["A", "♦"]], ok: false, text: r.ckNo }
+    ] }) }}
 
     <h3 class="sub">{{ r.pileH }}</h3>
     <p>{{ r.pileP | safe }}</p>

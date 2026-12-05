@@ -38,7 +38,14 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 - `tariff(["Spiel", "Punkte"], [["Sauspiel", "20"], …])` – Wertungs-/Ansagetabelle (`.tariff`).
 - `trumpRows([{ label, cards }], ariaLabel, size="sm")` – Trumpfreihen auf Filz (`.trumps`).
 - `hands([{ h, cards, p }], ariaLabel)` – Beispielhände (`.hands`).
-- `rolls([{ n, dice }], ariaLabel)` – Beispielwürfe (`.rolls`), `odds([{ dice, goal, pct }])` – Chancen (`.odds`).
+- `rolls([{ n, dice, need?, result?, hit? }], ariaLabel)` – Beispielwürfe (`.rolls`, mit Ziel und Treffer wie bei Jule), `odds([{ dice, goal, pct }])` – Chancen (`.odds`).
+
+**Bilder auf Filz (`figures.njk`, Styles `12-scenes.css`)** – überall gleich gestaltet; Karten `[rang, farbe, extra?]`, `["back"]` = verdeckt, Extra `"stack"` = verdeckte Karte mit dieser Karte obendrauf:
+- `tableScene({ caption?, size?, arrows?, note?, zones: [{ cards, layout?: "row"|"fan"|"grid"|"pile", h?, p?, below?, under?, step?, arrow?, wide? }] }, ariaLabel?)` – Tisch, Austeilen, Beispielzug, Ablauf in Schritten.
+- `swapCards({ from: { icon, name }, to: { icon, name }, give: { cards, text }, back: { cards, text } }, ariaLabel)` – Kartentausch zwischen zwei Spielern.
+- `scoreRows({ caption?, rows: [{ h?, p?, cards, values?, result? }], total?: { text, value }, note? }, ariaLabel?)` – Abrechnungsbeispiel.
+- `ladder([{ badge, icon?, h?, p? }], caption?)` – Ränge oder Skala (erste Zeile hervorgehoben).
+- `check({ q?, top: { cards, text }, options: [{ cards, ok, text }] })` – Prüfbox „Was darf drauf?“.
 - `card(rank, suit, size="", extra="", pip=true)` – `size`: `"" | "sm" | "xs"`, `extra`: z. B. `"gold"`; rote Farben (`♥`, `♦`) automatisch `.r`.
 - `back(size="sm")`, `stack(rank, suit, extra="")`, `cardRow([[rank, suit, extra?], …], size="")`, `chCard(rank, suit="", extra="", hidden=false)` (Mini-Karte für `quickstart.njk`).
 - `die(n, size="", extra="")` – `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `dice([1, [5, "held"], 0], size="")`, `sheetIcon()` (Block-mit-Stift-SVG für `factsheet-art.njk`).

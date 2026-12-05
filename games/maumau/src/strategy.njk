@@ -2,7 +2,7 @@
 {#- Strategieseite für Mau-Mau (32er-Skatblatt, 7 = +2 stapelbar, 8 = aussetzen,
     Bube = Wünscher, Punkte: Bube 20, Ass 11, 10 = 10, 9/8/7, König 4, Dame 3). -#}
 {%- from "card.njk" import card -%}
-{%- from "figures.njk" import ruleCards -%}
+{%- from "figures.njk" import ruleCards, tableScene -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
@@ -16,25 +16,10 @@
 
     {#- Beispielzug: oben liegt die Pik 9; auf der Hand Pik Ass, Pik Dame, Herz 9, Kreuz Bube.
         Das Pik Ass (umrandet) baut 11 Punkte ab, hält Pik und Herz offen und spart den Buben. -#}
-    <figure class="playex">
-      <figcaption>{{ s.exH }}</figcaption>
-      <div class="px-row" role="img" aria-label="{{ s.exAlt }}">
-        <div class="px-box">
-          <p class="px-lbl">{{ s.exTop }}</p>
-          {{ card("9", "♠", "sm") }}
-        </div>
-        <div class="px-box px-hand">
-          <p class="px-lbl">{{ s.exHand }}</p>
-          <div class="px-cards">
-            {{ card("A", "♠", "sm", "gold") }}
-            {{ card("Q", "♠", "sm") }}
-            {{ card("9", "♥", "sm") }}
-            {{ card("J", "♣", "sm") }}
-          </div>
-        </div>
-      </div>
-      <p>{{ s.exWhy | safe }}</p>
-    </figure>
+    {{ tableScene({ caption: s.exH, note: s.exWhy, zones: [
+      { cards: [["9", "♠"]], h: s.exTop },
+      { cards: [["A", "♠", "gold"], ["Q", "♠"], ["9", "♥"], ["J", "♣"]], h: s.exHand }
+    ] }, s.exAlt) }}
 
     {{ strats(s.handItems) }}
   {% endcall %}

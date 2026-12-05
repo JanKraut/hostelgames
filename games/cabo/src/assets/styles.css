@@ -2,58 +2,9 @@
    Cabo: nur, was dieses Spiel zusätzlich zu @hostelgames/core (core.css) braucht.
    Abschnitte folgen der Seite von oben nach unten.
    Gemeinsame Bausteine (Kartenfächer, Ziel, Abschnittsnavigation, Schritte, Varianten,
-   FAQ, Steckbrief …) stehen in core.css; hier steht nur, was dieses Spiel anders macht.
-   „Core-Kandidat“: ähnlich wie bei Shithead, aber noch nicht gleich.
+   FAQ, Steckbrief, Tisch- und Abrechnungsgrafik …) stehen in core.css; hier steht nur,
+   was dieses Spiel anders macht.
    ========================================================================== */
-
-/* ---------- Aufbau: Tisch mit Stapeln und Quadrat ---------- */
-
-.tablevis {
-  display: grid;
-  gap: 1rem;
-  justify-items: center;
-  margin: 1.2rem 0;
-  padding: 1.2rem 1rem 1rem;
-  border-radius: 18px;
-  background: var(--felt);
-  color: var(--felt-text);
-}
-
-.tv-piles {
-  display: flex;
-  gap: 2rem;
-  justify-content: center;
-}
-
-.tv-pile {
-  display: grid;
-  gap: 0.4rem;
-  justify-items: center;
-}
-
-.tv-grid {
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  gap: 0.6rem;
-  padding-top: 0.6rem;
-  border-top: 2px dashed var(--shade-18);
-}
-
-/* Beschriftung wie bei Shithead (.dv-note) */
-.tv-note {
-  margin: 0;
-  max-width: 13rem;
-  color: var(--felt-soft);
-  font-size: 0.88rem;
-  line-height: 1.3;
-  text-align: center;
-}
-
-.tv-note b {
-  display: block;
-  color: var(--felt-text);
-  font-size: 1rem;
-}
 
 /* Mehrere gleiche Karten tauschen */
 .multi {
@@ -90,62 +41,6 @@
 
 .rhyme strong {
   color: var(--ink-strong);
-}
-
-/* ---------- Punkte: Beispiel ---------- */
-
-.scoreex {
-  display: grid;
-  gap: 0.7rem;
-  margin: 0.8rem 0 1rem;
-  padding: 1rem;
-  border-radius: 18px;
-  background: var(--felt);
-  color: var(--felt-text);
-}
-
-.sx-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.3rem 0.8rem;
-  align-items: center;
-}
-
-.sx-name {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: var(--felt-soft);
-  font-size: 0.9rem;
-}
-
-.sx-name b {
-  margin-inline-end: 0.4rem;
-  color: var(--felt-text);
-  font-size: 1rem;
-}
-
-.sx-cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  min-width: 0;
-}
-
-/* Sehr schmale Handys: Summe unter die Karten */
-@media (max-width: 24rem) {
-  .sx-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-.sx-sum {
-  margin: 0;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.sx-sum b {
-  font-size: 1.3rem;
 }
 
 /* ---------- Strategie: Merk-Grafik ---------- */

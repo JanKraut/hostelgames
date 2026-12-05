@@ -13,12 +13,12 @@ for (const lang of languages) {
     // High Card Points: 4 + 3 + 2 + 1 = 10 per suit = 40 total.
     const hcp = await page.locator(".points b").allTextContents();
     expect(hcp.map(Number).reduce((a, b) => a + b, 0) * 4).toBe(40);
-    await expect(page.locator(".ladder-rows li")).toHaveCount(s.ladder.length);
+    await expect(page.locator(".fig-ladder li")).toHaveCount(s.ladder.length);
     // Example hand: 4 suits summing to 13 HCP.
-    const handPts = await page.locator(".hx-pts").allTextContents();
+    const handPts = await page.locator(".fig-score .sr-sum b").allTextContents();
     expect(handPts.map(Number).reduce((a, b) => a + b, 0)).toBe(13);
     // Finesse diagram: Dummy, East, Declarer.
-    await expect(page.locator(".fn-pos")).toHaveCount(3);
+    await expect(page.locator(".fig-scene .sc-zone")).toHaveCount(3);
     await expect(page.locator("#mistakes .variants li")).toHaveCount(s.mistakes.length);
   });
 

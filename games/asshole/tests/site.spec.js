@@ -12,7 +12,7 @@ for (const lang of languages) {
     await expect(page.locator("#swap h2")).toHaveText(lang.t.rules.swH);
     // Card order: 8 cards from 7 to ace; ranks from king to asshole.
     await expect(page.locator(".ranks .card")).toHaveCount(8);
-    await expect(page.locator(".ladder li")).toHaveCount(5);
+    await expect(page.locator(".fig-ladder li")).toHaveCount(5);
     await expect(page.locator(".hero #factsheet .fs-cards .card")).toHaveCount(2);
   });
 

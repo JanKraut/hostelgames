@@ -1,4 +1,5 @@
 {%- from "blocks.njk" import section, steps, variants, faq -%}
+{%- from "figures.njk" import check, ladder, swapCards -%}
 {#- Rules page, one per language. Texts in src/_data/i18n/*.json (keys under "rules"),
     playing cards from the core macros in card.njk. -#}
 {%- from "card.njk" import card, back, cardRow -%}
@@ -35,27 +36,11 @@
     {{ steps(r.playS) }}
 
     {#- What may go on a pair of nines: a higher pair yes, a single ace or three of a kind no. -#}
-    <div class="check">
-      <p class="ck-q">{{ r.ckQ | safe }}</p>
-      <div class="ck-row">
-        <div class="ck ck-top">
-          <div class="ck-cards" aria-hidden="true">{{ card("9", "♠", "xs", pip=false) }}{{ card("9", "♥", "xs", pip=false) }}</div>
-          <p>{{ r.ckTop }}</p>
-        </div>
-        <div class="ck ck-yes">
-          <div class="ck-cards" aria-hidden="true">{{ card("J", "♦", "xs", pip=false) }}{{ card("J", "♣", "xs", pip=false) }}</div>
-          <p><b>✓</b> {{ r.ckYes }}</p>
-        </div>
-        <div class="ck ck-no">
-          <div class="ck-cards" aria-hidden="true">{{ card("A", "♣", "xs", pip=false) }}</div>
-          <p><b>✗</b> {{ r.ckNo1 }}</p>
-        </div>
-        <div class="ck ck-no">
-          <div class="ck-cards" aria-hidden="true">{{ card("Q", "♠", "xs", pip=false) }}{{ card("Q", "♥", "xs", pip=false) }}{{ card("Q", "♦", "xs", pip=false) }}</div>
-          <p><b>✗</b> {{ r.ckNo2 }}</p>
-        </div>
-      </div>
-    </div>
+    {{ check({ q: r.ckQ, top: { cards: [["9", "♠"], ["9", "♥"]], text: r.ckTop }, options: [
+      { cards: [["J", "♦"], ["J", "♣"]], ok: true, text: r.ckYes },
+      { cards: [["A", "♣"]], ok: false, text: r.ckNo1 },
+      { cards: [["Q", "♠"], ["Q", "♥"], ["Q", "♦"]], ok: false, text: r.ckNo2 }
+    ] }) }}
 
     <h3 class="sub">{{ r.trickH }}</h3>
     <p>{{ r.trickP | safe }}</p>
@@ -88,15 +73,9 @@
   {% endcall %}
 
   {% call section("scoring", r.ranksH, r.ranksLead) %}
-    <ol class="ladder">
-      {%- for i in [1, 2, 3, 4, 5] %}
-      <li class="ld ld{{ i }}">
-        <span class="ld-icon" aria-hidden="true">{{ ["👑", "🎩", "🧑‍🌾", "😬", "🍑"][i - 1] }}</span>
-        <span class="ld-name">{{ r["rk" ~ i] }}</span>
-        <span class="ld-when">{{ r["rk" ~ i ~ "w"] }}</span>
-      </li>
-      {%- endfor %}
-    </ol>
+    {%- set ranks = [] %}
+    {%- for i in [1, 2, 3, 4, 5] %}{% set _ = ranks.push({ badge: ["👑", "🎩", "🧑‍🌾", "😬", "🍑"][i - 1], icon: true, h: r["rk" ~ i], p: r["rk" ~ i ~ "w"] }) %}{% endfor %}
+    {{ ladder(ranks) }}
     <p>{{ r.ranksP | safe }}</p>
 
     <h3 class="sub">{{ r.endH }}</h3>
@@ -108,18 +87,11 @@
 
   {% call section("swap", r.swH, r.swLead) %}
     {#- The asshole hands over the two highest cards, the king gives back two he chooses. -#}
-    <div class="give" role="img" aria-label="{{ r.swAlt }}">
-      <div class="gv">
-        <p class="gv-who"><span aria-hidden="true">🍑</span> {{ r.rk5 }} <span class="gv-arrow" aria-hidden="true">→</span> <span aria-hidden="true">👑</span> {{ r.rk1 }}</p>
-        <div class="gv-cards">{{ card("A", "♠", "sm", "gold") }}{{ card("K", "♥", "sm", "gold") }}</div>
-        <p class="gv-what">{{ r.swGive }}</p>
-      </div>
-      <div class="gv">
-        <p class="gv-who"><span aria-hidden="true">👑</span> {{ r.rk1 }} <span class="gv-arrow" aria-hidden="true">→</span> <span aria-hidden="true">🍑</span> {{ r.rk5 }}</p>
-        <div class="gv-cards">{{ card("7", "♦", "sm") }}{{ card("8", "♣", "sm") }}</div>
-        <p class="gv-what">{{ r.swBack }}</p>
-      </div>
-    </div>
+    {{ swapCards({
+      from: { icon: "🍑", name: r.rk5 }, to: { icon: "👑", name: r.rk1 },
+      give: { cards: [["A", "♠", "gold"], ["K", "♥", "gold"]], text: r.swGive },
+      back: { cards: [["7", "♦"], ["8", "♣"]], text: r.swBack }
+    }, r.swAlt) }}
 
     {{ steps(r.swapS) }}
     <p>{{ r.swWhy | safe }}</p>
