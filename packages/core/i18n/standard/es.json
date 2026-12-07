@@ -117,5 +117,29 @@
     "ctaStratBtn": "Ir a la estrategia",
     "ctaRulesH": "Todas las reglas",
     "ctaRulesBtn": "Ir a las reglas"
+  },
+  "game": {
+    "h1": "Juega contra bots",
+    "back": "Reglas",
+    "setupH": "Nueva partida",
+    "yourName": "Tu nombre",
+    "you": "Tú",
+    "bots": "Bots",
+    "level": "Dificultad",
+    "easy": "Fácil",
+    "normal": "Normal",
+    "start": "Empezar partida",
+    "overH": "Fin de la partida",
+    "again": "Jugar otra vez",
+    "settings": "Cambiar ajustes",
+    "ctaBtn": "Jugar contra bots",
+    "botNames": "Pablo/Daniel, Lucía/Marta, Javier/Sergio, Carmen/Laura",
+    "statsH": "Tus estadísticas",
+    "statsGames": "Partidas",
+    "statsWins": "Ganadas",
+    "statsTotal": "Total",
+    "statsReset": "Borrar estadísticas",
+    "statsConfirm": "¿Seguro que quieres borrar tus estadísticas?",
+    "statsNote": "Guardado solo en este dispositivo."
   }
 }

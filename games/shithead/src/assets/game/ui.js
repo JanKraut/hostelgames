@@ -1,13 +1,13 @@
-// The game page: settings, table, your moves and the bots' turns.
-// All game rules live in engine.js, the computer players in bots.js.
+// The game page: the table, your moves and the bots' turns.
+// All game rules live in engine.js, the computer players in bots.js. Settings, names, statistics
+// and "game over" come from the core frame (includes/play.njk, assets/core/play.js).
 
 import * as E from "./engine.js";
 import { chooseMove, chooseSwaps } from "./bots.js";
 import { animate, snapshot } from "./fx.js";
+import { startPlay, fill, textItem as listItem } from "../core/play.js";
 
-const T = JSON.parse(document.getElementById("game-text").textContent);
 const $ = (id) => document.getElementById(id);
-const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Bots wait a moment so you can follow their moves.
@@ -15,12 +15,6 @@ const REDUCED_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const BOT_DELAY = REDUCED_MOTION ? 120 : 900;
 
 const HUMAN = 0;
-const SETTINGS_KEY = "game-settings";
-const STATS_KEY = "game-stats";
-// "Lukas/Jonas, Anna/Marie, …": a typical first name per bot and an alternative
-// for when you have the same name.
-const BOT_NAMES = T.botNames.split(/\s*,\s*/).map((pair) => pair.split("/").map((name) => name.trim()));
-const sameName = (a, b) => a.localeCompare(b, document.documentElement.lang, { sensitivity: "base" }) === 0;
 
 let state = null;
 let levels = [];
@@ -33,15 +27,17 @@ let botsRunning = false;
 let animating = false; // no input while cards are moving
 let gameId = 0;
 
-// ---------- Rendering helpers ----------
+const play = startPlay({
+  stats: [
+    { key: "wins", text: "statsWins" },
+    { key: "shithead", text: "statsShithead" },
+  ],
+  start: newGame,
+  stop: stopGame,
+});
+const T = play.texts;
 
-/** A list item with plain text: names you type in are never read as HTML. */
-function listItem(text, className = "") {
-  const li = document.createElement("li");
-  li.textContent = text;
-  if (className) li.className = className;
-  return li;
-}
+// ---------- Rendering helpers ----------
 
 const label = (card) => `${E.rankLabel(card.rank)}${card.suit}`;
 const cardsText = (cards) => cards.map(label).join(" ");
@@ -324,17 +320,13 @@ $("btn-ready").addEventListener("click", () => {
 
 // ---------- Game start and end ----------
 
-function newGame({ bots, level, player = "" }) {
+function newGame({ bots, level, names: playerNames }) {
   gameId++;
   botsRunning = false;
   animating = false;
   state = E.createGame({ players: bots + 1 });
   levels = [null, ...Array(bots).fill(level)];
-  // Typical first names of the page language, in random order. A bot that has
-  // your name uses its alternative.
-  const me = player.trim() || T.you;
-  const shuffled = [...BOT_NAMES].sort(() => Math.random() - 0.5);
-  names = [me, ...shuffled.slice(0, bots).map(([name, alternative]) => (sameName(name, me) ? alternative : name))];
+  names = playerNames; // you, then typical first names of the page language (core frame)
   selected = new Set();
   swapPick = null;
   hint = "";
@@ -344,125 +336,27 @@ function newGame({ bots, level, player = "" }) {
     for (const [handId, upId] of chooseSwaps(state, p, level)) E.swap(state, p, handId, upId);
     E.setReady(state, p);
   }
-  $("setup").hidden = true;
-  $("over").hidden = true;
-  $("table").hidden = false;
   $("table").dataset.rows = bots > 2 ? "2" : "1";
   $("opponents").dataset.n = String(bots);
-  document.documentElement.classList.add("playing"); // the table takes the whole screen
-  window.scrollTo(0, 0);
   render();
 }
 
-// ---------- Statistics (only in this browser) ----------
-
-const LEVELS = ["easy", "normal"];
-const emptyStats = () => Object.fromEntries(LEVELS.map((level) => [level, { games: 0, wins: 0, shithead: 0 }]));
-
-function loadStats() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STATS_KEY));
-    const stats = emptyStats();
-    for (const level of LEVELS) Object.assign(stats[level], saved?.[level]);
-    return stats;
-  } catch {
-    return emptyStats();
-  }
-}
-
-function saveStats(stats) {
-  try {
-    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
-  } catch {}
-}
-
-/** Counts a finished game once: played, won (1st place), Shithead (last place). */
-function recordGame() {
-  if (state.recorded) return;
-  state.recorded = true;
-  const stats = loadStats();
-  const row = stats[levels[1]];
-  const me = state.players[HUMAN];
-  row.games++;
-  if (!state.stalemate && me.place === 1) row.wins++;
-  if (!state.stalemate && me.place === state.players.length) row.shithead++;
-  saveStats(stats);
-}
-
-function renderStats() {
-  const stats = loadStats();
-  const total = { games: 0, wins: 0, shithead: 0 };
-  for (const level of LEVELS) for (const key in total) total[key] += stats[level][key];
-  const row = (name, r, cls = "") => `<tr class="${cls}"><th scope="row">${name}</th><td>${r.games}</td><td>${r.wins}</td><td>${r.shithead}</td></tr>`;
-  const html = total.games
-    ? `<h3>${T.statsH}</h3><table class="stats"><thead><tr><th></th><th scope="col">${T.statsGames}</th><th scope="col">${T.statsWins}</th><th scope="col">${T.statsShithead}</th></tr></thead><tbody>` +
-      row(T.easy, stats.easy) +
-      row(T.normal, stats.normal) +
-      row(T.statsTotal, total, "total") +
-      `</tbody></table><p class="statsnote">${T.statsNote} <button type="button" class="linkbtn" data-reset-stats>${T.statsReset}</button></p>`
-    : "";
-  for (const box of document.querySelectorAll("[data-stats]")) box.innerHTML = html;
-}
-
-document.addEventListener("click", (event) => {
-  if (!event.target.closest("[data-reset-stats]")) return;
-  if (!confirm(T.statsConfirm)) return;
-  try {
-    localStorage.removeItem(STATS_KEY);
-  } catch {}
-  renderStats();
-});
-
-function showOver() {
-  recordGame();
-  renderStats();
-  const me = state.players[HUMAN];
-  const total = state.players.length;
-  $("over-text").textContent = state.stalemate ? T.stalemate : me.place === total ? T.lost : fill(T.won, { place: me.place, total });
-  // In a draw only the players who got out have a place.
-  $("ranking").replaceChildren(
-    ...state.finished.map((p, i) => listItem(`${names[p]}${i === total - 1 ? ` – ${T.shithead}` : ""}`, p === HUMAN ? "you" : "")),
-  );
-  $("over").hidden = false;
-  $("over").querySelector(".overbox").scrollTop = 0;
-  $("btn-again").focus({ preventScroll: true });
-}
-
-function readSettings() {
-  const form = $("setup-form");
-  return { bots: Number(form.bots.value), level: form.level.value, player: form.player.value.trim() };
-}
-
-$("setup-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const settings = readSettings();
-  try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-  } catch {}
-  newGame(settings);
-});
-
-$("btn-again").addEventListener("click", () => newGame(readSettings()));
-
-$("btn-settings").addEventListener("click", () => {
+/** Back to the settings: a running bot turn stops at its next step. */
+function stopGame() {
   gameId++;
   state = null;
-  $("over").hidden = true;
-  $("table").hidden = true;
-  $("setup").hidden = false;
-  document.documentElement.classList.remove("playing");
-  renderStats();
-});
+}
 
-// Restore the last settings.
-try {
-  const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
-  if (saved) {
-    const form = $("setup-form");
-    form.bots.value = String(saved.bots);
-    form.level.value = saved.level;
-    form.player.value = saved.player ?? "";
-  }
-} catch {}
+// ---------- Game over ----------
 
-renderStats();
+/** Ranking, text and statistics (played, won = 1st place, Shithead = last place) via the core frame. */
+function showOver() {
+  const me = state.players[HUMAN];
+  const total = state.players.length;
+  play.over({
+    text: state.stalemate ? T.stalemate : me.place === total ? T.lost : fill(T.won, { place: me.place, total }),
+    // In a draw only the players who got out have a place.
+    ranking: state.finished.map((p, i) => ({ name: names[p], you: p === HUMAN, note: i === total - 1 ? T.shithead : "" })),
+    result: { wins: !state.stalemate && me.place === 1, shithead: !state.stalemate && me.place === total },
+  });
+}

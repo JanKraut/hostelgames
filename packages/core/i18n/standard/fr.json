@@ -117,5 +117,29 @@
     "ctaStratBtn": "Voir la stratégie",
     "ctaRulesH": "Toutes les règles",
     "ctaRulesBtn": "Voir les règles"
+  },
+  "game": {
+    "h1": "Jouer contre des bots",
+    "back": "Règles",
+    "setupH": "Nouvelle partie",
+    "yourName": "Ton prénom",
+    "you": "Toi",
+    "bots": "Bots",
+    "level": "Difficulté",
+    "easy": "Facile",
+    "normal": "Normal",
+    "start": "Lancer la partie",
+    "overH": "Partie terminée",
+    "again": "Rejouer",
+    "settings": "Modifier les réglages",
+    "ctaBtn": "Jouer contre des bots",
+    "botNames": "Lucas/Louis, Chloé/Manon, Hugo/Arthur, Léa/Camille",
+    "statsH": "Tes statistiques",
+    "statsGames": "Parties",
+    "statsWins": "Gagnées",
+    "statsTotal": "Total",
+    "statsReset": "Réinitialiser les statistiques",
+    "statsConfirm": "Vraiment effacer tes statistiques ?",
+    "statsNote": "Enregistré uniquement sur cet appareil."
   }
 }

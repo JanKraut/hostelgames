@@ -18,5 +18,8 @@
   },
   "strategy": {
     "ctaQuickH": "¿Ya están en la mesa?"
+  },
+  "game": {
+    "botNames": "Mateo/Diego, Valentina/Isabella, Santiago/Sebastián, Camila/Mariana"
   }
 }

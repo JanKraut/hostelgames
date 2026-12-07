@@ -117,5 +117,29 @@
     "ctaStratBtn": "Zur Strategie",
     "ctaRulesH": "Alle Regeln",
     "ctaRulesBtn": "Zu den Regeln"
+  },
+  "game": {
+    "h1": "Gegen Bots spielen",
+    "back": "Regeln",
+    "setupH": "Neues Spiel",
+    "yourName": "Dein Name",
+    "you": "Du",
+    "bots": "Bots",
+    "level": "Schwierigkeit",
+    "easy": "Leicht",
+    "normal": "Normal",
+    "start": "Spiel starten",
+    "overH": "Spiel vorbei",
+    "again": "Nochmal spielen",
+    "settings": "Einstellungen ändern",
+    "ctaBtn": "Gegen Bots spielen",
+    "botNames": "Lukas/Jonas, Anna/Marie, Max/Paul, Lena/Sarah",
+    "statsH": "Deine Statistik",
+    "statsGames": "Spiele",
+    "statsWins": "Gewonnen",
+    "statsTotal": "Gesamt",
+    "statsReset": "Statistik zurücksetzen",
+    "statsConfirm": "Statistik wirklich löschen?",
+    "statsNote": "Nur auf diesem Gerät gespeichert."
   }
 }

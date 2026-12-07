@@ -117,5 +117,29 @@
     "ctaStratBtn": "Till strategin",
     "ctaRulesH": "Alla regler",
     "ctaRulesBtn": "Till reglerna"
+  },
+  "game": {
+    "h1": "Spela mot bottar",
+    "back": "Regler",
+    "setupH": "Nytt spel",
+    "yourName": "Ditt namn",
+    "you": "Du",
+    "bots": "Bottar",
+    "level": "Svårighetsgrad",
+    "easy": "Lätt",
+    "normal": "Normal",
+    "start": "Starta spelet",
+    "overH": "Spelet är slut",
+    "again": "Spela igen",
+    "settings": "Ändra inställningar",
+    "ctaBtn": "Spela mot bottar",
+    "botNames": "Erik/Lucas, Elsa/Alice, Oskar/William, Astrid/Maja",
+    "statsH": "Din statistik",
+    "statsGames": "Spel",
+    "statsWins": "Vunna",
+    "statsTotal": "Totalt",
+    "statsReset": "Nollställ statistik",
+    "statsConfirm": "Vill du verkligen radera din statistik?",
+    "statsNote": "Sparas bara på den här enheten."
   }
 }

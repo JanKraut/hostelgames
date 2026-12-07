@@ -117,5 +117,29 @@
     "ctaStratBtn": "Strategiaan",
     "ctaRulesH": "Kaikki säännöt",
     "ctaRulesBtn": "Sääntöihin"
+  },
+  "game": {
+    "h1": "Pelaa botteja vastaan",
+    "back": "Säännöt",
+    "setupH": "Uusi peli",
+    "yourName": "Nimesi",
+    "you": "Sinä",
+    "bots": "Botit",
+    "level": "Vaikeustaso",
+    "easy": "Helppo",
+    "normal": "Normaali",
+    "start": "Aloita peli",
+    "overH": "Peli päättyi",
+    "again": "Pelaa uudelleen",
+    "settings": "Muuta asetuksia",
+    "ctaBtn": "Pelaa botteja vastaan",
+    "botNames": "Eino/Onni, Aino/Helmi, Väinö/Leo, Ella/Sofia",
+    "statsH": "Tilastosi",
+    "statsGames": "Pelit",
+    "statsWins": "Voitot",
+    "statsTotal": "Yhteensä",
+    "statsReset": "Nollaa tilastot",
+    "statsConfirm": "Poistetaanko tilastosi varmasti?",
+    "statsNote": "Tallennettu vain tälle laitteelle."
   }
 }

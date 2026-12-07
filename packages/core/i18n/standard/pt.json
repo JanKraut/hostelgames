@@ -117,5 +117,29 @@
     "ctaStratBtn": "Ir para a estratégia",
     "ctaRulesH": "Todas as regras",
     "ctaRulesBtn": "Ir para as regras"
+  },
+  "game": {
+    "h1": "Joga contra bots",
+    "back": "Regras",
+    "setupH": "Novo jogo",
+    "yourName": "O teu nome",
+    "you": "Tu",
+    "bots": "Bots",
+    "level": "Dificuldade",
+    "easy": "Fácil",
+    "normal": "Normal",
+    "start": "Começar jogo",
+    "overH": "Fim do jogo",
+    "again": "Jogar outra vez",
+    "settings": "Mudar definições",
+    "ctaBtn": "Jogar contra bots",
+    "botNames": "João/Rodrigo, Inês/Mariana, Tiago/Diogo, Beatriz/Leonor",
+    "statsH": "As tuas estatísticas",
+    "statsGames": "Jogos",
+    "statsWins": "Ganhos",
+    "statsTotal": "Total",
+    "statsReset": "Repor estatísticas",
+    "statsConfirm": "Apagar mesmo as tuas estatísticas?",
+    "statsNote": "Guardado só neste dispositivo."
   }
 }

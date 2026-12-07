@@ -1,0 +1,122 @@
+// Tests for the building blocks of the game pages (includes/blocks.njk, figures.njk, play.njk), without a browser.
+// Run: npm test -w @hostelgames/core
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import nunjucks from "nunjucks";
+
+const INCLUDES = fileURLToPath(new URL("../includes/", import.meta.url));
+const env = new nunjucks.Environment(new nunjucks.FileSystemLoader(INCLUDES), { autoescape: true });
+/** Renders a template string with the core includes; whitespace collapsed for easier matching. */
+const render = (source, data = {}) => env.renderString(source, data).replace(/\s+/g, " ").trim();
+const count = (html, needle) => html.split(needle).length - 1;
+
+test("section: heading, optional lead, content of the call block", () => {
+  const html = render(`{% from "blocks.njk" import section %}{% call section("swap", "Swap", "Before the start") %}<p>x</p>{% endcall %}`);
+  assert.match(html, /^<section id="swap"> <h2>Swap<\/h2> <p class="lead">Before the start<\/p> <p>x<\/p> <\/section>$/);
+  assert.doesNotMatch(render(`{% from "blocks.njk" import section %}{% call section("a", "A") %}{% endcall %}`), /lead/);
+});
+
+test("decide: question, branches with optional text and steps, next line", () => {
+  const html = render(`{% from "blocks.njk" import decide %}{{ decide(d) }}`, {
+    d: { q: "Draw or take?", branches: [{ h: "Draw", p: "From the stock", steps: ["Look", "Keep"] }, { h: "Take" }], next: "Then…" },
+  });
+  assert.equal(count(html, 'class="br"'), 2);
+  assert.equal(count(html, "<li>"), 2);
+  assert.equal(count(html, 'class="bp"'), 1);
+  assert.match(html, /<p class="dnext">Then…<\/p>/);
+  assert.doesNotMatch(html, /dqs/);
+});
+
+test("chBlock: heading and text, or more content as call block", () => {
+  assert.match(render(`{% from "blocks.njk" import chBlock %}{{ chBlock("Deal", "5 each") }}`), /^<div class="ch-block"> <h3>Deal<\/h3> <p>5 each<\/p> <\/div>$/);
+  assert.match(render(`{% from "blocks.njk" import chBlock %}{% call chBlock("Values") %}<ul></ul>{% endcall %}`), /<h3>Values<\/h3> <ul><\/ul>/);
+});
+
+test("specials: one card, overlapping cards, fan of four, tag, note, list, extra line", () => {
+  const html = render(`{% from "figures.njk" import specials %}{{ specials(items, "Four of a kind burns") }}`, {
+    items: [
+      { cards: [["2", "♣"]], h: "Reset", p: "Anything goes", tag: { text: "Anytime", kind: "any" }, note: "Default: 2" },
+      { cards: [["7", "♣"], ["8", "♦"]], h: "Peek", list: ["Own card"] },
+      { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], h: "Burn" },
+    ],
+  });
+  assert.equal(count(html, 'class="sp"'), 3);
+  assert.match(html, /<span class="sp-tag any">Anytime<\/span>/);
+  assert.match(html, /class="sp-default">Default: 2</);
+  assert.match(html, /class="sp-cards"/);
+  assert.match(html, /class="four"/);
+  assert.match(html, /<ul class="sp-list"><li>Own card<\/li><\/ul>/);
+  assert.match(html, /<p class="sp-extra">Four of a kind burns<\/p>/);
+});
+
+test("ruleCards, cardPoints, tariff", () => {
+  const cards = render(`{% from "figures.njk" import ruleCards %}{{ ruleCards([{ card: ["7", "♥"], id: "7", h: "Seven", p: "Draw two" }]) }}`);
+  assert.match(cards, /^<div class="rulecards two"> <div class="rulecard" id="card-7">/);
+  assert.match(cards, /<h3>Seven<\/h3> <p>Draw two<\/p>/);
+
+  const points = render(`{% from "figures.njk" import cardPoints %}{{ cardPoints(items) }}`, {
+    items: [{ cards: [["K", "♥"]], value: "0", best: true }, { cards: [["J", "♣"], ["Q", "♥"]], value: "10", label: "Face cards" }],
+  });
+  assert.equal(count(points, "<li"), 2);
+  assert.match(points, /<li class="best">/);
+  assert.match(points, /class="pt-cards"/);
+  assert.match(points, /<span class="pt-label">Face cards<\/span>/);
+
+  const table = render(`{% from "figures.njk" import tariff %}{{ tariff(["Game", "Points"], [["Sauspiel", "20"], ["Solo", "50"]]) }}`);
+  assert.equal(count(table, '<th scope="col">'), 2);
+  assert.equal(count(table, '<th scope="row">'), 2);
+  assert.match(table, /<th scope="row">Solo<\/th><td>50<\/td>/);
+});
+
+test("trumpRows, hands, rolls, odds", () => {
+  const trumps = render(`{% from "figures.njk" import trumpRows %}{{ trumpRows([{ label: "Queens", cards: [["Q", "♣"], ["Q", "♠"]] }], "Trump order") }}`);
+  assert.match(trumps, /<div class="trumps" role="img" aria-label="Trump order">/);
+  assert.match(trumps, /<p class="tp-label">Queens<\/p>/);
+
+  const hands = render(`{% from "figures.njk" import hands %}{{ hands([{ h: "Strong", cards: [["A", "♣"]], p: "Play it" }], "Example hands") }}`);
+  assert.match(hands, /<div class="hand"> <h3>Strong<\/h3> <div class="hand-cards" aria-hidden="true">/);
+
+  const rolls = render(`{% from "figures.njk" import rolls %}{{ rolls([{ n: "1st", dice: [2, [5, "held"]] }], "Example") }}`);
+  assert.match(rolls, /<p class="roll-n">1st<\/p>/);
+  assert.match(rolls, /held/);
+
+  const odds = render(`{% from "figures.njk" import odds %}{{ odds([{ dice: [[6, "held"], 0], goal: "a six", pct: "17 %" }]) }}`);
+  assert.match(odds, /<span class="odds-goal">a six<\/span> <b class="odds-pct">17 %<\/b>/);
+});
+
+test("play frame: settings from playOptions, the game's table, game over, texts for the script", () => {
+  const page = (playOptions) =>
+    env
+      .getTemplate("play.njk")
+      .render({
+        lang: { path: "/", t: { game: { back: "Rules", h1: "Play", sub: "x", easy: "Easy", normal: "Normal", hard: "Hard", you: "You" } } },
+        playTable: '<div id="board"></div>',
+        playOptions,
+      })
+      .replace(/\s+/g, " ");
+  // sitehead.njk needs the whole site: an empty include stands in for it here.
+  const loader = env.loaders[0];
+  const original = loader.getSource.bind(loader);
+  loader.getSource = (name) => (name === "sitehead.njk" ? { src: "", path: name, noCache: true } : original(name));
+  try {
+    const standard = page();
+    assert.equal(count(standard, 'name="bots"'), 4);
+    assert.match(standard, /name="bots" value="2" checked/);
+    assert.match(standard, /name="level" value="normal" checked/);
+    assert.match(standard, /<section id="table" class="js-only table" hidden> <div class="topbar">.*<div id="board"><\/div>/);
+    assert.match(standard, /<section id="over"/);
+    assert.match(standard, /id="play-levels">\["easy","normal"\]</);
+
+    const custom = page({ bots: [1, 2], botsDefault: 1, levels: ["normal", "hard"], levelDefault: "hard" });
+    assert.equal(count(custom, 'name="bots"'), 2);
+    assert.match(custom, /name="bots" value="1" checked/);
+    assert.match(custom, /value="hard" checked><span>Hard<\/span>/);
+
+    const single = page({ levels: ["normal"] });
+    assert.match(single, /<input type="hidden" name="level" value="normal">/);
+    assert.equal(count(single, "<legend>"), 1); // only "bots", no level choice
+  } finally {
+    loader.getSource = original;
+  }
+});

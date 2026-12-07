@@ -117,5 +117,29 @@
     "ctaStratBtn": "Na strategii",
     "ctaRulesH": "Všechna pravidla",
     "ctaRulesBtn": "Na pravidla"
+  },
+  "game": {
+    "h1": "Hraj proti botům",
+    "back": "Pravidla",
+    "setupH": "Nová hra",
+    "yourName": "Tvoje jméno",
+    "you": "Ty",
+    "bots": "Boti",
+    "level": "Obtížnost",
+    "easy": "Lehká",
+    "normal": "Normální",
+    "start": "Začít hru",
+    "overH": "Konec hry",
+    "again": "Hrát znovu",
+    "settings": "Změnit nastavení",
+    "ctaBtn": "Hrát proti botům",
+    "botNames": "Jakub/Jan, Tereza/Anna, Tomáš/Petr, Eliška/Klára",
+    "statsH": "Tvoje statistiky",
+    "statsGames": "Hry",
+    "statsWins": "Výhry",
+    "statsTotal": "Celkem",
+    "statsReset": "Vynulovat statistiky",
+    "statsConfirm": "Opravdu smazat statistiky?",
+    "statsNote": "Uloženo jen v tomto zařízení."
   }
 }

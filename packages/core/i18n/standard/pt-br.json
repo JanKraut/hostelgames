@@ -35,5 +35,19 @@
   },
   "quick": {
     "ctaStratH": "Jogue melhor"
+  },
+  "game": {
+    "h1": "Jogue contra bots",
+    "yourName": "Seu nome",
+    "you": "Você",
+    "overH": "Fim de jogo",
+    "again": "Jogar de novo",
+    "settings": "Mudar configurações",
+    "botNames": "Gabriel/Rafael, Júlia/Beatriz, Pedro/Lucas, Larissa/Fernanda",
+    "statsH": "Suas estatísticas",
+    "statsWins": "Vitórias",
+    "statsReset": "Zerar estatísticas",
+    "statsConfirm": "Apagar mesmo suas estatísticas?",
+    "statsNote": "Salvo só neste aparelho."
   }
 }
