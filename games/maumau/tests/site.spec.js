@@ -31,6 +31,6 @@ for (const lang of languages) {
     await open(page, lang, "quickstart/");
     await expect(page.locator(".ch-specials li")).toHaveCount(3);
     await expect(page.locator(".ch-rows li")).toHaveCount(2);
-    await expect(page.locator(".ch-vals li")).toHaveCount(8);
+    await expect(page.locator(".ch-pts li")).toHaveCount(8);
   });
 }

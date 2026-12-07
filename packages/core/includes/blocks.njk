@@ -212,13 +212,23 @@
 {#- Lists of the cheat sheet with mini cards (inside a chBlock; styles in 10-quickstart.css).
     Cards are [rank, suit, extra class?]; a rank without suit is a range like "2–10". -#}
 
-{#- Card values: items [{ card: ["K", "♥♦"], value: "0", best? }, …]; best = highlighted. -#}
-{% macro chVals(items) -%}
-<ul class="ch-vals" role="list">
+{#- Card values: items [{ card: ["K", "♥♦"], value: "0", best? }, …]; best = highlighted.
+    style "vals" (default: card and value in a row of chips), "inline" (four tiles, value next to the
+    card, Bridge honours), "tiles" (tiles with the value under the card, Mau-Mau points). -#}
+{% macro chVals(items, style="vals") -%}
+{%- if style == "inline" %}
+<div class="ch-honors" aria-hidden="true">
+          {%- for item in items %}
+          <span>{{ chCard(item.card[0], item.card[1], item.card[2]) }}<b>{{ item.value }}</b></span>
+          {%- endfor %}
+        </div>
+{%- else %}
+<ul class="{{ 'ch-pts' if style == 'tiles' else 'ch-vals' }}" role="list">
           {%- for item in items %}
           <li{% if item.best %} class="best"{% endif %}>{{ chCard(item.card[0], item.card[1], item.card[2], true) }}<b>{{ item.value }}</b></li>
           {%- endfor %}
         </ul>
+{%- endif %}
 {%- endmacro %}
 
 {#- Special cards: items [{ cards: [["2", "♣"]], text, kind?: "any"|"order", wide? }, …];

@@ -48,6 +48,9 @@ test("cheat sheet lists: values, special cards, powers, trumps, legend, note", (
   assert.match(vals, /<span class="ch-card" aria-hidden="true">2–10<\/span>/);
   assert.match(vals, /<span class="ch-card j" aria-hidden="true">★<\/span>/);
 
+  assert.match(render(`{% from "blocks.njk" import chVals %}{{ chVals([{ card: ["A", "♠"], value: "4" }], "inline") }}`), /^<div class="ch-honors" aria-hidden="true"> <span><span class="ch-card">A<small>♠<\/small><\/span><b>4<\/b><\/span> <\/div>$/);
+  assert.match(render(`{% from "blocks.njk" import chVals %}{{ chVals([{ card: ["J", "♣"], value: "20" }], "tiles") }}`), /^<ul class="ch-pts" role="list"> <li><span class="ch-card" aria-hidden="true">J<small>♣<\/small><\/span><b>20<\/b><\/li> <\/ul>$/);
+
   const specials = render(`{% from "blocks.njk" import chSpecials %}{{ chSpecials(items) }}`, {
     items: [{ cards: [["2", "♣"]], text: "<b>Reset</b>", kind: "any" }, { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], text: "Burn", wide: true }],
   });

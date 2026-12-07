@@ -30,7 +30,7 @@
       {% endcall %}
 
       {% call chBlock(k.hcpH) %}
-        {{ chVals([{ card: ["A", "♠"], value: "4" }, { card: ["K", "♥"], value: "3" }, { card: ["Q", "♦"], value: "2" }, { card: ["J", "♣"], value: "1" }]) }}
+        {{ chVals([{ card: ["A", "♠"], value: "4" }, { card: ["K", "♥"], value: "3" }, { card: ["Q", "♦"], value: "2" }, { card: ["J", "♣"], value: "1" }], "inline") }}
         <ul class="ch-targets">
           {%- for item in k.hcpTargets %}
           <li><b>{{ item.pts }}</b><span>{{ item.label }}</span></li>
