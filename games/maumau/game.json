@@ -1,7 +1,6 @@
 {
   "slug": "maumau",
   "name": "Mau-Mau",
-  "tagline": "Match the suit or the rank, shout “Mau” – first to empty their hand wins",
   "category": "cards",
   "status": "draft",
   "languages": ["en", "de"],

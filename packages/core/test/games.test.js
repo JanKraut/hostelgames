@@ -6,13 +6,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
-import games, { readGame, visibleGames } from "../lib/games.js";
+import games, { gameTitle, readGame, visibleGames } from "../lib/games.js";
 import { createLanguages } from "../lib/languages.js";
 
 const BASE = {
   slug: "kniffel",
   name: "Kniffel",
-  tagline: "Test",
   category: "dice",
   status: "draft",
   languages: ["en", "de"],
@@ -57,6 +56,7 @@ for (const [what, change, message] of [
   ["section twice", { sections: ["setup", "how-to-play", "variants", "faq", "faq"] }, /twice/],
   ["scoring before how-to-play", { sections: ["setup", "scoring", "how-to-play", "variants", "faq"] }, /in this order/],
   ["path set by hand", { path: "foo" }, /remove "path"/],
+  ["tagline in game.json", { tagline: "Test" }, /remove "tagline"/],
   ["bad players", { players: { min: 4, max: 2 } }, /"players"/],
   ["bad alternateName", { alternateName: "Shithead" }, /"alternateName"/],
 ]) {
@@ -104,6 +104,38 @@ test("the games in this repo are valid, drafts are hidden live", () => {
   const live = visibleGames({ indexable: true });
   assert.ok(live.every((game) => game.status === "live"));
   assert.equal(visibleGames({ indexable: false }).length, all.length);
+});
+
+test("gameTitle: name or h1 and tagline of a language, then its fallback and English, then game.json", () => {
+  const file = gameDir({ ...BASE, languages: ["en", "de", "es", "es-419"] }, ["index.njk"], {
+    en: { h1: "Yatzy", tagline: "Five dice" },
+    de: { h1: "Kniffel", tagline: "Fünf Würfel" },
+    es: { h1: "Generala" },
+    "es-419": { sub: "only what differs" },
+  });
+  const game = { ...readGame(file), dir: pathToFileURL(file.replace("game.json", "")) };
+  assert.deepEqual(gameTitle(game, "de"), { name: "Kniffel", tagline: "Fünf Würfel" });
+  assert.deepEqual(gameTitle(game, "es"), { name: "Generala", tagline: "Five dice" });
+  assert.deepEqual(gameTitle(game, "es-419"), { name: "Generala", tagline: "Five dice" });
+  assert.deepEqual(gameTitle(game, "fr"), { name: "Yatzy", tagline: "Five dice" });
+
+  // "name" wins over "h1" (when the heading is more than the name), in every language.
+  const named = gameDir(BASE, ["index.njk"], { en: { h1: "Kniffel in 3 minutes", name: "Kniffel" }, de: { h1: "Kniffel in 3 Minuten" } });
+  assert.equal(gameTitle({ ...readGame(named), dir: pathToFileURL(named.replace("game.json", "")) }, "de").name, "Kniffel");
+
+  // Without texts: the name from game.json, no tagline.
+  const bare = gameDir(BASE);
+  assert.deepEqual(gameTitle({ ...readGame(bare), dir: pathToFileURL(bare.replace("game.json", "")) }, "de"), { name: "Kniffel" });
+});
+
+test("every game in this repo has its name and tagline in en and de (hub page)", () => {
+  for (const game of games()) {
+    for (const code of ["en", "de"]) {
+      const { name, tagline } = gameTitle(game, code);
+      assert.ok(name && !/&nbsp;|</.test(name), `${game.slug} ${code}: name "${name}" – set "name" in common.json if "h1" is more than the name`);
+      assert.ok(tagline, `${game.slug} ${code}: "tagline" missing in src/_data/i18n/${code}/common.json`);
+    }
+  }
 });
 
 test("filter tags come from game.json", async () => {

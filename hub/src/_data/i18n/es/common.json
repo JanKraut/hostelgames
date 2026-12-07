@@ -29,51 +29,39 @@
   "draft": "Borrador – solo vista previa",
   "games": {
     "asshole": {
-      "name": "Asshole",
       "tagline": "Gana y conviértete en rey; pierde y entrega tus mejores cartas"
     },
     "bridge": {
-      "name": "Bridge",
       "tagline": "Cuatro jugadores, dos parejas, trece bazas: declara tu contrato y juega el muerto"
     },
     "cabo": {
-      "name": "Cabo",
       "tagline": "Mira, cambia y recuerda: canta Cabo con la mano más baja"
     },
     "cambio": {
-      "name": "Cambio",
       "tagline": "Cuatro cartas ocultas y buena memoria: gana la suma más baja"
     },
     "doppelkopf": {
-      "name": "Doppelkopf",
       "tagline": "El juego de bazas favorito de Alemania: 48 cartas, Re contra Kontra, 121 puntos para ganar"
     },
     "jule": {
-      "name": "Jule",
       "tagline": "Un dado, seis números seguidos… y vuelta atrás"
     },
     "kingscup": {
-      "name": "King’s Cup",
       "tagline": "Una baraja, un vaso, trece reglas: no rompas el círculo"
     },
     "kniffel": {
-      "name": "Kniffel",
       "tagline": "Cinco dados, tres tiradas, trece casillas: a por el Kniffel"
     },
     "maumau": {
-      "name": "Mau-Mau",
       "tagline": "Echa el mismo palo o el mismo número, grita «Mau»: gana quien se quede sin cartas primero"
     },
     "president": {
-      "name": "President",
       "tagline": "Quédate sin cartas primero, conviértete en President y haz que el Scum te dé sus mejores cartas"
     },
     "schafkopf": {
-      "name": "Schafkopf",
       "tagline": "El clásico de Baviera: cuatro jugadores, Ober y Unter como triunfos, 61 puntos para ganar"
     },
     "shithead": {
-      "name": "Shithead",
       "tagline": "El juego de cartas de todos los hostels del mundo"
     }
   },

@@ -38,7 +38,7 @@
 {#- href attribute, or nothing for a page that doesn't exist yet (the entry stays, without a link). -#}
 {% macro href(url) -%}{% if url %} href="{{ url }}"{% endif %}{%- endmacro %}
 
-{#- Name of a game: from the hub's texts (games.<slug>.name), otherwise game.json. -#}
+{#- Name of a game in the page's language (t.games.<slug>.name, from the game's texts, see _data/languages.js), otherwise game.json. -#}
 {% macro gameName(game, t) -%}{{ t.games[game.slug].name if (t.games and t.games[game.slug] and t.games[game.slug].name) else game.name }}{%- endmacro %}
 
 {% macro players(game, t) -%}

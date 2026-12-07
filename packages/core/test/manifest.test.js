@@ -11,7 +11,8 @@ import { buildManifest } from "../lib/manifest.js";
 
 test("buildManifest includes svg and whichever PNG icons exist", () => {
   const dir = mkdtempSync(join(tmpdir(), "manifest-"));
-  const game = { name: "Demo", tagline: "Fast card game" };
+  const game = { name: "Demo" };
+  const texts = { tagline: "Fast card game" };
   assert.deepEqual(
     buildManifest(game, dir).icons.map((i) => i.src),
     ["assets/favicon.svg"],
@@ -19,7 +20,7 @@ test("buildManifest includes svg and whichever PNG icons exist", () => {
   writeFileSync(join(dir, "icon-192.png"), "");
   writeFileSync(join(dir, "icon-512.png"), "");
   writeFileSync(join(dir, "icon-maskable-512.png"), "");
-  const manifest = buildManifest(game, dir);
+  const manifest = buildManifest(game, dir, texts);
   assert.equal(manifest.name, "Demo");
   assert.equal(manifest.short_name, "Demo");
   assert.equal(manifest.description, "Fast card game");

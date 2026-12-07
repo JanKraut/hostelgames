@@ -3,6 +3,7 @@
 //
 //   npm run new-game -- <slug> --name "Skat" [--family trick|shedding|climbing|golf|dice|drinking]
 //                              [--category cards|dice|drinking] [--domain https://skatgame.de] [--tagline "…"]
+//   (--tagline: the English line for the hub page, "tagline" in src/_data/i18n/en/common.json)
 //   npm run new-game -- --families      lists the families
 //
 // What it makes: game.json (status draft, languages en + de, pages, sections of the rules page),
@@ -102,7 +103,6 @@ const sections = [...blocks.map((block) => SECTIONS[block].id), "variants", "faq
 const game = {
   slug,
   name,
-  tagline: opts.tagline ?? "TODO: one line for the start page",
   ...(opts.domain ? { domain: opts.domain.replace(/\/$/, "") } : {}),
   category,
   status: "draft",
@@ -175,11 +175,13 @@ for (const code of ["en", "de"]) {
     next: RULES[code].quizNext,
     questions: quizQuestions(family, code),
   }));
+  // Name and tagline on the hub page come from common.json: h1 and tagline (--tagline: English).
+  const common = readJson(`src/_data/i18n/${code}/common.json`);
+  if (code === "en" && opts.tagline) common.tagline = opts.tagline;
   if (family.common) {
-    const common = readJson(`src/_data/i18n/${code}/common.json`);
     for (const [key, value] of Object.entries(fillTexts(family.common[code]))) common[key] = { ...common[key], ...value };
-    writeJson(`src/_data/i18n/${code}/common.json`, common);
   }
+  writeJson(`src/_data/i18n/${code}/common.json`, common);
 }
 
 // ---------- pictures: header, fact sheet, favicon ----------
@@ -222,8 +224,8 @@ run("README table", [process.execPath, "scripts/readme-games.js"]);
 console.log(`
 Next steps:
   1. Texts: games/${slug}/src/_data/i18n/de/ + en/ (one file per page, all "TODO" – npm run check lists them),
-     quiz questions in quiz.json (check each against the rules), rules for the game in games/${slug}/CLAUDE.md,
-     tagline and facts in game.json.
+     tagline for the hub page in common.json (en + de), quiz questions in quiz.json (check each against
+     the rules), rules for the game in games/${slug}/CLAUDE.md, facts in game.json.
   2. Pictures: src/_includes/hero-art.njk, factsheet-art.njk, src/assets/favicon.svg; cards and dice
      in the building blocks of src/index.njk. Sections: "sections" in game.json (one place).
   3. npm run build -- ${slug}   ·   npm start -- ${slug}   ·   npm test -- ${slug}`);

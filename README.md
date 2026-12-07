@@ -136,8 +136,8 @@ Danach nur noch Inhalt:
 
 1. Texte in `src/_data/i18n/de/` und `en/` (eine Datei pro Seite): Jeder offene Text beginnt mit `TODO`,
    `npm run check -- <slug>` listet sie. Spielregeln und Begriffe in die `CLAUDE.md`
-   (Aufbau: [`docs/vorlage-spiel-claude.md`](docs/vorlage-spiel-claude.md)), Tagline und
-   Steckbrief in `game.json` (Felder siehe unten).
+   (Aufbau: [`docs/vorlage-spiel-claude.md`](docs/vorlage-spiel-claude.md)), Tagline für die Startseite
+   in `common.json` (`tagline`, de + en; `--tagline` füllt en), Steckbrief in `game.json` (Felder siehe unten).
 2. Bilder: `src/_includes/hero-art.njk` (Kopf), `factsheet-art.njk` (Steckbrief), Favicon
    `src/assets/favicon.svg` (danach `node scripts/generate-icons.js <slug> --force`).
 3. Spielspezifische Abschnitte der Regelseite kommen zwischen Spielablauf (`how-to-play`) und
@@ -173,7 +173,7 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | Feld | Beispiel | Bedeutung |
 | --- | --- | --- |
 | `slug` | `"shithead"` | Kurzname: Ordner im Repo, Paket `@hostelgames/<slug>`, Offline-Cache |
-| `name`, `tagline` | `"Shithead"` | Name und eine Zeile für die Startseite |
+| `name` | `"Shithead"` | englischer Name (Sortierung, Rückfall). Name und Zeile auf der Startseite je Sprache kommen aus den Texten des Spiels: `h1` (oder `name`, wenn `h1` mehr als der Name ist) und `tagline` in `src/_data/i18n/<code>/common.json` (`gameTitle()` in `packages/core/lib/games.js`); `tagline` in der `game.json` ist ein Fehler |
 | `domain` | `"https://shitheadgame.de"` | eigene Domain (optional); daraus der Ordner `shitheadgame` |
 | `category` | `"cards"` / `"dice"` / `"drinking"` | Abschnitt auf der Startseite (Kartenspiele, Würfelspiele, Trinkspiele); Liste und Reihenfolge: `CATEGORIES` in `packages/core/lib/games.js` |
 | `status` | `"draft"` / `"live"` | `draft`: nur in der Vorschau (GitHub Pages, mit Hinweis), nicht auf hostelgames.com, kein Deploy auf die eigene Domain |
