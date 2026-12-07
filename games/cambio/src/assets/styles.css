@@ -6,8 +6,9 @@
    Gemeinsame Bausteine (Kartenfächer, Ziel, Abschnittsnavigation, Schritte, Varianten,
    FAQ, Steckbrief …) stehen in core.css; hier steht nur, was dieses Spiel anders macht.
 
-   Entscheidung, Fähigkeiten und Kartenwerte kommen aus den Core-Blöcken (decide, specials,
-   cardPoints). Nur für Cambio: .dv-note, .grid4vis, .card.joker, .stackvis, .sumvis.
+   Entscheidung, Fähigkeiten und Kartenwerte kommen aus den Core-Blöcken (decide, specials mit
+   group "overlap", cardPoints style "boxes"). Nur für Cambio: .dv-note, .grid4vis, .card.joker,
+   .stackvis, .sumvis.
    ========================================================================== */
 
 /* ---------- Gelbe Grafik-Fläche und Beschriftungen ---------- */

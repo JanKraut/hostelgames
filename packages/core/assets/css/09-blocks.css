@@ -530,28 +530,113 @@ ol.steps p {
   font-size: 1.1rem;
 }
 
-/* figures.njk cardPoints: several cards in one box, a label under the value, the best card */
-.pt-cards {
-  display: flex;
+/* figures.njk cardPoints style "felt": small cards with their value on felt (Cabo) */
+.values {
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
 }
 
-.pt-cards .card + .card {
-  margin-left: -18px;
+.values.felt {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.2rem, 1fr));
+  gap: 0.7rem 0.4rem;
+  padding: 1rem 0.8rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
 }
 
-.pt-label {
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.25;
+.values.felt li {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+}
+
+.values.felt li > span {
+  font-family: var(--font-cards);
+  font-weight: var(--font-cards-weight);
+  font-size: 1.05rem;
+}
+
+/* The best card (e.g. the red king) */
+.values.felt .best .card {
+  outline: 3px solid var(--gold-line);
+  outline-offset: 2px;
+}
+
+/* figures.njk cardPoints style "boxes": card, big value and label in a box (Cambio) */
+.values.boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+@media (min-width: 30rem) {
+  .values.boxes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.values.boxes li {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.9rem 0.5rem 0.7rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
   text-align: center;
 }
 
-.points li.best {
-  border-color: var(--gold-line);
+.values.boxes li > .card,
+.values.boxes .v-pair {
+  margin-bottom: 0.45rem;
 }
 
-.points.wide {
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+/* :where keeps these as weak as before, so the cards keep their own sizes */
+:where(.values.boxes) b {
+  color: var(--ink-strong);
+  font-family: var(--font-cards);
+  font-weight: var(--font-cards-weight);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+:where(.values.boxes) span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Two cards, the second tilted: card values ("boxes") and specials group "overlap" (Cambio) */
+.v-pair,
+.sp-group.overlap {
+  display: flex;
+}
+
+.v-pair .card + .card,
+.sp-group.overlap .card + .card {
+  margin-left: -22px;
+  transform: rotate(6deg);
+}
+
+/* figures.njk specials group "tilt": small cards, the second tilted (Cabo) */
+.sp-group.tilt {
+  display: flex;
+  justify-content: center;
+}
+
+.sp-group.tilt .card + .card {
+  margin-left: -12px;
+  transform: rotate(8deg);
+}
+
+/* specials group "overlap" in a special-card box: a bit less overlap, always room for two cards */
+.sp .sp-group.overlap {
+  min-width: 70px;
+}
+
+.sp .sp-group.overlap .card + .card {
+  margin-left: -18px;
 }
 
 /* Swap example diagram on strategy pages */

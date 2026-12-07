@@ -25,9 +25,9 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 - `cheatSheet(k.h, two=true)` (`{% call %}…{% endcall %}`) + `chRule(icon, heading, text, extra="")` + `chBlock(heading, text="", extra="")` (optional als `{% call %}` für Listen) + `chRows([[badge, text, klasse?], …], round=false)` (Zeilen mit Abzeichen) – Spickzettel auf `quickstart.njk`.
 
 **Bild-Blöcke (`figures.njk`)** – Karten als `[rang, farbe, extra?]`, Würfel wie bei `dice()`:
-- `specials([{ cards, h, p, tag?: { text, kind: "any"|"order" }, note?, list? }], extra="")` – Sonderkarten/Kräfte (`.specials`): 1 Karte normal, 2–3 überlappend, 4 als Fächer.
+- `specials([{ cards, h, p, tag?: { text, kind: "any"|"order" }, note?, list? }], extra="")` – Sonderkarten/Kräfte (`.specials`): 1 Karte normal, 2–3 überlappend, 4 als Fächer. Mit `group: "tilt"` (Cabo) oder `"overlap"` (Cambio) stehen alle Karten klein nebeneinander, die zweite schräg.
 - `ruleCards([{ card, id?, h, p, wide? }], two=true)` – eine Box pro Karte (`.rulecards`), `id` → `#card-<id>`, `wide` = ganze Zeile.
-- `cardPoints([{ cards, value, label?, best? }], size="xs", pip=true)` – Kartenwerte (`.points`); `size: "sm"` = größere Karten, mit `label` werden die Kästen breiter, `pip=false` = Karten ohne großes Symbol.
+- `cardPoints([{ cards, value, label?, best? }], size="xs", pip=true, style="points")` – Kartenwerte: `"points"` Kästen auf Papier (Doppelkopf, Bridge …), `"felt"` kleine Karten mit Wert auf Filz (Cabo), `"boxes"` große Kästen mit Wert und Beschriftung (Cambio).
 - `tariff(["Spiel", "Punkte"], [["Sauspiel", "20"], …])` – Wertungs-/Ansagetabelle (`.tariff`).
 - `trumpRows([{ label, cards }], ariaLabel, size="sm")` – Trumpfreihen auf Filz (`.trumps`).
 - `hands([{ h, cards, p }], ariaLabel)` – Beispielhände (`.hands`).

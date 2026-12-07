@@ -12,13 +12,16 @@
       cards  1 card = normal size, 2–3 overlap (.sp-cards, 3: .sp-triple), 4 = fan of four (.four)
       tag    small label after the heading, kind "any" (green) or "order" (gold)
       note   small line under the text (e.g. "Default: 2"), list = bullet points under the text
-    extra: a line under all boxes (HTML, optional). -#}
-{% macro specials(items, extra="") -%}
+    extra: a line under all boxes (HTML, optional).
+    group: all cards small and side by side, also a single one – "tilt" (second card tilted, Cabo) or
+    "overlap" (overlapping more, Cambio). -#}
+{% macro specials(items, extra="", group="") -%}
 <div class="specials">
   {%- for item in items %}
   {%- set n = item.cards.length %}
   <div class="sp">
-    {%- if n == 1 %}{{ card(item.cards[0][0], item.cards[0][1], "sm", item.cards[0][2]) }}
+    {%- if group %}<div class="sp-group {{ group }}">{% for c in item.cards %}{{ card(c[0], c[1], "xs", c[2]) }}{% endfor %}</div>
+    {%- elif n == 1 %}{{ card(item.cards[0][0], item.cards[0][1], "sm", item.cards[0][2]) }}
     {%- else %}<div class="{{ 'four' if n == 4 else ('sp-cards sp-triple' if n == 3 else 'sp-cards') }}">{{ cardRow(item.cards, "xs") }}</div>{% endif %}
     <div>
       <h3>{{ item.h }}{% if item.tag %} <span class="sp-tag {{ item.tag.kind }}">{{ item.tag.text }}</span>{% endif %}</h3>
@@ -53,22 +56,35 @@
 </div>
 {%- endmacro %}
 
-{#- Card values (Cabo, Cambio …): a grid of cards with their points.
+{#- Card values: cards with their points, in one of three looks.
     items: [{ cards: [["K", "♥"]], value: "0", label?, best? }, …]; best = highlighted (best card).
-    size "xs" | "sm" (card size); with labels the boxes get wider (.points.wide);
-    pip=false: single cards without the big suit in the middle (only rank and suit in the corner). -#}
-{% macro cardPoints(items, size="xs", pip=true) -%}
-{%- set labelled = false %}{% for item in items %}{% if item.label %}{% set labelled = true %}{% endif %}{% endfor %}
-<ul class="points{% if labelled %} wide{% endif %}" role="list">
+    style "points" (default: boxes on paper, Doppelkopf, Bridge, Mau-Mau, Schafkopf; size "xs" | "sm",
+          pip=false = cards without the big suit),
+          "felt"  (small cards with their value on felt, Cabo),
+          "boxes" (big boxes with card, value and label, two cards tilted, Cambio). -#}
+{% macro cardPoints(items, size="xs", pip=true, style="points") -%}
+{%- if style == "felt" %}
+<ul class="values felt" role="list">
   {%- for item in items %}
-  <li{% if item.best %} class="best"{% endif %}>
-    {%- if item.cards.length == 1 %}{{ card(item.cards[0][0], item.cards[0][1], size, item.cards[0][2], pip) }}
-    {%- else %}<span class="pt-cards">{{ cardRow(item.cards, size) }}</span>{% endif %}
-    <b>{{ item.value }}</b>
-    {%- if item.label %}<span class="pt-label">{{ item.label }}</span>{% endif %}
-  </li>
+  <li{% if item.best %} class="best"{% endif %}>{{ card(item.cards[0][0], item.cards[0][1], "xs", item.cards[0][2]) }}<span>{{ item.value }}</span></li>
   {%- endfor %}
 </ul>
+{%- elif style == "boxes" %}
+<ul class="values boxes">
+  {%- for item in items %}
+  <li>
+    {%- if item.cards.length == 1 %}{{ card(item.cards[0][0], item.cards[0][1], "sm", item.cards[0][2], item.cards[0][2] != "joker") }}
+    {%- else %}<div class="v-pair">{% for c in item.cards %}{{ card(c[0], c[1], "sm", c[2]) }}{% endfor %}</div>{% endif -%}
+    <b>{{ item.value }}</b><span>{{ item.label }}</span></li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<ul class="points" role="list">
+  {%- for item in items %}
+  <li>{{ card(item.cards[0][0], item.cards[0][1], size, item.cards[0][2], pip) }}<b>{{ item.value }}</b></li>
+  {%- endfor %}
+</ul>
+{%- endif %}
 {%- endmacro %}
 
 {#- Table for scores, tariffs, announcements (Schafkopf, Doppelkopf, Bridge …).

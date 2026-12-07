@@ -68,15 +68,16 @@ test("ruleCards, cardPoints, tariff", () => {
   assert.match(cards, /^<div class="rulecards two"> <div class="rulecard" id="card-7">/);
   assert.match(cards, /<h3>Seven<\/h3> <p>Draw two<\/p>/);
 
-  const points = render(`{% from "figures.njk" import cardPoints %}{{ cardPoints(items) }}`, {
-    items: [{ cards: [["K", "♥"]], value: "0", best: true }, { cards: [["J", "♣"], ["Q", "♥"]], value: "10", label: "Face cards" }],
+  const points = render(`{% from "figures.njk" import cardPoints %}{{ cardPoints([{ cards: [["A", "♠"]], value: "11" }], "xs", false) }}`);
+  assert.match(points, /^<ul class="points" role="list"> <li><div class="card xs"><div class="c">A<span>♠<\/span><\/div><\/div><b>11<\/b><\/li> <\/ul>$/);
+  const felt = render(`{% from "figures.njk" import cardPoints %}{{ cardPoints([{ cards: [["K", "♥"]], value: "0", best: true }], style="felt") }}`);
+  assert.match(felt, /^<ul class="values felt" role="list"> <li class="best">.*<span>0<\/span><\/li> <\/ul>$/);
+  const boxes = render(`{% from "figures.njk" import cardPoints %}{{ cardPoints(items, style="boxes") }}`, {
+    items: [{ cards: [["★", "", "joker"]], value: "0", label: "Joker" }, { cards: [["J", "♣"], ["Q", "♥"]], value: "10", label: "Face cards" }],
   });
-  assert.equal(count(points, "<li"), 2);
-  assert.match(points, /<li class="best">/);
-  assert.match(points, /class="pt-cards"/);
-  assert.match(points, /<span class="pt-label">Face cards<\/span>/);
-  assert.match(points, /<ul class="points wide"/); // labels → wider boxes
-  assert.doesNotMatch(render(`{% from "figures.njk" import cardPoints %}{{ cardPoints([{ cards: [["A", "♠"]], value: "4" }], "sm") }}`), /wide/);
+  assert.match(boxes, /<div class="card sm joker"><div class="c">★<span><\/span><\/div><\/div>/); // joker without the big suit
+  assert.doesNotMatch(boxes.split("<li>")[1], /class="pip"/);
+  assert.match(boxes, /<div class="v-pair">.*<\/div><b>10<\/b><span>Face cards<\/span>/);
 
   const table = render(`{% from "figures.njk" import tariff %}{{ tariff(["Game", "Points"], [["Sauspiel", "20"], ["Solo", "50"]]) }}`);
   assert.equal(count(table, '<th scope="col">'), 2);

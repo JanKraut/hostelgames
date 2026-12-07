@@ -35,7 +35,7 @@
     {%- for v in [["A","♠","1"],["2","♥","2"],["3","♣","3"],["4","♦","4"],["5","♠","5"],["6","♥","6"],["7","♣","7"],["8","♦","8"],["9","♠","9"],["10","♥","10"],["J","♣","11"],["Q","♦","12"],["K","♠","13"],["K","♥","0"]] %}
     {%- set _ = values.push({ cards: [[v[0], v[1]]], value: v[2], best: v[2] == "0" }) %}
     {%- endfor %}
-    {{ cardPoints(values) }}
+    {{ cardPoints(values, style="felt") }}
     <p>{{ r.valP | safe }}</p>
   {% endcall %}
 
@@ -64,7 +64,7 @@
       { cards: [["9", "♥"], ["10", "♠"]], h: r.pow9h, p: r.pow9p },
       { cards: [["J", "♠"], ["Q", "♥"]], h: r.powJh, p: r.powJp },
       { cards: [["K", "♣"]], h: r.powKh, p: r.powKp }
-    ]) }}
+    ], group="tilt") }}
     <p class="rhyme">{{ r.powRhyme | safe }}</p>
   {% endcall %}
 

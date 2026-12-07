@@ -33,7 +33,7 @@
       { cards: [["2", "♣"], ["10", "♦"]], value: "2–10", label: r.valuesNumber },
       { cards: [["J", "♣"], ["Q", "♥"]], value: "10", label: r.valuesFace },
       { cards: [["K", "♠"]], value: "10", label: r.valuesBlackKing }
-    ], "sm") }}
+    ], style="boxes") }}
     <p>{{ r.valuesP | safe }}</p>
   {% endcall %}
 
@@ -55,7 +55,8 @@
       { cards: [["9", "♠"], ["10", "♦"]], h: r.powersSpyH, p: r.powersSpyP },
       { cards: [["J", "♦"], ["Q", "♠"]], h: r.powersBlindH, p: r.powersBlindP },
       { cards: [["K", "♣"], ["K", "♠"]], h: r.powersLookH, p: r.powersLookP }
-    ], r.powersNote) }}
+    ], group="overlap") }}
+    <p class="sp-extra">{{ r.powersNote | safe }}</p>
   {% endcall %}
 
   {% call section("stacking", r.stackingH, r.stackingLead) %}

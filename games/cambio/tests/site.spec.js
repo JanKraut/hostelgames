@@ -14,7 +14,7 @@ for (const lang of languages) {
     // Card graphics from the core macros.
     await expect(page.locator(".fan .card")).toHaveCount(4);
     await expect(page.locator("#setup .g4 .card")).toHaveCount(4);
-    await expect(page.locator("#values .points li")).toHaveCount(6);
+    await expect(page.locator("#values .values li")).toHaveCount(6);
     await expect(page.locator("#powers .sp")).toHaveCount(4);
     await expect(page.locator(".hero #factsheet .fs-cards .card")).toHaveCount(2);
   });
