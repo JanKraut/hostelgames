@@ -1,6 +1,5 @@
 {%- from "blocks.njk" import section, strats, mistakes -%}
-{%- from "card.njk" import card, cardRow -%}
-{%- from "figures.njk" import cardPoints -%}
+{%- from "figures.njk" import cardPoints, pointScale, handPoints, finesse -%}
 {#- Strategieseite, eine pro Sprache. Abschnitte: Grundprinzip, Hand bewerten (FP & Fit),
     Reizen, Alleinspiel (mit Schnitt-Grafik), Gegenspiel, typische Fehler, Weiter, Teilen.
     Texte unter `strategy` im i18n. -#}
@@ -22,14 +21,7 @@
     <p>{{ s.evalP | safe }}</p>
 
     {#- Punkteskala für gemeinsame Hände: Eröffnung bis Großschlemm. -#}
-    <figure class="ladder">
-      <figcaption>{{ s.ladderH }}</figcaption>
-      <ul class="ladder-rows">
-        {%- for row in s.ladder %}
-        <li><b>{{ row.pts }}</b><span>{{ row.label | safe }}</span></li>
-        {%- endfor %}
-      </ul>
-    </figure>
+    {{ pointScale(s.ladderH, s.ladder) }}
     <p>{{ s.fitP | safe }}</p>
   {% endcall %}
 
@@ -37,43 +29,20 @@
     {{ strats(s.bidItems) }}
 
     {#- Beispielhand: ♠ A K 10 8 4 (7), ♥ Q 6 3 (2), ♦ K J 2 (4), ♣ 7 5 (0) = 13 FP + 5er-Pik → 1♠. -#}
-    <figure class="handex">
-      <figcaption>{{ s.exH }}</figcaption>
-      <div class="hx-suits" role="img" aria-label="{{ s.exAlt }}">
-        <div class="hx-row"><span class="hx-suit">♠</span><span class="hx-cards">A K 10 8 4</span><b class="hx-pts">7</b></div>
-        <div class="hx-row"><span class="hx-suit r">♥</span><span class="hx-cards">Q 6 3</span><b class="hx-pts">2</b></div>
-        <div class="hx-row"><span class="hx-suit r">♦</span><span class="hx-cards">K J 2</span><b class="hx-pts">4</b></div>
-        <div class="hx-row"><span class="hx-suit">♣</span><span class="hx-cards">7 5</span><b class="hx-pts">0</b></div>
-      </div>
-      <p class="hx-sum"><span>{{ s.exBreakdown }}</span><b>{{ s.exBid }}</b></p>
-      <p class="hx-why">{{ s.exWhy | safe }}</p>
-    </figure>
+    {{ handPoints({ h: s.exH, alt: s.exAlt, suits: [
+      ["♠", "A K 10 8 4", "7"], ["♥", "Q 6 3", "2"], ["♦", "K J 2", "4"], ["♣", "7 5", "0"]
+    ], breakdown: s.exBreakdown, bid: s.exBid, why: s.exWhy }) }}
   {% endcall %}
 
   {% call section("declarer-play", s.decH, s.decLead) %}
     {{ strats(s.decItems) }}
 
     {#- Schnitt-Beispiel (Finesse): Dummy spielt 4♠ an, Ost legt 7♠, Alleinspieler schneidet mit Q♠. -#}
-    <figure class="finesse">
-      <figcaption>{{ s.finH }}</figcaption>
-      <div class="fn-board" role="img" aria-label="{{ s.finAlt }}">
-        <div class="fn-pos fn-dummy">
-          <span class="fn-lbl">{{ s.finDummy }}</span>
-          <div class="fn-cards">{{ card("4", "♠", "xs", "gold") }}{{ card("2", "♠", "xs") }}</div>
-          <span class="fn-step">{{ s.finStep1 }}</span>
-        </div>
-        <div class="fn-pos fn-opp">
-          <span class="fn-lbl">{{ s.finOpp }}</span>
-          <div class="fn-cards">{{ card("7", "♠", "xs") }}</div>
-        </div>
-        <div class="fn-pos fn-you">
-          <span class="fn-lbl">{{ s.finYou }}</span>
-          <div class="fn-cards">{{ card("A", "♠", "xs") }}{{ card("Q", "♠", "xs", "gold") }}</div>
-          <span class="fn-step">{{ s.finStep2 }}</span>
-        </div>
-      </div>
-      <p class="fn-why">{{ s.finWhy | safe }}</p>
-    </figure>
+    {{ finesse({ h: s.finH, alt: s.finAlt, seats: [
+      { seat: "dummy", label: s.finDummy, cards: [["4", "♠", "gold"], ["2", "♠"]], step: s.finStep1 },
+      { seat: "opp", label: s.finOpp, cards: [["7", "♠"]] },
+      { seat: "you", label: s.finYou, cards: [["A", "♠"], ["Q", "♠", "gold"]], step: s.finStep2 }
+    ], why: s.finWhy }) }}
   {% endcall %}
 
   {% call section("defense", s.defH, s.defLead) %}

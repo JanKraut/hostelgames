@@ -26,48 +26,6 @@
   column-gap: 0.7rem;
 }
 
-/* ---------- Dein Zug: Beispielrunde, eine Zeile pro Wurf ----------
-   Name und „braucht X“ untereinander, daneben der Würfel und das Ergebnis. */
-
-.roll {
-  grid-template-columns: 5rem auto 1fr;
-  grid-template-areas:
-    "name die res"
-    "need die res";
-  gap: 0 0.8rem;
-}
-
-.roll-n {
-  grid-area: name;
-}
-
-.roll-need {
-  grid-area: need;
-  color: var(--felt-soft);
-  font-size: 0.88rem;
-}
-
-.roll .die {
-  grid-area: die;
-}
-
-.roll-res {
-  grid-area: res;
-  font-weight: 700;
-}
-
-.roll:not(.hit) .roll-res {
-  color: var(--felt-soft);
-  font-weight: 400;
-}
-
-@media (max-width: 24rem) {
-  .roll {
-    grid-template-columns: 4.2rem auto 1fr;
-    gap: 0 0.5rem;
-  }
-}
-
 /* ---------- Rückweg: Zettel mit Hin- und Rückweg ---------- */
 
 .jsheet {
@@ -224,4 +182,3 @@
     gap: 0.3rem;
   }
 }
-

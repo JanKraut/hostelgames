@@ -2,10 +2,18 @@
     Headings and labels are escaped; body texts (p, list, note, extra, table cells) may contain HTML.
     Import what a page needs:
       {%- from "figures.njk" import specials, ruleCards, cardPoints, tariff, trumpRows, hands, rolls, odds -%}
+    The blocks with a look of their own (12-figures.css) are listed further down: dealScene, phaseSteps,
+    cardSquare, scoreRows, cardSum, drawPiles, check, playExample, pointScale, handPoints, finesse,
+    rankLadder and swapCards.
     Cards are written as [rank, suit, extra?] like cardRow (card.njk), dice like dice (dice.njk):
     1–6, [n, "held"], 0 = open die. Texts come from the game's i18n; the page passes them in. -#}
-{%- from "card.njk" import card, cardRow -%}
-{%- from "dice.njk" import dice -%}
+{%- from "card.njk" import card, back, stack, cardRow -%}
+{%- from "dice.njk" import die, dice -%}
+
+{#- One card [rank, suit, extra?] or a face-down card ["back"]. -#}
+{% macro anyCard(c, size, pip=true) -%}
+{%- if c[0] == "back" %}{{ back(size) }}{% else %}{{ card(c[0], c[1], size, c[2], pip) }}{% endif -%}
+{%- endmacro %}
 
 {#- Special cards / powers (Shithead, Mau-Mau, Cabo, Cambio …): one box per card or group of cards.
     items: [{ cards: [["2", "♣"]], h, p, tag?: { text, kind }, note?, list?: [HTML …] }, …]
@@ -128,11 +136,22 @@
 </div>
 {%- endmacro %}
 
-{#- Example rolls on felt (dice games): items: [{ n: "1st roll", dice: [2, [5, "held"], …] }, …]. -#}
+{#- Example rolls on felt (dice games): items: [{ n: "1st roll", dice: [2, [5, "held"], …] }, …].
+    A roll with a target (Jule) has need, one die and a result instead of dice:
+    { n: "Anna", need: "needs 3", die: 3, hit: true, res: "hit" } (hit = gold die, result in bold). -#}
 {% macro rolls(items, label) -%}
 <div class="rolls" role="img" aria-label="{{ label }}">
   {%- for item in items %}
+  {%- if item.need %}
+  <div class="roll target{% if item.hit %} hit{% endif %}">
+    <p class="roll-n">{{ item.n }}</p>
+    <span class="roll-need">{{ item.need }}</span>
+    {{ die(item.die, "sm", "held" if item.hit else "") }}
+    <span class="roll-res">{{ item.res }}</span>
+  </div>
+  {%- else %}
   <div class="roll"><p class="roll-n">{{ item.n }}</p>{{ dice(item.dice, "sm") }}</div>
+  {%- endif %}
   {%- endfor %}
 </div>
 {%- endmacro %}
@@ -148,4 +167,309 @@
   </li>
   {%- endfor %}
 </ul>
+{%- endmacro %}
+
+{#- ===== Blocks with a look of their own (styles in assets/css/12-figures.css). Cards as above,
+    ["back"] = face-down card. Texts may contain HTML, labels (alt texts) are escaped. ===== -#}
+
+{#- Dealing on felt (Shithead): the hand fanned on top with a note and a curved arrow, stacks on the
+    table below (face-up on face-down), notes with curved arrows under them.
+    d: { hand: [cards], handNote, table: [cards], up, down?, swap? } – swap: a curved double arrow
+    between hand and table (e.g. swapping a hand card with a table card, both outlined "gold"). -#}
+{% macro dealScene(d, label) -%}
+<div class="dealvis" role="img" aria-label="{{ label }}">
+  <div class="dv-hand">
+    <p class="dv-note dv-note-hand">{{ d.handNote | safe }}</p>
+    <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 30 C 20 6, 40 4, 56 16"/><path d="M47 10 L57 17 L45 21"/></svg>
+    <div class="dv-fan">{% for c in d.hand %}{{ anyCard(c, "sm") }}{% endfor %}</div>
+  </div>
+  {%- if d.swap %}
+  <svg class="dv-swap" viewBox="0 0 120 56" aria-hidden="true">
+    <path d="M84 6 C 60 6, 40 14, 34 44"/><path d="M26 36 L34 47 L42 36"/>
+    <path d="M46 50 C 70 50, 90 42, 96 12"/><path d="M88 20 L96 9 L104 20"/>
+  </svg>
+  {%- endif %}
+  <div class="dv-table">
+    {%- for c in d.table %}
+    {{ stack(c[0], c[1], c[2]) }}
+    {%- endfor %}
+  </div>
+  <div class="dv-notes">
+    <div class="dv-up">
+      <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M10 36 C 6 20, 14 8, 30 4"/><path d="M20 1 L31 4 L23 12"/></svg>
+      <p class="dv-note">{{ d.up | safe }}</p>
+    </div>
+    {%- if d.down %}
+    <div class="dv-down">
+      <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M54 36 C 58 20, 50 10, 36 6"/><path d="M44 1 L34 6 L42 13"/></svg>
+      <p class="dv-note">{{ d.down | safe }}</p>
+    </div>
+    {%- endif %}
+  </div>
+</div>
+{%- endmacro %}
+
+{#- Steps in a row on felt with curved arrows between them, in the style of dealScene (Shithead:
+    hand, then face-up, then face-down cards). items: [{ cards, layout?, h, p }, …] – layout "fan"
+    (fanned), "stacks" (each card on a face-down card) or "backs" (overlapping); small cards. -#}
+{% macro phaseSteps(items) -%}
+<div class="dealvis phasevis">
+  {%- for item in items %}
+  {%- if not loop.first %}
+  <svg class="pv-arrow" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 16 C 12 4, 26 4, 35 13"/><path d="M27 12 L36 14 L34 5"/></svg>
+  {%- endif %}
+  <div class="pv-step">
+    {%- if item.layout == "stacks" %}
+    <div class="pv-cards" aria-hidden="true">
+      {%- for c in item.cards %}
+      <div class="pv-stack">{{ back("xs") }}{{ card(c[0], c[1], "xs", c[2], false) }}</div>
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <div class="pv-cards{% if item.layout %} pv-{{ item.layout }}{% endif %}" aria-hidden="true">{% for c in item.cards %}{{ anyCard(c, "xs", false) }}{% endfor %}</div>
+    {%- endif %}
+    <p class="dv-note"><b>{{ item.h }}</b>{{ item.p | safe }}</p>
+  </div>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- Own four cards in a square on felt (Cabo, Cambio). sq: { cards: [4 cards], … } with either
+    piles: [{ card, h, p }] above the square and h + p under it (Cabo), or far + near: a note above
+    and below the square (Cambio, the near side is the player's). -#}
+{% macro cardSquare(sq, label) -%}
+{%- if sq.piles %}
+<div class="tablevis" role="img" aria-label="{{ label }}">
+  <div class="tv-piles">
+    {%- for pile in sq.piles %}
+    <div class="tv-pile">{{ anyCard(pile.card, "sm") }}<p class="tv-note"><b>{{ pile.h }}</b>{{ pile.p | safe }}</p></div>
+    {%- endfor %}
+  </div>
+  <div class="tv-grid">
+    {{ anyCard(sq.cards[0], "sm") }}{{ anyCard(sq.cards[1], "sm") }}
+    {{ anyCard(sq.cards[2], "sm") }}{{ anyCard(sq.cards[3], "sm") }}
+  </div>
+  <p class="tv-note tv-center"><b>{{ sq.h }}</b>{{ sq.p | safe }}</p>
+</div>
+{%- else %}
+<div class="grid4vis" role="img" aria-label="{{ label }}">
+  <p class="g4-note g4-far">{{ sq.far | safe }}</p>
+  <div class="g4">
+    {{ anyCard(sq.cards[0], "sm") }}{{ anyCard(sq.cards[1], "sm") }}
+    {{ anyCard(sq.cards[2], "sm") }}{{ anyCard(sq.cards[3], "sm") }}
+  </div>
+  <p class="g4-note g4-near">{{ sq.near | safe }}</p>
+</div>
+{%- endif %}
+{%- endmacro %}
+
+{#- Scoring example on felt (Cabo): one row per player.
+    rows: [{ h: name, p?: note after the name, cards, sum: "Sum 6", result: "0" }, …] -#}
+{% macro scoreRows(rows) -%}
+<div class="scoreex">
+  {%- for row in rows %}
+  <div class="sx-row">
+    <p class="sx-name"><b>{{ row.h }}</b>{{ row.p | safe if row.p }}</p>
+    <div class="sx-cards" aria-hidden="true">{{ cardRow(row.cards, "xs") }}</div>
+    <p class="sx-sum">{{ row.sum }} → <b>{{ row.result }}</b></p>
+  </div>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- Cards added up on felt (Cambio): items: [{ card, value }, …], total: e.g. "= 10 points". -#}
+{% macro cardSum(items, total, label) -%}
+<div class="sumvis" role="img" aria-label="{{ label }}">
+  <div class="sum-cards">
+    {%- for item in items %}
+    {%- if not loop.first %}
+    <span class="sum-op" aria-hidden="true">+</span>
+    {%- endif %}
+    <div class="sum-c">{{ card(item.card[0], item.card[1], "xs", item.card[2]) }}<b>{{ item.value }}</b></div>
+    {%- endfor %}
+  </div>
+  <p class="sum-total">{{ total }}</p>
+</div>
+{%- endmacro %}
+
+{#- Piles on the table with a line under each (Mau-Mau: draw pile, discard pile).
+    piles: [{ cards: [["back"], ["back"], ["back"]], p }, …] – several cards lie on top of each other. -#}
+{% macro drawPiles(piles, label) -%}
+<div class="piles" role="img" aria-label="{{ label }}">
+  {%- for pile in piles %}
+  <div class="tb">
+    <div class="tb-pile">{% for c in pile.cards %}{{ anyCard(c, "sm") }}{% endfor %}</div>
+    <p>{{ pile.p | safe }}</p>
+  </div>
+  {%- endfor %}
+</div>
+{%- endmacro %}
+
+{#- "What may go on top?" c: { q?, top: { cards, p, alt? }, items: [{ ok: true | false, cards, p }, …] }.
+    style "row" (default, Mau-Mau, Arschloch): question, then the top card and every option side by
+    side, ✓ or ✗ before the text. style "list" (President): top cards with p as label (alt for the
+    picture), the options as a list below. -#}
+{% macro check(c, style="row") -%}
+{%- if style == "list" %}
+<div class="beat">
+  <div class="bt-table">
+    <p class="bt-lbl">{{ c.top.p | safe }}</p>
+    <div class="bt-cards" role="img" aria-label="{{ c.top.alt }}">{{ cardRow(c.top.cards, "sm") }}</div>
+  </div>
+  <ul class="bt-opts">
+    {%- for item in c.items %}
+    <li class="{{ 'ok' if item.ok else 'ko' }}">
+      <div class="bt-cards" aria-hidden="true">{{ cardRow(item.cards, "xs") }}</div>
+      <p><b>{{ "✓" if item.ok else "✗" }}</b> {{ item.p | safe }}</p>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- else %}
+<div class="check">
+  {%- if c.q %}
+  <p class="ck-q">{{ c.q | safe }}</p>
+  {%- endif %}
+  <div class="ck-row">
+    <div class="ck ck-top">
+      <div class="ck-cards" aria-hidden="true">{% for x in c.top.cards %}{{ card(x[0], x[1], "xs", x[2], false) }}{% endfor %}</div>
+      <p>{{ c.top.p | safe }}</p>
+    </div>
+    {%- for item in c.items %}
+    <div class="ck {{ 'ck-yes' if item.ok else 'ck-no' }}">
+      <div class="ck-cards" aria-hidden="true">{% for x in item.cards %}{{ card(x[0], x[1], "xs", x[2], false) }}{% endfor %}</div>
+      <p><b>{{ "✓" if item.ok else "✗" }}</b> {{ item.p | safe }}</p>
+    </div>
+    {%- endfor %}
+  </div>
+</div>
+{%- endif %}
+{%- endmacro %}
+
+{#- Example move (Mau-Mau strategy): the top card and the own hand, the best card outlined "gold".
+    ex: { h, alt, top: { label, card }, hand: { label, cards }, why } -#}
+{% macro playExample(ex) -%}
+<figure class="playex">
+  <figcaption>{{ ex.h }}</figcaption>
+  <div class="px-row" role="img" aria-label="{{ ex.alt }}">
+    <div class="px-box">
+      <p class="px-lbl">{{ ex.top.label }}</p>
+      {{ anyCard(ex.top.card, "sm") }}
+    </div>
+    <div class="px-box px-hand">
+      <p class="px-lbl">{{ ex.hand.label }}</p>
+      <div class="px-cards">
+        {%- for c in ex.hand.cards %}
+        {{ anyCard(c, "sm") }}
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+  <p>{{ ex.why | safe }}</p>
+</figure>
+{%- endmacro %}
+
+{#- Points and what they are good for, on felt (Bridge): rows: [{ pts, label }, …]. -#}
+{% macro pointScale(caption, rows) -%}
+<figure class="pointladder">
+  <figcaption>{{ caption }}</figcaption>
+  <ul class="ladder-rows">
+    {%- for row in rows %}
+    <li><b>{{ row.pts }}</b><span>{{ row.label | safe }}</span></li>
+    {%- endfor %}
+  </ul>
+</figure>
+{%- endmacro %}
+
+{#- Hand by suit with points per suit, total and bid (Bridge).
+    h: { h, alt, suits: [["♠", "A K 10 8 4", "7"], …], breakdown, bid, why } -#}
+{% macro handPoints(h) -%}
+<figure class="handex">
+  <figcaption>{{ h.h }}</figcaption>
+  <div class="hx-suits" role="img" aria-label="{{ h.alt }}">
+    {%- for row in h.suits %}
+    <div class="hx-row"><span class="hx-suit{% if row[0] == '♥' or row[0] == '♦' %} r{% endif %}">{{ row[0] }}</span><span class="hx-cards">{{ row[1] }}</span><b class="hx-pts">{{ row[2] }}</b></div>
+    {%- endfor %}
+  </div>
+  <p class="hx-sum"><span>{{ h.breakdown }}</span><b>{{ h.bid }}</b></p>
+  <p class="hx-why">{{ h.why | safe }}</p>
+</figure>
+{%- endmacro %}
+
+{#- Playing towards a card (finesse, trick games): three seats side by side (on phones one below the
+    other). f: { h, alt, seats: [{ seat: "dummy" | "opp" | "you", label, cards, step? }, …], why } -#}
+{% macro finesse(f) -%}
+<figure class="finesse">
+  <figcaption>{{ f.h }}</figcaption>
+  <div class="fn-board" role="img" aria-label="{{ f.alt }}">
+    {%- for seat in f.seats %}
+    <div class="fn-pos fn-{{ seat.seat }}">
+      <span class="fn-lbl">{{ seat.label }}</span>
+      <div class="fn-cards">{{ cardRow(seat.cards, "xs") }}</div>
+      {%- if seat.step %}
+      <span class="fn-step">{{ seat.step }}</span>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </div>
+  <p class="fn-why">{{ f.why | safe }}</p>
+</figure>
+{%- endmacro %}
+
+{#- Ranks from top to bottom: items: [{ icon, h?, p }, …].
+    style "named" (default, Arschloch): icon, rank (h) and when you get it (p); first on felt, last
+    with a red edge. style "stairs" (President): icon and text, each rank a little further in. -#}
+{% macro rankLadder(items, style="named") -%}
+{%- if style == "stairs" %}
+<ol class="stairs">
+  {%- for item in items %}
+  <li><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><p>{{ item.p | safe }}</p></li>
+  {%- endfor %}
+</ol>
+{%- else %}
+<ol class="ladder">
+  {%- for item in items %}
+  <li class="ld ld{{ loop.index }}">
+    <span class="ld-icon" aria-hidden="true">{{ item.icon }}</span>
+    <span class="ld-name">{{ item.h }}</span>
+    <span class="ld-when">{{ item.p | safe }}</span>
+  </li>
+  {%- endfor %}
+</ol>
+{%- endif %}
+{%- endmacro %}
+
+{#- Card swap between two players: s: { from: [icon, name], to: [icon, name], give: { cards, p },
+    back: { cards, p } } – from gives the cards in give (outline them "gold") and gets back.
+    style "boxes" (default, Arschloch): one box per direction. style "rows" (President): from on the
+    left, to on the right, the cards with arrows between them. -#}
+{% macro swapCards(s, label, style="boxes") -%}
+{%- if style == "rows" %}
+<div class="swaprows" role="img" aria-label="{{ label }}">
+  <div class="sw-who"><span aria-hidden="true">{{ s.from[0] }}</span>{{ s.from[1] }}</div>
+  <div class="sw-mid">
+    <div class="sw-row">
+      <div class="sw-cards">{{ cardRow(s.give.cards, "xs") }}</div>
+      <svg class="sw-arrow" viewBox="0 0 60 16" aria-hidden="true"><path d="M2 8 H54"/><path d="M47 2 L56 8 L47 14"/></svg>
+      <p>{{ s.give.p | safe }}</p>
+    </div>
+    <div class="sw-row back">
+      <div class="sw-cards">{{ cardRow(s.back.cards, "xs") }}</div>
+      <svg class="sw-arrow" viewBox="0 0 60 16" aria-hidden="true"><path d="M58 8 H6"/><path d="M13 2 L4 8 L13 14"/></svg>
+      <p>{{ s.back.p | safe }}</p>
+    </div>
+  </div>
+  <div class="sw-who"><span aria-hidden="true">{{ s.to[0] }}</span>{{ s.to[1] }}</div>
+</div>
+{%- else %}
+<div class="give" role="img" aria-label="{{ label }}">
+  {%- for dir in [[s.from, s.to, s.give], [s.to, s.from, s.back]] %}
+  <div class="gv">
+    <p class="gv-who"><span aria-hidden="true">{{ dir[0][0] }}</span> {{ dir[0][1] }} <span class="gv-arrow" aria-hidden="true">→</span> <span aria-hidden="true">{{ dir[1][0] }}</span> {{ dir[1][1] }}</p>
+    <div class="gv-cards">{{ cardRow(dir[2].cards, "sm") }}</div>
+    <p class="gv-what">{{ dir[2].p | safe }}</p>
+  </div>
+  {%- endfor %}
+</div>
+{%- endif %}
 {%- endmacro %}
