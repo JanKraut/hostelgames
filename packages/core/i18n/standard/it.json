@@ -29,7 +29,9 @@
     "timeU": "min",
     "similarH": "Giochi simili",
     "introH": "Introduzione",
-    "gearH": "Cosa serve"
+    "gearH": "Cosa serve",
+    "chill": "Relax",
+    "party": "Festa"
   },
   "quiz": {
     "yesBtn": "Sì",
@@ -38,7 +40,8 @@
     "wrong": "Non proprio. ",
     "yes": "Sì. ",
     "no": "No. ",
-    "score": "{right} su {total} giuste"
+    "score": "{right} su {total} giuste",
+    "next": "Prossima domanda"
   },
   "sheet": {
     "noJs": "Il segnapunti richiede JavaScript.",
@@ -87,14 +90,19 @@
     "optPenalty": "Penalità se chi dichiara non ha il punteggio più basso",
     "optReset": "Raggiungere esattamente il limite dimezza il punteggio (una volta per giocatore)",
     "over": "{names}: oltre {limit} punti. La partita è finita – tocca “Punteggio finale”.",
-    "h1": "Segnapunti online"
+    "h1": "Segnapunti online",
+    "finishOpen": "Ci sono ancora {n} caselle vuote. Chiudere comunque?",
+    "who": "Chi ha detto «{game}»?",
+    "calledBy": "{name} ha detto {game}"
   },
   "rules": {
     "nav": {
       "setup": "Preparazione",
       "variants": "Varianti",
       "faq": "FAQ",
-      "practice": "Allenati"
+      "practice": "Allenati",
+      "how-to-play": "Come si gioca",
+      "scoring": "Punteggio"
     },
     "setupH": "Preparazione",
     "dealH": "Distribuire",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Nuovo del gioco?",
     "ctaRulesBtn": "Vai alle regole",
     "ctaQuickH": "Siete già al tavolo?",
-    "ctaQuickBtn": "Apri la guida rapida"
+    "ctaQuickBtn": "Apri la guida rapida",
+    "ctaRulesP": "Leggi prima tutte le regole, gli esempi e le varianti."
   },
   "quick": {
     "ctaStratH": "Gioca meglio",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Voglia di una partita vera?",
     "ctaPlayP": "Gioca qui contro 1–4 bot – seguono esattamente queste regole.",
     "ctaPlayBtn": "Gioca contro i bot"
+  },
+  "legal": {
+    "imprint": "Note legali",
+    "privacy": "Informativa sulla privacy",
+    "consent": "Usiamo i cookie per offrirti la migliore esperienza possibile sul nostro sito.",
+    "consentLabel": "Cookie",
+    "accept": "Accetta",
+    "decline": "Rifiuta"
   }
 }

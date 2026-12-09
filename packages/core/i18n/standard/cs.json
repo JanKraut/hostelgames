@@ -29,7 +29,9 @@
     "timeU": "min",
     "similarH": "Podobné hry",
     "introH": "Úvod",
-    "gearH": "Co potřebuješ"
+    "gearH": "Co potřebuješ",
+    "chill": "Pohoda",
+    "party": "Párty"
   },
   "quiz": {
     "yesBtn": "Ano",
@@ -38,7 +40,8 @@
     "wrong": "Ne tak úplně. ",
     "yes": "Ano. ",
     "no": "Ne. ",
-    "score": "{right} z {total} správně"
+    "score": "{right} z {total} správně",
+    "next": "Další otázka"
   },
   "sheet": {
     "noJs": "Pro online blok potřebuješ JavaScript.",
@@ -87,14 +90,19 @@
     "optPenalty": "Trestné body, když vyvolávající nemá nejnižší skóre",
     "optReset": "Přesně na limitu se skóre sníží na polovinu (jednou za hráče)",
     "over": "{names}: přes {limit} bodů. Hra končí – klepni na „Vyhodnotit“.",
-    "h1": "Online blok"
+    "h1": "Online blok",
+    "finishOpen": "Prázdná pole: {n}. Přesto vyhodnotit?",
+    "who": "Kdo řekl „{game}“?",
+    "calledBy": "{game}: ohlašuje {name}"
   },
   "rules": {
     "nav": {
       "setup": "Příprava",
       "variants": "Varianty",
       "faq": "FAQ",
-      "practice": "Procvičení"
+      "practice": "Procvičení",
+      "how-to-play": "Průběh hry",
+      "scoring": "Bodování"
     },
     "setupH": "Příprava",
     "dealH": "Rozdávání",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Hraješ poprvé?",
     "ctaRulesBtn": "K pravidlům",
     "ctaQuickH": "Už sedíte u stolu?",
-    "ctaQuickBtn": "Otevřít tahák"
+    "ctaQuickBtn": "Otevřít tahák",
+    "ctaRulesP": "Nejdřív si přečti všechna pravidla, příklady a varianty."
   },
   "quick": {
     "ctaStratH": "Hraj líp",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Chceš si zahrát doopravdy?",
     "ctaPlayP": "Hraj tady proti 1–4 botům – hrají přesně podle těchto pravidel.",
     "ctaPlayBtn": "Hrát proti botům"
+  },
+  "legal": {
+    "imprint": "Právní informace",
+    "privacy": "Ochrana osobních údajů",
+    "consent": "Používáme cookies, abychom ti na našem webu zajistili co nejlepší zážitek.",
+    "consentLabel": "Soubory cookie",
+    "accept": "Přijmout",
+    "decline": "Odmítnout"
   }
 }

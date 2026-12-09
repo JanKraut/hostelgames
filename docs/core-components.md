@@ -92,14 +92,15 @@ und im Web-App-Manifest. Nicht in der `game.json` und nicht im Hub pflegen (`gam
 
 Müssen im Spiel **nicht** angelegt werden (nur bei Abweichung überschreiben):
 - **Oberste Ebene (`common.json`):** `themeSwitch`, `shH`, `shLead`, `shBtn`, `shCopy`, `shCopied`, `shClose`, `shAlt`, `pgLabel`, `pgRules`, `pgStrategy`, `pgQuick`, `pgSheet`, `navLabel`, `nfT`, `nfH`, `nfBtn`.
-- **`info.*`:** `label`, `luck`, `skill`, `easy`, `complex`, `kids`, `adults`, `playersH`, `timeH`, `timeU`, `similarH`, `introH`, `gearH`.
-- **`rules.*`:** `nav.setup`, `nav.variants`, `nav.faq`, `nav.practice`, `setupH`, `dealH`, `varH`, `faqH`, `sheetCtaBtn`.
-- **`strategy.*`:** `nav.principle`, `principleH`, `nav.mistakes`, `mistakesH`, `ctaRulesH`, `ctaRulesBtn`, `ctaQuickH`, `ctaQuickBtn`.
+- **`info.*`:** `label`, `luck`, `skill`, `easy`, `complex`, `kids`, `adults`, `chill`, `party`, `playersH`, `timeH`, `timeU`, `similarH`, `introH`, `gearH`.
+- **`rules.*`:** `nav.setup`, `nav.how-to-play`, `nav.scoring`, `nav.variants`, `nav.faq`, `nav.practice`, `setupH`, `dealH`, `varH`, `faqH`, `sheetCtaBtn`.
+- **`strategy.*`:** `nav.principle`, `principleH`, `nav.mistakes`, `mistakesH`, `ctaRulesH`, `ctaRulesP`, `ctaRulesBtn`, `ctaQuickH`, `ctaQuickBtn`.
 - **`quick.*`:** `ctaStratH`, `ctaStratBtn`, `ctaRulesH`, `ctaRulesBtn`.
 - **`next.*` (Weiter-Kästen zum Online-Block und zum Spiel gegen Bots):** `ctaSheetH`, `ctaSheetP`, `ctaSheetBtn`, `ctaPlayH`, `ctaPlayP`, `ctaPlayBtn`.
-- **`quiz.*`:** `yesBtn`, `noBtn`, `right`, `wrong`, `yes`, `no`, `score`.
+- **`quiz.*`:** `yesBtn`, `noBtn`, `right`, `wrong`, `yes`, `no`, `score`, `next`. Nicht im Core: `top`, `mine`, `card` – sie bestimmen das Bild der Frage (siehe Übungsquiz).
 - **`game.*` (Spiel gegen Bots):** `h1`, `back`, `setupH`, `yourName`, `you`, `bots`, `level`, `easy`, `normal`, `start`, `overH`, `again`, `settings`, `ctaBtn`, `botNames` (typische Vornamen der Sprache, `Name/Ersatzname`), `statsH`, `statsGames`, `statsWins`, `statsTotal`, `statsReset`, `statsConfirm`, `statsNote`.
-- **`sheet.*`:** `h1`, `noJs`, `newH`, `playersH`, `playerLabel`, `playerDefault`, `add`, `remove`, `start`, `recentH`, `finished`, `resume`, `view`, `delete`, `deleteConfirm`, `storageNote`, `saved`, `allDone`, `turn`, `undo`, `finish`, `newGame`, `enter`, `cancel`, `resultH`, `winner`, `tie`, `points`, `again`, `back`, `allGames`, `playersFixedH`, `running`, `round`, `roundRow`, `total`, `addRound`, `noRounds`, `saveRound`, `deleteRound`, `roundsDone`, `valueInvalid`, `nobody`, `optLimit`, `optPenalty`, `optReset`, `over`.
+- **`sheet.*`:** `h1`, `noJs`, `newH`, `playersH`, `playerLabel`, `playerDefault`, `add`, `remove`, `start`, `recentH`, `finished`, `resume`, `view`, `delete`, `deleteConfirm`, `storageNote`, `saved`, `allDone`, `turn`, `undo`, `finish`, `newGame`, `enter`, `cancel`, `resultH`, `winner`, `tie`, `points`, `again`, `back`, `allGames`, `playersFixedH`, `running`, `round`, `roundRow`, `total`, `addRound`, `noRounds`, `saveRound`, `deleteRound`, `roundsDone`, `valueInvalid`, `nobody`, `optLimit`, `optPenalty`, `optReset`, `over`, `who`, `calledBy` (mit `{game}` = Name des Spiels), `finishOpen`.
+- **`legal.*` (Footer, Einwilligungsbanner):** `imprint`, `privacy`, `consent`, `consentLabel`, `accept`, `decline`.
 
 ## Übungsquiz (`i18n/<code>/quiz.json`, optional `src/assets/quiz.js`)
 

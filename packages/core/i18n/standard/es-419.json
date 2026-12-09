@@ -11,7 +11,8 @@
     "optPenalty": "Penalización si quien canta no tiene el puntaje más bajo",
     "optReset": "Llegar exactamente al límite reduce tu puntaje a la mitad (una vez por jugador)",
     "over": "{names}: más de {limit} puntos. La partida terminó – toca “Puntaje final”.",
-    "h1": "Hoja de puntaje online"
+    "h1": "Hoja de puntaje online",
+    "finishOpen": "Aún quedan {n} casillas vacías. ¿Terminar de todos modos?"
   },
   "rules": {
     "sheetCtaBtn": "Abrir hoja de puntaje"
@@ -27,5 +28,8 @@
     "ctaSheetP": "La hoja de puntaje online suma todo por ti.",
     "ctaSheetBtn": "Abrir hoja de puntaje",
     "ctaPlayH": "¿Quieres jugar una partida de verdad?"
+  },
+  "legal": {
+    "consent": "Usamos cookies para ofrecerte la mejor experiencia en nuestro sitio."
   }
 }

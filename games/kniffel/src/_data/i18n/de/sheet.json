@@ -14,7 +14,6 @@
   "hintChance": "Summe aller Würfel",
   "bonusLeft": "noch {n}",
   "lowerSum": "Summe unten",
-  "finishOpen": "Es sind noch {n} Felder frei. Trotzdem abrechnen?",
   "cellLabel": "{field} für {name}",
   "upperQ": "Wie viele Würfel zeigen eine {n}?",
   "countPoints": "{k} Würfel, {points} Punkte",

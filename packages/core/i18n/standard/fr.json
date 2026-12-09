@@ -29,7 +29,9 @@
     "timeU": "min",
     "similarH": "Jeux similaires",
     "introH": "Introduction",
-    "gearH": "Ce qu’il faut"
+    "gearH": "Ce qu’il faut",
+    "chill": "Détente",
+    "party": "Fête"
   },
   "quiz": {
     "yesBtn": "Oui",
@@ -38,7 +40,8 @@
     "wrong": "Pas tout à fait. ",
     "yes": "Oui. ",
     "no": "Non. ",
-    "score": "{right} sur {total} correctes"
+    "score": "{right} sur {total} correctes",
+    "next": "Question suivante"
   },
   "sheet": {
     "noJs": "La feuille de score a besoin de JavaScript.",
@@ -87,14 +90,19 @@
     "optPenalty": "Pénalité si l’annonceur n’a pas le score le plus bas",
     "optReset": "Atteindre exactement la limite divise le score par deux (une fois par joueur)",
     "over": "{names} : plus de {limit} points. La partie est terminée – appuie sur « Score final ».",
-    "h1": "Feuille de score en ligne"
+    "h1": "Feuille de score en ligne",
+    "finishOpen": "Il reste {n} cases vides. Terminer quand même ?",
+    "who": "Qui a annoncé « {game} » ?",
+    "calledBy": "{name} a annoncé {game}"
   },
   "rules": {
     "nav": {
       "setup": "Mise en place",
       "variants": "Variantes",
       "faq": "FAQ",
-      "practice": "S’entraîner"
+      "practice": "S’entraîner",
+      "how-to-play": "Déroulement",
+      "scoring": "Décompte"
     },
     "setupH": "Mise en place",
     "dealH": "Distribuer",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Nouveau dans le jeu ?",
     "ctaRulesBtn": "Vers les règles",
     "ctaQuickH": "Déjà à table ?",
-    "ctaQuickBtn": "Ouvrir l’aide-mémoire"
+    "ctaQuickBtn": "Ouvrir l’aide-mémoire",
+    "ctaRulesP": "Lis d’abord toutes les règles, les exemples et les variantes."
   },
   "quick": {
     "ctaStratH": "Mieux jouer",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Envie d’une vraie partie ?",
     "ctaPlayP": "Joue ici contre 1 à 4 bots – ils suivent exactement ces règles.",
     "ctaPlayBtn": "Jouer contre des bots"
+  },
+  "legal": {
+    "imprint": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "consent": "Nous utilisons des cookies pour t’offrir la meilleure expérience possible sur notre site.",
+    "consentLabel": "Cookies",
+    "accept": "Accepter",
+    "decline": "Refuser"
   }
 }

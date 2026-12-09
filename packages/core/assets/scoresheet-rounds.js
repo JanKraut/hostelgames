@@ -164,7 +164,8 @@ export function roundsRules(config) {
  *   callerZero          the caller scores 0 if nobody is lower (Cabo)
  *   tieLoses            a tie with the caller counts as "someone is lower" (Cambio)
  *   reset               offer "landing exactly on the limit halves your score once" (Cabo, on by default)
- * Game texts: h1, who (question for the caller), calledBy ("{name} called Cabo" for screen readers).
+ * Texts: who (question for the caller) and calledBy ("{name} called {game}" for screen readers) are standard
+ * texts, {game} is the name of the game; a game with another call writes its own into sheet.json.
  */
 export function cardRoundsRules(config) {
   const { min = 0, max = 200 } = config;
@@ -180,7 +181,8 @@ export function cardRoundsRules(config) {
       config.reset && { id: "reset", type: "checkbox", label: "optReset", default: true },
     ].filter(Boolean),
 
-    form({ t, el, choices }, g, entry) {
+    form({ t, gameName, el, choices }, g, entry) {
+      const question = fill(t.who, { game: gameName });
       const inputs = g.players.map((name, i) =>
         el("label", { class: "sheet-value" },
           el("span", {}, name),
@@ -195,10 +197,10 @@ export function cardRoundsRules(config) {
       const who = choices({
         items: [{ value: -1, label: t.nobody }, ...g.players.map((name, i) => ({ value: i, label: name }))],
         value: entry ? entry.caller : -1,
-        label: t.who,
+        label: question,
       });
       return {
-        body: [el("div", { class: "sheet-values" }, inputs), el("p", { class: "sheet-dialog-sub" }, t.who), who.node],
+        body: [el("div", { class: "sheet-values" }, inputs), el("p", { class: "sheet-dialog-sub" }, question), who.node],
         read() {
           const v = inputs.map((label) => label.querySelector("input").value.trim());
           const n = v.map(Number);
@@ -242,7 +244,7 @@ export function cardRoundsRules(config) {
       return run;
     },
 
-    mark: ({ t }, entry, i, g) => (entry.caller === i ? fill(t.calledBy, { name: g.players[i] }) : ""),
+    mark: ({ t, gameName }, entry, i, g) => (entry.caller === i ? fill(t.calledBy, { name: g.players[i], game: gameName }) : ""),
 
     notice({ t }, g, totals) {
       const over = g.players.filter((_, i) => totals[i] > g.options.limit);

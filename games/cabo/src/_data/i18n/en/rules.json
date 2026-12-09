@@ -5,8 +5,7 @@
     "values": "Card values",
     "how-to-play": "Your turn",
     "powers": "Powers",
-    "cabo": "Cabo!",
-    "scoring": "Scoring"
+    "cabo": "Cabo!"
   },
   "setupLead": "You need a standard 52-card deck without jokers and 2 to 5 players. A round takes only a few minutes.",
   "dealP": "Shuffle and deal <strong>4 cards face down</strong> to each player. Without looking, everyone arranges their cards in a square of two rows in front of them.",

@@ -1,11 +1,12 @@
 // Tests for the standard texts (i18n/standard/) and how they are merged with a site's texts.
 // Run: npm test -w @hostelgames/core
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
+import games from "../lib/games.js";
 import { createLanguages, LANGUAGES, STANDARD_TEXTS, standardTexts } from "../lib/languages.js";
 
 /** Flattens {a: "x", info: {b: "y"}} to {"a": "x", "info.b": "y"}. */
@@ -15,11 +16,15 @@ const flatten = (object, prefix = "") =>
     {},
   );
 
-test("standard texts: en and de complete, other languages only known texts, regional variants only what differs", () => {
+test("standard texts: complete in every language, only known texts, regional variants only what differs", () => {
   const english = flatten(standardTexts("en"));
   const keys = Object.keys(english).sort();
   assert.ok(keys.includes("shBtn") && keys.includes("info.luck"));
-  assert.deepEqual(Object.keys(flatten(standardTexts("de"))).sort(), keys);
+  // A language without a fallback language has every text; the others get theirs from a complete one.
+  for (const { code, fallback = [] } of LANGUAGES) {
+    if (!fallback.length) assert.deepEqual(keys.filter((key) => !(key in flatten(standardTexts(code)))), [], `${code}: standard texts missing`);
+    for (const base of fallback) assert.ok(!LANGUAGES.find((lang) => lang.code === base).fallback, `${code}: fallback ${base} must be complete itself`);
+  }
 
   const codes = LANGUAGES.map((lang) => lang.code);
   for (const file of readdirSync(STANDARD_TEXTS)) assert.ok(codes.includes(file.replace(/\.json$/, "")), `unknown language ${file}`);
@@ -52,4 +57,64 @@ test("a site gets the standard texts in its language, its own texts win", () => 
   assert.equal(de.t.shBtn, standardTexts("de").shBtn);
   assert.equal(de.t.shH, standardTexts("de").shH);
   assert.equal(de.t.title, "Regeln");
+});
+
+test("menu texts (i18n/<code>.json): complete in every language", () => {
+  const menu = (code) => JSON.parse(readFileSync(new URL(`../i18n/${code}.json`, import.meta.url), "utf8"));
+  const keys = Object.keys(menu("en")).sort();
+  for (const { code, fallback = [] } of LANGUAGES) {
+    const own = menu(code);
+    for (const key of Object.keys(own)) assert.ok(keys.includes(key) && own[key].trim(), `${code}: menu text ${key} unknown or empty`);
+    if (!fallback.length) assert.deepEqual(keys.filter((key) => !(key in own)), [], `${code}: menu texts missing`);
+  }
+});
+
+// Every text a core block shows is a standard text – or one of these, which each game writes itself.
+// A new text in a block fails here until it is in i18n/standard/ (all languages) or on this list.
+const FROM_GAME = [
+  "h1", "sub", "goal", // header
+  "nfCode", "nfP", "nfPunch", "nfBtnQuick", "foot", // optional
+  "rules.h1", "rules.h1sub", "rules.varLead", "rules.variants", "rules.faq",
+  "strategy.mistakes",
+  "info.players", "info.mode", "info.timeN", "info.similar", "info.intro", "info.gearN", "info.gearAlt",
+  "quiz.h", "quiz.lead", "quiz.q", "quiz.questions", "quiz.top", "quiz.mine", "quiz.card", "quick.tryH",
+  "sheet.sub", "game.sub",
+];
+
+test("core blocks only use standard texts, or texts every game writes itself", () => {
+  const read = (...files) => files.map((file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8").replace(/\{#[\s\S]*?#\}|^\s*(?:\/\/|\*|\/\*).*$/gm, "")).join("\n");
+  // [texts, name of the variable in these files, files]
+  const BLOCKS = [
+    ["sheet", "s", ["includes/sheet.njk"]],
+    ["sheet", "t", ["assets/scoresheet.js", "assets/scoresheet-rounds.js"]],
+    ["game", "g", ["includes/play.njk"]],
+    ["game", "T", ["assets/play.js"]],
+    ["quiz", "q", ["includes/quiz.njk", "includes/quiz-stage.njk"]],
+    ["quiz", "text", ["assets/quiz.js", "assets/quiz-list.js"]],
+    ["info", "i", ["includes/factsheet.njk", "includes/factsheet-gear.njk", "includes/factsheet-players.njk"]],
+    ["legal", "lt", ["includes/footer.njk", "includes/tracking-body.njk"]],
+    ["", "t", ["includes/sharebox.njk", "includes/share.njk", "includes/sitehead.njk", "includes/themeswitch.njk", "includes/hero.njk", "pages/404.njk"]],
+    ["", "lang.t", ["includes/layouts/game.njk", "includes/footer.njk"]],
+  ];
+  const english = flatten(standardTexts("en"));
+  const used = [];
+  for (const [space, name, files] of BLOCKS) {
+    for (const [, key] of read(...files).matchAll(new RegExp(`(?<![\\w.])${name.replace(".", "\\.")}\\.([a-z][\\w.]*)`, "g"))) {
+      const text = key.replace(/\.length$/, "");
+      used.push(space ? `${space}.${text}` : text);
+    }
+  }
+  // Labels of the setup fields: label: "optLimit"
+  for (const [, key] of read("assets/scoresheet-rounds.js").matchAll(/label: "(opt\w+)"/g)) used.push(`sheet.${key}`);
+  assert.ok(used.includes("sheet.who") && used.includes("legal.imprint") && used.includes("quiz.next"), "texts are found");
+
+  const known = (key) => key in english || FROM_GAME.includes(key) || Object.keys(english).some((k) => k.startsWith(`${key}.`));
+  assert.deepEqual([...new Set(used)].filter((key) => !known(key)), []);
+});
+
+test("scales of the fact sheet have standard texts", () => {
+  const english = standardTexts("en");
+  for (const game of games()) {
+    for (const [left, right] of game.factsheet?.scales ?? []) for (const key of [left, right]) assert.ok(english.info[key], `${game.slug}: info.${key}`);
+  }
 });

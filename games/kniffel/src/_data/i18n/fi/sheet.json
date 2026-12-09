@@ -14,7 +14,6 @@
   "hintChance": "kaikkien noppien summa",
   "bonusLeft": "vielä {n}",
   "lowerSum": "Alasumma",
-  "finishOpen": "{n} ruutua on vielä tyhjänä. Lopetetaanko silti?",
   "cellLabel": "{field}, {name}",
   "upperQ": "Kuinka monta noppaa näyttää lukua {n}?",
   "countPoints": "Noppia {k}, pisteitä {points}",

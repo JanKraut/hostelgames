@@ -29,7 +29,9 @@
     "timeU": "min.",
     "similarH": "Vergelijkbare spellen",
     "introH": "Introductie",
-    "gearH": "Wat je nodig hebt"
+    "gearH": "Wat je nodig hebt",
+    "chill": "Chill",
+    "party": "Party"
   },
   "quiz": {
     "yesBtn": "Ja",
@@ -38,7 +40,8 @@
     "wrong": "Net niet. ",
     "yes": "Ja. ",
     "no": "Nee. ",
-    "score": "{right} van {total} goed"
+    "score": "{right} van {total} goed",
+    "next": "Volgende vraag"
   },
   "sheet": {
     "noJs": "Het scoreblok heeft JavaScript nodig.",
@@ -87,14 +90,19 @@
     "optPenalty": "Strafpunten als degene die afroept niet de laagste score heeft",
     "optReset": "Precies op de grens komen halveert je score (één keer per speler)",
     "over": "{names}: boven de {limit} punten. Het spel is voorbij – tik op “Eindstand”.",
-    "h1": "Online scoreblok"
+    "h1": "Online scoreblok",
+    "finishOpen": "Er zijn nog {n} vakjes leeg. Toch afronden?",
+    "who": "Wie riep ‘{game}’?",
+    "calledBy": "{name} riep {game}"
   },
   "rules": {
     "nav": {
       "setup": "Opzet",
       "variants": "Varianten",
       "faq": "FAQ",
-      "practice": "Oefenen"
+      "practice": "Oefenen",
+      "how-to-play": "Spelverloop",
+      "scoring": "Telling"
     },
     "setupH": "Opzet",
     "dealH": "Delen",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Nieuw in het spel?",
     "ctaRulesBtn": "Naar de regels",
     "ctaQuickH": "Zitten jullie al aan tafel?",
-    "ctaQuickBtn": "Naar de spiekbrief"
+    "ctaQuickBtn": "Naar de spiekbrief",
+    "ctaRulesP": "Lees eerst alle regels, voorbeelden en varianten."
   },
   "quick": {
     "ctaStratH": "Beter spelen",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Zin in een echt potje?",
     "ctaPlayP": "Speel hier tegen 1–4 bots – ze spelen precies volgens deze regels.",
     "ctaPlayBtn": "Speel tegen bots"
+  },
+  "legal": {
+    "imprint": "Juridische informatie",
+    "privacy": "Privacybeleid",
+    "consent": "We gebruiken cookies om je de best mogelijke ervaring op onze website te bieden.",
+    "consentLabel": "Cookies",
+    "accept": "Accepteren",
+    "decline": "Weigeren"
   }
 }

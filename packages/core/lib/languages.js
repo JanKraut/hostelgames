@@ -45,7 +45,7 @@ export const LANGUAGES = [
 
 export const LANGUAGE_CODES = LANGUAGES.map((lang) => lang.code);
 
-/** Folder of the standard texts, one <code>.json per language (only en and de must be complete). */
+/** Folder of the standard texts, one <code>.json per language, all complete (a language with a fallback only stores what differs; test/standard.test.js). */
 export const STANDARD_TEXTS = new URL("../i18n/standard/", import.meta.url);
 
 /** Standard texts of one language as stored (no fallback), {} if there are none. */

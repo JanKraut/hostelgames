@@ -14,7 +14,6 @@
   "hintChance": "sum av alle terninger",
   "bonusLeft": "{n} igjen",
   "lowerSum": "Sum nedre",
-  "finishOpen": "{n} felt er fortsatt tomme. Avslutte likevel?",
   "cellLabel": "{field} for {name}",
   "upperQ": "Hvor mange terninger viser {n}?",
   "countPoints": "{k} terninger, {points} poeng",

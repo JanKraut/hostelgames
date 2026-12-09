@@ -8,9 +8,7 @@
   "nav": {
     "trumps": "Trumps",
     "points": "Card points",
-    "games": "Games",
-    "how-to-play": "Playing",
-    "scoring": "Scoring"
+    "games": "Games"
   },
   "setupLead": "Schafkopf is played by <strong>exactly four players</strong> with 32 cards: 7, 8, 9, 10, Unter, Ober, King and Ace (called the <strong>Sau</strong>) in four suits. The Bavarian pack has its own suits – with a French pack you simply translate:",
   "sEichel": "Eichel",

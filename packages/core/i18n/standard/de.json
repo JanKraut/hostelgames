@@ -29,7 +29,9 @@
     "timeU": "Min.",
     "similarH": "Ähnliche Spiele",
     "introH": "Einführung",
-    "gearH": "Was ihr braucht"
+    "gearH": "Was ihr braucht",
+    "chill": "Gemütlich",
+    "party": "Party"
   },
   "quiz": {
     "yesBtn": "Ja",
@@ -38,7 +40,8 @@
     "wrong": "Nicht ganz. ",
     "yes": "Ja. ",
     "no": "Nein. ",
-    "score": "{right} von {total} richtig"
+    "score": "{right} von {total} richtig",
+    "next": "Nächste Frage"
   },
   "sheet": {
     "noJs": "Für den Online-Block brauchst du JavaScript.",
@@ -87,14 +90,19 @@
     "optPenalty": "Strafpunkte, wenn der Ansager nicht der Niedrigste ist",
     "optReset": "Genau die Grenze erreicht: Punktestand halbiert sich (einmal pro Spieler)",
     "over": "{names} liegt über {limit} Punkten. Das Spiel ist zu Ende – tippt auf „Endstand“.",
-    "h1": "Online-Block"
+    "h1": "Online-Block",
+    "finishOpen": "Es sind noch {n} Felder frei. Trotzdem abrechnen?",
+    "who": "Wer hat „{game}“ gesagt?",
+    "calledBy": "{name} hat {game} gesagt"
   },
   "rules": {
     "nav": {
       "setup": "Aufbau",
       "variants": "Varianten",
       "faq": "FAQ",
-      "practice": "Üben"
+      "practice": "Üben",
+      "how-to-play": "Spielablauf",
+      "scoring": "Wertung"
     },
     "setupH": "Aufbau",
     "dealH": "Austeilen",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Neu im Spiel?",
     "ctaRulesBtn": "Zu den Regeln",
     "ctaQuickH": "Schon am Tisch?",
-    "ctaQuickBtn": "Zum Quickstart"
+    "ctaQuickBtn": "Zum Quickstart",
+    "ctaRulesP": "Lies zuerst alle Regeln, Beispiele und Varianten."
   },
   "quick": {
     "ctaStratH": "Besser spielen",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Lust auf eine echte Runde?",
     "ctaPlayP": "Spiel hier direkt gegen 1–4 Bots – sie spielen genau nach diesen Regeln.",
     "ctaPlayBtn": "Gegen Bots spielen"
+  },
+  "legal": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "consent": "Wir verwenden Cookies, um sicherzustellen, dass wir Ihnen die beste Erfahrung auf unserer Website bieten.",
+    "consentLabel": "Cookies",
+    "accept": "Akzeptieren",
+    "decline": "Ablehnen"
   }
 }

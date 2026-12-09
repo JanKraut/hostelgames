@@ -26,7 +26,7 @@
 //   roundNo(game)           number for "In progress · round {round}" in the list of recent games
 //   openCount(game)         optional: how many entries are still empty (asks before finishing)
 //
-// Context (ctx): t, extra, el, fill, num, icon, choices, game(), commit(), openDialog(), closeDialog(),
+// Context (ctx): t, gameName, extra, el, fill, num, icon, choices, game(), commit(), openDialog(), closeDialog(),
 // setError(). After a rule changed the game, it calls ctx.commit() (saves and draws the sheet again).
 
 const STORE_VERSION = 1;
@@ -102,7 +102,7 @@ export function choices({ items, value = null, onPick, cls = "", label }) {
 // ---------- The sheet ----------
 
 export function startSheet(createRules) {
-  const { t, extra = {} } = JSON.parse($("sheet-texts").textContent);
+  const { t, game: gameName = "", extra = {} } = JSON.parse($("sheet-texts").textContent);
   let store = { version: STORE_VERSION, current: null, games: {} };
   const now = () => new Date().toISOString();
   const game = () => store.games[store.current] ?? null;
@@ -111,7 +111,7 @@ export function startSheet(createRules) {
   let returnFocus = null;
 
   const ctx = {
-    t, extra, el, fill, num, icon, choices, game,
+    t, gameName, extra, el, fill, num, icon, choices, game,
     /** A rule changed the game: remember the time, save, draw the sheet again. */
     commit() {
       game().updatedAt = now();

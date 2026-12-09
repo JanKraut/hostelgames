@@ -29,7 +29,9 @@
     "timeU": "min",
     "similarH": "Jogos parecidos",
     "introH": "Introdução",
-    "gearH": "O que precisas"
+    "gearH": "O que precisas",
+    "chill": "Calmo",
+    "party": "Festa"
   },
   "quiz": {
     "yesBtn": "Sim",
@@ -38,7 +40,8 @@
     "wrong": "Não exatamente. ",
     "yes": "Sim. ",
     "no": "Não. ",
-    "score": "{right} de {total} certas"
+    "score": "{right} de {total} certas",
+    "next": "Próxima pergunta"
   },
   "sheet": {
     "noJs": "A folha de pontuação precisa de JavaScript.",
@@ -87,14 +90,19 @@
     "optPenalty": "Penalização se quem anunciou não tiver a pontuação mais baixa",
     "optReset": "Atingir exatamente o limite reduz a tua pontuação a metade (uma vez por jogador)",
     "over": "{names}: acima de {limit} pontos. O jogo terminou – toca em “Pontuação final”.",
-    "h1": "Folha de pontuação online"
+    "h1": "Folha de pontuação online",
+    "finishOpen": "Ainda há {n} casas vazias. Terminar na mesma?",
+    "who": "Quem disse “{game}”?",
+    "calledBy": "{name} disse {game}"
   },
   "rules": {
     "nav": {
       "setup": "Preparação",
       "variants": "Variantes",
       "faq": "FAQ",
-      "practice": "Praticar"
+      "practice": "Praticar",
+      "how-to-play": "Como se joga",
+      "scoring": "Pontuação"
     },
     "setupH": "Preparação",
     "dealH": "Dar as cartas",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Novo no jogo?",
     "ctaRulesBtn": "Ir para as regras",
     "ctaQuickH": "Já estão à mesa?",
-    "ctaQuickBtn": "Abrir o guia rápido"
+    "ctaQuickBtn": "Abrir o guia rápido",
+    "ctaRulesP": "Lê primeiro todas as regras, exemplos e variantes."
   },
   "quick": {
     "ctaStratH": "Joga melhor",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Apetece-te um jogo a sério?",
     "ctaPlayP": "Joga aqui contra 1–4 bots – seguem exatamente estas regras.",
     "ctaPlayBtn": "Jogar contra bots"
+  },
+  "legal": {
+    "imprint": "Aviso legal",
+    "privacy": "Política de privacidade",
+    "consent": "Usamos cookies para te oferecer a melhor experiência no nosso site.",
+    "consentLabel": "Cookies",
+    "accept": "Aceitar",
+    "decline": "Recusar"
   }
 }

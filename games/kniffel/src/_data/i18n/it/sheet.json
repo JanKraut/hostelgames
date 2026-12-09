@@ -14,7 +14,6 @@
   "hintChance": "somma dei dadi",
   "bonusLeft": "altri {n}",
   "lowerSum": "Totale inf.",
-  "finishOpen": "Ci sono ancora {n} caselle vuote. Chiudere comunque?",
   "cellLabel": "{field} per {name}",
   "upperQ": "Quanti dadi mostrano il numero {n}?",
   "countPoints": "{k} dadi, {points} punti",

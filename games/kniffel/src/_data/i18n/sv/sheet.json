@@ -14,7 +14,6 @@
   "hintChance": "summa av alla tärningar",
   "bonusLeft": "{n} kvar",
   "lowerSum": "Summa nedre",
-  "finishOpen": "{n} rutor är fortfarande tomma. Avsluta ändå?",
   "cellLabel": "{field} för {name}",
   "upperQ": "Hur många tärningar visar {n}?",
   "countPoints": "{k} tärningar, {points} poäng",

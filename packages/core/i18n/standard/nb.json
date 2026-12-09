@@ -29,7 +29,9 @@
     "timeU": "min.",
     "similarH": "Lignende spill",
     "introH": "Introduksjon",
-    "gearH": "Dette trenger du"
+    "gearH": "Dette trenger du",
+    "chill": "Rolig",
+    "party": "Fest"
   },
   "quiz": {
     "yesBtn": "Ja",
@@ -38,7 +40,8 @@
     "wrong": "Ikke helt. ",
     "yes": "Ja. ",
     "no": "Nei. ",
-    "score": "{right} av {total} riktige"
+    "score": "{right} av {total} riktige",
+    "next": "Neste spørsmål"
   },
   "sheet": {
     "noJs": "Poengblokken krever JavaScript.",
@@ -87,14 +90,19 @@
     "optPenalty": "Straff hvis den som meldte ikke har lavest poengsum",
     "optReset": "Treffer du grensen nøyaktig, halveres poengsummen (én gang per spiller)",
     "over": "{names} gikk over {limit} poeng. Spillet er over – trykk på «Resultat».",
-    "h1": "Poengblokk på nett"
+    "h1": "Poengblokk på nett",
+    "finishOpen": "{n} felt er fortsatt tomme. Avslutte likevel?",
+    "who": "Hvem sa «{game}»?",
+    "calledBy": "{name} sa {game}"
   },
   "rules": {
     "nav": {
       "setup": "Oppsett",
       "variants": "Varianter",
       "faq": "FAQ",
-      "practice": "Øv"
+      "practice": "Øv",
+      "how-to-play": "Spillets gang",
+      "scoring": "Poeng"
     },
     "setupH": "Oppsett",
     "dealH": "Dele ut",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Ny i spillet?",
     "ctaRulesBtn": "Til reglene",
     "ctaQuickH": "Sitter dere allerede ved bordet?",
-    "ctaQuickBtn": "Åpne juksearket"
+    "ctaQuickBtn": "Åpne juksearket",
+    "ctaRulesP": "Les først alle regler, eksempler og varianter."
   },
   "quick": {
     "ctaStratH": "Spill bedre",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Klar for en ekte runde?",
     "ctaPlayP": "Spill mot 1–4 boter her – de følger nøyaktig disse reglene.",
     "ctaPlayBtn": "Spill mot boter"
+  },
+  "legal": {
+    "imprint": "Juridisk informasjon",
+    "privacy": "Personvern",
+    "consent": "Vi bruker informasjonskapsler for å gi deg en best mulig opplevelse på nettstedet vårt.",
+    "consentLabel": "Informasjonskapsler",
+    "accept": "Godta",
+    "decline": "Avslå"
   }
 }

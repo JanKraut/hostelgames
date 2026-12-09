@@ -27,7 +27,7 @@ seinem eigenen `_includes/` anlegt.
 | `config/eleventy.js`, `config/playwright.js` | Konfiguration jedes Spiels; `eleventy.config.js` und `playwright.config.js` eines Spiels sind je eine Zeile (`export … from "@hostelgames/core/config/…"`). Braucht ein Spiel mehr, schreibt es eine eigene und ruft `gameConfig` auf |
 | `data/fonts.js` | Schrift (Manrope, selbst gehostet), Schnitte und Zeichensätze |
 | `data/tracking.js` | Tracking per Umgebungsvariablen, siehe Root-README |
-| `data/legal.js` | Links zu Impressum und Datenschutz (mut-im-rucksack.de), Texte des Einwilligungsbanners |
+| `data/legal.js` | Links zu Impressum und Datenschutz (mut-im-rucksack.de); Texte dazu und des Einwilligungsbanners: `legal.*` in `i18n/standard/` |
 | `lib/next.js` | Weiter-Kästen am Ende jeder Spielseite (Regeln, Strategie, Quickstart, Online-Block, Spielen): welche zwei Seiten, in welcher Reihenfolge, und wo die Texte `cta<Ziel>H/P/Btn` gesucht werden (erst die Seite selbst, dann Standard `next.*`, dann die anderen Seiten). Das Layout setzt sie, `check-i18n` verbietet eigene, `siteTests` prüft die Links jeder Seite |
 | `lib/nav.js` | Texte (`i18n/<sprache>.json`, Rest Englisch) und Ziele des Menüs „Alle Spiele“ (Übersichtsseiten des Hubs, Ordner aus `<key>.slug` in `hub/src/_data/i18n/`, Zuordnung in `HUB_PAGES`; Sprache ohne Hub-Fassung → Englisch); `POPULAR` (Liste „Beliebt“), `SEARCH` (Suche ein-/ausschalten, Grundgerüst ist da), `similar()` (verlinkt sichtbare Hostelgames-Spiele im Steckbrief) |
 | `i18n/` | Texte des Kopfes und Menüs, eine Datei pro Sprache (es-419 und pt-br nur Abweichungen), in allen Sprachen vollständig |

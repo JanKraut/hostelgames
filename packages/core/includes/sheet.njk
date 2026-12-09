@@ -80,4 +80,4 @@
   </dialog>
 </main>
 
-<script type="application/json" id="sheet-texts">{{ { lang: lang.code, t: s, extra: sheetExtra or {} } | dump | safe }}</script>
+<script type="application/json" id="sheet-texts">{{ { lang: lang.code, game: site.game.name, t: s, extra: sheetExtra or {} } | dump | safe }}</script>
