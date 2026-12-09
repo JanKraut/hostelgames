@@ -51,7 +51,7 @@
     "practice": "S’entraîner"
   },
   "setupLead": "On joue avec un jeu standard de 52 cartes, sans jokers. Le jeu s’apprend facilement, mais le mélange de chance et de tactique lui donne une profondeur surprenante.",
-  "dealP": "Chacun reçoit 9 cartes en trois couches.",
+  "dealP": "Chacun reçoit 9 cartes en trois couches. En standard, cela convient de 2 à 5 joueurs avec un jeu ; pour plus de joueurs, voir <a href=\"#variants\">Nombre de joueurs et variantes ↓</a>.",
   "setupAlt": "Devant chaque joueur, trois petits tas avec chacun une carte face cachée et une carte face visible, plus trois cartes en main.",
   "lgDown": "<b>3 face cachée</b>sur la table",
   "lgUp": "<b>3 face visible</b>par-dessus",

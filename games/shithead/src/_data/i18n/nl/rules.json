@@ -51,7 +51,7 @@
     "practice": "Oefenen"
   },
   "setupLead": "Je speelt met een standaard kaartspel van 52 kaarten, zonder jokers. Het spel is makkelijk te leren, maar door de mix van geluk en tactiek heeft het verrassend veel diepgang.",
-  "dealP": "Iedereen krijgt 9 kaarten in drie lagen.",
+  "dealP": "Iedereen krijgt 9 kaarten in drie lagen. Standaard speel je zo met 2 tot 5 spelers en één kaartspel; met meer spelers zie <a href=\"#variants\">Aantal spelers en varianten ↓</a>.",
   "setupAlt": "Voor elke speler liggen drie stapeltjes met elk een dichte en een open kaart, plus drie kaarten in de hand.",
   "lgDown": "<b>3 dicht</b>op tafel",
   "lgUp": "<b>3 open</b>erbovenop",

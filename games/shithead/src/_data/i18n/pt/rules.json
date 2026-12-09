@@ -51,7 +51,7 @@
     "practice": "Praticar"
   },
   "setupLead": "Joga-se com um baralho normal de 52 cartas, sem jokers. O jogo aprende-se facilmente, mas a mistura de sorte e tática dá-lhe uma profundidade surpreendente.",
-  "dealP": "Cada um recebe 9 cartas em três camadas.",
+  "dealP": "Cada um recebe 9 cartas em três camadas. Por norma, assim jogam 2 a 5 jogadores com um baralho; para mais jogadores, ver <a href=\"#variants\">Número de jogadores e variantes ↓</a>.",
   "setupAlt": "À frente de cada jogador há três montinhos, cada um com uma carta virada para baixo e outra virada para cima, mais três cartas na mão.",
   "lgDown": "<b>3 viradas para baixo</b>na mesa",
   "lgUp": "<b>3 viradas para cima</b>por cima",

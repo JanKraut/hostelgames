@@ -51,7 +51,7 @@
     "practice": "Harjoittele"
   },
   "setupLead": "Peliä pelataan tavallisella 52 kortin pakalla ilman jokereita. Peli on helppo oppia, mutta tuurin ja taktiikan yhdistelmä tekee siitä yllättävän syvällisen.",
-  "dealP": "Jokainen saa 9 korttia kolmessa kerroksessa.",
+  "dealP": "Jokainen saa 9 korttia kolmessa kerroksessa. Normaalisti näin pelaa 2–5 pelaajaa yhdellä pakalla; jos pelaajia on enemmän, katso <a href=\"#variants\">Pelaajamäärä ja muunnelmat ↓</a>.",
   "setupAlt": "Jokaisen pelaajan edessä on kolme pinoa, joissa kussakin on yksi piilokortti ja yksi avoin kortti, sekä kolme korttia kädessä.",
   "lgDown": "<b>3 piilossa</b>pöydälle",
   "lgUp": "<b>3 avoimena</b>päälle",

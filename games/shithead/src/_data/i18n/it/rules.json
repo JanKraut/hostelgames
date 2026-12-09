@@ -51,7 +51,7 @@
     "practice": "Allenati"
   },
   "setupLead": "Si gioca con un mazzo standard da 52 carte, senza jolly. Il gioco si impara facilmente, ma il mix di fortuna e tattica gli dà una profondità sorprendente.",
-  "dealP": "Ognuno riceve 9 carte in tre strati.",
+  "dealP": "Ognuno riceve 9 carte in tre strati. Di base si gioca così da 2 a 5 giocatori con un mazzo; per più giocatori vedi <a href=\"#variants\">Numero di giocatori e varianti ↓</a>.",
   "setupAlt": "Davanti a ogni giocatore ci sono tre mucchietti, ognuno con una carta coperta e una scoperta, più tre carte in mano.",
   "lgDown": "<b>3 coperte</b>sul tavolo",
   "lgUp": "<b>3 scoperte</b>sopra",

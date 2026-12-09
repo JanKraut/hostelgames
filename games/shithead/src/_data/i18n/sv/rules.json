@@ -51,7 +51,7 @@
     "practice": "Öva"
   },
   "setupLead": "Man spelar med en vanlig kortlek med 52 kort, utan jokrar. Spelet är lätt att lära sig, men blandningen av tur och taktik ger det ett överraskande djup.",
-  "dealP": "Alla får 9 kort i tre lager.",
+  "dealP": "Alla får 9 kort i tre lager. Som standard passar det för 2 till 5 spelare med en kortlek; är ni fler, se <a href=\"#variants\">Antal spelare och varianter ↓</a>.",
   "setupAlt": "Framför varje spelare ligger tre högar, var och en med ett kort med baksidan upp och ett med framsidan upp, plus tre kort på handen.",
   "lgDown": "<b>3 dolda</b>på bordet",
   "lgUp": "<b>3 öppna</b>ovanpå",
