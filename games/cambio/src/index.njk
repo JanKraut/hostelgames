@@ -2,8 +2,8 @@
 {#- Rules page, one per language. Sections follow the course of a round:
     setup, card values, one turn, card powers, stacking, calling Cambio, scoring,
     then variants and FAQ. Texts in src/_data/i18n, styles in src/assets/styles.css. -#}
-{%- from "card.njk" import card, back, stack, cardRow -%}
-{%- from "figures.njk" import specials, cardPoints -%}
+{%- from "card.njk" import card -%}
+{%- from "figures.njk" import specials, cardPoints, cardSquare, cardSum -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 
@@ -13,14 +13,8 @@
 
     {#- Dealing: four cards face down in a square. Only the two near you are
         peeked at once (shown face up and outlined). -#}
-    <div class="grid4vis" role="img" aria-label="{{ r.setupAlt }}">
-      <p class="g4-note g4-far">{{ r.setupFar | safe }}</p>
-      <div class="g4">
-        {{ back("sm") }}{{ back("sm") }}
-        {{ card("8", "♠", "sm", "gold") }}{{ card("3", "♦", "sm", "gold") }}
-      </div>
-      <p class="g4-note g4-near">{{ r.setupNear | safe }}</p>
-    </div>
+    {{ cardSquare({ cards: [["back"], ["back"], ["8", "♠", "gold"], ["3", "♦", "gold"]],
+      far: r.setupFar, near: r.setupNear }, r.setupAlt) }}
 
     {{ steps(r.setupS) }}
   {% endcall %}
@@ -90,18 +84,10 @@
 
   {% call section("scoring", r.scoringH, r.scoringLead) %}
     {#- Example hand: A + 3 + red king + 7 = 10 points. -#}
-    <div class="sumvis" role="img" aria-label="{{ r.scoringAlt }}">
-      <div class="sum-cards">
-        <div class="sum-c">{{ card("A", "♦", "xs") }}<b>1</b></div>
-        <span class="sum-op" aria-hidden="true">+</span>
-        <div class="sum-c">{{ card("3", "♠", "xs") }}<b>3</b></div>
-        <span class="sum-op" aria-hidden="true">+</span>
-        <div class="sum-c">{{ card("K", "♥", "xs") }}<b>−1</b></div>
-        <span class="sum-op" aria-hidden="true">+</span>
-        <div class="sum-c">{{ card("7", "♣", "xs") }}<b>7</b></div>
-      </div>
-      <p class="sum-total">= 10 {{ r.scoringPoints }}</p>
-    </div>
+    {{ cardSum([
+      { card: ["A", "♦"], value: "1" }, { card: ["3", "♠"], value: "3" },
+      { card: ["K", "♥"], value: "−1" }, { card: ["7", "♣"], value: "7" }
+    ], "= 10 " ~ r.scoringPoints, r.scoringAlt) }}
     <p>{{ r.scoringP | safe }}</p>
 
     {#- Hinweis auf den Online-Block (scoresheet/) -#}

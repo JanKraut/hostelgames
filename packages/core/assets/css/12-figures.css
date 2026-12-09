@@ -1,0 +1,1043 @@
+/* Picture blocks with their own look (figures.njk): dealScene, phaseSteps, cardSquare, scoreRows,
+   cardSum, drawPiles, playExample, check style "list", pointScale, handPoints, finesse, rankLadder,
+   swapCards and rolls with a target. Each keeps the look of the game it was made for. */
+
+/* ===== dealScene: hand fanned on top, stacks on the table, notes with curved arrows (Shithead) */
+
+/* Dealing: hand cards fanned on top, three face-up on face-down cards below */
+.dealvis {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1.2rem 0;
+  padding: 1.2rem 1rem 1rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.dv-hand {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.dv-fan {
+  display: flex;
+  justify-content: center;
+  padding: 0.4rem 1.2rem 0.6rem 0.6rem;
+}
+
+.dv-fan .card {
+  margin: 0 -14px;
+  box-shadow: 0 4px 10px var(--shade-18);
+}
+
+.dv-fan .card:nth-child(1) {
+  transform: rotate(-12deg) translateY(4px);
+}
+
+.dv-fan .card:nth-child(2) {
+  z-index: 1;
+  transform: translateY(-4px);
+}
+
+.dv-fan .card:nth-child(3) {
+  transform: rotate(12deg) translateY(4px);
+}
+
+.dv-table {
+  display: flex;
+  gap: 1.6rem;
+  justify-content: center;
+  padding: 0.9rem 0 0.2rem;
+}
+
+/* Blind card peeks out to the bottom right, like in a real stack */
+.dv-table .stack .card:first-child {
+  transform: translate(7px, 7px);
+}
+
+.dv-table .stack .card + .card {
+  transform: rotate(-3deg);
+}
+
+.dv-notes {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dv-up,
+.dv-down {
+  display: grid;
+  justify-items: start;
+}
+
+.dv-down {
+  justify-items: end;
+  text-align: end;
+}
+
+.dv-note {
+  margin: 0;
+  max-width: 11rem;
+  color: var(--felt-soft);
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.dv-note b {
+  display: block;
+  color: var(--felt-text);
+  font-size: 1rem;
+}
+
+.dv-note-hand {
+  text-align: end;
+}
+
+.dv-arrow {
+  width: 54px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Curved double arrow between the hand and the table */
+.dv-swap {
+  justify-self: center;
+  width: 96px;
+  height: 45px;
+  margin: -0.2rem 0 -0.3rem;
+  fill: none;
+  stroke: var(--gold-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== phaseSteps: steps in a row with curved arrows, in the style of dealScene (Shithead) */
+
+/* Hand → face-up → face-down, in the style of the dealing graphic */
+.phasevis {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.15rem;
+  align-items: start;
+  padding: 1.1rem 0.6rem 0.9rem;
+}
+
+.pv-step {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.phasevis .card.xs {
+  --w: 38px;
+}
+
+.pv-cards {
+  display: flex;
+  align-items: center;
+  height: 58px;
+}
+
+.pv-cards .card {
+  box-shadow: 0 3px 8px var(--shade-18);
+}
+
+.pv-fan .card {
+  margin: 0 -7px;
+}
+
+.pv-fan .card:first-child {
+  transform: rotate(-9deg);
+}
+
+.pv-fan .card:last-child {
+  transform: rotate(9deg) translateY(2px);
+}
+
+.pv-stack {
+  position: relative;
+  width: 38px;
+  height: 53px;
+  margin: 0 -5px;
+}
+
+.pv-stack .card {
+  position: absolute;
+  inset: 0;
+}
+
+.pv-stack .card:first-child {
+  transform: translate(4px, 4px);
+}
+
+.pv-stack .card + .card {
+  transform: rotate(-3deg);
+}
+
+.pv-stack + .pv-stack .card + .card {
+  transform: rotate(4deg);
+}
+
+.pv-backs .card + .card {
+  margin-left: -16px;
+  transform: rotate(6deg);
+}
+
+.phasevis .dv-note {
+  max-width: 100%;
+  font-size: 0.78rem;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.phasevis .dv-note b {
+  font-size: 0.9rem;
+}
+
+.pv-arrow {
+  width: 26px;
+  height: 18px;
+  margin-top: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== cardSquare with piles: piles with labels, own four cards below (Cabo) */
+
+.tablevis {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  margin: 1.2rem 0;
+  padding: 1.2rem 1rem 1rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.tv-piles {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.tv-pile {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+}
+
+.tv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 2px dashed var(--shade-18);
+}
+
+/* Labels like dealScene (.dv-note) */
+.tv-note {
+  margin: 0;
+  max-width: 13rem;
+  color: var(--felt-soft);
+  font-size: 0.88rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.tv-note b {
+  display: block;
+  color: var(--felt-text);
+  font-size: 1rem;
+}
+
+/* ===== cardSquare with notes: four cards in a square, a note above and below (Cambio) */
+
+.grid4vis,
+.sumvis {
+  margin: 1.2rem 0;
+  padding: 1.2rem 1rem 1rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.grid4vis {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+
+.g4 {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 0.7rem 0.9rem;
+}
+
+.g4-note {
+  margin: 0;
+  color: var(--felt-soft);
+  font-size: 0.88rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.g4-note b {
+  color: var(--felt-text);
+  font-size: 1rem;
+}
+
+.g4-note b::after {
+  content: " · ";
+}
+
+/* ===== scoreRows: one row per player with cards and sum (Cabo) */
+
+.scoreex {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.8rem 0 1rem;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.sx-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.3rem 0.8rem;
+  align-items: center;
+}
+
+.sx-name {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--felt-soft);
+  font-size: 0.9rem;
+}
+
+.sx-name b {
+  margin-inline-end: 0.4rem;
+  color: var(--felt-text);
+  font-size: 1rem;
+}
+
+.sx-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+/* Very narrow phones: sum under the cards */
+@media (max-width: 24rem) {
+  .sx-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sx-sum {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sx-sum b {
+  font-size: 1.3rem;
+}
+
+/* ===== cardSum: cards with values added up (Cambio) */
+
+.sumvis {
+  text-align: center;
+}
+
+.sum-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sum-c {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.sum-c b,
+.sum-op {
+  font-family: var(--font-cards);
+  font-weight: var(--font-cards-weight);
+  font-size: 1.1rem;
+}
+
+.sum-op {
+  padding-bottom: 1.6rem;
+}
+
+.sum-total {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-display-weight);
+  font-size: 1.4rem;
+}
+
+/* ===== drawPiles: piles on the table with a line each (Mau-Mau) */
+
+.piles {
+  display: flex;
+  gap: 1.6rem;
+  justify-content: center;
+  margin: 1rem 0;
+  padding: 1.1rem 1rem 0.9rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.tb {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.tb p {
+  margin: 0;
+  color: var(--felt-soft);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.tb-pile {
+  display: grid;
+  min-height: 84px;
+}
+
+/* Three backs on top of each other, slightly offset: a pile. */
+.tb-pile > .card {
+  grid-area: 1 / 1;
+}
+
+.tb-pile > .card:nth-child(2) {
+  translate: 2px -2px;
+}
+
+.tb-pile > .card:nth-child(3) {
+  translate: 4px -4px;
+}
+
+/* ===== playExample: top card and own hand, best card outlined (Mau-Mau) */
+
+.playex {
+  margin: 1rem 0;
+  padding: 1.1rem 1rem 0.5rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.playex figcaption {
+  margin-bottom: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: var(--font-display-weight);
+  text-align: center;
+}
+
+.playex strong {
+  color: var(--felt-text);
+}
+
+.playex > p {
+  color: var(--felt-soft);
+}
+
+.px-row {
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+@media (min-width: 32rem) {
+  .px-row {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.px-box {
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 0.8rem;
+  border-radius: 14px;
+  background: var(--light-35);
+}
+
+.px-lbl {
+  margin: 0;
+  color: var(--felt-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.px-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+}
+
+/* ===== check style "list": table cards on top, options as a list (President) */
+
+/* Card rows, also used by swapCards style "rows" */
+.bt-cards,
+.sw-cards {
+  display: flex;
+  justify-content: center;
+}
+
+.bt-cards .card.xs + .card,
+.sw-cards .card + .card {
+  margin-left: -22px;
+}
+
+.beat {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0.6rem 0 1rem;
+  padding: 1rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+
+.bt-table {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.bt-lbl {
+  margin: 0;
+  font-weight: 800;
+}
+
+.bt-cards .card.sm + .card {
+  margin-left: -26px;
+}
+
+.bt-opts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bt-opts li {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.bt-opts p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.bt-opts b {
+  font-size: 1.15rem;
+}
+
+.bt-opts .ok b {
+  color: var(--ok);
+}
+
+.bt-opts .ko b {
+  color: var(--red);
+}
+
+/* ===== pointScale: points and what they mean (Bridge) */
+
+.pointladder {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.pointladder figcaption {
+  margin-bottom: 0.65rem;
+  font-weight: 800;
+}
+
+.ladder-rows {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ladder-rows li {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.65rem;
+  align-items: baseline;
+  padding: 0.45rem 0.65rem;
+  border-radius: 10px;
+  background: var(--light-45);
+}
+
+.ladder-rows b {
+  color: var(--card-ink);
+  font-family: var(--font-cards);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ladder-rows span {
+  min-width: 0;
+  color: var(--felt-soft);
+  font-size: 0.94rem;
+}
+
+.ladder-rows strong {
+  color: var(--felt-text);
+}
+
+/* ===== handPoints and finesse: example hand by suit, play towards a card (Bridge) */
+
+/* Example hand evaluation */
+.handex {
+  margin: 1.2rem 0 0;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.handex figcaption,
+.finesse figcaption {
+  margin-bottom: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: var(--font-display-weight);
+}
+
+.hx-suits {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.hx-row {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--card-ink);
+}
+
+.hx-suit {
+  font-size: 1.35rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.hx-suit.r {
+  color: var(--card-red);
+}
+
+.hx-cards {
+  font-family: var(--font-cards);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.hx-pts {
+  min-width: 1.8rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--felt);
+  color: var(--felt-text);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.hx-sum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.75rem 0 0.55rem;
+  padding-top: 0.65rem;
+  border-top: 2px dashed var(--shade-18);
+  font-weight: 800;
+}
+
+.hx-sum b {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--felt-btn);
+  color: var(--felt-btn-text);
+  font-size: 0.95rem;
+}
+
+.hx-why,
+.fn-why {
+  margin: 0;
+  color: var(--felt-soft);
+  font-size: 0.95rem;
+}
+
+.hx-why strong,
+.fn-why strong {
+  color: var(--felt-text);
+}
+
+/* Finesse diagram */
+.finesse {
+  margin: 1.2rem 0 0;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.fn-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.fn-pos {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0.7rem 0.5rem;
+  border-radius: 14px;
+  background: var(--light-45);
+  text-align: center;
+}
+
+.fn-lbl {
+  color: var(--felt-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.fn-cards {
+  display: flex;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.fn-step {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--felt-btn);
+  color: var(--felt-btn-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+@media (max-width: 28rem) {
+  .fn-board {
+    grid-template-columns: 1fr;
+  }
+
+  .fn-pos {
+    grid-template-columns: 1fr auto;
+    justify-items: start;
+    align-items: center;
+    text-align: left;
+    padding: 0.65rem 0.8rem;
+  }
+
+  .fn-cards {
+    grid-row: span 2;
+  }
+}
+
+/* ===== rankLadder style "named": icon, rank and when (Arschloch) */
+
+.ladder {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ld {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+
+.ld-icon {
+  font-family: var(--font-emoji);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.ld-name {
+  color: var(--ink-strong);
+  font-weight: 800;
+}
+
+.ld-when {
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: end;
+}
+
+/* Top and bottom stand out: gold for the king, red edge for the asshole. */
+.ld1 {
+  background: var(--felt);
+  box-shadow: none;
+}
+
+.ld1 .ld-name,
+.ld1 .ld-when {
+  color: var(--felt-text);
+}
+
+.ld5 {
+  box-shadow: 0 0 0 2px var(--red) inset;
+}
+
+/* ===== rankLadder style "stairs": icon and text, each rank further in (President) */
+
+.stairs {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stairs li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+
+/* Stairs: each rank a little further in */
+.stairs li:nth-child(2) { margin-inline-start: 0.6rem; }
+
+.stairs li:nth-child(3) { margin-inline-start: 1.2rem; }
+
+.stairs li:nth-child(4) { margin-inline-start: 1.8rem; }
+
+.stairs li:nth-child(5) { margin-inline-start: 2.4rem; }
+
+.st-icon {
+  flex: none;
+  font-family: var(--font-emoji);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.stairs p {
+  margin: 0;
+}
+
+.stairs strong {
+  color: var(--ink-strong);
+}
+
+/* ===== swapCards style "boxes": who gives whom which cards, one box each (Arschloch) */
+
+.give {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+
+@media (min-width: 34rem) {
+  .give {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.gv {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 0.8rem 0.8rem;
+  border-radius: 16px;
+  background: var(--felt);
+  color: var(--felt-text);
+  text-align: center;
+}
+
+.gv p {
+  margin: 0;
+}
+
+.gv-who {
+  font-weight: 800;
+}
+
+.gv-who span {
+  font-family: var(--font-emoji);
+}
+
+.gv-arrow {
+  margin: 0 0.2rem;
+}
+
+.gv-cards {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+}
+
+.gv-what {
+  color: var(--felt-soft);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* ===== swapCards style "rows": players at the sides, cards and arrows between them (President) */
+
+/* Lower rank on the left, higher on the right, the cards move between them */
+.swaprows {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 1rem 0;
+  padding: 1rem 0.8rem;
+  border-radius: 18px;
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.sw-who {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.sw-who span {
+  font-family: var(--font-emoji);
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.sw-mid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.sw-row {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.sw-row p {
+  margin: 0;
+  color: var(--felt-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sw-cards .card.gold + .card {
+  margin-left: -8px;
+}
+
+.sw-arrow {
+  width: 60px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== rolls with a target: name, target, die, result (Jule); overrides .roll above */
+
+.roll.target {
+  grid-template-columns: 5rem auto 1fr;
+  grid-template-areas:
+    "name die res"
+    "need die res";
+  gap: 0 0.8rem;
+}
+
+.roll.target .roll-n {
+  grid-area: name;
+}
+
+.roll.target .roll-need {
+  grid-area: need;
+  color: var(--felt-soft);
+  font-size: 0.88rem;
+}
+
+.roll.target .die {
+  grid-area: die;
+}
+
+.roll.target .roll-res {
+  grid-area: res;
+  font-weight: 700;
+}
+
+.roll.target:not(.hit) .roll-res {
+  color: var(--felt-soft);
+  font-weight: 400;
+}
+
+@media (max-width: 24rem) {
+  .roll.target {
+    grid-template-columns: 4.2rem auto 1fr;
+    gap: 0 0.5rem;
+  }
+}

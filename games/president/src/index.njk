@@ -1,7 +1,8 @@
 {%- from "blocks.njk" import section, steps, variants, faq -%}
 {#- Regelseite, einmal pro Sprache. Grundregeln wie international üblich,
     Hausregeln nur im Abschnitt „variants“. Kein Spiel gegen Bots. -#}
-{%- from "card.njk" import card, back, cardRow -%}
+{%- from "card.njk" import cardRow -%}
+{%- from "figures.njk" import check, rankLadder, swapCards -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 
@@ -36,37 +37,20 @@
     {{ steps(r.playS) }}
 
     {#- Beispiel: auf dem Tisch liegt ein Paar 7er – was darf drauf? -#}
-    <div class="beat">
-      <div class="bt-table">
-        <p class="bt-lbl">{{ r.btTable }}</p>
-        <div class="bt-cards" role="img" aria-label="{{ r.btTableAlt }}">{{ cardRow([["7","♥"],["7","♣"]], "sm") }}</div>
-      </div>
-      <ul class="bt-opts">
-        <li class="ok">
-          <div class="bt-cards" aria-hidden="true">{{ cardRow([["10","♠"],["10","♦"]], "xs") }}</div>
-          <p><b>✓</b> {{ r.btOk | safe }}</p>
-        </li>
-        <li class="ko">
-          <div class="bt-cards" aria-hidden="true">{{ cardRow([["K","♠"]], "xs") }}</div>
-          <p><b>✗</b> {{ r.btNo1 | safe }}</p>
-        </li>
-        <li class="ko">
-          <div class="bt-cards" aria-hidden="true">{{ cardRow([["5","♥"],["5","♣"]], "xs") }}</div>
-          <p><b>✗</b> {{ r.btNo2 | safe }}</p>
-        </li>
-      </ul>
-    </div>
+    {{ check({ top: { cards: [["7", "♥"], ["7", "♣"]], p: r.btTable, alt: r.btTableAlt }, items: [
+      { ok: true, cards: [["10", "♠"], ["10", "♦"]], p: r.btOk },
+      { ok: false, cards: [["K", "♠"]], p: r.btNo1 },
+      { ok: false, cards: [["5", "♥"], ["5", "♣"]], p: r.btNo2 }
+    ] }, "list") }}
 
     <h3 class="sub">{{ r.trickH }}</h3>
     <p>{{ r.trickP | safe }}</p>
   {% endcall %}
 
   {% call section("scoring", r.endH, r.endLead) %}
-    <ol class="ladder">
-      {%- for rk in [["👑", "r1"], ["🎩", "r2"], ["🙂", "r3"], ["😬", "r4"], ["🧹", "r5"]] %}
-      <li><span class="ld-icon" aria-hidden="true">{{ rk[0] }}</span><p>{{ r[rk[1]] | safe }}</p></li>
-      {%- endfor %}
-    </ol>
+    {{ rankLadder([
+      { icon: "👑", p: r.r1 }, { icon: "🎩", p: r.r2 }, { icon: "🙂", p: r.r3 }, { icon: "😬", p: r.r4 }, { icon: "🧹", p: r.r5 }
+    ], "stairs") }}
     <p>{{ r.ladderNote | safe }}</p>
 
     <h3 class="sub">{{ r.seatH }}</h3>
@@ -76,22 +60,9 @@
   {% call section("swap", r.swH, r.swLead) %}
     {#- Tausch: der Bettler gibt seine zwei besten Karten (umrandet) ab,
         der Präsident gibt zwei beliebige zurück. -#}
-    <div class="swapvis" role="img" aria-label="{{ r.swAlt }}">
-      <div class="sw-who"><span aria-hidden="true">🧹</span>{{ r.swScum }}</div>
-      <div class="sw-mid">
-        <div class="sw-row">
-          <div class="sw-cards">{{ cardRow([["2","♠","gold"],["A","♥","gold"]], "xs") }}</div>
-          <svg class="sw-arrow" viewBox="0 0 60 16" aria-hidden="true"><path d="M2 8 H54"/><path d="M47 2 L56 8 L47 14"/></svg>
-          <p>{{ r.swGive }}</p>
-        </div>
-        <div class="sw-row back">
-          <div class="sw-cards">{{ cardRow([["4","♣"],["6","♦"]], "xs") }}</div>
-          <svg class="sw-arrow" viewBox="0 0 60 16" aria-hidden="true"><path d="M58 8 H6"/><path d="M13 2 L4 8 L13 14"/></svg>
-          <p>{{ r.swBack }}</p>
-        </div>
-      </div>
-      <div class="sw-who"><span aria-hidden="true">👑</span>{{ r.swPres }}</div>
-    </div>
+    {{ swapCards({ from: ["🧹", r.swScum], to: ["👑", r.swPres],
+      give: { cards: [["2", "♠", "gold"], ["A", "♥", "gold"]], p: r.swGive },
+      back: { cards: [["4", "♣"], ["6", "♦"]], p: r.swBack } }, r.swAlt, "rows") }}
 
     {{ steps(r.swapS) }}
     <p>{{ r.swWhy | safe }}</p>

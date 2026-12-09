@@ -1,8 +1,8 @@
 {%- from "blocks.njk" import section, decide, steps, variants, faq, sheetCta -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Kartenwerte,
     Spielzug, Fähigkeiten, „Cabo“ ansagen, Punkte, Varianten, FAQ, Teilen. -#}
-{%- from "card.njk" import card, back, cardRow -%}
-{%- from "figures.njk" import specials, cardPoints -%}
+{%- from "card.njk" import card -%}
+{%- from "figures.njk" import specials, cardPoints, cardSquare, scoreRows -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 
@@ -15,17 +15,10 @@
 
     {#- Auslage: Stapel in der Mitte, darunter die eigenen vier Karten im Quadrat.
         Die beiden vorderen (näher am Spieler) sind einmal angesehen. -#}
-    <div class="tablevis" role="img" aria-label="{{ r.setupAlt }}">
-      <div class="tv-piles">
-        <div class="tv-pile">{{ back("sm") }}<p class="tv-note"><b>{{ r.lgStock }}</b>{{ r.lgStockS }}</p></div>
-        <div class="tv-pile">{{ card("6", "♣", "sm") }}<p class="tv-note"><b>{{ r.lgDiscard }}</b>{{ r.lgDiscardS }}</p></div>
-      </div>
-      <div class="tv-grid">
-        {{ back("sm") }}{{ back("sm") }}
-        {{ card("4", "♥", "sm", "gold") }}{{ card("9", "♠", "sm", "gold") }}
-      </div>
-      <p class="tv-note tv-center"><b>{{ r.lgPeek }}</b>{{ r.lgPeekS }}</p>
-    </div>
+    {{ cardSquare({
+      piles: [{ card: ["back"], h: r.lgStock, p: r.lgStockS }, { card: ["6", "♣"], h: r.lgDiscard, p: r.lgDiscardS }],
+      cards: [["back"], ["back"], ["4", "♥", "gold"], ["9", "♠", "gold"]], h: r.lgPeek, p: r.lgPeekS
+    }, r.setupAlt) }}
 
     <p>{{ r.setupP | safe }}</p>
   {% endcall %}
@@ -82,18 +75,10 @@
 
     {#- Beispiel einer Wertung: Mia sagt Cabo und hat die niedrigste Summe. -#}
     <h3 class="sub">{{ r.exH }}</h3>
-    <div class="scoreex">
-      <div class="sx-row">
-        <p class="sx-name"><b>{{ r.exMia }}</b>{{ r.exCaller }}</p>
-        <div class="sx-cards" aria-hidden="true">{{ cardRow([["A","♣"],["3","♥"],["K","♦"],["2","♠"]], "xs") }}</div>
-        <p class="sx-sum">{{ r.exSum }} 6 → <b>0</b></p>
-      </div>
-      <div class="sx-row">
-        <p class="sx-name"><b>{{ r.exBen }}</b></p>
-        <div class="sx-cards" aria-hidden="true">{{ cardRow([["4","♠"],["5","♦"],["A","♥"],["2","♣"]], "xs") }}</div>
-        <p class="sx-sum">{{ r.exSum }} 12 → <b>12</b></p>
-      </div>
-    </div>
+    {{ scoreRows([
+      { h: r.exMia, p: r.exCaller, cards: [["A", "♣"], ["3", "♥"], ["K", "♦"], ["2", "♠"]], sum: r.exSum ~ " 6", result: "0" },
+      { h: r.exBen, cards: [["4", "♠"], ["5", "♦"], ["A", "♥"], ["2", "♣"]], sum: r.exSum ~ " 12", result: "12" }
+    ]) }}
     <p>{{ r.exP | safe }}</p>
 
     <h3 class="sub">{{ r.endH }}</h3>

@@ -1,7 +1,8 @@
 /* President: only what this game needs on top of @hostelgames/core (core.css).
    Gemeinsame Bausteine (Kartenfächer, Ziel, Abschnittsnavigation, Schritte, Varianten,
    FAQ, Steckbrief …) stehen in core.css; hier steht nur, was dieses Spiel anders macht.
-   Eigene Grafiken von President: .combos, .beat, .ladder, .swapvis. */
+   Eigene Grafik von President: .combos. Prüfbox, Ränge und Tausch kommen aus dem Core
+   (check "list", rankLadder "stairs", swapCards "rows"). */
 
 /* ---------- Ab hier nur President ---------- */
 
@@ -22,16 +23,12 @@ ol.steps h3 {
   text-align: center;
 }
 
-.cb-cards,
-.bt-cards,
-.sw-cards {
+.cb-cards {
   display: flex;
   justify-content: center;
 }
 
-.cb-cards .card + .card,
-.bt-cards .card.xs + .card,
-.sw-cards .card + .card {
+.cb-cards .card + .card {
   margin-left: -22px;
 }
 
@@ -39,166 +36,6 @@ ol.steps h3 {
   margin: 0.5rem 0 0;
   font-size: 0.9rem;
   font-weight: 700;
-}
-
-/* Beispiel: was darf auf ein Paar 7er? */
-.beat {
-  display: grid;
-  gap: 0.9rem;
-  margin: 0.6rem 0 1rem;
-  padding: 1rem;
-  border: 2px solid var(--line);
-  border-radius: 16px;
-}
-
-.bt-table {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  justify-content: center;
-}
-
-.bt-lbl {
-  margin: 0;
-  font-weight: 800;
-}
-
-.bt-cards .card.sm + .card {
-  margin-left: -26px;
-}
-
-.bt-opts {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.bt-opts li {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: 0.8rem;
-  align-items: center;
-}
-
-.bt-opts p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-.bt-opts b {
-  font-size: 1.15rem;
-}
-
-.bt-opts .ok b {
-  color: var(--ok);
-}
-
-.bt-opts .ko b {
-  color: var(--red);
-}
-
-/* Ränge von oben nach unten */
-.ladder {
-  display: grid;
-  gap: 0.45rem;
-  margin: 1rem 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ladder li {
-  display: flex;
-  gap: 0.8rem;
-  align-items: center;
-  padding: 0.6rem 0.9rem;
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line) inset;
-}
-
-/* Treppe: jeder Rang etwas weiter eingerückt */
-.ladder li:nth-child(2) { margin-inline-start: 0.6rem; }
-.ladder li:nth-child(3) { margin-inline-start: 1.2rem; }
-.ladder li:nth-child(4) { margin-inline-start: 1.8rem; }
-.ladder li:nth-child(5) { margin-inline-start: 2.4rem; }
-
-.ld-icon {
-  flex: none;
-  font-family: var(--font-emoji);
-  font-size: 1.4rem;
-  line-height: 1;
-}
-
-.ladder p {
-  margin: 0;
-}
-
-.ladder strong {
-  color: var(--ink-strong);
-}
-
-/* Kartentausch: Bettler links, Präsident rechts, Karten wandern dazwischen */
-.swapvis {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 0.6rem;
-  align-items: center;
-  margin: 1rem 0;
-  padding: 1rem 0.8rem;
-  border-radius: 18px;
-  background: var(--felt);
-  color: var(--felt-text);
-}
-
-.sw-who {
-  display: grid;
-  justify-items: center;
-  gap: 0.2rem;
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-
-.sw-who span {
-  font-family: var(--font-emoji);
-  font-size: 1.9rem;
-  line-height: 1;
-}
-
-.sw-mid {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.sw-row {
-  display: grid;
-  justify-items: center;
-  gap: 0.25rem;
-}
-
-.sw-row p {
-  margin: 0;
-  color: var(--felt-soft);
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.sw-cards .card.gold + .card {
-  margin-left: -8px;
-}
-
-.sw-arrow {
-  width: 60px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* ---------- Strategy guide ---------- */
@@ -221,4 +58,3 @@ ol.steps h3 {
   --ch-col: 3.4rem;
   gap: 0.5rem;
 }
-

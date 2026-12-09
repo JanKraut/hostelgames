@@ -38,7 +38,17 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 - `tariff(["Spiel", "Punkte"], [["Sauspiel", "20"], …])` – Wertungs-/Ansagetabelle (`.tariff`).
 - `trumpRows([{ label, cards }], ariaLabel, size="sm")` – Trumpfreihen auf Filz (`.trumps`).
 - `hands([{ h, cards, p }], ariaLabel)` – Beispielhände (`.hands`).
-- `rolls([{ n, dice }], ariaLabel)` – Beispielwürfe (`.rolls`), `odds([{ dice, goal, pct }])` – Chancen (`.odds`).
+- `rolls([{ n, dice }], ariaLabel)` – Beispielwürfe (`.rolls`); ein Wurf mit Ziel (Jule) hat statt `dice` `need`, `die`, `hit?`, `res` (`.roll.target`). `odds([{ dice, goal, pct }])` – Chancen (`.odds`).
+- **Grafiken mit eigenem Aussehen (`12-figures.css`)**, Karten auch als `["back"]` (verdeckt):
+  - `dealScene({ hand, handNote, table, up, down?, swap? }, alt)` – Austeilen auf Filz: Hand als Fächer oben, Stapel (offen auf verdeckt) unten, Beschriftungen mit geschwungenen Pfeilen; `swap: true` = Doppelpfeil zwischen Hand und Tisch (Shithead).
+  - `phaseSteps([{ cards, layout: "fan"|"stacks"|"backs", h, p }])` – Schritte nebeneinander mit Pfeilen, im Stil von `dealScene` (Shithead).
+  - `cardSquare({ cards, piles?: [{ card, h, p }], h?, p?, far?, near? }, alt)` – eigene vier Karten im Quadrat: mit `piles` Stapel darüber und Text darunter (Cabo), sonst `far`/`near` als Text darüber/darunter (Cambio).
+  - `scoreRows([{ h, p?, cards, sum, result }])` – Abrechnung, eine Zeile pro Spieler (Cabo). `cardSum([{ card, value }], total, alt)` – Karten mit Werten addiert (Cambio).
+  - `drawPiles([{ cards, p }], alt)` – Stapel auf dem Tisch (Mau-Mau). `playExample({ h, alt, top: { label, card }, hand: { label, cards }, why })` – Beispielzug (Mau-Mau).
+  - `check({ q?, top: { cards, p, alt? }, items: [{ ok, cards, p }] }, style="row"|"list")` – „Was darf drauf?“: `row` nebeneinander mit ✓/✗ (Mau-Mau, Arschloch, CSS `.check` in `09-blocks`), `list` Tischkarten oben, Möglichkeiten als Liste (President).
+  - `pointScale(caption, [{ pts, label }])` – Punkte-Richtwerte, `handPoints({ h, alt, suits: [[farbe, karten, punkte], …], breakdown, bid, why })` – Beispielhand nach Farben, `finesse({ h, alt, seats: [{ seat: "dummy"|"opp"|"you", label, cards, step? }], why })` – Schnitt (Bridge).
+  - `rankLadder([{ icon, h?, p }], style="named"|"stairs")` – Ränge: `named` mit Name und „wann“, erster auf Filz, letzter rot umrandet (Arschloch); `stairs` als Treppe (President).
+  - `swapCards({ from: [icon, name], to: [icon, name], give: { cards, p }, back: { cards, p } }, alt, style="boxes"|"rows")` – Kartentausch: `boxes` ein Kasten pro Richtung (Arschloch), `rows` Spieler links und rechts, Karten mit Pfeilen dazwischen (President).
 - `card(rank, suit, size="", extra="", pip=true)` – `size`: `"" | "sm" | "xs"`, `extra`: z. B. `"gold"`; rote Farben (`♥`, `♦`) automatisch `.r`.
 - `back(size="sm")`, `stack(rank, suit, extra="")`, `cardRow([[rank, suit, extra?], …], size="")`, `chCard(rank, suit="", extra="", hidden=false)` (Mini-Karte für `quickstart.njk`).
 - `die(n, size="", extra="")` – `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `dice([1, [5, "held"], 0], size="")`, `sheetIcon()` (Block-mit-Stift-SVG für `factsheet-art.njk`).

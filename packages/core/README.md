@@ -67,7 +67,10 @@ Was ein einzelnes Spiel selbst gebaut hat und in den Core kommt, sobald ein zwei
 - **Bereits verschoben:** geworfene Würfel im Kopf (`.throw`), Würfel/Block im Steckbrief
   (`.fs-dice`, `.die.fs`, `.fs-sheet`, `sheetIcon()`), offener Würfel (`.die.open`), Prüfbox „Was darf drauf?“ (`.check`),
   Mini-Karte (`chCard()`), Tabellen (`.tariff`), Trumpfreihen & Beispielhände (`.trumps`, `.hands`, `.ch-trumps`),
-  Würfe & Chancen (`.rolls`, `.odds`), Info-Kacheln (`.decks`), `.rulecards.two` / `.rulecard.wide`, `.note` und `.rules strong`.
+  Würfe & Chancen (`.rolls`, `.odds`), Info-Kacheln (`.decks`), `.rulecards.two` / `.rulecard.wide`, `.note` und `.rules strong`,
+  die Grafiken der Regel- und Strategieseiten mit ihrem bisherigen Aussehen (`figures.njk` + `12-figures.css`: `dealScene`,
+  `phaseSteps`, `cardSquare`, `scoreRows`, `cardSum`, `drawPiles`, `check`, `playExample`, `pointScale`, `handPoints`,
+  `finesse`, `rankLadder`, `swapCards`, `rolls` mit Ziel).
 - **Becher** (King’s Cup, Makro `cup()` in `games/kingscup/src/_includes/ring.njk`): beim zweiten
   Trinkspiel hierher verschieben.
 
