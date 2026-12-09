@@ -5,7 +5,8 @@
   "shAlt": "QR code desta página",
   "navLabel": "Seções",
   "info": {
-    "gearH": "O que você precisa"
+    "gearH": "O que você precisa",
+    "chill": "Tranquilo"
   },
   "quiz": {
     "wrong": "Quase. "
@@ -28,10 +29,12 @@
     "valueInvalid": "Digite um número inteiro de {min} a {max} para cada jogador.",
     "optPenalty": "Penalidade se quem anunciou não tiver a menor pontuação",
     "optReset": "Atingir exatamente o limite reduz sua pontuação pela metade (uma vez por jogador)",
-    "over": "{names}: acima de {limit} pontos. O jogo acabou – toque em “Pontuação final”."
+    "over": "{names}: acima de {limit} pontos. O jogo acabou – toque em “Pontuação final”.",
+    "finishOpen": "Ainda há {n} casas vazias. Finalizar mesmo assim?"
   },
   "strategy": {
-    "ctaQuickH": "Já estão na mesa?"
+    "ctaQuickH": "Já estão na mesa?",
+    "ctaRulesP": "Leia primeiro todas as regras, exemplos e variantes."
   },
   "quick": {
     "ctaStratH": "Jogue melhor"
@@ -54,5 +57,8 @@
     "ctaSheetP": "A folha de pontuação online soma tudo para você.",
     "ctaPlayH": "Bora jogar de verdade?",
     "ctaPlayP": "Jogue aqui contra 1–4 bots – eles seguem exatamente estas regras."
+  },
+  "legal": {
+    "consent": "Usamos cookies para oferecer a você a melhor experiência no nosso site."
   }
 }

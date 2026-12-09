@@ -14,7 +14,6 @@
   "hintChance": "suma de todos",
   "bonusLeft": "faltan {n}",
   "lowerSum": "Total inferior",
-  "finishOpen": "Aún quedan {n} casillas vacías. ¿Terminar igualmente?",
   "cellLabel": "{field} para {name}",
   "upperQ": "¿Cuántos dados muestran un {n}?",
   "countPoints": "{k} dados, {points} puntos",

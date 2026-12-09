@@ -29,7 +29,9 @@
     "timeU": "min.",
     "similarH": "Lignende spil",
     "introH": "Introduktion",
-    "gearH": "Det skal du bruge"
+    "gearH": "Det skal du bruge",
+    "chill": "Hyggelig",
+    "party": "Fest"
   },
   "quiz": {
     "yesBtn": "Ja",
@@ -38,7 +40,8 @@
     "wrong": "Ikke helt. ",
     "yes": "Ja. ",
     "no": "Nej. ",
-    "score": "{right} af {total} rigtige"
+    "score": "{right} af {total} rigtige",
+    "next": "Næste spørgsmål"
   },
   "sheet": {
     "noJs": "Pointblokken kræver JavaScript.",
@@ -87,14 +90,19 @@
     "optPenalty": "Strafpoint, hvis den, der meldte, ikke har færrest",
     "optReset": "Rammer du grænsen præcist, halveres dine point (én gang pr. spiller)",
     "over": "{names} kom over {limit} point. Spillet er slut – tryk på “Resultat”.",
-    "h1": "Online pointblok"
+    "h1": "Online pointblok",
+    "finishOpen": "{n} felter er stadig tomme. Afslut alligevel?",
+    "who": "Hvem sagde “{game}”?",
+    "calledBy": "{name} sagde {game}"
   },
   "rules": {
     "nav": {
       "setup": "Opstilling",
       "variants": "Varianter",
       "faq": "FAQ",
-      "practice": "Øv"
+      "practice": "Øv",
+      "how-to-play": "Spillets gang",
+      "scoring": "Optælling"
     },
     "setupH": "Opstilling",
     "dealH": "Uddeling",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Ny i spillet?",
     "ctaRulesBtn": "Til reglerne",
     "ctaQuickH": "Sidder I allerede ved bordet?",
-    "ctaQuickBtn": "Åbn snydearket"
+    "ctaQuickBtn": "Åbn snydearket",
+    "ctaRulesP": "Læs først alle regler, eksempler og varianter."
   },
   "quick": {
     "ctaStratH": "Spil bedre",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Klar til et rigtigt spil?",
     "ctaPlayP": "Spil mod 1–4 bots lige her – de følger præcis disse regler.",
     "ctaPlayBtn": "Spil mod bots"
+  },
+  "legal": {
+    "imprint": "Juridiske oplysninger",
+    "privacy": "Privatlivspolitik",
+    "consent": "Vi bruger cookies for at give dig den bedst mulige oplevelse på vores hjemmeside.",
+    "consentLabel": "Cookies",
+    "accept": "Accepter",
+    "decline": "Afvis"
   }
 }

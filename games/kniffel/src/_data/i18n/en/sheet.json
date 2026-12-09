@@ -15,7 +15,6 @@
   "bonusLeft": "{n} to go",
   "lowerSum": "Lower total",
   "total": "Grand total",
-  "finishOpen": "{n} boxes are still empty. Finish anyway?",
   "cellLabel": "{field} for {name}",
   "upperQ": "How many dice show a {n}?",
   "countPoints": "{k} dice, {points} points",

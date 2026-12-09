@@ -15,7 +15,6 @@
   "bonusLeft": "nog {n}",
   "lowerSum": "Totaal onder",
   "total": "Eindtotaal",
-  "finishOpen": "Er zijn nog {n} vakjes leeg. Toch afronden?",
   "cellLabel": "{field} voor {name}",
   "upperQ": "Hoeveel dobbelstenen tonen een {n}?",
   "countPoints": "{k} dobbelstenen, {points} punten",

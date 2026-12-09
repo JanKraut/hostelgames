@@ -14,7 +14,6 @@
   "hintChance": "soma de todos",
   "bonusLeft": "faltam {n}",
   "lowerSum": "Soma inferior",
-  "finishOpen": "Ainda há {n} casas vazias. Terminar na mesma?",
   "cellLabel": "{field} para {name}",
   "upperQ": "Quantos dados mostram um {n}?",
   "countPoints": "{k} dados, {points} pontos",

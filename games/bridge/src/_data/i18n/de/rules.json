@@ -2,9 +2,7 @@
   "h1": "Bridge-Kartenspiel",
   "h1sub": "Regeln & Spielablauf",
   "nav": {
-    "bidding": "Reizen",
-    "how-to-play": "Spielablauf",
-    "scoring": "Wertung"
+    "bidding": "Reizen"
   },
   "setupLead": "Bridge spielen <strong>genau vier Leute</strong> in <strong>zwei festen Paaren</strong>: Nord–Süd gegen Ost–West. Partner sitzen sich direkt gegenüber.",
   "tableAlt": "Bridge-Tisch: Nord und Süd sitzen sich als Paar 1 gegenüber, Ost und West als Paar 2, mit je 13 Karten.",

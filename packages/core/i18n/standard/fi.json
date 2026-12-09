@@ -29,7 +29,9 @@
     "timeU": "min",
     "similarH": "Samankaltaiset pelit",
     "introH": "Johdanto",
-    "gearH": "Mitä tarvitaan"
+    "gearH": "Mitä tarvitaan",
+    "chill": "Rento",
+    "party": "Bileet"
   },
   "quiz": {
     "yesBtn": "Kyllä",
@@ -38,7 +40,8 @@
     "wrong": "Ei aivan. ",
     "yes": "Kyllä. ",
     "no": "Ei. ",
-    "score": "{right}/{total} oikein"
+    "score": "{right}/{total} oikein",
+    "next": "Seuraava kysymys"
   },
   "sheet": {
     "noJs": "Pistelappu vaatii JavaScriptin.",
@@ -87,14 +90,19 @@
     "optPenalty": "Rangaistuspisteet, jos huutajalla ei ole pienin pistemäärä",
     "optReset": "Tasan rajaan osuminen puolittaa pisteet (kerran per pelaaja)",
     "over": "{names} ylitti {limit} pistettä. Peli on ohi – napauta ”Lopputulos”.",
-    "h1": "Pistelappu netissä"
+    "h1": "Pistelappu netissä",
+    "finishOpen": "{n} ruutua on vielä tyhjänä. Lopetetaanko silti?",
+    "who": "Kuka sanoi ”{game}”?",
+    "calledBy": "{name} sanoi {game}"
   },
   "rules": {
     "nav": {
       "setup": "Valmistelu",
       "variants": "Muunnelmat",
       "faq": "UKK",
-      "practice": "Harjoittele"
+      "practice": "Harjoittele",
+      "how-to-play": "Pelin kulku",
+      "scoring": "Pistelasku"
     },
     "setupH": "Valmistelu",
     "dealH": "Jakaminen",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Uusi pelissä?",
     "ctaRulesBtn": "Siirry sääntöihin",
     "ctaQuickH": "Istutteko jo pöydässä?",
-    "ctaQuickBtn": "Avaa lunttilappu"
+    "ctaQuickBtn": "Avaa lunttilappu",
+    "ctaRulesP": "Lue ensin kaikki säännöt, esimerkit ja muunnelmat."
   },
   "quick": {
     "ctaStratH": "Pelaa paremmin",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Valmis oikeaan kierrokseen?",
     "ctaPlayP": "Pelaa 1–4 bottia vastaan heti täällä – ne pelaavat juuri näillä säännöillä.",
     "ctaPlayBtn": "Pelaa botteja vastaan"
+  },
+  "legal": {
+    "imprint": "Oikeudelliset tiedot",
+    "privacy": "Tietosuojaseloste",
+    "consent": "Käytämme evästeitä, jotta saisit sivustostamme parhaan mahdollisen kokemuksen.",
+    "consentLabel": "Evästeet",
+    "accept": "Hyväksy",
+    "decline": "Hylkää"
   }
 }

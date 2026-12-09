@@ -15,7 +15,6 @@
   "hintChance": "suma wszystkich kostek",
   "bonusLeft": "jeszcze {n}",
   "lowerSum": "Suma na dole",
-  "finishOpen": "Puste pola: {n}. Mimo to zakończyć?",
   "cellLabel": "{field} dla {name}",
   "upperQ": "Ile kostek pokazuje {n}?",
   "countPoints": "Liczba kostek: {k}, punkty: {points}",

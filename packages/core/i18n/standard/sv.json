@@ -29,7 +29,9 @@
     "timeU": "min",
     "similarH": "Liknande spel",
     "introH": "Introduktion",
-    "gearH": "Det som behövs"
+    "gearH": "Det som behövs",
+    "chill": "Lugnt",
+    "party": "Fest"
   },
   "quiz": {
     "yesBtn": "Ja",
@@ -38,7 +40,8 @@
     "wrong": "Inte riktigt. ",
     "yes": "Ja. ",
     "no": "Nej. ",
-    "score": "{right} av {total} rätt"
+    "score": "{right} av {total} rätt",
+    "next": "Nästa fråga"
   },
   "sheet": {
     "noJs": "Poängblocket kräver JavaScript.",
@@ -87,14 +90,19 @@
     "optPenalty": "Straffpoäng om den som ropade inte har lägst poäng",
     "optReset": "Hamnar du exakt på gränsen halveras din poäng (en gång per spelare)",
     "over": "{names} gick över {limit} poäng. Spelet är slut – tryck på ”Resultat”.",
-    "h1": "Poängblock online"
+    "h1": "Poängblock online",
+    "finishOpen": "{n} rutor är fortfarande tomma. Avsluta ändå?",
+    "who": "Vem sa ”{game}”?",
+    "calledBy": "{name} sa {game}"
   },
   "rules": {
     "nav": {
       "setup": "Förberedelse",
       "variants": "Varianter",
       "faq": "FAQ",
-      "practice": "Öva"
+      "practice": "Öva",
+      "how-to-play": "Spelets gång",
+      "scoring": "Poäng"
     },
     "setupH": "Förberedelse",
     "dealH": "Dela ut",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Ny i spelet?",
     "ctaRulesBtn": "Till reglerna",
     "ctaQuickH": "Sitter ni redan vid bordet?",
-    "ctaQuickBtn": "Öppna fusklappen"
+    "ctaQuickBtn": "Öppna fusklappen",
+    "ctaRulesP": "Läs först alla regler, exempel och varianter."
   },
   "quick": {
     "ctaStratH": "Spela bättre",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Sugen på en riktig omgång?",
     "ctaPlayP": "Spela mot 1–4 bottar här – de följer exakt de här reglerna.",
     "ctaPlayBtn": "Spela mot bottar"
+  },
+  "legal": {
+    "imprint": "Juridisk information",
+    "privacy": "Integritetspolicy",
+    "consent": "Vi använder cookies för att ge dig en så bra upplevelse som möjligt på vår webbplats.",
+    "consentLabel": "Cookies",
+    "accept": "Acceptera",
+    "decline": "Avböj"
   }
 }

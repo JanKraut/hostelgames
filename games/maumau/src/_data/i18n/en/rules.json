@@ -2,10 +2,8 @@
   "h1": "Mau-Mau Card Game",
   "h1sub": "Rules & how to play",
   "nav": {
-    "how-to-play": "Playing",
     "special": "Special cards",
-    "mau": "Mau!",
-    "scoring": "Scoring"
+    "mau": "Mau!"
   },
   "setupLead": "Mau-Mau is usually played with a 32-card Skat pack (7 to ace in four suits) and 2 to 6 players. Ranks don't beat each other – what counts is whether a card <strong>fits</strong>.",
   "deck1n": "2–5 players",

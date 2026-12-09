@@ -9,7 +9,7 @@
 {%- set t = lang.t -%}
 {%- set m = t.menu -%}
 {%- set f = t.footer -%}
-{%- set lt = legal.texts[lang.code] or legal.texts.en -%}
+{%- set lt = lang.t.legal -%}
 {%- set randomGames = [] -%}
 {#- Plain strings (a macro returns a SafeString, which dump turns into {"val": …}); a root-relative
     address gets the path prefix (HtmlBasePlugin only fixes href, not data-games). -#}

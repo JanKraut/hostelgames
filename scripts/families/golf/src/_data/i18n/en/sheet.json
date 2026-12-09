@@ -1,4 +1,5 @@
 {
   "sub": "TODO: The __NAME__ score sheet in your browser. Enter the card totals after each round – the penalty and the limit are worked out for you.",
-  "who": "Who ended the round?"
+  "who": "Who ended the round?",
+  "calledBy": "{name} ended the round"
 }

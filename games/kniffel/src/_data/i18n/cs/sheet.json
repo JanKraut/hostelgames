@@ -14,7 +14,6 @@
   "hintChance": "součet všech kostek",
   "bonusLeft": "ještě {n}",
   "lowerSum": "Součet dole",
-  "finishOpen": "Prázdná pole: {n}. Přesto vyhodnotit?",
   "cellLabel": "{field} pro {name}",
   "upperQ": "Kolik kostek ukazuje {n}?",
   "countPoints": "Počet kostek: {k}, body: {points}",

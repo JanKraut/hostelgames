@@ -29,7 +29,9 @@
     "timeU": "min",
     "similarH": "Podobne gry",
     "introH": "Wprowadzenie",
-    "gearH": "Czego potrzeba"
+    "gearH": "Czego potrzeba",
+    "chill": "Na luzie",
+    "party": "Impreza"
   },
   "quiz": {
     "yesBtn": "Tak",
@@ -38,7 +40,8 @@
     "wrong": "Niezupełnie. ",
     "yes": "Tak. ",
     "no": "Nie. ",
-    "score": "{right} z {total} poprawnie"
+    "score": "{right} z {total} poprawnie",
+    "next": "Następne pytanie"
   },
   "sheet": {
     "noJs": "Arkusz wymaga włączonego JavaScriptu.",
@@ -87,14 +90,19 @@
     "optPenalty": "Kara, jeśli zgłaszający nie ma najniższego wyniku",
     "optReset": "Dokładne trafienie w limit zmniejsza wynik o połowę (raz na gracza)",
     "over": "{names}: powyżej {limit} punktów. Gra zakończona – stuknij „Podsumuj”.",
-    "h1": "Arkusz online"
+    "h1": "Arkusz online",
+    "finishOpen": "Puste pola: {n}. Mimo to zakończyć?",
+    "who": "Kto powiedział „{game}”?",
+    "calledBy": "{game}: zapowiada {name}"
   },
   "rules": {
     "nav": {
       "setup": "Przygotowanie",
       "variants": "Warianty",
       "faq": "FAQ",
-      "practice": "Ćwiczenie"
+      "practice": "Ćwiczenie",
+      "how-to-play": "Przebieg gry",
+      "scoring": "Punktacja"
     },
     "setupH": "Przygotowanie",
     "dealH": "Rozdawanie",
@@ -112,7 +120,8 @@
     "ctaRulesH": "Pierwszy raz?",
     "ctaRulesBtn": "Do zasad",
     "ctaQuickH": "Siedzicie już przy stole?",
-    "ctaQuickBtn": "Otwórz ściągę"
+    "ctaQuickBtn": "Otwórz ściągę",
+    "ctaRulesP": "Przeczytaj najpierw wszystkie zasady, przykłady i warianty."
   },
   "quick": {
     "ctaStratH": "Graj lepiej",
@@ -151,5 +160,13 @@
     "ctaPlayH": "Masz ochotę na prawdziwą partię?",
     "ctaPlayP": "Zagraj tutaj z 1–4 botami – grają dokładnie według tych zasad.",
     "ctaPlayBtn": "Zagraj z botami"
+  },
+  "legal": {
+    "imprint": "Nota prawna",
+    "privacy": "Polityka prywatności",
+    "consent": "Używamy plików cookie, aby zapewnić ci jak najlepsze wrażenia na naszej stronie.",
+    "consentLabel": "Pliki cookie",
+    "accept": "Akceptuj",
+    "decline": "Odrzuć"
   }
 }
