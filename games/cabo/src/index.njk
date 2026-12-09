@@ -1,15 +1,14 @@
-{%- from "blocks.njk" import steps, variants, faq, sheetCta -%}
+{%- from "blocks.njk" import section, decide, steps, variants, faq, sheetCta -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Kartenwerte,
     Spielzug, Fähigkeiten, „Cabo“ ansagen, Punkte, Varianten, FAQ, Teilen. -#}
 {%- from "card.njk" import card, back, cardRow -%}
+{%- from "figures.njk" import specials, cardPoints -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 
 <main class="wrap">
 
-  <section id="setup">
-    <h2>{{ r.setupH }}</h2>
-    <p class="lead">{{ r.setupLead | safe }}</p>
+  {% call section("setup", r.setupH, r.setupLead) %}
 
     <h3 class="sub">{{ r.dealH }}</h3>
     <p>{{ r.dealP | safe }}</p>
@@ -29,40 +28,22 @@
     </div>
 
     <p>{{ r.setupP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="values">
-    <h2>{{ r.valH }}</h2>
-    <p class="lead">{{ r.valLead | safe }}</p>
-    <ul class="values" role="list">
-      {%- for v in [["A","♠","1"],["2","♥","2"],["3","♣","3"],["4","♦","4"],["5","♠","5"],["6","♥","6"],["7","♣","7"],["8","♦","8"],["9","♠","9"],["10","♥","10"],["J","♣","11"],["Q","♦","12"],["K","♠","13"],["K","♥","0"]] %}
-      <li{% if v[2] == "0" %} class="best"{% endif %}>{{ card(v[0], v[1], "xs") }}<span>{{ v[2] }}</span></li>
-      {%- endfor %}
-    </ul>
+  {% call section("values", r.valH, r.valLead) %}
+    {%- set values = [] %}
+    {%- for v in [["A","♠","1"],["2","♥","2"],["3","♣","3"],["4","♦","4"],["5","♠","5"],["6","♥","6"],["7","♣","7"],["8","♦","8"],["9","♠","9"],["10","♥","10"],["J","♣","11"],["Q","♦","12"],["K","♠","13"],["K","♥","0"]] %}
+    {%- set _ = values.push({ cards: [[v[0], v[1]]], value: v[2], best: v[2] == "0" }) %}
+    {%- endfor %}
+    {{ cardPoints(values, style="felt") }}
     <p>{{ r.valP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="how-to-play">
-    <h2>{{ r.turnH }}</h2>
-    <p class="lead">{{ r.turnLead | safe }}</p>
-    <div class="decide">
-      <p class="dq">{{ r.dq }}</p>
-      <div class="branches">
-        <div class="br">
-          <div class="bh">{{ r.bStockH }}</div>
-          <p class="bp">{{ r.bStockP | safe }}</p>
-          <ol>
-            <li>{{ r.bStock1 | safe }}</li>
-            <li>{{ r.bStock2 | safe }}</li>
-          </ol>
-        </div>
-        <div class="br">
-          <div class="bh">{{ r.bDiscH }}</div>
-          <p class="bp">{{ r.bDiscP | safe }}</p>
-        </div>
-      </div>
-      <p class="dnext">{{ r.dnext | safe }}</p>
-    </div>
+  {% call section("how-to-play", r.turnH, r.turnLead) %}
+    {{ decide({ q: r.dq, next: r.dnext, branches: [
+      { h: r.bStockH, p: r.bStockP, steps: [r.bStock1, r.bStock2] },
+      { h: r.bDiscH, p: r.bDiscP }
+    ] }) }}
 
     <h3 class="sub">{{ r.multiH }}</h3>
     <p>{{ r.multiP | safe }}</p>
@@ -75,30 +56,24 @@
 
     <h3 class="sub">{{ r.memH }}</h3>
     <p>{{ r.memP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="powers">
-    <h2>{{ r.powH }}</h2>
-    <p class="lead">{{ r.powLead | safe }}</p>
-    <div class="specials">
-      <div class="sp"><div class="pair">{{ card("7", "♣", "xs") }}{{ card("8", "♦", "xs") }}</div><div><h3>{{ r.pow7h }}</h3><p>{{ r.pow7p | safe }}</p></div></div>
-      <div class="sp"><div class="pair">{{ card("9", "♥", "xs") }}{{ card("10", "♠", "xs") }}</div><div><h3>{{ r.pow9h }}</h3><p>{{ r.pow9p | safe }}</p></div></div>
-      <div class="sp"><div class="pair">{{ card("J", "♠", "xs") }}{{ card("Q", "♥", "xs") }}</div><div><h3>{{ r.powJh }}</h3><p>{{ r.powJp | safe }}</p></div></div>
-      <div class="sp"><div class="pair">{{ card("K", "♣", "xs") }}</div><div><h3>{{ r.powKh }}</h3><p>{{ r.powKp | safe }}</p></div></div>
-    </div>
+  {% call section("powers", r.powH, r.powLead) %}
+    {{ specials([
+      { cards: [["7", "♣"], ["8", "♦"]], h: r.pow7h, p: r.pow7p },
+      { cards: [["9", "♥"], ["10", "♠"]], h: r.pow9h, p: r.pow9p },
+      { cards: [["J", "♠"], ["Q", "♥"]], h: r.powJh, p: r.powJp },
+      { cards: [["K", "♣"]], h: r.powKh, p: r.powKp }
+    ], group="tilt") }}
     <p class="rhyme">{{ r.powRhyme | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="cabo">
-    <h2>{{ r.caboH }}</h2>
-    <p class="lead">{{ r.caboLead | safe }}</p>
+  {% call section("cabo", r.caboH, r.caboLead) %}
     {{ steps(r.caboS) }}
     <p>{{ r.caboEmpty | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="scoring">
-    <h2>{{ r.scoreH }}</h2>
-    <p class="lead">{{ r.scoreLead | safe }}</p>
+  {% call section("scoring", r.scoreH, r.scoreLead) %}
     <ul class="rules">
       <li>{{ r.score1 | safe }}</li>
       <li>{{ r.score2 | safe }}</li>
@@ -126,7 +101,7 @@
 
     {#- Hinweis auf den Online-Block (scoresheet/) -#}
     {{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
-  </section>
+  {% endcall %}
 
   {{ variants(r) }}
 

@@ -205,26 +205,6 @@
   stroke-linejoin: round;
 }
 
-/* ---------- One turn: yes / no decision ---------- */
-
-.yes-br .bh {
-  color: var(--card-green);
-}
-
-.no-br .bh {
-  color: var(--card-red);
-}
-
-/* Note under the "no" branch: picking up voluntarily */
-.br .bfree {
-  margin-top: 0.7rem;
-  padding-top: 0.6rem;
-  border-top: 1px dashed var(--shade-18);
-  color: var(--decision-note);
-  font-size: 0.92rem;
-  font-style: italic;
-}
-
 /* ---------- Later in the game: hand → face-up → face-down ---------- */
 
 /* Hand → face-up → face-down, in the style of the dealing graphic */

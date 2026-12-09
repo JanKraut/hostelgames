@@ -1,5 +1,6 @@
-{%- from "blocks.njk" import secnav, strats, mistakes, nextSteps -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes, nextSteps -%}
 {%- from "card.njk" import card, stack -%}
+{%- from "figures.njk" import specials -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
@@ -14,14 +15,9 @@
 {{ secnav(t.navLabel, navItems) }}
 
 <main class="wrap">
-  <section id="principle">
-    <h2>{{ s.principleH }}</h2>
-    <p class="lead">{{ s.principle | safe }}</p>
-  </section>
+  {{ section("principle", s.principleH, s.principle) }}
 
-  <section id="swap">
-    <h2>{{ s.swapH }}</h2>
-    <p class="lead">{{ s.swapLead | safe }}</p>
+  {% call section("swap", s.swapH, s.swapLead) %}
     <h3 class="sub first">{{ s.upH }}</h3>
     {{ strats(s.up) }}
     <p class="notup">{{ s.notUp | safe }}</p>
@@ -53,47 +49,24 @@
         <p>{{ s.exVariant | safe }}</p>
       </div>
     </figure>
-  </section>
+  {% endcall %}
 
   {%- for phase in s.phases %}
 
-  <section id="{{ phase.id }}">
-    <h2>{{ phase.h }}</h2>
+  {% call section(phase.id, phase.h) %}
     {{ strats(phase.items) }}
-  </section>
+  {% endcall %}
   {%- endfor %}
 
-  <section id="using-special-cards">
-    <h2>{{ s.spH }}</h2>
-    <p class="lead">{{ s.spLead | safe }}</p>
-    <div class="specials">
-      {%- set suits = { "2": "♣", "3": "♥", "7": "♠", "8": "♥", "10": "♦" } %}
-      {%- for sp in s.sp %}
-      <div class="sp">
-        {%- if sp.rank == "four" %}
-        <div class="four">
-          {%- for suit in ["♠", "♥", "♣", "♦"] %}
-          {{ card("9", suit, "xs") }}
-          {%- endfor %}
-        </div>
-        {%- else %}
-        {{ card(sp.rank, suits[sp.rank], "sm") }}
-        {%- endif %}
-        <div>
-          <h3>{{ sp.h }}</h3>
-          <p>{{ sp.p | safe }}</p>
-          {%- if sp.items %}
-          <ul class="sp-list">
-            {%- for item in sp.items %}
-            <li>{{ item | safe }}</li>
-            {%- endfor %}
-          </ul>
-          {%- endif %}
-        </div>
-      </div>
-      {%- endfor %}
-    </div>
-  </section>
+  {% call section("using-special-cards", s.spH, s.spLead) %}
+    {%- set suits = { "2": "♣", "3": "♥", "7": "♠", "8": "♥", "10": "♦" } %}
+    {%- set items = [] %}
+    {%- for sp in s.sp %}
+    {%- set cards = ([["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]] if sp.rank == "four" else [[sp.rank, suits[sp.rank]]]) %}
+    {%- set _ = items.push({ cards: cards, h: sp.h, p: sp.p, list: sp.items }) %}
+    {%- endfor %}
+    {{ specials(items) }}
+  {% endcall %}
 
   {{ mistakes(s) }}
 

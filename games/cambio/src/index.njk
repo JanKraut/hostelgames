@@ -1,16 +1,15 @@
-{%- from "blocks.njk" import steps, variants, faq, sheetCta -%}
+{%- from "blocks.njk" import section, decide, steps, variants, faq, sheetCta -%}
 {#- Rules page, one per language. Sections follow the course of a round:
     setup, card values, one turn, card powers, stacking, calling Cambio, scoring,
     then variants and FAQ. Texts in src/_data/i18n, styles in src/assets/styles.css. -#}
 {%- from "card.njk" import card, back, stack, cardRow -%}
+{%- from "figures.njk" import specials, cardPoints -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 
 <main class="wrap">
 
-  <section id="setup">
-    <h2>{{ r.setupH }}</h2>
-    <p class="lead">{{ r.setupLead | safe }}</p>
+  {% call section("setup", r.setupH, r.setupLead) %}
 
     {#- Dealing: four cards face down in a square. Only the two near you are
         peeked at once (shown face up and outlined). -#}
@@ -24,61 +23,43 @@
     </div>
 
     {{ steps(r.setupS) }}
-  </section>
+  {% endcall %}
 
-  <section id="values">
-    <h2>{{ r.valuesH }}</h2>
-    <p class="lead">{{ r.valuesLead | safe }}</p>
-    <ul class="values">
-      <li>{{ card("★", "", "sm", "joker", pip=false) }}<b>0</b><span>{{ r.valuesJoker }}</span></li>
-      <li>{{ card("K", "♥", "sm") }}<b>−1</b><span>{{ r.valuesRedKing }}</span></li>
-      <li>{{ card("A", "♠", "sm") }}<b>1</b><span>{{ r.valuesAce }}</span></li>
-      <li><div class="v-pair">{{ card("2", "♣", "sm") }}{{ card("10", "♦", "sm") }}</div><b>2–10</b><span>{{ r.valuesNumber }}</span></li>
-      <li><div class="v-pair">{{ card("J", "♣", "sm") }}{{ card("Q", "♥", "sm") }}</div><b>10</b><span>{{ r.valuesFace }}</span></li>
-      <li>{{ card("K", "♠", "sm") }}<b>10</b><span>{{ r.valuesBlackKing }}</span></li>
-    </ul>
+  {% call section("values", r.valuesH, r.valuesLead) %}
+    {{ cardPoints([
+      { cards: [["★", "", "joker"]], value: "0", label: r.valuesJoker },
+      { cards: [["K", "♥"]], value: "−1", label: r.valuesRedKing },
+      { cards: [["A", "♠"]], value: "1", label: r.valuesAce },
+      { cards: [["2", "♣"], ["10", "♦"]], value: "2–10", label: r.valuesNumber },
+      { cards: [["J", "♣"], ["Q", "♥"]], value: "10", label: r.valuesFace },
+      { cards: [["K", "♠"]], value: "10", label: r.valuesBlackKing }
+    ], style="boxes") }}
     <p>{{ r.valuesP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="how-to-play">
-    <h2>{{ r.turnH }}</h2>
+  {% call section("how-to-play", r.turnH) %}
     <h3 class="sub first">{{ r.turnStartH }}</h3>
     <p>{{ r.turnStartP | safe }}</p>
 
     <h3 class="sub">{{ r.turnOneH }}</h3>
-    <div class="decide">
-      <p class="dq">{{ r.turnDq }}</p>
-      <p class="dqs">{{ r.turnDqs | safe }}</p>
-      <div class="branches">
-        <div class="br keep-br">
-          <div class="bh">{{ r.turnKeepH }}</div>
-          <p class="bp">{{ r.turnKeepP | safe }}</p>
-        </div>
-        <div class="br drop-br">
-          <div class="bh">{{ r.turnDropH }}</div>
-          <p class="bp">{{ r.turnDropP | safe }}</p>
-        </div>
-      </div>
-      <p class="dnext">{{ r.turnNext | safe }}</p>
-    </div>
+    {{ decide({ q: r.turnDq, sub: r.turnDqs, next: r.turnNext, branches: [
+      { h: r.turnKeepH, p: r.turnKeepP },
+      { h: r.turnDropH, p: r.turnDropP }
+    ] }) }}
     <p>{{ r.turnMemo | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="powers">
-    <h2>{{ r.powersH }}</h2>
-    <p class="lead">{{ r.powersLead | safe }}</p>
-    <div class="specials">
-      <div class="sp"><div class="v-pair">{{ card("7", "♥", "xs") }}{{ card("8", "♣", "xs") }}</div><div><h3>{{ r.powersPeekH }}</h3><p>{{ r.powersPeekP | safe }}</p></div></div>
-      <div class="sp"><div class="v-pair">{{ card("9", "♠", "xs") }}{{ card("10", "♦", "xs") }}</div><div><h3>{{ r.powersSpyH }}</h3><p>{{ r.powersSpyP | safe }}</p></div></div>
-      <div class="sp"><div class="v-pair">{{ card("J", "♦", "xs") }}{{ card("Q", "♠", "xs") }}</div><div><h3>{{ r.powersBlindH }}</h3><p>{{ r.powersBlindP | safe }}</p></div></div>
-      <div class="sp"><div class="v-pair">{{ card("K", "♣", "xs") }}{{ card("K", "♠", "xs") }}</div><div><h3>{{ r.powersLookH }}</h3><p>{{ r.powersLookP | safe }}</p></div></div>
-    </div>
+  {% call section("powers", r.powersH, r.powersLead) %}
+    {{ specials([
+      { cards: [["7", "♥"], ["8", "♣"]], h: r.powersPeekH, p: r.powersPeekP },
+      { cards: [["9", "♠"], ["10", "♦"]], h: r.powersSpyH, p: r.powersSpyP },
+      { cards: [["J", "♦"], ["Q", "♠"]], h: r.powersBlindH, p: r.powersBlindP },
+      { cards: [["K", "♣"], ["K", "♠"]], h: r.powersLookH, p: r.powersLookP }
+    ], group="overlap") }}
     <p class="sp-extra">{{ r.powersNote | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="stacking">
-    <h2>{{ r.stackingH }}</h2>
-    <p class="lead">{{ r.stackingLead | safe }}</p>
+  {% call section("stacking", r.stackingH, r.stackingLead) %}
     {#- A 6 lies on the discard pile; a known 6 from a hand goes on top. -#}
     <div class="stackvis" role="img" aria-label="{{ r.stackingAlt }}">
       <div class="sv-pile">
@@ -97,21 +78,17 @@
       <li>{{ r.stackingWrong | safe }}</li>
     </ul>
     <p>{{ r.stackingP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="cambio">
-    <h2>{{ r.cambioH }}</h2>
-    <p class="lead">{{ r.cambioLead | safe }}</p>
+  {% call section("cambio", r.cambioH, r.cambioLead) %}
     {{ steps(r.cambioS) }}
     <h3 class="sub">{{ r.cambioTieH }}</h3>
     <p>{{ r.cambioTieP | safe }}</p>
     <h3 class="sub">{{ r.cambioEmptyH }}</h3>
     <p>{{ r.cambioEmptyP | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="scoring">
-    <h2>{{ r.scoringH }}</h2>
-    <p class="lead">{{ r.scoringLead | safe }}</p>
+  {% call section("scoring", r.scoringH, r.scoringLead) %}
     {#- Example hand: A + 3 + red king + 7 = 10 points. -#}
     <div class="sumvis" role="img" aria-label="{{ r.scoringAlt }}">
       <div class="sum-cards">
@@ -129,7 +106,7 @@
 
     {#- Hinweis auf den Online-Block (scoresheet/) -#}
     {{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
-  </section>
+  {% endcall %}
 
   {{ variants(r) }}
 

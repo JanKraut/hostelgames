@@ -4,7 +4,7 @@
 // game.json. A family is only a start: the new game's files are its own afterwards.
 //
 //   SECTIONS  one building block each: anchor (id) of the section, Nunjucks of the section
-//             (r = t.rules, card() / cardRow() / die() / steps() are imported), its texts in en and de.
+//             (r = t.rules; section() / steps() from blocks.njk, the figures.njk blocks, card() / cardRow() / die() are imported as needed), its texts in en and de.
 //             Several blocks can share an anchor (setup and setup-ranks are both #setup).
 //   FAMILIES  per family: category, sections (blocks, in the order of the page), game.json facts,
 //             header picture, quiz questions and extra files (scripts/families/<family>/, copied
@@ -30,15 +30,13 @@ const step = (h, p) => ({ h, p });
 export const SECTIONS = {
   setup: {
     id: "setup",
-    njk: `  <section id="setup">
-    <h2>{{ r.setupH }}</h2>
-    <p class="lead">{{ r.setupLead | safe }}</p>
+    njk: `  {% call section("setup", r.setupH, r.setupLead) %}
     <ul class="rules">
       {%- for item in r.setupList %}
       <li>{{ item | safe }}</li>
       {%- endfor %}
     </ul>
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       setupLead: todo("what you need and how the game starts.", "was man braucht und wie das Spiel beginnt."),
       setupList: [todo("material (cards, dice, paper …)", "Material (Karten, Würfel, Papier …)"), todo("who starts", "wer anfängt")],
@@ -47,9 +45,7 @@ export const SECTIONS = {
 
   "setup-ranks": {
     id: "setup",
-    njk: `  <section id="setup">
-    <h2>{{ r.setupH }}</h2>
-    <p class="lead">{{ r.setupLead | safe }}</p>
+    njk: `  {% call section("setup", r.setupH, r.setupLead) %}
     {#- Card order, lowest left. Adjust to the pack of the game (e.g. 32 cards: 7 to ace). -#}
     <div class="ranks" role="img" aria-label="{{ r.rankAlt }}">
       {{ cardRow([["2","♠"],["3","♥"],["4","♣"],["5","♦"],["6","♠"],["7","♥"],["8","♣"],["9","♦"],["10","♠"],["J","♥"],["Q","♣"],["K","♦"],["A","♠"]]) }}
@@ -62,7 +58,7 @@ export const SECTIONS = {
       <li>{{ item | safe }}</li>
       {%- endfor %}
     </ul>
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       setupLead: todo("which pack, how many players.", "welches Blatt, wie viele Spieler."),
       rankAlt: { en: "Card order from 2 (lowest) to ace (highest)", de: "Kartenreihenfolge von 2 (niedrigste) bis Ass (höchste)" },
@@ -74,11 +70,9 @@ export const SECTIONS = {
 
   "how-to-play": {
     id: "how-to-play",
-    njk: `  <section id="how-to-play">
-    <h2>{{ r.playH }}</h2>
-    <p class="lead">{{ r.playLead | safe }}</p>
+    njk: `  {% call section("how-to-play", r.playH, r.playLead) %}
     {{ steps(r.playS) }}
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       nav: { "how-to-play": { en: "How to play", de: "Spielablauf" } },
       playH: { en: "How to play", de: "Spielablauf" },
@@ -89,9 +83,7 @@ export const SECTIONS = {
 
   "how-to-play-trick": {
     id: "how-to-play",
-    njk: `  <section id="how-to-play">
-    <h2>{{ r.playH }}</h2>
-    <p class="lead">{{ r.playLead | safe }}</p>
+    njk: `  {% call section("how-to-play", r.playH, r.playLead) %}
     {{ steps(r.playS) }}
 
     {#- Example trick: four players, the last card wins (class tr-win). Cards: adjust to the game. -#}
@@ -106,7 +98,7 @@ export const SECTIONS = {
       {%- endfor %}
     </ol>
     <p class="tr-note">{{ r.trickNote | safe }}</p>
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       nav: { "how-to-play": { en: "How to play", de: "Spielablauf" } },
       playH: { en: "How to play", de: "Spielablauf" },
@@ -130,14 +122,12 @@ export const SECTIONS = {
 
   "how-to-play-dice": {
     id: "how-to-play",
-    njk: `  <section id="how-to-play">
-    <h2>{{ r.playH }}</h2>
-    <p class="lead">{{ r.playLead | safe }}</p>
+    njk: `  {% call section("how-to-play", r.playH, r.playLead) %}
     {{ steps(r.playS) }}
     {#- Example throw: adjust the dice to the example in the texts. -#}
     <div class="throw" role="img" aria-label="{{ r.throwAlt }}">{% for n in [2, 5, 5, 3, 6] %}{{ die(n) }}{% endfor %}</div>
     <p>{{ r.throwP | safe }}</p>
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       nav: { "how-to-play": { en: "How to play", de: "Spielablauf" } },
       playH: { en: "How to play", de: "Spielablauf" },
@@ -154,15 +144,13 @@ export const SECTIONS = {
 
   trumps: {
     id: "trumps",
-    njk: `  <section id="trumps">
-    <h2>{{ r.trumpsH }}</h2>
-    <p class="lead">{{ r.trumpsLead | safe }}</p>
+    njk: `  {% call section("trumps", r.trumpsH, r.trumpsLead) %}
     {#- Trumps, highest first. Adjust to the game. -#}
     <div class="ranks" role="img" aria-label="{{ r.trumpsAlt }}">
       {{ cardRow([["A","♦"],["K","♦"],["Q","♦"],["J","♦"],["10","♦"],["9","♦"]]) }}
     </div>
     <p>{{ r.trumpsP | safe }}</p>
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       nav: { trumps: { en: "Trumps", de: "Trümpfe" } },
       trumpsH: { en: "Trumps", de: "Trümpfe" },
@@ -174,22 +162,12 @@ export const SECTIONS = {
 
   "special-cards": {
     id: "special-cards",
-    njk: `  <section id="special-cards">
-    <h2>{{ r.specialH }}</h2>
-    <p class="lead">{{ r.specialLead | safe }}</p>
+    njk: `  {% call section("special-cards", r.specialH, r.specialLead) %}
     {#- One card per special card, texts in rules.specials (same order). -#}
-    <div class="rulecards">
-      {%- for c in [["2", "♣"], ["8", "♥"], ["J", "♠"]] %}
-      <div class="rulecard">
-        {{ card(c[0], c[1], "sm") }}
-        <div>
-          <h3>{{ r.specials[loop.index0].h }}</h3>
-          <p>{{ r.specials[loop.index0].p | safe }}</p>
-        </div>
-      </div>
-      {%- endfor %}
-    </div>
-  </section>`,
+    {%- set items = [] %}
+    {%- for c in [["2", "♣"], ["8", "♥"], ["J", "♠"]] %}{% set _ = items.push({ cards: [c], h: r.specials[loop.index0].h, p: r.specials[loop.index0].p }) %}{% endfor %}
+    {{ specials(items) }}
+  {% endcall %}`,
     texts: texts({
       nav: { "special-cards": { en: "Special cards", de: "Sonderkarten" } },
       specialH: { en: "Special cards", de: "Sonderkarten" },
@@ -200,11 +178,9 @@ export const SECTIONS = {
 
   swap: {
     id: "swap",
-    njk: `  <section id="swap">
-    <h2>{{ r.swapH }}</h2>
-    <p class="lead">{{ r.swapLead | safe }}</p>
+    njk: `  {% call section("swap", r.swapH, r.swapLead) %}
     {{ steps(r.swapS) }}
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       nav: { swap: { en: "Swapping", de: "Tauschen" } },
       swapH: { en: "Swapping cards after the round", de: "Karten tauschen nach der Runde" },
@@ -218,17 +194,13 @@ export const SECTIONS = {
 
   values: {
     id: "values",
-    njk: `  <section id="values">
-    <h2>{{ r.valuesH }}</h2>
-    <p class="lead">{{ r.valuesLead | safe }}</p>
+    njk: `  {% call section("values", r.valuesH, r.valuesLead) %}
     {#- Points of each card. Adjust to the game. -#}
-    <ul class="points">
-      {%- for p in [["A", "♠", "1"], ["2", "♥", "2"], ["10", "♣", "10"], ["J", "♦", "11"], ["Q", "♠", "12"], ["K", "♥", "0"]] %}
-      <li>{{ card(p[0], p[1], "xs", pip=false) }}<b>{{ p[2] }}</b></li>
-      {%- endfor %}
-    </ul>
+    {%- set pts = [] %}
+    {%- for p in [["A", "♠", "1"], ["2", "♥", "2"], ["10", "♣", "10"], ["J", "♦", "11"], ["Q", "♠", "12"], ["K", "♥", "0"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2], best: p[2] == "0" }) %}{% endfor %}
+    {{ cardPoints(pts, "xs", false) }}
     <p>{{ r.valuesP | safe }}</p>
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       nav: { values: { en: "Card values", de: "Kartenwerte" } },
       valuesH: { en: "Card values", de: "Kartenwerte" },
@@ -239,22 +211,12 @@ export const SECTIONS = {
 
   powers: {
     id: "powers",
-    njk: `  <section id="powers">
-    <h2>{{ r.powersH }}</h2>
-    <p class="lead">{{ r.powersLead | safe }}</p>
+    njk: `  {% call section("powers", r.powersH, r.powersLead) %}
     {#- One card per power, texts in rules.powers (same order). -#}
-    <div class="rulecards">
-      {%- for c in [["7", "♥"], ["9", "♠"], ["J", "♦"]] %}
-      <div class="rulecard">
-        {{ card(c[0], c[1], "sm") }}
-        <div>
-          <h3>{{ r.powers[loop.index0].h }}</h3>
-          <p>{{ r.powers[loop.index0].p | safe }}</p>
-        </div>
-      </div>
-      {%- endfor %}
-    </div>
-  </section>`,
+    {%- set items = [] %}
+    {%- for c in [["7", "♥"], ["9", "♠"], ["J", "♦"]] %}{% set _ = items.push({ cards: [c], h: r.powers[loop.index0].h, p: r.powers[loop.index0].p }) %}{% endfor %}
+    {{ specials(items) }}
+  {% endcall %}`,
     texts: texts({
       nav: { powers: { en: "Powers", de: "Fähigkeiten" } },
       powersH: { en: "Cards with powers", de: "Karten mit Fähigkeiten" },
@@ -269,11 +231,9 @@ export const SECTIONS = {
 
   call: {
     id: "call",
-    njk: `  <section id="call">
-    <h2>{{ r.callH }}</h2>
-    <p class="lead">{{ r.callLead | safe }}</p>
+    njk: `  {% call section("call", r.callH, r.callLead) %}
     {{ steps(r.callS) }}
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       nav: { call: { en: "End of round", de: "Rundenende" } },
       callH: { en: "Ending the round", de: "Die Runde beenden" },
@@ -288,22 +248,12 @@ export const SECTIONS = {
 
   cards: {
     id: "cards",
-    njk: `  <section id="cards">
-    <h2>{{ r.cardsH }}</h2>
-    <p class="lead">{{ r.cardsLead | safe }}</p>
+    njk: `  {% call section("cards", r.cardsH, r.cardsLead) %}
     {#- One card per rule, texts in rules.cards (same order). -#}
-    <div class="rulecards">
-      {%- for c in [["A", "♠"], ["2", "♥"], ["3", "♣"], ["K", "♦"]] %}
-      <div class="rulecard">
-        {{ card(c[0], c[1], "sm") }}
-        <div>
-          <h3>{{ r.cards[loop.index0].h }}</h3>
-          <p>{{ r.cards[loop.index0].p | safe }}</p>
-        </div>
-      </div>
-      {%- endfor %}
-    </div>
-  </section>`,
+    {%- set items = [] %}
+    {%- for c in [["A", "♠"], ["2", "♥"], ["3", "♣"], ["K", "♦"]] %}{% set _ = items.push({ card: c, h: r.cards[loop.index0].h, p: r.cards[loop.index0].p }) %}{% endfor %}
+    {{ ruleCards(items) }}
+  {% endcall %}`,
     texts: texts({
       nav: { cards: { en: "The cards", de: "Die Karten" } },
       cardsH: { en: "What each card means", de: "Was jede Karte bedeutet" },
@@ -314,15 +264,13 @@ export const SECTIONS = {
 
   safe: {
     id: "safe",
-    njk: `  <section id="safe">
-    <h2>{{ r.safeH }}</h2>
-    <p class="lead">{{ r.safeLead | safe }}</p>
+    njk: `  {% call section("safe", r.safeH, r.safeLead) %}
     <ul class="rules safe">
       {%- for item in r.safe %}
       <li>{{ item | safe }}</li>
       {%- endfor %}
     </ul>
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       nav: { safe: { en: "Play safe", de: "Sicher spielen" } },
       safeH: { en: "Play responsibly", de: "Verantwortungsvoll spielen" },
@@ -338,11 +286,9 @@ export const SECTIONS = {
 
   scoring: {
     id: "scoring",
-    njk: `  <section id="scoring">
-    <h2>{{ r.scoringH }}</h2>
-    <p class="lead">{{ r.scoringLead | safe }}</p>
+    njk: `  {% call section("scoring", r.scoringH, r.scoringLead) %}
     <p>{{ r.scoringP | safe }}</p>
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       nav: { scoring: { en: "Scoring", de: "Wertung" } },
       scoringH: { en: "End of the game and scoring", de: "Spielende und Wertung" },
@@ -353,12 +299,10 @@ export const SECTIONS = {
 
   "scoring-sheet": {
     id: "scoring",
-    njk: `  <section id="scoring">
-    <h2>{{ r.scoringH }}</h2>
-    <p class="lead">{{ r.scoringLead | safe }}</p>
+    njk: `  {% call section("scoring", r.scoringH, r.scoringLead) %}
     <p>{{ r.scoringP | safe }}</p>
     {{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
-  </section>`,
+  {% endcall %}`,
     texts: texts({
       nav: { scoring: { en: "Scoring", de: "Wertung" } },
       scoringH: { en: "Scoring and end of the game", de: "Wertung und Spielende" },

@@ -1,8 +1,9 @@
-{%- from "blocks.njk" import secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
 {#- Strategieseite für Doppelkopf: Grundprinzip, Hand bewerten (drei Beispielhände à 12 Karten),
     Ansagen, Partner finden, als Re, als Kontra, Schmieren & Zählen, Solo, Fehler.
     Texte unter `strategy`. Karten mit den internationalen Buchstaben (wie auf der Regelseite). -#}
 {%- from "card.njk" import card, cardRow -%}
+{%- from "figures.njk" import ruleCards, hands -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
@@ -19,77 +20,47 @@
 ]) }}
 
 <main class="wrap">
-  <section id="principle">
-    <h2>{{ s.principleH }}</h2>
-    <p class="lead">{{ s.principle | safe }}</p>
+  {% call section("principle", s.principleH, s.principle) %}
     {{ strats(s.principleItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="hand">
-    <h2>{{ s.handH }}</h2>
-    <p class="lead">{{ s.handLead | safe }}</p>
+  {% call section("hand", s.handH, s.handLead) %}
     {#- Drei Beispielhände mit je zwölf Karten: Trümpfe links (hoch → niedrig), dann die Fehlfarben. -#}
-    <div class="hands" role="group" aria-label="{{ s.handAlt }}">
-      {%- for h in [
+    {%- set hs = [] %}
+    {%- for h in [
         ["Re", [["10", "♥"], ["Q", "♣"], ["Q", "♥"], ["J", "♠"], ["J", "♦"], ["A", "♦"], ["K", "♦"], ["9", "♦"], ["A", "♣"], ["10", "♣"], ["A", "♠"], ["K", "♥"]]],
         ["Weak", [["Q", "♦"], ["J", "♥"], ["10", "♦"], ["9", "♦"], ["A", "♣"], ["K", "♣"], ["9", "♣"], ["10", "♠"], ["K", "♠"], ["9", "♠"], ["A", "♥"], ["9", "♥"]]],
         ["Solo", [["Q", "♣"], ["Q", "♣"], ["Q", "♠"], ["Q", "♠"], ["Q", "♥"], ["Q", "♦"], ["Q", "♦"], ["A", "♣"], ["A", "♣"], ["10", "♣"], ["A", "♠"], ["A", "♥"]]]
-      ] %}
-      <div class="hand">
-        <h3>{{ s["hand" ~ h[0] ~ "H"] }}</h3>
-        <div class="hand-cards" aria-hidden="true">{{ cardRow(h[1], "xs") }}</div>
-        <p>{{ s["hand" ~ h[0] ~ "P"] | safe }}</p>
-      </div>
-      {%- endfor %}
-    </div>
+      ] %}{% set _ = hs.push({ h: s["hand" ~ h[0] ~ "H"], cards: h[1], p: s["hand" ~ h[0] ~ "P"] }) %}{% endfor %}
+    {{ hands(hs, s.handAlt) }}
     <p class="notup">{{ s.handNote | safe }}</p>
-  </section>
+  {% endcall %}
 
-  <section id="announcing">
-    <h2>{{ s.annH }}</h2>
-    <p class="lead">{{ s.annLead | safe }}</p>
+  {% call section("announcing", s.annH, s.annLead) %}
     {{ strats(s.annItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="partner">
-    <h2>{{ s.partnerH }}</h2>
-    <p class="lead">{{ s.partnerLead | safe }}</p>
+  {% call section("partner", s.partnerH, s.partnerLead) %}
     {{ strats(s.partnerItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="re">
-    <h2>{{ s.reH }}</h2>
-    <p class="lead">{{ s.reLead | safe }}</p>
+  {% call section("re", s.reH, s.reLead) %}
     {{ strats(s.reItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="kontra">
-    <h2>{{ s.kontraH }}</h2>
-    <p class="lead">{{ s.kontraLead | safe }}</p>
+  {% call section("kontra", s.kontraH, s.kontraLead) %}
     {{ strats(s.kontraItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="points">
-    <h2>{{ s.ptsH }}</h2>
-    <p class="lead">{{ s.ptsLead | safe }}</p>
+  {% call section("points", s.ptsH, s.ptsLead) %}
     {{ strats(s.ptsItems) }}
-  </section>
+  {% endcall %}
 
-  <section id="solo">
-    <h2>{{ s.soloH }}</h2>
-    <p class="lead">{{ s.soloLead | safe }}</p>
-    <div class="rulecards two">
-      {%- for g in [["Q", "♣"], ["J", "♣"], ["A", "♦"], ["A", "♠"]] %}
-      <div class="rulecard">
-        {{ card(g[0], g[1], "sm") }}
-        <div>
-          <h3>{{ s["solo" ~ loop.index ~ "h"] }}</h3>
-          <p>{{ s["solo" ~ loop.index ~ "p"] | safe }}</p>
-        </div>
-      </div>
-      {%- endfor %}
-    </div>
-  </section>
+  {% call section("solo", s.soloH, s.soloLead) %}
+    {%- set rc = [] %}
+    {%- for g in [["Q", "♣"], ["J", "♣"], ["A", "♦"], ["A", "♠"]] %}{% set _ = rc.push({ card: [g[0], g[1]], h: s["solo" ~ loop.index ~ "h"], p: s["solo" ~ loop.index ~ "p"] }) %}{% endfor %}
+    {{ ruleCards(rc) }}
+  {% endcall %}
 
   {{ mistakes(s) }}
 </main>

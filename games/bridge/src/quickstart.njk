@@ -1,6 +1,6 @@
 {#- Quickstart: kompakter Spickzettel für den Tisch – Ablauf, Farbrangfolge & Stichpunkte,
     Figurenpunkte & Zielwerte, Rubber-Boni, Kartenrangfolge. Texte unter `quick` und `rules`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, nextSteps -%}
+{%- from "blocks.njk" import cheatSheet, chRule, nextSteps, chBlock -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set k = t.quick -%}
@@ -9,8 +9,7 @@
   {% call cheatSheet(k.h) %}
       {{ chRule("13", k.ruleH, k.rule) }}
 
-      <div class="ch-block">
-        <h3>{{ k.suitsH }}</h3>
+      {% call chBlock(k.suitsH) %}
         <ul class="ch-suits">
           {%- for s in [
             ["♣", r.sClub, "20", "5♣", false],
@@ -28,10 +27,9 @@
           {%- endfor %}
         </ul>
         <p class="ch-legend">{{ k.suitsNote | safe }}</p>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ k.hcpH }}</h3>
+      {% call chBlock(k.hcpH) %}
         <div class="ch-honors" aria-hidden="true">
           <span><span class="ch-card">A<small>♠</small></span><b>4</b></span>
           <span><span class="ch-card r">K<small>♥</small></span><b>3</b></span>
@@ -43,19 +41,17 @@
           <li><b>{{ item.pts }}</b><span>{{ item.label }}</span></li>
           {%- endfor %}
         </ul>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ k.scoreH }}</h3>
+      {% call chBlock(k.scoreH) %}
         <ul class="ch-score">
           {%- for row in k.scoreRows %}
           <li><span>{{ row.label | safe }}</span><b>{{ row.val }}</b></li>
           {%- endfor %}
         </ul>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ k.rankH }}</h3>
+      {% call chBlock(k.rankH) %}
         <div class="ch-ranks" aria-hidden="true">
           {%- for c in [["2","♣"],["3","♦"],["4","♥"],["5","♠"],["6","♣"],["7","♦"],["8","♥"],["9","♠"],["10","♣"],["J","♦"],["Q","♥"],["K","♠"],["A","♠"]] %}
           <span class="ch-card{% if c[1] in '♥♦' %} r{% endif %}">{{ c[0] }}<small>{{ c[1] }}</small></span>
@@ -63,7 +59,7 @@
         </div>
         <div class="ch-rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
         <p>{{ k.rankNote | safe }}</p>
-      </div>
+      {% endcall %}
   {% endcall %}
 
   {{ nextSteps([

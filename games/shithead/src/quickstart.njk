@@ -1,6 +1,6 @@
 {#- Same header as the rules page, then a compact cheat sheet (fits one phone screen),
     the special cards and the practice quiz. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, nextSteps -%}
+{%- from "blocks.njk" import cheatSheet, chRule, nextSteps, chBlock -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 
@@ -8,8 +8,7 @@
   {% call cheatSheet(k.h) %}
       {{ chRule("≥", k.ruleH, k.rule) }}
 
-      <div class="ch-block">
-        <h3>{{ t.rules.spH }}</h3>
+      {% call chBlock(t.rules.spH) %}
         <ul class="ch-specials">
           {%- for c in [["2", "♣", k.sp2, "any"], ["3", "♥", k.sp3, "any"], ["10", "♦", k.sp10, "any"], ["7", "♠", k.sp7, "order"], ["8", "♥", k.sp8, "order"]] %}
           <li class="{{ c[3] }}"><span class="ch-card{% if c[1] in "♥♦" %} r{% endif %}" aria-hidden="true">{{ c[0] }}<small>{{ c[1] }}</small></span><span>{{ c[2] }}</span></li>
@@ -17,10 +16,9 @@
           <li class="wide"><span class="ch-four" aria-hidden="true">{% for s in ["♠", "♥", "♣", "♦"] %}<span class="ch-card{% if s in "♥♦" %} r{% endif %}">9<small>{{ s }}</small></span>{% endfor %}</span><span>{{ k.sp4 }}</span></li>
         </ul>
         <p class="ch-legend"><span class="any">{{ k.tagAny }}</span><span class="order">{{ k.tagOrder }}</span></p>
-      </div>
+      {% endcall %}
 
-      <div class="ch-block">
-        <h3>{{ k.rankH }}</h3>
+      {% call chBlock(k.rankH) %}
         <div class="ch-ranks" aria-hidden="true">
           {%- for c in [["2","♠"],["3","♥"],["4","♣"],["5","♦"],["6","♠"],["7","♥"],["8","♣"],["9","♦"],["10","♠"],["J","♥"],["Q","♣"],["K","♦"],["A","♠"]] %}
           <span class="ch-card{% if c[1] in "♥♦" %} r{% endif %}">{{ c[0] }}<small>{{ c[1] }}</small></span>
@@ -28,7 +26,7 @@
         </div>
         <div class="ch-rankscale" aria-hidden="true"><span>{{ t.rules.rankLow }}</span><span>{{ t.rules.rankHigh }}</span></div>
         <p>{{ t.rules.rankLead | safe }}</p>
-      </div>
+      {% endcall %}
   {% endcall %}
 
   {% include "specials.njk" %}

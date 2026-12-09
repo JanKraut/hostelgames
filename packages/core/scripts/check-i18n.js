@@ -134,9 +134,10 @@ function unbalanced(text) {
 }
 
 // Sections: <section id="…"> and the section macros of blocks.njk:
-// {{ faq(t) }}, {{ variants(t, "id") }}, {{ mistakes(s) }}, {{ nextSteps([…], "id") }}.
+// {% call section("id", …) %} / {{ section("id", …) }}, {{ faq(t) }}, {{ variants(t, "id") }}, {{ mistakes(s) }}, {{ nextSteps([…], "id") }}.
 const idsIn = (text) => [
   ...[...text.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]),
+  ...[...text.matchAll(/(?:\{%-?\s*call|\{\{-?)\s*section\(\s*"([^"]+)"/g)].map((m) => m[1]),
   ...[...text.matchAll(/\{\{\s*(faq|variants|mistakes)\(\s*[\w.]+\s*(?:,\s*"([^"]+)")?\s*\)/g)].map((m) => m[2] ?? m[1]),
   ...[...text.matchAll(/\{\{\s*nextSteps\((?:(?!\}\})[\s\S])*?(?:,\s*"([^"]+)")?\s*\)\s*\}\}/g)].map((m) => m[1] ?? "next-steps"),
   // The quiz block (includes/quiz.njk) is the section #practice.

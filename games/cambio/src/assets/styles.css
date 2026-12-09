@@ -6,9 +6,9 @@
    Gemeinsame Bausteine (Kartenfächer, Ziel, Abschnittsnavigation, Schritte, Varianten,
    FAQ, Steckbrief …) stehen in core.css; hier steht nur, was dieses Spiel anders macht.
 
-   Wie bei Shithead (Core-Kandidaten): .decide/.branches/.br, .specials/.sp/.sp-extra,
-   .dv-note. Nur für Cambio: .grid4vis, .values, .v-pair,
-   .card.joker, .stackvis, .sumvis.
+   Entscheidung, Fähigkeiten und Kartenwerte kommen aus den Core-Blöcken (decide, specials mit
+   group "overlap", cardPoints style "boxes"). Nur für Cambio: .dv-note, .grid4vis, .card.joker,
+   .stackvis, .sumvis.
    ========================================================================== */
 
 /* ---------- Gelbe Grafik-Fläche und Beschriftungen ---------- */
@@ -69,61 +69,6 @@
   content: " · ";
 }
 
-/* ---------- Kartenwerte ---------- */
-
-.values {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
-  margin: 1rem 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 30rem) {
-  .values {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.values li {
-  display: grid;
-  justify-items: center;
-  gap: 0.15rem;
-  padding: 0.9rem 0.5rem 0.7rem;
-  border: 2px solid var(--line);
-  border-radius: 16px;
-  text-align: center;
-}
-
-.values li > .card,
-.values .v-pair {
-  margin-bottom: 0.45rem;
-}
-
-.values b {
-  color: var(--ink-strong);
-  font-family: var(--font-cards);
-  font-weight: var(--font-cards-weight);
-  font-size: 1.5rem;
-  line-height: 1.1;
-}
-
-.values span {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-/* Zwei Karten leicht überlappend */
-.v-pair {
-  display: flex;
-}
-
-.v-pair .card + .card {
-  margin-left: -22px;
-  transform: rotate(6deg);
-}
-
 /* Joker: Stern statt Farbe, in Grün */
 .card.joker {
   color: var(--card-green);
@@ -155,14 +100,6 @@
 .sp h3 {
   margin: 0 0 0.2rem;
   font-size: 1.1rem;
-}
-
-.sp .v-pair {
-  min-width: 70px;
-}
-
-.sp .v-pair .card + .card {
-  margin-left: -18px;
 }
 
 /* ---------- Abwerfen gleicher Karten ---------- */
