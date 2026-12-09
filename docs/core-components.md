@@ -109,7 +109,12 @@ Erscheint automatisch am Ende der Regelseite, sobald `quiz.json` Fragen hat oder
 **Feste Fragen, ohne JavaScript** (Core-Skript `quiz-list.js`): `"questions": [{ "q": "…?", "a": true, "why": "…", "cards": ["7♥", "8♥"] }]` –
 `a` true = Ja, Bild optional: `cards` (Rang + ♠ ♥ ♦ ♣), `dice` (1–6), `claim` (Text darunter). `a`, `cards`, `dice` in allen Sprachen gleich.
 
-**Erzeugte Fragen** (`src/assets/quiz.js`, gewinnt über `questions`):
+**Fertige Quiztypen** (`src/assets/quiz.js` mit `import { … } from "./core/quiz-types.js"`) – nur Karten und Regeln angeben:
+- `beatQuiz({ ranks })` – „Darfst du sie legen?“, gleich viele Karten, höherer Rang (`ranks` von niedrig nach hoch; Asshole, President). Texte: `top`, `mine`, `count`, `topHighest`, `equal`, `lower`, `higher`, `highest`.
+- `claimQuiz({ points, pointsText, power, powers })` – eine Karte, Behauptung über Punkte oder Fähigkeit (Cabo, Cambio). Texte: `card`, `claimPoints`, `claim_<power>`, `why_<power>` und die Keys aus `pointsText`.
+- `trumpQuiz({ ranks, trump, letters? })` – „Ist sie Trumpf?“ (`trump(rank, suit)` = Key der Erklärung oder `null`; Doppelkopf, Schafkopf). Texte: `card`, `plain` und die Keys aus `trump`.
+
+**Andere erzeugte Fragen** (`src/assets/quiz.js`, gewinnt über `questions`):
 - **Imports:** `import { startQuiz, cardHTML, cardsHTML, dieHTML, claim, quizData, pick, fill, RANKS, SUITS } from "./core/quiz.js";`
 - **Vertrag:** `startQuiz({ deal: (text) => state, judge: (state, text) => [allowed, why] })`.
 - **Stage (`quiz-stage.njk`):**

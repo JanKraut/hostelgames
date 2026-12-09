@@ -17,7 +17,7 @@
 //   - assets/core/share.js (QR button at the top of every page, share box) and qrcode.js
 //   - assets/core/quiz.js: engine of the practice quiz (includes/quiz.njk), started by the
 //     game's own assets/quiz.js with the rules of the game, or by assets/core/quiz-list.js with
-//     the questions in the game's texts (quiz.questions)
+//     the questions in the game's texts (quiz.questions); ready-made kinds of questions: quiz-types.js
 //   - assets/core/play.js and play.css: frame of the game against bots (includes/play.njk): settings,
 //     names, statistics, game over; only for games with "play" in game.json
 //   - assets/core/scoresheet.js and scoresheet-rounds.js: engine of the online score sheet
@@ -60,7 +60,7 @@ const CORE_ASSETS = join(CORE, "assets");
 const INCLUDES = join(CORE, "includes");
 const require = createRequire(import.meta.url);
 // Files of assets/ that are published as they are (to assets/core/<name>); sw.js is a template.
-const PUBLISHED = ["core.js", "share.js", "quiz.js", "quiz-list.js", "scoresheet.js", "scoresheet-rounds.js", "css/sheet.css", "play.js", "css/play.css"];
+const PUBLISHED = ["core.js", "share.js", "quiz.js", "quiz-list.js", "quiz-types.js", "scoresheet.js", "scoresheet-rounds.js", "css/sheet.css", "play.js", "css/play.css"];
 // core.css is put together from assets/css/NN-*.css (in name order) after each build.
 const CSS_DIR = join(CORE_ASSETS, "css");
 

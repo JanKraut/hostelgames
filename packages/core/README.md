@@ -18,8 +18,9 @@ seinem eigenen `_includes/` anlegt.
 | `includes/sheet.njk` | Rumpf der Seite `scoresheet.njk` jedes Spiels (Kopf, Setup, Block, Endstand, Dialog, Texte als JSON für das Skript); die Seite des Spiels bindet ihn nur ein (`scripts` im Front Matter), Zusatztexte per `sheetExtra` |
 | `pages/404.njk` | 404-Seite jedes Spiels (fügt das Plugin als `/404.html` hinzu; Texte `nf…`, Bild aus `notfound-art.njk` des Spiels; Layout über die Option `notFoundLayout`) |
 | `includes/layouts/game.njk` | Seitenrahmen für alle Spiele (`layout: game`); erkennt optionale Dateien automatisch (`favicon.ico`, `apple-touch-icon.png`, `manifest.webmanifest`, `og-image.png`, `site.js`, `.htaccess`) |
-| `assets/quiz.js` | Ablauf des Übungsquiz (veröffentlicht als `assets/core/quiz.js`): Buttons, Rückmeldung, nächste Frage, Punktestand, dazu `cardHTML`, `pick`, `fill`, `RANKS`, `SUITS`. Dazu für das Bild `cardsHTML` (mehrere Karten), `dieHTML`, `claim` (Behauptung unter der Karte) und `quizData` (`#quiz-data`). Das Spiel liefert in seinem `assets/quiz.js` nur `deal` (neue Frage) und `judge` (richtig?) und ruft `startQuiz({ deal, judge })` auf, Beispiele: Shithead (zwei Karten), Cabo (Karte mit Behauptung), Jule (Würfel) |
+| `assets/quiz.js` | Ablauf des Übungsquiz (veröffentlicht als `assets/core/quiz.js`): Buttons, Rückmeldung, nächste Frage, Punktestand, dazu `cardHTML`, `pick`, `fill`, `RANKS`, `SUITS`. Dazu für das Bild `cardsHTML` (mehrere Karten), `dieHTML`, `claim` (Behauptung unter der Karte) und `quizData` (`#quiz-data`). Das Spiel liefert in seinem `assets/quiz.js` nur `deal` (neue Frage) und `judge` (richtig?) und ruft `startQuiz({ deal, judge })` auf, Beispiele: Shithead (zwei Karten), King’s Cup (Karte mit Behauptung), Jule (Würfel) |
 | `assets/quiz-list.js` | Quiz ohne JavaScript im Spiel (veröffentlicht als `assets/core/quiz-list.js`): stellt die Fragen aus `quiz.questions` in zufälliger Reihenfolge (jede einmal, bevor eine wiederkommt). Frage: `q`, `a` (true = Ja), `why`, Bild `cards` (`"10♥"`), `dice` (1–6), `claim`. `a`, `cards`, `dice` sind in jeder Sprache gleich (`npm run check`) |
+| `assets/quiz-types.js` | Fertige Quiztypen für mehrere Spiele (veröffentlicht als `assets/core/quiz-types.js`): `beatQuiz` (Asshole, President), `claimQuiz` (Cabo, Cambio), `trumpQuiz` (Doppelkopf, Schafkopf); das Spiel gibt nur Karten und Regeln an |
 | `assets/share.js` | Auf jeder Seite: QR-Popup oben, Teilen-Box: QR-Code (mit `qrcode-generator`, veröffentlicht als `assets/core/qrcode.js`), Link kopieren, Teilen |
 | `lib/sitemap.js` | `sitemap.xml` und `robots.txt` nur für den Hub (inkl. Live-Spiele ohne eigene Domain, `createSitemap` in `hub/src/sitemap.11ty.js`) und Live-Spiele mit eigener Domain (fügt das Plugin selbst hinzu) |
 | `lib/manifest.js` | Erzeugt `/manifest.webmanifest` automatisch aus `game.json` (Name), `tagline` der englischen Texte (Beschreibung) und vorhandenen App-Icons (`scripts/generate-icons.js`), sofern das Spiel kein eigenes `src/manifest.webmanifest` anlegt |
@@ -42,7 +43,7 @@ seinem eigenen `_includes/` anlegt.
 | `scripts/serve.js` | Befehl `hostelgames-serve <ordner> <präfix>`: kleiner Server für Tests und Vorschau |
 
 Veröffentlicht wird alles unter `/assets/core/` jeder Seite (`core.css`, `sheet.css`, `play.css`, `core.js`, `share.js`,
-`quiz.js`, `quiz-list.js`, `play.js`, `qrcode.js`, `fonts.css`, `fonts/`; `sheet.css` nur mit `scoresheet`, `play.css`/`play.js` nur mit `play` in `pages`). Die Texte für Schalter, Teilen-Box, Quiz und
+`quiz.js`, `quiz-list.js`, `quiz-types.js`, `play.js`, `qrcode.js`, `fonts.css`, `fonts/`; `sheet.css` nur mit `scoresheet`, `play.css`/`play.js` nur mit `play` in `pages`). Die Texte für Schalter, Teilen-Box, Quiz und
 Seitenreiter kommen aus `i18n/standard/`; ein Spiel kann jeden davon in seinen eigenen i18n-Dateien
 überschreiben (z. B. `shH`). `foot` (Zeile über dem Footer) hat nur ein Spiel, das eine eigene will.
 
