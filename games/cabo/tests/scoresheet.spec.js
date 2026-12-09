@@ -19,7 +19,7 @@ async function addRound(page, lang, values, caller = -1) {
   const dialog = page.locator("#sheet-dialog");
   await expect(dialog).toBeVisible();
   for (let i = 0; i < values.length; i++) await dialog.locator("input").nth(i).fill(String(values[i]));
-  const who = dialog.getByRole("group", { name: lang.t.sheet.who });
+  const who = dialog.getByRole("group", { name: lang.t.sheet.who.replace("{game}", "Cabo") });
   await who.locator("button").nth(caller + 1).click();
   await dialog.getByRole("button", { name: lang.t.sheet.saveRound }).click();
   await expect(dialog).toBeHidden();
