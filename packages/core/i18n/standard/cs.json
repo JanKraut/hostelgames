@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Otevřít online blok"
   },
   "strategy": {
-    "principleNav": "Princip",
+    "nav": {
+      "principle": "Princip",
+      "mistakes": "Chyby"
+    },
     "principleH": "Základní princip",
-    "mistakesNav": "Chyby",
     "mistakesH": "Časté chyby",
     "ctaRulesH": "Hraješ poprvé?",
     "ctaRulesBtn": "K pravidlům",
@@ -141,5 +143,13 @@
     "statsReset": "Vynulovat statistiky",
     "statsConfirm": "Opravdu smazat statistiky?",
     "statsNote": "Uloženo jen v tomto zařízení."
+  },
+  "next": {
+    "ctaSheetH": "Nemáš blok?",
+    "ctaSheetP": "Online blok všechno sečte za tebe.",
+    "ctaSheetBtn": "Otevřít online blok",
+    "ctaPlayH": "Chceš si zahrát doopravdy?",
+    "ctaPlayP": "Hraj tady proti 1–4 botům – hrají přesně podle těchto pravidel.",
+    "ctaPlayBtn": "Hrát proti botům"
   }
 }

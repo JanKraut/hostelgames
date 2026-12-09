@@ -1,14 +1,16 @@
 {
+  "nav": {
+    "hand": "Dein Blatt",
+    "announcing": "Ansagen",
+    "partner": "Partner",
+    "re": "Als Re",
+    "kontra": "Als Kontra",
+    "points": "Schmieren & Zählen",
+    "solo": "Solo"
+  },
   "h1": "Doppelkopf-Strategie",
   "h1sub": "",
   "sub": "Gute Karten allein gewinnen keinen Doppelkopfabend. Wer sein Blatt richtig einschätzt, im richtigen Moment ansagt, den Partner früh findet und die Augen mitzählt, steht viel öfter auf der Gewinnerseite.",
-  "handNav": "Dein Blatt",
-  "annNav": "Ansagen",
-  "partnerNav": "Partner",
-  "reNav": "Als Re",
-  "kontraNav": "Als Kontra",
-  "ptsNav": "Schmieren & Zählen",
-  "soloNav": "Solo",
   "principle": "Doppelkopf gewinnt man mit <strong>Augen</strong>, nicht mit der Zahl der Stiche. Und man spielt im Team – in einem, das man am Anfang nicht kennt.",
   "principleItems": [
     "<strong>Finde deinen Partner.</strong> Solange du nicht weißt, wer zu dir gehört, kannst du nicht sicher schmieren. Jeder Hinweis in den ersten Stichen zählt.",

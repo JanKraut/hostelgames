@@ -1,7 +1,7 @@
 {#- Quickstart: Spickzettel, der auf einen Handybildschirm passt – Ablauf, oberer Block mit
     Soll und Bonus, unterer Block mit Punkten. Danach Link zum Online-Block. Texte unter `quick`,
     Feldnamen wie auf der Regelseite (up1–up6, lb_*H). -#}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock, nextSteps -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chLegend -%}
 {%- from "dice.njk" import die, dice -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
@@ -33,16 +33,11 @@
           <li><span>{{ t.rules["lb_" ~ b[0] ~ "H"] }}</span>{{ dice(b[1], "fs") }}<b>{{ b[2] }}</b></li>
           {%- endfor %}
         </ul>
-        <p class="ch-legend">{{ k.sigma | safe }}</p>
+        {{ chLegend(k.sigma) }}
       {% endcall %}
 
       {{ chRule("0", t.rules.strikeH, k.strike) }}
   {% endcall %}
 
   {% include "quiz.njk" %}
-
-  {{ nextSteps([
-    [k.ctaSheetH, k.ctaSheetP, lang.path + "scoresheet/", t.rules.setupCtaBtn],
-    [k.ctaStratH, k.ctaStratP, lang.path + "strategy/", k.ctaStratBtn]
-  ]) }}
 </main>

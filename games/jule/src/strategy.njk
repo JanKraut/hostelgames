@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, strats, mistakes -%}
 {#- Strategieseite für Jule: ehrlich über reines Würfelglück, echte Wahrscheinlichkeiten
     mit Würfeln aus dice.njk, Taktik für die Stumme Jule, passende Varianten und Fehler. -#}
 {%- from "dice.njk" import die, dice -%}
@@ -6,13 +6,6 @@
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
-{{ secnav(t.navLabel, [
-  ["principle", s.principleNav],
-  ["odds", s.oddsNav],
-  ["silent-tactics", s.silentNav],
-  ["variants-guide", s.varNav],
-  ["mistakes", s.mistakesNav]
-]) }}
 
 <main class="wrap">
   {% call section("principle", s.principleH, s.principle) %}

@@ -51,7 +51,7 @@
     "practice": "Practicar"
   },
   "setupLead": "Se juega con una baraja estándar de 52 cartas, sin comodines. Aunque el juego es fácil de aprender, la combinación de suerte y táctica le da una profundidad sorprendente.",
-  "dealP": "Cada uno recibe 9 cartas en tres capas.",
+  "dealP": "Cada uno recibe 9 cartas en tres capas. Así juegan, de forma estándar, de 2 a 5 jugadores con una baraja; para más jugadores, consulta <a href=\"#variants\">Número de jugadores y variantes ↓</a>.",
   "setupAlt": "Delante de cada jugador hay tres montoncitos, cada uno con una carta boca abajo y otra boca arriba, más tres cartas en la mano.",
   "lgDown": "<b>3 boca abajo</b>sobre la mesa",
   "lgUp": "<b>3 boca arriba</b>encima",

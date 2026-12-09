@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "memory": "Merken",
+    "drawing": "Ziehen",
+    "powers": "Fähigkeiten",
+    "multiswap": "Multi-Tausch",
+    "calling": "Cabo ansagen"
+  },
   "h1": "Cabo-Strategie",
   "sub": "Gedächtnis, Timing und kluge Tausche. Cabo ist schnell gelernt, aber wann du spähst, wann du den Ablagestapel ignorierst und wann du „Cabo“ sagst, gewinnt deutlich mehr Runden als reines Ziehglück.",
-  "memNav": "Merken",
-  "drawNav": "Ziehen",
-  "powNav": "Fähigkeiten",
-  "multiNav": "Multi-Tausch",
-  "callNav": "Cabo ansagen",
   "principle": "Cabo ist ein Wettlauf um <strong>Information und niedrige Punkte</strong>. Jede Karte, die du kennst, ist ein Vorteil, jede unbekannte ein Risiko – und von vier auf drei Karten zu schrumpfen schlägt fast jeden einzelnen Tausch.",
   "principleItems": [
     "<strong>Information vor Einzelpunkten.</strong> Früh in der Runde ist es wichtiger, deine unbekannten hinteren Karten durch bekannte niedrige zu ersetzen, als bei einer bekannten Karte einen Punkt zu sparen.",

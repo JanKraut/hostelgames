@@ -328,3 +328,61 @@
   flex-wrap: wrap;
   gap: 0.25rem;
 }
+
+/* blocks.njk chVals style "inline": four tiles, value next to the card (Bridge honours) */
+.ch-honors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.ch-honors > span {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  border-radius: 10px;
+  background: var(--head-well);
+}
+
+.ch-honors b {
+  font-size: 1.05rem;
+}
+
+.ch-honors .ch-card {
+  min-width: 28px;
+  height: 38px;
+}
+
+/* blocks.njk chVals style "tiles": tiles with the value under the card (Mau-Mau points) */
+.ch-pts {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 28rem) {
+  .ch-pts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ch-pts li {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.3rem 0.15rem;
+  border-radius: 9px;
+  background: var(--head-well);
+}
+
+.ch-pts b {
+  font-family: var(--font-cards);
+  font-weight: var(--font-cards-weight);
+  font-size: 0.88rem;
+}

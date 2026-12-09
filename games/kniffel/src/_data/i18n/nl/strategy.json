@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Laten liggen",
+    "boxes": "Vakjes kiezen",
+    "strike": "Doorstrepen",
+    "endgame": "Eindspel"
+  },
   "h1": "Kniffel strategie",
   "sub": "Geluk bepaalt elke worp – maar niet wat je ermee doet. Met deze tips haal je vaker de bonus, kies je slimmere vakjes en verspil je minder punten.",
-  "bonusNav": "Bonus",
-  "keepNav": "Laten liggen",
-  "boxesNav": "Vakjes kiezen",
-  "strikeNav": "Doorstrepen",
-  "endNav": "Eindspel",
   "principle": "Je hebt 13 beurten voor 13 vakjes. Elke worp stelt één vraag: <strong>Waar is deze worp het meest waard – nu én voor de rest van het spel?</strong>",
   "principleItems": [
     "<strong>De bonus beslist de meeste potjes.</strong> Je krijgt 35 punten voor een heel gewone bovenste helft – meer dan voor een Full house.",

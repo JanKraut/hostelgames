@@ -148,8 +148,9 @@ Danach nur noch Inhalt:
 
 Seiten brauchen kein Front Matter und binden Kopf, Teilen-Box und Footer nicht selbst ein: Der
 Core macht jede Seite aus `pages` einmal pro Sprache, mit Adresse, Titel/Beschreibung aus
-`seo.<seite>T`/`D` und dem Layout, das Kopf (`hero.njk`), die Standard-Weiter-Kästen (wenn die Seite
-keine eigenen hat), die Teilen-Box am Ende von `<main>` und den Footer ergänzt. Das Quiz
+`seo.<seite>T`/`D` und dem Layout, das Kopf (`hero.njk`), die Weiter-Kästen (immer aus dem Core,
+`packages/core/lib/next.js`, auf jeder Seite – auch Online-Block und Spielen), die Teilen-Box am Ende
+von `<main>` und den Footer ergänzt. Das Quiz
 (`{% include "quiz.njk" %}` nach der FAQ, steht schon in jeder Regelseite) erscheint, sobald
 `quiz.json` Fragen hat (`questions`, ohne JavaScript; Format oben in `packages/core/assets/quiz-list.js`)
 oder es `src/assets/quiz.js` gibt (Fragen, die das Spiel selbst erzeugt). Kurzanleitung: `{% call cheatSheet(k.h) %}…{% endcall %}` und
@@ -180,6 +181,7 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | `languages` | `["en", "de", "fr"]` | angebotene Sprachen, `en` und `de` immer. Flagge, Name, Fallback und Reihenfolge im Menü: `packages/core/lib/languages.js` |
 | `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots. Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien in `src/` passen (`index.njk`, `strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk`) |
 | `sections` | `["setup", "how-to-play", "swap", "scoring", "variants", "faq", "practice"]` | Abschnitte (Anker-IDs) der Regelseite in der Reihenfolge der Abschnittsleiste – die einzige Stelle, an der sie stehen. Das Layout baut daraus die Leiste (Beschriftung `rules.nav.<id>`), `npm run check` und die Tests prüfen die Seite dagegen. Immer `setup`, `how-to-play`, `variants`, `faq`; `scoring` nach `how-to-play`; `practice` = Quiz |
+| `strategySections` | `["principle", "swap", "endgame", "mistakes"]` | Abschnitte (Anker-IDs) der Strategieseite in der Reihenfolge der Abschnittsleiste (Beschriftung `strategy.nav.<id>`), nur mit `strategy` in `pages`, keine Mindestanzahl |
 | `related` | `["president"]` | ähnliche Spiele (Slugs), optional |
 | `players`, `duration` | `{ "min": 3, "max": 6 }`, `"20–30 min"` | optional, für die Startseite und die Filterseiten (siehe unten) |
 | `tags` | `["nogear"]` | optional: Filter-Tags, die sich nicht ableiten lassen (`MANUAL_TAGS`); `nogear` = braucht weder Karten noch Würfel |

@@ -1,8 +1,7 @@
 {#- Quickstart: kompakter Spickzettel für Doppelkopf – Ziel, die 13 Trümpfe (je doppelt), Augen,
     Parteien und Ansagen, Wertung mit Sonderpunkten. Texte unter `quick`, Überschriften teils aus
     `rules`. Karten mit den internationalen Buchstaben (Q = Dame, J = Bube). -#}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows -%}
-{%- from "card.njk" import chCard -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows, chTrumps, chNote, chVals -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 {%- set r = t.rules -%}
@@ -13,24 +12,20 @@
 
       {% call chBlock(k.trH) %}
         {#- Die 13 verschiedenen Trümpfe von hoch nach niedrig, in vier Reihen. -#}
-        <ul class="ch-trumps" role="list" aria-label="{{ r.trAlt }}">
-          <li><b>{{ r.trDulle }}</b><span class="ch-run" aria-hidden="true">{{ chCard("10", "♥") }}</span></li>
-          <li><b>{{ r.trQueens }}</b><span class="ch-run" aria-hidden="true">{% for s in ["♣", "♠", "♥", "♦"] %}{{ chCard("Q", s) }}{% endfor %}</span></li>
-          <li><b>{{ r.trJacks }}</b><span class="ch-run" aria-hidden="true">{% for s in ["♣", "♠", "♥", "♦"] %}{{ chCard("J", s) }}{% endfor %}</span></li>
-          <li><b>{{ r.trDiamonds }}</b><span class="ch-run" aria-hidden="true">{% for rank in ["A", "10", "K", "9"] %}{{ chCard(rank, "♦") }}{% endfor %}</span></li>
-        </ul>
-        <p class="ch-note">{{ k.trSuit | safe }}</p>
+        {{ chTrumps([
+          { label: r.trDulle, cards: [["10", "♥"]] },
+          { label: r.trQueens, cards: [["Q", "♣"], ["Q", "♠"], ["Q", "♥"], ["Q", "♦"]] },
+          { label: r.trJacks, cards: [["J", "♣"], ["J", "♠"], ["J", "♥"], ["J", "♦"]] },
+          { label: r.trDiamonds, cards: [["A", "♦"], ["10", "♦"], ["K", "♦"], ["9", "♦"]] }
+        ], r.trAlt) }}
+        {{ chNote(k.trSuit) }}
       {% endcall %}
 
       {% call chBlock(k.ptH) %}
-        <ul class="ch-vals" role="list">
-          <li class="best">{{ chCard("A", "♣") }}<b>11</b></li>
-          <li class="best">{{ chCard("10", "♠") }}<b>10</b></li>
-          <li>{{ chCard("K", "♥") }}<b>4</b></li>
-          <li>{{ chCard("Q", "♦") }}<b>3</b></li>
-          <li>{{ chCard("J", "♣") }}<b>2</b></li>
-          <li>{{ chCard("9", "♠") }}<b>0</b></li>
-        </ul>
+        {{ chVals([
+          { card: ["A", "♣"], value: "11", best: true }, { card: ["10", "♠"], value: "10", best: true }, { card: ["K", "♥"], value: "4" },
+          { card: ["Q", "♦"], value: "3" }, { card: ["J", "♣"], value: "2" }, { card: ["9", "♠"], value: "0" }
+        ]) }}
       {% endcall %}
 
       {% call chBlock(k.anH) %}
@@ -42,4 +37,6 @@
         {{ chRows([["1", k.scWon], ["+1", k.scLevels], ["+2", k.scAnn], ["+1", k.scExtra], ["×3", k.scSolo]]) }}
       {% endcall %}
   {% endcall %}
+
+  {% include "quiz.njk" %}
 </main>

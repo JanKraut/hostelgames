@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Åbn pointblokken"
   },
   "strategy": {
-    "principleNav": "Grundprincip",
+    "nav": {
+      "principle": "Grundprincip",
+      "mistakes": "Fejl"
+    },
     "principleH": "Grundprincippet",
-    "mistakesNav": "Fejl",
     "mistakesH": "Typiske fejl",
     "ctaRulesH": "Ny i spillet?",
     "ctaRulesBtn": "Til reglerne",
@@ -141,5 +143,13 @@
     "statsReset": "Nulstil statistik",
     "statsConfirm": "Vil du virkelig slette din statistik?",
     "statsNote": "Gemmes kun på denne enhed."
+  },
+  "next": {
+    "ctaSheetH": "Ingen blok ved hånden?",
+    "ctaSheetP": "Online-pointblokken lægger det hele sammen for dig.",
+    "ctaSheetBtn": "Åbn pointblokken",
+    "ctaPlayH": "Klar til et rigtigt spil?",
+    "ctaPlayP": "Spil mod 1–4 bots lige her – de følger præcis disse regler.",
+    "ctaPlayBtn": "Spil mod bots"
   }
 }

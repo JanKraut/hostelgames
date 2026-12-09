@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Åpne poengblokken"
   },
   "strategy": {
-    "principleNav": "Grunnprinsipp",
+    "nav": {
+      "principle": "Grunnprinsipp",
+      "mistakes": "Feil"
+    },
     "principleH": "Grunnprinsippet",
-    "mistakesNav": "Feil",
     "mistakesH": "Vanlige feil",
     "ctaRulesH": "Ny i spillet?",
     "ctaRulesBtn": "Til reglene",
@@ -141,5 +143,13 @@
     "statsReset": "Nullstill statistikk",
     "statsConfirm": "Vil du virkelig slette statistikken?",
     "statsNote": "Lagres bare på denne enheten."
+  },
+  "next": {
+    "ctaSheetH": "Ingen blokk for hånden?",
+    "ctaSheetP": "Poengblokken på nett regner ut alt for deg.",
+    "ctaSheetBtn": "Åpne poengblokken",
+    "ctaPlayH": "Klar for en ekte runde?",
+    "ctaPlayP": "Spill mot 1–4 boter her – de følger nøyaktig disse reglene.",
+    "ctaPlayBtn": "Spill mot boter"
   }
 }

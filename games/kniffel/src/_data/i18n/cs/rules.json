@@ -12,8 +12,8 @@
   "setup2": "<strong>Jeden blok pro každého hráče</strong> se 13 poli z této stránky (stačí obyčejný papír) a tužka.",
   "setup3": "<strong>1 až 6 hráčů</strong>. O samotě hraješ na svůj rekord.",
   "setupP": "Každý jednou hodí všemi pěti kostkami: nejvyšší součet začíná. Hraje se po směru hodinových ručiček a partie trvá přesně <strong>13 kol</strong> – jedno na každé pole.",
-  "setupCta": "Nemáš po ruce blok? Použij online blok – všechno za tebe sečte.",
-  "setupCtaBtn": "Otevřít online blok",
+  "sheetCta": "Nemáš po ruce blok? Použij online blok – všechno za tebe sečte.",
+  "sheetCtaBtn": "Otevřít online blok",
   "turnH": "Tvůj tah",
   "turnLead": "Ve svém tahu házíš až třikrát. Potom musíš zapsat výsledek do jednoho pole.",
   "playS": [

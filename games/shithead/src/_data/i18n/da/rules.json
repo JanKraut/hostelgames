@@ -51,7 +51,7 @@
     "practice": "Øv"
   },
   "setupLead": "Der spilles med et almindeligt kortspil med 52 kort, uden jokere. Spillet er let at lære, men kombinationen af held og taktik giver det overraskende meget dybde.",
-  "dealP": "Alle får 9 kort i tre lag.",
+  "dealP": "Alle får 9 kort i tre lag. Som standard passer det til 2 til 5 spillere med ét kortspil; er I flere, så se <a href=\"#variants\">Antal spillere og varianter ↓</a>.",
   "setupAlt": "Foran hver spiller ligger tre bunker med hver ét kort med bagsiden op og ét med billedsiden op, plus tre kort på hånden.",
   "lgDown": "<b>3 skjulte</b>på bordet",
   "lgUp": "<b>3 åbne</b>ovenpå",

@@ -51,7 +51,7 @@
     "practice": "Procvičení"
   },
   "setupLead": "Hraje se se standardním balíčkem 52 karet, bez žolíků. Hru se snadno naučíš, ale kombinace štěstí a taktiky jí dává překvapivou hloubku.",
-  "dealP": "Každý dostane 9 karet ve třech vrstvách.",
+  "dealP": "Každý dostane 9 karet ve třech vrstvách. Standardně tak hraje 2 až 5 hráčů s jedním balíčkem; pro více hráčů viz <a href=\"#variants\">Počet hráčů a varianty ↓</a>.",
   "setupAlt": "Před každým hráčem leží tři hromádky, každá s jednou kartou lícem dolů a jednou lícem nahoru, k tomu tři karty v ruce.",
   "lgDown": "<b>3 lícem dolů</b>na stole",
   "lgUp": "<b>3 lícem nahoru</b>navrchu",

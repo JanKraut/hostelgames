@@ -1,6 +1,6 @@
 {#- Same header as the rules page, then a compact cheat sheet (fits one phone screen),
     the special cards and the practice quiz. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, nextSteps, chBlock -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chSpecials, chLegend -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 
@@ -9,13 +9,13 @@
       {{ chRule("≥", k.ruleH, k.rule) }}
 
       {% call chBlock(t.rules.spH) %}
-        <ul class="ch-specials">
-          {%- for c in [["2", "♣", k.sp2, "any"], ["3", "♥", k.sp3, "any"], ["10", "♦", k.sp10, "any"], ["7", "♠", k.sp7, "order"], ["8", "♥", k.sp8, "order"]] %}
-          <li class="{{ c[3] }}"><span class="ch-card{% if c[1] in "♥♦" %} r{% endif %}" aria-hidden="true">{{ c[0] }}<small>{{ c[1] }}</small></span><span>{{ c[2] }}</span></li>
-          {%- endfor %}
-          <li class="wide"><span class="ch-four" aria-hidden="true">{% for s in ["♠", "♥", "♣", "♦"] %}<span class="ch-card{% if s in "♥♦" %} r{% endif %}">9<small>{{ s }}</small></span>{% endfor %}</span><span>{{ k.sp4 }}</span></li>
-        </ul>
-        <p class="ch-legend"><span class="any">{{ k.tagAny }}</span><span class="order">{{ k.tagOrder }}</span></p>
+        {{ chSpecials([
+          { cards: [["2", "♣"]], text: k.sp2, kind: "any" }, { cards: [["3", "♥"]], text: k.sp3, kind: "any" },
+          { cards: [["10", "♦"]], text: k.sp10, kind: "any" }, { cards: [["7", "♠"]], text: k.sp7, kind: "order" },
+          { cards: [["8", "♥"]], text: k.sp8, kind: "order" },
+          { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], text: k.sp4, wide: true }
+        ]) }}
+        {{ chLegend([[k.tagAny, "any"], [k.tagOrder, "order"]]) }}
       {% endcall %}
 
       {% call chBlock(k.rankH) %}
@@ -29,11 +29,5 @@
       {% endcall %}
   {% endcall %}
 
-  {% include "specials.njk" %}
   {% include "quiz.njk" %}
-
-  {{ nextSteps([
-    [t.strategy.ctaPlayH, t.strategy.ctaPlayP, lang.path + "play/", t.strategy.ctaPlayBtn],
-    [t.strategy.ctaRulesH, t.strategy.ctaRulesP, lang.path, t.strategy.ctaRulesBtn]
-  ]) }}
 </main>

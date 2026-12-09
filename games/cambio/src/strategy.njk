@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, strats, mistakes -%}
 {#- Strategieseite für Cambio (52 + 2 Joker, roter König −1, schwarzer König anschauen & tauschen,
     Abwerfen eigener und fremder Karten, gesperrte Karten nach „Cambio“). Kein Spiel gegen Bots. -#}
 {%- from "card.njk" import card -%}
@@ -6,14 +6,6 @@
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
-{{ secnav(t.navLabel, [
-  ["principle", s.principleNav],
-  ["memory", s.memNav],
-  ["powers", s.powNav],
-  ["stacking", s.stackNav],
-  ["calling", s.callNav],
-  ["mistakes", s.mistakesNav]
-]) }}
 
 <main class="wrap">
   {% call section("principle", s.principleH, s.principle) %}

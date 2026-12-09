@@ -6,8 +6,6 @@ import { languages, site } from "@hostelgames/core/game";
 
 siteTests({ languages, site });
 
-const STRATEGY_SECTIONS = ["principle", "memory", "drawing", "powers", "multiswap", "calling", "mistakes"];
-
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header and all sections`, async ({ page }) => {
     await open(page, lang);
@@ -16,9 +14,6 @@ for (const lang of languages) {
 
   test(`${lang.code}: strategy page with memory graphic, powers and sections`, async ({ page }) => {
     await open(page, lang, "strategy/");
-    const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(nav).toEqual(STRATEGY_SECTIONS.map((id) => `#${id}`));
-    for (const id of STRATEGY_SECTIONS) await expect(page.locator(`main section#${id} h2`)).toBeVisible();
     await expect(page.locator(".memvis .mv-panel")).toHaveCount(2);
     await expect(page.locator("#powers .sp")).toHaveCount(4);
   });
@@ -28,13 +23,5 @@ for (const lang of languages) {
     await expect(page.locator(".ch-vals li")).toHaveCount(6);
     await expect(page.locator(".ch-powers li")).toHaveCount(4);
     await expect(page.locator(".ch-rows li")).toHaveCount(3);
-    await expect(page.locator(`#next-steps a[href$="${lang.path}strategy/"]`)).toBeVisible();
   });
 }
-
-test("next steps on the quick start lead back to the rules", async ({ page }) => {
-  const de = languages.find((l) => l.code === "de");
-  await open(page, de, "quickstart/");
-  await page.locator("#next-steps a", { hasText: de.t.quick.ctaRulesBtn }).click();
-  await expect(page).toHaveURL(/\/de\/$/);
-});

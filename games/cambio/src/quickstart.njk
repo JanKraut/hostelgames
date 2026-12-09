@@ -1,6 +1,6 @@
 {#- Quickstart: kompakter Spickzettel für Cambio – Ablauf, Kartenwerte (roter König −1,
     Joker 0), Fähigkeiten, Abwerfen und „Cambio“ ansagen. Texte unter `quick`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows -%}
+{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows, chVals, chPowers, chNote -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 
@@ -9,28 +9,24 @@
       {{ chRule("4", k.ruleH, k.rule) }}
 
       {% call chBlock(t.rules.valuesH) %}
-        <ul class="ch-vals" role="list">
-          <li class="best"><span class="ch-card r" aria-hidden="true">K<small>♥♦</small></span><b>−1</b></li>
-          <li><span class="ch-card j" aria-hidden="true">★</span><b>0</b></li>
-          <li><span class="ch-card" aria-hidden="true">A<small>♠</small></span><b>1</b></li>
-          <li><span class="ch-card" aria-hidden="true">2–10</span><b>2–10</b></li>
-          <li><span class="ch-card" aria-hidden="true">J/Q</span><b>10</b></li>
-          <li><span class="ch-card" aria-hidden="true">K<small>♠♣</small></span><b>10</b></li>
-        </ul>
+        {{ chVals([
+          { card: ["K", "♥♦"], value: "−1", best: true }, { card: ["★", "", "j"], value: "0" }, { card: ["A", "♠"], value: "1" },
+          { card: ["2–10"], value: "2–10" }, { card: ["J/Q"], value: "10" }, { card: ["K", "♠♣"], value: "10" }
+        ]) }}
       {% endcall %}
 
       {% call chBlock(t.rules.powersH) %}
-        <ul class="ch-powers" role="list">
-          <li><span class="ch-pair" aria-hidden="true"><span class="ch-card r">7<small>♥</small></span><span class="ch-card">8<small>♣</small></span></span><span>{{ k.pow7 | safe }}</span></li>
-          <li><span class="ch-pair" aria-hidden="true"><span class="ch-card">9<small>♠</small></span><span class="ch-card r">10<small>♦</small></span></span><span>{{ k.pow9 | safe }}</span></li>
-          <li><span class="ch-pair" aria-hidden="true"><span class="ch-card r">J<small>♦</small></span><span class="ch-card">Q<small>♠</small></span></span><span>{{ k.powJ | safe }}</span></li>
-          <li><span class="ch-pair" aria-hidden="true"><span class="ch-card">K<small>♣</small></span><span class="ch-card">K<small>♠</small></span></span><span>{{ k.powK | safe }}</span></li>
-        </ul>
-        <p class="ch-note">{{ k.powNote | safe }}</p>
+        {{ chPowers([
+          { cards: [["7", "♥"], ["8", "♣"]], text: k.pow7 }, { cards: [["9", "♠"], ["10", "♦"]], text: k.pow9 },
+          { cards: [["J", "♦"], ["Q", "♠"]], text: k.powJ }, { cards: [["K", "♣"], ["K", "♠"]], text: k.powK }
+        ]) }}
+        {{ chNote(k.powNote) }}
       {% endcall %}
 
       {% call chBlock(k.endH) %}
         {{ chRows([["⚡", k.stackOwn], ["⇄", k.stackOther], ["🔒", k.cambio]]) }}
       {% endcall %}
   {% endcall %}
+
+  {% include "quiz.njk" %}
 </main>

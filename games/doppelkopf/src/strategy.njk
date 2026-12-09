@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes -%}
+{%- from "blocks.njk" import section, strats, mistakes -%}
 {#- Strategieseite für Doppelkopf: Grundprinzip, Hand bewerten (drei Beispielhände à 12 Karten),
     Ansagen, Partner finden, als Re, als Kontra, Schmieren & Zählen, Solo, Fehler.
     Texte unter `strategy`. Karten mit den internationalen Buchstaben (wie auf der Regelseite). -#}
@@ -7,17 +7,6 @@
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
-{{ secnav(t.navLabel, [
-  ["principle", s.principleNav],
-  ["hand", s.handNav],
-  ["announcing", s.annNav],
-  ["partner", s.partnerNav],
-  ["re", s.reNav],
-  ["kontra", s.kontraNav],
-  ["points", s.ptsNav],
-  ["solo", s.soloNav],
-  ["mistakes", s.mistakesNav]
-]) }}
 
 <main class="wrap">
   {% call section("principle", s.principleH, s.principle) %}

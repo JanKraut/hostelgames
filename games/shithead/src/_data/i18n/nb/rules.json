@@ -51,7 +51,7 @@
     "practice": "Øv"
   },
   "setupLead": "Det spilles med en vanlig kortstokk med 52 kort, uten jokere. Spillet er lett å lære, men kombinasjonen av flaks og taktikk gir det overraskende mye dybde.",
-  "dealP": "Alle får 9 kort i tre lag.",
+  "dealP": "Alle får 9 kort i tre lag. Som standard passer det for 2 til 5 spillere med én kortstokk; er dere flere, se <a href=\"#variants\">Antall spillere og varianter ↓</a>.",
   "setupAlt": "Foran hver spiller ligger tre bunker med ett kort med baksiden opp og ett med forsiden opp i hver, pluss tre kort på hånden.",
   "lgDown": "<b>3 skjulte</b>på bordet",
   "lgUp": "<b>3 åpne</b>oppå",

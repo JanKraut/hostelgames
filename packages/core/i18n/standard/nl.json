@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Scoreblok openen"
   },
   "strategy": {
-    "principleNav": "Principe",
+    "nav": {
+      "principle": "Principe",
+      "mistakes": "Fouten"
+    },
     "principleH": "Het basisprincipe",
-    "mistakesNav": "Fouten",
     "mistakesH": "Veelgemaakte fouten",
     "ctaRulesH": "Nieuw in het spel?",
     "ctaRulesBtn": "Naar de regels",
@@ -141,5 +143,13 @@
     "statsReset": "Statistieken wissen",
     "statsConfirm": "Statistieken echt wissen?",
     "statsNote": "Alleen op dit apparaat opgeslagen."
+  },
+  "next": {
+    "ctaSheetH": "Geen scoreblok?",
+    "ctaSheetP": "Het online scoreblok telt alles voor je op.",
+    "ctaSheetBtn": "Scoreblok openen",
+    "ctaPlayH": "Zin in een echt potje?",
+    "ctaPlayP": "Speel hier tegen 1–4 bots – ze spelen precies volgens deze regels.",
+    "ctaPlayBtn": "Speel tegen bots"
   }
 }

@@ -1,14 +1,10 @@
 {#- Strategieseite, einmal pro Sprache. Kein Spiel gegen Bots. -#}
-{%- from "blocks.njk" import section, secnav, strats, mistakes, nextSteps -%}
+{%- from "blocks.njk" import section, strats, mistakes -%}
 {%- from "card.njk" import card, cardRow -%}
 {%- from "figures.njk" import specials -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
-{%- set navItems = [["principle", s.principleNav], ["swap", s.swapNav]] -%}
-{%- for phase in s.phases %}{% set navItems = (navItems.push([phase.id, phase.h]), navItems) %}{% endfor -%}
-{%- set navItems = (navItems.push(["key-cards", s.cardsNav], ["mistakes", s.mistakesNav]), navItems) -%}
-{{ secnav(t.navLabel, navItems) }}
 
 <main class="wrap">
   {{ section("principle", s.principleH, s.principle) }}
@@ -76,8 +72,4 @@
   {% endcall %}
 
   {{ mistakes(s) }}
-
-  {{ nextSteps([
-    [s.ctaRulesH, s.ctaRulesP, lang.path, s.ctaRulesBtn]
-  ]) }}
 </main>

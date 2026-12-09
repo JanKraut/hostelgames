@@ -1,12 +1,13 @@
 {#- Building blocks of the game pages (styles in assets/css/09-blocks.css). Import what a page needs:
-      {%- from "blocks.njk" import section, steps, decide, variants, faq, strats, mistakes, nextSteps, sheetCta, cheatSheet, chRule, chBlock -%}
+      {%- from "blocks.njk" import section, steps, decide, variants, faq, strats, mistakes, sheetCta, cheatSheet, chRule, chBlock, chRows, chVals, chSpecials, chPowers, chTrumps, chLegend, chNote -%}
     Blocks with cards or dice (special cards, card values, tables, trump rows …): figures.njk.
-    (sectionNav and standardNextSteps are used by the layout; secnav by pages with their own bar.)
+    (sectionNav and nextSteps are used by the layout – games never call nextSteps; secnav by pages with their own bar.)
     Lists are arrays in the game's i18n (faq: [{ q, a }], variants: […], playS: [{ h, p }] …):
     one more FAQ, variant or step is only a new entry in the array, no change to the page. -#}
+{%- from "card.njk" import chCard -%}
 
-{#- Section navigation below the header. items: [["principle", s.principleNav], ["faq", o.faqNav], …]
-    (the rules page gets it from the layout, see sectionNav).
+{#- Section navigation below the header. items: [["setup", label], ["faq", label], …]
+    (rules and strategy pages get it from the layout, see sectionNav; the hub uses it directly).
     Targets starting with "/" or "#" are used as href directly (e.g. a link to another page);
     otherwise "#" is prepended. An optional third element sets a CSS class on the <li>. -#}
 {% macro secnav(label, items) -%}
@@ -20,12 +21,16 @@
 </nav>
 {%- endmacro %}
 
-{#- Section bar of the rules page, set by the layout: the anchors in "sections" of game.json, in that
-    order, labelled rules.nav.<id> (standard texts for setup, variants, faq, practice). The quiz
-    (practice) is marked js-only; a game against bots ("play" in pages) gets a link at the end (game.ctaBtn). -#}
-{% macro sectionNav(t, path, game) -%}
+{#- Section bar of the rules and the strategy page, set by the layout: the anchors in "sections"
+    (rules page) or "strategySections" (strategy page) of game.json, in that order, labelled
+    rules.nav.<id> / strategy.nav.<id> (standard texts for setup, variants, faq, practice, principle,
+    mistakes). The quiz (practice) is marked js-only; a game against bots ("play" in pages) gets a link
+    at the end (game.ctaBtn). -#}
+{% macro sectionNav(t, path, game, page="rules") -%}
 {%- set items = [] -%}
-{%- for id in game.sections %}{% set _ = items.push([id, t.rules.nav[id], ("js-only" if id == "practice" else "")]) %}{% endfor -%}
+{%- set ids = game.strategySections if page == "strategy" else game.sections -%}
+{%- set labels = t.strategy.nav if page == "strategy" else t.rules.nav -%}
+{%- for id in ids %}{% set _ = items.push([id, labels[id], ("js-only" if id == "practice" else "")]) %}{% endfor -%}
 {%- if "play" in game.pages %}{% set _ = items.push([path + "play/", t.game.ctaBtn]) %}{% endif -%}
 {{ secnav(t.navLabel, items) }}
 {%- endmacro %}
@@ -92,7 +97,8 @@
 </section>
 {%- endmacro %}
 
-{#- Next-step CTA cards: items is [[heading, text, href, buttonLabel], …].
+{#- Next-step CTA cards ("Weiter"-Kästen): items is [[heading, text, href, buttonLabel], …]. On game pages only the
+    layout uses it (targets and texts: lib/next.js); the hub uses it for its own pages.
     Two or more cards get the two-column .ctas grid; a single card renders without it. -#}
 {% macro nextSteps(items, id="next-steps") -%}
 <section id="{{ id }}"{% if items.length > 1 %} class="ctas"{% endif %}>
@@ -126,28 +132,6 @@
       </div>
 {%- endmacro %}
 
-{#- The standard next steps of a content page; the layout adds them before the share box when the
-    page has no next steps of its own (no #next-steps or #play-bots). Only pages that game.json has.
-      rules        quick start (strategy.ctaQuick*), strategy (quick.ctaStrat*)
-      strategy     quick start (strategy.ctaQuick*), rules (strategy.ctaRules*)
-      quick start  strategy (quick.ctaStrat*), rules (quick.ctaRules*)
-    Headings and buttons are standard texts; the game only writes the …P texts. -#}
-{% macro standardNextSteps(t, path, sub, pages) -%}
-{%- set items = [] -%}
-{%- set s = t.strategy -%}
-{%- set k = t.quick -%}
-{%- if sub == "" -%}
-  {%- if "quickstart" in pages %}{% set _ = items.push([s.ctaQuickH, s.ctaQuickP, path + "quickstart/", s.ctaQuickBtn]) %}{% endif -%}
-  {%- if "strategy" in pages %}{% set _ = items.push([k.ctaStratH, k.ctaStratP, path + "strategy/", k.ctaStratBtn]) %}{% endif -%}
-{%- elif sub == "strategy/" -%}
-  {%- if "quickstart" in pages %}{% set _ = items.push([s.ctaQuickH, s.ctaQuickP, path + "quickstart/", s.ctaQuickBtn]) %}{% endif -%}
-  {%- set _ = items.push([s.ctaRulesH, s.ctaRulesP, path, s.ctaRulesBtn]) -%}
-{%- elif sub == "quickstart/" -%}
-  {%- if "strategy" in pages %}{% set _ = items.push([k.ctaStratH, k.ctaStratP, path + "strategy/", k.ctaStratBtn]) %}{% endif -%}
-  {%- set _ = items.push([k.ctaRulesH, k.ctaRulesP, path, k.ctaRulesBtn]) -%}
-{%- endif -%}
-{%- if items.length %}{{ nextSteps(items) }}{% endif -%}
-{%- endmacro %}
 
 {#- Compact inline CTA box linking to the online score sheet (rules pages). -#}
 {% macro sheetCta(href, text, btn) -%}
@@ -223,4 +207,70 @@
           <li{% if item[2] %} class="{{ item[2] }}"{% endif %}><span class="ch-badge{% if round %} round{% endif %}" aria-hidden="true">{{ item[0] | safe }}</span><span>{{ item[1] | safe }}</span></li>
           {%- endfor %}
         </ul>
+{%- endmacro %}
+
+{#- Lists of the cheat sheet with mini cards (inside a chBlock; styles in 10-quickstart.css).
+    Cards are [rank, suit, extra class?]; a rank without suit is a range like "2–10". -#}
+
+{#- Card values: items [{ card: ["K", "♥♦"], value: "0", best? }, …]; best = highlighted.
+    style "vals" (default: card and value in a row of chips), "inline" (four tiles, value next to the
+    card, Bridge honours), "tiles" (tiles with the value under the card, Mau-Mau points). -#}
+{% macro chVals(items, style="vals") -%}
+{%- if style == "inline" %}
+<div class="ch-honors" aria-hidden="true">
+          {%- for item in items %}
+          <span>{{ chCard(item.card[0], item.card[1], item.card[2]) }}<b>{{ item.value }}</b></span>
+          {%- endfor %}
+        </div>
+{%- else %}
+<ul class="{{ 'ch-pts' if style == 'tiles' else 'ch-vals' }}" role="list">
+          {%- for item in items %}
+          <li{% if item.best %} class="best"{% endif %}>{{ chCard(item.card[0], item.card[1], item.card[2], true) }}<b>{{ item.value }}</b></li>
+          {%- endfor %}
+        </ul>
+{%- endif %}
+{%- endmacro %}
+
+{#- Special cards: items [{ cards: [["2", "♣"]], text, kind?: "any"|"order", wide? }, …];
+    four cards = fan of four (.ch-four). Text may contain HTML. -#}
+{% macro chSpecials(items) -%}
+<ul class="ch-specials" role="list">
+          {%- for item in items %}
+          {%- set cls = [item.kind, "wide" if item.wide else ""] | join(" ") | trim %}
+          <li{% if cls %} class="{{ cls }}"{% endif %}>
+            {%- if item.cards.length > 1 %}<span class="ch-four" aria-hidden="true">{% for c in item.cards %}{{ chCard(c[0], c[1], c[2]) }}{% endfor %}</span>
+            {%- else %}{{ chCard(item.cards[0][0], item.cards[0][1], item.cards[0][2], true) }}{% endif %}<span>{{ item.text | safe }}</span></li>
+          {%- endfor %}
+        </ul>
+{%- endmacro %}
+
+{#- Powers: items [{ cards: [["7", "♣"], ["8", "♦"]], text }, …] – one or two cards per row. -#}
+{% macro chPowers(items) -%}
+<ul class="ch-powers" role="list">
+          {%- for item in items %}
+          <li><span class="ch-pair" aria-hidden="true">{% for c in item.cards %}{{ chCard(c[0], c[1], c[2]) }}{% endfor %}</span><span>{{ item.text | safe }}</span></li>
+          {%- endfor %}
+        </ul>
+{%- endmacro %}
+
+{#- Trump order: rows [{ label, cards: [["Q", "♣"], …] }, …] from high to low; label = text for screen readers. -#}
+{% macro chTrumps(rows, label) -%}
+<ul class="ch-trumps" role="list" aria-label="{{ label }}">
+          {%- for row in rows %}
+          <li><b>{{ row.label }}</b><span class="ch-run" aria-hidden="true">{% for c in row.cards %}{{ chCard(c[0], c[1], c[2]) }}{% endfor %}</span></li>
+          {%- endfor %}
+        </ul>
+{%- endmacro %}
+
+{#- Legend under a list: text (HTML) or tags [[text, "any"|"order"], …] (coloured like chSpecials kinds). -#}
+{% macro chLegend(content) -%}
+<p class="ch-legend">
+  {%- if content is string %}{{ content | safe }}
+  {%- else %}{% for item in content %}<span class="{{ item[1] }}">{{ item[0] }}</span>{% endfor %}{% endif -%}
+</p>
+{%- endmacro %}
+
+{#- Small note under a list (HTML). -#}
+{% macro chNote(text) -%}
+<p class="ch-note">{{ text | safe }}</p>
 {%- endmacro %}

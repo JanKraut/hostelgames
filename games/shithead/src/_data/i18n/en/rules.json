@@ -51,7 +51,7 @@
     "practice": "Practice"
   },
   "setupLead": "You play with a standard 52-card deck, without jokers. The game is easy to learn, but its mix of luck and tactics gives it surprising depth.",
-  "dealP": "Everyone gets 9 cards in three layers.",
+  "dealP": "Everyone gets 9 cards in three layers. As standard, that works for 2 to 5 players with one deck; for more players see <a href=\"#variants\">Number of players and variants ↓</a>.",
   "setupAlt": "In front of each player are three piles, each with one face-down and one face-up card, plus three cards in hand.",
   "lgDown": "<b>3 face-down</b>on the table",
   "lgUp": "<b>3 face-up</b>on top",

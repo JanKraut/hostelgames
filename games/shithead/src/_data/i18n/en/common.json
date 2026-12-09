@@ -49,8 +49,6 @@
     "won": "You’re out – place {place} of {total}!",
     "lost": "You’re the Shithead. Shuffle up!",
     "shithead": "Shithead",
-    "ctaH": "Ready for a real round?",
-    "ctaP": "Play against 1–4 bots right here – they play by exactly these rules.",
     "stalemate": "Endless loop: the same cards keep going round and nobody can get out. It’s a draw!",
     "statsShithead": "Shithead",
     "skipped": "{name} misses a turn.",

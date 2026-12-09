@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Block öffnen"
   },
   "strategy": {
-    "principleNav": "Grundprinzip",
+    "nav": {
+      "principle": "Grundprinzip",
+      "mistakes": "Fehler"
+    },
     "principleH": "Das Grundprinzip",
-    "mistakesNav": "Fehler",
     "mistakesH": "Typische Fehler",
     "ctaRulesH": "Neu im Spiel?",
     "ctaRulesBtn": "Zu den Regeln",
@@ -141,5 +143,13 @@
     "statsReset": "Statistik zurücksetzen",
     "statsConfirm": "Statistik wirklich löschen?",
     "statsNote": "Nur auf diesem Gerät gespeichert."
+  },
+  "next": {
+    "ctaSheetH": "Kein Block zur Hand?",
+    "ctaSheetP": "Der Online-Block rechnet alles für dich zusammen.",
+    "ctaSheetBtn": "Zum Online-Block",
+    "ctaPlayH": "Lust auf eine echte Runde?",
+    "ctaPlayP": "Spiel hier direkt gegen 1–4 Bots – sie spielen genau nach diesen Regeln.",
+    "ctaPlayBtn": "Gegen Bots spielen"
   }
 }

@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Apri il segnapunti"
   },
   "strategy": {
-    "principleNav": "Principio",
+    "nav": {
+      "principle": "Principio",
+      "mistakes": "Errori"
+    },
     "principleH": "Il principio di base",
-    "mistakesNav": "Errori",
     "mistakesH": "Errori tipici",
     "ctaRulesH": "Nuovo del gioco?",
     "ctaRulesBtn": "Vai alle regole",
@@ -141,5 +143,13 @@
     "statsReset": "Azzera statistiche",
     "statsConfirm": "Vuoi davvero cancellare le tue statistiche?",
     "statsNote": "Salvato solo su questo dispositivo."
+  },
+  "next": {
+    "ctaSheetH": "Senza foglio?",
+    "ctaSheetP": "Il segnapunti online calcola tutto al posto tuo.",
+    "ctaSheetBtn": "Apri il segnapunti",
+    "ctaPlayH": "Voglia di una partita vera?",
+    "ctaPlayP": "Gioca qui contro 1–4 bot – seguono esattamente queste regole.",
+    "ctaPlayBtn": "Gioca contro i bot"
   }
 }

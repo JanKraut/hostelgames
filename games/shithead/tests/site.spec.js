@@ -47,13 +47,14 @@ test.describe("strategy and quick start pages", () => {
     await page.goto("de/quickstart/");
     await expect(page.locator("#factsheet")).toHaveCount(0);
     await expect(page.locator("#cheat-sheet .ch-specials li")).toHaveCount(6);
-    await expect(page.locator("#special-cards .sp")).toHaveCount(6);
+    // The special cards are explained on the rules page; the quick start only has the cheat sheet.
+    await expect(page.locator("#special-cards")).toHaveCount(0);
 
     await open(page, byCode.en);
     await expect(page.locator("#factsheet")).toHaveCount(1);
     await page.goto("quickstart/");
     await expect(page.locator("#cheat-sheet .ch-specials li")).toHaveCount(6);
-    await expect(page.locator("#special-cards .sp-tag")).toHaveCount(5);
+    await expect(page.locator("#cheat-sheet .ch-legend span")).toHaveCount(2);
   });
 
   // The page starts with the same header as the rules; scrolled to, the cheat sheet fits one screen.
@@ -111,15 +112,11 @@ test("strategy page: big header, swap example and sections", async ({ page }) =>
   }
   await expect(page.locator("#using-special-cards .sp")).toHaveCount(s.sp.length);
   await expect(page.locator("#mistakes li")).toHaveCount(s.mistakes.length);
-  await expect(page.locator(".secnav a")).toHaveCount(s.phases.length + 5);
-  await page.locator("#next-steps a", { hasText: s.ctaRulesBtn }).click();
-  await expect(page).toHaveURL(/\/de\/$/);
 
   const fr = byCode.fr.t.strategy;
   await open(page, byCode.fr, "strategy/");
   await expect(page.locator("#principle h2")).toHaveText(fr.principleH);
   await expect(page.locator(".swapex .sx-panel")).toHaveCount(2);
-  await expect(page.locator(".secnav a")).toHaveCount(fr.phases.length + 5);
 });
 
 test("404 page: Shithead punch line and three cards side by side", async ({ page }) => {

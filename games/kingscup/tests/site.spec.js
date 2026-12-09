@@ -6,8 +6,6 @@ import { languages, site } from "@hostelgames/core/game";
 
 siteTests({ languages, site });
 
-const STRATEGY_SECTIONS = ["principle", "ring", "cards", "kings", "pace", "mistakes"];
-
 for (const lang of languages) {
   test(`${lang.code}: rules page with its header and all sections`, async ({ page }) => {
     await open(page, lang);
@@ -38,9 +36,6 @@ for (const lang of languages) {
   test(`${lang.code}: strategy page with sections, tricky cards and a link to play responsibly`, async ({ page }) => {
     const s = lang.t.strategy;
     await open(page, lang, "strategy/");
-    const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(nav).toEqual(STRATEGY_SECTIONS.map((id) => `#${id}`));
-    for (const id of STRATEGY_SECTIONS) await expect(page.locator(`main section#${id} h2`)).toBeVisible();
     await expect(page.locator("#cards .rulecard h3")).toHaveText([
       lang.t.rules.c_aH, lang.t.rules.c_8H, lang.t.rules.c_9H, lang.t.rules.c_10H, lang.t.rules.c_jH, lang.t.rules.c_qH,
     ]);
@@ -53,13 +48,5 @@ for (const lang of languages) {
     expect(ranks).toEqual(["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]);
     await expect(page.locator(".ch-specials li strong").first()).toHaveText(lang.t.rules.c_aH);
     await expect(page.locator(".ch-safe .ch-rows li")).toHaveCount(3);
-    await expect(page.locator(`#next-steps a[href$="${lang.path}strategy/"]`)).toBeVisible();
   });
 }
-
-test("next steps on the strategy page lead to the quick start", async ({ page }) => {
-  const de = languages.find((l) => l.code === "de");
-  await open(page, de, "strategy/");
-  await page.locator("#next-steps a", { hasText: de.t.strategy.ctaQuickBtn }).click();
-  await expect(page).toHaveURL(/\/de\/quickstart\/$/);
-});

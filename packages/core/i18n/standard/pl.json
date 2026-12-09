@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Otwórz arkusz online"
   },
   "strategy": {
-    "principleNav": "Zasada",
+    "nav": {
+      "principle": "Zasada",
+      "mistakes": "Błędy"
+    },
     "principleH": "Podstawowa zasada",
-    "mistakesNav": "Błędy",
     "mistakesH": "Częste błędy",
     "ctaRulesH": "Pierwszy raz?",
     "ctaRulesBtn": "Do zasad",
@@ -141,5 +143,13 @@
     "statsReset": "Wyzeruj statystyki",
     "statsConfirm": "Na pewno usunąć statystyki?",
     "statsNote": "Zapisane tylko na tym urządzeniu."
+  },
+  "next": {
+    "ctaSheetH": "Nie masz arkusza?",
+    "ctaSheetP": "Arkusz online wszystko policzy za ciebie.",
+    "ctaSheetBtn": "Otwórz arkusz online",
+    "ctaPlayH": "Masz ochotę na prawdziwą partię?",
+    "ctaPlayP": "Zagraj tutaj z 1–4 botami – grają dokładnie według tych zasad.",
+    "ctaPlayBtn": "Zagraj z botami"
   }
 }

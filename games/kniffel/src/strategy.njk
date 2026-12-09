@@ -1,4 +1,4 @@
-{%- from "blocks.njk" import section, secnav, strats, mistakes, nextSteps -%}
+{%- from "blocks.njk" import section, strats, mistakes -%}
 {#- Strategie, eine pro Sprache. Abschnitte: Grundprinzip, Bonus (Plus-Minus-Rechnung),
     Liegen lassen (mit Chancen-Tabelle), Felder wählen, Streichen, Endspiel, Fehler, Weiter, Teilen.
     Texte unter `strategy` im i18n; Würfel aus dice.njk (gold = liegen lassen, 0 = noch zu werfen). -#}
@@ -7,15 +7,6 @@
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 
-{{ secnav(t.navLabel, [
-  ["principle", s.principleNav],
-  ["bonus", s.bonusNav],
-  ["keep", s.keepNav],
-  ["boxes", s.boxesNav],
-  ["strike", s.strikeNav],
-  ["endgame", s.endNav],
-  ["mistakes", s.mistakesNav]
-]) }}
 
 <main class="wrap">
   {% call section("principle", s.principleH, s.principle) %}
@@ -80,9 +71,4 @@
   {% endcall %}
 
   {{ mistakes(s) }}
-
-  {{ nextSteps([
-    [s.ctaSheetH, s.ctaSheetP, lang.path + "scoresheet/", s.ctaSheetBtn],
-    [s.ctaRulesH, s.ctaRulesP, lang.path, s.ctaRulesBtn]
-  ]) }}
 </main>

@@ -5,14 +5,14 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 ## Nunjucks-Makros
 
 ```njk
-{%- from "blocks.njk" import secnav, section, steps, decide, variants, faq, strats, mistakes, nextSteps, sheetCta, cheatSheet, chRule, chBlock, chRows -%}
+{%- from "blocks.njk" import section, steps, decide, variants, faq, strats, mistakes, sheetCta, cheatSheet, chRule, chBlock, chRows, chVals, chSpecials, chPowers, chTrumps, chLegend, chNote -%}
 {%- from "figures.njk" import specials, ruleCards, cardPoints, tariff, trumpRows, hands, rolls, odds -%}
 {%- from "card.njk" import card, back, stack, cardRow, chCard -%}
 {%- from "dice.njk" import die, dice, sheetIcon -%}
 ```
 
 - Abschnittsleiste der **Regelseite**: kommt vom Layout (`sectionNav`) aus `sections` der `game.json`, Beschriftung `rules.nav.<anker-id>` – nicht selbst einbauen.
-- `secnav(t.navLabel, [["principle", s.principleNav], …])` – Abschnittsleiste anderer Seiten; Ziel ohne `/` oder `#` wird zu `#<ziel>`, optional 3. Element = CSS-Klasse am `<li>`.
+- Abschnittsleisten setzt das Layout: Regelseite aus `sections`, Strategieseite aus `strategySections` der `game.json` (Beschriftung `rules.nav.<id>` / `strategy.nav.<id>`). `secnav(…)` nur noch für den Hub.
 - `{% call section("swap", r.swapH, r.swapLead) %}…{% endcall %}` – Abschnitt mit `h2` und optionalem `.lead` (statt `<section>` von Hand).
 - `decide({ q, sub?, branches: [{ h, kind?: "yes"|"no", p?, steps?, note? }], next? })` – Entscheidung auf Filz (`.decide`, z. B. „passt die Karte?“); `note` = gestrichelter Hinweis am Ende des Zweigs.
 - `steps(r.playS)` – nummerierte Liste aus dem Array `[{ h, p }, …]`; Name **immer** `<abschnitt>S` (`setupS`, `playS` für `how-to-play`, `swapS` …).
@@ -20,9 +20,16 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 - `faq(r, id="faq")` – `faqH`, Array `faq: [{ q, a }]`.
 - `strats(s.tipsItems)` – Strategieliste aus Array von HTML-Strings.
 - `mistakes(s, id="mistakes")` – `mistakesH` + `mistakes`-Array.
-- `nextSteps([[h, p, href, btn], …], id="next-steps")` – nur nötig, wenn `standardNextSteps` (automatisch im Layout) nicht reicht.
+- **Weiter-Kästen** setzt immer das Layout, auf jeder Seite (Regeln, Strategie, Quickstart, Online-Block, Spielen) zwei Stück; ein Spiel baut nie eigene (`npm run check` bricht sonst ab, `siteTests` prüft die Links jeder Seite). Ziele (`packages/core/lib/next.js`):
+  Regeln → Strategie + Online-Block (sonst Spielen, sonst Quickstart); Strategie → Regeln + Online-Block (sonst Spielen, sonst Quickstart);
+  Quickstart → Regeln + Online-Block (sonst Strategie); Online-Block und Spielen → Regeln + Quickstart.
+  Texte `cta<Ziel>H/P/Btn` (Ziel `Rules`, `Strat`, `Quick`, `Sheet`, `Play`): zuerst die Texte der Seite selbst (`rules`, `strategy`, `quick`, `sheet`, `game`), dann Standard `next.*`, dann die anderen Seiten – jeder Text wird also nur einmal geschrieben.
 - `sheetCta(href, text, btn)` – Inline-Hinweis auf `scoresheet/`.
 - `cheatSheet(k.h, two=true)` (`{% call %}…{% endcall %}`) + `chRule(icon, heading, text, extra="")` + `chBlock(heading, text="", extra="")` (optional als `{% call %}` für Listen) + `chRows([[badge, text, klasse?], …], round=false)` (Zeilen mit Abzeichen) – Spickzettel auf `quickstart.njk`.
+  Listen mit Mini-Karten im Spickzettel (Karten `[rang, farbe, klasse?]`, Rang ohne Farbe = Bereich wie `"2–10"`):
+  `chVals([{ card, value, best? }], style="vals"|"inline"|"tiles")` (Kartenwerte; `inline` = vier Kacheln mit Wert neben der Karte wie bei Bridge, `tiles` = Kacheln mit Wert unter der Karte wie bei Mau-Mau), `chSpecials([{ cards, text, kind?: "any"|"order", wide? }])` (Sonderkarten, 4 Karten = Fächer),
+  `chPowers([{ cards, text }])` (Fähigkeiten), `chTrumps([{ label, cards }], ariaLabel)` (Trumpfreihen),
+  `chLegend(text | [[text, "any"|"order"], …])`, `chNote(text)`. Am Ende jeder Kurzanleitung `{% include "quiz.njk" %}`.
 
 **Bild-Blöcke (`figures.njk`)** – Karten als `[rang, farbe, extra?]`, Würfel wie bei `dice()`:
 - `specials([{ cards, h, p, tag?: { text, kind: "any"|"order" }, note?, list? }], extra="")` – Sonderkarten/Kräfte (`.specials`): 1 Karte normal, 2–3 überlappend, 4 als Fächer. Mit `group: "tilt"` (Cabo) oder `"overlap"` (Cambio) stehen alle Karten klein nebeneinander, die zweite schräg.
@@ -31,7 +38,17 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 - `tariff(["Spiel", "Punkte"], [["Sauspiel", "20"], …])` – Wertungs-/Ansagetabelle (`.tariff`).
 - `trumpRows([{ label, cards }], ariaLabel, size="sm")` – Trumpfreihen auf Filz (`.trumps`).
 - `hands([{ h, cards, p }], ariaLabel)` – Beispielhände (`.hands`).
-- `rolls([{ n, dice }], ariaLabel)` – Beispielwürfe (`.rolls`), `odds([{ dice, goal, pct }])` – Chancen (`.odds`).
+- `rolls([{ n, dice }], ariaLabel)` – Beispielwürfe (`.rolls`); ein Wurf mit Ziel (Jule) hat statt `dice` `need`, `die`, `hit?`, `res` (`.roll.target`). `odds([{ dice, goal, pct }])` – Chancen (`.odds`).
+- **Grafiken mit eigenem Aussehen (`12-figures.css`)**, Karten auch als `["back"]` (verdeckt):
+  - `dealScene({ hand, handNote, table, up, down?, swap? }, alt)` – Austeilen auf Filz: Hand als Fächer oben, Stapel (offen auf verdeckt) unten, Beschriftungen mit geschwungenen Pfeilen; `swap: true` = Doppelpfeil zwischen Hand und Tisch (Shithead).
+  - `phaseSteps([{ cards, layout: "fan"|"stacks"|"backs", h, p }])` – Schritte nebeneinander mit Pfeilen, im Stil von `dealScene` (Shithead).
+  - `cardSquare({ cards, piles?: [{ card, h, p }], h?, p?, far?, near? }, alt)` – eigene vier Karten im Quadrat: mit `piles` Stapel darüber und Text darunter (Cabo), sonst `far`/`near` als Text darüber/darunter (Cambio).
+  - `scoreRows([{ h, p?, cards, sum, result }])` – Abrechnung, eine Zeile pro Spieler (Cabo). `cardSum([{ card, value }], total, alt)` – Karten mit Werten addiert (Cambio).
+  - `drawPiles([{ cards, p }], alt)` – Stapel auf dem Tisch (Mau-Mau). `playExample({ h, alt, top: { label, card }, hand: { label, cards }, why })` – Beispielzug (Mau-Mau).
+  - `check({ q?, top: { cards, p, alt? }, items: [{ ok, cards, p }] }, style="row"|"list")` – „Was darf drauf?“: `row` nebeneinander mit ✓/✗ (Mau-Mau, Arschloch, CSS `.check` in `09-blocks`), `list` Tischkarten oben, Möglichkeiten als Liste (President).
+  - `pointScale(caption, [{ pts, label }])` – Punkte-Richtwerte, `handPoints({ h, alt, suits: [[farbe, karten, punkte], …], breakdown, bid, why })` – Beispielhand nach Farben, `finesse({ h, alt, seats: [{ seat: "dummy"|"opp"|"you", label, cards, step? }], why })` – Schnitt (Bridge).
+  - `rankLadder([{ icon, h?, p }], style="named"|"stairs")` – Ränge: `named` mit Name und „wann“, erster auf Filz, letzter rot umrandet (Arschloch); `stairs` als Treppe (President).
+  - `swapCards({ from: [icon, name], to: [icon, name], give: { cards, p }, back: { cards, p } }, alt, style="boxes"|"rows")` – Kartentausch: `boxes` ein Kasten pro Richtung (Arschloch), `rows` Spieler links und rechts, Karten mit Pfeilen dazwischen (President).
 - `card(rank, suit, size="", extra="", pip=true)` – `size`: `"" | "sm" | "xs"`, `extra`: z. B. `"gold"`; rote Farben (`♥`, `♦`) automatisch `.r`.
 - `back(size="sm")`, `stack(rank, suit, extra="")`, `cardRow([[rank, suit, extra?], …], size="")`, `chCard(rank, suit="", extra="", hidden=false)` (Mini-Karte für `quickstart.njk`).
 - `die(n, size="", extra="")` – `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `dice([1, [5, "held"], 0], size="")`, `sheetIcon()` (Block-mit-Stift-SVG für `factsheet-art.njk`).
@@ -77,8 +94,9 @@ Müssen im Spiel **nicht** angelegt werden (nur bei Abweichung überschreiben):
 - **Oberste Ebene (`common.json`):** `themeSwitch`, `shH`, `shLead`, `shBtn`, `shCopy`, `shCopied`, `shClose`, `shAlt`, `pgLabel`, `pgRules`, `pgStrategy`, `pgQuick`, `pgSheet`, `navLabel`, `nfT`, `nfH`, `nfBtn`.
 - **`info.*`:** `label`, `luck`, `skill`, `easy`, `complex`, `kids`, `adults`, `playersH`, `timeH`, `timeU`, `similarH`, `introH`, `gearH`.
 - **`rules.*`:** `nav.setup`, `nav.variants`, `nav.faq`, `nav.practice`, `setupH`, `dealH`, `varH`, `faqH`, `sheetCtaBtn`.
-- **`strategy.*`:** `principleNav`, `principleH`, `mistakesNav`, `mistakesH`, `ctaRulesH`, `ctaRulesBtn`, `ctaQuickH`, `ctaQuickBtn`.
+- **`strategy.*`:** `nav.principle`, `principleH`, `nav.mistakes`, `mistakesH`, `ctaRulesH`, `ctaRulesBtn`, `ctaQuickH`, `ctaQuickBtn`.
 - **`quick.*`:** `ctaStratH`, `ctaStratBtn`, `ctaRulesH`, `ctaRulesBtn`.
+- **`next.*` (Weiter-Kästen zum Online-Block und zum Spiel gegen Bots):** `ctaSheetH`, `ctaSheetP`, `ctaSheetBtn`, `ctaPlayH`, `ctaPlayP`, `ctaPlayBtn`.
 - **`quiz.*`:** `yesBtn`, `noBtn`, `right`, `wrong`, `yes`, `no`, `score`.
 - **`game.*` (Spiel gegen Bots):** `h1`, `back`, `setupH`, `yourName`, `you`, `bots`, `level`, `easy`, `normal`, `start`, `overH`, `again`, `settings`, `ctaBtn`, `botNames` (typische Vornamen der Sprache, `Name/Ersatzname`), `statsH`, `statsGames`, `statsWins`, `statsTotal`, `statsReset`, `statsConfirm`, `statsNote`.
 - **`sheet.*`:** `h1`, `noJs`, `newH`, `playersH`, `playerLabel`, `playerDefault`, `add`, `remove`, `start`, `recentH`, `finished`, `resume`, `view`, `delete`, `deleteConfirm`, `storageNote`, `saved`, `allDone`, `turn`, `undo`, `finish`, `newGame`, `enter`, `cancel`, `resultH`, `winner`, `tie`, `points`, `again`, `back`, `allGames`, `playersFixedH`, `running`, `round`, `roundRow`, `total`, `addRound`, `noRounds`, `saveRound`, `deleteRound`, `roundsDone`, `valueInvalid`, `nobody`, `optLimit`, `optPenalty`, `optReset`, `over`.

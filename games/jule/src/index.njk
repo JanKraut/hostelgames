@@ -1,7 +1,7 @@
 {%- from "blocks.njk" import section, steps, variants, faq -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
     Rückweg, Gewinnen, Stumme Jule, Varianten, FAQ, Teilen. Texte in src/_data/i18n/*.json. -#}
-{%- from "dice.njk" import die, dice -%}
+{%- from "figures.njk" import rolls -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 
@@ -21,16 +21,12 @@
 
     {#- Beispielrunde: Anna braucht die 3, Ben die 1, Cem die 5. Gold = Treffer, wird notiert. -#}
     <h3 class="sub">{{ r.exH }}</h3>
-    <div class="rolls" role="img" aria-label="{{ r.exAlt }}">
-      {%- for ex in [[r.pA, 3, 3], [r.pB, 1, 4], [r.pC, 5, 5], [r.pA, 4, 2]] %}
-      <div class="roll{% if ex[1] == ex[2] %} hit{% endif %}">
-        <p class="roll-n">{{ ex[0] }}</p>
-        <span class="roll-need">{{ r.exNeed }} {{ ex[1] }}</span>
-        {{ die(ex[2], "sm", "held" if ex[1] == ex[2] else "") }}
-        <span class="roll-res">{{ r.exHit if ex[1] == ex[2] else r.exMiss }}</span>
-      </div>
-      {%- endfor %}
-    </div>
+    {{ rolls([
+      { n: r.pA, need: r.exNeed ~ " 3", die: 3, hit: true, res: r.exHit },
+      { n: r.pB, need: r.exNeed ~ " 1", die: 4, res: r.exMiss },
+      { n: r.pC, need: r.exNeed ~ " 5", die: 5, hit: true, res: r.exHit },
+      { n: r.pA, need: r.exNeed ~ " 4", die: 2, res: r.exMiss }
+    ], r.exAlt) }}
     <p>{{ r.exP | safe }}</p>
   {% endcall %}
 

@@ -1,10 +1,12 @@
 {
+  "nav": {
+    "hand-eval": "Hand bewerten",
+    "bidding-basics": "Reizen",
+    "declarer-play": "Alleinspiel",
+    "defense": "Gegenspiel"
+  },
   "h1": "Bridge-Strategie",
   "sub": "Beim Bridge schlägt ein guter Plan fast immer das bloße Kartenglück. Zähle deine Punkte, sprich in der Reizung klar mit deinem Partner – und mach vor dem ersten Stich zehn Sekunden Pause.",
-  "evalNav": "Hand bewerten",
-  "biddingNav": "Reizen",
-  "declarerNav": "Alleinspiel",
-  "defenseNav": "Gegenspiel",
   "principle": "Bridge besteht aus zwei verzahnten Fähigkeiten: <strong>Reizen findet den passenden Kontrakt</strong>, und <strong>das Kartenspiel holt das Maximum aus ihm heraus</strong>. Gute Spieler brauchen keine hundert Konventionen – ein paar feste Gewohnheiten reichen weit.",
   "principleItems": [
     "<strong>Reizen ist ein Gespräch mit dem Partner.</strong> Du bietest nicht allein für dein Blatt, sondern beschreibst Stärke und Verteilung, damit ihr gemeinsam Fit und richtige Stufe findet.",

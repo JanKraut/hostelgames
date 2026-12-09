@@ -40,8 +40,6 @@
     "won": "Você terminou – {place}º lugar de {total}!",
     "lost": "Você é o Shithead. Vai embaralhar!",
     "shithead": "Shithead",
-    "ctaH": "Bora jogar de verdade?",
-    "ctaP": "Jogue aqui contra 1–4 bots – eles seguem exatamente estas regras.",
     "stalemate": "Loop infinito: as mesmas cartas ficam rodando e ninguém consegue terminar. Empate!",
     "statsShithead": "Shithead",
     "skipped": "{name} perde a vez.",

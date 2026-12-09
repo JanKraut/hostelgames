@@ -5,17 +5,11 @@ import { languages, site } from "@hostelgames/core/game";
 
 const hrefOf = (lang, sub = "") => site.pathPrefix + (lang.path === "/" ? "" : lang.path.slice(1)) + sub;
 
-// Sections of the strategy page, in the order of the section bar.
-const STRATEGY = ["principle", "hand-eval", "bidding-basics", "declarer-play", "defense", "mistakes"];
-
 for (const lang of languages) {
   test(`${lang.code}: strategy page`, async ({ page }) => {
     await open(page, lang, "strategy/");
     const s = lang.t.strategy;
     await expect(page.locator(".hero h1")).toHaveText(s.h1);
-    const targets = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(targets).toEqual(STRATEGY.map((id) => `#${id}`));
-    for (const id of STRATEGY) await expect(page.locator(`section#${id}`)).toHaveCount(1);
     // High Card Points: 4 + 3 + 2 + 1 = 10 per suit = 40 total.
     const hcp = await page.locator(".points b").allTextContents();
     expect(hcp.map(Number).reduce((a, b) => a + b, 0) * 4).toBe(40);
@@ -26,8 +20,6 @@ for (const lang of languages) {
     // Finesse diagram: Dummy, East, Declarer.
     await expect(page.locator(".fn-pos")).toHaveCount(3);
     await expect(page.locator("#mistakes .variants li")).toHaveCount(s.mistakes.length);
-    await expect(page.locator(`#next-steps a[href="${hrefOf(lang, "quickstart/")}"]`)).toBeVisible();
-    await expect(page.locator(`#next-steps a[href="${hrefOf(lang)}"]`)).toBeVisible();
   });
 
   test(`${lang.code}: quick start cheat sheet fits the essentials`, async ({ page }) => {
@@ -39,8 +31,6 @@ for (const lang of languages) {
     await expect(page.locator(".ch-targets li")).toHaveCount(4);
     await expect(page.locator(".ch-score li")).toHaveCount(4);
     await expect(page.locator(".ch-ranks .ch-card")).toHaveCount(13);
-    await expect(page.locator(`#next-steps a[href="${hrefOf(lang)}"]`)).toBeVisible();
-    await expect(page.locator(`#next-steps a[href="${hrefOf(lang, "strategy/")}"]`)).toBeVisible();
   });
 
   test(`${lang.code}: FAQ on the rules page links to strategy and quick start`, async ({ page }) => {

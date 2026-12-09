@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Abrir folha de pontos"
   },
   "strategy": {
-    "principleNav": "Princípio",
+    "nav": {
+      "principle": "Princípio",
+      "mistakes": "Erros"
+    },
     "principleH": "O princípio básico",
-    "mistakesNav": "Erros",
     "mistakesH": "Erros comuns",
     "ctaRulesH": "Novo no jogo?",
     "ctaRulesBtn": "Ir para as regras",
@@ -141,5 +143,13 @@
     "statsReset": "Repor estatísticas",
     "statsConfirm": "Apagar mesmo as tuas estatísticas?",
     "statsNote": "Guardado só neste dispositivo."
+  },
+  "next": {
+    "ctaSheetH": "Sem folha de pontuação?",
+    "ctaSheetP": "A folha de pontuação online soma tudo por ti.",
+    "ctaSheetBtn": "Abrir folha de pontos",
+    "ctaPlayH": "Apetece-te um jogo a sério?",
+    "ctaPlayP": "Joga aqui contra 1–4 bots – seguem exatamente estas regras.",
+    "ctaPlayBtn": "Jogar contra bots"
   }
 }

@@ -52,7 +52,7 @@
   },
   "setupLead": "Gespielt wird mit einem Standarddeck mit 52 Karten, ohne Joker. Während das Spiel leicht zu erlernen ist, bietet es durch die Kombination aus Glück und Taktik überraschend viel Tiefgang.",
   "dealH": "Karten austeilen",
-  "dealP": "Jeder bekommt 9 Karten in drei Lagen.",
+  "dealP": "Jeder bekommt 9 Karten in drei Lagen. Im Standard spielen so 2 bis 5 Spieler mit einem Deck; für mehr Spieler siehe <a href=\"#variants\">Spieleranzahl und Varianten ↓</a>.",
   "setupAlt": "Vor jedem Spieler liegen drei Stapel aus je einer verdeckten und einer offenen Karte, dazu drei Karten auf der Hand.",
   "lgDown": "<b>3 verdeckt</b>auf den Tisch",
   "lgUp": "<b>3 offen</b>obendrauf",

@@ -1,11 +1,17 @@
 {
+  "nav": {
+    "principle": "Basic principle",
+    "swap": "Swap",
+    "fruehes-spiel": "Early game",
+    "mittleres-spiel": "Middle game",
+    "endspiel": "Endgame",
+    "using-special-cards": "Special cards"
+  },
   "h1": "Don’t be the Shithead",
   "sub": "The ultimate Shithead strategy guide. The game is easy to learn, but its mix of luck and strategy gives it surprising depth.",
   "principle": "Shithead isn’t about winning. It’s about <strong>not losing</strong>. Play tactically for yourself, because in the end you only want one thing: not to be the Shithead.",
-  "principleNav": "Basic principle",
   "swapH": "Before the game: the swap",
   "swapLead": "The card swap at the start is one of the most important strategic decisions. All the other players see your face-up cards, and they’re locked in. So choose wisely.",
-  "swapNav": "Swap",
   "upH": "What goes on top (face-up):",
   "up": [
     "<strong>The 10 – always.</strong> If you have a 10 before the start, put it down as a face-up card. Play it as the last of your face-up cards. Thanks to the burn you go again right away and can immediately play a face-down card.",
@@ -61,7 +67,6 @@
   ],
   "spH": "Using special cards well",
   "spLead": "Each ability changes the game in its own way. Whoever masters the timing stands out from the others and won’t be the Shithead.",
-  "spNav": "Special cards",
   "sp": [
     {
       "rank": "2",
@@ -110,5 +115,6 @@
   "ctaPlayH": "Ready to play?",
   "ctaPlayP": "Start a game and put these strategies to work.",
   "ctaPlayBtn": "Play against bots",
-  "ctaRulesP": "Read the rules first."
+  "ctaRulesP": "Read the rules first.",
+  "ctaQuickP": "Special cards, your turn and the swap on one phone screen."
 }

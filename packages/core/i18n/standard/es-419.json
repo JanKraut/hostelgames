@@ -21,5 +21,11 @@
   },
   "game": {
     "botNames": "Mateo/Diego, Valentina/Isabella, Santiago/Sebastián, Camila/Mariana"
+  },
+  "next": {
+    "ctaSheetH": "¿Sin hoja de puntaje?",
+    "ctaSheetP": "La hoja de puntaje online suma todo por ti.",
+    "ctaSheetBtn": "Abrir hoja de puntaje",
+    "ctaPlayH": "¿Quieres jugar una partida de verdad?"
   }
 }

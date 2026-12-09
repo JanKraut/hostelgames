@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "ring": "Le cercle",
+    "cards": "Cartes délicates",
+    "kings": "Les rois",
+    "pace": "Rythme"
+  },
   "h1": "Stratégie King’s Cup",
   "h1sub": "",
   "sub": "King’s Cup, c’est surtout de la chance. Mais ta façon de piocher, de gérer les cartes délicates et de doser ton rythme décide si tu t’amuses encore au quatrième roi.",
-  "ringNav": "Le cercle",
-  "cardsNav": "Cartes délicates",
-  "kingsNav": "Les rois",
-  "paceNav": "Rythme",
   "principle": "Tu ne choisis pas la carte que tu tires – mais tu choisis <strong>Comment tu réagis</strong>. Des réflexes rapides, une bonne mémoire des règles en jeu et un rythme raisonnable font la différence.",
   "principleItems": [
     "<strong>Fixez les règles avant la première carte.</strong> Passez en revue les treize cartes et vos variantes, pour que personne ne discute en pleine partie.",

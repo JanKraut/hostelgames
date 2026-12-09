@@ -109,6 +109,7 @@ const game = {
   languages: ["en", "de"],
   pages: family.pages ?? ["rules", "strategy", "quickstart"],
   sections,
+  strategySections: ["principle", "tips", "mistakes"],
   related: [],
   players: family.players,
   duration: family.duration,

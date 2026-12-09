@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "bonus": "Bonus",
+    "keep": "Apartar dados",
+    "boxes": "Elegir casilla",
+    "strike": "Tachar",
+    "endgame": "Final"
+  },
   "h1": "Estrategia de Kniffel",
   "sub": "La suerte decide cada tirada, pero no lo que haces con ella. Con estos consejos conseguirás el bonus más a menudo, elegirás mejores casillas y desperdiciarás menos puntos.",
-  "bonusNav": "Bonus",
-  "keepNav": "Apartar dados",
-  "boxesNav": "Elegir casilla",
-  "strikeNav": "Tachar",
-  "endNav": "Final",
   "principle": "Tienes 13 turnos para 13 casillas. Cada tirada plantea una pregunta: <strong>¿Dónde vale más esta tirada, ahora y para el resto de la partida?</strong>",
   "principleItems": [
     "<strong>El bonus decide la mayoría de las partidas.</strong> Consigues 35 puntos por una parte superior normal y corriente: más que por un Full.",

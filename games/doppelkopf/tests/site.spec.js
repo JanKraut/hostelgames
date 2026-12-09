@@ -42,15 +42,9 @@ for (const lang of languages) {
   });
 }
 
-// Strategy and quick start pages.
-const STRATEGY_SECTIONS = ["principle", "hand", "announcing", "partner", "re", "kontra", "points", "solo", "mistakes"];
-
 for (const lang of languages) {
   test(`${lang.code}: strategy page with example hands and all sections`, async ({ page }) => {
     await open(page, lang, "strategy/");
-    const nav = await page.locator(".secnav a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-    expect(nav).toEqual(STRATEGY_SECTIONS.map((id) => `#${id}`));
-    for (const id of STRATEGY_SECTIONS) await expect(page.locator(`main section#${id} h2`)).toBeVisible();
     // Three example hands of twelve cards each.
     await expect(page.locator(".hands .hand")).toHaveCount(3);
     for (const hand of await page.locator(".hand .hand-cards").all()) await expect(hand.locator(".card")).toHaveCount(12);
@@ -63,13 +57,5 @@ for (const lang of languages) {
     expect(trumps).toEqual(TRUMPS);
     await expect(page.locator(".ch-vals li")).toHaveCount(6);
     await expect(page.locator(".ch-rows li")).toHaveCount(10);
-    await expect(page.locator(`#next-steps a[href$="${lang.path}strategy/"]`)).toBeVisible();
   });
 }
-
-test("next steps on the quick start lead back to the rules", async ({ page }) => {
-  const de = languages.find((l) => l.code === "de");
-  await open(page, de, "quickstart/");
-  await page.locator("#next-steps a", { hasText: de.t.quick.ctaRulesBtn }).click();
-  await expect(page).toHaveURL(/\/de\/$/);
-});

@@ -51,7 +51,7 @@
     "practice": "Ćwiczenie"
   },
   "setupLead": "Gra się standardową talią 52 kart, bez jokerów. Gry łatwo się nauczyć, ale połączenie szczęścia i taktyki daje jej zaskakującą głębię.",
-  "dealP": "Każdy dostaje 9 kart w trzech warstwach.",
+  "dealP": "Każdy dostaje 9 kart w trzech warstwach. Standardowo gra tak od 2 do 5 graczy z jedną talią; przy większej liczbie graczy zobacz <a href=\"#variants\">Liczba graczy i warianty ↓</a>.",
   "setupAlt": "Przed każdym graczem leżą trzy kupki, każda z jedną kartą zakrytą i jedną odkrytą, do tego trzy karty w ręce.",
   "lgDown": "<b>3 zakryte</b>na stole",
   "lgUp": "<b>3 odkryte</b>na wierzchu",

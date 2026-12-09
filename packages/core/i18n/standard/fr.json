@@ -103,9 +103,11 @@
     "sheetCtaBtn": "Ouvrir la feuille de score"
   },
   "strategy": {
-    "principleNav": "Principe",
+    "nav": {
+      "principle": "Principe",
+      "mistakes": "Erreurs"
+    },
     "principleH": "Le principe de base",
-    "mistakesNav": "Erreurs",
     "mistakesH": "Erreurs fréquentes",
     "ctaRulesH": "Nouveau dans le jeu ?",
     "ctaRulesBtn": "Vers les règles",
@@ -141,5 +143,13 @@
     "statsReset": "Réinitialiser les statistiques",
     "statsConfirm": "Vraiment effacer tes statistiques ?",
     "statsNote": "Enregistré uniquement sur cet appareil."
+  },
+  "next": {
+    "ctaSheetH": "Pas de feuille ?",
+    "ctaSheetP": "La feuille de score en ligne calcule tout pour toi.",
+    "ctaSheetBtn": "Ouvrir la feuille de score",
+    "ctaPlayH": "Envie d’une vraie partie ?",
+    "ctaPlayP": "Joue ici contre 1 à 4 bots – ils suivent exactement ces règles.",
+    "ctaPlayBtn": "Jouer contre des bots"
   }
 }

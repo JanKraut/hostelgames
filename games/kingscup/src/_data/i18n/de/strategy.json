@@ -1,12 +1,14 @@
 {
+  "nav": {
+    "principle": "Prinzip",
+    "ring": "Der Ring",
+    "cards": "Knifflige Karten",
+    "kings": "Die Könige",
+    "pace": "Tempo"
+  },
   "h1": "King’s Cup Strategie",
   "h1sub": "",
   "sub": "King’s Cup ist vor allem Glück. Aber wie du ziehst, wie du mit den kniffligen Karten umgehst und welches Tempo du gehst, entscheidet, ob du beim vierten König noch Spaß hast.",
-  "principleNav": "Prinzip",
-  "ringNav": "Der Ring",
-  "cardsNav": "Knifflige Karten",
-  "kingsNav": "Die Könige",
-  "paceNav": "Tempo",
   "principle": "Welche Karte du bekommst, kannst du nicht beeinflussen – aber <strong>wie gut du reagierst</strong>. Schnelle Reflexe, ein gutes Gedächtnis für die Regeln am Tisch und ein vernünftiges Tempo machen den Unterschied.",
   "principleItems": [
     "<strong>Regeln vor der ersten Karte klären.</strong> Geht alle dreizehn Karten und eure Varianten vorher durch, damit mitten im Spiel niemand diskutiert.",

@@ -1,11 +1,13 @@
 {
+  "nav": {
+    "ring": "Krąg",
+    "cards": "Trudne karty",
+    "kings": "Królowie",
+    "pace": "Tempo"
+  },
   "h1": "Strategia King’s Cup",
   "h1sub": "",
   "sub": "King’s Cup to głównie szczęście. Ale to, jak ciągniesz karty, jak radzisz sobie z trudnymi kartami i jakie tempo trzymasz, decyduje, czy przy czwartym Królu nadal dobrze się bawisz.",
-  "ringNav": "Krąg",
-  "cardsNav": "Trudne karty",
-  "kingsNav": "Królowie",
-  "paceNav": "Tempo",
   "principle": "Nie wybierasz, jaka karta ci przypadnie – ale wybierasz, <strong>jak dobrze zareagujesz</strong>. Szybki refleks, dobra pamięć do zasad w grze i rozsądne tempo robią różnicę.",
   "principleItems": [
     "<strong>Ustalcie zasady przed pierwszą kartą.</strong> Przejdźcie wszystkie trzynaście kart i wasze warianty, żeby nikt nie kłócił się w połowie gry.",

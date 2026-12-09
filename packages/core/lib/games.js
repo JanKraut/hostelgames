@@ -23,6 +23,9 @@
 //              listed: the layout makes the section bar from it (label rules.nav.<id>), check-i18n and
 //              the tests check the page against it. setup, how-to-play, variants and faq always;
 //              scoring if there is one, after how-to-play; "practice" = the quiz.
+//   strategySections  anchors of the strategy page in the order of its section bar, e.g.
+//              ["principle", "swap", "endgame", "mistakes"] (label strategy.nav.<id>; standard texts for
+//              principle and mistakes). Only with "strategy" in pages; no minimum number of sections.
 //   related    slugs of similar games, e.g. ["president"] for Arschloch (optional)
 //   players    { "min": 3, "max": 6 } (optional)
 //   tags       filter tags that can't be derived, e.g. ["nogear"] (optional, see MANUAL_TAGS)
@@ -114,6 +117,14 @@ export function readGame(file) {
   for (const id of REQUIRED_SECTIONS) if (!game.sections.includes(id)) fail(`"sections" must contain "${id}"`);
   const flow = ["setup", "how-to-play", "scoring"].map((id) => game.sections.indexOf(id)).filter((i) => i >= 0);
   if (flow.some((i, n) => n && i < flow[n - 1])) fail(`"sections": setup, how-to-play and scoring in this order`);
+
+  if (game.pages.includes("strategy")) {
+    if (!list(game.strategySections)) fail(`"strategySections" must list the anchors of the strategy page, e.g. ["principle", "tips", "mistakes"]`);
+    for (const id of game.strategySections) {
+      if (!/^[a-z][a-z0-9-]*$/.test(id)) fail(`strategy section "${id}": lowercase letters, digits and dashes`);
+    }
+    if (new Set(game.strategySections).size !== game.strategySections.length) fail(`"strategySections" lists an anchor twice`);
+  } else if (game.strategySections !== undefined) fail(`"strategySections" without the page "strategy" in "pages"`);
 
   game.related ??= [];
   if (!list(game.related)) fail(`"related" must be a list of game slugs`);

@@ -1,0 +1,50 @@
+// Tests for the "Weiter"-Kästen (lib/next.js). Run: npm test -w @hostelgames/core
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { nextStepItems, nextTargets, nextText } from "../lib/next.js";
+
+const ALL = ["rules", "strategy", "quickstart"];
+
+test("rules page: strategy, then score sheet – or the game against bots – or the quick start", () => {
+  assert.deepEqual(nextTargets("rules", ALL), ["strategy", "quickstart"]);
+  assert.deepEqual(nextTargets("rules", [...ALL, "scoresheet"]), ["strategy", "scoresheet"]);
+  assert.deepEqual(nextTargets("rules", [...ALL, "play"]), ["strategy", "play"]);
+  assert.deepEqual(nextTargets("rules", [...ALL, "play", "scoresheet"]), ["strategy", "scoresheet"]);
+  assert.deepEqual(nextTargets("rules", ["rules", "quickstart"]), ["quickstart"]);
+});
+
+test("strategy page: rules first, then score sheet, game against bots or quick start", () => {
+  assert.deepEqual(nextTargets("strategy", ALL), ["rules", "quickstart"]);
+  assert.deepEqual(nextTargets("strategy", [...ALL, "scoresheet"]), ["rules", "scoresheet"]);
+  assert.deepEqual(nextTargets("strategy", [...ALL, "play"]), ["rules", "play"]);
+});
+
+test("quick start: rules, then score sheet or strategy; tools: rules and quick start", () => {
+  assert.deepEqual(nextTargets("quickstart", ALL), ["rules", "strategy"]);
+  assert.deepEqual(nextTargets("quickstart", [...ALL, "scoresheet", "play"]), ["rules", "scoresheet"]);
+  assert.deepEqual(nextTargets("scoresheet", [...ALL, "scoresheet"]), ["rules", "quickstart"]);
+  assert.deepEqual(nextTargets("play", [...ALL, "play"]), ["rules", "quickstart"]);
+});
+
+test("texts: the page's own first, then the standard texts, then the other pages; missing text = error", () => {
+  const t = {
+    strategy: { ctaRulesH: "Strategy: rules", ctaQuickP: "Quick from the strategy page" },
+    quick: { ctaRulesH: "Quick: rules" },
+    next: { ctaSheetH: "Standard sheet" },
+    rules: { ctaSheetH: "Rules: sheet" },
+  };
+  assert.equal(nextText(t, "quickstart", "rules", "H"), "Quick: rules");
+  assert.equal(nextText(t, "strategy", "rules", "H"), "Strategy: rules");
+  assert.equal(nextText(t, "rules", "quickstart", "P"), "Quick from the strategy page");
+  assert.equal(nextText(t, "rules", "scoresheet", "H"), "Rules: sheet");
+  assert.equal(nextText(t, "strategy", "scoresheet", "H"), "Standard sheet");
+  assert.throws(() => nextText(t, "rules", "strategy", "Btn"), /ctaStratBtn/);
+});
+
+test("items: heading, text, address in the language folder, button", () => {
+  const t = { strategy: { ctaRulesH: "H", ctaRulesP: "P", ctaRulesBtn: "B", ctaQuickH: "QH", ctaQuickP: "QP", ctaQuickBtn: "QB" } };
+  assert.deepEqual(nextStepItems(t, "/de/", "strategy/", ALL), [
+    ["H", "P", "/de/", "B"],
+    ["QH", "QP", "/de/quickstart/", "QB"],
+  ]);
+});
