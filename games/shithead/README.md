@@ -14,7 +14,6 @@ SITE_ORIGIN=https://shitheadgame.de SITE_PATH_PREFIX=/ npm run build:shithead
 | --- | --- |
 | `src/play.njk`, `src/assets/game/` | Spiel gegen Bots im Core-Rahmen (`play.njk`, `play.js`, `play.css` aus dem Core): hier nur der Tisch (`playTable`), `engine.js`, `bots.js`, `ui.js`, `fx.js`, `game.css` |
 | `src/assets/quiz.js` | Shithead-Regel (`deal`, `judge`) für das Übungsquiz aus dem Core |
-| `src/assets/site.js` | Weiterleitung alter deutscher `#abschnitt`-Links auf jeder Seite |
 | `src/_includes/factsheet-players.njk`, `factsheet-gear.njk` | Shithead-Steckbrief-Overrides (Decks statt Text, Karten mit Joker) |
 | `src/_includes/notfound-art.njk`, `shithead-card.njk` | 404-Grafik, Shithead-Karte (Haufen statt Wert/Farbe) |
 | `src/favicon.ico`, `src/manifest.webmanifest`, `src/.htaccess` | Root-Dateien (klassisches Favicon, Web-App-Manifest, Apache-Konfiguration nur für eigene Domain) |
