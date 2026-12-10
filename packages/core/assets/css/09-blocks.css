@@ -205,37 +205,42 @@ ol.steps {
 
 ol.steps li {
   position: relative;
-  padding: 0 0 1.1rem;
-  padding-inline-start: 3.2rem;
+  padding: 0.3rem 0 1.75rem;
+  padding-inline-start: 3rem;
   counter-increment: step;
 }
 
-/* Numbered circle */
+ol.steps li:last-child {
+  padding-bottom: 0.3rem;
+}
+
+/* Numbered box */
 ol.steps li::before {
   content: counter(step);
   position: absolute;
   inset-inline-start: 0;
-  top: -0.1rem;
+  top: 0;
   display: grid;
   place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: 50%;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 6px;
   background: var(--felt);
   color: var(--felt-text);
   font-family: var(--font-cards);
   font-weight: var(--font-cards-weight);
-  font-size: 1.05rem;
+  font-size: 1rem;
+  line-height: 1;
 }
 
-/* Line connecting the circles */
+/* Line connecting the boxes, from one box to the next */
 ol.steps li::after {
   content: "";
   position: absolute;
-  inset-inline-start: 1.13rem;
-  top: 2.4rem;
-  bottom: 0.2rem;
-  width: 2px;
+  inset-inline-start: calc(0.9375rem - 0.5px);
+  top: 1.875rem;
+  bottom: 0;
+  width: 1px;
   background: var(--line);
 }
 
@@ -248,7 +253,7 @@ ol.steps h3 {
 }
 
 ol.steps p {
-  margin: 0.2rem 0 0;
+  margin: 0.25rem 0 0;
   color: var(--muted);
 }
 
