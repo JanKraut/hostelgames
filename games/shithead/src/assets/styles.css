@@ -92,44 +92,6 @@
   padding-top: 0.5rem;
 }
 
-/* "Default: 2" under a special card */
-.sp .sp-default {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-/* Tags on the special cards: "play anytime" and "play in order" */
-.sp-tag {
-  display: inline-block;
-  margin-inline-start: 0.3rem;
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  vertical-align: 0.15em;
-  white-space: nowrap;
-}
-
-.sp-tag.any,
-.ch-legend .any::before {
-  background: var(--card-green);
-  color: var(--on-green);
-}
-
-.sp-tag.order,
-.ch-legend .order::before {
-  background: var(--gold);
-  color: var(--felt-text);
-}
-
 /* Quick start cheat sheet overrides so it fits on one phone screen */
 .ch-block {
   padding-bottom: 0.15rem;
@@ -165,76 +127,7 @@
   font-size: 1.05rem;
 }
 
-.ch-four {
-  display: flex;
-}
-
-.ch-four .ch-card:not(:last-child) {
-  margin-right: -14px;
-}
-
-.ch-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1rem;
-  margin: 0.5rem 0 0 !important;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.ch-legend span::before {
-  content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-inline-end: 0.35rem;
-  border-radius: 3px;
-}
-
-.quick #special-cards {
-  padding-top: 1.4rem;
-}
-
-/* ---------- Hover ----------
-   Every link and button reacts to the mouse. Only on devices with a real
-   pointer, so a tap on a phone leaves no stuck hover state behind. Nothing
-   here changes size or position, so layouts don't shift. */
-
-.btns button,
-.next {
-  transition: background-color 0.15s, box-shadow 0.15s;
-}
-
-@media (hover: hover) {
-  /* Filled buttons: a little darker and lifted by a shadow */
-  .btns button:hover {
-    box-shadow: inset 0 0 0 100vmax var(--shade-10), 0 4px 12px var(--shade-20);
-  }
-
-  /* Dark buttons get lighter instead */
-  .next:hover {
-    box-shadow: inset 0 0 0 100vmax var(--light-14), 0 4px 12px var(--shade-20);
-  }
-}
-
-/* ---------- 404 page ---------- */
-
-.notfound {
-  min-height: 100vh;
-  padding-bottom: 3rem;
-}
-
-.nf-body {
-  text-align: center;
-}
-
-.notfound h1 {
-  font-size: clamp(2.2rem, 9vw, 3.6rem);
-}
-
-.notfound p {
-  margin-inline: auto;
-}
+/* ---------- 404 page: picture (the rest is in the core) ---------- */
 
 /* Three cards side by side, never overlapping; they grow and shrink with the screen */
 .nf-cards {
@@ -260,39 +153,4 @@
 
 .nf-cards .card:last-child {
   transform: rotate(6deg);
-}
-
-.notfound .nf-code {
-  margin-bottom: 0.3rem;
-  color: var(--head-accent);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.notfound .nf-punch {
-  margin-top: 1rem;
-  color: var(--felt-text);
-  font-size: 1.4rem;
-  font-weight: 800;
-}
-
-.notfound .nf-btns {
-  max-width: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  justify-content: center;
-  margin-top: 1.8rem;
-}
-
-.nf-btns .ctabtn {
-  background: var(--felt-text);
-  color: var(--head-bg);
-}
-
-.nf-btns .ctabtn.alt {
-  background: var(--head-well);
-  color: var(--felt-text);
 }

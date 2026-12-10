@@ -248,6 +248,49 @@
   grid-column: 1 / -1;
 }
 
+/* Fan of several cards in one tile */
+.ch-four {
+  display: flex;
+  flex: none;
+}
+
+.ch-four .ch-card:not(:last-child) {
+  margin-right: -14px;
+}
+
+/* Legend under a list: a line of text, or tags with the colours of .any / .order */
+.ch-legend {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.cheat .ch-legend.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.ch-legend.tags span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 0.35rem;
+  border-radius: 3px;
+}
+
+.ch-legend .any::before {
+  background: var(--card-green);
+}
+
+.ch-legend .order::before {
+  background: var(--gold);
+}
+
 .ch-pair {
   display: flex;
   flex: none;

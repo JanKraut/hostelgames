@@ -264,7 +264,7 @@
 
 {#- Legend under a list: text (HTML) or tags [[text, "any"|"order"], …] (coloured like chSpecials kinds). -#}
 {% macro chLegend(content) -%}
-<p class="ch-legend">
+<p class="ch-legend{% if content is not string %} tags{% endif %}">
   {%- if content is string %}{{ content | safe }}
   {%- else %}{% for item in content %}<span class="{{ item[1] }}">{{ item[0] }}</span>{% endfor %}{% endif -%}
 </p>

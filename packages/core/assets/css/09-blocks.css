@@ -1001,6 +1001,26 @@ ol.steps p {
   margin-left: -24px;
 }
 
+/* ---------- Highlighted box: picture on the left, text on the right ----------
+   <div class="bonus">{picture}<p>…</p></div> (Kniffel's +35 bonus, King's Cup's fourth king) */
+
+.bonus {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+
+.bonus > :first-child {
+  flex: none;
+}
+
+.bonus p {
+  margin: 0;
+}
+
 /* ---------- Muted note below a block ---------- */
 
 .note {
