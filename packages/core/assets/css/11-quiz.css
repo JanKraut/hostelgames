@@ -113,6 +113,23 @@
   color: var(--felt-btn-text);
 }
 
+/* Hover only with a real pointer, so a tap leaves no stuck state. Nothing changes size. */
+.trainer .btns button,
+.trainer .next {
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+@media (hover: hover) {
+  .trainer .btns button:hover {
+    box-shadow: inset 0 0 0 100vmax var(--shade-10), 0 4px 12px var(--shade-20);
+  }
+
+  /* Dark button: lighter instead of darker */
+  .trainer .next:hover {
+    box-shadow: inset 0 0 0 100vmax var(--light-14), 0 4px 12px var(--shade-20);
+  }
+}
+
 .trainer .fb {
   max-width: 26rem;
   min-height: 3.2rem;

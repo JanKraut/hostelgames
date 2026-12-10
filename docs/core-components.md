@@ -24,12 +24,13 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
   Regeln → Strategie + Online-Block (sonst Spielen, sonst Quickstart); Strategie → Regeln + Online-Block (sonst Spielen, sonst Quickstart);
   Quickstart → Regeln + Online-Block (sonst Strategie); Online-Block und Spielen → Regeln + Quickstart.
   Texte `cta<Ziel>H/P/Btn` (Ziel `Rules`, `Strat`, `Quick`, `Sheet`, `Play`): zuerst die Texte der Seite selbst (`rules`, `strategy`, `quick`, `sheet`, `game`), dann Standard `next.*`, dann die anderen Seiten – jeder Text wird also nur einmal geschrieben.
+- `<div class="bonus">Bild<p>…</p></div>` – Kasten mit Bild links und Text rechts (Kniffel-Bonus, vierter König).
 - `sheetCta(href, text, btn)` – Inline-Hinweis auf `scoresheet/`.
 - `cheatSheet(k.h, two=true)` (`{% call %}…{% endcall %}`) + `chRule(icon, heading, text, extra="")` + `chBlock(heading, text="", extra="")` (optional als `{% call %}` für Listen) + `chRows([[badge, text, klasse?], …], round=false)` (Zeilen mit Abzeichen) – Spickzettel auf `quickstart.njk`.
   Listen mit Mini-Karten im Spickzettel (Karten `[rang, farbe, klasse?]`, Rang ohne Farbe = Bereich wie `"2–10"`):
   `chVals([{ card, value, best? }], style="vals"|"inline"|"tiles")` (Kartenwerte; `inline` = vier Kacheln mit Wert neben der Karte wie bei Bridge, `tiles` = Kacheln mit Wert unter der Karte wie bei Mau-Mau), `chSpecials([{ cards, text, kind?: "any"|"order", wide? }])` (Sonderkarten, 4 Karten = Fächer),
   `chPowers([{ cards, text }])` (Fähigkeiten), `chTrumps([{ label, cards }], ariaLabel)` (Trumpfreihen),
-  `chLegend(text | [[text, "any"|"order"], …])`, `chNote(text)`. Am Ende jeder Kurzanleitung `{% include "quiz.njk" %}`.
+  `chLegend(text | [[text, "any"|"order"], …])` (Textzeile oder Farbkästchen), `chNote(text)`. Am Ende jeder Kurzanleitung `{% include "quiz.njk" %}`.
 
 **Bild-Blöcke (`figures.njk`)** – Karten als `[rang, farbe, extra?]`, Würfel wie bei `dice()`:
 - `specials([{ cards, h, p, tag?: { text, kind: "any"|"order" }, note?, list? }], extra="")` – Sonderkarten/Kräfte (`.specials`): 1 Karte normal, 2–3 überlappend, 4 als Fächer. Mit `group: "tilt"` (Cabo) oder `"overlap"` (Cambio) stehen alle Karten klein nebeneinander, die zweite schräg.

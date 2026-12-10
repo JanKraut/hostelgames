@@ -43,3 +43,58 @@
 .hero-small h1 {
   font-size: clamp(2rem, 9vw, 3.2rem);
 }
+
+/* ---------- 404 page (pages/404.njk) ----------
+   The picture above the text (_includes/notfound-art.njk) is styled by the game. */
+
+.notfound {
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+.nf-body {
+  text-align: center;
+}
+
+.notfound h1 {
+  font-size: clamp(2.2rem, 9vw, 3.6rem);
+}
+
+.notfound p {
+  margin-inline: auto;
+}
+
+.notfound .nf-code {
+  margin-bottom: 0.3rem;
+  color: var(--head-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.notfound .nf-punch {
+  margin-top: 1rem;
+  color: var(--felt-text);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.notfound .nf-btns {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  justify-content: center;
+  margin-top: 1.8rem;
+}
+
+.nf-btns .ctabtn {
+  background: var(--felt-text);
+  color: var(--head-bg);
+}
+
+.nf-btns .ctabtn.alt {
+  background: var(--head-well);
+  color: var(--felt-text);
+}

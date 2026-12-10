@@ -280,11 +280,6 @@
   white-space: nowrap;
 }
 
-.ch-legend {
-  font-size: 0.8rem;
-  opacity: 0.82;
-}
-
 .ch-targets {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

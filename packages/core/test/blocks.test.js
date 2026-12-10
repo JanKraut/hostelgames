@@ -64,7 +64,7 @@ test("cheat sheet lists: values, special cards, powers, trumps, legend, note", (
   const trumps = render(`{% from "blocks.njk" import chTrumps %}{{ chTrumps([{ label: "Queens", cards: [["Q", "♣"], ["Q", "♠"]] }], "Trumps") }}`);
   assert.match(trumps, /<ul class="ch-trumps" role="list" aria-label="Trumps"> <li><b>Queens<\/b><span class="ch-run" aria-hidden="true">/);
 
-  assert.match(render(`{% from "blocks.njk" import chLegend %}{{ chLegend([["Anytime", "any"], ["In order", "order"]]) }}`), /<p class="ch-legend"><span class="any">Anytime<\/span><span class="order">In order<\/span><\/p>/);
+  assert.match(render(`{% from "blocks.njk" import chLegend %}{{ chLegend([["Anytime", "any"], ["In order", "order"]]) }}`), /<p class="ch-legend tags"><span class="any">Anytime<\/span><span class="order">In order<\/span><\/p>/);
   assert.match(render(`{% from "blocks.njk" import chLegend, chNote %}{{ chLegend("<b>Σ</b> = sum") }}{{ chNote("note") }}`), /<p class="ch-legend"><b>Σ<\/b> = sum<\/p><p class="ch-note">note<\/p>/);
 });
 

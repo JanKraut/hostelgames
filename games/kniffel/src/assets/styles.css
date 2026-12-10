@@ -55,15 +55,6 @@
   font-size: 0.88rem;
 }
 
-.bonus {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  padding: 0.9rem 1rem;
-  border: 2px solid var(--line);
-  border-radius: 16px;
-}
-
 .bonus-n {
   flex: none;
   display: grid;
@@ -76,10 +67,6 @@
   font-family: var(--font-cards);
   font-weight: var(--font-cards-weight);
   font-size: 1.15rem;
-}
-
-.bonus p {
-  margin: 0;
 }
 
 /* ---------- Unterer Block ---------- */
@@ -324,11 +311,6 @@
 
 .ch-lower b {
   text-align: end;
-}
-
-.ch-legend {
-  font-size: 0.8rem;
-  opacity: 0.8;
 }
 
 @media (max-width: 22rem) {
