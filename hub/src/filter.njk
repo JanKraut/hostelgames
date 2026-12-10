@@ -21,7 +21,7 @@ layout: layouts/hubpage.njk
 {%- set live = list | rejectattr("soon") | length -%}
 {%- set n = list.length -%}
 
-{{ secnav(t.navLabel, [
+{{ secnav(t.navLabel, t.navMore, [
   ["games", f.gamesNav],
   ["about", p.aboutNav],
   ["faq", f.faqNav]

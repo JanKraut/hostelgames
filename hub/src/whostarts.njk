@@ -22,7 +22,7 @@ eleventyComputed:
 {%- set t = lang.t -%}
 {%- set w = t.whoStarts -%}
 
-{{ secnav(t.navLabel, [
+{{ secnav(t.navLabel, t.navMore, [
   ["tool", w.toolNav],
   ["classic", w.rulesNav],
   ["faq", w.faqNav]

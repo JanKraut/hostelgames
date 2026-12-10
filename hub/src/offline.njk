@@ -18,7 +18,7 @@ eleventyComputed:
 {%- set t = lang.t -%}
 {%- set o = t.offline -%}
 
-{{ secnav(t.navLabel, [
+{{ secnav(t.navLabel, t.navMore, [
   ["how", o.howNav],
   ["works", o.canNav],
   ["home-screen", o.homeNav],

@@ -61,7 +61,9 @@ test("no horizontal overflow in the dark theme either", async ({ page }) => {
 
 test("the section navigation jumps to the section", async ({ page }) => {
   await page.goto("./");
-  await page.locator('.secnav a[href="#swap"]').click();
+  const link = page.locator('.secnav a[href="#swap"]');
+  if (!(await link.isVisible())) await page.locator(".secnav-more summary").click();
+  await link.click();
   await expect(page).toHaveURL(/#swap$/);
   await expect(page.locator("section#swap h2")).toBeInViewport();
 });

@@ -27,7 +27,7 @@ eleventyComputed:
 {%- set letters = [] -%}
 {%- for letter, list in groups %}{% set letters = (letters.push(["letter-" + (letter | lower if letter != "#" else "num"), letter]), letters) %}{% endfor -%}
 
-{{ secnav(t.navLabel, letters.concat([["faq", f.faqNav]])) }}
+{{ secnav(t.navLabel, t.navMore, letters.concat([["faq", f.faqNav]])) }}
 
 <main class="wrap">
   <section id="games" class="az" data-count="{{ f.count }}" data-count-one="{{ f.countOne }}">

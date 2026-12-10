@@ -93,34 +93,126 @@
   color: var(--felt-text);
 }
 
-.secnav ul {
+.secnav-in {
+  position: relative;
   display: flex;
-  gap: 0.25rem;
+  justify-content: space-between;
+  gap: 1.15rem;
+  box-sizing: border-box;
   max-width: 45rem;
-  overflow-x: auto;
   margin: 0 auto;
-  padding: 0.55rem 1rem;
+  padding: 0 1.25rem;
+}
+
+/* One line. Links that don't fit are moved into .secnav-more by core.js; without JavaScript
+   the line scrolls sideways. */
+.secnav-bar {
+  display: flex;
+  gap: 1.15rem;
+  min-width: 0;
+  overflow-x: auto;
+  margin: 0;
+  padding: 0;
   list-style: none;
   scrollbar-width: none;
 }
 
-.secnav ul::-webkit-scrollbar {
+.secnav-bar::-webkit-scrollbar {
   display: none;
 }
 
-.secnav a {
-  display: block;
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  background: var(--head-chip);
-  font-size: 0.92rem;
+.secnav-bar li {
+  flex: none;
+}
+
+.secnav-bar a,
+.secnav-more summary {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-sizing: border-box;
+  min-height: 2.9rem;
+  color: var(--felt-soft);
+  font-size: 0.95rem;
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
 }
 
-.secnav a:hover {
-  background: var(--head-chip-hover);
+.secnav-bar a:hover,
+.secnav-more summary:hover,
+.secnav-more[open] summary {
+  color: var(--felt-text);
+}
+
+/* The section on screen; if it is in the menu, "More" is underlined instead. */
+.secnav-bar a[aria-current],
+.secnav-more:has(a[aria-current]) summary {
+  color: var(--felt-text);
+  box-shadow: inset 0 -3px 0 var(--head-tabline);
+}
+
+.secnav-more {
+  flex: none;
+}
+
+.secnav-more[hidden] {
+  display: none;
+}
+
+.secnav-more summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.secnav-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.secnav-more .chev {
+  transition: transform 0.15s;
+}
+
+.secnav-more[open] .chev {
+  transform: rotate(180deg);
+}
+
+.secnav-more ul {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0.75rem;
+  box-sizing: border-box;
+  min-width: 13rem;
+  max-width: calc(100vw - 1.2rem);
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.4rem;
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  list-style: none;
+}
+
+.secnav-more a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: 5px;
+  color: var(--card-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.secnav-more a:hover {
+  background: var(--menu-hover);
+}
+
+.secnav-more a[aria-current] {
+  background: var(--menu-current);
+  font-weight: 800;
 }
 
 /* Keep anchored sections clear of the sticky section bar */

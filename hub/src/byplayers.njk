@@ -21,7 +21,7 @@ eleventyComputed:
 {%- set f = t.filter -%}
 {%- set sections = filters.players(lang.code) -%}
 
-{{ secnav(t.navLabel, [
+{{ secnav(t.navLabel, t.navMore, [
   ["numbers", p.listNav],
   ["faq", f.faqNav]
 ]) }}

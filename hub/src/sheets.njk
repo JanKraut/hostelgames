@@ -23,7 +23,7 @@ eleventyComputed:
 {%- set nav = [] -%}
 {%- for c in ["cards", "dice", "drinking"] %}{% if filters.countTags(lang.code, [c, "scoresheet"]) %}{% set nav = (nav.push([c, t.categories[c].name]), nav) %}{% endif %}{% endfor -%}
 
-{{ secnav(t.navLabel, nav.concat([["about", p.aboutNav], ["faq", f.faqNav]])) }}
+{{ secnav(t.navLabel, t.navMore, nav.concat([["about", p.aboutNav], ["faq", f.faqNav]])) }}
 
 <main class="wrap">
   <p class="lead">{{ p.lead | safe }}</p>

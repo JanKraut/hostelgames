@@ -90,7 +90,7 @@ test("swap graphic: same style, ace and 4 marked", async ({ page }) => {
 test("variants and FAQ: in every language", async ({ page }) => {
   await open(page, byCode.de);
   await expect(page.locator("#variants .variants li")).toHaveCount(3);
-  await expect(page.locator('.secnav a[href="#faq"]')).toBeVisible();
+  await expect(page.locator('.secnav a[href="#faq"]')).toHaveCount(1);
 
   await open(page, byCode.en);
   await expect(page.locator("#faq details")).toHaveCount(8);
