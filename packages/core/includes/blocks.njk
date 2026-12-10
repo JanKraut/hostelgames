@@ -9,30 +9,37 @@
 {#- Section navigation below the header. items: [["setup", label], ["faq", label], …]
     (rules and strategy pages get it from the layout, see sectionNav; the hub uses it directly).
     Targets starting with "/" or "#" are used as href directly (e.g. a link to another page);
-    otherwise "#" is prepended. An optional third element sets a CSS class on the <li>. -#}
-{% macro secnav(label, items) -%}
+    otherwise "#" is prepended. An optional third element sets a CSS class on the <li>.
+    more: label of the menu (t.navMore). Links that don't fit in one line move into it (core.js,
+    "Section bar"); without JavaScript the bar scrolls sideways and the menu stays hidden. -#}
+{% macro secnav(label, more, items) -%}
 <nav class="secnav" aria-label="{{ label }}">
-  <ul>
+  <div class="secnav-in">
+  <ul class="secnav-bar">
     {%- for item in items %}
     {%- set target = item[0] %}
     <li{% if item[2] %} class="{{ item[2] }}"{% endif %}><a href="{% if target[0] == '/' or target[0] == '#' %}{{ target }}{% else %}#{{ target }}{% endif %}">{{ item[1] }}</a></li>
     {%- endfor %}
   </ul>
+  <details class="secnav-more" hidden>
+    <summary>{{ more }}<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <ul></ul>
+  </details>
+  </div>
 </nav>
 {%- endmacro %}
 
 {#- Section bar of the rules and the strategy page, set by the layout: the anchors in "sections"
     (rules page) or "strategySections" (strategy page) of game.json, in that order, labelled
     rules.nav.<id> / strategy.nav.<id> (standard texts for setup, variants, faq, practice, principle,
-    mistakes). The quiz (practice) is marked js-only; a game against bots ("play" in pages) gets a link
-    at the end (game.ctaBtn). -#}
-{% macro sectionNav(t, path, game, page="rules") -%}
+    mistakes). The quiz (practice) is marked js-only. The game against bots is not in here: it has
+    its own page link in the header. -#}
+{% macro sectionNav(t, game, page="rules") -%}
 {%- set items = [] -%}
 {%- set ids = game.strategySections if page == "strategy" else game.sections -%}
 {%- set labels = t.strategy.nav if page == "strategy" else t.rules.nav -%}
 {%- for id in ids %}{% set _ = items.push([id, labels[id], ("js-only" if id == "practice" else "")]) %}{% endfor -%}
-{%- if "play" in game.pages %}{% set _ = items.push([path + "play/", t.game.ctaBtn]) %}{% endif -%}
-{{ secnav(t.navLabel, items) }}
+{{ secnav(t.navLabel, t.navMore, items) }}
 {%- endmacro %}
 
 {#- Numbered steps: items = [{ h, p }, …] (h heading, p text). The list is named after the section it

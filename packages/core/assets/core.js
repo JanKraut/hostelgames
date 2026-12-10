@@ -77,7 +77,7 @@ if (themeSwitches.length) {
 // Sections inside a menu (class "nested", e.g. the hub's accordion) are left alone.
 // The hub's footer has a second language menu (.hubfoot), handled the same way.
 
-const menus = [...document.querySelectorAll(".sitehead details:not(.nested), .hubfoot details:not(.nested)")];
+const menus = [...document.querySelectorAll(".sitehead details:not(.nested), .hubfoot details:not(.nested), .secnav-more")];
 
 for (const menu of menus) {
   menu.addEventListener("toggle", () => {
@@ -168,6 +168,63 @@ if (consent) {
   });
   for (const button of document.querySelectorAll("[data-consent-open]")) button.addEventListener("click", show);
   if (!stored) show();
+}
+
+// ---------- Section bar ----------
+// The bar is one line. Links that don't fit move into the "More" menu at its end, in the same
+// order; if everything fits, there is no menu. The section on screen is marked (aria-current).
+
+for (const nav of document.querySelectorAll(".secnav")) {
+  const bar = nav.querySelector(".secnav-bar");
+  const more = nav.querySelector(".secnav-more");
+  const list = more.querySelector("ul");
+  const items = [...bar.children];
+
+  const fit = () => {
+    more.open = false;
+    bar.append(...items);
+    more.hidden = true;
+    if (bar.scrollWidth <= bar.clientWidth) return;
+    more.hidden = false;
+    while (bar.children.length > 1 && bar.scrollWidth > bar.clientWidth) list.prepend(bar.lastElementChild);
+  };
+  fit();
+  let width = nav.clientWidth;
+  window.addEventListener("resize", () => {
+    if (nav.clientWidth === width) return;
+    width = nav.clientWidth;
+    fit();
+  });
+  // The web font makes the links wider once it has loaded.
+  document.fonts?.ready.then(fit);
+
+  list.addEventListener("click", (event) => {
+    if (event.target.closest("a")) more.open = false;
+  });
+
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+  let waiting = false;
+  const mark = () => {
+    waiting = false;
+    // The last section that has reached the bar; before the first one, the first.
+    const line = nav.getBoundingClientRect().bottom + 24;
+    let current = sections.findIndex((s) => s?.offsetParent);
+    sections.forEach((s, i) => {
+      if (s?.offsetParent && s.getBoundingClientRect().top <= line) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  const later = () => {
+    if (!waiting) requestAnimationFrame(mark);
+    waiting = true;
+  };
+  mark();
+  window.addEventListener("scroll", later, { passive: true });
+  window.addEventListener("resize", later);
 }
 
 // ---------- Page links (header of a game) ----------

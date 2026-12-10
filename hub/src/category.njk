@@ -25,7 +25,7 @@ layout: layouts/hubpage.njk
 {%- set coming = menuCat.popularSoon.slice() if menuCat else [] -%}
 {%- if menuCat %}{% for e in menuCat.more %}{% if e.soon %}{% set coming = (coming.push(e.soon), coming) %}{% endif %}{% endfor %}{% endif -%}
 
-{{ secnav(t.navLabel, [
+{{ secnav(t.navLabel, t.navMore, [
   ["games", f.gamesNav],
   ["about", p.aboutNav],
   ["faq", f.faqNav]

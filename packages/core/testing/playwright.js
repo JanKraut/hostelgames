@@ -174,7 +174,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
             expect(await bar.evaluateAll((links) => links.map((a) => a.getAttribute("href"))), "section bar = sections in game.json").toEqual(game.sections.map((id) => `#${id}`));
             await expect(bar).toHaveText(game.sections.map((id) => plain(r.nav[id])));
             for (const id of game.sections) expect(ids, `rules page: section #${id}`).toContain(id);
-            await expect(page.locator('.secnav a[href$="play/"]'), "link to the game against bots").toHaveCount(hasPlay ? 1 : 0);
+            await expect(page.locator('.secnav a[href$="play/"]'), "section bar: no link to the game against bots").toHaveCount(0);
             // FAQ and variants: one entry per list entry.
             await expect(page.locator("#faq details"), "FAQ: one entry per rules.faq").toHaveCount(r.faq?.length ?? 0);
             await expect(page.locator("#variants .variants li"), "variants: one entry per rules.variants").toHaveCount(r.variants?.length ?? 0);
@@ -195,7 +195,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
               expect(await bar.evaluateAll((links) => links.map((a) => a.getAttribute("href"))), "section bar = strategySections in game.json").toEqual(game.strategySections.map((id) => `#${id}`));
               await expect(bar).toHaveText(game.strategySections.map((id) => plain(texts.nav[id])));
               for (const id of game.strategySections) expect(ids, `strategy page: section #${id}`).toContain(id);
-              await expect(page.locator('.secnav a[href$="play/"]'), "link to the game against bots").toHaveCount(hasPlay ? 1 : 0);
+              await expect(page.locator('.secnav a[href$="play/"]'), "section bar: no link to the game against bots").toHaveCount(0);
             }
             if (Array.isArray(texts.mistakes) && ids.includes("mistakes")) {
               await expect(page.locator("#mistakes li"), "mistakes: one entry per text").toHaveCount(texts.mistakes.length);
@@ -210,6 +210,35 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
         }
       });
     }
+  });
+
+  // Section bar: one line, what doesn't fit is in the "More" menu.
+  test("section bar: one line, the rest in a menu", async ({ page }) => {
+    const lang = languages.find((l) => l.code === "de") ?? languages[0];
+    const bar = page.locator(".secnav-bar");
+    const more = page.locator(".secnav-more");
+    const inBar = () => bar.evaluate((ul) => ul.scrollWidth <= ul.clientWidth);
+
+    await page.setViewportSize({ width: 320, height: 700 });
+    await open(page, lang);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(more).toBeVisible();
+    expect(await inBar(), "bar does not scroll").toBe(true);
+    await expect(more.locator("ul")).toBeHidden();
+    await more.locator("summary").click();
+    const last = more.locator("ul a").last();
+    await expect(last).toBeVisible();
+    const href = await last.getAttribute("href");
+    await last.click();
+    await expect(more.locator("ul")).toBeHidden();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expect(page.locator(`section${href} h2`).first()).toBeInViewport();
+
+    // Widening the window puts the links back, in the same order.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect.poll(inBar).toBe(true);
+    expect(await page.locator(".secnav a").evaluateAll((all) => all.map((a) => a.getAttribute("href")))).toEqual(game.sections.map((id) => `#${id}`));
+    await expect(page.locator('.secnav a[aria-current]')).toHaveCount(1);
   });
 
   // Cheat sheet of the quick start on one phone screen (390 × 844). For now only a warning in the
