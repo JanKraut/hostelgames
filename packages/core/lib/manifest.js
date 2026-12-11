@@ -1,5 +1,5 @@
 // Generates /manifest.webmanifest for every game from its game.json, its English texts and existing icon files.
-// A game can still override it with its own src/manifest.webmanifest (e.g. Shithead).
+// A game can still override it with its own src/manifest.webmanifest.
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
