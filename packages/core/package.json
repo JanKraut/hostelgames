@@ -14,6 +14,7 @@
     "./texts": "./lib/texts.js",
     "./nav": "./lib/nav.js",
     "./sitemap": "./lib/sitemap.js",
+    "./routes": "./lib/routes.js",
     "./data/*": "./data/*",
     "./scripts/*": "./scripts/*",
     "./testing": "./testing/playwright.js"

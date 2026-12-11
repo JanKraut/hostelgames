@@ -1,16 +1,10 @@
 ---
 pagination:
-  data: languages
+  data: routes.page.az
   size: 1
-  alias: lang
-permalink: "{{ lang.path }}{{ lang.t.az.slug }}/"
+  alias: route
 layout: layouts/hubpage.njk
-textKey: az
 script: allgames.js
-eleventyComputed:
-  subpath: "{{ lang.t.az.slug }}/"
-  pageTitle: "{{ lang.t.az.seoT }}"
-  pageDescription: "{{ lang.t.az.seoD }}"
 ---
 {%- from "blocks.njk" import secnav, faq -%}
 {%- from "gametiles.njk" import gameTiles -%}

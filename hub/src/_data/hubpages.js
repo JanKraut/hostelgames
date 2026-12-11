@@ -6,10 +6,12 @@
 // Games without a domain of their own sit in the same place (hostelgames.com/kniffel/). A clash is
 // unlikely, but the build stops if a folder is a game's path or a language code.
 //
-// New page: add its key here, create hub/src/<name>.njk (layout: layouts/hubpage.njk) and its texts
+// New page: add its key here, create hub/src/<name>.njk (front matter: pagination over routes.page.<key>
+// with alias route, layout: layouts/hubpage.njk – address and title come from _data/routes.js) and its texts
 // in their own file per language: i18n/en/<key>.json, i18n/de/<key>.json (file name = key).
 import games from "@hostelgames/core/games";
 import { LANGUAGE_CODES } from "@hostelgames/core/languages";
+import { translatedSubpaths } from "@hostelgames/core/routes";
 import languages from "./languages.js";
 
 // Filter pages ("Find" menu): az, quick, two, groups, language, players, online, nogear; online score sheets: sheets; category pages: cards, dice,
@@ -31,16 +33,8 @@ const list = [
   { key: "drinking" },
 ];
 
-/** Folder of a page in every language: { en: "who-goes-first/", de: "wer-faengt-an/" }. */
-function subpaths(key) {
-  return Object.fromEntries(
-    languages.map((lang) => {
-      const slug = lang.t[key]?.slug;
-      if (!slug || !/^[a-z0-9-]+$/.test(slug)) throw new Error(`hub: ${key}.slug (${lang.code}) must be lower case letters, digits and "-"`);
-      return [lang.code, `${slug}/`];
-    }),
-  );
-}
+/** Folder of a page in every language: { en: "who-goes-first/", de: "wer-faengt-an/" } (lib/routes.js). */
+const subpaths = (key) => translatedSubpaths(languages, key);
 
 const taken = new Map(games().map((game) => [game.path, game.slug]));
 for (const { key } of list) {

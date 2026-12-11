@@ -16,7 +16,7 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `packages/core/` | **`@hostelgames/core`**: gemeinsamer Kern aller Seiten, siehe [README](packages/core/README.md) |
 | `games/<slug>/` | Ein Spiel, eigene Eleventy-Seite mit `game.json`, Texten, Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
-| `hub/src/<name>.njk` | Eigene Seiten des Hubs (Textseiten und Werkzeuge): Liste in `hub/src/_data/hubpages.js`, Rahmen `layouts/hubpage.njk`, Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
+| `hub/src/<name>.njk` | Eigene Seiten des Hubs (Textseiten und Werkzeuge): Liste in `hub/src/_data/hubpages.js`, Adressen in `_data/routes.js` (`lib/routes.js`), Rahmen `layouts/hubpage.njk`, Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
 | `hub/src/_includes/hubnav.njk`, `hubmenu.njk` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien in `hub/src/_data/menu.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
 | `scripts/new-game/` | Legt ein neues Spiel an (`npm run new-game`): `index.js`, Vorlage `template/`, Spielfamilien `families.js` und `families/` |
 | `scripts/run.js`, `scripts/build-all.js` | Starten Prüfung, Build, Dev-Server und Tests eines Spiels oder des Hubs (`npm run build -- <slug|hub>` usw.) bzw. bauen alles nach `_site/`; Befehle und Configs gemeinsam in `scripts/lib/sites.js` |

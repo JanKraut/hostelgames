@@ -1,14 +1,10 @@
 ---
 pagination:
-  data: languages
+  data: routes.start
   size: 1
-  alias: lang
-permalink: "{{ lang.path }}"
+  alias: route
 layout: layouts/hub.njk
 share: true
-eleventyComputed:
-  pageTitle: "{{ lang.t.seo.title }}"
-  pageDescription: "{{ lang.t.seo.description }}"
 ---
 {#- Start page, one per language (languages in hub/hub.json). Names and taglines of the games
     (t.games.<slug>) come from the games' own texts, see _data/languages.js. -#}

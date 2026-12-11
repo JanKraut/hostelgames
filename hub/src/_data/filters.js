@@ -15,6 +15,7 @@ import allGames, { CATEGORIES, gameTags, minutesOf } from "@hostelgames/core/gam
 import { LANGUAGES } from "@hostelgames/core/languages";
 import languages from "./languages.js";
 import site from "./site.js";
+import routes from "./routes.js";
 
 // Page key (texts: <key> in the hub's i18n, slug in _data/hubpages.js) → tag it lists
 const TAG_PAGES = { quick: "quick", two: "two", groups: "groups", online: "online", nogear: "nogear" };
@@ -47,8 +48,8 @@ const byLang = Object.fromEntries(
 
 export default {
   tagPages: Object.keys(TAG_PAGES),
-  // One entry per tag page and language, for the pagination in filter.njk
-  entries: Object.entries(TAG_PAGES).flatMap(([key, tag]) => languages.map((lang) => ({ key, tag, lang }))),
+  // One route per tag page and language (with its tag), for the pagination in filter.njk
+  entries: Object.entries(TAG_PAGES).flatMap(([key, tag]) => routes.page[key].map((route) => ({ ...route, tag }))),
   tagSoon: TAG_SOON,
   /** Sections of "By number of players": { n: 1 … PLAYERS_MAX, or "more" for larger groups, games }. */
   players(code) {
@@ -62,9 +63,9 @@ export default {
     return sections;
   },
   playersMax: PLAYERS_MAX,
-  // One entry per category page and language, for the pagination in category.njk.
+  // One route per category page and language, for the pagination in category.njk.
   // Page key = category key (texts: cards, dice, drinking in the hub's i18n).
-  categoryEntries: CATEGORIES.flatMap((key) => languages.map((lang) => ({ key, tag: key, lang }))),
+  categoryEntries: CATEGORIES.flatMap((key) => routes.page[key].map((route) => ({ ...route, tag: key }))),
   // Tags offered on a category page as "narrow it down" links (to the A–Z list with ?c=…&f=…)
   refine: ["two", "groups", "quick", "scoresheet"],
   /** Games of a language with all the given tags (e.g. ["dice", "scoresheet"]); live ones first. */

@@ -12,7 +12,7 @@
 //            special about the game (graphics, counts of its own lists).
 import { existsSync, readFileSync } from "node:fs";
 import { test as base, expect } from "@playwright/test";
-import { SUBPATHS } from "../lib/sitemap.js";
+import { SUBPATHS } from "../lib/routes.js";
 import { nextTargets } from "../lib/next.js";
 
 export { expect };

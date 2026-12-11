@@ -7,9 +7,7 @@
 // Written after the build by lib/output.js (finishBuild); the hub passes its hosted games and
 // its own pages (hub/eleventy.config.js, option sitemap).
 import { languageList } from "./languages.js";
-
-/** Folder of each page below a language folder, as in the templates' `subpath`. */
-export const SUBPATHS = { rules: "", strategy: "strategy/", quickstart: "quickstart/", play: "play/", scoresheet: "scoresheet/" };
+import { SUBPATHS } from "./routes.js";
 
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
