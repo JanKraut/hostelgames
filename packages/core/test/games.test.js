@@ -151,3 +151,8 @@ test("filter tags come from game.json", async () => {
   assert.throws(() => readGame(gameDir({ ...BASE, tags: ["quick"] })), /unknown tag "quick"/);
   assert.equal(readGame(gameDir({ ...BASE, tags: ["nogear"] })).tags[0], "nogear");
 });
+
+test("games replace core blocks only in the fixed slots (lib/slots.js)", async () => {
+  const { slotProblems } = await import("../lib/slots.js");
+  for (const game of games()) assert.deepEqual(slotProblems(new URL("src/_includes/", game.dir).pathname), [], game.slug);
+});

@@ -48,6 +48,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { standardTexts } from "../lib/languages.js";
 import { COMMON, readTexts, textFiles, textLanguages } from "../lib/texts.js";
+import { slotProblems } from "../lib/slots.js";
 
 const { values: args } = parseArgs({
   options: {
@@ -338,6 +339,10 @@ for (const [code, own] of Object.entries(texts)) {
     for (const key of Object.keys(question)) if (!known.includes(key)) report(code, `${at}.${key}`, `unknown field – known: ${known.join(", ")}`);
   });
 }
+
+// ---------- own parts only in the fixed slots (lib/slots.js) ----------
+
+if (!args.languages) for (const problem of slotProblems(resolve("src/_includes"))) problems.push(problem);
 
 // ---------- colours only from the core tokens ----------
 
