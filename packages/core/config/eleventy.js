@@ -1,12 +1,6 @@
-// Eleventy config of every game. A game's eleventy.config.js is one line:
-//
-//   export { default, config } from "@hostelgames/core/config/eleventy";
-//
-// A game that needs more writes its own and calls gameConfig first:
-//
-//   import { gameConfig, config } from "@hostelgames/core/config/eleventy";
-//   export default function (eleventyConfig) { gameConfig(eleventyConfig); … }
-//   export { config };
+// Eleventy config of every game. Games have no config of their own: npm run build / npm start
+// (scripts/run.js, scripts/build-all.js) run Eleventy in games/<slug>/ with
+// --config=packages/core/config/eleventy.js, so paths here are relative to the game folder.
 //
 // site, languages and sitemap.xml / robots.txt come from the core plugin, the game only has
 // its pages, includes, texts (i18n/) and assets (src/assets/, copied as they are).

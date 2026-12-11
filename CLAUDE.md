@@ -1,10 +1,10 @@
 # Hostelgames
 
-Monorepo für Spiel-Webseiten (Eleventy 3, Nunjucks, npm-Workspaces, Node 24).
+Monorepo für Spiel-Webseiten (Eleventy 3, Nunjucks, npm-Workspaces für Core und Hub, Node 24).
 Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.md`.
 
 - `packages/core/` Gemeinsames (`@hostelgames/core`): Design (`assets/css/`, je Bereich eine Datei, wird zu `core.css`), Layout (`layout: game`),
-  Konfiguration (`eleventy.config.js`, `playwright.config.js`), `site`/`languages`/Sitemap,
+  Konfiguration für alle Spiele (`config/eleventy.js`, `config/playwright.js`; Spiele haben keine eigene), `site`/`languages`/Sitemap,
   Hero, Steckbrief, Karten (`card.njk`), Würfel (`dice.njk`), Bausteine (`blocks.njk`), Quiz
   (`quiz.njk`), 404-Seite, Teilen-Box, Sprachmenü, Footer, Tracking, `check-i18n` und `siteTests`.
   Gemeinsames gehört hierher, nicht ins Spiel.

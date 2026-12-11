@@ -25,7 +25,7 @@ seinem eigenen `_includes/` anlegt.
 | `lib/sitemap.js` | `sitemap.xml` und `robots.txt` nur für den Hub (inkl. Live-Spiele ohne eigene Domain, `createSitemap` in `hub/src/sitemap.11ty.js`) und Live-Spiele mit eigener Domain (fügt das Plugin selbst hinzu) |
 | `lib/manifest.js` | Erzeugt `/manifest.webmanifest` automatisch aus `game.json` (Name), `tagline` der englischen Texte (Beschreibung) und vorhandenen App-Icons (`scripts/generate-icons.js`), sofern das Spiel kein eigenes `src/manifest.webmanifest` anlegt |
 | `lib/game.js` | `@hostelgames/core/game`: `site` und `languages` des Spiels im aktuellen Ordner (aus `game.json` und `i18n/`), für Konfiguration, check-i18n und Tests |
-| `config/eleventy.js`, `config/playwright.js` | Konfiguration jedes Spiels; `eleventy.config.js` und `playwright.config.js` eines Spiels sind je eine Zeile (`export … from "@hostelgames/core/config/…"`). Braucht ein Spiel mehr, schreibt es eine eigene und ruft `gameConfig` auf |
+| `config/eleventy.js`, `config/playwright.js` | Konfiguration jedes Spiels. Spiele haben keine eigene: `scripts/run.js` startet Eleventy und Playwright im Ordner des Spiels mit `--config` auf diese Dateien (Pfade relativ zum Spielordner) |
 | `data/fonts.js` | Schrift (Manrope, selbst gehostet), Schnitte und Zeichensätze |
 | `data/tracking.js` | Tracking per Umgebungsvariablen, siehe Root-README |
 | `data/legal.js` | Links zu Impressum und Datenschutz (mut-im-rucksack.de); Texte dazu und des Einwilligungsbanners: `legal.*` in `i18n/standard/` |

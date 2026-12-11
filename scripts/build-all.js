@@ -26,8 +26,10 @@ if (process.argv[2]) {
 }
 
 const root = fileURLToPath(ROOT);
-// Eleventy is installed once for all workspaces, in the root node_modules.
+// Eleventy is installed once, in the root node_modules. Games use the core's config.
 const ELEVENTY = join(root, "node_modules/@11ty/eleventy/cmd.cjs");
+const GAME_CONFIG = `--config=${join(root, "packages/core/config/eleventy.js")}`;
+const CHECK_I18N = join(root, "packages/core/scripts/check-i18n.js");
 const OUT = join(root, "_site");
 
 let prefix = process.env.SITE_PATH_PREFIX ?? PAGES_PREFIX;
@@ -53,8 +55,8 @@ run(`hub → ${prefix}`, join(root, "hub"), [process.execPath, ELEVENTY, "--quie
 for (const game of built) {
   const dir = fileURLToPath(game.dir);
   const gamePrefix = `${prefix}${game.path}/`;
-  run(`${game.slug}: check`, dir, ["npm", "run", "--silent", "check"]);
-  run(`${game.slug} → ${gamePrefix}`, dir, [process.execPath, ELEVENTY, "--quiet", `--output=${join(OUT, game.path)}`], { SITE_PATH_PREFIX: gamePrefix });
+  run(`${game.slug}: check`, dir, [process.execPath, CHECK_I18N]);
+  run(`${game.slug} → ${gamePrefix}`, dir, [process.execPath, ELEVENTY, GAME_CONFIG, "--quiet", `--output=${join(OUT, game.path)}`], { SITE_PATH_PREFIX: gamePrefix });
 }
 
 console.log(`\n✓ Built ${built.length} game(s) and the hub into _site/ (path prefix ${prefix})`);

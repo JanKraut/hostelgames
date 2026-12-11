@@ -7,11 +7,11 @@
 //   npm run new-game -- --families      lists the families
 //
 // What it makes: game.json (status draft, languages en + de, pages, sections of the rules page),
-// package.json, configs, CLAUDE.md, README.md, the pages in the standard layout, en/de texts
+// CLAUDE.md, README.md, the pages in the standard layout, en/de texts
 // (every open text starts with "TODO" – `npm run check` lists them), a header picture
 // and fact-sheet picture, a placeholder favicon with the first letter, the app icons
-// (scripts/generate-icons.js) and site.spec.js. Then it runs `npm install` (new workspace in
-// package-lock.json) and updates the table "Alle Spiele" in README.md.
+// (scripts/generate-icons.js) and site.spec.js. Then it updates the table "Alle Spiele" in README.md.
+// No package.json or configs: build and tests run with the core configs (scripts/run.js).
 //
 // The family (scripts/new-game/families.js) decides the rules page: its sections with their building blocks
 // (card order, trumps, example trick, special cards, card values, powers, example throw, play
@@ -38,7 +38,6 @@ const { values: opts, positionals } = parseArgs({
     category: { type: "string" },
     domain: { type: "string" },
     tagline: { type: "string" },
-    "skip-install": { type: "boolean", default: false },
   },
 });
 
@@ -64,10 +63,6 @@ if (family.byCategory && category !== "cards") family = FAMILIES[category];
 if (opts.domain) folderOf(opts.domain, "--domain"); // throws on a broken address
 const name = opts.name ?? slug.charAt(0).toUpperCase() + slug.slice(1);
 
-// Versions of Eleventy and Playwright: the same as in every other game.
-const lock = JSON.parse(readFileSync(join(ROOT, "package-lock.json"), "utf8"));
-const version = (pkg) => lock.packages[`node_modules/${pkg}`]?.version ?? "*";
-
 // ---------- copy the template, fill in the placeholders ----------
 
 cpSync(TEMPLATE, dir, { recursive: true });
@@ -76,9 +71,7 @@ const fillTexts = (value) => JSON.parse(fill(JSON.stringify(value)));
 const fill = (text) =>
   text
     .replaceAll("__SLUG__", slug)
-    .replaceAll("__NAME__", name)
-    .replaceAll("__ELEVENTY__", version("@11ty/eleventy"))
-    .replaceAll("__PLAYWRIGHT__", version("@playwright/test"));
+    .replaceAll("__NAME__", name);
 for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) {
   if (!entry.isFile()) continue;
   const file = join(entry.parentPath, entry.name);
@@ -211,7 +204,7 @@ writeFileSync(
 
 console.log(`✓ games/${slug}/ created from scripts/new-game/template/ (family ${opts.family}: ${sections.join(", ")})`);
 
-// ---------- icons, package-lock.json, README ----------
+// ---------- icons, README ----------
 
 const run = (label, args, { optional = false } = {}) => {
   const result = spawnSync(args[0], args.slice(1), { cwd: ROOT, stdio: "inherit" });
@@ -222,7 +215,6 @@ const run = (label, args, { optional = false } = {}) => {
 };
 
 run("app icons", [process.execPath, "scripts/generate-icons.js", slug], { optional: true });
-if (!opts["skip-install"]) run("npm install", ["npm", "install", "--no-audit", "--no-fund"]);
 run("README table", [process.execPath, "scripts/readme-games.js"]);
 
 console.log(`

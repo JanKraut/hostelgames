@@ -5,7 +5,6 @@
   "type": "module",
   "workspaces": [
     "packages/*",
-    "games/*",
     "hub"
   ],
   "scripts": {
@@ -16,5 +15,8 @@
     "serve": "node packages/core/scripts/serve.js _site /hostelgames/",
     "new-game": "node scripts/new-game/index.js",
     "readme": "node scripts/readme-games.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
   }
 }

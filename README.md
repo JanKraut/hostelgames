@@ -21,12 +21,14 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `scripts/build-all.js` | Baut Hub und alle Spiele in ein gemeinsames `_site/` |
 | `scripts/run.js` | `npm start/test/check -- <slug>` für ein Spiel |
 | `scripts/new-game/` | Legt ein neues Spiel an (`npm run new-game`): `index.js`, Vorlage `template/`, Spielfamilien `families.js` und `families/` |
+| `scripts/run.js`, `scripts/build-all.js` | Starten Prüfung, Build, Dev-Server und Tests eines Spiels (`npm run build -- <slug>` usw.) bzw. bauen alles nach `_site/` |
 | `scripts/readme-games.js` | Schreibt die Tabelle „Alle Spiele“ aus den `game.json`-Dateien |
 | `scripts/ci/` | `plan.js` (mit Tests) bestimmt, welche Spiele getestet und deployt werden (geänderte Dateien) |
 | `.github/workflows/ci.yml` | Build und Tests bei jedem Push und Pull Request; auf `main` danach **automatisches Deployment** auf Github Pages |
 
-Die Workspaces (npm) sind `packages/*`, `games/*` und `hub`. Abhängigkeiten werden einmal im Root
-installiert.
+Die Workspaces (npm) sind `packages/*` und `hub`. Spiele sind keine eigenen Pakete: Sie haben weder `package.json`
+noch Configs. `scripts/run.js` startet Eleventy und Playwright im Ordner des Spiels mit der Konfiguration
+aus dem Core (`packages/core/config/`). Abhängigkeiten werden einmal im Root installiert.
 
 ### Aufbau eines Spiels
 
@@ -39,7 +41,6 @@ liegen nur seine eigenen Inhalte:
 | Pfad | Inhalt |
 | --- | --- |
 | `game.json` | Einzige Quelle für Name, Kategorie, Domain, Status, Sprachen, Seiten, Steckbrief, ähnliche Spiele |
-| `eleventy.config.js`, `playwright.config.js` | je eine Zeile, übernehmen die Konfiguration aus dem Core |
 | `src/index.njk` | Regelseite (`/`, `/de/` …), ohne Front Matter: Adresse, Layout, Titel, Kopf, Weiter-Kästen, Teilen-Box und Footer setzt der Core |
 | `src/strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk` | optionale weitere Seiten, müssen zu `pages` in `game.json` passen |
 | `src/_includes/hero-art.njk`, `factsheet-art.njk` | eigene Grafiken für Kopfbereich und Steckbrief (optional: `notfound-art.njk`, `quiz-stage.njk`) |
@@ -112,8 +113,8 @@ npm run new-game -- --families    # Familien mit Kurzbeschreibung
 ```
 
 Das Script (`scripts/new-game/index.js`, Vorlage in `scripts/new-game/template/`, Familien in `scripts/new-game/families.js`)
-legt `games/<slug>/` fertig an: `game.json` (`draft`, `en` + `de`, Seiten, `sections`), `package.json`,
-Configs, `CLAUDE.md`, `README.md`, die Seiten in der einheitlichen Gliederung, Texte de/en,
+legt `games/<slug>/` fertig an: `game.json` (`draft`, `en` + `de`, Seiten, `sections`),
+`CLAUDE.md`, `README.md`, die Seiten in der einheitlichen Gliederung, Texte de/en,
 Kopf- und Steckbrief-Bild, ein Platzhalter-Favicon mit den App-Icons und `tests/site.spec.js`.
 
 Die **Familie** bestimmt die Regelseite: Abschnitte mit passenden Bausteinen und ersten Texten, Quizfragen
@@ -129,8 +130,8 @@ Spielablauf, Wertung (`--category dice`/`drinking` = Familie `dice`/`drinking`).
 | `dice` | Würfelspiele (Kniffel, Jule) | Spielablauf mit Beispielwurf, Wertung, Würfel im Kopf und im Quiz |
 | `drinking` | Trinkspiele (King’s Cup) | Spielablauf, Kartenregeln, Verantwortungsvoll spielen |
 
-Ein neuer Baustein oder eine neue Familie: `SECTIONS` bzw. `FAMILIES` in `scripts/new-game/families.js`. Danach aktualisiert es `package-lock.json` (`npm install`) und die Tabelle
-„Alle Spiele“. Im Root muss sonst nichts geändert werden, in `ci.yml` auch nicht.
+Ein neuer Baustein oder eine neue Familie: `SECTIONS` bzw. `FAMILIES` in `scripts/new-game/families.js`. Danach aktualisiert es die Tabelle
+„Alle Spiele“. Im Root muss sonst nichts geändert werden, auch nicht `package.json`, `package-lock.json` oder `ci.yml`.
 
 Danach nur noch Inhalt:
 
