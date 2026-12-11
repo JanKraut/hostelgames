@@ -22,7 +22,7 @@ Neues Spiel: `npm run new-game -- <slug> --name "Name" [--family trick|shedding|
 `TODO`-Texte (de + en, `npm run check -- <slug>` listet sie), `CLAUDE.md` und Bilder füllen. Kein anderes Spiel als Vorlage lesen.
 Verfügbare Core-Makros, CSS-Klassen, Tokens, Standard-Keys und Quiz-/Block-Helfer: `docs/core-components.md` (statt `packages/core/` einzeln zu lesen).
 
-Vor jedem Commit: `npm run check -- <slug>`, `npm run build -- <slug>`, `npm test -- <slug>`.
+Vor jedem Commit: `npm run check -- <slug>`, `npm run build -- <slug>`, `npm test -- <slug>` (am Hub: `hub` statt `<slug>`).
 
 Lesesperre (`.claude/settings.json`): `package-lock.json`, `_site/`, Bilder (`*.png`, `*.ico`) und die
 erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-logo.py`).

@@ -69,7 +69,7 @@ jobs:
         with:
           path: _site
 
-  # Browser tests of each changed game, split into shards (testShards in game.json).
+  # Browser tests of each changed site (games and the hub), split into shards (testShards in game.json, hub.json).
   # The Playwright image already contains Chromium and its system libraries.
   test:
     name: Test ${{ matrix.slug }} ${{ matrix.shard }}
@@ -99,8 +99,8 @@ jobs:
         with:
           name: playwright-report-${{ matrix.slug }}-${{ strategy.job-index }}
           path: |
-            games/${{ matrix.slug }}/playwright-report/
-            games/${{ matrix.slug }}/test-results/
+            ${{ matrix.dir }}/playwright-report/
+            ${{ matrix.dir }}/test-results/
           retention-days: 14
 
   # One deployment per changed site (each game, the hub) to its own domain. On Hetzner the FTP

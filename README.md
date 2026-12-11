@@ -16,7 +16,7 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `packages/core/` | **`@hostelgames/core`**: gemeinsamer Kern aller Seiten, siehe [README](packages/core/README.md) |
 | `games/<slug>/` | Ein Spiel, eigene Eleventy-Seite mit `game.json`, Texten, Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
-| `hub/lib/` | Daten und Ansichten des Hubs als reine Funktionen, unabhängig vom Generator: `data.js` (`hubData(site)`: Sprachen, eigene Seiten `HUB_PAGES`, Kategorien, Filterseiten, Menü `MENU`), `view.js` (was jede Vorlage zeigt, in den Vorlagen als `views.<name>(…)`). `hub/src/_data/*.js` reichen nur je einen Teil von `hubData` weiter. Tests: `hub/test/` (laufen mit `npm test -w @hostelgames/core`) |
+| `hub/lib/` | Daten und Ansichten des Hubs als reine Funktionen, unabhängig vom Generator: `data.js` (`hubData(site)`: Sprachen, eigene Seiten `HUB_PAGES`, Kategorien, Filterseiten, Menü `MENU`), `view.js` (was jede Vorlage zeigt, in den Vorlagen als `views.<name>(…)`). `hub/src/_data/*.js` reichen nur je einen Teil von `hubData` weiter. Tests: `hub/test/` (Unit-Tests, laufen mit `npm test -w @hostelgames/core`), `hub/tests/site.spec.js` (Browser-Tests aller Hub-Seiten in allen Sprachen, `npm test -- hub`, Config `hub/playwright.config.js`) |
 | `hub/src/<name>.njk` | Eigene Seiten des Hubs (Textseiten und Werkzeuge): Liste `HUB_PAGES` in `hub/lib/data.js`, Adressen aus `hubRoutes` (`packages/core/lib/routes.js`), Rahmen `layouts/hub.njk` (Kopf nur dort: `head-start.njk` / `head-page.njk`), Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
 | `hub/src/_includes/hubnav.njk`, `hubmenu.njk` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien `MENU` in `hub/lib/data.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
 | `scripts/new-game/` | Legt ein neues Spiel an (`npm run new-game`): `index.js`, Vorlage `template/`, Spielfamilien `families.js` und `families/` |
@@ -85,7 +85,7 @@ npm run build -- shithead    # nur ein Spiel bauen (Ausgabe games/shithead/_site
 npm run build                # alles nach _site/ (Hub + alle Spiele)
 npm run serve                # _site/ ansehen: http://localhost:8080/hostelgames/
 npm run check -- shithead    # Übersetzungen eines Spiels prüfen (ohne Namen: alle + README-Tabelle)
-npm test -- shithead         # Tests eines Spiels (vorher bauen); ohne Namen: alle
+npm test -- shithead         # Tests eines Spiels (vorher bauen); npm test -- hub für hostelgames.com; ohne Namen: alle
 npm run new-game -- skat --name "Skat"   # neues Spiel anlegen, siehe unten
 npm run compare              # Build von main gegen den Arbeitsstand vergleichen, siehe unten
 ```

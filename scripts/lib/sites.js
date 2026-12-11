@@ -3,7 +3,7 @@
 // are installed once in the root and run in the site's folder.
 //
 //   games/<slug>/   config packages/core/config/eleventy.js (the same for every game)
-//   hub/            config hub/eleventy.config.js (its own pages and data), no tests
+//   hub/            config hub/eleventy.config.js (its own pages and data), tests with hub/playwright.config.js
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,13 +18,13 @@ const HUB = {
   dir: join(ROOT, "hub"),
   config: join(ROOT, "hub/eleventy.config.js"),
   check: ["--dir", "i18n", "--languages", "src/_data/languages.js"],
-  tests: false,
+  tests: join(ROOT, "hub/playwright.config.js"),
 };
 
-/** Folder, Eleventy config, arguments of the translation check and whether it has browser tests. */
+/** Folder, Eleventy config, arguments of the translation check and the Playwright config of its browser tests. */
 export function site(name) {
   if (name === "hub") return HUB;
-  return { dir: join(ROOT, "games", name), config: join(CORE, "config/eleventy.js"), check: [], tests: true };
+  return { dir: join(ROOT, "games", name), config: join(CORE, "config/eleventy.js"), check: [], tests: join(CORE, "config/playwright.js") };
 }
 
 /** Command lines (each [program, ...args]) of a script for one site, run in its folder. */
@@ -38,7 +38,7 @@ export function commands(script, { config, check, tests }, rest = []) {
     case "start":
       return [[...eleventy, "--serve", ...rest]];
     case "test":
-      return tests ? [[node, PLAYWRIGHT, "test", `--config=${join(CORE, "config/playwright.js")}`, ...rest]] : [];
+      return tests ? [[node, PLAYWRIGHT, "test", `--config=${tests}`, ...rest]] : [];
     default:
       return undefined;
   }
