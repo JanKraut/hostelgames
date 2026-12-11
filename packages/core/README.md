@@ -38,6 +38,7 @@ seinem eigenen `_includes/` anlegt.
 | `lib/languages.js` | Alle Sprachen (Flagge, Name, Fallback, Menü-Reihenfolge); `createLanguages(site, i18nDir)` baut daraus die Sprachen eines Spiels |
 | `test/` | Tests ohne Browser: `npm test -w @hostelgames/core` |
 | `testing/playwright.js` | `@hostelgames/core/testing` für die Playwright-Tests der Spiele: `test` (scheitert bei JavaScript-Fehlern), `pathOf`, `open`, `siteTests({ languages, site, quiz })` – alles, was jedes Spiel braucht, gesteuert über `game.json` (Kopf, Menüs, Flaggen, externe Links, Asset-Versionierung, QR-Popup, Footer, Self-Contained/Icons/Manifest, Offline-Smoketest, Ohne-JS, Teilen-Box, #-Links, schmale Handys, Reiter, Steckbrief, FAQ, Sprach-Weiterleitung, 404, Structured Data) und das Übungsquiz auf den Seiten in `quiz` |
+| `lib/content.js` | Inhalt von Regeln, Strategie und Kurzanleitung als Daten (`sections`, `strategySections`, `quickstart` der game.json): Aufbau oben in der Datei, Prüfung (`contentProblems`), Texte (`sectionsOf`, `quickOf`), Sonderfälle (`figuresOf`). Die Seite baut `pages/content.njk`; Sonderfälle sind Makros in der Seitendatei des Spiels |
 | `lib/slots.js` | Steckplätze: welche Core-Bausteine ein Spiel in `src/_includes/` ersetzen darf (`SLOTS`); `slotProblems` meldet andere ersetzte Core-Bausteine (`npm run check`, Core-Test) |
 | `lib/routes.js` | Alle Seiten mit Adresse, unabhängig vom Generator: `gameRoutes` (Seiten eines Spiels je Sprache, Titel/Beschreibung aus `seo`), `hubRoutes` (Startseite und Hub-Seiten mit übersetztem Ordner aus `<key>.slug`), `SUBPATHS`, `translatedSubpaths` |
 | `lib/output.js` | Was ein Build außer den Seiten enthält, unabhängig vom Generator: `copiedFiles` (Core-Assets, Schriften, QR-Bibliothek, `src/assets/`, `favicon.ico`, Manifest/`.htaccess` eines Spiels), `writtenFiles` (`core.css`, `fonts.css`, Sitemap, Manifest), `finishBuild` schreibt sie nach dem Build und zuletzt den Service Worker |
@@ -126,5 +127,5 @@ unbalancierte/abweichende HTML-Tags, tote `#abschnitt`-Links und Abweichungen zw
 und den JSON-Dateien sind in allen Sprachen Fehler. Nummerierte Texte (`faq1q`, `var1`, `playS1h` …)
 sind ein Fehler; Werte, die kein Text sind (Antwort und Bild einer Quizfrage), müssen in jeder Sprache
 gleich sein. Für die Regelseite prüft es `sections` der `game.json`: jeder Abschnitt existiert in
-`src/index.njk` (samt eingebundener Teile) und hat `rules.nav.<id>`; `steps(r.<abschnitt>S)` braucht
+`src/rules.njk` (samt eingebundener Teile) und hat `rules.nav.<id>`; `steps(r.<abschnitt>S)` braucht
 den Abschnitt.

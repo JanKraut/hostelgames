@@ -31,7 +31,8 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
 - **Bei Arbeit an einem Spiel nur Dateien in `games/<slug>/` ändern.** Fehlt etwas im Core, Jan fragen.
 - **Core-Bausteine nur über die Steckplätze ersetzen** (`src/_includes/`, Liste in `packages/core/lib/slots.js`: `hero-art`, `factsheet-*`, `quiz-stage`, `quiz-data`, `notfound-art`); `npm run check` meldet alles andere.
 - **Eigene Styles nur in `src/assets/styles.css`** (Ausnahme: Bot-Spiel in `src/assets/game/`).
-- **Neue Seite:** Datei in `src/` anlegen UND in `pages` der `game.json` eintragen (sonst bricht der Build ab).
+- **Neue Seite:** in `pages` der `game.json` eintragen; Regeln, Strategie und Kurzanleitung entstehen aus `sections`, `strategySections` und `quickstart` der `game.json`, Werkzeug-Seiten (`scoresheet.njk`, `play.njk`) brauchen ihre Datei in `src/`.
+- **Seitendateien (`src/rules.njk`, `strategy.njk`, `quickstart.njk`) nur für Sonderfälle:** Makros, aufgerufen mit `{ "figure": "<name>" }` in der `game.json` (Aufbau: `docs/core-components.md`, Übersicht `docs/sonderfaelle.md`, `npm run readme` aktualisiert sie). Absätze, Listen, Unterüberschriften, Schritte und Tipps nie als HTML, sondern als Baustein in der `game.json`.
 - **Weiter-Kästen und Teilen-Box** setzt der Core auf jeder Seite (`packages/core/lib/next.js`) – nie selbst bauen.
 - **Live gehen:** Neue Spiele bleiben `draft`, bis Jan sie freigibt (`status` in `game.json` nur auf Wunsch von Jan ändern).
 - **Kein Spiel gegen Bots (`play`, Engine, Bots), solange Jan es nicht ausdrücklich für dieses Spiel sagt** – auch nicht als Entwurf oder Vorbereitung.
@@ -44,10 +45,9 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
   Abschnitte (eigene IDs), `scoring` (falls es eine Wertung/ein Spielende gibt), `variants`, `faq`,
   danach das Quiz (`practice`, steht bei jedem Spiel in `sections`). Abweichen nur mit gutem Grund, z. B.
   Grundlagen, ohne die man den Ablauf nicht versteht, vor `how-to-play` (Kartenwerte, Trümpfe, Reizen),
-  oder was erst nach der Wertung passiert (Kartentausch vor der nächsten Runde) nach `scoring`. **Die Abschnitte stehen nur in `sections` der `game.json`** – daraus entsteht die
-  Abschnittsleiste (Beschriftung `rules.nav.<anker-id>`); `npm run check` und die Tests prüfen die Seite dagegen.
-  Neuer Abschnitt: `{% call section("…", r.…H, r.…Lead) %}` in `src/index.njk`, ID in `sections`, Text in `rules.nav`.
-- **Strategieseite** genauso: Abschnitte nur in `strategySections` der `game.json` (Beschriftung
+  oder was erst nach der Wertung passiert (Kartentausch vor der nächsten Runde) nach `scoring`. **Die Abschnitte stehen nur in `sections` der `game.json`** – mit ihrem Inhalt; daraus entstehen Seite und
+  Abschnittsleiste (Beschriftung `rules.nav.<anker-id>`). Neuer Abschnitt: `{ "id", "h", "lead"?, "content" }` in `sections`, Text in `rules.nav`.
+- **Strategieseite** genauso: Abschnitte mit Inhalt nur in `strategySections` der `game.json` (Beschriftung
   `strategy.nav.<anker-id>`, Standard für `principle` und `mistakes`), keine Mindestanzahl.
 - **Kopfbild:** jedes Spiel hat ein eigenes (`src/_includes/hero-art.njk`).
 - **Quiz:** Block am Ende der Regelseite und der Kurzanleitung, kein eigener Reiter. Feste Fragen nur in `quiz.json`

@@ -1,34 +1,25 @@
-{#- Quickstart: kompakter Spickzettel für Jule – Grundregel, Hin- und Rückweg mit
-    Würfeln, Umdrehen & Gewinnen, Stumme Jule. Texte unter `quick`. -#}
+{#- Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro chPath() -%}
 {%- from "dice.njk" import die -%}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
+<div class="ch-path" role="img" aria-label="{{ k.pathAlt }}">
+  <div class="ch-row">
+    <span class="ch-dir">{{ t.rules.sheetUp }} →</span>
+    <span class="ch-dice">{%- for n in range(1, 7) %}{{ die(n, "fs") }}{% endfor -%}</span>
+  </div>
+  <div class="ch-row">
+    <span class="ch-dir">← {{ t.rules.sheetDown }}</span>
+    <span class="ch-dice">{%- for n in [6, 5, 4, 3, 2, 1] %}{{ die(n, "fs") }}{% endfor -%}</span>
+  </div>
+</div>
+{%- endmacro %}
 
-<main class="wrap quick">
-  {% call cheatSheet(k.h) %}
-      {{ chRule("1×", k.ruleH, k.rule) }}
-
-      {% call chBlock(k.pathH) %}
-        <div class="ch-path" role="img" aria-label="{{ k.pathAlt }}">
-          <div class="ch-row">
-            <span class="ch-dir">{{ t.rules.sheetUp }} →</span>
-            <span class="ch-dice">{%- for n in range(1, 7) %}{{ die(n, "fs") }}{% endfor -%}</span>
-          </div>
-          <div class="ch-row">
-            <span class="ch-dir">← {{ t.rules.sheetDown }}</span>
-            <span class="ch-dice">{%- for n in [6, 5, 4, 3, 2, 1] %}{{ die(n, "fs") }}{% endfor -%}</span>
-          </div>
-        </div>
-        <p class="ch-note">{{ k.turnaround | safe }}</p>
-      {% endcall %}
-
-      {% call chBlock(t.rules.winH) %}
-        <p>{{ k.win | safe }}</p>
-      {% endcall %}
-
-      {{ chRule("🤫", t.rules.silentH, k.silent, "ch-emoji") }}
-  {% endcall %}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro chRule() -%}
+{%- from "blocks.njk" import chRule -%}
+{%- set t = lang.t -%}
+{%- set k = t.quick -%}
+{{ chRule("🤫", t.rules.silentH, k.silent, "ch-emoji") }}
+{%- endmacro %}

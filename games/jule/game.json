@@ -5,8 +5,31 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart"],
-  "sections": ["setup", "how-to-play", "back", "scoring", "silent", "variants", "faq", "practice"],
-  "strategySections": ["principle", "odds", "silent-tactics", "variants-guide", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": ["setup1", "setup2", "setup3"] }, { "p": "setupP" }] },
+    { "id": "how-to-play", "h": "turnH", "lead": "turnLead", "content": [{ "steps": "playS" }, { "sub": "exH" }, { "figure": "rolls" }, { "p": "exP" }] },
+    { "id": "back", "h": "backH", "lead": "backLead", "content": [{ "figure": "jsheet" }, { "p": "backP" }] },
+    { "id": "scoring", "h": "winH", "lead": "winLead", "content": [{ "sub": "scoreH" }, { "p": "scoreP" }, { "list": ["score1", "score2"] }] },
+    { "id": "silent", "h": "silentH", "lead": "silentLead", "content": [{ "figure": "silent" }, { "p": "silentP" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "odds", "h": "oddsH", "lead": "oddsLead", "content": [{ "figure": "odds" }, { "note": "oddsNote" }, { "strats": "oddsItems" }] },
+    { "id": "silent-tactics", "h": "silentH", "lead": "silentLead", "content": [{ "strats": "silentItems" }, { "warn": "silentWarn" }] },
+    { "id": "variants-guide", "h": "varH", "lead": "varLead", "content": [{ "strats": "varItems" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "1×" },
+      { "block": "pathH", "content": [{ "figure": "chPath" }, { "note": "turnaround" }] },
+      { "block": "/rules.winH", "content": [{ "p": "win" }] },
+      { "figure": "chRule" }
+    ]
+  },
   "related": [],
   "players": { "min": 2, "max": 10 },
   "duration": "10–20 min",

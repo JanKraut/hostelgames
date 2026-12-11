@@ -30,7 +30,7 @@
 //     no second line under the heading);
 //   - HTML tags are balanced and the same tags as in the default language are used;
 //   - links to #sections point to sections that exist in one of the --templates.
-// The rules page (src/index.njk): every anchor in "sections" of game.json is a section there (or in a
+// The rules page (src/rules.njk): every anchor in "sections" of game.json is a section there (or in a
 // part it includes) and has its label rules.nav.<id> (lib/games.js checks the standard anchors and
 // their order); the old anchors (turn, winning, round-end, endgame) are an error. Step lists are
 // named <section>S (setupS, playS for how-to-play …) after a section of the page.
@@ -49,6 +49,8 @@ import { parseArgs } from "node:util";
 import { standardTexts } from "../lib/languages.js";
 import { COMMON, readTexts, textFiles, textLanguages } from "../lib/texts.js";
 import { slotProblems } from "../lib/slots.js";
+import { NAMESPACES, contentKeys, figuresOf, fromData } from "../lib/content.js";
+import { PAGES } from "../lib/games.js";
 
 const { values: args } = parseArgs({
   options: {
@@ -145,6 +147,8 @@ const idsIn = (text) => [
   ...(/\{%-?\s*include "quiz\.njk"/.test(text) ? ["practice"] : []),
 ];
 const sectionIds = new Set(TEMPLATES.flatMap((file) => idsIn(readFileSync(file, "utf8"))));
+// Pages built from data (lib/content.js): their sections are those in game.json.
+for (const page of ["rules", "strategy"]) if (GAME && fromData(GAME, page)) for (const id of page === "rules" ? GAME.sections : GAME.strategySections) sectionIds.add(id);
 
 // ---------- languages file and JSON files match ----------
 
@@ -260,27 +264,29 @@ const withParts = (text, seen = new Set()) =>
     return withParts(readFileSync(file, "utf8"), seen);
   }).join("");
 
-const RULES_PAGE = resolve("src/index.njk");
-if (GAME && existsSync(RULES_PAGE)) {
+const RULES_PAGE = resolve("src/rules.njk");
+if (GAME && fromData(GAME, "rules")) {
+  for (const id of GAME.sections) if (!english[`rules.nav.${id}`]) report(DEFAULT, `rules.nav.${id}`, `missing: label of section "${id}" in the section bar`);
+} else if (GAME && existsSync(RULES_PAGE)) {
   const page = readFileSync(RULES_PAGE, "utf8");
   const ids = new Set(idsIn(withParts(page)));
   for (const id of GAME.sections ?? []) {
-    if (!ids.has(id)) report("game.json", "sections", `"${id}" is not a section of src/index.njk`);
+    if (!ids.has(id)) report("game.json", "sections", `"${id}" is not a section of src/rules.njk`);
     if (!english[`rules.nav.${id}`]) report(DEFAULT, `rules.nav.${id}`, `missing: label of section "${id}" in the section bar`);
   }
   for (const key of Object.keys(flatten(texts[DEFAULT] ?? {}))) {
     const [, id] = key.match(/^rules\.nav\.(.+)$/) ?? [];
     if (id && !GAME.sections?.includes(id)) report(DEFAULT, key, `"${id}" is not in "sections" of game.json`);
   }
-  if (/\{\{\s*secnav\(/.test(page)) report("src/index.njk", null, `remove secnav(…): the section bar comes from "sections" in game.json`);
+  if (/\{\{\s*secnav\(/.test(page)) report("src/rules.njk", null, `remove secnav(…): the section bar comes from "sections" in game.json`);
   const OLD = { turn: "how-to-play", winning: "scoring", "round-end": "scoring", endgame: "scoring" };
-  for (const [old, now] of Object.entries(OLD)) if (ids.has(old)) report("src/index.njk", null, `section #${old}: use #${now} (standard anchors of the rules page)`);
+  for (const [old, now] of Object.entries(OLD)) if (ids.has(old)) report("src/rules.njk", null, `section #${old}: use #${now} (standard anchors of the rules page)`);
   // Step lists: named after the anchor of the section + "S" (r.setupS, r.playS for how-to-play, r.swapS …).
   for (const [call, name] of page.matchAll(/\{\{\s*steps\(\s*(?:\w+\.)*(\w+)\s*[,)]/g)) {
-    if (!/^[a-z][a-zA-Z]*S$/.test(name) || call.trim().endsWith(",")) report("src/index.njk", null, `${call.replace(/^\{\{\s*/, "").trim()}…: use steps(r.<section>S), e.g. r.setupS, r.playS (how-to-play), r.swapS`);
+    if (!/^[a-z][a-zA-Z]*S$/.test(name) || call.trim().endsWith(",")) report("src/rules.njk", null, `${call.replace(/^\{\{\s*/, "").trim()}…: use steps(r.<section>S), e.g. r.setupS, r.playS (how-to-play), r.swapS`);
     else {
       const section = name === "playS" ? "how-to-play" : name.slice(0, -1);
-      if (!ids.has(section)) report("src/index.njk", null, `steps(r.${name}): there is no section #${section}`);
+      if (!ids.has(section)) report("src/rules.njk", null, `steps(r.${name}): there is no section #${section}`);
     }
   }
 }
@@ -288,7 +294,9 @@ if (GAME && existsSync(RULES_PAGE)) {
 // ---------- sections of the strategy page (game.json "strategySections") ----------
 
 const STRATEGY_PAGE = resolve("src/strategy.njk");
-if (GAME?.strategySections && existsSync(STRATEGY_PAGE)) {
+if (GAME?.strategySections && fromData(GAME, "strategy")) {
+  for (const id of GAME.strategySections) if (!english[`strategy.nav.${id}`]) report(DEFAULT, `strategy.nav.${id}`, `missing: label of section "${id}" in the section bar of the strategy page`);
+} else if (GAME?.strategySections && existsSync(STRATEGY_PAGE)) {
   const page = readFileSync(STRATEGY_PAGE, "utf8");
   const ids = new Set(idsIn(withParts(page)));
   // Sections from a list in the texts: {% for phase in s.phases %}{% call section(phase.id, …) %} → ids of strategy.phases.
@@ -304,6 +312,26 @@ if (GAME?.strategySections && existsSync(STRATEGY_PAGE)) {
     if (id && !GAME.strategySections.includes(id)) report(DEFAULT, key, `"${id}" is not in "strategySections" of game.json`);
   }
   if (/\{\{\s*secnav\(/.test(page)) report("src/strategy.njk", null, `remove secnav(…): the section bar comes from "strategySections" in game.json`);
+}
+
+// ---------- pages built from data: texts and special parts (lib/content.js) ----------
+
+if (GAME) {
+  for (const page of ["rules", "strategy", "quickstart"].filter((p) => GAME.pages.includes(p) && fromData(GAME, p))) {
+    const file = `src/${PAGES[page]}`;
+    const special = existsSync(resolve(file)) ? readFileSync(resolve(file), "utf8") : "";
+    const defined = [...special.matchAll(/\{%-?\s*macro\s+(\w+)\s*\(/g)].map((m) => m[1]);
+    const called = figuresOf(GAME, page).map((figure) => figure.name);
+    for (const name of called) if (!defined.includes(name)) report(file, null, `{ "figure": "${name}" } in game.json, but there is no {% macro ${name}() %} here`);
+    // Macros that are not figures may be helpers of figures (called in the same file).
+    for (const name of defined) if (!called.includes(name) && !new RegExp(`\\b${name}\\(`).test(special.replace(new RegExp(`macro\\s+${name}\\b`), ""))) report(file, null, `{% macro ${name}() %} is not used – call it from game.json ({ "figure": "${name}" }) or remove it`);
+    if (special && !defined.length) report(file, null, "page file without special parts – remove it");
+    // Every text key of the content exists in the default language.
+    for (const key of contentKeys(GAME, page)) {
+      const path = key.startsWith("/") ? key.slice(1) : `${NAMESPACES[page]}.${key}`;
+      if (!(path in english) && !Object.keys(english).some((k) => k.startsWith(`${path}.`))) report(DEFAULT, path, `missing: used in "${page}" of game.json`);
+    }
+  }
 }
 
 // ---------- "Weiter"-Kästen: only from the core (lib/next.js), never built by a game ----------
