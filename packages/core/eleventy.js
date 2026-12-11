@@ -22,6 +22,7 @@
 //     names, statistics, game over; only for games with "play" in game.json
 //   - assets/core/scoresheet.js and scoresheet-rounds.js: engine of the online score sheet
 //     (includes/sheet.njk), started by the game's own assets/scoresheet.js with the rules of the game
+//   - the functions of lib/view.js as globals of the templates (what a page shows, worked out in JS)
 //   - the shared includes in includes/ (header with menu, language menu, flags, footer,
 //     tracking, playing cards, share box, language redirect, layouts/game.njk);
 //     a site's own _includes win if a file has the same name
@@ -44,6 +45,7 @@ import { PAGES } from "./lib/games.js";
 import { gameRoutes } from "./lib/routes.js";
 import { fromData, quickOf, sectionsOf } from "./lib/content.js";
 import { nextStepItems } from "./lib/next.js";
+import * as view from "./lib/view.js";
 import { CORE, CORE_ASSETS, assetVersion, copiedFiles, finishBuild, hasOwnManifest } from "./lib/output.js";
 
 // Data of the core's own 404 template: one page (size larger than the number of languages), no layout of a page.
@@ -91,6 +93,8 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
   eleventyConfig.addGlobalData("siteFiles", siteFiles);
   // "Weiter"-Kästen at the end of every game page (lib/next.js, used by the layout)
   eleventyConfig.addNunjucksGlobal("nextStepItems", nextStepItems);
+  // What the templates show (lists, links, texts by page, head of a page): lib/view.js, by name.
+  for (const [name, value] of Object.entries(view)) if (typeof value === "function") eleventyConfig.addNunjucksGlobal(name, value);
 
   // ---------- Shared includes ----------
   // Nunjucks looks in the site's own _includes first, then in core/includes.

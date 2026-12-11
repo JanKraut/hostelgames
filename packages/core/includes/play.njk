@@ -9,11 +9,11 @@
     All texts of `game` go to the script as JSON (#game-text). -#}
 {%- set t = lang.t -%}
 {%- set g = t.game -%}
-{%- set o = playOptions or {} -%}
-{%- set botChoices = o.bots or [1, 2, 3, 4] -%}
-{%- set botsDefault = o.botsDefault or 2 -%}
-{%- set levels = o.levels or ["easy", "normal"] -%}
-{%- set levelDefault = o.levelDefault or "normal" -%}
+{%- set o = playSettings(playOptions) -%}
+{%- set botChoices = o.bots -%}
+{%- set botsDefault = o.botsDefault -%}
+{%- set levels = o.levels -%}
+{%- set levelDefault = o.levelDefault -%}
 <main class="wrap game">
   <!-- 1. Settings -->
   <section id="setup" class="js-only gamebox">

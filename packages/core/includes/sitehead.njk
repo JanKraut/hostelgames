@@ -25,19 +25,14 @@
   {% include "gamelogo.njk" %}
   <a class="gamename" href="{{ lang.path }}">{{ game.name }}</a>
   {#- Links to the pages of the game, in the order of "pages" in game.json; the game against
-      bots last, as "Play online". Only with more than one page. -#}
-  {%- set known = { "rules": ["", t.pgRules], "strategy": ["strategy/", t.pgStrategy], "quickstart": ["quickstart/", t.pgQuick], "scoresheet": ["scoresheet/", t.pgSheet] } -%}
-  {%- set tabs = [] -%}
-  {%- for name in game.pages -%}
-  {%- if known[name] %}{% set tabs = (tabs.push(known[name]), tabs) %}{% endif -%}
-  {%- endfor -%}
-  {%- if "play" in game.pages %}{% set tabs = (tabs.push(["play/", nt.navPlay, true]), tabs) %}{% endif -%}
-  {%- if tabs.length > 1 %}
+      bots last, as "Play online". Only with more than one page (lib/view.js pageTabs). -#}
+  {%- set tabs = pageTabs(game, t, nt, lang.path, here) -%}
+  {%- if tabs.length %}
   <nav class="pagetabs" aria-label="{{ t.pgLabel }}">
     <ul>
       {%- for p in tabs %}
-      <li><a href="{{ lang.path }}{{ p[0] }}"{% if p[0] == here %} aria-current="page"{% endif %}{% if p[2] %} class="tab-play"{% endif %}>
-        {%- if p[2] %}<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>{% endif %}{{ p[1] }}</a></li>
+      <li><a href="{{ p.href }}"{% if p.current %} aria-current="page"{% endif %}{% if p.play %} class="tab-play"{% endif %}>
+        {%- if p.play %}<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>{% endif %}{{ p.label }}</a></li>
       {%- endfor %}
     </ul>
   </nav>
@@ -75,10 +70,9 @@
           </div>
           <div class="navcol">
             <div class="navcap">{{ nt.navCats }}</div>
-            {%- set catNames = { "cards": ["🃏", nt.navCards], "dice": ["🎲", nt.navDice], "drinking": ["🍻", nt.navDrinking] } %}
             <ul>
-              {%- for cat in links.categories %}
-              <li><a href="{{ cat.href }}"><span class="navemoji" aria-hidden="true">{{ catNames[cat.key][0] }}</span>{{ catNames[cat.key][1] }}</a></li>
+              {%- for cat in menuCategories(links.categories, nt) %}
+              <li><a href="{{ cat.href }}"><span class="navemoji" aria-hidden="true">{{ cat.emoji }}</span>{{ cat.label }}</a></li>
               {%- endfor %}
               <li class="navsep" aria-hidden="true"></li>
               <li><a href="{{ links.noGear }}">{{ nt.navNoGear }}</a></li>

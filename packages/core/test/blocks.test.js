@@ -4,9 +4,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import nunjucks from "nunjucks";
+import * as view from "../lib/view.js";
 
 const INCLUDES = fileURLToPath(new URL("../includes/", import.meta.url));
 const env = new nunjucks.Environment(new nunjucks.FileSystemLoader(INCLUDES), { autoescape: true });
+// The globals the core plugin gives every template (lib/view.js).
+for (const [name, value] of Object.entries(view)) if (typeof value === "function") env.addGlobal(name, value);
 /** Renders a template string with the core includes; whitespace collapsed for easier matching. */
 const render = (source, data = {}) => env.renderString(source, data).replace(/\s+/g, " ").trim();
 const count = (html, needle) => html.split(needle).length - 1;

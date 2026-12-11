@@ -10,8 +10,8 @@
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </summary>
   <ul>
-    {%- for l in languages %}
-    <li><a href="{{ l.path }}{{ subpaths[l.code] if subpaths else (subpath or '') }}" hreflang="{{ l.htmlLang }}" lang="{{ l.htmlLang }}" data-lang="{{ l.code }}"{% if l.code == lang.code %} aria-current="page"{% endif %}><span class="flag" aria-hidden="true">{{ flag(l.code) }}</span>{{ l.name }}</a></li>
+    {%- for l in languageLinks(languages, lang, subpath, subpaths) %}
+    <li><a href="{{ l.href }}" hreflang="{{ l.htmlLang }}" lang="{{ l.htmlLang }}" data-lang="{{ l.code }}"{% if l.current %} aria-current="page"{% endif %}><span class="flag" aria-hidden="true">{{ flag(l.code) }}</span>{{ l.name }}</a></li>
     {%- endfor %}
   </ul>
 </details>

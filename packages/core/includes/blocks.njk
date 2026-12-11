@@ -16,9 +16,8 @@
 <nav class="secnav" aria-label="{{ label }}">
   <div class="secnav-in">
   <ul class="secnav-bar">
-    {%- for item in items %}
-    {%- set target = item[0] %}
-    <li{% if item[2] %} class="{{ item[2] }}"{% endif %}><a href="{% if target[0] == '/' or target[0] == '#' %}{{ target }}{% else %}#{{ target }}{% endif %}">{{ item[1] }}</a></li>
+    {%- for link in secnavLinks(items) %}
+    <li{% if link.cls %} class="{{ link.cls }}"{% endif %}><a href="{{ link.href }}">{{ link.label }}</a></li>
     {%- endfor %}
   </ul>
   <details class="secnav-more" hidden>
@@ -32,14 +31,10 @@
 {#- Section bar of the rules and the strategy page, set by the layout: the anchors in "sections"
     (rules page) or "strategySections" (strategy page) of game.json, in that order, labelled
     rules.nav.<id> / strategy.nav.<id> (standard texts for setup, variants, faq, practice, principle,
-    mistakes). The quiz (practice) is marked js-only. The game against bots is not in here: it has
+    mistakes). The quiz (practice) is marked js-only (items: lib/view.js sectionNavItems). The game against bots is not in here: it has
     its own page link in the header. -#}
 {% macro sectionNav(t, game, page="rules") -%}
-{%- set items = [] -%}
-{%- set ids = game.strategySections if page == "strategy" else game.sections -%}
-{%- set labels = t.strategy.nav if page == "strategy" else t.rules.nav -%}
-{%- for id in ids %}{% set _ = items.push([id, labels[id], ("js-only" if id == "practice" else "")]) %}{% endfor -%}
-{{ secnav(t.navLabel, t.navMore, items) }}
+{{ secnav(t.navLabel, t.navMore, sectionNavItems(t, game, page)) }}
 {%- endmacro %}
 
 {#- Numbered steps: items = [{ h, p }, …] (h heading, p text). The list is named after the section it
@@ -243,7 +238,7 @@
 {% macro chSpecials(items) -%}
 <ul class="ch-specials" role="list">
           {%- for item in items %}
-          {%- set cls = [item.kind, "wide" if item.wide else ""] | join(" ") | trim %}
+          {%- set cls = specialClass(item) %}
           <li{% if cls %} class="{{ cls }}"{% endif %}>
             {%- if item.cards.length > 1 %}<span class="ch-four" aria-hidden="true">{% for c in item.cards %}{{ chCard(c[0], c[1], c[2]) }}{% endfor %}</span>
             {%- else %}{{ chCard(item.cards[0][0], item.cards[0][1], item.cards[0][2], true) }}{% endif %}<span>{{ item.text | safe }}</span></li>

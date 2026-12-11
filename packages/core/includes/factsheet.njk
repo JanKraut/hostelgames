@@ -4,19 +4,19 @@
                      "people": [1, 2] }
     scales: two `info` text keys and a value 0–100; people: people in the icon of the two player
     groups (1–3); id: anchor of the section (default "factsheet").
-    Texts: `info` in the game's i18n (labels from the core's standard texts).
+    Texts: `info` in the game's i18n (labels from the core's standard texts); picked by lib/view.js factsheetOf.
     Parts a game can replace with a file of the same name in its own _includes:
       factsheet-players.njk  the two player groups (default: icon, count, mode1 / mode2)
       factsheet-gear.njk     the box "What you need" (default: gearH, the picture, gearN)
       factsheet-art.njk      only the picture in that box (dice, cards …) -#}
 {%- set i = lang.t.info -%}
-{%- set fs = site.game.factsheet -%}
-<section id="{{ fs.id or 'factsheet' }}" class="factsheet" aria-label="{{ i.label }}">
+{%- set fs = factsheetOf(i, site.game.factsheet) -%}
+<section id="{{ fs.id }}" class="factsheet" aria-label="{{ i.label }}">
   <div class="fs-grid">
     <div class="fs-box fs-scales">
       {%- for s in fs.scales %}
-      <div class="fs-scale" role="img" aria-label="{{ i[s[0]] }} – {{ i[s[1]] }}">
-        <span>{{ i[s[0]] }}</span><span class="fs-bar" style="--v: {{ s[2] }}%" aria-hidden="true"></span><span>{{ i[s[1]] }}</span>
+      <div class="fs-scale" role="img" aria-label="{{ s.from }} – {{ s.to }}">
+        <span>{{ s.from }}</span><span class="fs-bar" style="--v: {{ s.value }}%" aria-hidden="true"></span><span>{{ s.to }}</span>
       </div>
       {%- endfor %}
     </div>

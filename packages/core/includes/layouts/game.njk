@@ -12,6 +12,8 @@
     and src/assets/og-image.png. -#}
 {%- set sub = subpath or "" -%}
 {%- set game = site.game -%}
+{#- What depends on the page (noindex, addresses, og:image, JSON-LD, stylesheets, section bar): lib/view.js gameHead. -#}
+{%- set h = gameHead({ site: site, lang: lang, languages: languages, subpath: sub, notFound: notFound, pageDescription: pageDescription, ogImage: ogImage, siteFiles: siteFiles, styles: styles }) -%}
 <!DOCTYPE html>
 <html lang="{{ lang.htmlLang }}">
 <head>
@@ -20,44 +22,32 @@
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ pageDescription }}">
 {#- Previews (GitHub Pages) and drafts are never listed by search engines, nor is the 404 page. #}
-{%- if not site.indexable or game.status != "live" or notFound %}
+{%- if h.noindex %}
 <meta name="robots" content="noindex">
 {%- endif %}
-{%- if not notFound %}
-<link rel="canonical" href="{{ lang.url }}{{ sub }}">
-{%- for l in languages %}
-<link rel="alternate" hreflang="{{ l.htmlLang }}" href="{{ l.url }}{{ sub }}">
+{%- if h.canonical %}
+<link rel="canonical" href="{{ h.canonical }}">
+{%- for a in h.alternates %}
+<link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ a.href }}">
 {%- endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ languages[0].url }}{{ sub }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ game.name }}">
 <meta property="og:title" content="{{ pageTitle }}">
 <meta property="og:description" content="{{ pageDescription }}">
-<meta property="og:url" content="{{ lang.url }}{{ sub }}">
-{%- set ogImg = ogImage or (siteFiles and siteFiles.ogImage) -%}
-{%- if ogImg %}
-<meta property="og:image" content="{{ site.origin }}{{ site.pathPrefix }}{{ ogImg }}">
+<meta property="og:url" content="{{ h.canonical }}">
+{%- if h.ogImage %}
+<meta property="og:image" content="{{ h.ogImage.url }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ game.name }}">
+<meta property="og:image:alt" content="{{ h.ogImage.alt }}">
 <meta name="twitter:card" content="summary_large_image">
 {%- endif %}
-{%- if lang.code == "en" and sub == "" %}
-{%- set langList = [] %}{% for l in languages %}{% set langList = (langList.push(l.htmlLang), langList) %}{% endfor %}
-<script type="application/ld+json">{{ {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": game.name,
-  "alternateName": game.alternateName,
-  "url": site.origin + site.pathPrefix,
-  "description": pageDescription,
-  "inLanguage": langList,
-  "publisher": { "@type": "Organization", "name": "Mut im Rucksack", "url": "https://mut-im-rucksack.de/" }
-} | dump | safe }}</script>
+{%- if h.jsonLd %}
+<script type="application/ld+json">{{ h.jsonLd | dump | safe }}</script>
 {%- endif %}
 {%- endif %}
 <script>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
-{%- if lang.path == "/" and not notFound %}
+{%- if h.redirect %}
 <script>{% include "redirect.njk" %}</script>
 {%- endif %}
 {%- include "tracking-head.njk" %}
@@ -76,16 +66,7 @@
 {%- for file in coreFonts %}
 <link rel="preload" href="/assets/core/fonts/{{ file }}" as="font" type="font/woff2" crossorigin>
 {%- endfor %}
-<link rel="stylesheet" href="/assets/core/fonts.css?v={{ assetVersion }}">
-<link rel="stylesheet" href="/assets/core/core.css?v={{ assetVersion }}">
-{%- if sub == "scoresheet/" %}
-<link rel="stylesheet" href="/assets/core/sheet.css?v={{ assetVersion }}">
-{%- endif %}
-{%- if sub == "play/" %}
-<link rel="stylesheet" href="/assets/core/play.css?v={{ assetVersion }}">
-{%- endif %}
-<link rel="stylesheet" href="/assets/styles.css?v={{ assetVersion }}">
-{%- for href in styles %}
+{%- for href in h.stylesheets %}
 <link rel="stylesheet" href="{{ href }}?v={{ assetVersion }}">
 {%- endfor %}
 {%- if share %}
@@ -105,19 +86,16 @@
 {%- if head %}
 {#- The header of every page: the frame and the header row (sitehead.njk) only here; below the header
     row what fits the page (head-<head>.njk: hero, sheet, play, notfound – lib/routes.js HEADS). #}
-<header class="{{ {"sheet": "hero hero-small", "play": "hero hero-small", "notfound": "hero notfound"}[head] or "hero" }}">
+<header class="{{ headerClass(head) }}">
   <div class="wrap">
     {% include "sitehead.njk" %}
     {% include "head-" + head + ".njk" %}
   </div>
 </header>
 {%- endif %}
-{%- if sub == "" and game.sections and not notFound %}
+{%- if h.sectionNav %}
 {%- from "blocks.njk" import sectionNav %}
-{{ sectionNav(lang.t, game) }}
-{%- elif sub == "strategy/" and game.strategySections %}
-{%- from "blocks.njk" import sectionNav %}
-{{ sectionNav(lang.t, game, "strategy") }}
+{{ sectionNav(lang.t, game, h.sectionNav) }}
 {%- endif %}
 {%- if share %}
 {#- End of <main> on every page of the game: the two "Weiter"-Kästen (always from the core,

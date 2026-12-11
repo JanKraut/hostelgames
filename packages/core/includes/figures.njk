@@ -388,7 +388,7 @@
   <figcaption>{{ h.h }}</figcaption>
   <div class="hx-suits" role="img" aria-label="{{ h.alt }}">
     {%- for row in h.suits %}
-    <div class="hx-row"><span class="hx-suit{% if row[0] == '♥' or row[0] == '♦' %} r{% endif %}">{{ row[0] }}</span><span class="hx-cards">{{ row[1] }}</span><b class="hx-pts">{{ row[2] }}</b></div>
+    <div class="hx-row"><span class="hx-suit{% if isRed(row[0]) %} r{% endif %}">{{ row[0] }}</span><span class="hx-cards">{{ row[1] }}</span><b class="hx-pts">{{ row[2] }}</b></div>
     {%- endfor %}
   </div>
   <p class="hx-sum"><span>{{ h.breakdown }}</span><b>{{ h.bid }}</b></p>
