@@ -11,8 +11,12 @@
 /** Folder of each page of a game below a language folder; the same in every language. */
 export const SUBPATHS = { rules: "", strategy: "strategy/", quickstart: "quickstart/", play: "play/", scoresheet: "scoresheet/" };
 
-/** Pages with header (hero), sections and share box; the tools (scoresheet, play) have their own frame. */
+/** Pages with the big header (hero), sections and share box; the tools (scoresheet, play) have their own frame. */
 export const CONTENT_PAGES = ["rules", "strategy", "quickstart"];
+
+/** What the header of each page shows below the header row (includes/head-<kind>.njk):
+ *  hero = title, intro, picture, goal (and the fact sheet on the rules page); sheet / play = small header of the tool. */
+export const HEADS = { rules: "hero", strategy: "hero", quickstart: "hero", scoresheet: "sheet", play: "play" };
 
 /** Title and description of each page of a game: seo.<key>T and seo.<key>D in its texts. */
 export const PAGE_SEO = { rules: "rules", strategy: "strategy", quickstart: "quick", scoresheet: "sheet", play: "play" };
@@ -28,6 +32,7 @@ export function gameRoutes(game, languages) {
       title: lang.t.seo?.[`${PAGE_SEO[page]}T`],
       description: lang.t.seo?.[`${PAGE_SEO[page]}D`],
       hero: CONTENT_PAGES.includes(page),
+      head: HEADS[page],
     })),
   );
 }

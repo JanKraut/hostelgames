@@ -1,4 +1,5 @@
 {#- Game against bots: the frame of every game's play.njk (styles: assets/css/play.css, script: assets/play.js).
+    Its header (back link, title, intro) is includes/head-play.njk, set by the layout.
     The game's page sets the front matter (its own game.css and ui.js) and, before the include:
       playTable    the table while a game runs (set block, HTML); it stands in #table below the top bar
       playOptions  optional { bots: [1, 2, 3, 4], botsDefault: 2, levels: ["easy", "normal"], levelDefault: "normal" }
@@ -13,15 +14,6 @@
 {%- set botsDefault = o.botsDefault or 2 -%}
 {%- set levels = o.levels or ["easy", "normal"] -%}
 {%- set levelDefault = o.levelDefault or "normal" -%}
-<header class="hero hero-small">
-  <div class="wrap">
-    {% include "sitehead.njk" %}
-    <p class="backlink"><a href="{{ lang.path }}">← {{ g.back }}</a></p>
-    <h1>{{ g.h1 }}</h1>
-    <p>{{ g.sub }}</p>
-  </div>
-</header>
-
 <main class="wrap game">
   <!-- 1. Settings -->
   <section id="setup" class="js-only gamebox">

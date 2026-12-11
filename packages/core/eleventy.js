@@ -107,7 +107,7 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
   // Every page that game.json can list (src/index.njk, strategy.njk, quickstart.njk, scoresheet.njk,
   // play.njk) is made once per language, with layout "game". Address, title and description come
   // from its route (lib/routes.js: gameRoutes). Content pages (rules, strategy, quick start) also get
-  // the header (hero.njk); every page gets the share box at the end of <main> and the footer from
+  // the header (head-hero.njk); every page gets the share box at the end of <main> and the footer from
   // the layout. A page's front matter only sets what is special (scripts, styles, its own
   // eleventyComputed …) and wins over these defaults.
   if (site.game && languages) {
@@ -131,6 +131,8 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
     eleventyConfig.addGlobalData("eleventyComputed", {
       subpath: (data) => routeOf(data)?.subpath,
       hero: (data) => Boolean(routeOf(data)?.hero),
+      // Which header the layout shows (lib/routes.js HEADS, includes/head-<kind>.njk)
+      head: (data) => routeOf(data)?.head,
       // Share box and "Weiter"-Kästen: on every page of the game (rules, strategy, quick start, score sheet, play)
       share: (data) => Boolean(routeOf(data)),
       pageTitle: (data) => routeOf(data)?.title,
@@ -146,6 +148,7 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
       layout: notFoundLayout,
       notFound: true,
       eleventyComputed: {
+        head: () => "notfound",
         lang: (data) => data.languages[0],
         pageTitle: (data) => `${data.languages[0].t.nfT} · ${data.site.game.name}`,
         pageDescription: (data) => data.languages[0].t.nfH,

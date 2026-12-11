@@ -1,0 +1,22 @@
+{#- Content of the 404 page (pages/404.njk), all in the header below the header row; frame and header
+    row come from the layout (layouts/game.njk). Texts nf… of the game. -#}
+{%- set t = lang.t -%}
+    <div class="nf-body">
+    {%- include "notfound-art.njk" %}
+    {%- if t.nfCode %}
+    <p class="nf-code">{{ t.nfCode }}</p>
+    {%- endif %}
+    <h1>{{ t.nfH }}</h1>
+    {%- if t.nfP %}
+    <p>{{ t.nfP | safe }}</p>
+    {%- endif %}
+    {%- if t.nfPunch %}
+    <p class="nf-punch">{{ t.nfPunch }}</p>
+    {%- endif %}
+    <p class="nf-btns">
+      <a class="ctabtn" href="/">{{ t.nfBtn }}</a>
+      {%- if t.nfBtnQuick and "quickstart" in site.game.pages %}
+      <a class="ctabtn alt" href="/quickstart/">{{ t.nfBtnQuick }}</a>
+      {%- endif %}
+    </p>
+    </div>

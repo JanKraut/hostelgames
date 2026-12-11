@@ -328,7 +328,7 @@
   opacity: 0.8;
 }
 
-/* ---------- Text pages and tools (layouts/hubpage.njk) ---------- */
+/* ---------- Text pages and tools (layouts/hub.njk, head-page.njk) ---------- */
 
 /* Header: exactly as on the start page (same classes, no rules of its own here) */
 
