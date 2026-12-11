@@ -2,7 +2,7 @@
 // Minimal static server for tests and previews: serves a built folder under a path
 // prefix, like GitHub Pages or a subfolder of hostelgames.com.
 //
-//   hostelgames-serve [folder] [prefix]     defaults: _site and /
+//   node packages/core/scripts/serve.js [folder] [prefix]     defaults: _site and /
 //   PORT=8080 (environment)
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";

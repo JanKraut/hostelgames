@@ -39,8 +39,8 @@ seinem eigenen `_includes/` anlegt.
 | `test/` | Tests ohne Browser: `npm test -w @hostelgames/core` |
 | `testing/playwright.js` | `@hostelgames/core/testing` für die Playwright-Tests der Spiele: `test` (scheitert bei JavaScript-Fehlern), `pathOf`, `open`, `siteTests({ languages, site, quiz })` – alles, was jedes Spiel braucht, gesteuert über `game.json` (Kopf, Menüs, Flaggen, externe Links, Asset-Versionierung, QR-Popup, Footer, Self-Contained/Icons/Manifest, Offline-Smoketest, Ohne-JS, Teilen-Box, #-Links, schmale Handys, Reiter, Steckbrief, FAQ, Sprach-Weiterleitung, 404, Structured Data) und das Übungsquiz auf den Seiten in `quiz` |
 | `lib/fonts-css.js` | Erzeugt `fonts.css` aus den `@fontsource`-Paketen |
-| `scripts/check-i18n.js` | Befehl `hostelgames-check-i18n`: prüft die Übersetzungen eines Spiels |
-| `scripts/serve.js` | Befehl `hostelgames-serve <ordner> <präfix>`: kleiner Server für Tests und Vorschau |
+| `scripts/check-i18n.js` | prüft die Übersetzungen eines Spiels oder des Hubs (`npm run check -- <slug|hub>`) |
+| `scripts/serve.js` | `node packages/core/scripts/serve.js <ordner> <präfix>`: kleiner Server für Tests und Vorschau |
 
 Veröffentlicht wird alles unter `/assets/core/` jeder Seite (`core.css`, `sheet.css`, `play.css`, `core.js`, `share.js`,
 `quiz.js`, `quiz-list.js`, `quiz-types.js`, `play.js`, `qrcode.js`, `fonts.css`, `fonts/`; `sheet.css` nur mit `scoresheet`, `play.css`/`play.js` nur mit `play` in `pages`). Die Texte für Schalter, Teilen-Box, Quiz und
@@ -116,7 +116,7 @@ zusammen ein Objekt; ein Key darf nur in einer Datei stehen. `check-i18n` lehnt 
 **Neue Sprache:** Ordner `i18n/<code>/` anlegen und den Code in `languages` der `game.json`
 eintragen (Ablauf: [`docs/alle-sprachen.md`](../../docs/alle-sprachen.md)).
 
-**Prüfung:** `npm run check` (Teil von `npm run build`, Befehl `hostelgames-check-i18n`) prüft
+**Prüfung:** `npm run check` (Teil von `npm run build`, `scripts/check-i18n.js`) prüft
 automatisch alle `.njk`-Dateien in `src/` und im Core. Streng für `en` und `de` (Fehler bei
 fehlenden oder überzähligen Texten), für weitere Sprachen als Warnung. Platzhalter (`{mine}` …),
 unbalancierte/abweichende HTML-Tags, tote `#abschnitt`-Links und Abweichungen zwischen `game.json`

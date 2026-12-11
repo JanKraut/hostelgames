@@ -3,7 +3,7 @@
 // relative to the game folder (GAME_DIR), not to this file.
 //
 // Tests run against the built site (npm run build) in Desktop Chrome and on a phone (Pixel 7),
-// served under its path prefix like GitHub Pages (hostelgames-serve).
+// served under its path prefix like GitHub Pages (scripts/serve.js).
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, devices } from "@playwright/test";
