@@ -9,49 +9,7 @@ share: true
 {#- Start page, one per language (languages in hub/hub.json). Names and taglines of the games
     (t.games.<slug>) come from the games' own texts, see _data/languages.js. -#}
 {%- set t = lang.t -%}
-{%- from "card.njk" import card -%}
-{%- from "dice.njk" import die -%}
-{%- from "cup.njk" import cup -%}
-{%- from "shithead-card.njk" import shithead -%}
-{%- from "hubmenu-macros.njk" import gameHref, gameName -%}
 {%- from "gametiles.njk" import gameTile -%}
-{%- set hg = menu.hero -%}
-<header class="hero">
-  <div class="wrap">
-    {#- Top row as on every game page (sitehead.njk), with the hub's own menu instead of
-        "All games" (hubnav.njk, phones: hubmenu.njk). The big logo on the left of that row. -#}
-    {% set headlogo = "logo.njk" %}
-    {% set headnav = "hubnav.njk" %}
-    {% set headmenu = "hubmenu.njk" %}
-    {% include "sitehead.njk" %}
-    <h1>{{ t.h1 }}</h1>
-    <p>{{ t.sub }}</p>
-    {#- The most popular game (menu.js: HERO) in a white box, next to cards, dice and a cup:
-        card, dice and drinking games. Phones: the picture above the box. -#}
-    <div class="hub-hero">
-      {%- if hg %}
-      <div class="hub-feature">
-        <div class="hub-feature-card" aria-hidden="true">{{ shithead() }}</div>
-        <div class="hub-feature-tx">
-          <h2>{{ gameName(hg, t) }}</h2>
-          <p>{{ t.feature.text }}</p>
-          <div class="hub-feature-btns">
-            <a class="ctabtn go" href="{{ gameHref(hg, lang, site) | trim }}">{{ t.feature.rules }}<span class="go-ic" aria-hidden="true"></span></a>
-            {%- if "play" in hg.pages %}
-            <a class="hub-play" href="{{ gameHref(hg, lang, site, 'play/') | trim }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>{{ t.feature.bots }}</a>
-            {%- endif %}
-          </div>
-        </div>
-      </div>
-      {%- endif %}
-      <div class="hub-art" aria-hidden="true">
-        <div class="fan">{{ card("A", "♥") }}{{ card("K", "♠") }}{{ card("10", "♦") }}{{ shithead() }}</div>
-        <div class="hub-art-dice">{{ die(5) }}{{ die(6) }}</div>
-        {{ cup("hub-art-cup") }}
-      </div>
-    </div>
-  </div>
-</header>
 
 <main class="wrap hub">
   {#- Popular games (menu.footerPopular, games that exist only): heading, quick filters (wide
@@ -133,4 +91,3 @@ share: true
   {% include "hubshare.njk" %}
 </main>
 
-{% include "hubfooter.njk" %}

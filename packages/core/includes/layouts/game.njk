@@ -1,7 +1,7 @@
 {#- Frame for every page of a game, from @hostelgames/core (`layout: game`, alias set by the core plugin).
     The core plugin sets for every page of game.json (no front matter needed): layout, address,
     subpath ("" or "strategy/" …), pageTitle, pageDescription (seo.<page>T / D), and on the rules,
-    strategy and quick start pages hero (header, hero.njk) and share (standard next steps unless the
+    strategy and quick start pages hero, the kind of header (head: head-<head>.njk below the header row, lib/routes.js) and share (standard next steps unless the
     page has its own, share box at the end of <main>, loads qrcode.js right away). Every page gets
     the footer. Pages may set styles, classicScripts and scripts (ES modules) as lists of
     /assets/… paths; notFound marks the 404 page.
@@ -102,8 +102,15 @@
 </head>
 <body>
 {%- include "tracking-body.njk" %}
-{%- if hero %}
-{% include "hero.njk" %}
+{%- if head %}
+{#- The header of every page: the frame and the header row (sitehead.njk) only here; below the header
+    row what fits the page (head-<head>.njk: hero, sheet, play, notfound – lib/routes.js HEADS). #}
+<header class="{{ {"sheet": "hero hero-small", "play": "hero hero-small", "notfound": "hero notfound"}[head] or "hero" }}">
+  <div class="wrap">
+    {% include "sitehead.njk" %}
+    {% include "head-" + head + ".njk" %}
+  </div>
+</header>
 {%- endif %}
 {%- if sub == "" and game.sections and not notFound %}
 {%- from "blocks.njk" import sectionNav %}

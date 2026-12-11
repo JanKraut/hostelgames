@@ -1,18 +1,10 @@
 {#- Online score sheet: the body of every game's scoresheet.njk (the game's page sets the front matter
-    and includes this). Three views, switched by the game's assets/scoresheet.js (./core/scoresheet.js):
+    and includes this). Its header (title, intro) is includes/head-sheet.njk, set by the layout. Three views, switched by the game's assets/scoresheet.js (./core/scoresheet.js):
     new game (#sheet-setup), sheet (#sheet-game), final score (#sheet-result). Table, lists and the input
     dialog are built by the script. Texts: `sheet` of the game (core standard texts underneath).
     A page can pass extra texts to the script as `sheetExtra` (an object), set before the include. -#}
 {%- set t = lang.t -%}
 {%- set s = t.sheet -%}
-<header class="hero hero-small">
-  <div class="wrap">
-    {% include "sitehead.njk" %}
-    <h1>{{ s.h1 }}</h1>
-    <p>{{ s.sub }}</p>
-  </div>
-</header>
-
 <main class="wrap sheet" id="sheet">
   <noscript><p class="sheet-note">{{ s.noJs }}</p></noscript>
 

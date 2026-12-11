@@ -1,6 +1,6 @@
-{#- Big header of every page of a game: header row, title, intro, the game's picture, goal and,
-    on the rules page, the fact sheet. The layout adds it to the rules, strategy and quick start pages (subpath decides
-    which texts it shows).
+{#- Big header of the rules, strategy and quick start pages, below the header row (the layout sets the
+    frame <header class="hero"> and the header row, layouts/game.njk): title, intro, the game's picture,
+    goal and, on the rules page, the fact sheet (subpath decides which texts it shows).
     Texts (game's i18n, as in Shithead):
       rules page        rules.h1 + rules.h1sub, sub
       quick start       h1 (short title, never a second line), sub
@@ -19,9 +19,6 @@
   {%- set texts = t[here | replace("/", "")] -%}
   {%- set heading = texts.h1 -%}{%- set second = texts.h1sub -%}{%- set intro = texts.sub -%}
 {%- endif -%}
-<header class="hero">
-  <div class="wrap">
-    {% include "sitehead.njk" %}
     <h1>{{ heading | safe }}{% if second %}<span class="h1-sub"> {{ second }}</span>{% endif %}</h1>
     <p>{{ intro | safe }}</p>
     {% include "hero-art.njk" %}
@@ -32,5 +29,3 @@
     {%- if not here and site.game.factsheet %}
     {% include "factsheet.njk" %}
     {%- endif %}
-  </div>
-</header>

@@ -16,7 +16,7 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `packages/core/` | **`@hostelgames/core`**: gemeinsamer Kern aller Seiten, siehe [README](packages/core/README.md) |
 | `games/<slug>/` | Ein Spiel, eigene Eleventy-Seite mit `game.json`, Texten, Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
-| `hub/src/<name>.njk` | Eigene Seiten des Hubs (Textseiten und Werkzeuge): Liste in `hub/src/_data/hubpages.js`, Adressen in `_data/routes.js` (`lib/routes.js`), Rahmen `layouts/hubpage.njk`, Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
+| `hub/src/<name>.njk` | Eigene Seiten des Hubs (Textseiten und Werkzeuge): Liste in `hub/src/_data/hubpages.js`, Adressen in `_data/routes.js` (`lib/routes.js`), Rahmen `layouts/hub.njk` (Kopf nur dort: `head-start.njk` / `head-page.njk`), Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
 | `hub/src/_includes/hubnav.njk`, `hubmenu.njk` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien in `hub/src/_data/menu.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
 | `scripts/new-game/` | Legt ein neues Spiel an (`npm run new-game`): `index.js`, Vorlage `template/`, Spielfamilien `families.js` und `families/` |
 | `scripts/run.js`, `scripts/build-all.js` | Starten Prüfung, Build, Dev-Server und Tests eines Spiels oder des Hubs (`npm run build -- <slug|hub>` usw.) bzw. bauen alles nach `_site/`; Befehle und Configs gemeinsam in `scripts/lib/sites.js` |
@@ -168,7 +168,7 @@ Danach nur noch Inhalt:
 
 Seiten brauchen kein Front Matter und binden Kopf, Teilen-Box und Footer nicht selbst ein: Der
 Core macht jede Seite aus `pages` einmal pro Sprache, mit Adresse, Titel/Beschreibung aus
-`seo.<seite>T`/`D` und dem Layout, das Kopf (`hero.njk`), die Weiter-Kästen (immer aus dem Core,
+`seo.<seite>T`/`D` und dem Layout, das Kopf (`head-hero.njk`), die Weiter-Kästen (immer aus dem Core,
 `packages/core/lib/next.js`, auf jeder Seite – auch Online-Block und Spielen), die Teilen-Box am Ende
 von `<main>` und den Footer ergänzt. Das Quiz
 (`{% include "quiz.njk" %}` nach der FAQ, steht schon in jeder Regelseite) erscheint, sobald
@@ -176,7 +176,7 @@ von `<main>` und den Footer ergänzt. Das Quiz
 oder es `src/assets/quiz.js` gibt (Fragen, die das Spiel selbst erzeugt). Kurzanleitung: `{% call cheatSheet(k.h) %}…{% endcall %}` und
 `chRule(icon, überschrift, text)` aus `blocks.njk`.
 
-Alles Gemeinsame – Layout (`layout: game`), Kopf (`hero.njk`), Sprachmenü, Seitenreiter, Karten
+Alles Gemeinsame – Layout (`layout: game`), Kopf (`head-hero.njk`), Sprachmenü, Seitenreiter, Karten
 (`card.njk`), Würfel (`dice.njk`), Bausteine (`blocks.njk`: Abschnittsnavigation, Schritte,
 Varianten, FAQ, Weiter-Kästen), Teilen-Box, Quiz, 404-Seite, Footer und Tracking – kommt aus dem
 Core. Standardtexte (Teilen-Box, Seitennamen, Quiz, 404, Steckbrief-Beschriftungen,

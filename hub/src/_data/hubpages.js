@@ -7,7 +7,7 @@
 // unlikely, but the build stops if a folder is a game's path or a language code.
 //
 // New page: add its key here, create hub/src/<name>.njk (front matter: pagination over routes.page.<key>
-// with alias route, layout: layouts/hubpage.njk – address and title come from _data/routes.js) and its texts
+// with alias route, layout: layouts/hub.njk – address and title come from _data/routes.js) and its texts
 // in their own file per language: i18n/en/<key>.json, i18n/de/<key>.json (file name = key).
 import games from "@hostelgames/core/games";
 import { LANGUAGE_CODES } from "@hostelgames/core/languages";

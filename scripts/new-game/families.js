@@ -353,7 +353,7 @@ const QUIZ = {
   ],
 };
 
-const fan = `{#- Picture in the big header (core includes/hero.njk), between the intro and the goal. -#}
+const fan = `{#- Picture in the big header (core includes/head-hero.njk), between the intro and the goal. -#}
 {%- from "card.njk" import card -%}
 <div class="fan" aria-hidden="true">
   {{ card("A", "♠") }}
@@ -362,7 +362,7 @@ const fan = `{#- Picture in the big header (core includes/hero.njk), between the
   {{ card("J", "♦") }}
 </div>
 `;
-const throwArt = `{#- Picture in the big header (core includes/hero.njk), between the intro and the goal. -#}
+const throwArt = `{#- Picture in the big header (core includes/head-hero.njk), between the intro and the goal. -#}
 {%- from "dice.njk" import die -%}
 <div class="throw" aria-hidden="true">{% for n in [3, 5, 1, 6, 4] %}{{ die(n) }}{% endfor %}</div>
 `;
