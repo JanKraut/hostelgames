@@ -14,7 +14,8 @@
     "test": "node scripts/run.js test",
     "serve": "node packages/core/scripts/serve.js _site /hostelgames/",
     "new-game": "node scripts/new-game/index.js",
-    "readme": "node scripts/readme-games.js"
+    "readme": "node scripts/readme-games.js",
+    "compare": "node scripts/compare/index.js"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"

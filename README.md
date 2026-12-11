@@ -22,6 +22,7 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `scripts/run.js` | `npm start/test/check -- <slug>` für ein Spiel |
 | `scripts/new-game/` | Legt ein neues Spiel an (`npm run new-game`): `index.js`, Vorlage `template/`, Spielfamilien `families.js` und `families/` |
 | `scripts/run.js`, `scripts/build-all.js` | Starten Prüfung, Build, Dev-Server und Tests eines Spiels (`npm run build -- <slug>` usw.) bzw. bauen alles nach `_site/` |
+| `scripts/compare/` | Vergleichsstand (`npm run compare`): baut einen älteren Stand und den Arbeitsstand und vergleicht beide |
 | `scripts/readme-games.js` | Schreibt die Tabelle „Alle Spiele“ aus den `game.json`-Dateien |
 | `scripts/ci/` | `plan.js` (mit Tests) bestimmt, welche Spiele getestet und deployt werden (geänderte Dateien) |
 | `.github/workflows/ci.yml` | Build und Tests bei jedem Push und Pull Request; auf `main` danach **automatisches Deployment** auf Github Pages |
@@ -86,7 +87,26 @@ npm run serve                # _site/ ansehen: http://localhost:8080/hostelgames
 npm run check -- shithead    # Übersetzungen eines Spiels prüfen (ohne Namen: alle + README-Tabelle)
 npm test -- shithead         # Tests eines Spiels (vorher bauen); ohne Namen: alle
 npm run new-game -- skat --name "Skat"   # neues Spiel anlegen, siehe unten
+npm run compare              # Build von main gegen den Arbeitsstand vergleichen, siehe unten
 ```
+
+### Vergleichsstand
+
+Für Umbauten, bei denen sich für Besucher nichts ändern soll (Aufräumen, Paket-Updates, Umstieg auf ein
+anderes Framework), und als Überblick, welche Seiten eine Änderung trifft:
+
+```sh
+npm run compare                    # main gegen den Arbeitsstand
+npm run compare -- <ref>           # beliebiger Branch, Tag oder Commit als Referenz
+npm run compare -- --shots=none    # ohne Screenshots
+npm run compare -- --shots=all     # Screenshots aller Seiten statt der Startseiten (en + de)
+```
+
+Die Referenz wird in einem eigenen Git-Worktree gebaut (`.compare/base`, nicht im Repo) und wiederverwendet,
+solange der Ref auf denselben Commit zeigt. Verglichen werden alle Dateien des Builds: neue, entfernte und
+geänderte, HTML bereinigt (ohne Asset-Version, Service-Worker-Version und Leerraum zwischen Tags), dazu
+Screenshots von Desktop und Handy. Ergebnis: `.compare/report.md` (mit Diff) und abweichende Bilder in
+`.compare/shots/`. Exit-Code 1 bei Unterschieden. Der Vergleich sagt, *was* sich ändert, nicht ob es richtig ist.
 
 ## Adressen und Builds
 
