@@ -8,46 +8,37 @@
   "drinking": "Trinkspiele",
   "more": "Mehr",
   "play": "Online spielen",
-  "findItems": [
-    {
-      "key": "az",
+  "findItems": {
+    "az": {
       "label": "Alle Spiele A–Z"
     },
-    {
-      "key": "finder",
+    "finder": {
       "label": "Spiel finden",
       "sub": "Select-o-Mat"
     },
-    {
-      "key": "quick",
+    "quick": {
       "label": "Schnelle Spiele",
       "sub": "bis 20 Minuten"
     },
-    {
-      "key": "players",
+    "players": {
       "label": "Nach Spieleranzahl"
     },
-    {
-      "key": "two",
+    "two": {
       "label": "Für 2 Personen"
     },
-    {
-      "key": "groups",
+    "groups": {
       "label": "Für große Gruppen"
     },
-    {
-      "key": "online",
+    "online": {
       "label": "Online spielen möglich"
     },
-    {
-      "key": "nogear",
+    "nogear": {
       "label": "Ohne Karten und Würfel"
     },
-    {
-      "key": "language",
+    "language": {
       "label": "Nach Sprache"
     }
-  ],
+  },
   "randomK": "Zufälliges Spiel",
   "randomH": "Einfach überraschen lassen",
   "randomBtn": "Überrasch mich!",

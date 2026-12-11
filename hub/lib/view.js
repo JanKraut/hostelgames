@@ -6,6 +6,8 @@
 //
 // The plain helpers below (gameHref, gameName …) only work with what they are given.
 
+import { FIND_MENU, FOOTER, MORE_MENU, PAGES, START_FILTERS } from "./pages.js";
+
 /** Icons of the games coming soon among "Popular" (icon names of hubmenu-macros.njk; default "die"). */
 export const SOON_ICONS = { busfahrer: "bus", beerpong: "pong", neverhaveiever: "hand" };
 
@@ -90,10 +92,14 @@ export function gameLink(game, lang, t, site, langCode = "") {
 /** The functions the templates call as views.<name>(…), bound to the hub's data. */
 export function hubView({ site, languages, games, categories, filters, filterLimits, hubpages, menu }) {
   const url = (key, lang) => hubpages.url(key, lang);
-  /** Labels of the "Find" menu by key (menu.findItems). */
-  const findLabel = (m, key) => m.findItems.find((i) => i.key === key)?.label ?? "";
+  /** Label of an entry of the "Find" menu (menu.findItems.<key>.label). */
+  const findLabel = (m, key) => m.findItems[key]?.label ?? "";
   /** An entry of the menus: { icon, label, url, sub, soon }. */
   const entry = (icon, label, href = "", sub = "", soon = false) => ({ icon, label, url: href, sub, soon });
+  /** An entry of the "Find" menu: icon and page by key; without a page "soon". */
+  const findEntry = (m, key, lang) => entry(key, m.findItems[key]?.label, url(key, lang), m.findItems[key]?.sub, !url(key, lang));
+  /** An entry of MORE_MENU / FOOTER.helpers: label (and sub) from menu.moreItems; without a page "soon". */
+  const moreEntry = (m, item, lang) => entry(item.icon, m.moreItems[item.label], item.page ? url(item.page, lang) : "", item.sub ? m.moreItems[item.sub] : "", !item.page);
   const comingNames = (t, keys) => keys.map((key) => t.menu.soon[key]);
 
   return {
@@ -122,9 +128,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       });
       return {
         random: randomGameUrls(games, lang, site),
-        find: [m.findItems.slice(0, 3), m.findItems.slice(3, 6), m.findItems.slice(6, 9)].map((col) =>
-          col.map((f) => entry(f.key, f.label, url(f.key, lang), f.sub, f.key === "finder")),
-        ),
+        find: [FIND_MENU.slice(0, 3), FIND_MENU.slice(3, 6), FIND_MENU.slice(6, 9)].map((col) => col.map((key) => findEntry(m, key, lang))),
+        more: MORE_MENU.map((group) => ({ h: m[group.h], items: group.items.map((item) => moreEntry(m, item, lang)) })),
         categories: menu.categories.map((cat) => {
           const featured = cat.featured
             ? {
@@ -149,9 +154,6 @@ export function hubView({ site, languages, games, categories, filters, filterLim
             all: { href: url(cat.key, lang), label: m.all[cat.key] },
           };
         }),
-        whoStarts: url("whoStarts", lang),
-        offline: url("offline", lang),
-        sheets: url("sheets", lang),
         online: url("online", lang),
       };
     },
@@ -169,20 +171,14 @@ export function hubView({ site, languages, games, categories, filters, filterLim
           link(findLabel(m, "az"), url("az", lang)),
           link(m.play, url("online", lang)),
         ],
-        find: ["two", "groups", "quick", "language"].map((key) => link(findLabel(m, key), url(key, lang))),
-        helpers: [
-          link(m.moreItems.whoStarts, url("whoStarts", lang)),
-          link(m.moreItems.sheetsOnline, url("sheets", lang)),
-          link(m.moreItems.offline, url("offline", lang)),
-          link(m.moreItems.print, "", true),
-          link(m.moreItems.quiz, "", true),
-        ],
+        find: FOOTER.find.map((key) => link(findLabel(m, key), url(key, lang))),
+        helpers: FOOTER.helpers.map((item) => link(m.moreItems[item.label], item.page ? url(item.page, lang) : "", !item.page)),
       };
     },
 
-    /** The other filter pages (filterlinks.njk): entries of the "Find" menu that have a page, without this one. */
+    /** Box "Find more games" at the end of every list page (listpage.njk): entries of the "Find" menu that have a page, without this one. */
     filterLinks(lang, textKey) {
-      return lang.t.menu.findItems.filter((fi) => url(fi.key, lang) && fi.key !== textKey).map((fi) => entry(fi.key, fi.label, url(fi.key, lang), fi.sub));
+      return FIND_MENU.filter((key) => url(key, lang) && key !== textKey).map((key) => findEntry(lang.t.menu, key, lang));
     },
 
     /** Tiles and compact links of games (gametiles.njk). */
@@ -205,7 +201,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
           href: gameHref(hero, lang, site),
           play: hero.pages.includes("play") ? gameHref(hero, lang, site, "play/") : null,
         },
-        filters: ["two", "groups", "quick", "players", "language"].filter((key) => url(key, lang) && t.menu.findItems.some((i) => i.key === key)).map((key) => ({ href: url(key, lang), label: findLabel(t.menu, key) })),
+        filters: START_FILTERS.filter((key) => url(key, lang) && t.menu.findItems[key]).map((key) => ({ href: url(key, lang), label: findLabel(t.menu, key) })),
         all: url("az", lang),
         popular: menu.footerPopular.filter((e) => e.game).map((e) => e.game),
         categories: categories.map((cat) => ({
@@ -234,6 +230,40 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
+    /** Text page (text.njk, type "text" in the register): its sections with their texts (lang.t.<key>),
+     *  the section bar and the box at the end. */
+    textPage(route, lang) {
+      const page = route.page;
+      const texts = lang.t[page.key] ?? {};
+      const sections = page.sections.map((s) => {
+        if (s === "faq") return { id: "faq", faq: true, nav: texts.faqNav };
+        const nav = s.nav ? texts[s.nav] : null;
+        if (s.figure) return { id: s.id, figure: s.figure, nav };
+        return {
+          id: s.id,
+          nav,
+          h: texts[s.h],
+          lead: s.lead ? texts[s.lead] : "",
+          blocks: s.content.map((block) => {
+            const [type] = Object.keys(block);
+            return type === "figure" ? { type, name: block.figure } : { type, text: texts[block[type]] };
+          }),
+        };
+      });
+      return {
+        texts,
+        nav: sections.filter((s) => s.nav).map((s) => [s.id, s.nav]),
+        sections,
+        next: page.next ? [[texts[page.next.h], texts[page.next.p], lang.path, texts[page.next.btn]]] : null,
+      };
+    },
+
+    /** Offline page: adding to the home screen on iPhone and Android (hubfigures.njk homeScreen). */
+    homeScreen(lang) {
+      const o = lang.t.offline;
+      return ["ios", "android"].map((sys) => ({ h: o[`${sys}H`], steps: o[sys] }));
+    },
+
     /** Category page (category.njk): its games, links that narrow it down, games coming soon. */
     category(route, lang) {
       const t = lang.t;
@@ -242,7 +272,10 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       const menuCat = menu.categories.find((c) => c.key === route.key);
       const coming = menuCat ? [...menuCat.popularSoon, ...menuCat.more.filter((e) => e.soon).map((e) => e.soon)] : [];
       const azUrl = url("az", lang);
+      const p = t[route.key];
       return {
+        nav: [["games", f.gamesNav], ["about", p.aboutNav], ["faq", f.faqNav]],
+        about: p.about ?? [],
         list,
         heading: countText(f, list.length),
         soonNote: list.some((game) => game.soon),
@@ -261,12 +294,13 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       const p = t[route.key];
       const list = filters.withTag(lang.code, route.tag);
       return {
+        nav: [["games", f.gamesNav], ["about", p.aboutNav], ["faq", f.faqNav]],
         list,
         heading: list.length ? countText(f, list.length) : f.gamesNav,
         // "Play online": the tiles open the game itself (page play/), not its rules
         sub: route.tag === "online" ? "play/" : "",
         soonNote: list.some((game) => game.soon),
-        coming: comingNames(t, filters.tagSoon[route.key] ?? []),
+        coming: comingNames(t, route.page?.soon ?? []),
         about: (p.about ?? []).map((para) => fill(para, { max: filterLimits.quickMax, min: filterLimits.groupMin })),
       };
     },
@@ -290,18 +324,19 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** Games by number of players (byplayers.njk). */
+    /** Games by number of players (byplayers.njk): section bar and one section per number. */
     players(lang) {
       const t = lang.t;
       const p = t.players;
       const max = filters.playersMax;
-      return filters.players(lang.code).map((sec) => ({
+      const sections = filters.players(lang.code).map((sec) => ({
         id: `players-${sec.n}`,
         jump: sec.n === "more" ? fill(p.moreShort, { n: max }) : sec.n,
         heading: sec.n === "more" ? fill(p.moreH, { n: max }) : fill(sec.n === 1 ? p.oneH : p.nH, { n: sec.n }),
         count: sec.games.length ? countText(t.filter, sec.games.length) : "",
         games: sec.games,
       }));
+      return { nav: [["numbers", p.listNav], ["faq", t.filter.faqNav]], sections };
     },
 
     /** Games by language (bylanguage.njk). */
@@ -312,7 +347,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         count: countText(t.filter, l.games.length),
         inText: fill(l.games.length === 1 ? t.language.inOne : t.language.inMany, { n: l.games.length }),
       }));
-      return { langs, heading: fill(t.language.listH, { n: langs.length }) };
+      return { nav: [["languages", t.language.listNav], ["faq", t.filter.faqNav]], langs, heading: fill(t.language.listH, { n: langs.length }) };
     },
 
     /** Online score sheets (sheets.njk): one section per category that has one. */
@@ -324,6 +359,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return {
         cats,
         nav: [...cats.map((c) => [c.key, c.label]), ["about", t.sheets.aboutNav], ["faq", t.filter.faqNav]],
+        about: t.sheets.about ?? [],
         soonNote: filters.withTag(lang.code, "scoresheet").some((game) => game.soon),
       };
     },

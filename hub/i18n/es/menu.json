@@ -8,46 +8,37 @@
   "drinking": "Juegos para beber",
   "more": "Más",
   "play": "Jugar online",
-  "findItems": [
-    {
-      "key": "az",
+  "findItems": {
+    "az": {
       "label": "Todos los juegos A–Z"
     },
-    {
-      "key": "finder",
+    "finder": {
       "label": "Encontrar un juego",
       "sub": "Buscador de juegos"
     },
-    {
-      "key": "quick",
+    "quick": {
       "label": "Juegos rápidos",
       "sub": "hasta 20 minutos"
     },
-    {
-      "key": "players",
+    "players": {
       "label": "Por número de jugadores"
     },
-    {
-      "key": "two",
+    "two": {
       "label": "Para 2 jugadores"
     },
-    {
-      "key": "groups",
+    "groups": {
       "label": "Para grupos grandes"
     },
-    {
-      "key": "online",
+    "online": {
       "label": "Se puede jugar online"
     },
-    {
-      "key": "nogear",
+    "nogear": {
       "label": "Sin cartas ni dados"
     },
-    {
-      "key": "language",
+    "language": {
       "label": "Por idioma"
     }
-  ],
+  },
   "randomK": "Juego al azar",
   "randomH": "Déjate sorprender",
   "randomBtn": "¡Sorpréndeme!",

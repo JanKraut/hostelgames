@@ -1,29 +1,31 @@
----
-pagination:
-  data: routes.page.whoStarts
-  size: 1
-  alias: route
-layout: layouts/hub.njk
-script: whostarts.js
----
-{%- from "blocks.njk" import secnav, faq -%}
-{#- Tool "Who goes first?" (assets/whostarts.js, styles .wgf in hub.css). Two ways:
+{#- Special parts of the hub's text pages: { "figure": "<name>" } in the register (hub/lib/pages.js)
+    calls the macro <name> here – as a block inside a section, or as a whole section. Imported with
+    context (lang, views). Data that has to be put together comes from hub/lib/view.js. -#}
+
+{#- Offline page: adding to the home screen, one box per system. -#}
+{% macro homeScreen() -%}
+<div class="howto">
+      {%- for box in views.homeScreen(lang) %}
+      <div class="howto-box">
+        <h3>{{ box.h }}</h3>
+        <ol>
+          {%- for item in box.steps %}
+          <li>{{ item | safe }}</li>
+          {%- endfor %}
+        </ol>
+      </div>
+      {%- endfor %}
+    </div>
+{%- endmacro %}
+
+{#- Tool "Who goes first?" (assets/whostarts.js, styles .wgf in hub.css), the whole section #tool. Three ways:
     Finger: everyone puts a finger on the screen, one is picked at random.
     Names: names (or a number of players) → pick the first player or draw the whole order.
     Dice: number of players → everyone rolls, the highest starts, ties roll again (dice from core dice.njk).
-    Below it the classic ways to decide without a phone, and the FAQ. Texts under `whoStarts`;
-    texts the script needs are passed in data-* attributes. -#}
-{%- set t = lang.t -%}
-{%- set w = t.whoStarts -%}
-
-{{ secnav(t.navLabel, t.navMore, [
-  ["tool", w.toolNav],
-  ["classic", w.rulesNav],
-  ["faq", w.faqNav]
-]) }}
-
-<main class="wrap">
-  <section id="tool" class="wgf"
+    Texts under `whoStarts`; texts the script needs are passed in data-* attributes. -#}
+{% macro whoStartsTool() -%}
+{%- set w = lang.t.whoStarts -%}
+<section id="tool" class="wgf"
     data-hint="{{ w.padHint }}" data-more="{{ w.padMore }}" data-hold="{{ w.padHold }}"
     data-picked="{{ w.padPicked }}" data-again="{{ w.padAgain }}"
     data-start="{{ w.resultStart }}" data-player="{{ w.playerN }}" data-tie="{{ w.diceTie }}">
@@ -85,17 +87,4 @@ script: whostarts.js
       </div>
     </div>
   </section>
-
-  <section id="classic">
-    <h2>{{ w.rulesH }}</h2>
-    <p class="lead">{{ w.rulesLead | safe }}</p>
-    <ul class="variants">
-      {%- for item in w.rules %}
-      <li>{{ item | safe }}</li>
-      {%- endfor %}
-    </ul>
-    <p class="hubnote">{{ w.rulesNote | safe }}</p>
-  </section>
-
-  {{ faq(w) }}
-</main>
+{%- endmacro %}

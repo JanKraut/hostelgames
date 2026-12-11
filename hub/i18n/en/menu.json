@@ -8,46 +8,37 @@
   "drinking": "Drinking games",
   "more": "More",
   "play": "Play online",
-  "findItems": [
-    {
-      "key": "az",
+  "findItems": {
+    "az": {
       "label": "All games A–Z"
     },
-    {
-      "key": "finder",
+    "finder": {
       "label": "Find a game",
       "sub": "Game finder"
     },
-    {
-      "key": "quick",
+    "quick": {
       "label": "Quick games",
       "sub": "up to 20 minutes"
     },
-    {
-      "key": "players",
+    "players": {
       "label": "By number of players"
     },
-    {
-      "key": "two",
+    "two": {
       "label": "For 2 players"
     },
-    {
-      "key": "groups",
+    "groups": {
       "label": "For big groups"
     },
-    {
-      "key": "online",
+    "online": {
       "label": "Playable online"
     },
-    {
-      "key": "nogear",
+    "nogear": {
       "label": "No cards or dice needed"
     },
-    {
-      "key": "language",
+    "language": {
       "label": "By language"
     }
-  ],
+  },
   "randomK": "Random game",
   "randomH": "Let us surprise you",
   "randomBtn": "Surprise me!",
