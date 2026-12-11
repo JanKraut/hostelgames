@@ -1,8 +1,8 @@
-// Tests for scripts/ci-plan.js: which changes of package.json / package-lock.json belong to
-// a single game. Run: node --test scripts/
+// Tests for scripts/ci/plan.js: which changes of package.json / package-lock.json belong to
+// a single game. Run: node --test scripts/ci/
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { plan, rootJsonSlugs } from "./ci-plan.js";
+import { plan, rootJsonSlugs } from "./plan.js";
 
 const PKG = {
   name: "hostelgames",

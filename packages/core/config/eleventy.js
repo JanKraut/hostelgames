@@ -9,7 +9,7 @@
 //   export { config };
 //
 // site, languages and sitemap.xml / robots.txt come from the core plugin, the game only has
-// its pages, includes, texts (src/_data/i18n/) and assets (src/assets/, copied as they are).
+// its pages, includes, texts (i18n/) and assets (src/assets/, copied as they are).
 import hostelgames from "../eleventy.js";
 import { languages, site } from "../lib/game.js";
 
@@ -17,6 +17,8 @@ export function gameConfig(eleventyConfig) {
   // Shared core: design, fonts, light / dark, language menu, share box, tracking, offline.
   eleventyConfig.addPlugin(hostelgames, { site, languages });
   eleventyConfig.addPassthroughCopy("src/assets");
+  // Texts live next to src/ (i18n/<code>/), not in Eleventy's _data: rebuild when they change.
+  eleventyConfig.addWatchTarget("i18n/");
 }
 
 export default gameConfig;

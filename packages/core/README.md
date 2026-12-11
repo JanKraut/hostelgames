@@ -24,13 +24,13 @@ seinem eigenen `_includes/` anlegt.
 | `assets/share.js` | Auf jeder Seite: QR-Popup oben, Teilen-Box: QR-Code (mit `qrcode-generator`, veröffentlicht als `assets/core/qrcode.js`), Link kopieren, Teilen |
 | `lib/sitemap.js` | `sitemap.xml` und `robots.txt` nur für den Hub (inkl. Live-Spiele ohne eigene Domain, `createSitemap` in `hub/src/sitemap.11ty.js`) und Live-Spiele mit eigener Domain (fügt das Plugin selbst hinzu) |
 | `lib/manifest.js` | Erzeugt `/manifest.webmanifest` automatisch aus `game.json` (Name), `tagline` der englischen Texte (Beschreibung) und vorhandenen App-Icons (`scripts/generate-icons.js`), sofern das Spiel kein eigenes `src/manifest.webmanifest` anlegt |
-| `lib/game.js` | `@hostelgames/core/game`: `site` und `languages` des Spiels im aktuellen Ordner (aus `game.json` und `src/_data/i18n/`), für Konfiguration, check-i18n und Tests |
+| `lib/game.js` | `@hostelgames/core/game`: `site` und `languages` des Spiels im aktuellen Ordner (aus `game.json` und `i18n/`), für Konfiguration, check-i18n und Tests |
 | `config/eleventy.js`, `config/playwright.js` | Konfiguration jedes Spiels; `eleventy.config.js` und `playwright.config.js` eines Spiels sind je eine Zeile (`export … from "@hostelgames/core/config/…"`). Braucht ein Spiel mehr, schreibt es eine eigene und ruft `gameConfig` auf |
 | `data/fonts.js` | Schrift (Manrope, selbst gehostet), Schnitte und Zeichensätze |
 | `data/tracking.js` | Tracking per Umgebungsvariablen, siehe Root-README |
 | `data/legal.js` | Links zu Impressum und Datenschutz (mut-im-rucksack.de); Texte dazu und des Einwilligungsbanners: `legal.*` in `i18n/standard/` |
 | `lib/next.js` | Weiter-Kästen am Ende jeder Spielseite (Regeln, Strategie, Quickstart, Online-Block, Spielen): welche zwei Seiten, in welcher Reihenfolge, und wo die Texte `cta<Ziel>H/P/Btn` gesucht werden (erst die Seite selbst, dann Standard `next.*`, dann die anderen Seiten). Das Layout setzt sie, `check-i18n` verbietet eigene, `siteTests` prüft die Links jeder Seite |
-| `lib/nav.js` | Texte (`i18n/<sprache>.json`, Rest Englisch) und Ziele des Menüs „Alle Spiele“ (Übersichtsseiten des Hubs, Ordner aus `<key>.slug` in `hub/src/_data/i18n/`, Zuordnung in `HUB_PAGES`; Sprache ohne Hub-Fassung → Englisch); `POPULAR` (Liste „Beliebt“), `SEARCH` (Suche ein-/ausschalten, Grundgerüst ist da), `similar()` (verlinkt sichtbare Hostelgames-Spiele im Steckbrief) |
+| `lib/nav.js` | Texte (`i18n/<sprache>.json`, Rest Englisch) und Ziele des Menüs „Alle Spiele“ (Übersichtsseiten des Hubs, Ordner aus `<key>.slug` in `hub/i18n/`, Zuordnung in `HUB_PAGES`; Sprache ohne Hub-Fassung → Englisch); `POPULAR` (Liste „Beliebt“), `SEARCH` (Suche ein-/ausschalten, Grundgerüst ist da), `similar()` (verlinkt sichtbare Hostelgames-Spiele im Steckbrief) |
 | `i18n/` | Texte des Kopfes und Menüs, eine Datei pro Sprache (es-419 und pt-br nur Abweichungen), in allen Sprachen vollständig |
 | `i18n/standard/` | Standardtexte aller Seiten: Teilen-Box (`sh…`), Online-Block (`sheet.…`: Spielerliste, Letzte Spiele, Endstand, Runden, Setup-Felder), Seitennamen (`pgLabel`, `pgRules`, `pgStrategy`, `pgQuick`, `pgSheet`), `navLabel`, Hell/Dunkel (`themeSwitch`), 404 (`nf…`), Quiz (`quiz.yesBtn`, `quiz.noBtn`, `quiz.right`, `quiz.wrong`, `quiz.yes`, `quiz.no`, `quiz.score`), Beschriftungen des Steckbriefs (`info.…`), Standardüberschriften der Seiten (`rules.nav.setup`/`setupH`, `dealH`, `nav.variants`/`varH`, `nav.faq`/`faqH`, `nav.practice` (Quiz in der Leiste), `sheetCtaBtn`; `strategy.principleNav`/`principleH`, `mistakesNav`/`mistakesH`; Weiter-Kästen `strategy.ctaRulesH`/`ctaRulesBtn`/`ctaQuickH`/`ctaQuickBtn`, `quick.ctaStratH`/`ctaStratBtn`/`ctaRulesH`/`ctaRulesBtn`; `sheet.h1`). `createLanguages` legt sie unter die Texte der Seite, die Seite gewinnt. Alle 15 Sprachen vollständig (`es-419` und `pt-br` nur Abweichungen) |
 | `lib/site.js` | `createSite(game.json)`: Adresse und Pfad-Präfix aus `SITE_ORIGIN` / `SITE_PATH_PREFIX` |
@@ -108,12 +108,12 @@ nur die Texte enthalten, die sie wirklich braucht: fehlende Texte kommen der Rei
 `fallback`-Sprachen (`lib/languages.js`) und zuletzt aus Englisch (`es-419` enthält z. B. nur die
 Abweichungen von `es`).
 
-**Aufbau:** ein Ordner pro Sprache, eine Datei pro Seite (`lib/texts.js`): `src/_data/i18n/<code>/common.json`
+**Aufbau:** ein Ordner pro Sprache, eine Datei pro Seite (`lib/texts.js`): `i18n/<code>/common.json`
 (Texte der obersten Ebene) und je Seite eine Datei, die wie ihr Key heißt (`rules.json` → `rules`,
 ebenso `strategy`, `quick`, `sheet`, `quiz`; im Hub je Hub-Seite, z. B. `offline.json`). Beim Lesen ergeben sie
 zusammen ein Objekt; ein Key darf nur in einer Datei stehen. `check-i18n` lehnt Seiten-Keys in `common.json` ab.
 
-**Neue Sprache:** Ordner `src/_data/i18n/<code>/` anlegen und den Code in `languages` der `game.json`
+**Neue Sprache:** Ordner `i18n/<code>/` anlegen und den Code in `languages` der `game.json`
 eintragen (Ablauf: [`docs/alle-sprachen.md`](../../docs/alle-sprachen.md)).
 
 **Prüfung:** `npm run check` (Teil von `npm run build`, Befehl `hostelgames-check-i18n`) prüft

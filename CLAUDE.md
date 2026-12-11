@@ -57,7 +57,7 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
 
 ## Sprachen
 - Englisch ist Referenz. Jede Textänderung: `de` UND `en`, nur diese zwei öffnen – und darin nur die Datei der Seite:
-  `src/_data/i18n/<code>/` hat `common.json` (oberste Ebene) und je Seite eine Datei, die wie ihr Key heißt
+  `i18n/<code>/` hat `common.json` (oberste Ebene) und je Seite eine Datei, die wie ihr Key heißt
   (`rules.json`, `strategy.json`, `quick.json`, `sheet.json`, `quiz.json`; Hub: je Hub-Seite, z. B. `offline.json`).
 - Andere Sprachen nur, wenn Jan es sagt (Ablauf: `docs/alle-sprachen.md`).
 - Feste Begriffe unter „Begriffe“ in der `CLAUDE.md` eines Spiels gelten in allen Sprachen: Ein

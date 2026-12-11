@@ -1,4 +1,4 @@
-// Families of games for scripts/new-game.js (--family): which sections the rules page gets, the
+// Families of games for scripts/new-game/index.js (--family): which sections the rules page gets, the
 // building blocks in them (card order, example trick, special cards, point values, dice …), the
 // first texts (de + en, open ones start with "TODO"), example quiz questions and the facts for
 // game.json. A family is only a start: the new game's files are its own afterwards.
@@ -7,7 +7,7 @@
 //             (r = t.rules; section() / steps() from blocks.njk, the figures.njk blocks, card() / cardRow() / die() are imported as needed), its texts in en and de.
 //             Several blocks can share an anchor (setup and setup-ranks are both #setup).
 //   FAMILIES  per family: category, sections (blocks, in the order of the page), game.json facts,
-//             header picture, quiz questions and extra files (scripts/families/<family>/, copied
+//             header picture, quiz questions and extra files (scripts/new-game/families/<family>/, copied
 //             over the game, e.g. the score sheet of golf).
 //
 // variants, faq and the quiz (practice) end every rules page; every family has them.
@@ -419,7 +419,7 @@ export const FAMILIES = {
     ...base("cards"),
     sections: ["setup", "values", "how-to-play", "powers", "call", "scoring-sheet"],
     pages: ["rules", "strategy", "quickstart", "scoresheet"],
-    // Files in scripts/families/golf/ (score sheet page, its rules, its texts), copied over the game.
+    // Files in scripts/new-game/families/golf/ (score sheet page, its rules, its texts), copied over the game.
     files: "golf",
     common: texts({
       seo: {

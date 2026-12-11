@@ -1,10 +1,10 @@
-// Reads the texts of one language of a game or the hub (src/_data/i18n/).
+// Reads the texts of one language of a game or the hub (i18n/).
 //
 // One folder per language, one file per page, so a text change only opens the file of that page:
 //
-//   src/_data/i18n/de/common.json     keys on the top level (h1, sub, goal, seo, info, nf…, share texts …)
-//   src/_data/i18n/de/rules.json      everything under `rules`  (file name = key)
-//   src/_data/i18n/de/strategy.json   everything under `strategy`, likewise quick, sheet, quiz …
+//   i18n/de/common.json     keys on the top level (h1, sub, goal, seo, info, nf…, share texts …)
+//   i18n/de/rules.json      everything under `rules`  (file name = key)
+//   i18n/de/strategy.json   everything under `strategy`, likewise quick, sheet, quiz …
 //
 // Read together they give the same object as one file would: { h1, …, rules: {…}, strategy: {…} }.
 // A key may only live in one file (a file <name>.json and a key <name> in common.json is an error).

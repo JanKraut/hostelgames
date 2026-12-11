@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Creates a new game from scripts/template/ in games/<slug>/, ready to build and test:
+// Creates a new game from scripts/new-game/template/ in games/<slug>/, ready to build and test:
 //
 //   npm run new-game -- <slug> --name "Skat" [--family trick|shedding|climbing|golf|dice|drinking]
 //                              [--category cards|dice|drinking] [--domain https://skatgame.de] [--tagline "…"]
-//   (--tagline: the English line for the hub page, "tagline" in src/_data/i18n/en/common.json)
+//   (--tagline: the English line for the hub page, "tagline" in i18n/en/common.json)
 //   npm run new-game -- --families      lists the families
 //
 // What it makes: game.json (status draft, languages en + de, pages, sections of the rules page),
@@ -13,7 +13,7 @@
 // (scripts/generate-icons.js) and site.spec.js. Then it runs `npm install` (new workspace in
 // package-lock.json) and updates the table "Alle Spiele" in README.md.
 //
-// The family (scripts/families.js) decides the rules page: its sections with their building blocks
+// The family (scripts/new-game/families.js) decides the rules page: its sections with their building blocks
 // (card order, trumps, example trick, special cards, card values, powers, example throw, play
 // responsibly …) and first texts, the quiz questions (in quiz.json, no JavaScript), the facts in
 // game.json and extra pages (golf: online score sheet). Without --family: setup, how to play,
@@ -23,11 +23,11 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { CATEGORIES, folderOf } from "../packages/core/lib/games.js";
+import { CATEGORIES, folderOf } from "../../packages/core/lib/games.js";
 import { FAMILIES, SECTIONS, quizQuestions, rulesTexts } from "./families.js";
 
-const ROOT = fileURLToPath(new URL("../", import.meta.url));
-const TEMPLATE = join(ROOT, "scripts/template");
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const TEMPLATE = join(ROOT, "scripts/new-game/template");
 
 const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
@@ -71,7 +71,7 @@ const version = (pkg) => lock.packages[`node_modules/${pkg}`]?.version ?? "*";
 // ---------- copy the template, fill in the placeholders ----------
 
 cpSync(TEMPLATE, dir, { recursive: true });
-/** Placeholders in every text of an object (texts from scripts/families.js). */
+/** Placeholders in every text of an object (texts from scripts/new-game/families.js). */
 const fillTexts = (value) => JSON.parse(fill(JSON.stringify(value)));
 const fill = (text) =>
   text
@@ -88,10 +88,10 @@ for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) 
 // ---------- extra files of the family (e.g. golf: score sheet) ----------
 
 if (family.files) {
-  cpSync(join(ROOT, "scripts/families", family.files), dir, { recursive: true });
-  for (const entry of readdirSync(join(ROOT, "scripts/families", family.files), { recursive: true, withFileTypes: true })) {
+  cpSync(join(ROOT, "scripts/new-game/families", family.files), dir, { recursive: true });
+  for (const entry of readdirSync(join(ROOT, "scripts/new-game/families", family.files), { recursive: true, withFileTypes: true })) {
     if (!entry.isFile()) continue;
-    const file = join(dir, entry.parentPath.slice(join(ROOT, "scripts/families", family.files).length), entry.name);
+    const file = join(dir, entry.parentPath.slice(join(ROOT, "scripts/new-game/families", family.files).length), entry.name);
     writeFileSync(file, fill(readFileSync(file, "utf8")));
   }
 }
@@ -164,7 +164,7 @@ const RULES = {
 };
 for (const code of ["en", "de"]) {
   const { nav, ...rest } = rulesTexts(blocks, code);
-  writeJson(`src/_data/i18n/${code}/rules.json`, fillTexts({
+  writeJson(`i18n/${code}/rules.json`, fillTexts({
     h1: name,
     h1sub: RULES[code].h1sub,
     ...(nav ? { nav } : {}),
@@ -173,19 +173,19 @@ for (const code of ["en", "de"]) {
     variants: ["TODO", "TODO"],
     faq: [{ q: "TODO", a: "TODO" }, { q: "TODO", a: "TODO" }],
   }));
-  writeJson(`src/_data/i18n/${code}/quiz.json`, fillTexts({
+  writeJson(`i18n/${code}/quiz.json`, fillTexts({
     h: RULES[code].quizH,
     lead: RULES[code].quizLead,
     next: RULES[code].quizNext,
     questions: quizQuestions(family, code),
   }));
   // Name and tagline on the hub page come from common.json: h1 and tagline (--tagline: English).
-  const common = readJson(`src/_data/i18n/${code}/common.json`);
+  const common = readJson(`i18n/${code}/common.json`);
   if (code === "en" && opts.tagline) common.tagline = opts.tagline;
   if (family.common) {
     for (const [key, value] of Object.entries(fillTexts(family.common[code]))) common[key] = { ...common[key], ...value };
   }
-  writeJson(`src/_data/i18n/${code}/common.json`, common);
+  writeJson(`i18n/${code}/common.json`, common);
 }
 
 // ---------- pictures: header, fact sheet, favicon ----------
@@ -209,7 +209,7 @@ writeFileSync(
 `,
 );
 
-console.log(`✓ games/${slug}/ created from scripts/template/ (family ${opts.family}: ${sections.join(", ")})`);
+console.log(`✓ games/${slug}/ created from scripts/new-game/template/ (family ${opts.family}: ${sections.join(", ")})`);
 
 // ---------- icons, package-lock.json, README ----------
 
@@ -227,7 +227,7 @@ run("README table", [process.execPath, "scripts/readme-games.js"]);
 
 console.log(`
 Next steps:
-  1. Texts: games/${slug}/src/_data/i18n/de/ + en/ (one file per page, all "TODO" – npm run check lists them),
+  1. Texts: games/${slug}/i18n/de/ + en/ (one file per page, all "TODO" – npm run check lists them),
      tagline for the hub page in common.json (en + de), quiz questions in quiz.json (check each against
      the rules), rules for the game in games/${slug}/CLAUDE.md, facts in game.json.
   2. Pictures: src/_includes/hero-art.njk, factsheet-art.njk, src/assets/favicon.svg; cards and dice
