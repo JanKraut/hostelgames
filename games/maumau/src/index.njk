@@ -1,7 +1,7 @@
 {%- from "blocks.njk" import section, steps, variants, faq -%}
 {#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Spielablauf,
     Sonderkarten, Mau und Mau-Mau, Punkte, Varianten, FAQ, Teilen.
-    Texte in src/_data/i18n/*.json (unter "rules"), Karten aus card.njk im Core. -#}
+    Texte in i18n/*.json (unter "rules"), Karten aus card.njk im Core. -#}
 {%- from "card.njk" import card, back -%}
 {%- from "figures.njk" import ruleCards, cardPoints, drawPiles, check -%}
 {%- set t = lang.t -%}

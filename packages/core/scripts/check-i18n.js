@@ -9,10 +9,10 @@
 // dead #links are errors in every language.
 // Part of @hostelgames/core; every game runs it in `npm run check` (also part of its build):
 //
-// Texts: one folder per language, one file per page (src/_data/i18n/<code>/common.json, rules.json …,
+// Texts: one folder per language, one file per page (i18n/<code>/common.json, rules.json …,
 // see lib/texts.js). Messages name the key: rules.setupH lives in <code>/rules.json, h1 in <code>/common.json.
 //
-//   hostelgames-check-i18n [--dir src/_data/i18n] [--languages <file>] [--templates a.njk,b.njk]
+//   hostelgames-check-i18n [--dir i18n] [--languages <file>] [--templates a.njk,b.njk]
 //                          [--default en] [--strict en,de]
 //
 // Paths are relative to the current folder (the game's folder). Without --languages the
@@ -51,7 +51,7 @@ import { COMMON, readTexts, textFiles, textLanguages } from "../lib/texts.js";
 
 const { values: args } = parseArgs({
   options: {
-    dir: { type: "string", default: "src/_data/i18n" },
+    dir: { type: "string", default: "i18n" },
     languages: { type: "string" },
     templates: { type: "string", default: "" },
     default: { type: "string", default: "en" },

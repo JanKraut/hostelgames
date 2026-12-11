@@ -43,7 +43,7 @@ liegen nur seine eigenen Inhalte:
 | `src/index.njk` | Regelseite (`/`, `/de/` …), ohne Front Matter: Adresse, Layout, Titel, Kopf, Weiter-Kästen, Teilen-Box und Footer setzt der Core |
 | `src/strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk` | optionale weitere Seiten, müssen zu `pages` in `game.json` passen |
 | `src/_includes/hero-art.njk`, `factsheet-art.njk` | eigene Grafiken für Kopfbereich und Steckbrief (optional: `notfound-art.njk`, `quiz-stage.njk`) |
-| `src/_data/i18n/<code>/` | Texte pro Sprache, Referenz `en/`; eine Datei pro Seite: `common.json` (oberste Ebene: `h1`, `sub`, `goal`, `seo`, `info`, `nf…` …), `rules.json`, `strategy.json`, `quick.json`, `sheet.json`, `quiz.json` (Dateiname = Key) |
+| `i18n/<code>/` | Texte pro Sprache, Referenz `en/`; eine Datei pro Seite: `common.json` (oberste Ebene: `h1`, `sub`, `goal`, `seo`, `info`, `nf…` …), `rules.json`, `strategy.json`, `quick.json`, `sheet.json`, `quiz.json` (Dateiname = Key) |
 | `src/assets/favicon.svg`, `styles.css` | Favicon und eigene Styles zusätzlich zu `core.css` (optional z. B. `quiz.js`, `scoresheet.js`, `game/`) |
 | `tests/site.spec.js` | Playwright-Tests (`siteTests` aus dem Core + spielspezifische Checks) |
 
@@ -134,7 +134,7 @@ Ein neuer Baustein oder eine neue Familie: `SECTIONS` bzw. `FAMILIES` in `script
 
 Danach nur noch Inhalt:
 
-1. Texte in `src/_data/i18n/de/` und `en/` (eine Datei pro Seite): Jeder offene Text beginnt mit `TODO`,
+1. Texte in `i18n/de/` und `en/` (eine Datei pro Seite): Jeder offene Text beginnt mit `TODO`,
    `npm run check -- <slug>` listet sie. Spielregeln und Begriffe in die `CLAUDE.md`
    (Aufbau: [`docs/vorlage-spiel-claude.md`](docs/vorlage-spiel-claude.md)), Tagline für die Startseite
    in `common.json` (`tagline`, de + en; `--tagline` füllt en), Steckbrief in `game.json` (Felder siehe unten).
@@ -174,7 +174,7 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | Feld | Beispiel | Bedeutung |
 | --- | --- | --- |
 | `slug` | `"shithead"` | Kurzname: Ordner im Repo, Paket `@hostelgames/<slug>`, Offline-Cache |
-| `name` | `"Shithead"` | englischer Name (Sortierung, Rückfall). Name und Zeile auf der Startseite je Sprache kommen aus den Texten des Spiels: `h1` (oder `name`, wenn `h1` mehr als der Name ist) und `tagline` in `src/_data/i18n/<code>/common.json` (`gameTitle()` in `packages/core/lib/games.js`); `tagline` in der `game.json` ist ein Fehler |
+| `name` | `"Shithead"` | englischer Name (Sortierung, Rückfall). Name und Zeile auf der Startseite je Sprache kommen aus den Texten des Spiels: `h1` (oder `name`, wenn `h1` mehr als der Name ist) und `tagline` in `i18n/<code>/common.json` (`gameTitle()` in `packages/core/lib/games.js`); `tagline` in der `game.json` ist ein Fehler |
 | `domain` | `"https://shitheadgame.de"` | eigene Domain (optional); daraus der Ordner `shitheadgame` |
 | `category` | `"cards"` / `"dice"` / `"drinking"` | Abschnitt auf der Startseite (Kartenspiele, Würfelspiele, Trinkspiele); Liste und Reihenfolge: `CATEGORIES` in `packages/core/lib/games.js` |
 | `status` | `"draft"` / `"live"` | `draft`: nur in der Vorschau (GitHub Pages, mit Hinweis), nicht auf hostelgames.com, kein Deploy auf die eigene Domain |
