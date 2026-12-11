@@ -1,9 +1,9 @@
 {
   "nav": {
     "swap": "Byt",
-    "fruehes-spiel": "Starten af spillet",
-    "mittleres-spiel": "Midten af spillet",
-    "endspiel": "Slutspillet",
+    "early-game": "Starten af spillet",
+    "middle-game": "Midten af spillet",
+    "endgame": "Slutspillet",
     "using-special-cards": "Specialkort"
   },
   "h1": "Don’t be the Shithead",
@@ -31,7 +31,7 @@
   "exVariantAlt": "Variant: åbne 10, 6 og 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Starten af spillet",
       "items": [
         "<strong>Det er okay at tage bunken tidligt.</strong> En lille bunke i starten gør næsten ikke ondt og giver nogle gange gode kort. En stor bunke med lave kort til sidst er det egentlige problem.",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Midten af spillet",
       "items": [
         "<strong>Bliv af med lave kort.</strong> Spil 4, 5, 6 og 9 ud så hurtigt som muligt. Det kan give taktisk mening at beholde en 7’er på hånden. Har din medspiller kun høje kort tilbage, skal vedkommende tage bunken.",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Slutspillet",
       "items": [
         "<strong>Kombinér håndkort med åbne kort.</strong> Til sidst kan du spille dine sidste håndkort sammen med ens åbne kort, fx som afslutning på en Four of a Kind Burn.",

@@ -2,9 +2,9 @@
   "nav": {
     "principle": "Principio básico",
     "swap": "Cambio",
-    "fruehes-spiel": "Inicio de la partida",
-    "mittleres-spiel": "Mitad de la partida",
-    "endspiel": "Final de la partida",
+    "early-game": "Inicio de la partida",
+    "middle-game": "Mitad de la partida",
+    "endgame": "Final de la partida",
     "using-special-cards": "Cartas especiales"
   },
   "h1": "Don’t be the Shithead",
@@ -32,7 +32,7 @@
   "exVariantAlt": "Variante: boca arriba 10, 6 y 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Inicio de la partida",
       "items": [
         "<strong>Tomar pronto no pasa nada.</strong> Un montón pequeño al principio apenas duele y a veces trae buenas cartas. Un montón grande de cartas bajas al final es el verdadero problema.",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Mitad de la partida",
       "items": [
         "<strong>Deshazte de las cartas bajas.</strong> Juega el 4, el 5, el 6 y el 9 lo antes posible. Guardar un 7 en la mano puede tener sentido táctico. Si tu rival solo tiene cartas altas, tiene que tomar el montón.",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Final de la partida",
       "items": [
         "<strong>Combina cartas de la mano con cartas boca arriba.</strong> Al final puedes jugar tus últimas cartas de la mano junto con cartas boca arriba iguales, por ejemplo para cerrar un Four of a Kind Burn.",

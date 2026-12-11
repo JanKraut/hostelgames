@@ -2,9 +2,9 @@
   "nav": {
     "principle": "Základní princip",
     "swap": "Výměna",
-    "fruehes-spiel": "Začátek hry",
-    "mittleres-spiel": "Střed hry",
-    "endspiel": "Konec hry",
+    "early-game": "Začátek hry",
+    "middle-game": "Střed hry",
+    "endgame": "Konec hry",
     "using-special-cards": "Speciální karty"
   },
   "h1": "Don’t be the Shithead",
@@ -32,7 +32,7 @@
   "exVariantAlt": "Varianta: lícem nahoru 10, 6 a 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Začátek hry",
       "items": [
         "<strong>Brát brzy je v pohodě.</strong> Malý balíček na začátku skoro nebolí a někdy přinese dobré karty. Velký balíček nízkých karet na konci je ten skutečný problém.",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Střed hry",
       "items": [
         "<strong>Zbav se nízkých karet.</strong> Zahraj 4, 5, 6 a 9 co nejdřív. Nechat si v ruce sedmičku může mít taktický smysl. Pokud má tvůj spoluhráč už jen vysoké karty, musí si vzít balíček.",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Konec hry",
       "items": [
         "<strong>Kombinuj karty z ruky s kartami lícem nahoru.</strong> Na konci můžeš své poslední karty z ruky zahrát spolu se stejnými kartami lícem nahoru, třeba jako zakončení Four of a Kind Burn.",

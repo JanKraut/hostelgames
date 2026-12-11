@@ -2,9 +2,9 @@
   "nav": {
     "principle": "Principe de base",
     "swap": "Échange",
-    "fruehes-spiel": "Début de partie",
-    "mittleres-spiel": "Milieu de partie",
-    "endspiel": "Fin de partie",
+    "early-game": "Début de partie",
+    "middle-game": "Milieu de partie",
+    "endgame": "Fin de partie",
     "using-special-cards": "Cartes spéciales"
   },
   "h1": "Don’t be the Shithead",
@@ -32,7 +32,7 @@
   "exVariantAlt": "Variante : visibles 10, 6 et 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Début de partie",
       "items": [
         "<strong>Ramasser tôt, c’est OK.</strong> Une petite pile au début ne fait presque pas mal et apporte parfois de bonnes cartes. Une grosse pile de cartes basses à la fin, voilà le vrai problème.",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Milieu de partie",
       "items": [
         "<strong>Débarrasse-toi des cartes basses.</strong> Joue les 4, 5, 6 et 9 le plus vite possible. Garder un 7 en main peut être tactiquement utile. Si ton adversaire n’a plus que des cartes hautes, il doit ramasser.",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Fin de partie",
       "items": [
         "<strong>Combine cartes en main et cartes visibles.</strong> À la fin, tu peux jouer tes dernières cartes en main avec des cartes visibles identiques, par exemple pour conclure un Four of a Kind Burn.",

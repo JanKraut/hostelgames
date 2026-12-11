@@ -1,9 +1,9 @@
 {
   "nav": {
     "swap": "Tausch",
-    "fruehes-spiel": "Frühes Spiel",
-    "mittleres-spiel": "Mittleres Spiel",
-    "endspiel": "Endspiel",
+    "early-game": "Frühes Spiel",
+    "middle-game": "Mittleres Spiel",
+    "endgame": "Endspiel",
     "using-special-cards": "Sonderkarten"
   },
   "h1": "Don’t be the Shithead",
@@ -31,7 +31,7 @@
   "exVariantAlt": "Variante: offen 10, 6 und 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Frühes Spiel",
       "items": [
         "<strong>Früh aufnehmen ist okay.</strong> Ein kleiner Stapel am Anfang tut kaum weh und bringt manchmal gute Karten. Ein großer Stapel mit niedrigen Karten am Ende ist das eigentliche Problem.",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Mittleres Spiel",
       "items": [
         "<strong>Niedrige Karten loswerden.</strong> Spiel 4, 5, 6 und 9 so schnell wie möglich aus. Eine 7 auf der Hand zu behalten kann taktisch sinnvoll sein. Hat dein Mitspieler nur noch hohe Karten, muss er aufnehmen.",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Endspiel",
       "items": [
         "<strong>Handkarten mit offenen Karten kombinieren.</strong> Am Ende kannst du deine letzten Handkarten zusammen mit gleichen offenen Karten spielen, zum Beispiel als Abschluss für einen Four of a Kind Burn.",

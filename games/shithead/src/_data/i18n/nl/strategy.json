@@ -2,9 +2,9 @@
   "nav": {
     "principle": "Basisprincipe",
     "swap": "Ruilen",
-    "fruehes-spiel": "Begin van het spel",
-    "mittleres-spiel": "Middenspel",
-    "endspiel": "Eindspel",
+    "early-game": "Begin van het spel",
+    "middle-game": "Middenspel",
+    "endgame": "Eindspel",
     "using-special-cards": "Speciale kaarten"
   },
   "h1": "Don’t be the Shithead",
@@ -32,7 +32,7 @@
   "exVariantAlt": "Variant: open 10, 6 en 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Begin van het spel",
       "items": [
         "<strong>Vroeg pakken is oké.</strong> Een kleine stapel aan het begin doet nauwelijks pijn en levert soms goede kaarten op. Een grote stapel met lage kaarten aan het eind is het echte probleem.",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Middenspel",
       "items": [
         "<strong>Raak lage kaarten kwijt.</strong> Speel 4, 5, 6 en 9 zo snel mogelijk uit. Een 7 in je hand houden kan tactisch slim zijn. Heeft je medespeler alleen nog hoge kaarten, dan moet hij de stapel pakken.",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Eindspel",
       "items": [
         "<strong>Combineer handkaarten met open kaarten.</strong> Aan het eind kun je je laatste handkaarten samen met gelijke open kaarten spelen, bijvoorbeeld als afsluiter van een Four of a Kind Burn.",

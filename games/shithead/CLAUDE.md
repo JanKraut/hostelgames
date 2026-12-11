@@ -10,7 +10,6 @@ Gehört inhaltlich zu mut-im-rucksack.de: beim Design hat Mut im Rucksack das le
   (`engine`, `play`) laufen lassen.
 - Übungsquiz: Rahmen und Ablauf kommen aus dem Core; im Spiel nur die Spielregel und die Texte
   `qH`, `qLead`, `qQ`, `qTop`, `qMine`, `qNext`, `quiz.*`.
-- Alte deutsche `#abschnitt`-Links müssen weiter funktionieren (Weiterleitung, siehe `README.md`).
 
 ## Begriffe
 - „Four of a Kind Burn“, nicht „Vierling“.

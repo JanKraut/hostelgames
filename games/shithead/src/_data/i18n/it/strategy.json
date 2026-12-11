@@ -2,9 +2,9 @@
   "nav": {
     "principle": "Principio di base",
     "swap": "Scambio",
-    "fruehes-spiel": "Inizio partita",
-    "mittleres-spiel": "Metà partita",
-    "endspiel": "Finale",
+    "early-game": "Inizio partita",
+    "middle-game": "Metà partita",
+    "endgame": "Finale",
     "using-special-cards": "Carte speciali"
   },
   "h1": "Don’t be the Shithead",
@@ -32,7 +32,7 @@
   "exVariantAlt": "Variante: scoperte 10, 6 e 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Inizio partita",
       "items": [
         "<strong>Prendere presto va bene.</strong> Una pila piccola all’inizio fa poco male e a volte porta buone carte. Una pila grande di carte basse alla fine è il vero problema.",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Metà partita",
       "items": [
         "<strong>Liberati delle carte basse.</strong> Gioca 4, 5, 6 e 9 il prima possibile. Tenere un 7 in mano può avere senso tattico. Se il tuo avversario ha solo carte alte, deve prendere la pila.",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Finale",
       "items": [
         "<strong>Combina carte in mano e carte scoperte.</strong> Alla fine puoi giocare le tue ultime carte in mano insieme a carte scoperte uguali, per esempio per chiudere un Four of a Kind Burn.",
