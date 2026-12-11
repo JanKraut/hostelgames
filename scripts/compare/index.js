@@ -10,6 +10,9 @@
 //   npm run compare -- --shots=all       screenshots of every page instead of the key pages
 //   npm run compare -- --no-build        reuse both builds from the last run
 //
+//   SITE_ORIGIN=https://hostelgames.com SITE_PATH_PREFIX=/ npm run compare
+//                                        as on the main domain (with sitemap.xml, robots.txt)
+//
 // The reference is built in a git worktree (.compare/base) with its own npm ci, and reused as
 // long as the ref still points to the same commit.
 //
@@ -51,7 +54,9 @@ function run(command, commandArgs, cwd, quiet = true) {
 // The reference is only rebuilt when the ref points to another commit than last time.
 const sha = run("git", ["rev-parse", "--verify", `${ref}^{commit}`], ROOT).trim();
 const SHA_FILE = join(WORK, "base.sha");
-const baseReady = existsSync(join(BASE, "_site")) && existsSync(SHA_FILE) && readFileSync(SHA_FILE, "utf8") === sha;
+// Same commit and same address (SITE_ORIGIN / SITE_PATH_PREFIX) as last time.
+const stamp = `${sha} ${process.env.SITE_ORIGIN ?? ""} ${process.env.SITE_PATH_PREFIX ?? ""}`;
+const baseReady = existsSync(join(BASE, "_site")) && existsSync(SHA_FILE) && readFileSync(SHA_FILE, "utf8") === stamp;
 if (build && baseReady) console.log(`▶ Reference ${ref} (${sha.slice(0, 7)}, from the last run)`);
 if (build && !baseReady) {
   mkdirSync(WORK, { recursive: true });
@@ -65,7 +70,7 @@ if (build && !baseReady) {
   run("git", ["worktree", "add", "--detach", BASE, sha], ROOT);
   run("npm", ["ci", "--no-audit", "--no-fund", "--prefer-offline"], BASE);
   run("npm", ["run", "build"], BASE);
-  writeFileSync(SHA_FILE, sha);
+  writeFileSync(SHA_FILE, stamp);
 }
 if (build) {
   console.log("▶ Working tree");

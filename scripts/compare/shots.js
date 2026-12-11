@@ -10,7 +10,10 @@ import { extname, join, normalize } from "node:path";
 import { chromium, devices } from "@playwright/test";
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".xml": "application/xml", ".txt": "text/plain" };
-const PREFIX = "/hostelgames/";
+// Path prefix of the build (scripts/build-all.js): /hostelgames/ like GitHub Pages, unless set.
+let PREFIX = process.env.SITE_PATH_PREFIX ?? "/hostelgames/";
+if (!PREFIX.startsWith("/")) PREFIX = `/${PREFIX}`;
+if (!PREFIX.endsWith("/")) PREFIX += "/";
 const VIEWS = { desktop: devices["Desktop Chrome"], mobile: devices["Pixel 7"] };
 
 /** Static server for one build folder, like scripts/serve.js. Resolves with its origin. */
