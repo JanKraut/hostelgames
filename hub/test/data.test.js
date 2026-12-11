@@ -93,3 +93,16 @@ test("all data of the hub from the repo", () => {
   }
   assert.ok(data.hubpages.byType.filter.every((route) => route.tag));
 });
+
+test("structured data: website on the start page, FAQ and lists on the other pages", () => {
+  const data = hubData(createSite(null));
+  const de = data.languages.find((l) => l.code === "de");
+  const start = data.routes.start.find((r) => r.lang.code === "de");
+  assert.deepEqual(data.views.structuredData(start, de).map((b) => b["@type"]), ["WebSite"]);
+  const quick = data.hubpages.byType.filter.find((r) => r.key === "quick" && r.lang.code === "de");
+  const blocks = data.views.structuredData(quick, de);
+  assert.deepEqual(blocks.map((b) => b["@type"]), ["ItemList", "FAQPage"]);
+  assert.equal(blocks[1].mainEntity.length, de.t.quick.faq.length);
+  assert.doesNotMatch(JSON.stringify(blocks[1]), /<[a-z]/, "answers without HTML");
+  for (const item of blocks[0].itemListElement) assert.match(item.url, /^https:\/\//);
+});

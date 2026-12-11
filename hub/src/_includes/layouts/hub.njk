@@ -23,6 +23,10 @@
 {%- for a in h.alternates %}
 <link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ a.href }}">
 {%- endfor %}
+{#- Structured data (schema.org): website, FAQ, lists of games or articles, article – hub/lib/view.js structuredData. #}
+{%- for data in views.structuredData(route, lang) %}
+<script type="application/ld+json">{{ data | dump | safe }}</script>
+{%- endfor %}
 <script>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 {%- if lang.path == "/" %}
 <script>{% include "redirect.njk" %}</script>

@@ -63,6 +63,24 @@ test.describe("every page in every language", () => {
   }
 });
 
+test("structured data: valid JSON, the FAQ as on the page, lists of the games they show", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "the same data on the phone");
+  test.setTimeout(120_000);
+  for (const route of pages) {
+    await openRoute(page, route);
+    const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((text) => JSON.parse(text));
+    const types = blocks.map((b) => b["@type"]);
+    if (!route.key) expect(types, "start page").toContain("WebSite");
+    const faq = blocks.find((b) => b["@type"] === "FAQPage");
+    const shown = await page.locator(".faq details").count();
+    expect(faq?.mainEntity.length ?? 0, `${route.lang.code} ${route.name}: FAQ`).toBe(shown);
+    for (const b of blocks.filter((b) => b["@type"] === "ItemList")) {
+      expect(b.numberOfItems, `${route.lang.code} ${route.name}`).toBe(b.itemListElement.length);
+      for (const item of b.itemListElement) expect(item.url).toMatch(/^https:\/\//);
+    }
+  }
+});
+
 test("every link inside the site has a target", async ({ page, request }, info) => {
   test.skip(info.project.name !== "desktop", "the same links on the phone");
   test.setTimeout(120_000);

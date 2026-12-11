@@ -125,6 +125,72 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return { h1: p.h1, sub: p.sub };
     },
 
+    /**
+     * Structured data of a hub page (schema.org, JSON-LD in layouts/hub.njk), from what the page shows:
+     *   start page        WebSite (name, address, language, publisher)
+     *   every page with a FAQ (texts <key>.faq)   FAQPage with its questions and answers (text without HTML)
+     *   list pages        ItemList of the games they link (filter, category, A–Z, score sheets; not those coming
+     *                     soon; none for an empty list)
+     *   Guide             ItemList of the articles; an article: Article (headline, date, language)
+     */
+    structuredData(route, lang) {
+      const abs = (href) => (/^https?:/.test(href) ? href : site.origin + site.pathPrefix.slice(0, -1) + href);
+      const plainText = (html = "") => String(html).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      const pageUrl = lang.url + (route.subpath || "");
+      const list = (items) => items.length && ({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        url: pageUrl,
+        numberOfItems: items.length,
+        itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, url: abs(item.url), name: item.name })),
+      });
+      const gameItems = (gameList, sub = "") => gameList.filter((game) => !game.soon).map((game) => ({ url: gameHref(game, lang, site, sub), name: game.label || gameName(game, lang.t) }));
+      const out = [];
+      if (!route.key) {
+        out.push({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Hostelgames",
+          url: lang.url,
+          inLanguage: lang.htmlLang,
+          description: route.description,
+          publisher: { "@type": "Organization", name: "Mut im Rucksack", url: "https://mut-im-rucksack.de/" },
+        });
+        return out;
+      }
+      if (route.article) {
+        const a = route.article.langs[lang.code];
+        out.push({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: a.title,
+          description: a.description,
+          datePublished: route.article.date,
+          inLanguage: a.own ? lang.htmlLang : "en",
+          url: pageUrl,
+          publisher: { "@type": "Organization", name: "Hostelgames", url: lang.url },
+        });
+        return out;
+      }
+      const type = route.page?.type;
+      if (type === "filter") out.push(list(gameItems(filters.withTag(lang.code, route.tag), route.tag === "online" ? "play/" : "")));
+      if (type === "category") out.push(list(gameItems(filters.withTag(lang.code, route.tag))));
+      if (type === "az") out.push(list(gameItems(filters.byLang[lang.code])));
+      if (type === "sheets") out.push(list(gameItems(filters.withTag(lang.code, "scoresheet"), "scoresheet/")));
+      if (type === "guide") out.push(list(guide.articles.map((article) => ({ url: `${url("guide", lang)}${article.langs[lang.code].slug}/`, name: article.langs[lang.code].title }))));
+      out.splice(0, out.length, ...out.filter(Boolean));
+      const faq = lang.t[route.key]?.faq;
+      if (Array.isArray(faq) && faq.length) {
+        out.push({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          url: pageUrl,
+          mainEntity: faq.map((item) => ({ "@type": "Question", name: plainText(item.q), acceptedAnswer: { "@type": "Answer", text: plainText(item.a) } })),
+        });
+      }
+      return out;
+    },
+
     /** Overview of the Guide (guide.njk): one card per article, newest first. */
     guide(lang) {
       const date = new Intl.DateTimeFormat(lang.htmlLang, { dateStyle: "long", timeZone: "UTC" });
