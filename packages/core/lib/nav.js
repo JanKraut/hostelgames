@@ -7,7 +7,7 @@
 //
 // Entries point to the overview pages of hostelgames.com (hub/src/_data/hubpages.js), in the page's
 // language if the hub has it, otherwise in English; their folders are translated per language
-// (<key>.slug in hub/src/_data/i18n/<code>/<key>.json). "Find a game" (game finder) has no page
+// (<key>.slug in hub/i18n/<code>/<key>.json). "Find a game" (game finder) has no page
 // yet and points to the hub start page. Links to other games only name games the site may show: in the preview (GitHub Pages)
 // all of them, live only those with status "live" (see visibleGames).
 import { readFileSync } from "node:fs";
@@ -34,7 +34,7 @@ const english = load(DEFAULT_LANGUAGE);
 
 // Overview pages of the hub used by the menu: menu entry → key of the hub page.
 export const HUB_PAGES = { az: "az", players: "players", noGear: "nogear", play: "online", sheets: "sheets" };
-const HUB_I18N = new URL("hub/src/_data/i18n/", ROOT);
+const HUB_I18N = new URL("hub/i18n/", ROOT);
 const hubSlugs = new Map();
 
 /** Folder of a hub page in a hub language, e.g. hubSlug("az", "de") → "alle-spiele/". */
@@ -78,7 +78,7 @@ export function createNav(site, all = visibleGames(site)) {
     if (game.dir) {
       for (const langCode of new Set([code, DEFAULT_LANGUAGE, "de"].filter(Boolean))) {
         try {
-          const json = readTexts(new URL("src/_data/i18n/", game.dir), langCode);
+          const json = readTexts(new URL("i18n/", game.dir), langCode);
           if (json.h1) names.push(json.h1);
           if (json.name) names.push(json.name);
         } catch {}

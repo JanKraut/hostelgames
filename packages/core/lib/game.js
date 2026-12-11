@@ -16,4 +16,4 @@ const gameFile = join(GAME_DIR, "game.json");
 if (!existsSync(gameFile)) throw new Error(`@hostelgames/core/game: no game.json in ${GAME_DIR} (run it in games/<slug>/)`);
 
 export const site = createSite(pathToFileURL(gameFile));
-export const languages = createLanguages(site, pathToFileURL(join(GAME_DIR, "src/_data/i18n/")));
+export const languages = createLanguages(site, pathToFileURL(join(GAME_DIR, "i18n/")));

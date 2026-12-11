@@ -6,7 +6,7 @@
   "scripts": {
     "build": "npm run check && eleventy",
     "start": "eleventy --serve",
-    "check": "hostelgames-check-i18n --dir src/_data/i18n --languages src/_data/languages.js"
+    "check": "hostelgames-check-i18n --dir i18n --languages src/_data/languages.js"
   },
   "dependencies": {
     "@hostelgames/core": "*"

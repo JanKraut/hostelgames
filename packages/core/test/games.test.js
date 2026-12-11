@@ -22,9 +22,10 @@ const BASE = {
 /** Writes a game folder with game.json and the given templates in src/, returns the game.json path. */
 function gameDir(json, templates = ["index.njk"], texts = {}) {
   const dir = mkdtempSync(join(tmpdir(), "game-"));
-  mkdirSync(join(dir, "src/_data/i18n"), { recursive: true });
+  mkdirSync(join(dir, "src"), { recursive: true });
+  mkdirSync(join(dir, "i18n"), { recursive: true });
   for (const file of templates) writeFileSync(join(dir, "src", file), "");
-  for (const [code, content] of Object.entries(texts)) writeFileSync(join(dir, `src/_data/i18n/${code}.json`), JSON.stringify(content));
+  for (const [code, content] of Object.entries(texts)) writeFileSync(join(dir, `i18n/${code}.json`), JSON.stringify(content));
   writeFileSync(join(dir, "game.json"), JSON.stringify(json));
   return join(dir, "game.json");
 }
@@ -88,7 +89,7 @@ test("languages: codes from game.json, menu order and flags from the core, texts
     "es-419": { title: "Reglas" },
   });
   const site = { origin: "https://example.com", pathPrefix: "/", game: readGame(file) };
-  const langs = createLanguages(site, pathToFileURL(file.replace("game.json", "src/_data/i18n/")));
+  const langs = createLanguages(site, pathToFileURL(file.replace("game.json", "i18n/")));
   assert.deepEqual(langs.map((l) => l.code), ["en", "de", "es-419"]); // core order, English first
   assert.equal(langs[1].flag, "🇩🇪");
   assert.equal(langs[1].t.title, "Regeln");
@@ -133,7 +134,7 @@ test("every game in this repo has its name and tagline in en and de (hub page)",
     for (const code of ["en", "de"]) {
       const { name, tagline } = gameTitle(game, code);
       assert.ok(name && !/&nbsp;|</.test(name), `${game.slug} ${code}: name "${name}" – set "name" in common.json if "h1" is more than the name`);
-      assert.ok(tagline, `${game.slug} ${code}: "tagline" missing in src/_data/i18n/${code}/common.json`);
+      assert.ok(tagline, `${game.slug} ${code}: "tagline" missing in i18n/${code}/common.json`);
     }
   }
 });

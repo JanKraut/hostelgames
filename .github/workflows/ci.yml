@@ -3,7 +3,7 @@ name: CI & Deploy
 # Every pull request and push: build everything, test only the games that changed.
 # Every push to main: afterwards deploy the changed games to their own domains (Hetzner)
 # and the preview (hub + all games) to GitHub Pages – only if build and tests are green.
-# What counts as changed: scripts/ci-plan.js. Run by hand to test and deploy everything.
+# What counts as changed: scripts/ci/plan.js. Run by hand to test and deploy everything.
 
 on:
   pull_request:
@@ -36,7 +36,7 @@ jobs:
         with:
           node-version: 24
       - id: plan
-        run: node scripts/ci-plan.js
+        run: node scripts/ci/plan.js
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD: ${{ github.sha }}
@@ -57,8 +57,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       # game.json checks and languages (no browser, a few seconds)
       - run: npm test -w @hostelgames/core
-      # what counts as changed (scripts/ci-plan.js)
-      - run: node --test scripts/ci-plan.test.js
+      # what counts as changed (scripts/ci/plan.js)
+      - run: node --test scripts/ci/plan.test.js
       # table "Alle Spiele" in README.md matches the game.json files (scripts/readme-games.js)
       - run: node scripts/readme-games.js --check
       - run: npm run build
