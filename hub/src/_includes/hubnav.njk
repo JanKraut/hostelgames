@@ -3,19 +3,13 @@
     Entries: Find | card, dice, drinking games (bigger) | More, then "Play online".
     Each entry is a <details> (works without JavaScript; core.js keeps one open at a time).
     The panels are cards below the row (styles .hn-* in hub.css).
-    What the game categories show: _data/menu.js. Texts: menu.json in the hub's i18n.
+    What the game categories show: MENU in hub/lib/data.js. Texts: menu.json in the hub's i18n.
     Entries whose page doesn't exist yet have no link. -#}
-{%- from "hubmenu-macros.njk" import icon, gameHref, href, gameName, players, art, item -%}
+{%- from "hubmenu-macros.njk" import icon, art, item, entry -%}
 {%- set t = lang.t -%}
 {%- set m = t.menu -%}
-{%- set subs = hubpages.subpaths("whoStarts") -%}
-{%- set whoUrl = lang.path + subs[lang.code] -%}
-{%- set offUrl = lang.path + hubpages.subpaths("offline")[lang.code] -%}
-{%- set soonIcons = {"busfahrer": "bus", "beerpong": "pong", "neverhaveiever": "hand"} -%}
-{%- set randomGames = [] -%}
-{#- Plain strings (a macro returns a SafeString, which dump turns into {"val": …}); a root-relative
-    address gets the path prefix (HtmlBasePlugin only fixes href, not data-games). -#}
-{%- for g in games %}{% set u = (gameHref(g, lang, site) | trim) + "" %}{% set randomGames = (randomGames.push(site.pathPrefix.slice(0, -1) + u if u[0] == "/" else u), randomGames) %}{% endfor -%}
+{#- Links, names and pictures of every entry: hub/lib/view.js menu. -#}
+{%- set v = views.menu(lang) -%}
 <nav class="hubnav" aria-label="{{ m.label }}">
 
   {#- ---------- Find ---------- -#}
@@ -24,17 +18,17 @@
     <div class="hn-panel">
       <div class="hn-row">
         <div class="hn-cols">
-          {%- for col in [m.findItems.slice(0, 3), m.findItems.slice(3, 6), m.findItems.slice(6, 9)] %}
+          {%- for col in v.find %}
           <div class="hn-col">
-            {%- for f in col %}{{ item(f.key, f.label, hubpages.url(f.key, lang), f.sub, f.key == "finder", m) }}{% endfor %}
+            {%- for f in col %}{{ entry(f, m) }}{% endfor %}
           </div>
           {%- endfor %}
         </div>
         <div class="hn-catch">
           <span class="hn-k">{{ m.randomK }}</span>
           <span class="hn-h">{{ m.randomH }}</span>
-          <a class="hn-cta js-random" href="{{ lang.path }}" data-games='{{ randomGames | dump | safe }}'>{{ icon("shuffle", 16) }}{{ m.randomBtn }}</a>
-          {{ art([5]) }}
+          <a class="hn-cta js-random" href="{{ lang.path }}" data-games='{{ v.random | dump | safe }}'>{{ icon("shuffle", 16) }}{{ m.randomBtn }}</a>
+          {{ art(views.artItems([5])) }}
         </div>
       </div>
     </div>
@@ -42,21 +36,21 @@
   <span class="hn-sep" aria-hidden="true"></span>
 
   {#- ---------- Card, dice and drinking games ---------- -#}
-  {%- for cat in menu.categories %}
+  {%- for cat in v.categories %}
   <details class="hn">
-    <summary class="hn-btn">{{ m[cat.key] }}{{ icon("chev", 12) }}</summary>
+    <summary class="hn-btn">{{ cat.label }}{{ icon("chev", 12) }}</summary>
     <div class="hn-panel">
       <div class="hn-row">
         <div class="hn-cols">
           <div class="hn-col">
             <span class="hn-cap">{{ m.popular }}</span>
             {%- for g in cat.popular %}
-            <a class="hn-game" href="{{ gameHref(g, lang, site) }}">{{ art(menu.art[g.slug] or []) }}<span class="hn-tx">{{ gameName(g, t) }}<small>{{ players(g, t) }}</small></span>{% if "scoresheet" in g.pages %}<span class="hn-badge">{{ m.sheetBadge }}</span>{% endif %}</a>
+            <a class="hn-game" href="{{ g.href }}">{{ art(g.art) }}<span class="hn-tx">{{ g.name }}<small>{{ g.players }}</small></span>{% if g.sheet %}<span class="hn-badge">{{ m.sheetBadge }}</span>{% endif %}</a>
             {%- endfor %}
             {%- for s in cat.popularSoon %}
-            <a class="hn-game"><span class="hn-art hn-art-ic" aria-hidden="true">{{ icon(soonIcons[s] or "die", 22) }}</span><span class="hn-tx">{{ m.soon[s] }}<small>{{ m.soonSub[s] }}</small></span><span class="hn-soon">{{ m.soonBadge }}</span></a>
+            <a class="hn-game"><span class="hn-art hn-art-ic" aria-hidden="true">{{ icon(s.icon, 22) }}</span><span class="hn-tx">{{ s.name }}<small>{{ s.sub }}</small></span><span class="hn-soon">{{ m.soonBadge }}</span></a>
             {%- endfor %}
-            {%- if cat.key == "dice" %}
+            {%- if cat.dice %}
             <p class="hn-note"><span class="hn-ic">{{ icon("nopen") }}</span><span><b>{{ m.noPenH }}</b> {{ m.noPenP }}</span></p>
             {%- endif %}
           </div>
@@ -64,32 +58,32 @@
             <span class="hn-cap">{{ m.moreH[cat.key] }}</span>
             <div class="hn-list">
               {%- for e in cat.more %}
-              {%- if e.game %}<a class="hn-name" href="{{ gameHref(e.game, lang, site) }}">{{ gameName(e.game, t) }}</a>
-              {%- else %}<a class="hn-name is-soon">{{ m.soon[e.soon] }}<span class="hn-soon">{{ m.soonBadge }}</span></a>{% endif %}
+              {%- if not e.soon %}<a class="hn-name" href="{{ e.href }}">{{ e.name }}</a>
+              {%- else %}<a class="hn-name is-soon">{{ e.name }}<span class="hn-soon">{{ m.soonBadge }}</span></a>{% endif %}
               {%- endfor %}
             </div>
-            {%- if cat.sheets.length %}
-            <a class="hn-item hn-line" href="{{ hubpages.url('sheets', lang) }}#{{ cat.key }}"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ m.sheets if cat.sheets.length > 1 else m.sheet }}</span><span class="hn-arr" aria-hidden="true">→</span></a>
+            {%- if cat.sheets %}
+            <a class="hn-item hn-line" href="{{ cat.sheets.href }}"><span class="hn-ic">{{ icon("sheet") }}</span><span class="hn-tx">{{ cat.sheets.label }}</span><span class="hn-arr" aria-hidden="true">→</span></a>
             {%- endif %}
-            {%- if cat.key == "dice" %}{{ item("print", m.printSheets, "", m.printSheetsSub, true, m) }}{% endif %}
+            {%- if cat.dice %}{{ item("print", m.printSheets, "", m.printSheetsSub, true, m) }}{% endif %}
           </div>
         </div>
         {#- Big dark tile: the most popular game, for dice games the online dice -#}
         {%- if cat.featured %}
-        {%- set f = m.featured[cat.featured.slug] %}
+        {%- set f = cat.featured %}
         <div class="hn-catch">
           <span class="hn-k">{{ f.k }}</span>
-          <span class="hn-h hn-h-big">{{ gameName(cat.featured, t) }}</span>
-          <span class="hn-s">{{ players(cat.featured, t) }}</span>
+          <span class="hn-h hn-h-big">{{ f.name }}</span>
+          <span class="hn-s">{{ f.players }}</span>
           <p>{{ f.p }}</p>
-          {%- if "play" in cat.featured.pages %}
-          <a class="hn-cta" href="{{ gameHref(cat.featured, lang, site, 'play/') }}">{{ icon("play", 14) }}{{ f.btn }}</a>
+          {%- if f.play %}
+          <a class="hn-cta" href="{{ f.href }}">{{ icon("play", 14) }}{{ f.btn }}</a>
           {%- else %}
-          <a class="hn-cta" href="{{ gameHref(cat.featured, lang, site) }}">{{ f.btn }}</a>
+          <a class="hn-cta" href="{{ f.href }}">{{ f.btn }}</a>
           {%- endif %}
-          {{ art(menu.art[cat.featured.slug] or []) }}
+          {{ art(f.art) }}
         </div>
-        {%- elif cat.key == "dice" %}
+        {%- elif cat.dice %}
         {%- set f = m.featured.dice %}
         <div class="hn-catch">
           <span class="hn-k">{{ f.k }}</span>
@@ -97,11 +91,11 @@
           <span class="hn-s">{{ f.sub }}</span>
           <p>{{ f.p }}</p>
           <a class="hn-cta">{{ f.btn }}</a>
-          {{ art([5, 3, 6]) }}
+          {{ art(views.artItems([5, 3, 6])) }}
         </div>
         {%- endif %}
       </div>
-      <div class="hn-bar"><a class="ctabtn go hn-all" href="{{ hubpages.url(cat.key, lang) }}">{{ m.all[cat.key] }}<span class="go-ic" aria-hidden="true"></span></a></div>
+      <div class="hn-bar"><a class="ctabtn go hn-all" href="{{ cat.all.href }}">{{ cat.all.label }}<span class="go-ic" aria-hidden="true"></span></a></div>
     </div>
   </details>
   {%- endfor %}
@@ -114,8 +108,8 @@
       <div class="hn-cols">
         <div class="hn-col">
           <span class="hn-cap">{{ m.helpersH }}</span>
-          {{ item("hand", m.moreItems.whoStarts, whoUrl) }}
-          {{ item("sheet", m.moreItems.sheetsOnline, hubpages.url("sheets", lang)) }}
+          {{ item("hand", m.moreItems.whoStarts, v.whoStarts) }}
+          {{ item("sheet", m.moreItems.sheetsOnline, v.sheets) }}
           {{ item("die", m.moreItems.diceOnline, "", "", true, m) }}
         </div>
         <div class="hn-col">
@@ -125,10 +119,10 @@
         </div>
         <div class="hn-col">
           <span class="hn-cap">{{ m.hostelgamesH }}</span>
-          {{ item("offline", m.moreItems.offline, offUrl, m.moreItems.offlineSub) }}
+          {{ item("offline", m.moreItems.offline, v.offline, m.moreItems.offlineSub) }}
         </div>
       </div>
     </div>
   </details>
-  <a class="hn-play" href="{{ hubpages.url('online', lang) }}">{{ icon("play", 14) }}{{ m.play }}</a>
+  <a class="hn-play" href="{{ v.online }}">{{ icon("play", 14) }}{{ m.play }}</a>
 </nav>

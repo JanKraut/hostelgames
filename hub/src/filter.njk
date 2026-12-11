@@ -16,9 +16,9 @@ layout: layouts/hub.njk
 {%- set t = lang.t -%}
 {%- set p = t[route.key] -%}
 {%- set f = t.filter -%}
-{%- set list = filters.withTag(lang.code, route.tag) -%}
-{%- set live = list | rejectattr("soon") | length -%}
-{%- set n = list.length -%}
+{#- Games, heading, games coming soon and the about text with the thresholds: hub/lib/view.js filter. -#}
+{%- set v = views.filter(route, lang) -%}
+{%- set list = v.list -%}
 
 {{ secnav(t.navLabel, t.navMore, [
   ["games", f.gamesNav],
@@ -28,23 +28,22 @@ layout: layouts/hub.njk
 
 <main class="wrap">
   <section id="games">
-    <h2>{{ ((f.countOne if n == 1 else f.count) | replace("{n}", n)) if n else f.gamesNav }}</h2>
+    <h2>{{ v.heading }}</h2>
     <p class="lead">{{ p.lead | safe }}</p>
     {%- if list.length %}
     {#- "Play online": the tiles open the game itself (page play/), not its rules -#}
-    {{ gameTiles(list, lang, t, site, "", "play/" if route.tag == "online" else "") }}
+    {{ gameTiles(list, lang, t, site, "", v.sub) }}
     {%- else %}
     <p class="fempty">{{ f.empty }}</p>
     {%- endif %}
-    {%- if live < list.length %}
+    {%- if v.soonNote %}
     <p class="hubnote">{{ f.soonNote }}</p>
     {%- endif %}
-    {%- set coming = filters.tagSoon[route.key] or [] %}
-    {%- if coming.length %}
+    {%- if v.coming.length %}
     <h3 class="refine-h">{{ f.comingH }}</h3>
     <ul class="glinks">
-      {%- for s in coming %}
-      <li><span class="glink glink-soon">{{ t.menu.soon[s] }} <small>{{ t.menu.soonBadge }}</small></span></li>
+      {%- for name in v.coming %}
+      <li><span class="glink glink-soon">{{ name }} <small>{{ t.menu.soonBadge }}</small></span></li>
       {%- endfor %}
     </ul>
     {%- endif %}
@@ -52,8 +51,8 @@ layout: layouts/hub.njk
 
   <section id="about">
     <h2>{{ p.aboutH }}</h2>
-    {%- for para in p.about %}
-    <p>{{ para | replace("{max}", filterLimits.quickMax) | replace("{min}", filterLimits.groupMin) | safe }}</p>
+    {%- for para in v.about %}
+    <p>{{ para | safe }}</p>
     {%- endfor %}
   </section>
 

@@ -15,12 +15,14 @@
 {%- if not site.indexable %}
 <meta name="robots" content="noindex">
 {%- endif %}
-{%- set subpaths = hubpages.subpaths(textKey) if textKey else null %}
-<link rel="canonical" href="{{ lang.url }}{{ subpath or '' }}">
-{%- for l in languages %}
-<link rel="alternate" hreflang="{{ l.htmlLang }}" href="{{ l.url }}{{ subpaths[l.code] if subpaths else '' }}">
+{#- Addresses of the page and the folder of the page in every language (subpaths: language menu and
+    redirect): hub/lib/view.js head. #}
+{%- set h = views.head(lang, textKey, subpath) %}
+{%- set subpaths = h.subpaths %}
+<link rel="canonical" href="{{ h.canonical }}">
+{%- for a in h.alternates %}
+<link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ a.href }}">
 {%- endfor %}
-<link rel="alternate" hreflang="x-default" href="{{ languages[0].url }}{{ subpaths[languages[0].code] if subpaths else '' }}">
 <script>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 {%- if lang.path == "/" %}
 <script>{% include "redirect.njk" %}</script>
@@ -51,10 +53,6 @@
 {#- Header of every hub page, only here: top row as on every game page (sitehead.njk), with the hub's
     own menu instead of "All games" (hubnav.njk, phones: hubmenu.njk) and the big logo on the left.
     Below it the start page's header (head-start.njk) or that of every other page (head-page.njk). -#}
-{%- if textKey %}
-{#- Folder of this page in every language, for the language menu (core langmenu.njk). #}
-{%- set subpaths = hubpages.subpaths(textKey) %}
-{%- endif %}
 <header class="hero">
   <div class="wrap">
     {% set headlogo = "logo.njk" %}

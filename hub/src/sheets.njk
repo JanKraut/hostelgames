@@ -13,22 +13,20 @@ layout: layouts/hub.njk
 {%- set t = lang.t -%}
 {%- set p = t.sheets -%}
 {%- set f = t.filter -%}
-{%- set all = filters.withTag(lang.code, "scoresheet") -%}
-{%- set nav = [] -%}
-{%- for c in ["cards", "dice", "drinking"] %}{% if filters.countTags(lang.code, [c, "scoresheet"]) %}{% set nav = (nav.push([c, t.categories[c].name]), nav) %}{% endif %}{% endfor -%}
+{#- Categories with score sheets and their games: hub/lib/view.js sheets. -#}
+{%- set v = views.sheets(lang) -%}
 
-{{ secnav(t.navLabel, t.navMore, nav.concat([["about", p.aboutNav], ["faq", f.faqNav]])) }}
+{{ secnav(t.navLabel, t.navMore, v.nav) }}
 
 <main class="wrap">
   <p class="lead">{{ p.lead | safe }}</p>
-  {%- for c in nav %}
-  {%- set list = filters.withTags(lang.code, [c[0], "scoresheet"]) %}
-  <section id="{{ c[0] }}">
-    <h2>{{ c[1] }}</h2>
-    {{ gameTiles(list, lang, t, site, "", "scoresheet/") }}
+  {%- for c in v.cats %}
+  <section id="{{ c.key }}">
+    <h2>{{ c.label }}</h2>
+    {{ gameTiles(c.games, lang, t, site, "", "scoresheet/") }}
   </section>
   {%- endfor %}
-  {%- if all | selectattr("soon") | length %}
+  {%- if v.soonNote %}
   <p class="hubnote">{{ f.soonNote }}</p>
   {%- endif %}
 

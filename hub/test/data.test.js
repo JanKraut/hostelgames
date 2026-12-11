@@ -1,0 +1,91 @@
+// Tests for the data and views of hostelgames.com (hub/lib/), without a template engine.
+// Run with the core tests: npm test -w @hostelgames/core
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { HUB_PAGES, MENU, hubCategories, hubData, hubMenu } from "../lib/data.js";
+import { artItems, countText, fill, gameHref, gameHrefIn, gameName, gameTile, playersText, randomGameUrls } from "../lib/view.js";
+import { createSite } from "@hostelgames/core/site";
+
+const preview = { indexable: false, pathPrefix: "/hostelgames/" };
+const live = { indexable: true, pathPrefix: "/" };
+const en = { code: "en", path: "/", url: "https://hostelgames.com/", htmlLang: "en" };
+const de = { code: "de", path: "/de/", url: "https://hostelgames.com/de/", htmlLang: "de" };
+const kniffel = { slug: "kniffel", name: "Kniffel", path: "kniffel", languages: ["en", "de"], pages: ["rules", "scoresheet"], players: { min: 1, max: 6 }, duration: "30 min", status: "live", category: "dice" };
+const shithead = { slug: "shithead", name: "Shithead", path: "shitheadgame", domain: "https://shitheadgame.de", languages: ["en"], pages: ["rules", "play"], players: { min: 2, max: 2 }, status: "live", category: "cards" };
+const t = { mPlayers: "{min}–{max} players", mPlayersN: "{n} players", games: { kniffel: { name: "Yahtzee", tagline: "Five dice" } } };
+
+test("texts with placeholders", () => {
+  assert.equal(fill("{n} of {n}", { n: 3 }), "3 of 3");
+  assert.equal(fill("cost $&", { n: 1 }), "cost $&");
+  assert.equal(countText({ countOne: "1 game", count: "{n} games" }, 1), "1 game");
+  assert.equal(countText({ countOne: "1 game", count: "{n} games" }, 4), "4 games");
+});
+
+test("links to a game", () => {
+  assert.equal(gameHref(kniffel, de, preview), "/kniffel/de/");
+  assert.equal(gameHref(kniffel, de, live, "scoresheet/"), "/kniffel/de/scoresheet/");
+  // A language the game doesn't have: its English start page
+  assert.equal(gameHref(shithead, de, preview), "/shitheadgame/");
+  // Own domain only on hostelgames.com
+  assert.equal(gameHref(shithead, en, live, "play/"), "https://shitheadgame.de/play/");
+  assert.equal(gameHrefIn(kniffel, "de", live), "/kniffel/de/");
+  assert.equal(gameHrefIn(kniffel, "en", live), "/kniffel/");
+  assert.deepEqual(randomGameUrls([kniffel, shithead], en, preview), ["/hostelgames/kniffel/", "/hostelgames/shitheadgame/"]);
+  assert.deepEqual(randomGameUrls([shithead], en, live), ["https://shitheadgame.de/"]);
+});
+
+test("names, players and pictures", () => {
+  assert.equal(gameName(kniffel, t), "Yahtzee");
+  assert.equal(gameName(shithead, t), "Shithead");
+  assert.equal(playersText(kniffel, t), "1–6 players");
+  assert.equal(playersText(shithead, t), "2 players");
+  assert.equal(playersText({}, t), "");
+  assert.deepEqual(artItems([["K", "♥"], 5]), [{ rank: "K", suit: "♥" }, { die: 5 }]);
+  assert.deepEqual(artItems(undefined), []);
+});
+
+test("tile of a game", () => {
+  const tile = gameTile(kniffel, de, t, live);
+  assert.equal(tile.name, "Yahtzee");
+  assert.equal(tile.meta, "1–6 players · 30 min");
+  assert.equal(tile.sheet, true);
+  assert.equal(tile.href, "/kniffel/de/");
+  const soon = gameTile({ ...kniffel, soon: true, status: "draft" }, de, t, live);
+  assert.equal(soon.soon, true);
+  assert.equal(soon.sheet, false);
+  assert.equal(soon.draft, false);
+  assert.equal(gameTile(kniffel, de, t, live, "en").href, "/kniffel/");
+  assert.equal(gameTile(shithead, en, t, live).meta, "2 players");
+});
+
+test("menu and start page sections from the games", () => {
+  const menu = hubMenu([kniffel, shithead]);
+  assert.equal(menu.hero, shithead);
+  const cards = menu.categories.find((c) => c.key === "cards");
+  assert.equal(cards.featured, shithead);
+  // Popular games the site doesn't show are skipped; "more" lists the games coming soon
+  assert.deepEqual(cards.popular, []);
+  assert.deepEqual(cards.more.map((e) => e.soon), MENU.cards.soon.slice().sort());
+  assert.deepEqual(menu.categories.find((c) => c.key === "dice").sheets, [kniffel]);
+  assert.deepEqual(menu.footerPopular, [{ game: shithead }, { soon: "bullshit" }]);
+  assert.deepEqual(hubCategories([kniffel, shithead]).map((c) => [c.key, c.games.length]), [["cards", 1], ["dice", 1], ["drinking", 0]]);
+});
+
+test("all data of the hub from the repo", () => {
+  const data = hubData(createSite(null));
+  assert.equal(hubData(data.site), data, "worked out once per site");
+  assert.deepEqual(data.hubpages.list.map((p) => p.key), HUB_PAGES);
+  for (const lang of data.languages) {
+    for (const key of HUB_PAGES) assert.match(data.hubpages.url(key, lang), new RegExp(`^${lang.path}[a-z0-9-]+/$`), `${key} ${lang.code}`);
+    assert.equal(data.hubpages.url("nope", lang), "");
+    // Every view works for every language
+    const v = data.views;
+    assert.ok(v.menu(lang).categories.length);
+    assert.ok(v.footer(lang).games.length);
+    assert.ok(v.az(lang).groups.length);
+    assert.ok(v.start(lang).categories.length);
+    assert.equal(v.players(lang).at(-1).id, "players-more");
+  }
+  // Each filter page per language, each with its tag
+  assert.ok(data.filters.entries.every((route) => route.tag));
+});

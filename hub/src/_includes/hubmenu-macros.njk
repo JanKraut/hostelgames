@@ -30,26 +30,13 @@
 <svg class="hn-i" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ 3 if name == 'chev' else 2 }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ paths[name] | safe }}</svg>
 {%- endmacro %}
 
-{#- Start page of a game in this language (as on the hub start page); sub = e.g. "play/". -#}
-{% macro gameHref(game, lang, site, sub="") -%}
-{{ (game.domain + '/' if (site.indexable and game.domain) else '/' + game.path + '/') + ((lang.path | replace("/", "", 1)) if (lang.code in game.languages) else "") + sub }}
-{%- endmacro %}
-
 {#- href attribute, or nothing for a page that doesn't exist yet (the entry stays, without a link). -#}
 {% macro href(url) -%}{% if url %} href="{{ url }}"{% endif %}{%- endmacro %}
 
-{#- Name of a game in the page's language (t.games.<slug>.name, from the game's texts, see _data/languages.js), otherwise game.json. -#}
-{% macro gameName(game, t) -%}{{ t.games[game.slug].name if (t.games and t.games[game.slug] and t.games[game.slug].name) else game.name }}{%- endmacro %}
-
-{% macro players(game, t) -%}
-{%- if game.players and game.players.min == game.players.max %}{{ t.mPlayersN | replace("{n}", game.players.min) }}
-{%- elif game.players %}{{ t.mPlayers | replace("{min}", game.players.min) | replace("{max}", game.players.max) }}{% endif -%}
-{%- endmacro %}
-
-{#- Small picture of a game: cards [rank, suit] as mini cards, numbers as dice. -#}
+{#- Small picture of a game: items from views.artItems – { rank, suit } as mini cards, { die } as dice. -#}
 {% macro art(items) -%}
 <span class="hn-art" aria-hidden="true">
-  {%- for a in items %}{% if a.length %}{{ chCard(a[0], a[1]) }}{% else %}{{ die(a, "xs") }}{% endif %}{% endfor -%}
+  {%- for a in items %}{% if a.die %}{{ die(a.die, "xs") }}{% else %}{{ chCard(a.rank, a.suit) }}{% endif %}{% endfor -%}
 </span>
 {%- endmacro %}
 
@@ -57,4 +44,7 @@
 {% macro item(iconName, label, url="", sub="", soon=false, m={}) -%}
 <a class="hn-item"{{ href(url) }}><span class="hn-ic">{{ icon(iconName) }}</span><span class="hn-tx">{{ label }}{% if sub %}<small>{{ sub }}</small>{% endif %}</span>{% if soon %}<span class="hn-soon">{{ m.soonBadge }}</span>{% endif %}</a>
 {%- endmacro %}
+
+{#- An entry from hub/lib/view.js ({ icon, label, url, sub, soon }). -#}
+{% macro entry(e, m) -%}{{ item(e.icon, e.label, e.url, e.sub, e.soon, m) }}{%- endmacro %}
 

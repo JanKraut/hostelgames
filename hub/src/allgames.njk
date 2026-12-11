@@ -16,34 +16,32 @@ script: allgames.js
 {%- set t = lang.t -%}
 {%- set a = t.az -%}
 {%- set f = t.filter -%}
-{%- set all = filters.byLang[lang.code] -%}
-{%- set groups = all | groupby("letter") -%}
-{%- set letters = [] -%}
-{%- for letter, list in groups %}{% set letters = (letters.push(["letter-" + (letter | lower if letter != "#" else "num"), letter]), letters) %}{% endfor -%}
+{#- Letters with their games, filter buttons and count: hub/lib/view.js az. -#}
+{%- set v = views.az(lang) -%}
 
-{{ secnav(t.navLabel, t.navMore, letters.concat([["faq", f.faqNav]])) }}
+{{ secnav(t.navLabel, t.navMore, v.nav) }}
 
 <main class="wrap">
   <section id="games" class="az" data-count="{{ f.count }}" data-count-one="{{ f.countOne }}">
     <div class="fbar js-only">
       <div class="fseg" role="group" aria-label="{{ a.catLabel }}">
         <button type="button" class="fbtn" data-cat="" aria-pressed="true">{{ a.allCats }}</button>
-        {%- for c in ["cards", "dice", "drinking"] %}
-        <button type="button" class="fbtn" data-cat="{{ c }}" aria-pressed="false">{{ t.categories[c].name }}</button>
+        {%- for c in v.cats %}
+        <button type="button" class="fbtn" data-cat="{{ c.key }}" aria-pressed="false">{{ c.label }}</button>
         {%- endfor %}
       </div>
       <div class="ftags" role="group" aria-label="{{ a.tagLabel }}">
-        {%- for tag in filters.chips %}{% if tag not in ["cards", "dice", "drinking"] %}
-        <button type="button" class="fbtn" data-tag="{{ tag }}" aria-pressed="false">{{ f.tags[tag] }}</button>
-        {%- endif %}{% endfor %}
+        {%- for c in v.tags %}
+        <button type="button" class="fbtn" data-tag="{{ c.tag }}" aria-pressed="false">{{ c.label }}</button>
+        {%- endfor %}
       </div>
     </div>
-    <p class="fcount" aria-live="polite">{{ (f.countOne if all.length == 1 else f.count) | replace("{n}", all.length) }}</p>
+    <p class="fcount" aria-live="polite">{{ v.count }}</p>
 
-    {%- for letter, list in groups %}
-    <div class="az-letter" id="letter-{{ letter | lower if letter != '#' else 'num' }}">
-      <h2>{{ letter }}</h2>
-      {{ gameTiles(list, lang, t, site) }}
+    {%- for g in v.groups %}
+    <div class="az-letter" id="{{ g.id }}">
+      <h2>{{ g.letter }}</h2>
+      {{ gameTiles(g.games, lang, t, site) }}
     </div>
     {%- endfor %}
 

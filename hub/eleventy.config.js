@@ -1,8 +1,9 @@
 import hostelgames from "@hostelgames/core/eleventy";
 import { visibleGames } from "@hostelgames/core/games";
 import site from "./src/_data/site.js";
-import languages from "./src/_data/languages.js";
-import hubPages from "./src/_data/hubpages.js";
+import { hubData } from "./lib/data.js";
+
+const { languages, hubpages: hubPages, views } = hubData(site);
 
 export default function (eleventyConfig) {
   // No service worker on the hub: each game has its own one below /<game>/.
@@ -12,13 +13,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addPlugin(hostelgames, {
     site,
     serviceWorker: false,
-    // The hub's languages are its own global data (src/_data/languages.js), so only passed for the sitemap.
+    // The hub's languages are its own global data (src/_data/languages.js, from lib/data.js), so only passed for the sitemap.
     sitemap: {
       languages,
       games: visibleGames(site).filter((game) => !game.domain),
       paths: hubPages.list.map((page) => hubPages.subpaths(page.key)),
     },
   });
+  // What each template shows (hub/lib/view.js): a global, so imported macros (gametiles.njk …) see it too.
+  eleventyConfig.addNunjucksGlobal("views", views);
   // Texts live next to src/ (i18n/<code>/<page>.json): rebuild when they change.
   eleventyConfig.addWatchTarget("i18n/");
 }

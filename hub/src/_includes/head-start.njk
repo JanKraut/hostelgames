@@ -4,9 +4,8 @@
 {%- from "dice.njk" import die -%}
 {%- from "cup.njk" import cup -%}
 {%- from "shithead-card.njk" import shithead -%}
-{%- from "hubmenu-macros.njk" import gameHref, gameName -%}
 {%- set t = lang.t -%}
-{%- set hg = menu.hero -%}
+{%- set hg = views.start(lang).hero -%}
     <h1>{{ t.h1 }}</h1>
     <p>{{ t.sub }}</p>
     {#- The most popular game (menu.js: HERO) in a white box, next to cards, dice and a cup:
@@ -16,12 +15,12 @@
       <div class="hub-feature">
         <div class="hub-feature-card" aria-hidden="true">{{ shithead() }}</div>
         <div class="hub-feature-tx">
-          <h2>{{ gameName(hg, t) }}</h2>
+          <h2>{{ hg.name }}</h2>
           <p>{{ t.feature.text }}</p>
           <div class="hub-feature-btns">
-            <a class="ctabtn go" href="{{ gameHref(hg, lang, site) | trim }}">{{ t.feature.rules }}<span class="go-ic" aria-hidden="true"></span></a>
-            {%- if "play" in hg.pages %}
-            <a class="hub-play" href="{{ gameHref(hg, lang, site, 'play/') | trim }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>{{ t.feature.bots }}</a>
+            <a class="ctabtn go" href="{{ hg.href }}">{{ t.feature.rules }}<span class="go-ic" aria-hidden="true"></span></a>
+            {%- if hg.play %}
+            <a class="hub-play" href="{{ hg.play }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>{{ t.feature.bots }}</a>
             {%- endif %}
           </div>
         </div>
