@@ -20,9 +20,9 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `hub/src/_includes/hubnav.njk`, `hubmenu.njk` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien in `hub/src/_data/menu.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
 | `scripts/build-all.js` | Baut Hub und alle Spiele in ein gemeinsames `_site/` |
 | `scripts/run.js` | `npm start/test/check -- <slug>` für ein Spiel |
-| `scripts/new-game.js`, `scripts/template/` | Legt ein neues Spiel an (`npm run new-game`) |
+| `scripts/new-game/` | Legt ein neues Spiel an (`npm run new-game`): `index.js`, Vorlage `template/`, Spielfamilien `families.js` und `families/` |
 | `scripts/readme-games.js` | Schreibt die Tabelle „Alle Spiele“ aus den `game.json`-Dateien |
-| `scripts/ci-plan.js` | Bestimmt, welche Spiele getestet und deployt werden (geänderte Dateien) |
+| `scripts/ci/` | `plan.js` (mit Tests) bestimmt, welche Spiele getestet und deployt werden (geänderte Dateien) |
 | `.github/workflows/ci.yml` | Build und Tests bei jedem Push und Pull Request; auf `main` danach **automatisches Deployment** auf Github Pages |
 
 Die Workspaces (npm) sind `packages/*`, `games/*` und `hub`. Abhängigkeiten werden einmal im Root
@@ -111,7 +111,7 @@ npm run new-game -- <slug> --name "Name" [--family trick|shedding|climbing|golf|
 npm run new-game -- --families    # Familien mit Kurzbeschreibung
 ```
 
-Das Script (`scripts/new-game.js`, Vorlage in `scripts/template/`, Familien in `scripts/families.js`)
+Das Script (`scripts/new-game/index.js`, Vorlage in `scripts/new-game/template/`, Familien in `scripts/new-game/families.js`)
 legt `games/<slug>/` fertig an: `game.json` (`draft`, `en` + `de`, Seiten, `sections`), `package.json`,
 Configs, `CLAUDE.md`, `README.md`, die Seiten in der einheitlichen Gliederung, Texte de/en,
 Kopf- und Steckbrief-Bild, ein Platzhalter-Favicon mit den App-Icons und `tests/site.spec.js`.
@@ -129,7 +129,7 @@ Spielablauf, Wertung (`--category dice`/`drinking` = Familie `dice`/`drinking`).
 | `dice` | Würfelspiele (Kniffel, Jule) | Spielablauf mit Beispielwurf, Wertung, Würfel im Kopf und im Quiz |
 | `drinking` | Trinkspiele (King’s Cup) | Spielablauf, Kartenregeln, Verantwortungsvoll spielen |
 
-Ein neuer Baustein oder eine neue Familie: `SECTIONS` bzw. `FAMILIES` in `scripts/families.js`. Danach aktualisiert es `package-lock.json` (`npm install`) und die Tabelle
+Ein neuer Baustein oder eine neue Familie: `SECTIONS` bzw. `FAMILIES` in `scripts/new-game/families.js`. Danach aktualisiert es `package-lock.json` (`npm install`) und die Tabelle
 „Alle Spiele“. Im Root muss sonst nichts geändert werden, in `ci.yml` auch nicht.
 
 Danach nur noch Inhalt:
@@ -203,7 +203,7 @@ Eine neue Sprache, die noch kein Spiel hat, kommt zuerst nach `packages/core/lib
 Ein Workflow (`.github/workflows/ci.yml`) testet und deployt:
 
 - **Jeder Pull Request und Push:** Übersetzungen prüfen und alles bauen; Browser-Tests **nur für
-  Spiele, die sich geändert haben** (`scripts/ci-plan.js`). Änderungen in `packages/`, `scripts/`,
+  Spiele, die sich geändert haben** (`scripts/ci/plan.js`). Änderungen in `packages/`, `scripts/`,
   `.github/` oder `package*.json` zählen für alle Spiele – außer `package-lock.json` ändert sich nur beim
   Workspace eines Spiels (`games/<slug>`, z. B. beim Anlegen eines neuen Spiels): dann zählt nur dieses. Die Tests laufen im Playwright-Container
   (Chromium vorinstalliert) und verteilt auf mehrere Runner (`testShards` in `game.json`).
@@ -235,7 +235,7 @@ auf hostelgames.com (`hostelgames.com/<ordner>/`) und in der Vorschau
 Die Domain zeigt im Hetzner-Panel auf ihren Unterordner. Fehlt der Ordner, wird er angelegt.
 Ein Spiel kann später ein eigenes Environment mit eigenen Zugangsdaten bekommen:
 `"deploy": { "environment": "kniffel-hetzner" }`. Zwei Seiten dürfen nie in denselben Ordner
-deployen; `ci-plan.js` bricht dann ab.
+deployen; `scripts/ci/plan.js` bricht dann ab.
 
 ### Tracking
 

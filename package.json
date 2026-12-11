@@ -14,7 +14,7 @@
     "check": "node scripts/readme-games.js --check && node scripts/run.js check",
     "test": "node scripts/run.js test",
     "serve": "node packages/core/scripts/serve.js _site /hostelgames/",
-    "new-game": "node scripts/new-game.js",
+    "new-game": "node scripts/new-game/index.js",
     "readme": "node scripts/readme-games.js"
   }
 }

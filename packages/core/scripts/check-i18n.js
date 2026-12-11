@@ -39,7 +39,7 @@
 // quiz questions in the texts (quiz.questions, includes/quiz.njk) are checked for their fields.
 // Lists (FAQ, variants, steps, strategy tips) are arrays: a language that has a list shows its whole
 // list, so its length must match the default language (error for strict languages, else a warning).
-// Texts that still start with "TODO" (new games, scripts/template/) are listed as open, not an error.
+// Texts that still start with "TODO" (new games, scripts/new-game/template/) are listed as open, not an error.
 // It also checks that the languages file and the JSON files match.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -348,7 +348,7 @@ if (!args.languages && existsSync(STYLES)) {
   if (colours.length) console.warn(`⚠ src/assets/styles.css: fixed colours – use the core tokens (01-tokens.css, e.g. --shade-18, --light-35):\n  ${colours.join("\n  ")}`);
 }
 
-// Open texts of a new game (scripts/new-game.js): listed, so they are easy to find.
+// Open texts of a new game (scripts/new-game/index.js): listed, so they are easy to find.
 const todo = Object.entries(texts).flatMap(([code, own]) =>
   Object.entries(flatten(own)).filter(([, text]) => typeof text === "string" && text.startsWith("TODO")).map(([key]) => `${code} › ${key}`),
 );

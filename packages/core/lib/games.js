@@ -30,7 +30,7 @@
 //   players    { "min": 3, "max": 6 } (optional)
 //   tags       filter tags that can't be derived, e.g. ["nogear"] (optional, see MANUAL_TAGS)
 //   duration   e.g. "20–30 min" (optional)
-//   testShards, deploy.environment  only for CI, see scripts/ci-plan.js
+//   testShards, deploy.environment  only for CI, see scripts/ci/plan.js
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES } from "./languages.js";

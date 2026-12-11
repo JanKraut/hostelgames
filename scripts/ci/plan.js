@@ -2,7 +2,7 @@
 // Decides what CI tests and deploys, from the files changed between two commits.
 // Used by .github/workflows/ci.yml (job "plan"); can be run locally too:
 //
-//   BASE=origin/main HEAD=HEAD node scripts/ci-plan.js
+//   BASE=origin/main HEAD=HEAD node scripts/ci/plan.js
 //
 //   BASE / HEAD   commits to compare. Empty or all zeros (new branch): everything counts as changed.
 //   ALL=true      treat everything as changed (manual run of the workflow).
@@ -31,7 +31,7 @@
 // Writes to $GITHUB_OUTPUT (or prints): games, tests, deploy (JSON), hub (true/false), playwright.
 import { execFileSync } from "node:child_process";
 import { appendFileSync, readFileSync } from "node:fs";
-import games, { ROOT, folderOf } from "../packages/core/lib/games.js";
+import games, { ROOT, folderOf } from "../../packages/core/lib/games.js";
 
 export const DEFAULT_ENVIRONMENT = "hetzner-webhosting";
 const SHARED = [/^packages\//, /^scripts\//, /^\.github\//, /^package(-lock)?\.json$/];

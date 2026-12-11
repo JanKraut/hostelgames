@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Creates a new game from scripts/template/ in games/<slug>/, ready to build and test:
+// Creates a new game from scripts/new-game/template/ in games/<slug>/, ready to build and test:
 //
 //   npm run new-game -- <slug> --name "Skat" [--family trick|shedding|climbing|golf|dice|drinking]
 //                              [--category cards|dice|drinking] [--domain https://skatgame.de] [--tagline "…"]
@@ -13,7 +13,7 @@
 // (scripts/generate-icons.js) and site.spec.js. Then it runs `npm install` (new workspace in
 // package-lock.json) and updates the table "Alle Spiele" in README.md.
 //
-// The family (scripts/families.js) decides the rules page: its sections with their building blocks
+// The family (scripts/new-game/families.js) decides the rules page: its sections with their building blocks
 // (card order, trumps, example trick, special cards, card values, powers, example throw, play
 // responsibly …) and first texts, the quiz questions (in quiz.json, no JavaScript), the facts in
 // game.json and extra pages (golf: online score sheet). Without --family: setup, how to play,
@@ -23,11 +23,11 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { CATEGORIES, folderOf } from "../packages/core/lib/games.js";
+import { CATEGORIES, folderOf } from "../../packages/core/lib/games.js";
 import { FAMILIES, SECTIONS, quizQuestions, rulesTexts } from "./families.js";
 
-const ROOT = fileURLToPath(new URL("../", import.meta.url));
-const TEMPLATE = join(ROOT, "scripts/template");
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const TEMPLATE = join(ROOT, "scripts/new-game/template");
 
 const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
@@ -71,7 +71,7 @@ const version = (pkg) => lock.packages[`node_modules/${pkg}`]?.version ?? "*";
 // ---------- copy the template, fill in the placeholders ----------
 
 cpSync(TEMPLATE, dir, { recursive: true });
-/** Placeholders in every text of an object (texts from scripts/families.js). */
+/** Placeholders in every text of an object (texts from scripts/new-game/families.js). */
 const fillTexts = (value) => JSON.parse(fill(JSON.stringify(value)));
 const fill = (text) =>
   text
@@ -88,10 +88,10 @@ for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true })) 
 // ---------- extra files of the family (e.g. golf: score sheet) ----------
 
 if (family.files) {
-  cpSync(join(ROOT, "scripts/families", family.files), dir, { recursive: true });
-  for (const entry of readdirSync(join(ROOT, "scripts/families", family.files), { recursive: true, withFileTypes: true })) {
+  cpSync(join(ROOT, "scripts/new-game/families", family.files), dir, { recursive: true });
+  for (const entry of readdirSync(join(ROOT, "scripts/new-game/families", family.files), { recursive: true, withFileTypes: true })) {
     if (!entry.isFile()) continue;
-    const file = join(dir, entry.parentPath.slice(join(ROOT, "scripts/families", family.files).length), entry.name);
+    const file = join(dir, entry.parentPath.slice(join(ROOT, "scripts/new-game/families", family.files).length), entry.name);
     writeFileSync(file, fill(readFileSync(file, "utf8")));
   }
 }
@@ -209,7 +209,7 @@ writeFileSync(
 `,
 );
 
-console.log(`✓ games/${slug}/ created from scripts/template/ (family ${opts.family}: ${sections.join(", ")})`);
+console.log(`✓ games/${slug}/ created from scripts/new-game/template/ (family ${opts.family}: ${sections.join(", ")})`);
 
 // ---------- icons, package-lock.json, README ----------
 
