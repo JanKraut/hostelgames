@@ -42,6 +42,7 @@ liegen nur seine eigenen Inhalte:
 | --- | --- |
 | `game.json` | Einzige Quelle für Name, Kategorie, Domain, Status, Sprachen, Seiten, Steckbrief, ähnliche Spiele |
 | `src/rules.njk`, `strategy.njk`, `quickstart.njk` | nur die **Sonderfälle** der Seite (Makros, aufgerufen mit `{ "figure": "<name>" }` in der `game.json`); ohne Sonderfälle keine Datei. Den Inhalt der Seite (Abschnitte, Absätze, Listen …) baut der Core aus `sections`, `strategySections` und `quickstart` der `game.json` ([Aufbau](docs/core-components.md#inhalt-der-seiten-gamejson-packagescorelibcontentjs), Übersicht: [`docs/sonderfaelle.md`](docs/sonderfaelle.md)) |
+| `figures.js` | optional: **Daten der Sonderfälle** (welche Karten, Werte und Texte eine Grafik zeigt, z. B. Kartenwerte, Tarif-Tabellen aus nummerierten Texten). Die Makros in `src/rules.njk` usw. rufen sie als `figures.<name>(t)` auf und geben nur aus; Helfer in `@hostelgames/core/figures` (`cardValues`, `numberedRows`, `textCards`, `oddsItems`, `escapeHtml`) |
 | `src/scoresheet.njk`, `play.njk` | optionale Werkzeug-Seiten (ganze Seiten), müssen zu `pages` in `game.json` passen |
 | `src/_includes/hero-art.njk`, `factsheet-art.njk` | eigene Grafiken für Kopfbereich und Steckbrief (optional: `notfound-art.njk`, `quiz-stage.njk`) |
 | `i18n/<code>/` | Texte pro Sprache, Referenz `en/`; eine Datei pro Seite: `common.json` (oberste Ebene: `h1`, `sub`, `goal`, `seo`, `info`, `nf…` …), `rules.json`, `strategy.json`, `quick.json`, `sheet.json`, `quiz.json` (Dateiname = Key) |

@@ -7,7 +7,7 @@
 //   npm run new-game -- --families      lists the families
 //
 // What it makes: game.json (status draft, languages en + de, pages, the content of the rules, strategy
-// and quick start pages), CLAUDE.md, README.md, the special parts of the rules page (src/rules.njk), en/de texts
+// and quick start pages), CLAUDE.md, README.md, the special parts of the rules page (src/rules.njk, their data in figures.js), en/de texts
 // (every open text starts with "TODO" – `npm run check` lists them), a header picture
 // and fact-sheet picture, a placeholder favicon with the first letter, the app icons
 // (scripts/generate-icons.js) and site.spec.js. Then it updates the table "Alle Spiele" in README.md.
@@ -92,7 +92,7 @@ if (family.files) {
 // ---------- game.json ----------
 
 // Rules, strategy and quick start are built from game.json (packages/core/lib/content.js): the sections
-// of the family with their content; special parts (figures) go to src/rules.njk.
+// of the family with their content; special parts (figures) go to src/rules.njk, their lists of cards and texts to figures.js.
 const blocks = family.sections;
 const sections = [...blocks.map((block) => SECTIONS[block].section), "variants", "faq", "practice"];
 const pages = family.pages ?? ["rules", "strategy", "quickstart"];
@@ -155,6 +155,19 @@ ${njk}
 ${figures.map(macro).join("\n\n")}
 `,
   );
+  // Data of the special parts (lists of cards and texts) in figures.js, not in the template.
+  const data = figures.filter(([, f]) => f.js);
+  if (data.length) {
+    const uses = [...new Set(data.flatMap(([, f]) => f.uses ?? []))];
+    writeFileSync(
+      join(dir, "figures.js"),
+      `// Daten der Sonderfälle: welche Karten und Texte eine Grafik zeigt. Das Markup steht in den
+// Seitendateien (src/rules.njk …), dort aufgerufen als figures.<name>(lang.t).
+${uses.length ? `import { ${uses.join(", ")} } from "@hostelgames/core/figures";\n` : ""}
+${data.map(([, f]) => f.js).join("\n\n")}
+`,
+    );
+  }
 }
 
 const writeJson = (path, value) => writeFileSync(join(dir, path), `${JSON.stringify(value, null, 2)}\n`);

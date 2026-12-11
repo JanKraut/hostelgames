@@ -6,15 +6,8 @@
 {%- from "figures.njk" import ruleCards -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set CARDS = [
-  ["A", "a", "♠"], ["2", "2", "♥"], ["3", "3", "♣"], ["4", "4", "♦"], ["5", "5", "♠"],
-  ["6", "6", "♥"], ["7", "7", "♣"], ["8", "8", "♦"], ["9", "9", "♠"], ["10", "10", "♥"],
-  ["J", "j", "♣"], ["Q", "q", "♦"], ["K", "k", "♥"]
-] -%}
 {#- Eine Box pro Rang: Karte, Name, was passiert. -#}
-{%- set rc = [] %}
-{%- for c in CARDS %}{% set _ = rc.push({ card: [c[0], c[2]], id: c[1], h: r["c_" ~ c[1] ~ "H"], p: r["c_" ~ c[1] ~ "P"] }) %}{% endfor %}
-{{ ruleCards(rc) }}
+{{ ruleCards(figures.cards(t)) }}
 {%- endmacro %}
 
 {% macro kings() -%}
@@ -24,11 +17,11 @@
 {%- set r = t.rules -%}
 {#- Die vier Könige: drei schütten nach, der vierte trinkt den Becher. -#}
 <ol class="kings" role="list">
-  {%- for k in [["♠", "1"], ["♥", "2"], ["♣", "3"], ["♦", "4"]] %}
-  <li{% if loop.last %} class="last"{% endif %}>
-    {{ card("K", k[0], "sm", "gold" if loop.last else "") }}
-    <b>{{ r["king" ~ k[1] ~ "H"] }}</b>
-    <span>{{ r["king" ~ k[1] ~ "P"] }}</span>
+  {%- for k in figures.kings(t) %}
+  <li{% if k.last %} class="last"{% endif %}>
+    {{ card("K", k.suit, "sm", "gold" if k.last else "") }}
+    <b>{{ k.h }}</b>
+    <span>{{ k.p }}</span>
   </li>
   {%- endfor %}
 </ol>
@@ -42,8 +35,8 @@
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 <ul class="rules safe">
-  {%- for i in range(1, 6) %}
-  <li>{{ r["safe" ~ i] | safe }}</li>
+  {%- for text in figures.safe(t) %}
+  <li>{{ text | safe }}</li>
   {%- endfor %}
 </ul>
 {%- endmacro %}

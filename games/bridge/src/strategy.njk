@@ -4,9 +4,7 @@
 {% macro handEval() -%}
 {%- from "figures.njk" import cardPoints -%}
 {#- Figurenpunkte (HCP): Ass 4, König 3, Dame 2, Bube 1 = 10 pro Farbe, 40 im ganzen Deck. -#}
-{%- set pts = [] %}
-{%- for p in [["A", "♠", "4"], ["K", "♥", "3"], ["Q", "♦", "2"], ["J", "♣", "1"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
-{{ cardPoints(pts, "sm") }}
+{{ cardPoints(figures.handEval(), "sm") }}
 {%- endmacro %}
 
 {% macro pointScale() -%}

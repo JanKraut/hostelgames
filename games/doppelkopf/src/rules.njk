@@ -31,17 +31,15 @@
 {%- set r = t.rules -%}
 {#- Fehlfarben: Kreuz und Pik je A, 10, K, 9 – Herz nur A, K, 9 (die Herz-10 ist Trumpf). -#}
 <div class="plain" role="img" aria-label="{{ r.suitAlt }}">
-  {%- for s in ["♣", "♠", "♥"] %}
-  <div class="pl-row">{{ cardRow([["A", s], ["K", s], ["9", s]] if s == "♥" else [["A", s], ["10", s], ["K", s], ["9", s]], "xs") }}</div>
+  {%- for row in figures.plain() %}
+  <div class="pl-row">{{ cardRow(row, "xs") }}</div>
   {%- endfor %}
 </div>
 {%- endmacro %}
 
 {% macro points() -%}
 {%- from "figures.njk" import cardPoints -%}
-{%- set pts = [] %}
-{%- for p in [["A", "♣", "11"], ["10", "♠", "10"], ["K", "♥", "4"], ["Q", "♦", "3"], ["J", "♣", "2"], ["9", "♠", "0"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
-{{ cardPoints(pts, "xs", false) }}
+{{ cardPoints(figures.points(), "xs", false) }}
 {%- endmacro %}
 
 {% macro teams() -%}
@@ -49,9 +47,7 @@
 {%- from "figures.njk" import ruleCards -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set rc = [] %}
-{%- for g in [["re", "Q", "♣"], ["kontra", "Q", "♠"], ["wedding", "Q", "♣"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["tm_" ~ g[0] ~ "H"], p: r["tm_" ~ g[0] ~ "P"] }) %}{% endfor %}
-{{ ruleCards(rc, false) }}
+{{ ruleCards(figures.teams(t), false) }}
 {%- endmacro %}
 
 {% macro trick() -%}
@@ -74,9 +70,8 @@
 {%- from "figures.njk" import tariff -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set rows = [] %}
-{%- for i in range(1, 6) %}{% set _ = rows.push([r["an" ~ i], r["an" ~ i ~ "v"]]) %}{% endfor %}
-{{ tariff([r.anWhat, r.anWhen], rows) }}
+{%- set d = figures.announcements(t) %}
+{{ tariff(d.head, d.rows) }}
 {%- endmacro %}
 
 {% macro solos() -%}
@@ -84,18 +79,15 @@
 {%- from "figures.njk" import ruleCards -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set rc = [] %}
-{%- for g in [["queen", "Q", "♠"], ["jack", "J", "♠"], ["suit", "A", "♣"], ["none", "A", "♠"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["so_" ~ g[0] ~ "H"], p: r["so_" ~ g[0] ~ "P"] }) %}{% endfor %}
-{{ ruleCards(rc, false) }}
+{{ ruleCards(figures.solos(t), false) }}
 {%- endmacro %}
 
 {% macro scoring() -%}
 {%- from "figures.njk" import tariff -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set rows = [] %}
-{%- for i in range(1, 7) %}{% set _ = rows.push([r["sc" ~ i], r["sc" ~ i ~ "v"]]) %}{% endfor %}
-{{ tariff([r.scWhat, r.scPts], rows) }}
+{%- set d = figures.scoring(t) %}
+{{ tariff(d.head, d.rows) }}
 {%- endmacro %}
 
 {% macro scoring2() -%}
@@ -104,7 +96,5 @@
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {#- Sonderpunkte: Doppelkopf, Fuchs gefangen, Karlchen. -#}
-{%- set rc = [] %}
-{%- for g in [["dk", "10", "♥"], ["fox", "A", "♦"], ["charlie", "J", "♣"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["ex_" ~ g[0] ~ "H"], p: r["ex_" ~ g[0] ~ "P"] }) %}{% endfor %}
-{{ ruleCards(rc, false) }}
+{{ ruleCards(figures.scoring2(t), false) }}
 {%- endmacro %}

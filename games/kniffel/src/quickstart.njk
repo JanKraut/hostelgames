@@ -5,8 +5,8 @@
 {%- from "dice.njk" import die -%}
 {%- set t = lang.t -%}
 <ul class="ch-upper" role="list">
-  {%- for n in range(1, 7) %}
-  <li>{{ die(n, "xs") }}<span>{{ t.rules["up" ~ n] }}</span><b>{{ 3 * n }}</b></li>
+  {%- for u in figures.upper(t) %}
+  <li>{{ die(u.n, "xs") }}<span>{{ u.name }}</span><b>{{ u.goal }}</b></li>
   {%- endfor %}
 </ul>
 {%- endmacro %}
@@ -17,16 +17,8 @@
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
 <ul class="ch-lower" role="list">
-  {%- for b in [
-    ["three", [4, 4, 4, 2, 6], "Σ"],
-    ["four", [6, 6, 6, 6, 1], "Σ"],
-    ["full", [3, 3, 3, 5, 5], "25"],
-    ["small", [1, 2, 3, 4, 4], "30"],
-    ["large", [2, 3, 4, 5, 6], "40"],
-    ["kniffel", [2, 2, 2, 2, 2], "50"],
-    ["chance", [6, 5, 3, 3, 1], "Σ"]
-  ] %}
-  <li><span>{{ t.rules["lb_" ~ b[0] ~ "H"] }}</span>{{ dice(b[1], "fs") }}<b>{{ b[2] }}</b></li>
+  {%- for b in figures.chLower(t) %}
+  <li><span>{{ b.name }}</span>{{ dice(b.dice, "fs") }}<b>{{ b.pts }}</b></li>
   {%- endfor %}
 </ul>
 {{ chLegend(k.sigma) }}

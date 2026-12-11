@@ -9,13 +9,12 @@
 <figure class="par">
   <figcaption>{{ s.parH }}</figcaption>
   <ol class="par-rows" role="list">
-    {%- for row in [[1, 2], [2, 3], [3, 3], [4, 2], [5, 4], [6, 4]] %}
-    {%- set diff = (row[1] - 3) * row[0] %}
+    {%- for row in figures.par(t) %}
     <li>
-      {{ die(row[0], "xs") }}
-      <b>{{ t.rules["up" ~ row[0]] }}</b>
-      <span class="par-got">{{ row[1] }} × {{ row[0] }} = {{ row[1] * row[0] }}</span>
-      <span class="par-diff{% if diff > 0 %} plus{% elif diff < 0 %} minus{% endif %}">{% if diff > 0 %}+{% elif diff < 0 %}−{% else %}±{% endif %}{{ diff | abs }}</span>
+      {{ die(row.n, "xs") }}
+      <b>{{ row.name }}</b>
+      <span class="par-got">{{ row.got }} × {{ row.n }} = {{ row.total }}</span>
+      <span class="par-diff{% if row.kind %} {{ row.kind }}{% endif %}">{{ row.diff }}</span>
     </li>
     {%- endfor %}
   </ol>
@@ -28,16 +27,7 @@
 {%- from "figures.njk" import odds -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
-{%- set os = [] %}
-{%- for o in [
-    [[[6, "held"], [6, "held"], [6, "held"], [6, "held"], 0], "31 %"],
-    [[[6, "held"], [6, "held"], [6, "held"], 0, 0], "9 %"],
-    [[[3, "held"], [3, "held"], [5, "held"], [5, "held"], 0], "56 %"],
-    [[[2, "held"], [3, "held"], [4, "held"], [5, "held"], 0], "56 %"],
-    [[[1, "held"], [2, "held"], [3, "held"], [4, "held"], 0], "31 %"],
-    [[[3, "held"], [4, "held"], [5, "held"], 0, 0], "80 %"]
-  ] %}{% set _ = os.push({ dice: o[0], goal: s.odds[loop.index0], pct: o[1] }) %}{% endfor %}
-{{ odds(os) }}
+{{ odds(figures.keep(t)) }}
 {%- endmacro %}
 
 {% macro strikeOrder() -%}

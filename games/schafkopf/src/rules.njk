@@ -6,11 +6,11 @@
 {%- set r = t.rules -%}
 {#- Bayerische Farben und ihre französischen Gegenstücke, von hoch nach niedrig. -#}
 <ul class="suits">
-  {%- for s in [["♣", "sEichel"], ["♠", "sGras"], ["♥", "sHerz"], ["♦", "sSchellen"]] %}
+  {%- for s in figures.suits(t) %}
   <li>
-    <span class="suit{% if s[0] == '♥' or s[0] == '♦' %} r{% endif %}" aria-hidden="true">{{ s[0] }}</span>
-    <b>{{ r[s[1]] }}</b>
-    <span>{{ r[s[1] ~ "F"] }}</span>
+    <span class="suit{% if s.red %} r{% endif %}" aria-hidden="true">{{ s.symbol }}</span>
+    <b>{{ s.name }}</b>
+    <span>{{ s.french }}</span>
   </li>
   {%- endfor %}
 </ul>
@@ -49,13 +49,7 @@
 {%- from "figures.njk" import cardPoints -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set O = r.rO -%}
-{%- set U = r.rU -%}
-{%- set K = r.rK -%}
-{%- set A = r.rA -%}
-{%- set pts = [] %}
-{%- for p in [[A, "♣", "11"], ["10", "♠", "10"], [K, "♥", "4"], [O, "♦", "3"], [U, "♣", "2"], ["9", "♠", "0"], ["8", "♥", "0"], ["7", "♦", "0"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
-{{ cardPoints(pts, "xs", false) }}
+{{ cardPoints(figures.points(t), "xs", false) }}
 {%- endmacro %}
 
 {% macro games() -%}
@@ -63,11 +57,7 @@
 {%- from "figures.njk" import ruleCards -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set U = r.rU -%}
-{%- set A = r.rA -%}
-{%- set rc = [] %}
-{%- for g in [["sau", A, "♠"], ["wenz", U, "♣"], ["solo", A, "♣"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["gm_" ~ g[0] ~ "H"], p: r["gm_" ~ g[0] ~ "P"] }) %}{% endfor %}
-{{ ruleCards(rc, false) }}
+{{ ruleCards(figures.games(t), false) }}
 {%- endmacro %}
 
 {% macro trick() -%}
@@ -92,9 +82,8 @@
 {%- from "figures.njk" import tariff -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set rows = [] %}
-{%- for i in range(1, 6) %}{% set _ = rows.push([r["sc" ~ i], r["sc" ~ i ~ "v"]]) %}{% endfor %}
-{{ tariff([r.scWhat, r.scPts], rows) }}
+{%- set d = figures.scoring(t) %}
+{{ tariff(d.head, d.rows) }}
 {%- endmacro %}
 
 {% macro sheetCta() -%}

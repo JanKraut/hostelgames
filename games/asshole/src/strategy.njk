@@ -46,14 +46,5 @@
 
 {% macro keyCards() -%}
 {%- from "figures.njk" import specials -%}
-{%- set t = lang.t -%}
-{%- set s = t.strategy -%}
-{%- set kinds = {
-  ace: [["A", "♠", "gold"]], king: [["K", "♥"]],
-  pair: [["Q", "♣"], ["Q", "♦"]], triple: [["J", "♠"], ["J", "♥"], ["J", "♦"]], low: [["7", "♣"], ["8", "♦"]],
-  four: [["10", "♠"], ["10", "♥"], ["10", "♣"], ["10", "♦"]]
-} %}
-{%- set items = [] %}
-{%- for sp in s.cards %}{% set _ = items.push({ cards: kinds[sp.kind], h: sp.h, p: sp.p, list: sp.items }) %}{% endfor %}
-{{ specials(items) }}
+{{ specials(figures.keyCards(lang.t)) }}
 {%- endmacro %}
