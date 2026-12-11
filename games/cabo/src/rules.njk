@@ -16,11 +16,7 @@
 
 {% macro values() -%}
 {%- from "figures.njk" import cardPoints -%}
-{%- set values = [] %}
-{%- for v in [["A","♠","1"],["2","♥","2"],["3","♣","3"],["4","♦","4"],["5","♠","5"],["6","♥","6"],["7","♣","7"],["8","♦","8"],["9","♠","9"],["10","♥","10"],["J","♣","11"],["Q","♦","12"],["K","♠","13"],["K","♥","0"]] %}
-{%- set _ = values.push({ cards: [[v[0], v[1]]], value: v[2], best: v[2] == "0" }) %}
-{%- endfor %}
-{{ cardPoints(values, style="felt") }}
+{{ cardPoints(figures.values(), style="felt") }}
 {%- endmacro %}
 
 {% macro decide() -%}

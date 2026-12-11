@@ -29,17 +29,11 @@
 {%- set r = t.rules -%}
 {#- Rangfolge der Farben in der Reizung: von Treff (niedrig) bis Sans Atout / No Trump (hoch). -#}
 <ul class="suits">
-  {%- for s in [
-    ["♣", "sClub", false],
-    ["♦", "sDia", true],
-    ["♥", "sHeart", true],
-    ["♠", "sSpade", false],
-    [r.sNtSym, "sNt", false]
-  ] %}
-  <li{% if loop.last %} class="suit-nt"{% endif %}>
-    <span class="suit{% if s[2] %} r{% endif %}{% if loop.last %} nt{% endif %}" aria-hidden="true">{{ s[0] }}</span>
-    <b>{{ r[s[1]] }}</b>
-    <span>{{ r[s[1] ~ "S"] }}</span>
+  {%- for s in figures.suits(t) %}
+  <li{% if s.nt %} class="suit-nt"{% endif %}>
+    <span class="suit{% if s.red %} r{% endif %}{% if s.nt %} nt{% endif %}" aria-hidden="true">{{ s.symbol }}</span>
+    <b>{{ s.name }}</b>
+    <span>{{ s.sub }}</span>
   </li>
   {%- endfor %}
 </ul>
@@ -102,7 +96,6 @@
 {%- from "figures.njk" import tariff -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set rows = [] %}
-{%- for i in range(1, 8) %}{% set _ = rows.push([r["sc" ~ i], r["sc" ~ i ~ "v"]]) %}{% endfor %}
-{{ tariff([r.scWhat, r.scPts], rows) }}
+{%- set d = figures.scoring(t) %}
+{{ tariff(d.head, d.rows) }}
 {%- endmacro %}

@@ -24,6 +24,7 @@ Nur was nicht aus diesen Bausteinen entsteht, ist ein **Sonderfall**: ein Makro 
 - Keys gelten in den Texten der Seite (`rules`, `strategy`, `quick`), auch mit Punkten (`phases.0.h`); `/` am Anfang = ab oberster Ebene (`/rules.winH`, `/goal`).
 - Im JSON nur Text-Keys und Bausteinnamen – keine Bedingungen, Klassen oder HTML. Alles andere ist ein Sonderfall.
 - Sonderfall: `{% macro name() %}` in der Seitendatei; darin selbst importieren und `{%- set t = lang.t -%}` setzen (`lang`, `site` sind da). Ein neuer Baustein kommt nur in den Core, wenn ihn mehrere Spiele brauchen.
+- Daten eines Sonderfalls, die erst zusammengesetzt werden (Liste aus Karten und Text-Keys, nummerierte Texte, Rechnungen), stehen in `games/<slug>/figures.js` als Funktion `export const name = (t) => …`; das Makro ruft `figures.name(t)` und gibt nur aus. Helfer: `@hostelgames/core/figures` – `cardValues([[rang, farbe, wert]], { best })` (für `cardPoints`), `numberedRows(texte, "sc", 5)` (Zeilen für `tariff`), `textCards(texte, "c_", [[id, rang, farbe]], { withId })` (für `ruleCards`), `oddsItems(ziele, [[würfel, prozent]])` (für `odds`), `escapeHtml(text)`.
 
 ## Logik gehört nach `lib/`, nicht in Vorlagen
 

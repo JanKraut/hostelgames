@@ -40,9 +40,7 @@
 {%- from "figures.njk" import ruleCards -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set rc = [] %}
-{%- for c in [["7", "♥", "7"], ["8", "♠", "8"], ["J", "♣", "j"]] %}{% set _ = rc.push({ card: [c[0], c[1]], id: c[2], h: r["sp" ~ c[2] ~ "H"], p: r["sp" ~ c[2] ~ "P"] }) %}{% endfor %}
-{{ ruleCards(rc) }}
+{{ ruleCards(figures.special(t)) }}
 {%- endmacro %}
 
 {% macro calls() -%}
@@ -66,7 +64,5 @@
 
 {% macro scoring() -%}
 {%- from "figures.njk" import cardPoints -%}
-{%- set pts = [] %}
-{%- for p in [["J", "♣", "20"], ["A", "♥", "11"], ["10", "♠", "10"], ["9", "♥", "9"], ["8", "♠", "8"], ["7", "♦", "7"], ["K", "♦", "4"], ["Q", "♣", "3"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
-{{ cardPoints(pts, "xs", false) }}
+{{ cardPoints(figures.scoring(), "xs", false) }}
 {%- endmacro %}

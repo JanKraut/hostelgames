@@ -148,10 +148,12 @@ export const SECTIONS = {
     id: "special-cards",
     section: { id: "special-cards", h: "specialH", lead: "specialLead", content: [{ figure: "specials" }] },
     figures: {
-      specials: { from: ["figures.njk", "specials"], njk: `{#- One card per special card, texts in rules.specials (same order). -#}
-{%- set items = [] %}
-{%- for c in [["2", "♣"], ["8", "♥"], ["J", "♠"]] %}{% set _ = items.push({ cards: [c], h: r.specials[loop.index0].h, p: r.specials[loop.index0].p }) %}{% endfor %}
-{{ specials(items) }}` },
+      specials: {
+        from: ["figures.njk", "specials"],
+        njk: `{{ specials(figures.specials(t)) }}`,
+        js: `/** Special cards: one card per special card, texts in rules.specials (same order). Adjust to the game. */
+export const specials = (t) => [["2", "♣"], ["8", "♥"], ["J", "♠"]].map((card, i) => ({ cards: [card], h: t.rules.specials[i].h, p: t.rules.specials[i].p }));`,
+      },
     },
     texts: texts({
       nav: { "special-cards": { en: "Special cards", de: "Sonderkarten" } },
@@ -179,10 +181,13 @@ export const SECTIONS = {
     id: "values",
     section: { id: "values", h: "valuesH", lead: "valuesLead", content: [{ figure: "values" }, { p: "valuesP" }] },
     figures: {
-      values: { from: ["figures.njk", "cardPoints"], njk: `{#- Points of each card. Adjust to the game. -#}
-{%- set pts = [] %}
-{%- for p in [["A", "♠", "1"], ["2", "♥", "2"], ["10", "♣", "10"], ["J", "♦", "11"], ["Q", "♠", "12"], ["K", "♥", "0"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2], best: p[2] == "0" }) %}{% endfor %}
-{{ cardPoints(pts, "xs", false) }}` },
+      values: {
+        from: ["figures.njk", "cardPoints"],
+        njk: `{{ cardPoints(figures.values(), "xs", false) }}`,
+        uses: ["cardValues"],
+        js: `/** Card values: points of each card, the best one (0) highlighted. Adjust to the game. */
+export const values = () => cardValues([["A", "♠", "1"], ["2", "♥", "2"], ["10", "♣", "10"], ["J", "♦", "11"], ["Q", "♠", "12"], ["K", "♥", "0"]], { best: "0" });`,
+      },
     },
     texts: texts({
       nav: { values: { en: "Card values", de: "Kartenwerte" } },
@@ -196,10 +201,12 @@ export const SECTIONS = {
     id: "powers",
     section: { id: "powers", h: "powersH", lead: "powersLead", content: [{ figure: "powers" }] },
     figures: {
-      powers: { from: ["figures.njk", "specials"], njk: `{#- One card per power, texts in rules.powers (same order). -#}
-{%- set items = [] %}
-{%- for c in [["7", "♥"], ["9", "♠"], ["J", "♦"]] %}{% set _ = items.push({ cards: [c], h: r.powers[loop.index0].h, p: r.powers[loop.index0].p }) %}{% endfor %}
-{{ specials(items) }}` },
+      powers: {
+        from: ["figures.njk", "specials"],
+        njk: `{{ specials(figures.powers(t)) }}`,
+        js: `/** Powers: one card per power, texts in rules.powers (same order). Adjust to the game. */
+export const powers = (t) => [["7", "♥"], ["9", "♠"], ["J", "♦"]].map((card, i) => ({ cards: [card], h: t.rules.powers[i].h, p: t.rules.powers[i].p }));`,
+      },
     },
     texts: texts({
       nav: { powers: { en: "Powers", de: "Fähigkeiten" } },
@@ -232,10 +239,12 @@ export const SECTIONS = {
     id: "cards",
     section: { id: "cards", h: "cardsH", lead: "cardsLead", content: [{ figure: "cards" }] },
     figures: {
-      cards: { from: ["figures.njk", "ruleCards"], njk: `{#- One card per rule, texts in rules.cards (same order). -#}
-{%- set items = [] %}
-{%- for c in [["A", "♠"], ["2", "♥"], ["3", "♣"], ["K", "♦"]] %}{% set _ = items.push({ card: c, h: r.cards[loop.index0].h, p: r.cards[loop.index0].p }) %}{% endfor %}
-{{ ruleCards(items) }}` },
+      cards: {
+        from: ["figures.njk", "ruleCards"],
+        njk: `{{ ruleCards(figures.cards(t)) }}`,
+        js: `/** The cards: one card per rule, texts in rules.cards (same order). Adjust to the game. */
+export const cards = (t) => [["A", "♠"], ["2", "♥"], ["3", "♣"], ["K", "♦"]].map((card, i) => ({ card, h: t.rules.cards[i].h, p: t.rules.cards[i].p }));`,
+      },
     },
     texts: texts({
       nav: { cards: { en: "The cards", de: "Die Karten" } },

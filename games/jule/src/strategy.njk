@@ -6,16 +6,5 @@
 {%- from "figures.njk" import odds -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
-{#- Exakte Wahrscheinlichkeiten für Jule und Varianten (1/6 ≈ 17 %, 1−(5/6)³ ≈ 42 %,
-    (5/6)⁶ ≈ 33 %, 1/36 ≈ 3 %, 6/36 ≈ 17 %). -#}
-{%- set os = [] %}
-{%- for o in [
-    [[[1, "held"]], "17 %"],
-    [[[3, "held"], 0, 0], "42 %"],
-    [[[6, "held"], [6, "held"]], "3 %"],
-    [[0], "33 %"],
-    [[[1, "held"], [1, "held"]], "3 %"],
-    [[[3, "held"], [4, "held"]], "17 %"]
-  ] %}{% set _ = os.push({ dice: o[0], goal: s.odds[loop.index0], pct: o[1] }) %}{% endfor %}
-{{ odds(os) }}
+{{ odds(figures.odds(t)) }}
 {%- endmacro %}

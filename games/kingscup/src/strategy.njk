@@ -7,10 +7,7 @@
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set s = t.strategy -%}
-{%- set TRICKY = [["A", "a", "♠"], ["8", "8", "♦"], ["9", "9", "♠"], ["10", "10", "♥"], ["J", "j", "♣"], ["Q", "q", "♦"]] -%}
-{%- set rc = [] %}
-{%- for c in TRICKY %}{% set _ = rc.push({ card: [c[0], c[2]], h: r["c_" ~ c[1] ~ "H"], p: s["c_" ~ c[1]] }) %}{% endfor %}
-{{ ruleCards(rc) }}
+{{ ruleCards(figures.tricky(t)) }}
 {%- endmacro %}
 
 {% macro notup() -%}

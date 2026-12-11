@@ -5,19 +5,8 @@
 {%- from "figures.njk" import hands -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
-{%- set r = t.rules -%}
-{%- set O = r.rO -%}
-{%- set U = r.rU -%}
-{%- set K = r.rK -%}
-{%- set A = r.rA -%}
 {#- Drei Beispielhände mit je acht Karten: Trümpfe links, dann die Farben. -#}
-{%- set hs = [] %}
-{%- for h in [
-    ["Sau", [[O, "♠"], [U, "♣"], [U, "♦"], [A, "♥"], ["9", "♥"], [A, "♣"], ["10", "♣"], ["7", "♠"]]],
-    ["Wenz", [[U, "♣"], [U, "♠"], [A, "♦"], ["10", "♦"], [K, "♦"], ["9", "♦"], [A, "♣"], [A, "♠"]]],
-    ["Solo", [[O, "♣"], [O, "♠"], [U, "♣"], [U, "♠"], [U, "♦"], [A, "♥"], ["10", "♥"], [A, "♣"]]]
-  ] %}{% set _ = hs.push({ h: s["hand" ~ h[0] ~ "H"], cards: h[1], p: s["hand" ~ h[0] ~ "P"] }) %}{% endfor %}
-{{ hands(hs, s.handAlt) }}
+{{ hands(figures.hand(t), s.handAlt) }}
 {%- endmacro %}
 
 {% macro wenzSolo() -%}
@@ -25,11 +14,5 @@
 {%- from "figures.njk" import ruleCards -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
-{%- set r = t.rules -%}
-{%- set O = r.rO -%}
-{%- set U = r.rU -%}
-{%- set A = r.rA -%}
-{%- set rc = [] %}
-{%- for g in [[U, "♣"], [U, "♦"], [O, "♣"], [A, "♠"]] %}{% set _ = rc.push({ card: [g[0], g[1]], h: s["solo" ~ loop.index ~ "h"], p: s["solo" ~ loop.index ~ "p"] }) %}{% endfor %}
-{{ ruleCards(rc) }}
+{{ ruleCards(figures.wenzSolo(t)) }}
 {%- endmacro %}

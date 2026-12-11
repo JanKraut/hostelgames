@@ -40,13 +40,5 @@
 
 {% macro usingSpecialCards() -%}
 {%- from "figures.njk" import specials -%}
-{%- set t = lang.t -%}
-{%- set s = t.strategy -%}
-{%- set suits = { "2": "♣", "3": "♥", "7": "♠", "8": "♥", "10": "♦" } %}
-{%- set items = [] %}
-{%- for sp in s.sp %}
-{%- set cards = ([["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]] if sp.rank == "four" else [[sp.rank, suits[sp.rank]]]) %}
-{%- set _ = items.push({ cards: cards, h: sp.h, p: sp.p, list: sp.items }) %}
-{%- endfor %}
-{{ specials(items) }}
+{{ specials(figures.usingSpecialCards(lang.t)) }}
 {%- endmacro %}
