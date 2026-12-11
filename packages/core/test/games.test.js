@@ -16,8 +16,10 @@ const BASE = {
   status: "draft",
   languages: ["en", "de"],
   pages: ["rules"],
-  sections: ["setup", "how-to-play", "scoring", "variants", "faq"],
+  sections: [{ id: "setup", h: "setupH", content: [] }, { id: "how-to-play", h: "playH", content: [] }, { id: "scoring", h: "winH", content: [] }, "variants", "faq"],
 };
+/** Sections with content from a list of anchors (standard ones stay plain). */
+const sec = (ids) => ids.map((id) => (["variants", "faq", "practice"].includes(id) ? id : { id, h: "h", content: [] }));
 
 /** Writes a game folder with game.json and the given templates in src/, returns the game.json path. */
 function gameDir(json, templates = ["rules.njk"], texts = {}) {
@@ -51,11 +53,11 @@ for (const [what, change, message] of [
   ["language twice", { languages: ["en", "de", "de"] }, /twice/],
   ["unknown page", { pages: ["rules", "faq"] }, /unknown page "faq"/],
   ["without rules", { pages: [] }, /must contain "rules"/],
-  ["sections missing", { sections: undefined }, /"sections" must list/],
-  ["section without faq", { sections: ["setup", "how-to-play", "variants"] }, /must contain "faq"/],
-  ["old section name", { sections: ["setup", "turn", "variants", "faq"] }, /use "how-to-play"/],
-  ["section twice", { sections: ["setup", "how-to-play", "variants", "faq", "faq"] }, /twice/],
-  ["scoring before how-to-play", { sections: ["setup", "scoring", "how-to-play", "variants", "faq"] }, /in this order/],
+  ["sections missing", { sections: undefined }, /the content of the page "rules"/],
+  ["section without faq", { sections: sec(["setup", "how-to-play", "variants"]) }, /must contain "faq"/],
+  ["old section name", { sections: sec(["setup", "turn", "variants", "faq"]) }, /use "how-to-play"/],
+  ["section twice", { sections: sec(["setup", "how-to-play", "variants", "faq", "faq"]) }, /twice/],
+  ["scoring before how-to-play", { sections: sec(["setup", "scoring", "how-to-play", "variants", "faq"]) }, /in this order/],
   ["path set by hand", { path: "foo" }, /remove "path"/],
   ["tagline in game.json", { tagline: "Test" }, /remove "tagline"/],
   ["bad players", { players: { min: 4, max: 2 } }, /"players"/],

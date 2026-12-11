@@ -35,7 +35,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES } from "./languages.js";
 import { COMMON, textFiles } from "./texts.js";
-import { contentProblems, fromData, splitContent } from "./content.js";
+import { CONTENT_FIELDS, contentProblems, fromData, splitContent } from "./content.js";
 
 export const ROOT = new URL("../../../", import.meta.url);
 export const GAMES_DIR = new URL("games/", ROOT);
@@ -103,9 +103,13 @@ export function readGame(file) {
   if (!game.pages.includes("rules")) fail(`"pages" must contain "rules"`);
   // pages and the templates in src/ must agree, so "pages" can be relied on (hub, monitoring).
   const src = new URL("src/", file instanceof URL ? file : pathToFileURL(file));
-  // Rules, strategy and quick start built from data (lib/content.js) need a page file only for special parts.
+  // Rules, strategy and quick start come from game.json (lib/content.js); their page file only holds
+  // special parts and may be missing. The tools (scoresheet, play) are page files.
   splitContent(game);
-  for (const page of ["rules", "strategy", "quickstart"]) for (const problem of contentProblems(game, page)) fail(problem);
+  for (const page of ["rules", "strategy", "quickstart"]) {
+    if (game.pages.includes(page) && !fromData(game, page)) fail(`"${CONTENT_FIELDS[page]}": the content of the page "${page}" (sections with "id", "h", "content" – docs/core-components.md)`);
+    for (const problem of contentProblems(game, page)) fail(problem);
+  }
   for (const [page, template] of Object.entries(PAGES)) {
     const exists = existsSync(new URL(template, src));
     if (game.pages.includes(page) && !exists && !fromData(game, page)) fail(`"pages" contains "${page}" but src/${template} is missing`);

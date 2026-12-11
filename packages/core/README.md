@@ -126,6 +126,7 @@ fehlenden oder überzähligen Texten), für weitere Sprachen als Warnung. Platzh
 unbalancierte/abweichende HTML-Tags, tote `#abschnitt`-Links und Abweichungen zwischen `game.json`
 und den JSON-Dateien sind in allen Sprachen Fehler. Nummerierte Texte (`faq1q`, `var1`, `playS1h` …)
 sind ein Fehler; Werte, die kein Text sind (Antwort und Bild einer Quizfrage), müssen in jeder Sprache
-gleich sein. Für die Regelseite prüft es `sections` der `game.json`: jeder Abschnitt existiert in
-`src/rules.njk` (samt eingebundener Teile) und hat `rules.nav.<id>`; `steps(r.<abschnitt>S)` braucht
-den Abschnitt.
+gleich sein. Für Regeln, Strategie und Kurzanleitung prüft es den Inhalt in der `game.json`: jeder
+Abschnitt hat `rules.nav.<id>` / `strategy.nav.<id>`, jeder Text-Key existiert, jeder Sonderfall
+(`{ "figure" }`) ist ein Makro der Seitendatei und jedes Makro dort wird genutzt; `{ "steps": "<abschnitt>S" }`
+braucht den Abschnitt.

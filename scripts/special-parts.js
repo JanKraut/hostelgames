@@ -7,7 +7,7 @@
 //   node scripts/special-parts.js --check   only check (part of npm run check): exit 1 if outdated
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import games, { PAGES, ROOT } from "../packages/core/lib/games.js";
-import { figuresOf, fromData } from "../packages/core/lib/content.js";
+import { figuresOf } from "../packages/core/lib/content.js";
 
 const FILE = new URL("docs/sonderfaelle.md", ROOT);
 const CORE_FILES = ["blocks.njk", "figures.njk", "card.njk", "dice.njk", "cup.njk", "shithead-card.njk"];
@@ -35,13 +35,8 @@ const PAGE_NAMES = { rules: "Regeln", strategy: "Strategie", quickstart: "Kurzan
 export function overview(list = games()) {
   const rows = [];
   const byName = new Map();
-  const legacy = [];
   for (const game of list) {
     for (const page of CONTENT_PAGES.filter((p) => game.pages.includes(p))) {
-      if (!fromData(game, page)) {
-        legacy.push(`${game.name} (${PAGE_NAMES[page]})`);
-        continue;
-      }
       const bodies = macros(new URL(`src/${PAGES[page]}`, game.dir));
       for (const { name, section } of figuresOf(game, page)) {
         const kind = kindOf(bodies[name]);
@@ -71,7 +66,6 @@ export function overview(list = games()) {
     "Sonderfälle der Art „Core-Baustein mit Daten des Spiels“ sind schon gemeinsam; nur ihre Daten gehören dem Spiel.",
     "",
     ...(shared.length ? shared : ["– keine –"]),
-    ...(legacy.length ? ["", "## Noch nicht aus Daten gebaut", "", "Diese Seiten sind noch ganze Seitendateien:", "", ...legacy.map((name) => `- ${name}`)] : []),
     "",
   ].join("\n");
 }
