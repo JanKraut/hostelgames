@@ -101,7 +101,6 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
     appleTouchIcon: existsSync(join(assets, "apple-touch-icon.png")),
     manifest: Boolean(site.game) || customManifest,
     ogImage: existsSync(join(assets, "og-image.png")) ? "assets/og-image.png" : null,
-    siteScript: existsSync(join(assets, "site.js")),
     // The practice quiz shows (includes/quiz.njk) as soon as the game has its rules in assets/quiz.js.
     quiz: existsSync(join(assets, "quiz.js")),
   };
