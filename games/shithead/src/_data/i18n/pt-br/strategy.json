@@ -1,9 +1,9 @@
 {
   "nav": {
     "swap": "Troca",
-    "fruehes-spiel": "Início do jogo",
-    "mittleres-spiel": "Meio do jogo",
-    "endspiel": "Fim do jogo",
+    "early-game": "Início do jogo",
+    "middle-game": "Meio do jogo",
+    "endgame": "Fim do jogo",
     "using-special-cards": "Cartas especiais"
   },
   "h1": "Don’t be the Shithead",
@@ -31,7 +31,7 @@
   "exVariantAlt": "Variante: para cima 10, 6 e 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Início do jogo",
       "items": [
         "<strong>Pegar cedo tudo bem.</strong> Um monte pequeno no começo quase não pesa e às vezes traz cartas boas. Um monte grande de cartas baixas no final é que é o problema de verdade.",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Meio do jogo",
       "items": [
         "<strong>Se livre das cartas baixas.</strong> Jogue 4, 5, 6 e 9 o mais rápido possível. Guardar um 7 na mão pode fazer sentido tático. Se o seu adversário só tiver cartas altas, ele tem que pegar o monte.",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Fim do jogo",
       "items": [
         "<strong>Combine cartas da mão com cartas viradas para cima.</strong> No final você pode jogar as suas últimas cartas da mão junto com cartas viradas para cima iguais, por exemplo para fechar um Four of a Kind Burn.",

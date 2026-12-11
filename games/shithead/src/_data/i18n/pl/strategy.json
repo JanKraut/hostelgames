@@ -2,9 +2,9 @@
   "nav": {
     "principle": "Podstawowa zasada",
     "swap": "Wymiana",
-    "fruehes-spiel": "Początek gry",
-    "mittleres-spiel": "Środek gry",
-    "endspiel": "Końcówka",
+    "early-game": "Początek gry",
+    "middle-game": "Środek gry",
+    "endgame": "Końcówka",
     "using-special-cards": "Karty specjalne"
   },
   "h1": "Don’t be the Shithead",
@@ -32,7 +32,7 @@
   "exVariantAlt": "Wariant: odkryte 10, 6 i 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Początek gry",
       "items": [
         "<strong>Wczesne branie stosu jest w porządku.</strong> Mały stos na początku prawie nie boli i czasem daje dobre karty. Prawdziwym problemem jest duży stos niskich kart na końcu.",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Środek gry",
       "items": [
         "<strong>Pozbądź się niskich kart.</strong> Zagraj 4, 5, 6 i 9 jak najszybciej. Zatrzymanie siódemki w ręce może mieć taktyczny sens. Jeśli twój współgracz ma już tylko wysokie karty, musi wziąć stos.",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Końcówka",
       "items": [
         "<strong>Łącz karty z ręki z odkrytymi.</strong> Na końcu możesz zagrać ostatnie karty z ręki razem z takimi samymi odkrytymi kartami, na przykład jako zakończenie Four of a Kind Burn.",

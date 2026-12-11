@@ -134,12 +134,6 @@ test("404 page: Shithead punch line and three cards side by side", async ({ page
   }
 });
 
-test("legacy language code 'br' still redirects to pt-br", async ({ page, baseURL }) => {
-  await page.addInitScript(() => localStorage.setItem("lang", "br"));
-  await page.goto(baseURL);
-  await expect(page).toHaveURL(/\/pt-br\/$/);
-});
-
 test("header menu marks Shithead under Popular", async ({ page }) => {
   await open(page, byCode.de);
   await page.locator(".navmenu summary").click();

@@ -4,10 +4,8 @@
   var paths = {
     {%- for l in languages %}"{{ l.code }}": "{{ site.pathPrefix }}{{ l.path | replace('/', '', 1) }}"{% if not loop.last %}, {% endif %}{% endfor -%}
   };
-  var legacy = { br: "pt-br", la: "es-419", no: "nb" }; // codes saved by older versions
   var saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
-  saved = legacy[saved] || saved;
   // Page below the language folder, e.g. "play/"; per language where the folder is translated (subpaths).
   var subs = {
     {%- for l in languages %}"{{ l.code }}": "{{ subpaths[l.code] if subpaths else (subpath or '') }}"{% if not loop.last %}, {% endif %}{% endfor -%}

@@ -2,9 +2,9 @@
   "nav": {
     "principle": "Basic principle",
     "swap": "Swap",
-    "fruehes-spiel": "Early game",
-    "mittleres-spiel": "Middle game",
-    "endspiel": "Endgame",
+    "early-game": "Early game",
+    "middle-game": "Middle game",
+    "endgame": "Endgame",
     "using-special-cards": "Special cards"
   },
   "h1": "Don’t be the Shithead",
@@ -32,7 +32,7 @@
   "exVariantAlt": "Variant: face-up 10, 6 and 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Early game",
       "items": [
         "<strong>Picking up early is okay.</strong> A small pile at the start hardly hurts and sometimes brings good cards. A big pile of low cards at the end is the real problem.",
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Middle game",
       "items": [
         "<strong>Get rid of low cards.</strong> Play 4, 5, 6 and 9 as quickly as possible. Keeping a 7 in your hand can make tactical sense. If your opponent only has high cards left, they have to pick up.",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Endgame",
       "items": [
         "<strong>Combine hand cards with face-up cards.</strong> At the end you can play your last hand cards together with matching face-up cards, for example to finish a Four of a Kind Burn.",

@@ -8,8 +8,8 @@
     The game's own /assets/styles.css is always loaded after core.css (and sheet.css on the page scoresheet/, play.css on play/). Name, languages, pages and
     optional alternateName come from game.json (site.game); its "sections" make the section bar
     of the rules page (blocks.njk sectionNav). Optional files detected by the core plugin
-    (siteFiles): src/favicon.ico, src/manifest.webmanifest, src/assets/apple-touch-icon.png,
-    src/assets/og-image.png and src/assets/site.js. -#}
+    (siteFiles): src/favicon.ico, src/manifest.webmanifest, src/assets/apple-touch-icon.png
+    and src/assets/og-image.png. -#}
 {%- set sub = subpath or "" -%}
 {%- set game = site.game -%}
 <!DOCTYPE html>
@@ -95,9 +95,6 @@
 <script src="{{ src }}?v={{ assetVersion }}" defer></script>
 {%- endfor %}
 <script type="module" src="/assets/core/core.js?v={{ assetVersion }}"></script>
-{%- if siteFiles and siteFiles.siteScript %}
-<script type="module" src="/assets/site.js?v={{ assetVersion }}"></script>
-{%- endif %}
 <script type="module" src="/assets/core/share.js?v={{ assetVersion }}"></script>
 {%- for src in scripts %}
 <script type="module" src="{{ src }}?v={{ assetVersion }}"></script>

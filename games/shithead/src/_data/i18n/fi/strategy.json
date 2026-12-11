@@ -1,9 +1,9 @@
 {
   "nav": {
     "swap": "Vaihto",
-    "fruehes-spiel": "Alkupeli",
-    "mittleres-spiel": "Keskipeli",
-    "endspiel": "Loppupeli",
+    "early-game": "Alkupeli",
+    "middle-game": "Keskipeli",
+    "endgame": "Loppupeli",
     "using-special-cards": "Erikoiskortit"
   },
   "h1": "Don’t be the Shithead",
@@ -31,7 +31,7 @@
   "exVariantAlt": "Muunnelma: avoimina 10, 6 ja 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Alkupeli",
       "items": [
         "<strong>Aikainen nostaminen on ok.</strong> Pieni pino alussa tuskin haittaa ja tuo joskus hyviä kortteja. Iso pino pieniä kortteja lopussa on se oikea ongelma.",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Keskipeli",
       "items": [
         "<strong>Pääse eroon pienistä korteista.</strong> Pelaa 4, 5, 6 ja 9 mahdollisimman nopeasti. Seiskan pitäminen kädessä voi olla taktisesti järkevää. Jos vastustajalla on enää vain korkeita kortteja, hänen on nostettava.",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Loppupeli",
       "items": [
         "<strong>Yhdistä käsikortit avoimiin kortteihin.</strong> Lopussa voit pelata viimeiset käsikorttisi yhdessä samanarvoisten avointen korttien kanssa, esimerkiksi viimeistelläksesi Four of a Kind Burnin.",

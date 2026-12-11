@@ -1,9 +1,9 @@
 {
   "nav": {
     "swap": "Byte",
-    "fruehes-spiel": "Början av spelet",
-    "mittleres-spiel": "Mitten av spelet",
-    "endspiel": "Slutspelet",
+    "early-game": "Början av spelet",
+    "middle-game": "Mitten av spelet",
+    "endgame": "Slutspelet",
     "using-special-cards": "Specialkort"
   },
   "h1": "Don’t be the Shithead",
@@ -31,7 +31,7 @@
   "exVariantAlt": "Variant: öppna 10, 6 och 6",
   "phases": [
     {
-      "id": "fruehes-spiel",
+      "id": "early-game",
       "h": "Början av spelet",
       "items": [
         "<strong>Att ta upp tidigt är okej.</strong> En liten hög i början gör knappt ont och ger ibland bra kort. En stor hög med låga kort i slutet är det verkliga problemet.",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "id": "mittleres-spiel",
+      "id": "middle-game",
       "h": "Mitten av spelet",
       "items": [
         "<strong>Bli av med låga kort.</strong> Spela ut 4, 5, 6 och 9 så snabbt som möjligt. Att behålla en 7:a på handen kan vara taktiskt klokt. Har din medspelare bara höga kort kvar måste hen ta upp högen.",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "id": "endspiel",
+      "id": "endgame",
       "h": "Slutspelet",
       "items": [
         "<strong>Kombinera handkort med öppna kort.</strong> I slutet kan du spela dina sista handkort tillsammans med lika öppna kort, till exempel som avslutning på en Four of a Kind Burn.",
