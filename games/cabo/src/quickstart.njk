@@ -1,32 +1,27 @@
-{#- Quickstart: kompakter Spickzettel für Cabo – Ablauf, Kartenwerte, Fähigkeiten,
-    Multi-Tausch und „Cabo“ ansagen. Texte unter `quick`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows, chVals, chPowers, chNote -%}
+{#- Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro chVals() -%}
+{%- from "blocks.njk" import chVals -%}
+{{ chVals([
+  { card: ["K", "♥♦"], value: "0", best: true }, { card: ["A", "♠"], value: "1" }, { card: ["2–10"], value: "2–10" },
+  { card: ["J", "♣"], value: "11" }, { card: ["Q", "♦"], value: "12" }, { card: ["K", "♠♣"], value: "13" }
+]) }}
+{%- endmacro %}
+
+{% macro chPowers() -%}
+{%- from "blocks.njk" import chPowers -%}
 {%- set t = lang.t -%}
 {%- set k = t.quick -%}
+{{ chPowers([
+  { cards: [["7", "♣"], ["8", "♦"]], text: k.pow7 }, { cards: [["9", "♥"], ["10", "♠"]], text: k.pow9 },
+  { cards: [["J", "♠"], ["Q", "♥"]], text: k.powJ }, { cards: [["K", "♣"]], text: k.powK }
+]) }}
+{%- endmacro %}
 
-<main class="wrap quick">
-  {% call cheatSheet(k.h) %}
-      {{ chRule("4", k.ruleH, k.rule) }}
-
-      {% call chBlock(t.rules.valH) %}
-        {{ chVals([
-          { card: ["K", "♥♦"], value: "0", best: true }, { card: ["A", "♠"], value: "1" }, { card: ["2–10"], value: "2–10" },
-          { card: ["J", "♣"], value: "11" }, { card: ["Q", "♦"], value: "12" }, { card: ["K", "♠♣"], value: "13" }
-        ]) }}
-      {% endcall %}
-
-      {% call chBlock(t.rules.powH) %}
-        {{ chPowers([
-          { cards: [["7", "♣"], ["8", "♦"]], text: k.pow7 }, { cards: [["9", "♥"], ["10", "♠"]], text: k.pow9 },
-          { cards: [["J", "♠"], ["Q", "♥"]], text: k.powJ }, { cards: [["K", "♣"]], text: k.powK }
-        ]) }}
-        {{ chNote(k.powNote) }}
-      {% endcall %}
-
-      {% call chBlock(k.endH) %}
-        {{ chRows([["2→1", k.multi], ["📣", k.cabo], ["100", k.score]]) }}
-      {% endcall %}
-  {% endcall %}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro chRows() -%}
+{%- from "blocks.njk" import chRows -%}
+{%- set t = lang.t -%}
+{%- set k = t.quick -%}
+{{ chRows([["2→1", k.multi], ["📣", k.cabo], ["100", k.score]]) }}
+{%- endmacro %}

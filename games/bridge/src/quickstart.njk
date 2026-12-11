@@ -1,61 +1,59 @@
-{#- Quickstart: kompakter Spickzettel für den Tisch – Ablauf, Farbrangfolge & Stichpunkte,
-    Figurenpunkte & Zielwerte, Rubber-Boni, Kartenrangfolge. Texte unter `quick` und `rules`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chLegend, chVals -%}
+{#- Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro chSuits() -%}
+{%- from "blocks.njk" import chLegend -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set k = t.quick -%}
+<ul class="ch-suits">
+  {%- for s in [
+    ["♣", r.sClub, "20", "5♣", false],
+    ["♦", r.sDia, "20", "5♦", true],
+    ["♥", r.sHeart, "30", "4♥", true],
+    ["♠", r.sSpade, "30", "4♠", false],
+    [r.sNtSym, r.sNt, "40+30", "3" ~ r.sNtSym, false]
+  ] %}
+  <li>
+    <span class="ch-sym{% if s[4] %} r{% endif %}{% if loop.last %} nt{% endif %}" aria-hidden="true">{{ s[0] }}</span>
+    <span class="ch-sname">{{ s[1] }}</span>
+    <span class="ch-spts">{{ s[2] }}</span>
+    <b class="ch-sgame">{{ s[3] }}</b>
+  </li>
+  {%- endfor %}
+</ul>
+{{ chLegend(k.suitsNote) }}
+{%- endmacro %}
 
-<main class="wrap quick">
-  {% call cheatSheet(k.h) %}
-      {{ chRule("13", k.ruleH, k.rule) }}
+{% macro chVals() -%}
+{%- from "blocks.njk" import chVals -%}
+{%- set t = lang.t -%}
+{%- set k = t.quick -%}
+{{ chVals([{ card: ["A", "♠"], value: "4" }, { card: ["K", "♥"], value: "3" }, { card: ["Q", "♦"], value: "2" }, { card: ["J", "♣"], value: "1" }], "inline") }}
+<ul class="ch-targets">
+  {%- for item in k.hcpTargets %}
+  <li><b>{{ item.pts }}</b><span>{{ item.label }}</span></li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
 
-      {% call chBlock(k.suitsH) %}
-        <ul class="ch-suits">
-          {%- for s in [
-            ["♣", r.sClub, "20", "5♣", false],
-            ["♦", r.sDia, "20", "5♦", true],
-            ["♥", r.sHeart, "30", "4♥", true],
-            ["♠", r.sSpade, "30", "4♠", false],
-            [r.sNtSym, r.sNt, "40+30", "3" ~ r.sNtSym, false]
-          ] %}
-          <li>
-            <span class="ch-sym{% if s[4] %} r{% endif %}{% if loop.last %} nt{% endif %}" aria-hidden="true">{{ s[0] }}</span>
-            <span class="ch-sname">{{ s[1] }}</span>
-            <span class="ch-spts">{{ s[2] }}</span>
-            <b class="ch-sgame">{{ s[3] }}</b>
-          </li>
-          {%- endfor %}
-        </ul>
-        {{ chLegend(k.suitsNote) }}
-      {% endcall %}
+{% macro chScore() -%}
+{%- set t = lang.t -%}
+{%- set k = t.quick -%}
+<ul class="ch-score">
+  {%- for row in k.scoreRows %}
+  <li><span>{{ row.label | safe }}</span><b>{{ row.val }}</b></li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
 
-      {% call chBlock(k.hcpH) %}
-        {{ chVals([{ card: ["A", "♠"], value: "4" }, { card: ["K", "♥"], value: "3" }, { card: ["Q", "♦"], value: "2" }, { card: ["J", "♣"], value: "1" }], "inline") }}
-        <ul class="ch-targets">
-          {%- for item in k.hcpTargets %}
-          <li><b>{{ item.pts }}</b><span>{{ item.label }}</span></li>
-          {%- endfor %}
-        </ul>
-      {% endcall %}
-
-      {% call chBlock(k.scoreH) %}
-        <ul class="ch-score">
-          {%- for row in k.scoreRows %}
-          <li><span>{{ row.label | safe }}</span><b>{{ row.val }}</b></li>
-          {%- endfor %}
-        </ul>
-      {% endcall %}
-
-      {% call chBlock(k.rankH) %}
-        <div class="ch-ranks" aria-hidden="true">
-          {%- for c in [["2","♣"],["3","♦"],["4","♥"],["5","♠"],["6","♣"],["7","♦"],["8","♥"],["9","♠"],["10","♣"],["J","♦"],["Q","♥"],["K","♠"],["A","♠"]] %}
-          <span class="ch-card{% if c[1] in '♥♦' %} r{% endif %}">{{ c[0] }}<small>{{ c[1] }}</small></span>
-          {%- endfor %}
-        </div>
-        <div class="ch-rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
-        <p>{{ k.rankNote | safe }}</p>
-      {% endcall %}
-  {% endcall %}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro chRanks() -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+<div class="ch-ranks" aria-hidden="true">
+  {%- for c in [["2","♣"],["3","♦"],["4","♥"],["5","♠"],["6","♣"],["7","♦"],["8","♥"],["9","♠"],["10","♣"],["J","♦"],["Q","♥"],["K","♠"],["A","♠"]] %}
+  <span class="ch-card{% if c[1] in '♥♦' %} r{% endif %}">{{ c[0] }}<small>{{ c[1] }}</small></span>
+  {%- endfor %}
+</div>
+<div class="ch-rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
+{%- endmacro %}

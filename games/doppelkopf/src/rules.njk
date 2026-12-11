@@ -1,114 +1,110 @@
-{%- from "blocks.njk" import section, steps, variants, faq -%}
-{#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Trümpfe, Augen,
-    Parteien, Spielablauf, Ansagen, Abrechnung, Solos, Varianten, FAQ, Teilen.
-    Texte in i18n/*.json (unter "rules"). Karten aus card.njk im Core mit den
-    internationalen Buchstaben (Q = Dame, J = Bube), auch auf Deutsch. -#}
-{%- from "card.njk" import card, cardRow -%}
-{%- from "figures.njk" import ruleCards, tariff, cardPoints, trumpRows -%}
+{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro ranks() -%}
+{%- from "card.njk" import cardRow -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
+{#- Die sechs Werte einer Farbe; jede Karte gibt es zweimal. -#}
+<div class="ranks" role="img" aria-label="{{ r.setupAlt }}">
+  {{ cardRow([["A", "♠"], ["10", "♠"], ["K", "♠"], ["Q", "♠"], ["J", "♠"], ["9", "♠"]]) }}
+</div>
+{%- endmacro %}
 
-<main class="wrap">
+{% macro trumpRows() -%}
+{%- from "figures.njk" import trumpRows -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Die 13 verschiedenen Trümpfe im Normalspiel, von oben nach unten (jede Karte doppelt = 26). -#}
+{{ trumpRows([
+  { label: r.trDulle, cards: [["10", "♥"]] },
+  { label: r.trQueens, cards: [["Q", "♣"], ["Q", "♠"], ["Q", "♥"], ["Q", "♦"]] },
+  { label: r.trJacks, cards: [["J", "♣"], ["J", "♠"], ["J", "♥"], ["J", "♦"]] },
+  { label: r.trDiamonds, cards: [["A", "♦"], ["10", "♦"], ["K", "♦"], ["9", "♦"]] }
+], r.trAlt) }}
+<div class="rankscale" aria-hidden="true"><span>{{ r.trHigh }}</span><span>{{ r.trLow }}</span></div>
+{%- endmacro %}
 
-  {% call section("setup", r.setupH, r.setupLead) %}
-    {#- Die sechs Werte einer Farbe; jede Karte gibt es zweimal. -#}
-    <div class="ranks" role="img" aria-label="{{ r.setupAlt }}">
-      {{ cardRow([["A", "♠"], ["10", "♠"], ["K", "♠"], ["Q", "♠"], ["J", "♠"], ["9", "♠"]]) }}
-    </div>
-    <p>{{ r.setupP | safe }}</p>
+{% macro plain() -%}
+{%- from "card.njk" import cardRow -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Fehlfarben: Kreuz und Pik je A, 10, K, 9 – Herz nur A, K, 9 (die Herz-10 ist Trumpf). -#}
+<div class="plain" role="img" aria-label="{{ r.suitAlt }}">
+  {%- for s in ["♣", "♠", "♥"] %}
+  <div class="pl-row">{{ cardRow([["A", s], ["K", s], ["9", s]] if s == "♥" else [["A", s], ["10", s], ["K", s], ["9", s]], "xs") }}</div>
+  {%- endfor %}
+</div>
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.dealH }}</h3>
-    <p>{{ r.dealP | safe }}</p>
-  {% endcall %}
+{% macro points() -%}
+{%- from "figures.njk" import cardPoints -%}
+{%- set pts = [] %}
+{%- for p in [["A", "♣", "11"], ["10", "♠", "10"], ["K", "♥", "4"], ["Q", "♦", "3"], ["J", "♣", "2"], ["9", "♠", "0"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
+{{ cardPoints(pts, "xs", false) }}
+{%- endmacro %}
 
-  {% call section("trumps", r.trH, r.trLead) %}
-    {#- Die 13 verschiedenen Trümpfe im Normalspiel, von oben nach unten (jede Karte doppelt = 26). -#}
-    {{ trumpRows([
-      { label: r.trDulle, cards: [["10", "♥"]] },
-      { label: r.trQueens, cards: [["Q", "♣"], ["Q", "♠"], ["Q", "♥"], ["Q", "♦"]] },
-      { label: r.trJacks, cards: [["J", "♣"], ["J", "♠"], ["J", "♥"], ["J", "♦"]] },
-      { label: r.trDiamonds, cards: [["A", "♦"], ["10", "♦"], ["K", "♦"], ["9", "♦"]] }
-    ], r.trAlt) }}
-    <div class="rankscale" aria-hidden="true"><span>{{ r.trHigh }}</span><span>{{ r.trLow }}</span></div>
-    <p>{{ r.trP | safe }}</p>
+{% macro teams() -%}
+{%- from "card.njk" import card -%}
+{%- from "figures.njk" import ruleCards -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set rc = [] %}
+{%- for g in [["re", "Q", "♣"], ["kontra", "Q", "♠"], ["wedding", "Q", "♣"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["tm_" ~ g[0] ~ "H"], p: r["tm_" ~ g[0] ~ "P"] }) %}{% endfor %}
+{{ ruleCards(rc, false) }}
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.suitH }}</h3>
-    <p>{{ r.suitP | safe }}</p>
-    {#- Fehlfarben: Kreuz und Pik je A, 10, K, 9 – Herz nur A, K, 9 (die Herz-10 ist Trumpf). -#}
-    <div class="plain" role="img" aria-label="{{ r.suitAlt }}">
-      {%- for s in ["♣", "♠", "♥"] %}
-      <div class="pl-row">{{ cardRow([["A", s], ["K", s], ["9", s]] if s == "♥" else [["A", s], ["10", s], ["K", s], ["9", s]], "xs") }}</div>
-      {%- endfor %}
-    </div>
-  {% endcall %}
+{% macro trick() -%}
+{%- from "card.njk" import card -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+<ol class="trick" aria-label="{{ r.trickAlt }}">
+  {%- for m in [[r.pA, "A", "♠", r.trick1], [r.pB, "10", "♠", r.trick2], [r.pC, "J", "♦", r.trick3], [r.pD, "Q", "♥", r.trick4]] %}
+  <li class="{{ 'tr-win' if loop.last }}">
+    <span class="tr-who">{{ m[0] }}</span>
+    <span class="tr-cards" aria-hidden="true">{{ card(m[1], m[2], "xs", pip=false) }}</span>
+    <span class="tr-say">{{ m[3] }}</span>
+  </li>
+  {%- endfor %}
+</ol>
+<p class="tr-note">{{ r.trickNote | safe }}</p>
+{%- endmacro %}
 
-  {% call section("points", r.ptH, r.ptLead) %}
-    {%- set pts = [] %}
-    {%- for p in [["A", "♣", "11"], ["10", "♠", "10"], ["K", "♥", "4"], ["Q", "♦", "3"], ["J", "♣", "2"], ["9", "♠", "0"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
-    {{ cardPoints(pts, "xs", false) }}
-    <p>{{ r.ptP | safe }}</p>
-  {% endcall %}
+{% macro announcements() -%}
+{%- from "figures.njk" import tariff -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set rows = [] %}
+{%- for i in range(1, 6) %}{% set _ = rows.push([r["an" ~ i], r["an" ~ i ~ "v"]]) %}{% endfor %}
+{{ tariff([r.anWhat, r.anWhen], rows) }}
+{%- endmacro %}
 
-  {% call section("teams", r.tmH, r.tmLead) %}
-    {%- set rc = [] %}
-    {%- for g in [["re", "Q", "♣"], ["kontra", "Q", "♠"], ["wedding", "Q", "♣"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["tm_" ~ g[0] ~ "H"], p: r["tm_" ~ g[0] ~ "P"] }) %}{% endfor %}
-    {{ ruleCards(rc, false) }}
+{% macro solos() -%}
+{%- from "card.njk" import card -%}
+{%- from "figures.njk" import ruleCards -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set rc = [] %}
+{%- for g in [["queen", "Q", "♠"], ["jack", "J", "♠"], ["suit", "A", "♣"], ["none", "A", "♠"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["so_" ~ g[0] ~ "H"], p: r["so_" ~ g[0] ~ "P"] }) %}{% endfor %}
+{{ ruleCards(rc, false) }}
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.resH }}</h3>
-    {{ steps(r.teamsS) }}
-  {% endcall %}
+{% macro scoring() -%}
+{%- from "figures.njk" import tariff -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set rows = [] %}
+{%- for i in range(1, 7) %}{% set _ = rows.push([r["sc" ~ i], r["sc" ~ i ~ "v"]]) %}{% endfor %}
+{{ tariff([r.scWhat, r.scPts], rows) }}
+{%- endmacro %}
 
-  {% call section("how-to-play", r.playH, r.playLead) %}
-    {{ steps(r.playS) }}
-
-    {#- Ein Stich im Normalspiel: Pik-Ass wird angespielt, Ben bedient, Cem hat kein Pik und
-        sticht mit dem Karo-Buben, Dana übersticht mit der Herz-Dame und gewinnt. -#}
-    <h3 class="sub">{{ r.trickH }}</h3>
-    <ol class="trick" aria-label="{{ r.trickAlt }}">
-      {%- for m in [[r.pA, "A", "♠", r.trick1], [r.pB, "10", "♠", r.trick2], [r.pC, "J", "♦", r.trick3], [r.pD, "Q", "♥", r.trick4]] %}
-      <li class="{{ 'tr-win' if loop.last }}">
-        <span class="tr-who">{{ m[0] }}</span>
-        <span class="tr-cards" aria-hidden="true">{{ card(m[1], m[2], "xs", pip=false) }}</span>
-        <span class="tr-say">{{ m[3] }}</span>
-      </li>
-      {%- endfor %}
-    </ol>
-    <p class="tr-note">{{ r.trickNote | safe }}</p>
-  {% endcall %}
-
-  {% call section("announcements", r.anH, r.anLead) %}
-    {%- set rows = [] %}
-    {%- for i in range(1, 6) %}{% set _ = rows.push([r["an" ~ i], r["an" ~ i ~ "v"]]) %}{% endfor %}
-    {{ tariff([r.anWhat, r.anWhen], rows) }}
-    <p>{{ r.anP | safe }}</p>
-  {% endcall %}
-
-  {% call section("solos", r.soH, r.soLead) %}
-    {%- set rc = [] %}
-    {%- for g in [["queen", "Q", "♠"], ["jack", "J", "♠"], ["suit", "A", "♣"], ["none", "A", "♠"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["so_" ~ g[0] ~ "H"], p: r["so_" ~ g[0] ~ "P"] }) %}{% endfor %}
-    {{ ruleCards(rc, false) }}
-    <p>{{ r.soP | safe }}</p>
-  {% endcall %}
-
-  {% call section("scoring", r.scH, r.scLead) %}
-    {%- set rows = [] %}
-    {%- for i in range(1, 7) %}{% set _ = rows.push([r["sc" ~ i], r["sc" ~ i ~ "v"]]) %}{% endfor %}
-    {{ tariff([r.scWhat, r.scPts], rows) }}
-
-    <h3 class="sub">{{ r.exH }}</h3>
-    <p>{{ r.exLead | safe }}</p>
-    {#- Sonderpunkte: Doppelkopf, Fuchs gefangen, Karlchen. -#}
-    {%- set rc = [] %}
-    {%- for g in [["dk", "10", "♥"], ["fox", "A", "♦"], ["charlie", "J", "♣"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["ex_" ~ g[0] ~ "H"], p: r["ex_" ~ g[0] ~ "P"] }) %}{% endfor %}
-    {{ ruleCards(rc, false) }}
-
-    <h3 class="sub">{{ r.payH }}</h3>
-    <p>{{ r.payP | safe }}</p>
-  {% endcall %}
-
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro scoring2() -%}
+{%- from "card.njk" import card -%}
+{%- from "figures.njk" import ruleCards -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Sonderpunkte: Doppelkopf, Fuchs gefangen, Karlchen. -#}
+{%- set rc = [] %}
+{%- for g in [["dk", "10", "♥"], ["fox", "A", "♦"], ["charlie", "J", "♣"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["ex_" ~ g[0] ~ "H"], p: r["ex_" ~ g[0] ~ "P"] }) %}{% endfor %}
+{{ ruleCards(rc, false) }}
+{%- endmacro %}

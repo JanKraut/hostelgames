@@ -1,78 +1,72 @@
-{%- from "blocks.njk" import section, steps, variants, faq -%}
-{#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Spielablauf,
-    Sonderkarten, Mau und Mau-Mau, Punkte, Varianten, FAQ, Teilen.
-    Texte in i18n/*.json (unter "rules"), Karten aus card.njk im Core. -#}
-{%- from "card.njk" import card, back -%}
-{%- from "figures.njk" import ruleCards, cardPoints, drawPiles, check -%}
+{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro decks() -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
+<ul class="decks">
+  <li><b>{{ r.deck1n }}</b><span>{{ r.deck1 | safe }}</span></li>
+  <li><b>{{ r.deck2n }}</b><span>{{ r.deck2 | safe }}</span></li>
+</ul>
+{%- endmacro %}
 
-<main class="wrap">
+{% macro drawPiles() -%}
+{%- from "card.njk" import back -%}
+{%- from "figures.njk" import drawPiles -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Ziehstapel verdeckt, daneben die erste offene Karte. -#}
+{{ drawPiles([
+  { cards: [["back"], ["back"], ["back"]], p: r.tableDraw },
+  { cards: [["9", "♠"]], p: r.tableOpen }
+], r.tableAlt) }}
+{%- endmacro %}
 
-  {% call section("setup", r.setupH, r.setupLead) %}
-    <ul class="decks">
-      <li><b>{{ r.deck1n }}</b><span>{{ r.deck1 | safe }}</span></li>
-      <li><b>{{ r.deck2n }}</b><span>{{ r.deck2 | safe }}</span></li>
-    </ul>
+{% macro check() -%}
+{%- from "figures.njk" import check -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Was darf auf die Pik 9? Gleiche Farbe, gleicher Wert, ein Bube – aber nicht das Karo-Ass. -#}
+{{ check({ q: r.ckQ, top: { cards: [["9", "♠"]], p: r.ckTop }, items: [
+  { ok: true, cards: [["K", "♠"]], p: r.ckYes1 },
+  { ok: true, cards: [["9", "♥"]], p: r.ckYes2 },
+  { ok: true, cards: [["J", "♦"]], p: r.ckYes3 },
+  { ok: false, cards: [["A", "♦"]], p: r.ckNo }
+] }) }}
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.dealH }}</h3>
-    <p>{{ r.dealP | safe }}</p>
-    {#- Ziehstapel verdeckt, daneben die erste offene Karte. -#}
-    {{ drawPiles([
-      { cards: [["back"], ["back"], ["back"]], p: r.tableDraw },
-      { cards: [["9", "♠"]], p: r.tableOpen }
-    ], r.tableAlt) }}
-  {% endcall %}
+{% macro special() -%}
+{%- from "card.njk" import card -%}
+{%- from "figures.njk" import ruleCards -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set rc = [] %}
+{%- for c in [["7", "♥", "7"], ["8", "♠", "8"], ["J", "♣", "j"]] %}{% set _ = rc.push({ card: [c[0], c[1]], id: c[2], h: r["sp" ~ c[2] ~ "H"], p: r["sp" ~ c[2] ~ "P"] }) %}{% endfor %}
+{{ ruleCards(rc) }}
+{%- endmacro %}
 
-  {% call section("how-to-play", r.playH, r.playLead) %}
-    {{ steps(r.playS) }}
+{% macro calls() -%}
+{%- from "card.njk" import card, back -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Zwei Karten → „Mau“, letzte Karte → „Mau-Mau“. -#}
+<div class="calls" role="img" aria-label="{{ r.mauAlt }}">
+  <div class="call">
+    <div class="call-cards">{{ back() }}</div>
+    <p class="call-word">{{ r.mauWord1 }}</p>
+    <p>{{ r.mauWhen1 }}</p>
+  </div>
+  <div class="call">
+    <div class="call-cards">{{ card("Q", "♥", "sm") }}</div>
+    <p class="call-word">{{ r.mauWord2 }}</p>
+    <p>{{ r.mauWhen2 }}</p>
+  </div>
+</div>
+{%- endmacro %}
 
-    {#- Was darf auf die Pik 9? Gleiche Farbe, gleicher Wert, ein Bube – aber nicht das Karo-Ass. -#}
-    {{ check({ q: r.ckQ, top: { cards: [["9", "♠"]], p: r.ckTop }, items: [
-      { ok: true, cards: [["K", "♠"]], p: r.ckYes1 },
-      { ok: true, cards: [["9", "♥"]], p: r.ckYes2 },
-      { ok: true, cards: [["J", "♦"]], p: r.ckYes3 },
-      { ok: false, cards: [["A", "♦"]], p: r.ckNo }
-    ] }) }}
-
-    <h3 class="sub">{{ r.pileH }}</h3>
-    <p>{{ r.pileP | safe }}</p>
-  {% endcall %}
-
-  {% call section("special", r.spH, r.spLead) %}
-    {%- set rc = [] %}
-    {%- for c in [["7", "♥", "7"], ["8", "♠", "8"], ["J", "♣", "j"]] %}{% set _ = rc.push({ card: [c[0], c[1]], id: c[2], h: r["sp" ~ c[2] ~ "H"], p: r["sp" ~ c[2] ~ "P"] }) %}{% endfor %}
-    {{ ruleCards(rc) }}
-    <p class="note">{{ r.spNote | safe }}</p>
-  {% endcall %}
-
-  {% call section("mau", r.mauH, r.mauLead) %}
-    {#- Zwei Karten → „Mau“, letzte Karte → „Mau-Mau“. -#}
-    <div class="calls" role="img" aria-label="{{ r.mauAlt }}">
-      <div class="call">
-        <div class="call-cards">{{ back() }}</div>
-        <p class="call-word">{{ r.mauWord1 }}</p>
-        <p>{{ r.mauWhen1 }}</p>
-      </div>
-      <div class="call">
-        <div class="call-cards">{{ card("Q", "♥", "sm") }}</div>
-        <p class="call-word">{{ r.mauWord2 }}</p>
-        <p>{{ r.mauWhen2 }}</p>
-      </div>
-    </div>
-    <p>{{ r.mauP | safe }}</p>
-  {% endcall %}
-
-  {% call section("scoring", r.scH, r.scLead) %}
-    {%- set pts = [] %}
-    {%- for p in [["J", "♣", "20"], ["A", "♥", "11"], ["10", "♠", "10"], ["9", "♥", "9"], ["8", "♠", "8"], ["7", "♦", "7"], ["K", "♦", "4"], ["Q", "♣", "3"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
-    {{ cardPoints(pts, "xs", false) }}
-    <p>{{ r.scP | safe }}</p>
-  {% endcall %}
-
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro scoring() -%}
+{%- from "figures.njk" import cardPoints -%}
+{%- set pts = [] %}
+{%- for p in [["J", "♣", "20"], ["A", "♥", "11"], ["10", "♠", "10"], ["9", "♥", "9"], ["8", "♠", "8"], ["7", "♦", "7"], ["K", "♦", "4"], ["Q", "♣", "3"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
+{{ cardPoints(pts, "xs", false) }}
+{%- endmacro %}

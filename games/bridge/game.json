@@ -5,8 +5,32 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart"],
-  "sections": ["setup", "bidding", "how-to-play", "scoring", "variants", "faq", "practice"],
-  "strategySections": ["principle", "hand-eval", "bidding-basics", "declarer-play", "defense", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "figure": "compass" }, { "sub": "rankH" }, { "p": "rankLead" }, { "figure": "ranks" }, { "sub": "dealH" }, { "p": "dealP" }] },
+    { "id": "bidding", "h": "bidH", "lead": "bidLead", "content": [{ "figure": "suits" }, { "sub": "lvlH" }, { "p": "lvlP" }, { "steps": "biddingS" }, { "sub": "aucH" }, { "figure": "auctionWrap" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }, { "sub": "trickH" }, { "figure": "trick" }] },
+    { "id": "scoring", "h": "scH", "lead": "scLead", "content": [{ "figure": "scoring" }, { "p": "scP" }, { "sub": "vulH" }, { "p": "vulP" }, { "sub": "scExH" }, { "p": "scExP" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "hand-eval", "h": "evalH", "lead": "evalLead", "content": [{ "figure": "handEval" }, { "p": "evalP" }, { "figure": "pointScale" }, { "p": "fitP" }] },
+    { "id": "bidding-basics", "h": "bidH", "lead": "bidLead", "content": [{ "strats": "bidItems" }, { "figure": "handPoints" }] },
+    { "id": "declarer-play", "h": "decH", "lead": "decLead", "content": [{ "strats": "decItems" }, { "figure": "finesse" }] },
+    { "id": "defense", "h": "defH", "lead": "defLead", "content": [{ "strats": "defItems" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "13" },
+      { "block": "suitsH", "content": [{ "figure": "chSuits" }] },
+      { "block": "hcpH", "content": [{ "figure": "chVals" }] },
+      { "block": "scoreH", "content": [{ "figure": "chScore" }] },
+      { "block": "rankH", "content": [{ "figure": "chRanks" }, { "p": "rankNote" }] }
+    ]
+  },
   "related": [],
   "players": { "min": 4, "max": 4 },
   "duration": "30–60 min",

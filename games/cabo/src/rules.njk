@@ -1,96 +1,76 @@
-{%- from "blocks.njk" import section, decide, steps, variants, faq, sheetCta -%}
-{#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Kartenwerte,
-    Spielzug, Fähigkeiten, „Cabo“ ansagen, Punkte, Varianten, FAQ, Teilen. -#}
+{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro setup() -%}
 {%- from "card.njk" import card -%}
-{%- from "figures.njk" import specials, cardPoints, cardSquare, scoreRows -%}
+{%- from "figures.njk" import cardSquare -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
+{#- Auslage: Stapel in der Mitte, darunter die eigenen vier Karten im Quadrat.
+    Die beiden vorderen (näher am Spieler) sind einmal angesehen. -#}
+{{ cardSquare({
+  piles: [{ card: ["back"], h: r.lgStock, p: r.lgStockS }, { card: ["6", "♣"], h: r.lgDiscard, p: r.lgDiscardS }],
+  cards: [["back"], ["back"], ["4", "♥", "gold"], ["9", "♠", "gold"]], h: r.lgPeek, p: r.lgPeekS
+}, r.setupAlt) }}
+{%- endmacro %}
 
-<main class="wrap">
+{% macro values() -%}
+{%- from "figures.njk" import cardPoints -%}
+{%- set values = [] %}
+{%- for v in [["A","♠","1"],["2","♥","2"],["3","♣","3"],["4","♦","4"],["5","♠","5"],["6","♥","6"],["7","♣","7"],["8","♦","8"],["9","♠","9"],["10","♥","10"],["J","♣","11"],["Q","♦","12"],["K","♠","13"],["K","♥","0"]] %}
+{%- set _ = values.push({ cards: [[v[0], v[1]]], value: v[2], best: v[2] == "0" }) %}
+{%- endfor %}
+{{ cardPoints(values, style="felt") }}
+{%- endmacro %}
 
-  {% call section("setup", r.setupH, r.setupLead) %}
+{% macro decide() -%}
+{%- from "blocks.njk" import decide, steps -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{{ decide({ q: r.dq, next: r.dnext, branches: [
+  { h: r.bStockH, p: r.bStockP, steps: [r.bStock1, r.bStock2] },
+  { h: r.bDiscH, p: r.bDiscP }
+] }) }}
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.dealH }}</h3>
-    <p>{{ r.dealP | safe }}</p>
+{% macro row() -%}
+{%- from "card.njk" import card -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+<div class="row multi" role="img" aria-label="{{ r.multiAlt }}">
+  {{ card("2", "♦", "sm") }}
+  <span class="arrow" aria-hidden="true">→</span>
+  {{ card("5", "♠", "sm", "gold") }}{{ card("5", "♥", "sm", "gold") }}
+</div>
+{%- endmacro %}
 
-    {#- Auslage: Stapel in der Mitte, darunter die eigenen vier Karten im Quadrat.
-        Die beiden vorderen (näher am Spieler) sind einmal angesehen. -#}
-    {{ cardSquare({
-      piles: [{ card: ["back"], h: r.lgStock, p: r.lgStockS }, { card: ["6", "♣"], h: r.lgDiscard, p: r.lgDiscardS }],
-      cards: [["back"], ["back"], ["4", "♥", "gold"], ["9", "♠", "gold"]], h: r.lgPeek, p: r.lgPeekS
-    }, r.setupAlt) }}
+{% macro specials() -%}
+{%- from "figures.njk" import specials -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{{ specials([
+  { cards: [["7", "♣"], ["8", "♦"]], h: r.pow7h, p: r.pow7p },
+  { cards: [["9", "♥"], ["10", "♠"]], h: r.pow9h, p: r.pow9p },
+  { cards: [["J", "♠"], ["Q", "♥"]], h: r.powJh, p: r.powJp },
+  { cards: [["K", "♣"]], h: r.powKh, p: r.powKp }
+], group="tilt") }}
+<p class="rhyme">{{ r.powRhyme | safe }}</p>
+{%- endmacro %}
 
-    <p>{{ r.setupP | safe }}</p>
-  {% endcall %}
+{% macro scoreRows() -%}
+{%- from "figures.njk" import scoreRows -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{{ scoreRows([
+  { h: r.exMia, p: r.exCaller, cards: [["A", "♣"], ["3", "♥"], ["K", "♦"], ["2", "♠"]], sum: r.exSum ~ " 6", result: "0" },
+  { h: r.exBen, cards: [["4", "♠"], ["5", "♦"], ["A", "♥"], ["2", "♣"]], sum: r.exSum ~ " 12", result: "12" }
+]) }}
+{%- endmacro %}
 
-  {% call section("values", r.valH, r.valLead) %}
-    {%- set values = [] %}
-    {%- for v in [["A","♠","1"],["2","♥","2"],["3","♣","3"],["4","♦","4"],["5","♠","5"],["6","♥","6"],["7","♣","7"],["8","♦","8"],["9","♠","9"],["10","♥","10"],["J","♣","11"],["Q","♦","12"],["K","♠","13"],["K","♥","0"]] %}
-    {%- set _ = values.push({ cards: [[v[0], v[1]]], value: v[2], best: v[2] == "0" }) %}
-    {%- endfor %}
-    {{ cardPoints(values, style="felt") }}
-    <p>{{ r.valP | safe }}</p>
-  {% endcall %}
-
-  {% call section("how-to-play", r.turnH, r.turnLead) %}
-    {{ decide({ q: r.dq, next: r.dnext, branches: [
-      { h: r.bStockH, p: r.bStockP, steps: [r.bStock1, r.bStock2] },
-      { h: r.bDiscH, p: r.bDiscP }
-    ] }) }}
-
-    <h3 class="sub">{{ r.multiH }}</h3>
-    <p>{{ r.multiP | safe }}</p>
-    <div class="row multi" role="img" aria-label="{{ r.multiAlt }}">
-      {{ card("2", "♦", "sm") }}
-      <span class="arrow" aria-hidden="true">→</span>
-      {{ card("5", "♠", "sm", "gold") }}{{ card("5", "♥", "sm", "gold") }}
-    </div>
-    <p>{{ r.multiFail | safe }}</p>
-
-    <h3 class="sub">{{ r.memH }}</h3>
-    <p>{{ r.memP | safe }}</p>
-  {% endcall %}
-
-  {% call section("powers", r.powH, r.powLead) %}
-    {{ specials([
-      { cards: [["7", "♣"], ["8", "♦"]], h: r.pow7h, p: r.pow7p },
-      { cards: [["9", "♥"], ["10", "♠"]], h: r.pow9h, p: r.pow9p },
-      { cards: [["J", "♠"], ["Q", "♥"]], h: r.powJh, p: r.powJp },
-      { cards: [["K", "♣"]], h: r.powKh, p: r.powKp }
-    ], group="tilt") }}
-    <p class="rhyme">{{ r.powRhyme | safe }}</p>
-  {% endcall %}
-
-  {% call section("cabo", r.caboH, r.caboLead) %}
-    {{ steps(r.caboS) }}
-    <p>{{ r.caboEmpty | safe }}</p>
-  {% endcall %}
-
-  {% call section("scoring", r.scoreH, r.scoreLead) %}
-    <ul class="rules">
-      <li>{{ r.score1 | safe }}</li>
-      <li>{{ r.score2 | safe }}</li>
-      <li>{{ r.score3 | safe }}</li>
-    </ul>
-
-    {#- Beispiel einer Wertung: Mia sagt Cabo und hat die niedrigste Summe. -#}
-    <h3 class="sub">{{ r.exH }}</h3>
-    {{ scoreRows([
-      { h: r.exMia, p: r.exCaller, cards: [["A", "♣"], ["3", "♥"], ["K", "♦"], ["2", "♠"]], sum: r.exSum ~ " 6", result: "0" },
-      { h: r.exBen, cards: [["4", "♠"], ["5", "♦"], ["A", "♥"], ["2", "♣"]], sum: r.exSum ~ " 12", result: "12" }
-    ]) }}
-    <p>{{ r.exP | safe }}</p>
-
-    <h3 class="sub">{{ r.endH }}</h3>
-    <p>{{ r.endP | safe }}</p>
-
-    {#- Hinweis auf den Online-Block (scoresheet/) -#}
-    {{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
-  {% endcall %}
-
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro sheetCta() -%}
+{%- from "blocks.njk" import sheetCta -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Hinweis auf den Online-Block (scoresheet/) -#}
+{{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
+{%- endmacro %}

@@ -6,8 +6,31 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart"],
-  "sections": ["setup", "how-to-play", "scoring", "swap", "variants", "faq", "practice"],
-  "strategySections": ["principle", "swap", "early-game", "middle-game", "endgame", "key-cards", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "figure": "decks" }, { "sub": "rankH" }, { "lead": "rankLead" }, { "figure": "ranks" }, { "p": "rankP" }, { "sub": "dealH" }, { "p": "dealP" }] },
+    { "id": "how-to-play", "h": "playH", "content": [{ "sub": "startH" }, { "p": "startP" }, { "sub": "turnH" }, { "steps": "playS" }, { "figure": "check" }, { "sub": "trickH" }, { "p": "trickP" }, { "figure": "trick" }, { "sub": "outH" }, { "p": "outP" }] },
+    { "id": "scoring", "h": "ranksH", "lead": "ranksLead", "content": [{ "figure": "rankLadder" }, { "p": "ranksP" }, { "sub": "endH" }, { "p": "endP" }, { "sub": "gameH" }, { "p": "gameP" }] },
+    { "id": "swap", "h": "swH", "lead": "swLead", "content": [{ "figure": "swapCards" }, { "steps": "swapS" }, { "p": "swWhy" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [] },
+    { "id": "swap", "h": "swapH", "lead": "swapLead", "content": [{ "sub": "giveH" }, { "strats": "give" }, { "warn": "notGive" }, { "figure": "swap" }] },
+    { "id": "early-game", "h": "phases.0.h", "content": [{ "strats": "phases.0.items" }] },
+    { "id": "middle-game", "h": "phases.1.h", "content": [{ "strats": "phases.1.items" }] },
+    { "id": "endgame", "h": "phases.2.h", "content": [{ "strats": "phases.2.items" }] },
+    { "id": "key-cards", "h": "cardsH", "lead": "cardsLead", "content": [{ "figure": "keyCards" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "&gt;" },
+      { "block": "/rules.rankH", "content": [{ "figure": "chRanks" }, { "p": "rankNote" }] },
+      { "block": "swapH", "content": [{ "figure": "chRows" }] }
+    ]
+  },
   "related": ["president"],
   "players": { "min": 3, "max": 8 },
   "duration": "15–30 min",

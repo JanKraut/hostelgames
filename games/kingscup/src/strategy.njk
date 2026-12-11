@@ -1,39 +1,20 @@
-{%- from "blocks.njk" import section, strats, mistakes -%}
-{#- Strategieseite für King’s Cup: Grundprinzip, Ziehen ohne den Ring zu brechen, Tipps für die
-    kniffligen Karten (A, 8, 9, 10, J, Q), die Könige, das eigene Tempo und typische Fehler.
-    Texte unter `strategy`, Kartennamen aus `rules` (feste Begriffe). -#}
+{#- Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro cards() -%}
 {%- from "card.njk" import card -%}
 {%- from "figures.njk" import ruleCards -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set s = t.strategy -%}
-{#- Rang, Key, Farbe der Beispielkarte – dieselben Farben wie auf der Regelseite. -#}
 {%- set TRICKY = [["A", "a", "♠"], ["8", "8", "♦"], ["9", "9", "♠"], ["10", "10", "♥"], ["J", "j", "♣"], ["Q", "q", "♦"]] -%}
+{%- set rc = [] %}
+{%- for c in TRICKY %}{% set _ = rc.push({ card: [c[0], c[2]], h: r["c_" ~ c[1] ~ "H"], p: s["c_" ~ c[1]] }) %}{% endfor %}
+{{ ruleCards(rc) }}
+{%- endmacro %}
 
-
-<main class="wrap">
-  {% call section("principle", s.principleH, s.principle) %}
-    {{ strats(s.principleItems) }}
-  {% endcall %}
-
-  {% call section("ring", s.ringH, s.ringLead) %}
-    {{ strats(s.ringItems) }}
-  {% endcall %}
-
-  {% call section("cards", s.cardsH, s.cardsLead) %}
-    {%- set rc = [] %}
-    {%- for c in TRICKY %}{% set _ = rc.push({ card: [c[0], c[2]], h: r["c_" ~ c[1] ~ "H"], p: s["c_" ~ c[1]] }) %}{% endfor %}
-    {{ ruleCards(rc) }}
-  {% endcall %}
-
-  {% call section("kings", s.kingsH, s.kingsLead) %}
-    {{ strats(s.kingsItems) }}
-  {% endcall %}
-
-  {% call section("pace", s.paceH, s.paceLead) %}
-    {{ strats(s.paceItems) }}
-    <p class="notup">{{ s.paceWarn | safe }} <a href="{{ lang.path }}#safe">{{ s.paceWarnLink }}</a></p>
-  {% endcall %}
-
-  {{ mistakes(s) }}
-</main>
+{% macro notup() -%}
+{%- set t = lang.t -%}
+{%- set s = t.strategy -%}
+<p class="notup">{{ s.paceWarn | safe }} <a href="{{ lang.path }}#safe">{{ s.paceWarnLink }}</a></p>
+{%- endmacro %}

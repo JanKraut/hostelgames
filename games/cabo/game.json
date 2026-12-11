@@ -6,8 +6,34 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart", "scoresheet"],
-  "sections": ["setup", "values", "how-to-play", "powers", "cabo", "scoring", "variants", "faq", "practice"],
-  "strategySections": ["principle", "memory", "drawing", "powers", "multiswap", "calling", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "sub": "dealH" }, { "p": "dealP" }, { "figure": "setup" }, { "p": "setupP" }] },
+    { "id": "values", "h": "valH", "lead": "valLead", "content": [{ "figure": "values" }, { "p": "valP" }] },
+    { "id": "how-to-play", "h": "turnH", "lead": "turnLead", "content": [{ "figure": "decide" }, { "sub": "multiH" }, { "p": "multiP" }, { "figure": "row" }, { "p": "multiFail" }, { "sub": "memH" }, { "p": "memP" }] },
+    { "id": "powers", "h": "powH", "lead": "powLead", "content": [{ "figure": "specials" }] },
+    { "id": "cabo", "h": "caboH", "lead": "caboLead", "content": [{ "steps": "caboS" }, { "p": "caboEmpty" }] },
+    { "id": "scoring", "h": "scoreH", "lead": "scoreLead", "content": [{ "list": ["score1", "score2", "score3"] }, { "sub": "exH" }, { "figure": "scoreRows" }, { "p": "exP" }, { "sub": "endH" }, { "p": "endP" }, { "figure": "sheetCta" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "memory", "h": "memH", "lead": "memLead", "content": [{ "figure": "memvis" }, { "strats": "memItems" }] },
+    { "id": "drawing", "h": "drawH", "lead": "drawLead", "content": [{ "strats": "drawItems" }, { "warn": "drawWarn" }] },
+    { "id": "powers", "h": "powH", "lead": "powLead", "content": [{ "figure": "specials" }] },
+    { "id": "multiswap", "h": "multiH", "lead": "multiLead", "content": [{ "strats": "multiItems" }] },
+    { "id": "calling", "h": "callH", "lead": "callLead", "content": [{ "strats": "callItems" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "4" },
+      { "block": "/rules.valH", "content": [{ "figure": "chVals" }] },
+      { "block": "/rules.powH", "content": [{ "figure": "chPowers" }, { "note": "powNote" }] },
+      { "block": "endH", "content": [{ "figure": "chRows" }] }
+    ]
+  },
   "related": ["cambio"],
   "players": { "min": 2, "max": 5 },
   "duration": "15–30 min",

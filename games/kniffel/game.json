@@ -5,8 +5,33 @@
   "status": "live",
   "languages": ["en", "cs", "da", "de", "es", "es-419", "fr", "it", "nl", "nb", "pl", "pt", "pt-br", "fi", "sv"],
   "pages": ["rules", "quickstart", "scoresheet", "strategy"],
-  "sections": ["setup", "how-to-play", "upper", "lower", "scoring", "variants", "faq", "practice"],
-  "strategySections": ["principle", "bonus", "keep", "boxes", "strike", "endgame", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": ["setup1", "setup2", "setup3"] }, { "p": "setupP" }, { "figure": "sheetCta" }] },
+    { "id": "how-to-play", "h": "turnH", "lead": "turnLead", "content": [{ "steps": "playS" }, { "sub": "exH" }, { "figure": "rolls" }, { "p": "exP" }, { "sub": "strikeH" }, { "p": "strikeP" }] },
+    { "id": "upper", "h": "upH", "lead": "upLead", "content": [{ "figure": "upper" }, { "p": "upP" }, { "figure": "bonus" }] },
+    { "id": "lower", "h": "lowH", "lead": "lowLead", "content": [{ "figure": "boxes" }] },
+    { "id": "scoring", "h": "scoreH", "lead": "scoreLead", "content": [{ "figure": "sum" }, { "sub": "endH" }, { "p": "endP" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "bonus", "h": "bonusH", "lead": "bonusLead", "content": [{ "figure": "par" }, { "p": "parP" }, { "strats": "bonusItems" }] },
+    { "id": "keep", "h": "keepH", "lead": "keepLead", "content": [{ "strats": "keepItems" }, { "sub": "oddsH" }, { "figure": "keep" }, { "note": "oddsNote" }] },
+    { "id": "boxes", "h": "boxesH", "lead": "boxesLead", "content": [{ "strats": "boxes" }] },
+    { "id": "strike", "h": "strikeH", "lead": "strikeLead", "content": [{ "figure": "strikeOrder" }, { "warn": "strikeNever" }] },
+    { "id": "endgame", "h": "endH", "content": [{ "strats": "end" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "3×" },
+      { "block": "/rules.upH", "content": [{ "figure": "chUpper" }, { "p": "upper" }] },
+      { "block": "/rules.lowH", "content": [{ "figure": "chLower" }] },
+      { "rule": ["/rules.strikeH", "strike"], "icon": "0" }
+    ]
+  },
   "related": [],
   "players": { "min": 1, "max": 6 },
   "duration": "20–40 min",

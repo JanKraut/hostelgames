@@ -1,74 +1,51 @@
-{%- from "blocks.njk" import section, strats, mistakes -%}
-{#- Strategie, eine pro Sprache. Abschnitte: Grundprinzip, Bonus (Plus-Minus-Rechnung),
-    Liegen lassen (mit Chancen-Tabelle), Felder wählen, Streichen, Endspiel, Fehler, Weiter, Teilen.
-    Texte unter `strategy` im i18n; Würfel aus dice.njk (gold = liegen lassen, 0 = noch zu werfen). -#}
-{%- from "dice.njk" import die, dice -%}
+{#- Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro par() -%}
+{%- from "dice.njk" import die -%}
+{%- set t = lang.t -%}
+{%- set s = t.strategy -%}
+{#- Plus-Minus-Rechnung: Soll ist dreimal jede Zahl. Beispiel-Block mit Ergebnis je Feld. -#}
+<figure class="par">
+  <figcaption>{{ s.parH }}</figcaption>
+  <ol class="par-rows" role="list">
+    {%- for row in [[1, 2], [2, 3], [3, 3], [4, 2], [5, 4], [6, 4]] %}
+    {%- set diff = (row[1] - 3) * row[0] %}
+    <li>
+      {{ die(row[0], "xs") }}
+      <b>{{ t.rules["up" ~ row[0]] }}</b>
+      <span class="par-got">{{ row[1] }} × {{ row[0] }} = {{ row[1] * row[0] }}</span>
+      <span class="par-diff{% if diff > 0 %} plus{% elif diff < 0 %} minus{% endif %}">{% if diff > 0 %}+{% elif diff < 0 %}−{% else %}±{% endif %}{{ diff | abs }}</span>
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="par-sum"><span>{{ s.parSum }}</span><b>69 · +6</b></p>
+</figure>
+{%- endmacro %}
+
+{% macro keep() -%}
+{%- from "dice.njk" import dice -%}
 {%- from "figures.njk" import odds -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
+{%- set os = [] %}
+{%- for o in [
+    [[[6, "held"], [6, "held"], [6, "held"], [6, "held"], 0], "31 %"],
+    [[[6, "held"], [6, "held"], [6, "held"], 0, 0], "9 %"],
+    [[[3, "held"], [3, "held"], [5, "held"], [5, "held"], 0], "56 %"],
+    [[[2, "held"], [3, "held"], [4, "held"], [5, "held"], 0], "56 %"],
+    [[[1, "held"], [2, "held"], [3, "held"], [4, "held"], 0], "31 %"],
+    [[[3, "held"], [4, "held"], [5, "held"], 0, 0], "80 %"]
+  ] %}{% set _ = os.push({ dice: o[0], goal: s.odds[loop.index0], pct: o[1] }) %}{% endfor %}
+{{ odds(os) }}
+{%- endmacro %}
 
-
-<main class="wrap">
-  {% call section("principle", s.principleH, s.principle) %}
-    {{ strats(s.principleItems) }}
-  {% endcall %}
-
-  {% call section("bonus", s.bonusH, s.bonusLead) %}
-    {#- Plus-Minus-Rechnung: Soll ist dreimal jede Zahl. Beispiel-Block mit Ergebnis je Feld. -#}
-    <figure class="par">
-      <figcaption>{{ s.parH }}</figcaption>
-      <ol class="par-rows" role="list">
-        {%- for row in [[1, 2], [2, 3], [3, 3], [4, 2], [5, 4], [6, 4]] %}
-        {%- set diff = (row[1] - 3) * row[0] %}
-        <li>
-          {{ die(row[0], "xs") }}
-          <b>{{ t.rules["up" ~ row[0]] }}</b>
-          <span class="par-got">{{ row[1] }} × {{ row[0] }} = {{ row[1] * row[0] }}</span>
-          <span class="par-diff{% if diff > 0 %} plus{% elif diff < 0 %} minus{% endif %}">{% if diff > 0 %}+{% elif diff < 0 %}−{% else %}±{% endif %}{{ diff | abs }}</span>
-        </li>
-        {%- endfor %}
-      </ol>
-      <p class="par-sum"><span>{{ s.parSum }}</span><b>69 · +6</b></p>
-    </figure>
-    <p>{{ s.parP | safe }}</p>
-    {{ strats(s.bonusItems) }}
-  {% endcall %}
-
-  {% call section("keep", s.keepH, s.keepLead) %}
-    {{ strats(s.keepItems) }}
-
-    {#- Chancen mit zwei Würfen: gold = liegen lassen, gestrichelt = noch zu werfen.
-        Werte exakt gerechnet (bei der Kleinen Straße: beide Würfel jedes Mal neu). -#}
-    <h3 class="sub">{{ s.oddsH }}</h3>
-    {%- set os = [] %}
-    {%- for o in [
-        [[[6, "held"], [6, "held"], [6, "held"], [6, "held"], 0], "31 %"],
-        [[[6, "held"], [6, "held"], [6, "held"], 0, 0], "9 %"],
-        [[[3, "held"], [3, "held"], [5, "held"], [5, "held"], 0], "56 %"],
-        [[[2, "held"], [3, "held"], [4, "held"], [5, "held"], 0], "56 %"],
-        [[[1, "held"], [2, "held"], [3, "held"], [4, "held"], 0], "31 %"],
-        [[[3, "held"], [4, "held"], [5, "held"], 0, 0], "80 %"]
-      ] %}{% set _ = os.push({ dice: o[0], goal: s.odds[loop.index0], pct: o[1] }) %}{% endfor %}
-    {{ odds(os) }}
-    <p class="note">{{ s.oddsNote | safe }}</p>
-  {% endcall %}
-
-  {% call section("boxes", s.boxesH, s.boxesLead) %}
-    {{ strats(s.boxes) }}
-  {% endcall %}
-
-  {% call section("strike", s.strikeH, s.strikeLead) %}
-    <ol class="strike-order">
-      {%- for item in s.strike %}
-      <li>{{ item | safe }}</li>
-      {%- endfor %}
-    </ol>
-    <p class="notup">{{ s.strikeNever | safe }}</p>
-  {% endcall %}
-
-  {% call section("endgame", s.endH) %}
-    {{ strats(s.end) }}
-  {% endcall %}
-
-  {{ mistakes(s) }}
-</main>
+{% macro strikeOrder() -%}
+{%- set t = lang.t -%}
+{%- set s = t.strategy -%}
+<ol class="strike-order">
+  {%- for item in s.strike %}
+  <li>{{ item | safe }}</li>
+  {%- endfor %}
+</ol>
+{%- endmacro %}

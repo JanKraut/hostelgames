@@ -5,8 +5,40 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart"],
-  "sections": ["setup", "trumps", "points", "teams", "how-to-play", "announcements", "solos", "scoring", "variants", "faq", "practice"],
-  "strategySections": ["principle", "hand", "announcing", "partner", "re", "kontra", "points", "solo", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "figure": "ranks" }, { "p": "setupP" }, { "sub": "dealH" }, { "p": "dealP" }] },
+    { "id": "trumps", "h": "trH", "lead": "trLead", "content": [{ "figure": "trumpRows" }, { "p": "trP" }, { "sub": "suitH" }, { "p": "suitP" }, { "figure": "plain" }] },
+    { "id": "points", "h": "ptH", "lead": "ptLead", "content": [{ "figure": "points" }, { "p": "ptP" }] },
+    { "id": "teams", "h": "tmH", "lead": "tmLead", "content": [{ "figure": "teams" }, { "sub": "resH" }, { "steps": "teamsS" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }, { "sub": "trickH" }, { "figure": "trick" }] },
+    { "id": "announcements", "h": "anH", "lead": "anLead", "content": [{ "figure": "announcements" }, { "p": "anP" }] },
+    { "id": "solos", "h": "soH", "lead": "soLead", "content": [{ "figure": "solos" }, { "p": "soP" }] },
+    { "id": "scoring", "h": "scH", "lead": "scLead", "content": [{ "figure": "scoring" }, { "sub": "exH" }, { "p": "exLead" }, { "figure": "scoring2" }, { "sub": "payH" }, { "p": "payP" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "hand", "h": "handH", "lead": "handLead", "content": [{ "figure": "hand" }, { "warn": "handNote" }] },
+    { "id": "announcing", "h": "annH", "lead": "annLead", "content": [{ "strats": "annItems" }] },
+    { "id": "partner", "h": "partnerH", "lead": "partnerLead", "content": [{ "strats": "partnerItems" }] },
+    { "id": "re", "h": "reH", "lead": "reLead", "content": [{ "strats": "reItems" }] },
+    { "id": "kontra", "h": "kontraH", "lead": "kontraLead", "content": [{ "strats": "kontraItems" }] },
+    { "id": "points", "h": "ptsH", "lead": "ptsLead", "content": [{ "strats": "ptsItems" }] },
+    { "id": "solo", "h": "soloH", "lead": "soloLead", "content": [{ "figure": "solo" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "two": false,
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "121" },
+      { "block": "trH", "content": [{ "figure": "chTrumps" }, { "note": "trSuit" }] },
+      { "block": "ptH", "content": [{ "figure": "chVals" }] },
+      { "block": "anH", "content": [{ "figure": "chRows" }, { "note": "anNote" }] },
+      { "block": "scH", "content": [{ "figure": "chRows2" }] }
+    ]
+  },
   "related": ["schafkopf"],
   "players": { "min": 4, "max": 5 },
   "duration": "60–120 min",

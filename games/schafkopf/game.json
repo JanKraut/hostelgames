@@ -5,8 +5,37 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart", "scoresheet"],
-  "sections": ["setup", "trumps", "points", "games", "how-to-play", "scoring", "variants", "faq", "practice"],
-  "strategySections": ["principle", "hand", "calling", "player", "defending", "points", "wenz-solo", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "figure": "suits" }, { "p": "setupP" }, { "sub": "dealH" }, { "p": "dealP" }] },
+    { "id": "trumps", "h": "trH", "lead": "trLead", "content": [{ "figure": "trumpRows" }, { "p": "trP" }, { "sub": "suitH" }, { "p": "suitP" }, { "figure": "ranks" }] },
+    { "id": "points", "h": "ptH", "lead": "ptLead", "content": [{ "figure": "points" }, { "p": "ptP" }] },
+    { "id": "games", "h": "gmH", "lead": "gmLead", "content": [{ "figure": "games" }, { "sub": "bidH" }, { "steps": "gamesS" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }, { "sub": "trickH" }, { "figure": "trick" }, { "sub": "calledH" }, { "p": "calledP" }] },
+    { "id": "scoring", "h": "scH", "lead": "scLead", "content": [{ "figure": "scoring" }, { "p": "scP" }, { "sub": "payH" }, { "p": "payP" }, { "figure": "sheetCta" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "hand", "h": "handH", "lead": "handLead", "content": [{ "figure": "hand" }, { "warn": "handNote" }] },
+    { "id": "calling", "h": "callH", "lead": "callLead", "content": [{ "strats": "callItems" }] },
+    { "id": "player", "h": "playerH", "lead": "playerLead", "content": [{ "strats": "playerItems" }] },
+    { "id": "defending", "h": "defH", "lead": "defLead", "content": [{ "strats": "defItems" }] },
+    { "id": "points", "h": "ptsH", "lead": "ptsLead", "content": [{ "strats": "ptsItems" }] },
+    { "id": "wenz-solo", "h": "soloH", "lead": "soloLead", "content": [{ "figure": "wenzSolo" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "two": false,
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "61" },
+      { "block": "trH", "content": [{ "figure": "chTrumps" }, { "note": "trSuit" }] },
+      { "block": "ptH", "content": [{ "figure": "chVals" }] },
+      { "block": "gmH", "content": [{ "figure": "chRows" }] },
+      { "block": "scH", "content": [{ "figure": "chRows2" }] }
+    ]
+  },
   "related": ["doppelkopf"],
   "players": { "min": 4, "max": 4 },
   "duration": "60–120 min",

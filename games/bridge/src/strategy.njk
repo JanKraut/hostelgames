@@ -1,53 +1,40 @@
-{%- from "blocks.njk" import section, strats, mistakes -%}
-{%- from "figures.njk" import cardPoints, pointScale, handPoints, finesse -%}
-{#- Strategieseite, eine pro Sprache. Abschnitte: Grundprinzip, Hand bewerten (FP & Fit),
-    Reizen, Alleinspiel (mit Schnitt-Grafik), Gegenspiel, typische Fehler, Weiter, Teilen.
-    Texte unter `strategy` im i18n. -#}
+{#- Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro handEval() -%}
+{%- from "figures.njk" import cardPoints -%}
+{#- Figurenpunkte (HCP): Ass 4, König 3, Dame 2, Bube 1 = 10 pro Farbe, 40 im ganzen Deck. -#}
+{%- set pts = [] %}
+{%- for p in [["A", "♠", "4"], ["K", "♥", "3"], ["Q", "♦", "2"], ["J", "♣", "1"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
+{{ cardPoints(pts, "sm") }}
+{%- endmacro %}
+
+{% macro pointScale() -%}
+{%- from "figures.njk" import pointScale -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
+{#- Punkteskala für gemeinsame Hände: Eröffnung bis Großschlemm. -#}
+{{ pointScale(s.ladderH, s.ladder) }}
+{%- endmacro %}
 
+{% macro handPoints() -%}
+{%- from "figures.njk" import handPoints -%}
+{%- set t = lang.t -%}
+{%- set s = t.strategy -%}
+{#- Beispielhand: ♠ A K 10 8 4 (7), ♥ Q 6 3 (2), ♦ K J 2 (4), ♣ 7 5 (0) = 13 FP + 5er-Pik → 1♠. -#}
+{{ handPoints({ h: s.exH, alt: s.exAlt, suits: [
+  ["♠", "A K 10 8 4", "7"], ["♥", "Q 6 3", "2"], ["♦", "K J 2", "4"], ["♣", "7 5", "0"]
+], breakdown: s.exBreakdown, bid: s.exBid, why: s.exWhy }) }}
+{%- endmacro %}
 
-<main class="wrap">
-  {% call section("principle", s.principleH, s.principle) %}
-    {{ strats(s.principleItems) }}
-  {% endcall %}
-
-  {% call section("hand-eval", s.evalH, s.evalLead) %}
-
-    {#- Figurenpunkte (HCP): Ass 4, König 3, Dame 2, Bube 1 = 10 pro Farbe, 40 im ganzen Deck. -#}
-    {%- set pts = [] %}
-    {%- for p in [["A", "♠", "4"], ["K", "♥", "3"], ["Q", "♦", "2"], ["J", "♣", "1"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
-    {{ cardPoints(pts, "sm") }}
-    <p>{{ s.evalP | safe }}</p>
-
-    {#- Punkteskala für gemeinsame Hände: Eröffnung bis Großschlemm. -#}
-    {{ pointScale(s.ladderH, s.ladder) }}
-    <p>{{ s.fitP | safe }}</p>
-  {% endcall %}
-
-  {% call section("bidding-basics", s.bidH, s.bidLead) %}
-    {{ strats(s.bidItems) }}
-
-    {#- Beispielhand: ♠ A K 10 8 4 (7), ♥ Q 6 3 (2), ♦ K J 2 (4), ♣ 7 5 (0) = 13 FP + 5er-Pik → 1♠. -#}
-    {{ handPoints({ h: s.exH, alt: s.exAlt, suits: [
-      ["♠", "A K 10 8 4", "7"], ["♥", "Q 6 3", "2"], ["♦", "K J 2", "4"], ["♣", "7 5", "0"]
-    ], breakdown: s.exBreakdown, bid: s.exBid, why: s.exWhy }) }}
-  {% endcall %}
-
-  {% call section("declarer-play", s.decH, s.decLead) %}
-    {{ strats(s.decItems) }}
-
-    {#- Schnitt-Beispiel (Finesse): Dummy spielt 4♠ an, Ost legt 7♠, Alleinspieler schneidet mit Q♠. -#}
-    {{ finesse({ h: s.finH, alt: s.finAlt, seats: [
-      { seat: "dummy", label: s.finDummy, cards: [["4", "♠", "gold"], ["2", "♠"]], step: s.finStep1 },
-      { seat: "opp", label: s.finOpp, cards: [["7", "♠"]] },
-      { seat: "you", label: s.finYou, cards: [["A", "♠"], ["Q", "♠", "gold"]], step: s.finStep2 }
-    ], why: s.finWhy }) }}
-  {% endcall %}
-
-  {% call section("defense", s.defH, s.defLead) %}
-    {{ strats(s.defItems) }}
-  {% endcall %}
-
-  {{ mistakes(s) }}
-</main>
+{% macro finesse() -%}
+{%- from "figures.njk" import finesse -%}
+{%- set t = lang.t -%}
+{%- set s = t.strategy -%}
+{#- Schnitt-Beispiel (Finesse): Dummy spielt 4♠ an, Ost legt 7♠, Alleinspieler schneidet mit Q♠. -#}
+{{ finesse({ h: s.finH, alt: s.finAlt, seats: [
+  { seat: "dummy", label: s.finDummy, cards: [["4", "♠", "gold"], ["2", "♠"]], step: s.finStep1 },
+  { seat: "opp", label: s.finOpp, cards: [["7", "♠"]] },
+  { seat: "you", label: s.finYou, cards: [["A", "♠"], ["Q", "♠", "gold"]], step: s.finStep2 }
+], why: s.finWhy }) }}
+{%- endmacro %}

@@ -1,104 +1,106 @@
-{%- from "blocks.njk" import section, steps, variants, faq, sheetCta -%}
-{#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Trümpfe, Augen,
-    Spielarten, Spielablauf, Abrechnung, Varianten, FAQ, Teilen.
-    Texte in i18n/*.json (unter "rules"). Karten aus card.njk im Core, mit
-    französischen Farben (♣ Eichel, ♠ Gras, ♥ Herz, ♦ Schellen) und den Rang-Buchstaben aus
-    rules.rO / rU / rK / rA (de: O, U, K, A – en: Q, J, K, A). -#}
-{%- from "card.njk" import card, cardRow -%}
-{%- from "figures.njk" import ruleCards, tariff, cardPoints, trumpRows -%}
+{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro suits() -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{%- set O = r.rO -%}{%- set U = r.rU -%}{%- set K = r.rK -%}{%- set A = r.rA -%}
+{#- Bayerische Farben und ihre französischen Gegenstücke, von hoch nach niedrig. -#}
+<ul class="suits">
+  {%- for s in [["♣", "sEichel"], ["♠", "sGras"], ["♥", "sHerz"], ["♦", "sSchellen"]] %}
+  <li>
+    <span class="suit{% if s[0] == '♥' or s[0] == '♦' %} r{% endif %}" aria-hidden="true">{{ s[0] }}</span>
+    <b>{{ r[s[1]] }}</b>
+    <span>{{ r[s[1] ~ "F"] }}</span>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
 
-<main class="wrap">
+{% macro trumpRows() -%}
+{%- from "figures.njk" import trumpRows -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set O = r.rO -%}
+{%- set U = r.rU -%}
+{%- set K = r.rK -%}
+{%- set A = r.rA -%}
+{#- Die 14 Trümpfe im Sauspiel, von oben nach unten. -#}
+{{ trumpRows([
+  { label: r.trOber, cards: [[O, "♣"], [O, "♠"], [O, "♥"], [O, "♦"]] },
+  { label: r.trUnter, cards: [[U, "♣"], [U, "♠"], [U, "♥"], [U, "♦"]] },
+  { label: r.trHerz, cards: [[A, "♥"], ["10", "♥"], [K, "♥"], ["9", "♥"], ["8", "♥"], ["7", "♥"]] }
+], r.trAlt) }}
+<div class="rankscale" aria-hidden="true"><span>{{ r.trHigh }}</span><span>{{ r.trLow }}</span></div>
+{%- endmacro %}
 
-  {% call section("setup", r.setupH, r.setupLead) %}
-    {#- Bayerische Farben und ihre französischen Gegenstücke, von hoch nach niedrig. -#}
-    <ul class="suits">
-      {%- for s in [["♣", "sEichel"], ["♠", "sGras"], ["♥", "sHerz"], ["♦", "sSchellen"]] %}
-      <li>
-        <span class="suit{% if s[0] == '♥' or s[0] == '♦' %} r{% endif %}" aria-hidden="true">{{ s[0] }}</span>
-        <b>{{ r[s[1]] }}</b>
-        <span>{{ r[s[1] ~ "F"] }}</span>
-      </li>
-      {%- endfor %}
-    </ul>
-    <p>{{ r.setupP | safe }}</p>
+{% macro ranks() -%}
+{%- from "card.njk" import cardRow -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set K = r.rK -%}
+{%- set A = r.rA -%}
+<div class="ranks" role="img" aria-label="{{ r.suitAlt }}">
+  {{ cardRow([[A, "♠"], ["10", "♠"], [K, "♠"], ["9", "♠"], ["8", "♠"], ["7", "♠"]]) }}
+</div>
+<div class="rankscale" aria-hidden="true"><span>{{ r.trHigh }}</span><span>{{ r.trLow }}</span></div>
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.dealH }}</h3>
-    <p>{{ r.dealP | safe }}</p>
-  {% endcall %}
+{% macro points() -%}
+{%- from "figures.njk" import cardPoints -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set O = r.rO -%}
+{%- set U = r.rU -%}
+{%- set K = r.rK -%}
+{%- set A = r.rA -%}
+{%- set pts = [] %}
+{%- for p in [[A, "♣", "11"], ["10", "♠", "10"], [K, "♥", "4"], [O, "♦", "3"], [U, "♣", "2"], ["9", "♠", "0"], ["8", "♥", "0"], ["7", "♦", "0"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
+{{ cardPoints(pts, "xs", false) }}
+{%- endmacro %}
 
-  {% call section("trumps", r.trH, r.trLead) %}
-    {#- Die 14 Trümpfe im Sauspiel, von oben nach unten. -#}
-    {{ trumpRows([
-      { label: r.trOber, cards: [[O, "♣"], [O, "♠"], [O, "♥"], [O, "♦"]] },
-      { label: r.trUnter, cards: [[U, "♣"], [U, "♠"], [U, "♥"], [U, "♦"]] },
-      { label: r.trHerz, cards: [[A, "♥"], ["10", "♥"], [K, "♥"], ["9", "♥"], ["8", "♥"], ["7", "♥"]] }
-    ], r.trAlt) }}
-    <div class="rankscale" aria-hidden="true"><span>{{ r.trHigh }}</span><span>{{ r.trLow }}</span></div>
-    <p>{{ r.trP | safe }}</p>
+{% macro games() -%}
+{%- from "card.njk" import card -%}
+{%- from "figures.njk" import ruleCards -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set U = r.rU -%}
+{%- set A = r.rA -%}
+{%- set rc = [] %}
+{%- for g in [["sau", A, "♠"], ["wenz", U, "♣"], ["solo", A, "♣"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["gm_" ~ g[0] ~ "H"], p: r["gm_" ~ g[0] ~ "P"] }) %}{% endfor %}
+{{ ruleCards(rc, false) }}
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.suitH }}</h3>
-    <p>{{ r.suitP | safe }}</p>
-    <div class="ranks" role="img" aria-label="{{ r.suitAlt }}">
-      {{ cardRow([[A, "♠"], ["10", "♠"], [K, "♠"], ["9", "♠"], ["8", "♠"], ["7", "♠"]]) }}
-    </div>
-    <div class="rankscale" aria-hidden="true"><span>{{ r.trHigh }}</span><span>{{ r.trLow }}</span></div>
-  {% endcall %}
+{% macro trick() -%}
+{%- from "card.njk" import card -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set U = r.rU -%}
+{%- set K = r.rK -%}
+<ol class="trick" aria-label="{{ r.trickAlt }}">
+  {%- for m in [[r.pA, K, "♠", r.trick1], [r.pB, "9", "♠", r.trick2], [r.pC, "7", "♥", r.trick3], [r.pD, U, "♦", r.trick4]] %}
+  <li class="{{ 'tr-win' if loop.last }}">
+    <span class="tr-who">{{ m[0] }}</span>
+    <span class="tr-cards" aria-hidden="true">{{ card(m[1], m[2], "xs", pip=false) }}</span>
+    <span class="tr-say">{{ m[3] }}</span>
+  </li>
+  {%- endfor %}
+</ol>
+<p class="tr-note">{{ r.trickNote | safe }}</p>
+{%- endmacro %}
 
-  {% call section("points", r.ptH, r.ptLead) %}
-    {%- set pts = [] %}
-    {%- for p in [[A, "♣", "11"], ["10", "♠", "10"], [K, "♥", "4"], [O, "♦", "3"], [U, "♣", "2"], ["9", "♠", "0"], ["8", "♥", "0"], ["7", "♦", "0"]] %}{% set _ = pts.push({ cards: [[p[0], p[1]]], value: p[2] }) %}{% endfor %}
-    {{ cardPoints(pts, "xs", false) }}
-    <p>{{ r.ptP | safe }}</p>
-  {% endcall %}
+{% macro scoring() -%}
+{%- from "figures.njk" import tariff -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set rows = [] %}
+{%- for i in range(1, 6) %}{% set _ = rows.push([r["sc" ~ i], r["sc" ~ i ~ "v"]]) %}{% endfor %}
+{{ tariff([r.scWhat, r.scPts], rows) }}
+{%- endmacro %}
 
-  {% call section("games", r.gmH, r.gmLead) %}
-    {%- set rc = [] %}
-    {%- for g in [["sau", A, "♠"], ["wenz", U, "♣"], ["solo", A, "♣"]] %}{% set _ = rc.push({ card: [g[1], g[2]], h: r["gm_" ~ g[0] ~ "H"], p: r["gm_" ~ g[0] ~ "P"] }) %}{% endfor %}
-    {{ ruleCards(rc, false) }}
-
-    <h3 class="sub">{{ r.bidH }}</h3>
-    {{ steps(r.gamesS) }}
-  {% endcall %}
-
-  {% call section("how-to-play", r.playH, r.playLead) %}
-    {{ steps(r.playS) }}
-
-    {#- Ein Stich im Sauspiel: Gras wird angespielt, Cem sticht mit Herz 7, Dana übersticht mit
-        dem Schellen-Unter und gewinnt. -#}
-    <h3 class="sub">{{ r.trickH }}</h3>
-    <ol class="trick" aria-label="{{ r.trickAlt }}">
-      {%- for m in [[r.pA, K, "♠", r.trick1], [r.pB, "9", "♠", r.trick2], [r.pC, "7", "♥", r.trick3], [r.pD, U, "♦", r.trick4]] %}
-      <li class="{{ 'tr-win' if loop.last }}">
-        <span class="tr-who">{{ m[0] }}</span>
-        <span class="tr-cards" aria-hidden="true">{{ card(m[1], m[2], "xs", pip=false) }}</span>
-        <span class="tr-say">{{ m[3] }}</span>
-      </li>
-      {%- endfor %}
-    </ol>
-    <p class="tr-note">{{ r.trickNote | safe }}</p>
-
-    <h3 class="sub">{{ r.calledH }}</h3>
-    <p>{{ r.calledP | safe }}</p>
-  {% endcall %}
-
-  {% call section("scoring", r.scH, r.scLead) %}
-    {%- set rows = [] %}
-    {%- for i in range(1, 6) %}{% set _ = rows.push([r["sc" ~ i], r["sc" ~ i ~ "v"]]) %}{% endfor %}
-    {{ tariff([r.scWhat, r.scPts], rows) }}
-    <p>{{ r.scP | safe }}</p>
-    <h3 class="sub">{{ r.payH }}</h3>
-    <p>{{ r.payP | safe }}</p>
-
-    {#- Hinweis auf den Online-Block (scoresheet/) -#}
-    {{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
-  {% endcall %}
-
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro sheetCta() -%}
+{%- from "blocks.njk" import sheetCta -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Hinweis auf den Online-Block (scoresheet/) -#}
+{{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
+{%- endmacro %}
