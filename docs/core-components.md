@@ -141,5 +141,5 @@ Erscheint automatisch am Ende der Regelseite, sobald `quiz.json` Fragen hat oder
 
 ## Überschreibbare Includes & Tests
 
-- **Includes (`src/_includes/`):** `hero-art.njk`, `factsheet-art.njk` (oder `factsheet-gear.njk` / `factsheet-players.njk`), `quiz-stage.njk`, `quiz-data.njk`, `notfound-art.njk`.
+- **Steckplätze (`src/_includes/`, Liste in `packages/core/lib/slots.js`):** `hero-art.njk`, `factsheet-art.njk` (oder `factsheet-gear.njk` / `factsheet-players.njk`), `quiz-stage.njk`, `quiz-data.njk`, `notfound-art.njk`. Nur diese Core-Bausteine darf ein Spiel ersetzen; jede andere Datei mit dem Namen eines Core-Bausteins ist ein Fehler (`npm run check`). Eigene Dateien mit eigenem Namen (z. B. `ring.njk` bei King’s Cup) sind erlaubt.
 - **Tests (`tests/site.spec.js`):** `import { test, expect, pathOf, open, siteTests } from "@hostelgames/core/testing";` + `siteTests({ languages, site })` deckt Head, Menüs, Tabs, Steckbrief, Abschnittsleiste = `sections` der game.json, Überschriften, Abschnittsleiste, FAQ/Varianten/Fehler, Quiz, 320/390px-Breite, Offline, 404 und Weiterleitung automatisch ab.
