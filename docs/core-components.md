@@ -25,6 +25,13 @@ Nur was nicht aus diesen Bausteinen entsteht, ist ein **Sonderfall**: ein Makro 
 - Im JSON nur Text-Keys und Bausteinnamen – keine Bedingungen, Klassen oder HTML. Alles andere ist ein Sonderfall.
 - Sonderfall: `{% macro name() %}` in der Seitendatei; darin selbst importieren und `{%- set t = lang.t -%}` setzen (`lang`, `site` sind da). Ein neuer Baustein kommt nur in den Core, wenn ihn mehrere Spiele brauchen.
 
+## Logik gehört nach `lib/`, nicht in Vorlagen
+
+Core-Vorlagen geben nur aus: einen Wert, ein optionales Element (`{% if text %}`), eine Schleife über
+eine fertige Liste, eine Klasse nach einem Schalter. Listen bauen (`set`/`push`), Texte über berechnete
+Keys suchen und Entscheidungen über mehrere Werte stehen als Funktion in `packages/core/lib/view.js`
+(den Vorlagen als globale Funktion unter ihrem Namen verfügbar, z. B. `gameHead(…)`, `pageTabs(…)`, `isRed(suit)`).
+
 ## Nunjucks-Makros
 
 ```njk

@@ -1,14 +1,15 @@
 {#- Only on English pages: send visitors who picked a language in the menu to the same page in that language.
     Everyone else stays on English, whatever their browser language is. -#}
 (function () {
+  {%- set targets = redirectTargets(languages, site, subpath, subpaths) %}
   var paths = {
-    {%- for l in languages %}"{{ l.code }}": "{{ site.pathPrefix }}{{ l.path | replace('/', '', 1) }}"{% if not loop.last %}, {% endif %}{% endfor -%}
+    {%- for l in targets %}"{{ l.code }}": "{{ l.path }}"{% if not loop.last %}, {% endif %}{% endfor -%}
   };
   var saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
   // Page below the language folder, e.g. "play/"; per language where the folder is translated (subpaths).
   var subs = {
-    {%- for l in languages %}"{{ l.code }}": "{{ subpaths[l.code] if subpaths else (subpath or '') }}"{% if not loop.last %}, {% endif %}{% endfor -%}
+    {%- for l in targets %}"{{ l.code }}": "{{ l.sub }}"{% if not loop.last %}, {% endif %}{% endfor -%}
   };
   var base = paths[saved];
   var target = base && base + subs[saved];

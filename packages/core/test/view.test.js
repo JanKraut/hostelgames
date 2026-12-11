@@ -1,0 +1,169 @@
+// Tests for what the templates show (lib/view.js), without a template engine.
+// Run: npm test -w @hostelgames/core
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  alternateLinks,
+  diePips,
+  factsheetOf,
+  gameHead,
+  headerClass,
+  heroTexts,
+  isRed,
+  languageLinks,
+  menuCategories,
+  pageTabs,
+  playSettings,
+  quizOf,
+  redirectTargets,
+  secnavLinks,
+  sectionNavItems,
+  specialClass,
+} from "../lib/view.js";
+
+const en = { code: "en", htmlLang: "en", name: "English", path: "/", url: "https://shitheadgame.de/" };
+const de = { code: "de", htmlLang: "de", name: "Deutsch", path: "/de/", url: "https://shitheadgame.de/de/" };
+const languages = [en, de];
+const game = { name: "Shithead", status: "live", pages: ["rules", "strategy", "quickstart"], sections: ["setup", "faq", "practice"], strategySections: ["mistakes"] };
+const site = { game, indexable: true, origin: "https://shitheadgame.de", pathPrefix: "/" };
+
+test("red suits", () => {
+  assert.equal(isRed("♥"), true);
+  assert.equal(isRed("♦"), true);
+  assert.equal(isRed("♥♦"), true);
+  assert.equal(isRed("♠"), false);
+  assert.equal(isRed(""), false);
+  assert.equal(isRed(undefined), false);
+});
+
+test("pips of a die", () => {
+  assert.deepEqual(diePips(1), [false, false, false, false, true, false, false, false, false]);
+  assert.equal(diePips(6).filter(Boolean).length, 6);
+  assert.equal(diePips(0).some(Boolean), false);
+  assert.equal(diePips(7).length, 9);
+});
+
+test("head of a game page", () => {
+  const head = gameHead({ site, lang: en, languages, subpath: "", pageDescription: "Rules", siteFiles: { ogImage: "assets/og-image.png" } });
+  assert.equal(head.noindex, false);
+  assert.equal(head.canonical, "https://shitheadgame.de/");
+  assert.deepEqual(head.alternates.map((a) => a.hreflang), ["en", "de", "x-default"]);
+  assert.equal(head.ogImage.url, "https://shitheadgame.de/assets/og-image.png");
+  assert.deepEqual(head.jsonLd.inLanguage, ["en", "de"]);
+  assert.equal(head.redirect, true);
+  assert.equal(head.sectionNav, "rules");
+  assert.deepEqual(head.stylesheets, ["/assets/core/fonts.css", "/assets/core/core.css", "/assets/styles.css"]);
+
+  const strategy = gameHead({ site, lang: de, languages, subpath: "strategy/" });
+  assert.equal(strategy.canonical, "https://shitheadgame.de/de/strategy/");
+  assert.equal(strategy.jsonLd, null);
+  assert.equal(strategy.redirect, false);
+  assert.equal(strategy.sectionNav, "strategy");
+
+  const sheet = gameHead({ site, lang: en, languages, subpath: "scoresheet/", styles: ["/assets/x.css"] });
+  assert.deepEqual(sheet.stylesheets.slice(2), ["/assets/core/sheet.css", "/assets/styles.css", "/assets/x.css"]);
+  assert.equal(sheet.sectionNav, null);
+
+  const notFound = gameHead({ site, lang: en, languages, subpath: "", notFound: true });
+  assert.equal(notFound.noindex, true);
+  assert.equal(notFound.canonical, null);
+  assert.deepEqual(notFound.alternates, []);
+  assert.equal(notFound.jsonLd, null);
+  assert.equal(notFound.redirect, false);
+  assert.equal(notFound.sectionNav, null);
+
+  assert.equal(gameHead({ site: { ...site, indexable: false }, lang: en, languages }).noindex, true);
+  assert.equal(gameHead({ site: { ...site, game: { ...game, status: "draft" } }, lang: en, languages }).noindex, true);
+});
+
+test("header class by kind of header", () => {
+  assert.equal(headerClass("hero"), "hero");
+  assert.equal(headerClass("sheet"), "hero hero-small");
+  assert.equal(headerClass("notfound"), "hero notfound");
+  assert.equal(headerClass(undefined), "hero");
+});
+
+test("alternate links with translated folders", () => {
+  const folders = { en: "who-goes-first/", de: "wer-faengt-an/" };
+  assert.deepEqual(alternateLinks(languages, (l) => folders[l.code]), [
+    { hreflang: "en", href: "https://shitheadgame.de/who-goes-first/" },
+    { hreflang: "de", href: "https://shitheadgame.de/de/wer-faengt-an/" },
+    { hreflang: "x-default", href: "https://shitheadgame.de/who-goes-first/" },
+  ]);
+});
+
+test("language menu and redirect", () => {
+  assert.deepEqual(languageLinks(languages, de, "strategy/").map((l) => [l.href, l.current]), [["/strategy/", false], ["/de/strategy/", true]]);
+  assert.deepEqual(languageLinks(languages, en, "", { en: "a/", de: "b/" }).map((l) => l.href), ["/a/", "/de/b/"]);
+  assert.deepEqual(redirectTargets(languages, { pathPrefix: "/hostelgames/shitheadgame/" }, "play/"), [
+    { code: "en", path: "/hostelgames/shitheadgame/", sub: "play/" },
+    { code: "de", path: "/hostelgames/shitheadgame/de/", sub: "play/" },
+  ]);
+});
+
+test("page tabs follow pages in game.json, play last, none with one page", () => {
+  const t = { pgRules: "Rules", pgStrategy: "Strategy", pgQuick: "Quick", pgSheet: "Sheet" };
+  const tabs = pageTabs({ pages: ["rules", "play", "quickstart"] }, t, { navPlay: "Play" }, "/de/", "quickstart/");
+  assert.deepEqual(tabs, [
+    { href: "/de/", label: "Rules", current: false, play: false },
+    { href: "/de/quickstart/", label: "Quick", current: true, play: false },
+    { href: "/de/play/", label: "Play", current: false, play: true },
+  ]);
+  assert.deepEqual(pageTabs({ pages: ["rules"] }, t, {}, "/", ""), []);
+});
+
+test("menu categories", () => {
+  const cats = menuCategories([{ key: "dice", href: "/dice/" }], { navDice: "Dice games" });
+  assert.deepEqual(cats, [{ href: "/dice/", emoji: "🎲", label: "Dice games" }]);
+});
+
+test("hero texts by page", () => {
+  const t = { h1: "Shithead", sub: "Intro", rules: { h1: "Rules", h1sub: "of Shithead" }, strategy: { h1: "Tips", h1sub: "", sub: "Win more" } };
+  assert.deepEqual(heroTexts(t, ""), { heading: "Rules", second: "of Shithead", intro: "Intro" });
+  assert.deepEqual(heroTexts(t, "quickstart/"), { heading: "Shithead", second: "", intro: "Intro" });
+  assert.deepEqual(heroTexts(t, "strategy/"), { heading: "Tips", second: "", intro: "Win more" });
+});
+
+test("fact sheet", () => {
+  const info = { luck: "Luck", skill: "Skill", players1: "2–3", mode1: "duel", players2: "4–6", mode2: "party" };
+  const fs = factsheetOf(info, { scales: [["luck", "skill", 35]], people: [1, 3] });
+  assert.equal(fs.id, "factsheet");
+  assert.deepEqual(fs.scales, [{ from: "Luck", to: "Skill", value: 35 }]);
+  assert.deepEqual(fs.groups, [
+    { players: "2–3", mode: "duel", people: 1 },
+    { players: "4–6", mode: "party", people: 3 },
+  ]);
+  assert.equal(factsheetOf(info, { id: "glance" }).id, "glance");
+});
+
+test("section bars", () => {
+  assert.deepEqual(secnavLinks([["setup", "Setup"], ["/de/", "Home", "x"], ["#faq", "FAQ"]]), [
+    { href: "#setup", label: "Setup", cls: undefined },
+    { href: "/de/", label: "Home", cls: "x" },
+    { href: "#faq", label: "FAQ", cls: undefined },
+  ]);
+  const t = { rules: { nav: { setup: "Setup", faq: "FAQ", practice: "Quiz" } }, strategy: { nav: { mistakes: "Mistakes" } } };
+  assert.deepEqual(sectionNavItems(t, game), [["setup", "Setup", ""], ["faq", "FAQ", ""], ["practice", "Quiz", "js-only"]]);
+  assert.deepEqual(sectionNavItems(t, game, "strategy"), [["mistakes", "Mistakes", ""]]);
+});
+
+test("class of a special card", () => {
+  assert.equal(specialClass({ kind: "any", wide: true }), "any wide");
+  assert.equal(specialClass({ wide: true }), "wide");
+  assert.equal(specialClass({}), "");
+});
+
+test("quiz block", () => {
+  assert.equal(quizOf({}, "", {}), null);
+  const list = quizOf({ quiz: { h: "Quiz", questions: [{}] }, quick: { tryH: "Try it" } }, "quickstart/", {});
+  assert.equal(list.h, "Try it");
+  assert.equal(list.script, "/assets/core/quiz-list.js");
+  const own = quizOf({ quiz: { h: "Quiz" } }, "", { quiz: true });
+  assert.equal(own.h, "Quiz");
+  assert.equal(own.script, "/assets/quiz.js");
+});
+
+test("settings of the game against bots", () => {
+  assert.deepEqual(playSettings(), { bots: [1, 2, 3, 4], botsDefault: 2, levels: ["easy", "normal"], levelDefault: "normal" });
+  assert.deepEqual(playSettings({ bots: [1, 2], levels: ["normal"] }).levels, ["normal"]);
+});

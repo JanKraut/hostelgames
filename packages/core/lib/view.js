@@ -1,0 +1,185 @@
+// What the pages show, worked out without a template: lists, links, texts picked by page and the
+// head of a page. The templates (includes/, pages/) only print what these functions return – no
+// lists built with set/push, no lookups with computed keys, no decisions over several values.
+// The same functions serve any template language (Nunjucks today, Astro components later).
+//
+// The core plugin (eleventy.js) makes every export available to the templates by its name.
+//
+// Rule of thumb for templates: printing a value, an optional element ({% if text %}), a loop over a
+// list from here and a class chosen by one flag stay in the template; everything else comes from here.
+
+/** Suits shown in red (hearts, diamonds). */
+const RED = /[♥♦]/;
+
+/** Whether a suit (or a group like "♥♦") is red. */
+export const isRed = (suit) => RED.test(suit ?? "");
+
+/** Pips 1–9 in the 3 × 3 grid of a die, row by row, for the faces 1 to 6 (0 = a die still to roll). */
+const PIPS = [[], [5], [3, 7], [3, 5, 7], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
+
+/** The nine places of a die showing n: true = pip. */
+export function diePips(n) {
+  const pips = PIPS[n] ?? [];
+  return Array.from({ length: 9 }, (_, i) => pips.includes(i + 1));
+}
+
+// ---------- Head of a page ----------
+
+/** <link rel="alternate"> of a page in every language: [{ hreflang, href }], x-default last.
+ *  subpathOf(lang) = folder of the page in that language ("" = start page). */
+export function alternateLinks(languages, subpathOf) {
+  const links = languages.map((l) => ({ hreflang: l.htmlLang, href: l.url + subpathOf(l) }));
+  return [...links, { hreflang: "x-default", href: languages[0].url + subpathOf(languages[0]) }];
+}
+
+/** Class of the <header> of a game page by its kind (lib/routes.js HEADS). */
+export const headerClass = (head) => ({ sheet: "hero hero-small", play: "hero hero-small", notfound: "hero notfound" })[head] ?? "hero";
+
+/**
+ * Everything in <head> of a game page that depends on the page (layouts/game.njk):
+ *   noindex     previews, drafts and the 404 page are not listed by search engines
+ *   canonical, alternates   address of the page and of its other languages (not on the 404 page)
+ *   ogImage     { url, alt } or null; jsonLd: WebSite data on the English start page, else null
+ *   redirect    the language redirect (includes/redirect.njk) on the pages in English
+ *   stylesheets every stylesheet of the page in order (without ?v=…)
+ *   sectionNav  "rules" / "strategy": the section bar under the header, else null
+ */
+export function gameHead({ site, lang, languages, subpath = "", notFound = false, pageDescription, ogImage, siteFiles, styles }) {
+  const game = site.game;
+  const sub = subpath || "";
+  const image = ogImage || siteFiles?.ogImage;
+  return {
+    noindex: !site.indexable || game.status !== "live" || Boolean(notFound),
+    canonical: notFound ? null : lang.url + sub,
+    alternates: notFound ? [] : alternateLinks(languages, () => sub),
+    ogImage: !notFound && image ? { url: site.origin + site.pathPrefix + image, alt: game.name } : null,
+    jsonLd:
+      !notFound && lang.code === "en" && sub === ""
+        ? {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: game.name,
+            alternateName: game.alternateName,
+            url: site.origin + site.pathPrefix,
+            description: pageDescription,
+            inLanguage: languages.map((l) => l.htmlLang),
+            publisher: { "@type": "Organization", name: "Mut im Rucksack", url: "https://mut-im-rucksack.de/" },
+          }
+        : null,
+    redirect: lang.path === "/" && !notFound,
+    stylesheets: [
+      "/assets/core/fonts.css",
+      "/assets/core/core.css",
+      ...(sub === "scoresheet/" ? ["/assets/core/sheet.css"] : []),
+      ...(sub === "play/" ? ["/assets/core/play.css"] : []),
+      "/assets/styles.css",
+      ...(styles ?? []),
+    ],
+    sectionNav: sub === "" && game.sections && !notFound ? "rules" : sub === "strategy/" && game.strategySections ? "strategy" : null,
+  };
+}
+
+/** Targets of the language redirect (includes/redirect.njk): [{ code, path, sub }] – path = the
+ *  language folder with the path prefix, sub = folder of the page in that language. */
+export function redirectTargets(languages, site, subpath, subpaths) {
+  return languages.map((l) => ({
+    code: l.code,
+    path: site.pathPrefix + l.path.replace("/", ""),
+    sub: subpaths ? subpaths[l.code] ?? "" : subpath || "",
+  }));
+}
+
+/** Entries of the language menu (includes/langmenu.njk): the same page in every language.
+ *  subpaths = { code: folder } for pages whose folder is translated (hub), else subpath. */
+export function languageLinks(languages, lang, subpath, subpaths) {
+  return languages.map((l) => ({
+    href: l.path + (subpaths ? subpaths[l.code] ?? "" : subpath || ""),
+    code: l.code,
+    htmlLang: l.htmlLang,
+    name: l.name,
+    current: l.code === lang.code,
+  }));
+}
+
+// ---------- Header of a game page ----------
+
+/** Links to the pages of a game (sitehead.njk), in the order of "pages" in game.json, the game
+ *  against bots last as "Play online": [{ href, label, current, play }]; empty with only one page.
+ *  t = texts of the page, nt = header texts (nav.t), here = sub path of the page. */
+export function pageTabs(game, t, nt, langPath, here = "") {
+  const known = { rules: ["", t.pgRules], strategy: ["strategy/", t.pgStrategy], quickstart: ["quickstart/", t.pgQuick], scoresheet: ["scoresheet/", t.pgSheet] };
+  const tabs = game.pages.filter((name) => known[name]).map((name) => [...known[name], false]);
+  if (game.pages.includes("play")) tabs.push(["play/", nt.navPlay, true]);
+  if (tabs.length < 2) return [];
+  return tabs.map(([sub, label, play]) => ({ href: langPath + sub, label, current: sub === (here || ""), play }));
+}
+
+/** Game categories in the menu "All games" (sitehead.njk): [{ href, emoji, label }]. */
+export function menuCategories(categories, nt) {
+  const names = { cards: ["🃏", nt.navCards], dice: ["🎲", nt.navDice], drinking: ["🍻", nt.navDrinking] };
+  return categories.map((cat) => ({ href: cat.href, emoji: names[cat.key][0], label: names[cat.key][1] }));
+}
+
+/** Title, second line and intro of the big header (head-hero.njk) by page:
+ *  rules rules.h1 + rules.h1sub, quick start h1 (never a second line), other pages <page>.h1 + .h1sub; intro sub / <page>.sub. */
+export function heroTexts(t, subpath = "") {
+  if (!subpath) return { heading: t.rules?.h1, second: t.rules?.h1sub, intro: t.sub };
+  if (subpath === "quickstart/") return { heading: t.h1, second: "", intro: t.sub };
+  const texts = t[subpath.replaceAll("/", "")] ?? {};
+  return { heading: texts.h1, second: texts.h1sub, intro: texts.sub };
+}
+
+/** Fact sheet (factsheet.njk) from game.json "factsheet" and the texts `info`:
+ *  { id, scales: [{ from, to, value }], groups: [{ players, mode, people }] }. */
+export function factsheetOf(info, factsheet) {
+  return {
+    id: factsheet.id || "factsheet",
+    scales: (factsheet.scales ?? []).map(([from, to, value]) => ({ from: info[from], to: info[to], value })),
+    groups: [1, 2].map((n, i) => ({ players: info[`players${n}`], mode: info[`mode${n}`], people: factsheet.people?.[i] })),
+  };
+}
+
+// ---------- Blocks ----------
+
+/** Links of a section bar (blocks.njk secnav) from [[target, label, class?], …]: a target starting
+ *  with "/" or "#" is the href itself, anything else an anchor on the page. */
+export function secnavLinks(items) {
+  return items.map(([target, label, cls]) => ({ href: target[0] === "/" || target[0] === "#" ? target : `#${target}`, label, cls }));
+}
+
+/** Section bar of the rules or strategy page: the anchors of game.json "sections" / "strategySections"
+ *  with their labels (rules.nav / strategy.nav), the quiz marked js-only. [[id, label, class], …] for secnav. */
+export function sectionNavItems(t, game, page = "rules") {
+  const ids = page === "strategy" ? game.strategySections : game.sections;
+  const labels = page === "strategy" ? t.strategy?.nav : t.rules?.nav;
+  return ids.map((id) => [id, labels?.[id], id === "practice" ? "js-only" : ""]);
+}
+
+/** Class of a special card in the cheat sheet (blocks.njk chSpecials): its kind and "wide". */
+export const specialClass = (item) => [item.kind, item.wide ? "wide" : ""].filter(Boolean).join(" ");
+
+// ---------- Quiz, game against bots, score sheet ----------
+
+/** The quiz block (quiz.njk), or null when the game has no quiz: { h, texts, script }.
+ *  Heading quiz.h, on the quick start quick.tryH if the game has it; script: the game's own
+ *  assets/quiz.js (generated questions) or the core's quiz-list.js (questions in the texts). */
+export function quizOf(t, subpath, siteFiles) {
+  const texts = t.quiz ?? {};
+  const own = Boolean(siteFiles?.quiz);
+  if (!own && !texts.questions) return null;
+  const h = subpath === "quickstart/" && t.quick?.tryH ? t.quick.tryH : texts.h;
+  return { h, texts, script: own ? "/assets/quiz.js" : "/assets/core/quiz-list.js" };
+}
+
+/** Settings of the game against bots (play.njk) with their defaults. */
+export function playSettings(options = {}) {
+  return {
+    bots: options.bots || [1, 2, 3, 4],
+    botsDefault: options.botsDefault || 2,
+    levels: options.levels || ["easy", "normal"],
+    levelDefault: options.levelDefault || "normal",
+  };
+}
+
+/** Data the online score sheet script reads (sheet.njk, #sheet-texts). */
+export const sheetData = (lang, game, texts, extra) => ({ lang: lang.code, game: game.name, t: texts, extra: extra || {} });

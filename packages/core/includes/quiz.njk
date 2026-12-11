@@ -15,15 +15,15 @@
     The picture of the question comes from quiz-stage.njk: two places ("on top" quiz.top in
     #topCard, "your card" quiz.mine in #myCard) or one card or die with a claim (quiz.card). A game
     with another picture puts its own quiz-stage.njk into its _includes.
+    Whether it shows, its heading and its script: lib/view.js quizOf.
     Data the rules need from other texts (rank letters, card names …): the game's optional
     _includes/quiz-data.njk writes <script type="application/json" id="quiz-data">, read with quizData(). -#}
 {%- set t = lang.t -%}
-{%- set q = t.quiz or {} -%}
-{%- if siteFiles.quiz or q.questions -%}
-{%- set quizH = q.h -%}
-{%- if subpath == "quickstart/" and t.quick and t.quick.tryH %}{% set quizH = t.quick.tryH %}{% endif -%}
+{%- set quiz = quizOf(t, subpath, siteFiles) -%}
+{%- if quiz -%}
+{%- set q = quiz.texts -%}
 <section id="practice" class="js-only">
-  <h2>{{ quizH }}</h2>
+  <h2>{{ quiz.h }}</h2>
   <p class="lead">{{ q.lead | safe }}</p>
   <div class="trainer" aria-live="polite">
     {% include "quiz-stage.njk" %}
@@ -38,6 +38,6 @@
   </div>
   {%- include "quiz-data.njk" ignore missing %}
   <script type="application/json" id="quiz-text">{{ t.quiz | dump | safe }}</script>
-  <script type="module" src="{{ '/assets/quiz.js' if siteFiles.quiz else '/assets/core/quiz-list.js' }}?v={{ assetVersion }}"></script>
+  <script type="module" src="{{ quiz.script }}?v={{ assetVersion }}"></script>
 </section>
 {%- endif %}
