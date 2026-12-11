@@ -1,14 +1,26 @@
 import hostelgames from "@hostelgames/core/eleventy";
+import { visibleGames } from "@hostelgames/core/games";
 import site from "./src/_data/site.js";
+import languages from "./src/_data/languages.js";
+import hubPages from "./src/_data/hubpages.js";
 
 export default function (eleventyConfig) {
   // No service worker on the hub: each game has its own one below /<game>/.
-  eleventyConfig.addPlugin(hostelgames, { site, serviceWorker: false });
-  eleventyConfig.addPassthroughCopy("src/assets");
+  // src/assets/ and favicon.ico are copied by the core (lib/output.js).
+  // sitemap.xml / robots.txt (only on hostelgames.com): start page and the hub's own pages in every
+  // hub language, plus all pages of live games below hostelgames.com/<path>/ (no domain of their own).
+  eleventyConfig.addPlugin(hostelgames, {
+    site,
+    serviceWorker: false,
+    // The hub's languages are its own global data (src/_data/languages.js), so only passed for the sitemap.
+    sitemap: {
+      languages,
+      games: visibleGames(site).filter((game) => !game.domain),
+      paths: hubPages.list.map((page) => hubPages.subpaths(page.key)),
+    },
+  });
   // Texts live next to src/ (i18n/<code>/<page>.json): rebuild when they change.
   eleventyConfig.addWatchTarget("i18n/");
-  // Classic favicon at the site root (16, 32, 48 px), which search engines look for.
-  eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
 }
 
 export const config = {

@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { visibleGames } from "../lib/games.js";
 import { languageList } from "../lib/languages.js";
 import { createSite } from "../lib/site.js";
-import { createSitemap } from "../lib/sitemap.js";
+import { sitemapFiles } from "../lib/sitemap.js";
 
 const SHITHEAD = new URL("../../../games/shithead/game.json", import.meta.url);
 const KNIFFEL = new URL("../../../games/kniffel/game.json", import.meta.url);
@@ -25,15 +25,14 @@ test("hub on hostelgames.com includes its own pages and live games without own d
   const site = withEnv({ SITE_ORIGIN: "https://hostelgames.com", SITE_PATH_PREFIX: "/" }, () => createSite(null));
   const languages = languageList(["en", "de"], site.origin + site.pathPrefix);
   const hostedGames = visibleGames(site).filter((game) => !game.domain);
-  const Sitemap = createSitemap(site, languages, { games: hostedGames });
-  const instance = new Sitemap();
+  const files = sitemapFiles(site, languages, { games: hostedGames });
 
-  assert.deepEqual(instance.data().files, ["sitemap.xml", "robots.txt"]);
+  assert.deepEqual(Object.keys(files), ["sitemap.xml", "robots.txt"]);
 
-  const robots = instance.render({ file: "robots.txt" });
+  const robots = files["robots.txt"];
   assert.equal(robots, "User-agent: *\nAllow: /\n\nSitemap: https://hostelgames.com/sitemap.xml\n");
 
-  const xml = instance.render({ file: "sitemap.xml" });
+  const xml = files["sitemap.xml"];
   // Hub start pages
   assert.match(xml, /<loc>https:\/\/hostelgames\.com\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/hostelgames\.com\/de\/<\/loc>/);
@@ -55,13 +54,12 @@ test("hub on hostelgames.com includes its own pages and live games without own d
 test("live game with own domain gets its own sitemap.xml and robots.txt", () => {
   const site = withEnv({ SITE_ORIGIN: "https://shitheadgame.de", SITE_PATH_PREFIX: "/" }, () => createSite(SHITHEAD));
   const languages = languageList(site.game.languages, site.origin + site.pathPrefix);
-  const Sitemap = createSitemap(site, languages);
-  const instance = new Sitemap();
+  const files = sitemapFiles(site, languages);
 
-  assert.deepEqual(instance.data().files, ["sitemap.xml", "robots.txt"]);
-  assert.equal(instance.render({ file: "robots.txt" }), "User-agent: *\nAllow: /\n\nSitemap: https://shitheadgame.de/sitemap.xml\n");
+  assert.deepEqual(Object.keys(files), ["sitemap.xml", "robots.txt"]);
+  assert.equal(files["robots.txt"], "User-agent: *\nAllow: /\n\nSitemap: https://shitheadgame.de/sitemap.xml\n");
 
-  const xml = instance.render({ file: "sitemap.xml" });
+  const xml = files["sitemap.xml"];
   assert.match(xml, /<loc>https:\/\/shitheadgame\.de\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/shitheadgame\.de\/de\/play\/<\/loc>/);
   assert.equal((xml.match(/<url>/g) ?? []).length, site.game.pages.length * site.game.languages.length);
@@ -70,32 +68,29 @@ test("live game with own domain gets its own sitemap.xml and robots.txt", () => 
 test("live game without own domain (below hostelgames.com) gets neither sitemap.xml nor robots.txt", () => {
   const site = withEnv({ SITE_ORIGIN: "https://hostelgames.com", SITE_PATH_PREFIX: "/kniffel/" }, () => createSite(KNIFFEL));
   const languages = languageList(site.game.languages, site.origin + site.pathPrefix);
-  const Sitemap = createSitemap(site, languages);
-  assert.deepEqual(new Sitemap().data().files, []);
+  assert.deepEqual(sitemapFiles(site, languages), {});
 });
 
 test("draft game with own domain gets neither sitemap.xml nor robots.txt", () => {
   const site = withEnv({ SITE_ORIGIN: "https://assholegame.de", SITE_PATH_PREFIX: "/" }, () => createSite(ASSHOLE));
   const languages = languageList(site.game.languages, site.origin + site.pathPrefix);
-  const Sitemap = createSitemap(site, languages);
-  assert.deepEqual(new Sitemap().data().files, []);
+  assert.deepEqual(sitemapFiles(site, languages), {});
 });
 
 test("GitHub Pages preview gets neither sitemap.xml nor robots.txt", () => {
   const hubSite = withEnv({ SITE_ORIGIN: undefined, SITE_PATH_PREFIX: undefined }, () => createSite(null));
   const hubLangs = languageList(["en", "de"], hubSite.origin + hubSite.pathPrefix);
-  assert.deepEqual(new (createSitemap(hubSite, hubLangs, { games: visibleGames(hubSite) }))().data().files, []);
+  assert.deepEqual(sitemapFiles(hubSite, hubLangs, { games: visibleGames(hubSite) }), {});
 
   const gameSite = withEnv({ SITE_ORIGIN: undefined, SITE_PATH_PREFIX: undefined }, () => createSite(SHITHEAD));
   const gameLangs = languageList(gameSite.game.languages, gameSite.origin + gameSite.pathPrefix);
-  assert.deepEqual(new (createSitemap(gameSite, gameLangs))().data().files, []);
+  assert.deepEqual(sitemapFiles(gameSite, gameLangs), {});
 });
 
 test("hub sitemap lists the hub's own pages in every language", () => {
   const site = withEnv({ SITE_ORIGIN: "https://hostelgames.com", SITE_PATH_PREFIX: "/" }, () => createSite(null));
   const languages = languageList(["en", "de"], site.origin + site.pathPrefix);
-  const Sitemap = createSitemap(site, languages, { paths: ["offline/", { en: "who-goes-first/", de: "wer-faengt-an/" }] });
-  const xml = new Sitemap().render({ file: "sitemap.xml" });
+  const xml = sitemapFiles(site, languages, { paths: ["offline/", { en: "who-goes-first/", de: "wer-faengt-an/" }] })["sitemap.xml"];
 
   assert.match(xml, /<loc>https:\/\/hostelgames\.com\/offline\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/hostelgames\.com\/de\/wer-faengt-an\/<\/loc>/);

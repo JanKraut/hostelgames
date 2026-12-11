@@ -4,8 +4,8 @@
 // - live games on their own domain (e.g. shitheadgame.de): their pages from game.json in every language.
 // Games without a domain of their own and the GitHub Pages preview get neither file.
 //
-// Games get both files from the core plugin (eleventy.js, sitemapFiles); the hub uses
-// createSitemap in hub/src/sitemap.11ty.js, with its hosted games.
+// Written after the build by lib/output.js (finishBuild); the hub passes its hosted games and
+// its own pages (hub/eleventy.config.js, option sitemap).
 import { languageList } from "./languages.js";
 
 /** Folder of each page below a language folder, as in the templates' `subpath`. */
@@ -56,23 +56,5 @@ ${urls.join("\n")}
 </urlset>
 `,
     "robots.txt": `User-agent: *\nAllow: /\n\nSitemap: ${root}sitemap.xml\n`,
-  };
-}
-
-/** Eleventy template (src/sitemap.11ty.js) writing the files of sitemapFiles. */
-export function createSitemap(site, languages, options = {}) {
-  return class Sitemap {
-    data() {
-      return {
-        pagination: { data: "files", size: 1, alias: "file" },
-        files: Object.keys(sitemapFiles(site, languages, options)),
-        permalink: (data) => `/${data.file}`,
-        eleventyExcludeFromCollections: true,
-      };
-    }
-
-    render({ file }) {
-      return sitemapFiles(site, languages, options)[file];
-    }
   };
 }

@@ -98,6 +98,7 @@ npm run compare                    # main gegen den Arbeitsstand
 npm run compare -- <ref>           # beliebiger Branch, Tag oder Commit als Referenz
 npm run compare -- --shots=none    # ohne Screenshots
 npm run compare -- --shots=all     # Screenshots aller Seiten statt der Startseiten (en + de)
+SITE_ORIGIN=https://hostelgames.com SITE_PATH_PREFIX=/ npm run compare   # wie auf der Hauptdomain (mit Sitemap)
 ```
 
 Die Referenz wird in einem eigenen Git-Worktree gebaut (`.compare/base`, nicht im Repo) und wiederverwendet,

@@ -25,68 +25,36 @@
 //   - the shared includes in includes/ (header with menu, language menu, flags, footer,
 //     tracking, playing cards, share box, language redirect, layouts/game.njk);
 //     a site's own _includes win if a file has the same name
-//   - for games: sitemap.xml and robots.txt (lib/sitemap.js: only live games on their own domain)
+//   - after the build (lib/output.js, finishBuild): core.css, fonts.css, sitemap.xml and robots.txt
+//     (lib/sitemap.js: hub on hostelgames.com with option sitemap, live games on their own domain),
+//     manifest.webmanifest of a game
 //   - for games: the 404 page (pages/404.njk, texts nf… from the game's i18n), with the layout
 //     given as notFoundLayout (default "game")
 //   - the service worker (assets/sw.js) with the list and a hash of all built files,
 //     unless serviceWorker: false
 //   - the dev server port from PORT (default 8080)
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { createRequire } from "node:module";
+import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import fonts from "./data/fonts.js";
 import legal from "./data/legal.js";
 import tracking from "./data/tracking.js";
 import { createNav } from "./lib/nav.js";
-import { fontFiles, fontsCss } from "./lib/fonts-css.js";
-import { buildManifest } from "./lib/manifest.js";
 import { PAGES } from "./lib/games.js";
-import { DEFAULT_LANGUAGE } from "./lib/languages.js";
-import { SUBPATHS, sitemapFiles } from "./lib/sitemap.js";
+import { SUBPATHS } from "./lib/sitemap.js";
 import { nextStepItems } from "./lib/next.js";
+import { CORE, CORE_ASSETS, assetVersion, copiedFiles, finishBuild, hasOwnManifest } from "./lib/output.js";
 
-const CORE = dirname(fileURLToPath(import.meta.url));
 // Pages with header, share box and sections; the tools (scoresheet, play) have their own frame.
 const CONTENT_PAGES = ["rules", "strategy", "quickstart"];
 // Title and description of each page: seo.<key>T and seo.<key>D in the game's i18n.
 export const PAGE_SEO = { rules: "rules", strategy: "strategy", quickstart: "quick", scoresheet: "sheet", play: "play" };
-// Data of the core's own templates (sitemap, manifest, 404): one page (size larger than the
-// number of languages), no layout of a page.
+// Data of the core's own 404 template: one page (size larger than the number of languages), no layout of a page.
 const NOT_A_PAGE = { pagination: { size: 1000 }, layout: false, eleventyExcludeFromCollections: true };
-const CORE_ASSETS = join(CORE, "assets");
 const INCLUDES = join(CORE, "includes");
-const require = createRequire(import.meta.url);
-// Files of assets/ that are published as they are (to assets/core/<name>); sw.js is a template.
-const PUBLISHED = ["core.js", "share.js", "quiz.js", "quiz-list.js", "quiz-types.js", "scoresheet.js", "scoresheet-rounds.js", "css/sheet.css", "play.js", "css/play.css"];
-// core.css is put together from assets/css/NN-*.css (in name order) after each build.
-const CSS_DIR = join(CORE_ASSETS, "css");
-
-/** core.css: all assets/css/NN-*.css files in name order, one blank line between them. */
-export function coreCss() {
-  return readdirSync(CSS_DIR)
-    .filter((file) => /^\d\d-.+\.css$/.test(file))
-    .sort()
-    .map((file) => readFileSync(join(CSS_DIR, file), "utf8"))
-    .join("\n");
-}
-
-/** Hash over the contents of every file in the given folders. */
-function hashFiles(dirs) {
-  const hash = createHash("sha256");
-  for (const dir of dirs.filter((d) => existsSync(d))) {
-    for (const entry of readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).sort((a, b) => join(a.parentPath, a.name).localeCompare(join(b.parentPath, b.name)))) {
-      const file = join(entry.parentPath, entry.name);
-      hash.update(relative(dir, file)).update(readFileSync(file));
-    }
-  }
-  return hash.digest("hex");
-}
 
 export default function hostelgamesCore(eleventyConfig, options = {}) {
-  const { site, languages, assets = "src/assets", includes = "src/_includes", serviceWorker = true, notFoundLayout = "game" } = options;
+  const { site, languages, assets = "src/assets", includes = "src/_includes", serviceWorker = true, notFoundLayout = "game", sitemap } = options;
   if (!site) throw new Error("@hostelgames/core: pass { site } (from @hostelgames/core/site)");
   const cacheName = options.cacheName ?? site.game?.slug ?? "hostelgames";
 
@@ -95,33 +63,20 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   const srcDir = dirname(assets);
-  const customManifest = existsSync(join(srcDir, "manifest.webmanifest"));
+  const dirs = { srcDir, assets };
   const siteFiles = {
     faviconIco: existsSync(join(srcDir, "favicon.ico")),
     appleTouchIcon: existsSync(join(assets, "apple-touch-icon.png")),
-    manifest: Boolean(site.game) || customManifest,
+    manifest: Boolean(site.game) || hasOwnManifest(dirs),
     ogImage: existsSync(join(assets, "og-image.png")) ? "assets/og-image.png" : null,
     // The practice quiz shows (includes/quiz.njk) as soon as the game has its rules in assets/quiz.js.
     quiz: existsSync(join(assets, "quiz.js")),
   };
 
   // ---------- Assets ----------
-  for (const file of PUBLISHED) {
-    if (file === "css/sheet.css" && !site.game?.pages?.includes("scoresheet")) continue;
-    if ((file === "css/play.css" || file === "play.js") && !site.game?.pages?.includes("play")) continue;
-    eleventyConfig.addPassthroughCopy({ [relative(process.cwd(), join(CORE_ASSETS, file))]: `assets/core/${basename(file)}` });
-  }
-  // QR code library (MIT) for the share box → /assets/core/qrcode.js
-  eleventyConfig.addPassthroughCopy({ [relative(process.cwd(), require.resolve("qrcode-generator/qrcode.js"))]: "assets/core/qrcode.js" });
-  for (const [file, source] of fontFiles(fonts)) {
-    eleventyConfig.addPassthroughCopy({ [relative(process.cwd(), source)]: `assets/core/fonts/${file}` });
-  }
-  if (site.game) {
-    // Optional files a game may provide at its site root: classic favicon, web manifest override, and
-    // Apache config (.htaccess, only for the game's own domain, never below hostelgames.com/<slug>/).
-    if (siteFiles.faviconIco) eleventyConfig.addPassthroughCopy({ [join(srcDir, "favicon.ico")]: "favicon.ico" });
-    if (customManifest) eleventyConfig.addPassthroughCopy({ [join(srcDir, "manifest.webmanifest")]: "manifest.webmanifest" });
-    if (site.ownDomain && existsSync(join(srcDir, ".htaccess"))) eleventyConfig.addPassthroughCopy({ [join(srcDir, ".htaccess")]: ".htaccess" });
+  // What is published as it is (lib/output.js): core assets, fonts, the site's src/assets/, root files.
+  for (const [source, target] of copiedFiles(site, dirs)) {
+    eleventyConfig.addPassthroughCopy({ [relative(process.cwd(), source)]: target });
   }
   eleventyConfig.addWatchTarget(CORE_ASSETS);
   eleventyConfig.addWatchTarget(INCLUDES);
@@ -135,7 +90,7 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
   eleventyConfig.addGlobalData("fonts", fonts);
   // The two files every page needs first (body text and headings), fetched right away.
   eleventyConfig.addGlobalData("coreFonts", ["manrope-latin-400-normal.woff2", "manrope-latin-800-normal.woff2"]);
-  eleventyConfig.addGlobalData("assetVersion", hashFiles([CORE_ASSETS, assets]).slice(0, 10));
+  eleventyConfig.addGlobalData("assetVersion", assetVersion(dirs));
   eleventyConfig.addGlobalData("siteFiles", siteFiles);
   // "Weiter"-Kästen at the end of every game page (lib/next.js, used by the layout)
   eleventyConfig.addNunjucksGlobal("nextStepItems", nextStepItems);
@@ -187,22 +142,6 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
     });
   }
 
-  // ---------- sitemap.xml and robots.txt of a game ----------
-  if (site.game && languages) {
-    for (const [file, text] of Object.entries(sitemapFiles(site, languages))) {
-      eleventyConfig.addTemplate(`hostelgames-${file}.11ty.js`, () => text, { permalink: `/${file}`, ...NOT_A_PAGE });
-    }
-  }
-
-  // ---------- manifest.webmanifest of a game (unless the game provides its own) ----------
-  if (site.game && !customManifest) {
-    const manifestJson = JSON.stringify(buildManifest(site.game, assets, languages?.find((lang) => lang.code === DEFAULT_LANGUAGE)?.t), null, 2) + "\n";
-    eleventyConfig.addTemplate("hostelgames-manifest.11ty.js", () => manifestJson, {
-      permalink: "/manifest.webmanifest",
-      ...NOT_A_PAGE,
-    });
-  }
-
   // ---------- 404 page of a game ----------
   if (site.game) {
     eleventyConfig.addTemplate("404.njk", readFileSync(join(CORE, "pages/404.njk"), "utf8"), {
@@ -219,30 +158,10 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
   }
 
   // ---------- After the build ----------
+  // core.css, fonts.css, sitemap.xml / robots.txt, manifest.webmanifest and the service worker
+  // (lib/output.js). directories.output also follows --output on the command line.
   eleventyConfig.on("eleventy.after", ({ directories }) => {
-    // directories.output also follows --output on the command line (the old `dir` does not).
-    const output = directories.output;
-    // fonts.css, from the @font-face rules of @fontsource
-    mkdirSync(join(output, "assets/core"), { recursive: true });
-    writeFileSync(join(output, "assets/core/fonts.css"), fontsCss(fonts));
-    writeFileSync(join(output, "assets/core/core.css"), coreCss());
-
-    if (!serviceWorker) return;
-    // Service worker with the list of all files and a hash over their contents,
-    // so every deploy with changes gets a fresh cache.
-    const files = readdirSync(output, { recursive: true, withFileTypes: true })
-      .filter((entry) => entry.isFile() && entry.name !== "sw.js" && entry.name !== ".htaccess")
-      .map((entry) => relative(output, join(entry.parentPath, entry.name)).split("\\").join("/"))
-      .sort();
-    const hash = createHash("sha256");
-    for (const file of files) hash.update(file).update(readFileSync(join(output, file)));
-    // Pages are cached under their folder URL ("de/"), not ".../index.html".
-    const urls = files.map((file) => file.replace(/(^|\/)index\.html$/, "$1") || "./");
-    const sw = readFileSync(join(CORE_ASSETS, "sw.js"), "utf8")
-      .replace("__NAME__", cacheName)
-      .replace("__VERSION__", hash.digest("hex").slice(0, 12))
-      .replace("__FILES__", JSON.stringify(urls, null, 2));
-    writeFileSync(join(output, "sw.js"), sw);
+    finishBuild(directories.output, site, languages ?? sitemap?.languages, { dirs, sitemap, sw: serviceWorker, cacheName: options.cacheName });
   });
 }
 
