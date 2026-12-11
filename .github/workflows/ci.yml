@@ -80,9 +80,6 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.tests) }}
-    defaults:
-      run:
-        working-directory: games/${{ matrix.slug }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/cache@v6
@@ -90,9 +87,8 @@ jobs:
           path: ~/.npm
           key: npm-${{ hashFiles('package-lock.json') }}
       - run: npm ci --no-audit --no-fund
-        working-directory: .
-      - run: npm run build
-      - run: npx playwright test --shard=${{ matrix.shard }}
+      - run: npm run build -- ${{ matrix.slug }}
+      - run: npm test -- ${{ matrix.slug }} --shard=${{ matrix.shard }}
         env:
           HOME: /root
       - name: Upload test report

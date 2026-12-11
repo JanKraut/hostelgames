@@ -1,10 +1,10 @@
-// Eleventy plugin of @hostelgames/core. Every site in this repo (each game, the hub)
-// adds it first in its eleventy.config.js:
+// Eleventy plugin of @hostelgames/core. Every site in this repo (each game, the hub) adds it first:
 //
 //   import hostelgames from "@hostelgames/core/eleventy";
 //   eleventyConfig.addPlugin(hostelgames, { site, languages });
 //
-// Games don't call it themselves: their eleventy.config.js re-exports config/eleventy.js.
+// Games don't call it themselves: they are built with config/eleventy.js (scripts/run.js),
+// the hub adds it in hub/eleventy.config.js.
 //
 // It provides
 //   - root-relative links (/de/, /assets/…) prefixed with site.pathPrefix (HtmlBasePlugin)
