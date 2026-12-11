@@ -6,8 +6,8 @@
 //   (--tagline: the English line for the hub page, "tagline" in i18n/en/common.json)
 //   npm run new-game -- --families      lists the families
 //
-// What it makes: game.json (status draft, languages en + de, pages, sections of the rules page),
-// CLAUDE.md, README.md, the pages in the standard layout, en/de texts
+// What it makes: game.json (status draft, languages en + de, pages, the content of the rules, strategy
+// and quick start pages), CLAUDE.md, README.md, the special parts of the rules page (src/rules.njk), en/de texts
 // (every open text starts with "TODO" – `npm run check` lists them), a header picture
 // and fact-sheet picture, a placeholder favicon with the first letter, the app icons
 // (scripts/generate-icons.js) and site.spec.js. Then it updates the table "Alle Spiele" in README.md.
@@ -91,8 +91,11 @@ if (family.files) {
 
 // ---------- game.json ----------
 
+// Rules, strategy and quick start are built from game.json (packages/core/lib/content.js): the sections
+// of the family with their content; special parts (figures) go to src/rules.njk.
 const blocks = family.sections;
-const sections = [...blocks.map((block) => SECTIONS[block].id), "variants", "faq", "practice"];
+const sections = [...blocks.map((block) => SECTIONS[block].section), "variants", "faq", "practice"];
+const pages = family.pages ?? ["rules", "strategy", "quickstart"];
 const game = {
   slug,
   name,
@@ -100,54 +103,59 @@ const game = {
   category,
   status: "draft",
   languages: ["en", "de"],
-  pages: family.pages ?? ["rules", "strategy", "quickstart"],
+  pages,
   sections,
-  strategySections: ["principle", "tips", "mistakes"],
+  strategySections: [
+    { id: "principle", h: "principleH", lead: "principle", content: [{ strats: "principleItems" }] },
+    { id: "tips", h: "tipsH", lead: "tipsLead", content: [{ strats: "tipsItems" }] },
+    "mistakes",
+  ],
+  quickstart: {
+    content: [
+      { rule: ["ruleH", "rule"], icon: "!" },
+      { block: "/rules.setupH", text: "setup" },
+      { block: "/rules.playH", text: "play" },
+      { block: "endH", text: "end" },
+    ],
+  },
   related: [],
   players: family.players,
   duration: family.duration,
   factsheet: family.factsheet,
 };
-// One line per field, short lists and objects inline – like the other games.
-const inline = (value) => JSON.stringify(value).replace(/,(?=["\[{\d])/g, ", ").replace(/":/g, '": ').replace(/^\{(.*)\}$/, "{ $1 }");
-const json = `{\n${Object.entries(game).map(([key, value]) => `  "${key}": ${inline(value)}`).join(",\n")}\n}`;
-writeFileSync(join(dir, "game.json"), `${json}\n`);
+if (!pages.includes("strategy")) delete game.strategySections;
+if (!pages.includes("quickstart")) delete game.quickstart;
+// One line per field (content: one line per section), short lists and objects inline – like the other games.
+const inline = (value) =>
+  Array.isArray(value) ? `[${value.map(inline).join(", ")}]`
+  : value && typeof value === "object" ? `{ ${Object.entries(value).map(([key, v]) => `${JSON.stringify(key)}: ${inline(v)}`).join(", ")} }`
+  : JSON.stringify(value);
+const field = ([key, value]) => {
+  if (Array.isArray(value) && value.some((entry) => entry && typeof entry === "object")) return `  "${key}": [\n${value.map((entry) => `    ${inline(entry)}`).join(",\n")}\n  ]`;
+  if (key === "quickstart") return `  "${key}": {\n    "content": [\n${value.content.map((entry) => `      ${inline(entry)}`).join(",\n")}\n    ]\n  }`;
+  return `  "${key}": ${inline(value)}`;
+};
+writeFileSync(join(dir, "game.json"), `{\n${Object.entries(game).filter(([, value]) => value !== undefined).map(field).join(",\n")}\n}\n`);
 
-// ---------- rules page: sections of the family ----------
+// ---------- rules page: special parts of the family (src/rules.njk) ----------
 
-const njk = blocks.map((block) => SECTIONS[block].njk).join("\n\n");
-const uses = (macro) => new RegExp(`\\b${macro}\\(`).test(njk);
-const FIGURES = ["specials", "ruleCards", "cardPoints", "tariff", "trumpRows", "hands", "rolls", "odds"];
-const imports = [
-  `{%- from "blocks.njk" import ${["section", "steps", "decide", "variants", "faq", "sheetCta"].filter((m) => ["variants", "faq"].includes(m) || uses(m)).join(", ")} -%}`,
-  FIGURES.some(uses) ? `{%- from "figures.njk" import ${FIGURES.filter(uses).join(", ")} -%}` : "",
-  ["card", "cardRow"].some(uses) ? `{%- from "card.njk" import ${["card", "cardRow"].filter(uses).join(", ")} -%}` : "",
-  uses("die") ? `{%- from "dice.njk" import die -%}` : "",
-].filter(Boolean);
-writeFileSync(
-  join(dir, "src/rules.njk"),
-  `${imports.join("\n")}
-{#- Regelseite, eine pro Sprache. Die Abschnitte (Anker-IDs) und ihre Reihenfolge stehen nur in
-    "sections" der game.json – daraus entsteht die Abschnittsleiste (Beschriftung rules.nav.<id>).
-    Neuer Abschnitt: {% call section("…", r.…H, r.…Lead) %} … {% endcall %} hier, die ID in "sections", den Text in rules.nav.
-    Bausteine: docs/core-components.md (blocks.njk, figures.njk).
-    Listen (Schritte, Varianten, FAQ) sind Listen in den Texten: rules.<abschnitt>S (playS …), rules.variants, rules.faq.
-    Familie: ${opts.family}. Texte unter \`rules\`. -#}
-{%- set t = lang.t -%}
+const figures = blocks.flatMap((block) => Object.entries(SECTIONS[block].figures ?? {}));
+if (figures.length) {
+  const macro = ([figure, { from, njk }]) => `{% macro ${figure}() -%}
+${from ? `{%- from "${from[0]}" import ${from[1]} -%}\n` : ""}{%- set t = lang.t -%}
 {%- set r = t.rules -%}
-
-<main class="wrap">
-
 ${njk}
+{%- endmacro %}`;
+  writeFileSync(
+    join(dir, "src/rules.njk"),
+    `{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t (r = t.rules).
+    Familie: ${opts.family}. Bausteine und Aufbau: docs/core-components.md. -#}
 
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+${figures.map(macro).join("\n\n")}
 `,
-);
+  );
+}
 
 const writeJson = (path, value) => writeFileSync(join(dir, path), `${JSON.stringify(value, null, 2)}\n`);
 const readJson = (path) => JSON.parse(readFileSync(join(dir, path), "utf8"));
@@ -202,7 +210,7 @@ writeFileSync(
 `,
 );
 
-console.log(`✓ games/${slug}/ created from scripts/new-game/template/ (family ${opts.family}: ${sections.join(", ")})`);
+console.log(`✓ games/${slug}/ created from scripts/new-game/template/ (family ${opts.family}: ${sections.map((entry) => entry.id ?? entry).join(", ")})`);
 
 // ---------- icons, README ----------
 
@@ -216,6 +224,7 @@ const run = (label, args, { optional = false } = {}) => {
 
 run("app icons", [process.execPath, "scripts/generate-icons.js", slug], { optional: true });
 run("README table", [process.execPath, "scripts/readme-games.js"]);
+run("docs/sonderfaelle.md", [process.execPath, "scripts/special-parts.js"]);
 
 console.log(`
 Next steps:
@@ -223,5 +232,5 @@ Next steps:
      tagline for the hub page in common.json (en + de), quiz questions in quiz.json (check each against
      the rules), rules for the game in games/${slug}/CLAUDE.md, facts in game.json.
   2. Pictures: src/_includes/hero-art.njk, factsheet-art.njk, src/assets/favicon.svg; cards and dice
-     in the building blocks of src/rules.njk. Sections: "sections" in game.json (one place).
+     in the special parts of src/rules.njk. Pages: "sections", "strategySections", "quickstart" in game.json.
   3. npm run build -- ${slug}   ·   npm start -- ${slug}   ·   npm test -- ${slug}`);

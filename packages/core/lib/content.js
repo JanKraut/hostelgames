@@ -14,7 +14,8 @@
 //   { "p": key }        paragraph                      { "lead": key }   lead paragraph
 //   { "note": key }     small note (p.note)            { "warn": key }   highlighted note (p.notup)
 //   { "sub": key }      sub heading (h3.sub; closer when it opens a section, see resolveBlocks)
-//   { "list": [key …] } list (ul.rules)                { "steps": key }  numbered steps (list of { h, p })
+//   { "list": key }     list (ul.rules) of a list of texts, or { "list": [key …] } of single texts
+//   { "steps": key }    numbered steps (list of { h, p })
 //   { "strats": key }   strategy tips (list of texts)  { "figure": name } special part of the game
 // Quick start blocks:
 //   { "rule": [h, p], "icon": "1×" }       highlighted rule with a big icon (chRule)
@@ -115,7 +116,7 @@ export function contentKeys(game, page) {
   const keysOf = (blocks) =>
     (blocks ?? []).flatMap((block) => {
       if (block.figure) return [];
-      if (block.list) return block.list;
+      if (block.list) return [block.list].flat();
       if (block.rule) return block.rule;
       if (block.block) return [block.block, ...(block.text ? [block.text] : []), ...keysOf(block.content)];
       return Object.values(block).filter((v) => typeof v === "string");
@@ -131,7 +132,7 @@ function resolveBlocks(blocks, t, page, allowed, lead) {
     const key = block[type];
     const out = { type };
     if (type === "figure") out.name = key;
-    else if (type === "list") out.texts = key.map((k) => textOf(t, page, k));
+    else if (type === "list") out.texts = Array.isArray(key) ? key.map((k) => textOf(t, page, k)) : textOf(t, page, key);
     else if (type === "rule") Object.assign(out, { h: textOf(t, page, key[0]), text: textOf(t, page, key[1]), icon: block.icon });
     else if (type === "block") Object.assign(out, { h: textOf(t, page, key), text: block.text ? textOf(t, page, block.text) : "", content: resolveBlocks(block.content, t, page, QUICK_INNER) });
     else out.text = textOf(t, page, key);
