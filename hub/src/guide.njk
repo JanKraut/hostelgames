@@ -1,0 +1,37 @@
+---
+pagination:
+  data: hubpages.byType.guide
+  size: 1
+  alias: route
+layout: layouts/hub.njk
+---
+{#- Overview of the Guide (type "guide" in hub/lib/pages.js): one card per article, newest first, in the
+    look of the game tiles. The articles are files in hub/guide/<id>/<code>.md (hub/lib/guide.js), each
+    with its own page (article.njk). Without articles a short note. Texts under `guide`.
+    Cards: hub/lib/view.js guide. -#}
+{%- set t = lang.t -%}
+{%- set g = t.guide -%}
+{%- set v = views.guide(lang) -%}
+<main class="wrap">
+  <section id="articles">
+    <p class="lead">{{ g.lead | safe }}</p>
+    {%- if v.articles.length %}
+    <ul class="games guide-list">
+      {%- for a in v.articles %}
+      <li>
+        <a class="game" href="{{ a.href }}">
+          <span class="game-name">{{ a.title }}</span>
+          <span class="game-tagline">{{ a.description }}</span>
+          <span class="game-meta">{{ a.date }}</span>
+          {%- if a.draft %}
+          <span class="game-draft">{{ t.draft }}</span>
+          {%- endif %}
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="fempty">{{ g.empty }}</p>
+    {%- endif %}
+  </section>
+</main>

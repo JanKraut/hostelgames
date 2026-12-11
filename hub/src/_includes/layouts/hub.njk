@@ -17,7 +17,7 @@
 {%- endif %}
 {#- Addresses of the page and the folder of the page in every language (subpaths: language menu and
     redirect): hub/lib/view.js head. #}
-{%- set h = views.head(lang, textKey, subpath) %}
+{%- set h = views.head(lang, textKey, subpath, route) %}
 {%- set subpaths = h.subpaths %}
 <link rel="canonical" href="{{ h.canonical }}">
 {%- for a in h.alternates %}

@@ -9,8 +9,13 @@ const data = hubData(site);
 const { languages, routes } = data;
 const de = languages.find((l) => l.code === "de") ?? languages[0];
 
-/** Every page of the hub: the start page and each own page, in every language. */
-const pages = [...routes.start, ...Object.values(routes.page).flat()].map((route) => ({ ...route, name: route.key ?? "start" }));
+/** Every page of the hub: the start page, each own page and each article of the Guide, in every language. */
+const pages = [...routes.start, ...Object.values(routes.page).flat(), ...data.guide.routes].map((route) => ({
+  ...route,
+  name: route.article ? `guide/${route.article.id}` : route.key ?? "start",
+}));
+/** The same page in another language (articles: the same article). */
+const sameIn = (route, code) => pages.find((p) => p.name === route.name && p.lang.code === code);
 /** Folders of the games next to the hub (links to games are checked against these, games are built on their own). */
 const gameFolders = data.games.map((game) => `${site.pathPrefix}${game.path}/`);
 
@@ -31,14 +36,14 @@ test.describe("every page in every language", () => {
       // One hreflang link per language plus x-default, each to the same page in that language.
       await expect(page.locator("link[rel=alternate][hreflang]")).toHaveCount(languages.length + 1);
       for (const l of languages) {
-        const same = pages.find((p) => p.key === route.key && p.lang.code === l.code);
+        const same = sameIn(route, l.code);
         await expect(page.locator(`link[rel=alternate][hreflang="${l.htmlLang}"]`)).toHaveAttribute("href", l.url + same.subpath);
       }
       await expect(page.locator("meta[name=robots][content=noindex]")).toHaveCount(site.indexable ? 0 : 1);
       // Language menu: the current language marked, every entry the same page in its language.
       await expect(page.locator(".langmenu a[aria-current=page]").first()).toHaveAttribute("data-lang", route.lang.code);
       for (const l of languages) {
-        const same = pages.find((p) => p.key === route.key && p.lang.code === l.code);
+        const same = sameIn(route, l.code);
         await expect(page.locator(`.langmenu a[data-lang="${l.code}"]`).first()).toHaveAttribute("href", `${site.pathPrefix}${same.path.slice(1)}`);
       }
       // Exactly one heading of the page, the QR button at the top, the footer.

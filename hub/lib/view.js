@@ -90,7 +90,7 @@ export function gameLink(game, lang, t, site, langCode = "") {
 }
 
 /** The functions the templates call as views.<name>(…), bound to the hub's data. */
-export function hubView({ site, languages, games, categories, filters, filterLimits, hubpages, menu }) {
+export function hubView({ site, languages, games, categories, filters, filterLimits, hubpages, menu, guide = { articles: [] } }) {
   const url = (key, lang) => hubpages.url(key, lang);
   /** Label of an entry of the "Find" menu (menu.findItems.<key>.label). */
   const findLabel = (m, key) => m.findItems[key]?.label ?? "";
@@ -98,8 +98,10 @@ export function hubView({ site, languages, games, categories, filters, filterLim
   const entry = (icon, label, href = "", sub = "", soon = false) => ({ icon, label, url: href, sub, soon });
   /** An entry of the "Find" menu: icon and page by key; without a page "soon". */
   const findEntry = (m, key, lang) => entry(key, m.findItems[key]?.label, url(key, lang), m.findItems[key]?.sub, !url(key, lang));
-  /** An entry of MORE_MENU / FOOTER.helpers: label (and sub) from menu.moreItems; without a page "soon". */
-  const moreEntry = (m, item, lang) => entry(item.icon, m.moreItems[item.label], item.page ? url(item.page, lang) : "", item.sub ? m.moreItems[item.sub] : "", !item.page);
+  /** An entry of MORE_MENU / FOOTER.helpers: label (and sub) from menu.moreItems; without a page on this
+   *  site (none yet, or a draft on hostelgames.com) "soon". */
+  const pageUrl = (item, lang) => (item.page ? url(item.page, lang) : "");
+  const moreEntry = (m, item, lang) => entry(item.icon, m.moreItems[item.label], pageUrl(item, lang), item.sub ? m.moreItems[item.sub] : "", !pageUrl(item, lang));
   const comingNames = (t, keys) => keys.map((key) => t.menu.soon[key]);
 
   return {
@@ -109,10 +111,46 @@ export function hubView({ site, languages, games, categories, filters, filterLim
     artItems,
     countText,
 
-    /** <head> of a hub page and the folder of the page in every language. */
-    head(lang, textKey, subpath) {
-      const subpaths = textKey ? hubpages.subpaths(textKey) : null;
+    /** <head> of a hub page and the folder of the page in every language (an article of the Guide
+     *  brings its own, route.subpaths; the start page has none). */
+    head(lang, textKey, subpath, route) {
+      const subpaths = route?.subpaths ?? (textKey ? hubpages.subpaths(textKey) : null);
       return { ...hubHead(languages, lang, subpath, subpaths), subpaths };
+    },
+
+    /** Heading and intro of a hub page below the header row (head-page.njk): <key>.h1 / .sub, an article its title. */
+    pageHead(route, lang) {
+      if (route?.article) return { h1: route.article.langs[lang.code].title, sub: route.article.langs[lang.code].description };
+      const p = lang.t[route.key] ?? {};
+      return { h1: p.h1, sub: p.sub };
+    },
+
+    /** Overview of the Guide (guide.njk): one card per article, newest first. */
+    guide(lang) {
+      const date = new Intl.DateTimeFormat(lang.htmlLang, { dateStyle: "long", timeZone: "UTC" });
+      const base = url("guide", lang);
+      return {
+        articles: guide.articles.map((article) => {
+          const a = article.langs[lang.code];
+          return { href: `${base}${a.slug}/`, title: a.title, description: a.description, date: date.format(new Date(article.date)), draft: article.draft };
+        }),
+      };
+    },
+
+    /** An article of the Guide (article.njk): text, date, its games as tiles, back to the overview. */
+    article(route, lang) {
+      const article = route.article;
+      const a = article.langs[lang.code];
+      const date = new Intl.DateTimeFormat(lang.htmlLang, { dateStyle: "long", timeZone: "UTC" });
+      const byLang = filters.byLang[lang.code];
+      return {
+        html: a.html,
+        date: date.format(new Date(article.date)),
+        datetime: article.date,
+        own: a.own,
+        games: article.games.map((slug) => byLang.find((game) => game.slug === slug)).filter(Boolean),
+        back: url("guide", lang),
+      };
     },
 
     /** Menu of the hub (hubnav.njk on wide screens, hubmenu.njk on phones). */
@@ -172,7 +210,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
           link(m.play, url("online", lang)),
         ],
         find: FOOTER.find.map((key) => link(findLabel(m, key), url(key, lang))),
-        helpers: FOOTER.helpers.map((item) => link(m.moreItems[item.label], item.page ? url(item.page, lang) : "", !item.page)),
+        helpers: FOOTER.helpers.map((item) => link(m.moreItems[item.label], pageUrl(item, lang), !pageUrl(item, lang))),
       };
     },
 

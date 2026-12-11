@@ -22,8 +22,12 @@
  *   players   games by number of players (byplayers.njk)
  *   languages games by language (bylanguage.njk)
  *   sheets    online score sheets by category (sheets.njk)
+ *   guide     overview of the Guide (guide.njk); its articles are files in hub/guide/ (hub/lib/guide.js, article.njk)
+ *
+ * draft: true – the page is only built in the preview (GitHub Pages), not on hostelgames.com; there the
+ * menus show it with "soon" and without a link. Remove it to put the page live.
  */
-export const TYPES = ["text", "filter", "category", "az", "players", "languages", "sheets"];
+export const TYPES = ["text", "filter", "category", "az", "players", "languages", "sheets", "guide"];
 
 /**
  * Sections of a text page, in order. Keys are texts of the page (lang.t.<page key>.<key>):
@@ -70,6 +74,8 @@ export const PAGES = [
   { key: "cards", type: "category", tag: "cards" },
   { key: "dice", type: "category", tag: "dice" },
   { key: "drinking", type: "category", tag: "drinking" },
+  // Best-of lists, comparisons, advice: one file per article in hub/guide/
+  { key: "guide", type: "guide", draft: true },
 ];
 
 /** Menu "Find" (and the box "Find more games" on the filter pages, and the quick filters on the start
@@ -98,7 +104,13 @@ export const MORE_MENU = [
       { icon: "quiz", label: "quiz", sub: "quizSub" },
     ],
   },
-  { h: "hostelgamesH", items: [{ icon: "offline", label: "offline", sub: "offlineSub", page: "offline" }] },
+  {
+    h: "hostelgamesH",
+    items: [
+      { icon: "offline", label: "offline", sub: "offlineSub", page: "offline" },
+      { icon: "guide", label: "guide", sub: "guideSub", page: "guide" },
+    ],
+  },
 ];
 
 /** Footer columns besides "Popular games" (MENU in data.js): "Find a game" (page keys, labels from
@@ -116,6 +128,9 @@ export const FOOTER = {
 
 /** Keys of all pages, in the order of PAGES. */
 export const PAGE_KEYS = PAGES.map((page) => page.key);
+
+/** The pages a site builds: all in the preview, without drafts on hostelgames.com (site.indexable). */
+export const shownPages = (site, pages = PAGES) => pages.filter((page) => !(page.draft && site.indexable));
 
 /** Problems with the register (unknown types, missing fields, menu entries without a page that should have one). */
 export function pageProblems(pages = PAGES) {

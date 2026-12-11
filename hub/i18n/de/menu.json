@@ -116,6 +116,8 @@
     "quiz": "Quiz",
     "quizSub": "Teste dein Regelwissen",
     "offline": "Offline spielen",
-    "offlineSub": "Regeln ohne WLAN"
+    "offlineSub": "Regeln ohne WLAN",
+    "guide": "Guide",
+    "guideSub": "Listen, Vergleiche, Tipps"
   }
 }

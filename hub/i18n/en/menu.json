@@ -116,6 +116,8 @@
     "quiz": "Quiz",
     "quizSub": "Test your rules knowledge",
     "offline": "Play offline",
-    "offlineSub": "Rules without Wi-Fi"
+    "offlineSub": "Rules without Wi-Fi",
+    "guide": "Guide",
+    "guideSub": "Lists, comparisons, tips"
   }
 }

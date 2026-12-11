@@ -10,7 +10,8 @@ import { readFileSync } from "node:fs";
 import allGames, { CATEGORIES, GROUP_MIN, QUICK_MAX, gameTags, gameTitle, minutesOf, visibleGames } from "@hostelgames/core/games";
 import { LANGUAGES, LANGUAGE_CODES, createLanguages } from "@hostelgames/core/languages";
 import { hubRoutes, translatedSubpaths } from "@hostelgames/core/routes";
-import { PAGES, PAGE_KEYS, pageProblems } from "./pages.js";
+import { GUIDE_DIR, guideArticles, guideRoutes } from "./guide.js";
+import { PAGES, PAGE_KEYS, TYPES, pageProblems, shownPages } from "./pages.js";
 import { hubView } from "./view.js";
 
 const HUB_JSON = new URL("../hub.json", import.meta.url);
@@ -38,7 +39,8 @@ export function hubLanguages(site, games = allGames()) {
 
 // ---------- The hub's own pages ----------
 
-/** Keys of the hub's own pages besides the start page, in the order of the register (hub/lib/pages.js). */
+/** Keys of the hub's own pages besides the start page, in the order of the register (hub/lib/pages.js);
+ *  a site builds those of shownPages (no drafts on hostelgames.com). */
 export const HUB_PAGES = PAGE_KEYS;
 
 /**
@@ -52,27 +54,30 @@ export const HUB_PAGES = PAGE_KEYS;
  * Games without a domain of their own sit in the same place (hostelgames.com/kniffel/). A clash is
  * unlikely, but this throws if a folder is a game's path or a language code.
  */
-export function hubPages(languages, games = allGames(), routes = hubRoutes(languages, PAGE_KEYS)) {
+export function hubPages(languages, games = allGames(), { pages = PAGES } = {}) {
   const problems = pageProblems(PAGES);
   if (problems.length) throw new Error(`hub/lib/pages.js:\n  ${problems.join("\n  ")}`);
-  const list = PAGES;
+  const list = pages;
+  const keys = pages.map((page) => page.key);
+  const routes = hubRoutes(languages, keys);
   const subpaths = (key) => translatedSubpaths(languages, key);
   const taken = new Map(games.map((game) => [game.path, game.slug]));
-  for (const key of HUB_PAGES) {
+  for (const key of keys) {
     for (const [code, folder] of Object.entries(subpaths(key))) {
       const slug = folder.slice(0, -1);
       if (taken.has(slug)) throw new Error(`hub: ${key}.slug (${code}) "${slug}" is the path of game ${taken.get(slug)}`);
       if (LANGUAGE_CODES.includes(slug)) throw new Error(`hub: ${key}.slug (${code}) "${slug}" is a language code`);
     }
   }
-  const url = (key, lang) => (HUB_PAGES.includes(key) ? lang.path + subpaths(key)[lang.code] : "");
+  const url = (key, lang) => (keys.includes(key) ? lang.path + subpaths(key)[lang.code] : "");
   const byType = Object.fromEntries(
-    [...new Set(PAGES.map((page) => page.type))].map((type) => [
+    // Every type, also without a page on this site (a draft on hostelgames.com): its template builds nothing then.
+    TYPES.map((type) => [
       type,
-      PAGES.filter((page) => page.type === type).flatMap((page) => routes.page[page.key].map((route) => ({ ...route, page, tag: page.tag }))),
+      pages.filter((page) => page.type === type).flatMap((page) => routes.page[page.key].map((route) => ({ ...route, page, tag: page.tag }))),
     ]),
   );
-  return { list, byType, subpaths, url };
+  return { list, byType, routes, subpaths, url };
 }
 
 // ---------- Start page ----------
@@ -245,8 +250,13 @@ export function hubData(site) {
     const all = allGames();
     const languages = hubLanguages(site, all);
     const games = visibleGames(site).map(({ dir, ...game }) => game);
-    const routes = hubRoutes(languages, HUB_PAGES);
-    const hubpages = hubPages(languages, all, routes);
+    const hubpages = hubPages(languages, all, { pages: shownPages(site) });
+    const routes = hubpages.routes;
+    // Guide: articles from hub/guide/ below the folder of the page "guide" (only if the site builds it)
+    const articles = hubpages.list.some((page) => page.key === "guide")
+      ? guideArticles(languages, { dir: GUIDE_DIR, indexable: site.indexable, gameSlugs: all.map((game) => game.slug) })
+      : [];
+    const guide = { articles, routes: articles.length ? guideRoutes(languages, articles, hubpages.subpaths("guide")) : [] };
     const data = {
       site,
       languages,
@@ -257,6 +267,7 @@ export function hubData(site) {
       hubpages,
       menu: hubMenu(games),
       routes,
+      guide,
     };
     cache.set(site, { ...data, views: hubView(data) });
   }
