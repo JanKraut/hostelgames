@@ -6,8 +6,34 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart", "scoresheet"],
-  "sections": ["setup", "values", "how-to-play", "powers", "stacking", "cambio", "scoring", "variants", "faq", "practice"],
-  "strategySections": ["principle", "memory", "powers", "stacking", "calling", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "figure": "setup" }, { "steps": "setupS" }] },
+    { "id": "values", "h": "valuesH", "lead": "valuesLead", "content": [{ "figure": "cardPoints" }, { "p": "valuesP" }] },
+    { "id": "how-to-play", "h": "turnH", "content": [{ "sub": "turnStartH" }, { "p": "turnStartP" }, { "sub": "turnOneH" }, { "figure": "decide" }, { "p": "turnMemo" }] },
+    { "id": "powers", "h": "powersH", "lead": "powersLead", "content": [{ "figure": "specials" }] },
+    { "id": "stacking", "h": "stackingH", "lead": "stackingLead", "content": [{ "figure": "stackvis" }, { "p": "stackingP" }] },
+    { "id": "cambio", "h": "cambioH", "lead": "cambioLead", "content": [{ "steps": "cambioS" }, { "sub": "cambioTieH" }, { "p": "cambioTieP" }, { "sub": "cambioEmptyH" }, { "p": "cambioEmptyP" }] },
+    { "id": "scoring", "h": "scoringH", "lead": "scoringLead", "content": [{ "figure": "cardSum" }, { "p": "scoringP" }, { "figure": "sheetCta" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "memory", "h": "memH", "lead": "memLead", "content": [{ "strats": "memItems" }] },
+    { "id": "powers", "h": "powH", "lead": "powLead", "content": [{ "figure": "specials" }] },
+    { "id": "stacking", "h": "stackH", "lead": "stackLead", "content": [{ "figure": "crossvis" }, { "strats": "stackItems" }, { "warn": "stackWarn" }] },
+    { "id": "calling", "h": "callH", "lead": "callLead", "content": [{ "strats": "callItems" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "4" },
+      { "block": "/rules.valuesH", "content": [{ "figure": "chVals" }] },
+      { "block": "/rules.powersH", "content": [{ "figure": "chPowers" }, { "note": "powNote" }] },
+      { "block": "endH", "content": [{ "figure": "chRows" }] }
+    ]
+  },
   "related": ["cabo"],
   "players": { "min": 2, "max": 6 },
   "duration": "15–30 min",

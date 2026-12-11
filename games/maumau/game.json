@@ -5,8 +5,32 @@
   "status": "draft",
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart"],
-  "sections": ["setup", "how-to-play", "special", "mau", "scoring", "variants", "faq", "practice"],
-  "strategySections": ["principle", "hand", "specials", "wishing", "endgame", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "figure": "decks" }, { "sub": "dealH" }, { "p": "dealP" }, { "figure": "drawPiles" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }, { "figure": "check" }, { "sub": "pileH" }, { "p": "pileP" }] },
+    { "id": "special", "h": "spH", "lead": "spLead", "content": [{ "figure": "special" }, { "note": "spNote" }] },
+    { "id": "mau", "h": "mauH", "lead": "mauLead", "content": [{ "figure": "calls" }, { "p": "mauP" }] },
+    { "id": "scoring", "h": "scH", "lead": "scLead", "content": [{ "figure": "scoring" }, { "p": "scP" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "hand", "h": "handH", "lead": "handLead", "content": [{ "figure": "hand" }, { "strats": "handItems" }] },
+    { "id": "specials", "h": "spH", "lead": "spLead", "content": [{ "figure": "ruleCards" }] },
+    { "id": "wishing", "h": "wishH", "lead": "wishLead", "content": [{ "strats": "wishItems" }, { "warn": "wishWarn" }] },
+    { "id": "endgame", "h": "endH", "lead": "endLead", "content": [{ "strats": "endItems" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "5" },
+      { "block": "/rules.spH", "content": [{ "figure": "chSpecials" }] },
+      { "block": "/rules.mauH", "content": [{ "figure": "chRows" }] },
+      { "block": "/rules.scH", "content": [{ "figure": "sc" }] }
+    ]
+  },
   "related": [],
   "players": { "min": 2, "max": 6 },
   "duration": "10–20 min",

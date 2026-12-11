@@ -1,38 +1,38 @@
-{#- Quickstart: Spickzettel für King’s Cup – dein Zug, alle 13 Karten, die vier Könige und
-    verantwortungsvoll spielen. Kartennamen aus `rules` (feste Begriffe), Kurztexte unter `quick`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows, chSpecials -%}
+{#- Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro cards() -%}
+{%- from "blocks.njk" import chSpecials -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
 {%- set k = t.quick -%}
-{#- Rang, Key, Farbe – dieselben Farben wie auf der Regelseite. -#}
 {%- set CARDS = [
   ["A", "a", "♠"], ["2", "2", "♥"], ["3", "3", "♣"], ["4", "4", "♦"], ["5", "5", "♠"],
   ["6", "6", "♥"], ["7", "7", "♣"], ["8", "8", "♦"], ["9", "9", "♠"], ["10", "10", "♥"],
   ["J", "j", "♣"], ["Q", "q", "♦"], ["K", "k", "♥"]
 ] -%}
+{%- set sp = [] %}
+{%- for c in CARDS %}{% set _ = sp.push({ cards: [[c[0], c[2]]], text: "<strong>" ~ (r["c_" ~ c[1] ~ "H"] | escape) ~ "</strong> – " ~ k["c_" ~ c[1]], kind: ("order" if c[0] == "K" else ""), wide: c[0] == "K" }) %}{% endfor %}
+{{ chSpecials(sp) }}
+{%- endmacro %}
 
-<main class="wrap quick">
-  {% call cheatSheet(k.h, false) %}
-      {{ chRule("1", k.ruleH, k.rule) }}
+{% macro chRows() -%}
+{%- from "blocks.njk" import chRows -%}
+{%- set t = lang.t -%}
+{%- set k = t.quick -%}
+{{ chRows([["3×", k.kings1], ["4", k.kings4, "last"]], round=true) }}
+{%- endmacro %}
 
-      {% call chBlock(k.cardsH) %}
-        {%- set sp = [] %}
-        {%- for c in CARDS %}{% set _ = sp.push({ cards: [[c[0], c[2]]], text: "<strong>" ~ (r["c_" ~ c[1] ~ "H"] | escape) ~ "</strong> – " ~ k["c_" ~ c[1]], kind: ("order" if c[0] == "K" else ""), wide: c[0] == "K" }) %}{% endfor %}
-        {{ chSpecials(sp) }}
-      {% endcall %}
-
-      {% call chBlock(r.kingsH) %}
-        {{ chRows([["3×", k.kings1], ["4", k.kings4, "last"]], round=true) }}
-      {% endcall %}
-
-      {% call chBlock(r.safeH, "", "ch-safe") %}
-        <ul class="ch-rows" role="list">
-          {%- for item in k.safe %}
-          <li><span class="ch-badge round" aria-hidden="true">!</span><span>{{ item | safe }}</span></li>
-          {%- endfor %}
-        </ul>
-      {% endcall %}
-  {% endcall %}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro sheet() -%}
+{%- from "blocks.njk" import chBlock -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set k = t.quick -%}
+{% call chBlock(r.safeH, "", "ch-safe") %}
+  <ul class="ch-rows" role="list">
+    {%- for item in k.safe %}
+    <li><span class="ch-badge round" aria-hidden="true">!</span><span>{{ item | safe }}</span></li>
+    {%- endfor %}
+  </ul>
+{% endcall %}
+{%- endmacro %}

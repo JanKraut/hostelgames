@@ -1,76 +1,49 @@
-{%- from "blocks.njk" import section, steps, variants, faq -%}
-{#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
-    Die Karten (A–K), Die Könige, Verantwortungsvoll spielen, Varianten, FAQ, Teilen. -#}
+{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro cards() -%}
 {%- from "card.njk" import card -%}
 {%- from "figures.njk" import ruleCards -%}
-{%- from "ring.njk" import ring -%}
-{%- from "cup.njk" import cup -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
-{#- Rang, Key in den Texten, Farbe für die Beispielkarte (Reihenfolge = Kartenwert). -#}
 {%- set CARDS = [
   ["A", "a", "♠"], ["2", "2", "♥"], ["3", "3", "♣"], ["4", "4", "♦"], ["5", "5", "♠"],
   ["6", "6", "♥"], ["7", "7", "♣"], ["8", "8", "♦"], ["9", "9", "♠"], ["10", "10", "♥"],
   ["J", "j", "♣"], ["Q", "q", "♦"], ["K", "k", "♥"]
 ] -%}
+{#- Eine Box pro Rang: Karte, Name, was passiert. -#}
+{%- set rc = [] %}
+{%- for c in CARDS %}{% set _ = rc.push({ card: [c[0], c[2]], id: c[1], h: r["c_" ~ c[1] ~ "H"], p: r["c_" ~ c[1] ~ "P"] }) %}{% endfor %}
+{{ ruleCards(rc) }}
+{%- endmacro %}
 
-<main class="wrap">
+{% macro kings() -%}
+{%- from "card.njk" import card -%}
+{%- from "cup.njk" import cup -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Die vier Könige: drei schütten nach, der vierte trinkt den Becher. -#}
+<ol class="kings" role="list">
+  {%- for k in [["♠", "1"], ["♥", "2"], ["♣", "3"], ["♦", "4"]] %}
+  <li{% if loop.last %} class="last"{% endif %}>
+    {{ card("K", k[0], "sm", "gold" if loop.last else "") }}
+    <b>{{ r["king" ~ k[1] ~ "H"] }}</b>
+    <span>{{ r["king" ~ k[1] ~ "P"] }}</span>
+  </li>
+  {%- endfor %}
+</ol>
+<div class="bonus">
+  {{ cup("bonus-cup") }}
+  <p>{{ r.kingsP | safe }}</p>
+</div>
+{%- endmacro %}
 
-  {% call section("setup", r.setupH, r.setupLead) %}
-    <ul class="rules">
-      <li>{{ r.setup1 | safe }}</li>
-      <li>{{ r.setup2 | safe }}</li>
-      <li>{{ r.setup3 | safe }}</li>
-      <li>{{ r.setup4 | safe }}</li>
-    </ul>
-    <p>{{ r.setupP | safe }}</p>
-  {% endcall %}
-
-  {% call section("how-to-play", r.turnH, r.turnLead) %}
-    {{ steps(r.playS) }}
-
-    <h3 class="sub">{{ r.breakH }}</h3>
-    <p>{{ r.breakP | safe }}</p>
-  {% endcall %}
-
-  {% call section("cards", r.cardsH, r.cardsLead) %}
-    {#- Eine Box pro Rang: Karte, Name, was passiert. -#}
-    {%- set rc = [] %}
-    {%- for c in CARDS %}{% set _ = rc.push({ card: [c[0], c[2]], id: c[1], h: r["c_" ~ c[1] ~ "H"], p: r["c_" ~ c[1] ~ "P"] }) %}{% endfor %}
-    {{ ruleCards(rc) }}
-    <p class="note">{{ r.cardsP | safe }}</p>
-  {% endcall %}
-
-  {% call section("kings", r.kingsH, r.kingsLead) %}
-    {#- Die vier Könige: drei schütten nach, der vierte trinkt den Becher. -#}
-    <ol class="kings" role="list">
-      {%- for k in [["♠", "1"], ["♥", "2"], ["♣", "3"], ["♦", "4"]] %}
-      <li{% if loop.last %} class="last"{% endif %}>
-        {{ card("K", k[0], "sm", "gold" if loop.last else "") }}
-        <b>{{ r["king" ~ k[1] ~ "H"] }}</b>
-        <span>{{ r["king" ~ k[1] ~ "P"] }}</span>
-      </li>
-      {%- endfor %}
-    </ol>
-    <div class="bonus">
-      {{ cup("bonus-cup") }}
-      <p>{{ r.kingsP | safe }}</p>
-    </div>
-    <h3 class="sub">{{ r.endH }}</h3>
-    <p>{{ r.endP | safe }}</p>
-  {% endcall %}
-
-  {% call section("safe", r.safeH, r.safeLead) %}
-    <ul class="rules safe">
-      {%- for i in range(1, 6) %}
-      <li>{{ r["safe" ~ i] | safe }}</li>
-      {%- endfor %}
-    </ul>
-  {% endcall %}
-
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro safe() -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+<ul class="rules safe">
+  {%- for i in range(1, 6) %}
+  <li>{{ r["safe" ~ i] | safe }}</li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}

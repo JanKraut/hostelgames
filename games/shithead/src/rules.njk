@@ -1,97 +1,72 @@
-{%- from "blocks.njk" import section, decide, steps, faq, variants -%}
+{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro ranks() -%}
 {%- from "card.njk" import cardRow -%}
-{%- from "figures.njk" import specials, dealScene, phaseSteps -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
+<div class="ranks" role="img" aria-label="{{ r.rankAlt }}">
+  {{ cardRow([["2","♠"],["3","♥"],["4","♣"],["5","♦"],["6","♠"],["7","♥"],["8","♣"],["9","♦"],["10","♠"],["J","♥"],["Q","♣"],["K","♦"],["A","♠"]]) }}
+</div>
+<div class="rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
+{%- endmacro %}
 
-<main class="wrap">
+{% macro setup() -%}
+{%- from "figures.njk" import dealScene -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Dealing: hand cards fanned on top, below three face-up cards on three
+    face-down ones. Labels point at each layer with curved arrows. -#}
+{{ dealScene({ hand: [["back"], ["back"], ["back"]], handNote: r.lgHand,
+  table: [["8", "♥"], ["10", "♣"], ["5", "♦"]], up: r.lgUp, down: r.lgDown }, r.setupAlt) }}
+{%- endmacro %}
 
-  {% call section("setup", r.setupH, r.setupLead) %}
+{% macro swap() -%}
+{%- from "figures.njk" import dealScene -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Swapping: same style as the dealing graphic. The ace from the hand
+    and the 4 on the table (outlined) change places. -#}
+{{ dealScene({ hand: [["6", "♥"], ["A", "♠", "gold"], ["J", "♦"]], handNote: r.swHand, swap: true,
+  table: [["4", "♦", "gold"], ["9", "♣"], ["K", "♥"]], up: r.swUp }, r.swAlt) }}
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.rankH }}</h3>
-    <p class="lead">{{ r.rankLead | safe }}</p>
-    <div class="ranks" role="img" aria-label="{{ r.rankAlt }}">
-      {{ cardRow([["2","♠"],["3","♥"],["4","♣"],["5","♦"],["6","♠"],["7","♥"],["8","♣"],["9","♦"],["10","♠"],["J","♥"],["Q","♣"],["K","♦"],["A","♠"]]) }}
-    </div>
-    <div class="rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
-    <p>{{ r.rankP | safe }}</p>
+{% macro decide() -%}
+{%- from "blocks.njk" import decide, steps -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{{ decide({ q: r.dq, sub: r.dqs, next: r.dnext, branches: [
+  { h: r.byH, kind: "yes", steps: [r.by1, r.by2] },
+  { h: r.bnH, kind: "no", p: r.bn1, note: r.bnFree }
+] }) }}
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.dealH }}</h3>
-    <p>{{ r.dealP | safe }}</p>
+{% macro specials() -%}
+{%- from "figures.njk" import specials -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set k = t.quick -%}
+{%- set any = { text: k.tagAny, kind: "any" } -%}
+{%- set order = { text: k.tagOrder, kind: "order" } -%}
+{{ specials([
+  { cards: [["2", "♣"]], h: r.sp2h, p: r.sp2p, tag: any, note: k.default ~ ": 2" },
+  { cards: [["3", "♥"]], h: r.sp3h, p: r.sp3p, tag: any, note: k.default ~ ": 3" },
+  { cards: [["7", "♠"]], h: r.sp7h, p: r.sp7p, tag: order, note: k.default ~ ": 7" },
+  { cards: [["8", "♥"]], h: r.sp8h, p: r.sp8p, tag: order, note: k.default ~ ": 8" },
+  { cards: [["10", "♦"]], h: r.sp10h, p: r.sp10p, tag: any, note: k.default ~ ": 10" },
+  { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], h: r.sp4h, p: r.sp4p }
+], k.sp4extra) }}
+{%- endmacro %}
 
-    {#- Dealing: hand cards fanned on top, below three face-up cards on three
-        face-down ones. Labels point at each layer with curved arrows. -#}
-    {{ dealScene({ hand: [["back"], ["back"], ["back"]], handNote: r.lgHand,
-      table: [["8", "♥"], ["10", "♣"], ["5", "♦"]], up: r.lgUp, down: r.lgDown }, r.setupAlt) }}
-
-    <p>{{ r.setupP | safe }}</p>
-  {% endcall %}
-
-  {% call section("swap", r.swH, r.swLead) %}
-    {#- Swapping: same style as the dealing graphic. The ace from the hand
-        and the 4 on the table (outlined) change places. -#}
-    {{ dealScene({ hand: [["6", "♥"], ["A", "♠", "gold"], ["J", "♦"]], handNote: r.swHand, swap: true,
-      table: [["4", "♦", "gold"], ["9", "♣"], ["K", "♥"]], up: r.swUp }, r.swAlt) }}
-
-    {{ steps(r.swapS) }}
-    <p>{{ r.swWhy | safe }}</p>
-  {% endcall %}
-
-  {% call section("how-to-play", r.playH) %}
-
-    <h3 class="sub first">{{ r.startH }}</h3>
-    <p>{{ r.startP | safe }}</p>
-
-    <h3 class="sub">{{ r.turnH }}</h3>
-    <p>{{ r.turnLead | safe }}</p>
-    {{ decide({ q: r.dq, sub: r.dqs, next: r.dnext, branches: [
-      { h: r.byH, kind: "yes", steps: [r.by1, r.by2] },
-      { h: r.bnH, kind: "no", p: r.bn1, note: r.bnFree }
-    ] }) }}
-  {% endcall %}
-
-  {%- set k = t.quick -%}
-  {%- set any = { text: k.tagAny, kind: "any" } -%}
-  {%- set order = { text: k.tagOrder, kind: "order" } -%}
-  {% call section("special-cards", r.spH, r.spLead) %}
-    {{ specials([
-      { cards: [["2", "♣"]], h: r.sp2h, p: r.sp2p, tag: any, note: k.default ~ ": 2" },
-      { cards: [["3", "♥"]], h: r.sp3h, p: r.sp3p, tag: any, note: k.default ~ ": 3" },
-      { cards: [["7", "♠"]], h: r.sp7h, p: r.sp7p, tag: order, note: k.default ~ ": 7" },
-      { cards: [["8", "♥"]], h: r.sp8h, p: r.sp8p, tag: order, note: k.default ~ ": 8" },
-      { cards: [["10", "♦"]], h: r.sp10h, p: r.sp10p, tag: any, note: k.default ~ ": 10" },
-      { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], h: r.sp4h, p: r.sp4p }
-    ], k.sp4extra) }}
-  {% endcall %}
-
-  {% call section("scoring", r.endH) %}
-
-    <h3 class="sub first">{{ r.e1h }}</h3>
-    <p>{{ r.e1p | safe }}</p>
-
-    <h3 class="sub">{{ r.e2h }}</h3>
-    <p>{{ r.e2p | safe }}</p>
-    {#- Order once the hand is empty: hand, then face-up, then face-down cards.
-        Same style as the dealing graphic. -#}
-    {{ phaseSteps([
-      { cards: [["5", "♥"], ["9", "♠"]], layout: "fan", h: r.ph1b, p: r.ph1s },
-      { cards: [["K", "♠"], ["A", "♦"]], layout: "stacks", h: r.ph2b, p: r.ph2s },
-      { cards: [["back"], ["back"]], layout: "backs", h: r.ph3b, p: r.ph3s }
-    ]) }}
-
-    <h3 class="sub">{{ r.e3h }}</h3>
-    <p>{{ r.e3p | safe }}</p>
-
-    <h3 class="sub">{{ r.e4h }}</h3>
-    <p>{{ r.e4p | safe }}</p>
-
-    <h3 class="sub">{{ r.e5h }}</h3>
-    <p>{{ r.e5p | safe }}</p>
-  {% endcall %}
-
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro scoring() -%}
+{%- from "figures.njk" import phaseSteps -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Order once the hand is empty: hand, then face-up, then face-down cards.
+    Same style as the dealing graphic. -#}
+{{ phaseSteps([
+  { cards: [["5", "♥"], ["9", "♠"]], layout: "fan", h: r.ph1b, p: r.ph1s },
+  { cards: [["K", "♠"], ["A", "♦"]], layout: "stacks", h: r.ph2b, p: r.ph2s },
+  { cards: [["back"], ["back"]], layout: "backs", h: r.ph3b, p: r.ph3s }
+]) }}
+{%- endmacro %}

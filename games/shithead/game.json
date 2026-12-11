@@ -7,8 +7,32 @@
   "status": "live",
   "languages": ["en", "cs", "da", "de", "es", "es-419", "fr", "it", "nl", "nb", "pl", "pt", "pt-br", "fi", "sv"],
   "pages": ["rules", "strategy", "quickstart", "play"],
-  "sections": ["setup", "swap", "how-to-play", "special-cards", "scoring", "variants", "faq", "practice"],
-  "strategySections": ["principle", "swap", "early-game", "middle-game", "endgame", "using-special-cards", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "sub": "rankH" }, { "lead": "rankLead" }, { "figure": "ranks" }, { "p": "rankP" }, { "sub": "dealH" }, { "p": "dealP" }, { "figure": "setup" }, { "p": "setupP" }] },
+    { "id": "swap", "h": "swH", "lead": "swLead", "content": [{ "figure": "swap" }, { "steps": "swapS" }, { "p": "swWhy" }] },
+    { "id": "how-to-play", "h": "playH", "content": [{ "sub": "startH" }, { "p": "startP" }, { "sub": "turnH" }, { "p": "turnLead" }, { "figure": "decide" }] },
+    { "id": "special-cards", "h": "spH", "lead": "spLead", "content": [{ "figure": "specials" }] },
+    { "id": "scoring", "h": "endH", "content": [{ "sub": "e1h" }, { "p": "e1p" }, { "sub": "e2h" }, { "p": "e2p" }, { "figure": "scoring" }, { "sub": "e3h" }, { "p": "e3p" }, { "sub": "e4h" }, { "p": "e4p" }, { "sub": "e5h" }, { "p": "e5p" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [] },
+    { "id": "swap", "h": "swapH", "lead": "swapLead", "content": [{ "sub": "upH" }, { "strats": "up" }, { "warn": "notUp" }, { "figure": "swap" }] },
+    { "id": "early-game", "h": "phases.0.h", "content": [{ "strats": "phases.0.items" }] },
+    { "id": "middle-game", "h": "phases.1.h", "content": [{ "strats": "phases.1.items" }] },
+    { "id": "endgame", "h": "phases.2.h", "content": [{ "strats": "phases.2.items" }] },
+    { "id": "using-special-cards", "h": "spH", "lead": "spLead", "content": [{ "figure": "usingSpecialCards" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "≥" },
+      { "block": "/rules.spH", "content": [{ "figure": "chSpecials" }] },
+      { "block": "rankH", "content": [{ "figure": "chRanks" }, { "p": "/rules.rankLead" }] }
+    ]
+  },
   "related": [],
   "players": { "min": 2, "max": 10 },
   "duration": "10–20 min",

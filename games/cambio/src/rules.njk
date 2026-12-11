@@ -1,102 +1,93 @@
-{%- from "blocks.njk" import section, decide, steps, variants, faq, sheetCta -%}
-{#- Rules page, one per language. Sections follow the course of a round:
-    setup, card values, one turn, card powers, stacking, calling Cambio, scoring,
-    then variants and FAQ. Texts in i18n, styles in src/assets/styles.css. -#}
-{%- from "card.njk" import card -%}
-{%- from "figures.njk" import specials, cardPoints, cardSquare, cardSum -%}
+{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro setup() -%}
+{%- from "figures.njk" import cardSquare -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
+{#- Dealing: four cards face down in a square. Only the two near you are
+    peeked at once (shown face up and outlined). -#}
+{{ cardSquare({ cards: [["back"], ["back"], ["8", "♠", "gold"], ["3", "♦", "gold"]],
+  far: r.setupFar, near: r.setupNear }, r.setupAlt) }}
+{%- endmacro %}
 
-<main class="wrap">
+{% macro cardPoints() -%}
+{%- from "figures.njk" import cardPoints -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{{ cardPoints([
+  { cards: [["★", "", "joker"]], value: "0", label: r.valuesJoker },
+  { cards: [["K", "♥"]], value: "−1", label: r.valuesRedKing },
+  { cards: [["A", "♠"]], value: "1", label: r.valuesAce },
+  { cards: [["2", "♣"], ["10", "♦"]], value: "2–10", label: r.valuesNumber },
+  { cards: [["J", "♣"], ["Q", "♥"]], value: "10", label: r.valuesFace },
+  { cards: [["K", "♠"]], value: "10", label: r.valuesBlackKing }
+], style="boxes") }}
+{%- endmacro %}
 
-  {% call section("setup", r.setupH, r.setupLead) %}
+{% macro decide() -%}
+{%- from "blocks.njk" import decide -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{{ decide({ q: r.turnDq, sub: r.turnDqs, next: r.turnNext, branches: [
+  { h: r.turnKeepH, p: r.turnKeepP },
+  { h: r.turnDropH, p: r.turnDropP }
+] }) }}
+{%- endmacro %}
 
-    {#- Dealing: four cards face down in a square. Only the two near you are
-        peeked at once (shown face up and outlined). -#}
-    {{ cardSquare({ cards: [["back"], ["back"], ["8", "♠", "gold"], ["3", "♦", "gold"]],
-      far: r.setupFar, near: r.setupNear }, r.setupAlt) }}
+{% macro specials() -%}
+{%- from "figures.njk" import specials -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{{ specials([
+  { cards: [["7", "♥"], ["8", "♣"]], h: r.powersPeekH, p: r.powersPeekP },
+  { cards: [["9", "♠"], ["10", "♦"]], h: r.powersSpyH, p: r.powersSpyP },
+  { cards: [["J", "♦"], ["Q", "♠"]], h: r.powersBlindH, p: r.powersBlindP },
+  { cards: [["K", "♣"], ["K", "♠"]], h: r.powersLookH, p: r.powersLookP }
+], group="overlap") }}
+<p class="sp-extra">{{ r.powersNote | safe }}</p>
+{%- endmacro %}
 
-    {{ steps(r.setupS) }}
-  {% endcall %}
+{% macro stackvis() -%}
+{%- from "blocks.njk" import variants -%}
+{%- from "card.njk" import card -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- A 6 lies on the discard pile; a known 6 from a hand goes on top. -#}
+<div class="stackvis" role="img" aria-label="{{ r.stackingAlt }}">
+  <div class="sv-pile">
+    {{ card("6", "♣", "sm") }}
+    <p class="dv-note">{{ r.stackingPile | safe }}</p>
+  </div>
+  <svg class="sv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M60 30 C 44 6, 24 4, 8 16"/><path d="M17 10 L7 17 L19 21"/></svg>
+  <div class="sv-pile">
+    {{ card("6", "♥", "sm", "gold") }}
+    <p class="dv-note">{{ r.stackingMine | safe }}</p>
+  </div>
+</div>
+<ul class="variants">
+  <li>{{ r.stackingOwn | safe }}</li>
+  <li>{{ r.stackingOther | safe }}</li>
+  <li>{{ r.stackingWrong | safe }}</li>
+</ul>
+{%- endmacro %}
 
-  {% call section("values", r.valuesH, r.valuesLead) %}
-    {{ cardPoints([
-      { cards: [["★", "", "joker"]], value: "0", label: r.valuesJoker },
-      { cards: [["K", "♥"]], value: "−1", label: r.valuesRedKing },
-      { cards: [["A", "♠"]], value: "1", label: r.valuesAce },
-      { cards: [["2", "♣"], ["10", "♦"]], value: "2–10", label: r.valuesNumber },
-      { cards: [["J", "♣"], ["Q", "♥"]], value: "10", label: r.valuesFace },
-      { cards: [["K", "♠"]], value: "10", label: r.valuesBlackKing }
-    ], style="boxes") }}
-    <p>{{ r.valuesP | safe }}</p>
-  {% endcall %}
+{% macro cardSum() -%}
+{%- from "card.njk" import card -%}
+{%- from "figures.njk" import cardSum -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Example hand: A + 3 + red king + 7 = 10 points. -#}
+{{ cardSum([
+  { card: ["A", "♦"], value: "1" }, { card: ["3", "♠"], value: "3" },
+  { card: ["K", "♥"], value: "−1" }, { card: ["7", "♣"], value: "7" }
+], "= 10 " ~ r.scoringPoints, r.scoringAlt) }}
+{%- endmacro %}
 
-  {% call section("how-to-play", r.turnH) %}
-    <h3 class="sub first">{{ r.turnStartH }}</h3>
-    <p>{{ r.turnStartP | safe }}</p>
-
-    <h3 class="sub">{{ r.turnOneH }}</h3>
-    {{ decide({ q: r.turnDq, sub: r.turnDqs, next: r.turnNext, branches: [
-      { h: r.turnKeepH, p: r.turnKeepP },
-      { h: r.turnDropH, p: r.turnDropP }
-    ] }) }}
-    <p>{{ r.turnMemo | safe }}</p>
-  {% endcall %}
-
-  {% call section("powers", r.powersH, r.powersLead) %}
-    {{ specials([
-      { cards: [["7", "♥"], ["8", "♣"]], h: r.powersPeekH, p: r.powersPeekP },
-      { cards: [["9", "♠"], ["10", "♦"]], h: r.powersSpyH, p: r.powersSpyP },
-      { cards: [["J", "♦"], ["Q", "♠"]], h: r.powersBlindH, p: r.powersBlindP },
-      { cards: [["K", "♣"], ["K", "♠"]], h: r.powersLookH, p: r.powersLookP }
-    ], group="overlap") }}
-    <p class="sp-extra">{{ r.powersNote | safe }}</p>
-  {% endcall %}
-
-  {% call section("stacking", r.stackingH, r.stackingLead) %}
-    {#- A 6 lies on the discard pile; a known 6 from a hand goes on top. -#}
-    <div class="stackvis" role="img" aria-label="{{ r.stackingAlt }}">
-      <div class="sv-pile">
-        {{ card("6", "♣", "sm") }}
-        <p class="dv-note">{{ r.stackingPile | safe }}</p>
-      </div>
-      <svg class="sv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M60 30 C 44 6, 24 4, 8 16"/><path d="M17 10 L7 17 L19 21"/></svg>
-      <div class="sv-pile">
-        {{ card("6", "♥", "sm", "gold") }}
-        <p class="dv-note">{{ r.stackingMine | safe }}</p>
-      </div>
-    </div>
-    <ul class="variants">
-      <li>{{ r.stackingOwn | safe }}</li>
-      <li>{{ r.stackingOther | safe }}</li>
-      <li>{{ r.stackingWrong | safe }}</li>
-    </ul>
-    <p>{{ r.stackingP | safe }}</p>
-  {% endcall %}
-
-  {% call section("cambio", r.cambioH, r.cambioLead) %}
-    {{ steps(r.cambioS) }}
-    <h3 class="sub">{{ r.cambioTieH }}</h3>
-    <p>{{ r.cambioTieP | safe }}</p>
-    <h3 class="sub">{{ r.cambioEmptyH }}</h3>
-    <p>{{ r.cambioEmptyP | safe }}</p>
-  {% endcall %}
-
-  {% call section("scoring", r.scoringH, r.scoringLead) %}
-    {#- Example hand: A + 3 + red king + 7 = 10 points. -#}
-    {{ cardSum([
-      { card: ["A", "♦"], value: "1" }, { card: ["3", "♠"], value: "3" },
-      { card: ["K", "♥"], value: "−1" }, { card: ["7", "♣"], value: "7" }
-    ], "= 10 " ~ r.scoringPoints, r.scoringAlt) }}
-    <p>{{ r.scoringP | safe }}</p>
-
-    {#- Hinweis auf den Online-Block (scoresheet/) -#}
-    {{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
-  {% endcall %}
-
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro sheetCta() -%}
+{%- from "blocks.njk" import sheetCta -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Hinweis auf den Online-Block (scoresheet/) -#}
+{{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
+{%- endmacro %}

@@ -1,104 +1,83 @@
-{%- from "blocks.njk" import section, steps, variants, faq -%}
-{#- Rules page, one per language. Texts in i18n/*.json (keys under "rules"),
-    playing cards from the core macros in card.njk. -#}
-{%- from "card.njk" import card, cardRow -%}
-{%- from "figures.njk" import check, rankLadder, swapCards -%}
+{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro decks() -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
+<ul class="decks">
+  <li><b>{{ r.deck1n }}</b><span>{{ r.deck1 | safe }}</span></li>
+  <li><b>{{ r.deck2n }}</b><span>{{ r.deck2 | safe }}</span></li>
+</ul>
+{%- endmacro %}
 
-<main class="wrap">
+{% macro ranks() -%}
+{%- from "card.njk" import card, cardRow -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- 32-card pack: 7 lowest, ace highest. -#}
+<div class="ranks" role="img" aria-label="{{ r.rankAlt }}">
+  {{ cardRow([["7","♣"],["8","♥"],["9","♠"],["10","♦"],["J","♣"],["Q","♥"],["K","♠"],["A","♦"]]) }}
+</div>
+<div class="rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
+{%- endmacro %}
 
-  {% call section("setup", r.setupH, r.setupLead) %}
-    <ul class="decks">
-      <li><b>{{ r.deck1n }}</b><span>{{ r.deck1 | safe }}</span></li>
-      <li><b>{{ r.deck2n }}</b><span>{{ r.deck2 | safe }}</span></li>
-    </ul>
+{% macro check() -%}
+{%- from "figures.njk" import check -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- What may go on a pair of nines: a higher pair yes, a single ace or three of a kind no. -#}
+{{ check({ q: r.ckQ, top: { cards: [["9", "♠"], ["9", "♥"]], p: r.ckTop }, items: [
+  { ok: true, cards: [["J", "♦"], ["J", "♣"]], p: r.ckYes },
+  { ok: false, cards: [["A", "♣"]], p: r.ckNo1 },
+  { ok: false, cards: [["Q", "♠"], ["Q", "♥"], ["Q", "♦"]], p: r.ckNo2 }
+] }) }}
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.rankH }}</h3>
-    <p class="lead">{{ r.rankLead | safe }}</p>
-    {#- 32-card pack: 7 lowest, ace highest. -#}
-    <div class="ranks" role="img" aria-label="{{ r.rankAlt }}">
-      {{ cardRow([["7","♣"],["8","♥"],["9","♠"],["10","♦"],["J","♣"],["Q","♥"],["K","♠"],["A","♦"]]) }}
-    </div>
-    <div class="rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
-    <p>{{ r.rankP | safe }}</p>
+{% macro trick() -%}
+{%- from "card.njk" import card -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- One trick, move by move. Dana's kings are not beaten, she wins the trick. -#}
+<ol class="trick" aria-label="{{ r.trickAlt }}">
+  {%- for m in [
+    [r.pA, [["8","♣"],["8","♥"]]],
+    [r.pB, [["10","♠"],["10","♦"]]],
+    [r.pC, []],
+    [r.pD, [["K","♣"],["K","♥"]]],
+    [r.pA, []],
+    [r.pB, []],
+    [r.pC, []]
+  ] %}
+  <li class="{{ 'tr-pass' if not m[1].length }}{{ ' tr-win' if loop.index == 4 }}">
+    <span class="tr-who">{{ m[0] }}</span>
+    {%- if m[1].length %}
+    <span class="tr-cards" aria-hidden="true">{% for c in m[1] %}{{ card(c[0], c[1], "xs", pip=false) }}{% endfor %}</span>
+    <span class="tr-what">{{ m[1][0][0] }} {{ m[1][1][0] }}</span>
+    {%- else %}
+    <span class="tr-what">{{ r.pass }}</span>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ol>
+<p class="tr-note">{{ r.trickNote | safe }}</p>
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.dealH }}</h3>
-    <p>{{ r.dealP | safe }}</p>
-  {% endcall %}
+{% macro rankLadder() -%}
+{%- from "figures.njk" import rankLadder -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{{ rankLadder([
+  { icon: "👑", h: r.rk1, p: r.rk1w }, { icon: "🎩", h: r.rk2, p: r.rk2w }, { icon: "🧑‍🌾", h: r.rk3, p: r.rk3w },
+  { icon: "😬", h: r.rk4, p: r.rk4w }, { icon: "🍑", h: r.rk5, p: r.rk5w }
+]) }}
+{%- endmacro %}
 
-  {% call section("how-to-play", r.playH) %}
-
-    <h3 class="sub first">{{ r.startH }}</h3>
-    <p>{{ r.startP | safe }}</p>
-
-    <h3 class="sub">{{ r.turnH }}</h3>
-    {{ steps(r.playS) }}
-
-    {#- What may go on a pair of nines: a higher pair yes, a single ace or three of a kind no. -#}
-    {{ check({ q: r.ckQ, top: { cards: [["9", "♠"], ["9", "♥"]], p: r.ckTop }, items: [
-      { ok: true, cards: [["J", "♦"], ["J", "♣"]], p: r.ckYes },
-      { ok: false, cards: [["A", "♣"]], p: r.ckNo1 },
-      { ok: false, cards: [["Q", "♠"], ["Q", "♥"], ["Q", "♦"]], p: r.ckNo2 }
-    ] }) }}
-
-    <h3 class="sub">{{ r.trickH }}</h3>
-    <p>{{ r.trickP | safe }}</p>
-    {#- One trick, move by move. Dana's kings are not beaten, she wins the trick. -#}
-    <ol class="trick" aria-label="{{ r.trickAlt }}">
-      {%- for m in [
-        [r.pA, [["8","♣"],["8","♥"]]],
-        [r.pB, [["10","♠"],["10","♦"]]],
-        [r.pC, []],
-        [r.pD, [["K","♣"],["K","♥"]]],
-        [r.pA, []],
-        [r.pB, []],
-        [r.pC, []]
-      ] %}
-      <li class="{{ 'tr-pass' if not m[1].length }}{{ ' tr-win' if loop.index == 4 }}">
-        <span class="tr-who">{{ m[0] }}</span>
-        {%- if m[1].length %}
-        <span class="tr-cards" aria-hidden="true">{% for c in m[1] %}{{ card(c[0], c[1], "xs", pip=false) }}{% endfor %}</span>
-        <span class="tr-what">{{ m[1][0][0] }} {{ m[1][1][0] }}</span>
-        {%- else %}
-        <span class="tr-what">{{ r.pass }}</span>
-        {%- endif %}
-      </li>
-      {%- endfor %}
-    </ol>
-    <p class="tr-note">{{ r.trickNote | safe }}</p>
-
-    <h3 class="sub">{{ r.outH }}</h3>
-    <p>{{ r.outP | safe }}</p>
-  {% endcall %}
-
-  {% call section("scoring", r.ranksH, r.ranksLead) %}
-    {{ rankLadder([
-      { icon: "👑", h: r.rk1, p: r.rk1w }, { icon: "🎩", h: r.rk2, p: r.rk2w }, { icon: "🧑‍🌾", h: r.rk3, p: r.rk3w },
-      { icon: "😬", h: r.rk4, p: r.rk4w }, { icon: "🍑", h: r.rk5, p: r.rk5w }
-    ]) }}
-    <p>{{ r.ranksP | safe }}</p>
-
-    <h3 class="sub">{{ r.endH }}</h3>
-    <p>{{ r.endP | safe }}</p>
-
-    <h3 class="sub">{{ r.gameH }}</h3>
-    <p>{{ r.gameP | safe }}</p>
-  {% endcall %}
-
-  {% call section("swap", r.swH, r.swLead) %}
-    {#- The asshole hands over the two highest cards, the king gives back two he chooses. -#}
-    {{ swapCards({ from: ["🍑", r.rk5], to: ["👑", r.rk1],
-      give: { cards: [["A", "♠", "gold"], ["K", "♥", "gold"]], p: r.swGive },
-      back: { cards: [["7", "♦"], ["8", "♣"]], p: r.swBack } }, r.swAlt) }}
-
-    {{ steps(r.swapS) }}
-    <p>{{ r.swWhy | safe }}</p>
-  {% endcall %}
-
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro swapCards() -%}
+{%- from "figures.njk" import swapCards -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- The asshole hands over the two highest cards, the king gives back two he chooses. -#}
+{{ swapCards({ from: ["🍑", r.rk5], to: ["👑", r.rk1],
+  give: { cards: [["A", "♠", "gold"], ["K", "♥", "gold"]], p: r.swGive },
+  back: { cards: [["7", "♦"], ["8", "♣"]], p: r.swBack } }, r.swAlt) }}
+{%- endmacro %}

@@ -1,68 +1,52 @@
-{%- from "blocks.njk" import section, strats, mistakes -%}
-{%- from "card.njk" import card, stack -%}
-{%- from "figures.njk" import specials -%}
-{%- set t = lang.t -%}
-{%- set s = t.strategy -%}
-
-{#- Hand fan for the swap example: three small cards, swapped ones outlined. -#}
+{#- Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus lang.t. -#}
+{%- from "card.njk" import card -%}
 {%- macro fan(cards) -%}
 <div class="dv-fan">{% for c in cards %}{{ card(c[0], c[1], "sm", c[2]) }}{% endfor %}</div>
 {%- endmacro -%}
 
+{% macro swap() -%}
+{%- from "card.njk" import card, stack -%}
+{%- set t = lang.t -%}
+{%- set s = t.strategy -%}
+{#- Swap example: before and after. 10 and king from the hand change places
+    with 4 and 8 on the table (outlined). -#}
+<figure class="swapex">
+  <figcaption>{{ s.exH }}</figcaption>
+  <div class="sx-pair" role="img" aria-label="{{ s.exAlt }}">
+    <div class="sx-panel">
+      <p class="sx-title">{{ s.exBefore }}</p>
+      <p class="sx-label">{{ s.exHand }}</p>
+      {{ fan([["10", "♥", "gold"], ["K", "♠", "gold"], ["5", "♣"]]) }}
+      <p class="sx-label">{{ s.exUp }}</p>
+      <div class="dv-table">{{ stack("4", "♦", "gold") }}{{ stack("8", "♣", "gold") }}{{ stack("Q", "♥") }}</div>
+    </div>
+    <svg class="sx-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 H38"/><path d="M28 13 L40 24 L28 35"/></svg>
+    <div class="sx-panel">
+      <p class="sx-title">{{ s.exAfter }}</p>
+      <p class="sx-label">{{ s.exHand }}</p>
+      {{ fan([["4", "♦", "gold"], ["8", "♣", "gold"], ["5", "♣"]]) }}
+      <p class="sx-label">{{ s.exUp }}</p>
+      <div class="dv-table">{{ stack("10", "♥", "gold") }}{{ stack("K", "♠", "gold") }}{{ stack("Q", "♥") }}</div>
+    </div>
+  </div>
+  <p>{{ s.exWhy | safe }}</p>
+  <div class="sx-variant">
+    <div class="sx-mini" role="img" aria-label="{{ s.exVariantAlt }}">{{ card("10", "♥", "xs") }}{{ card("6", "♠", "xs") }}{{ card("6", "♦", "xs") }}</div>
+    <p>{{ s.exVariant | safe }}</p>
+  </div>
+</figure>
+{%- endmacro %}
 
-<main class="wrap">
-  {{ section("principle", s.principleH, s.principle) }}
-
-  {% call section("swap", s.swapH, s.swapLead) %}
-    <h3 class="sub first">{{ s.upH }}</h3>
-    {{ strats(s.up) }}
-    <p class="notup">{{ s.notUp | safe }}</p>
-
-    {#- Swap example: before and after. 10 and king from the hand change places
-        with 4 and 8 on the table (outlined). -#}
-    <figure class="swapex">
-      <figcaption>{{ s.exH }}</figcaption>
-      <div class="sx-pair" role="img" aria-label="{{ s.exAlt }}">
-        <div class="sx-panel">
-          <p class="sx-title">{{ s.exBefore }}</p>
-          <p class="sx-label">{{ s.exHand }}</p>
-          {{ fan([["10", "♥", "gold"], ["K", "♠", "gold"], ["5", "♣"]]) }}
-          <p class="sx-label">{{ s.exUp }}</p>
-          <div class="dv-table">{{ stack("4", "♦", "gold") }}{{ stack("8", "♣", "gold") }}{{ stack("Q", "♥") }}</div>
-        </div>
-        <svg class="sx-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 H38"/><path d="M28 13 L40 24 L28 35"/></svg>
-        <div class="sx-panel">
-          <p class="sx-title">{{ s.exAfter }}</p>
-          <p class="sx-label">{{ s.exHand }}</p>
-          {{ fan([["4", "♦", "gold"], ["8", "♣", "gold"], ["5", "♣"]]) }}
-          <p class="sx-label">{{ s.exUp }}</p>
-          <div class="dv-table">{{ stack("10", "♥", "gold") }}{{ stack("K", "♠", "gold") }}{{ stack("Q", "♥") }}</div>
-        </div>
-      </div>
-      <p>{{ s.exWhy | safe }}</p>
-      <div class="sx-variant">
-        <div class="sx-mini" role="img" aria-label="{{ s.exVariantAlt }}">{{ card("10", "♥", "xs") }}{{ card("6", "♠", "xs") }}{{ card("6", "♦", "xs") }}</div>
-        <p>{{ s.exVariant | safe }}</p>
-      </div>
-    </figure>
-  {% endcall %}
-
-  {%- for phase in s.phases %}
-
-  {% call section(phase.id, phase.h) %}
-    {{ strats(phase.items) }}
-  {% endcall %}
-  {%- endfor %}
-
-  {% call section("using-special-cards", s.spH, s.spLead) %}
-    {%- set suits = { "2": "♣", "3": "♥", "7": "♠", "8": "♥", "10": "♦" } %}
-    {%- set items = [] %}
-    {%- for sp in s.sp %}
-    {%- set cards = ([["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]] if sp.rank == "four" else [[sp.rank, suits[sp.rank]]]) %}
-    {%- set _ = items.push({ cards: cards, h: sp.h, p: sp.p, list: sp.items }) %}
-    {%- endfor %}
-    {{ specials(items) }}
-  {% endcall %}
-
-  {{ mistakes(s) }}
-</main>
+{% macro usingSpecialCards() -%}
+{%- from "figures.njk" import specials -%}
+{%- set t = lang.t -%}
+{%- set s = t.strategy -%}
+{%- set suits = { "2": "♣", "3": "♥", "7": "♠", "8": "♥", "10": "♦" } %}
+{%- set items = [] %}
+{%- for sp in s.sp %}
+{%- set cards = ([["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]] if sp.rank == "four" else [[sp.rank, suits[sp.rank]]]) %}
+{%- set _ = items.push({ cards: cards, h: sp.h, p: sp.p, list: sp.items }) %}
+{%- endfor %}
+{{ specials(items) }}
+{%- endmacro %}

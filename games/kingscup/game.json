@@ -5,8 +5,33 @@
   "status": "draft",
   "languages": ["en", "cs", "da", "de", "es", "es-419", "fr", "it", "nl", "nb", "pl", "pt", "pt-br", "fi", "sv"],
   "pages": ["rules", "strategy", "quickstart"],
-  "sections": ["setup", "how-to-play", "cards", "kings", "safe", "variants", "faq", "practice"],
-  "strategySections": ["principle", "ring", "cards", "kings", "pace", "mistakes"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": ["setup1", "setup2", "setup3", "setup4"] }, { "p": "setupP" }] },
+    { "id": "how-to-play", "h": "turnH", "lead": "turnLead", "content": [{ "steps": "playS" }, { "sub": "breakH" }, { "p": "breakP" }] },
+    { "id": "cards", "h": "cardsH", "lead": "cardsLead", "content": [{ "figure": "cards" }, { "note": "cardsP" }] },
+    { "id": "kings", "h": "kingsH", "lead": "kingsLead", "content": [{ "figure": "kings" }, { "sub": "endH" }, { "p": "endP" }] },
+    { "id": "safe", "h": "safeH", "lead": "safeLead", "content": [{ "figure": "safe" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "ring", "h": "ringH", "lead": "ringLead", "content": [{ "strats": "ringItems" }] },
+    { "id": "cards", "h": "cardsH", "lead": "cardsLead", "content": [{ "figure": "cards" }] },
+    { "id": "kings", "h": "kingsH", "lead": "kingsLead", "content": [{ "strats": "kingsItems" }] },
+    { "id": "pace", "h": "paceH", "lead": "paceLead", "content": [{ "strats": "paceItems" }, { "figure": "notup" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "two": false,
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "1" },
+      { "block": "cardsH", "content": [{ "figure": "cards" }] },
+      { "block": "/rules.kingsH", "content": [{ "figure": "chRows" }] },
+      { "figure": "sheet" }
+    ]
+  },
   "related": [],
   "players": { "min": 3, "max": 12 },
   "duration": "30–60 min",

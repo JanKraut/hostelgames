@@ -1,95 +1,84 @@
-{%- from "blocks.njk" import section, steps, variants, faq, sheetCta -%}
-{#- Regelseite, eine pro Sprache. Abschnitte von oben nach unten: Aufbau, Dein Zug,
-    Oberer Block, Unterer Block, Punkte & Ende, Varianten, FAQ, Teilen. -#}
-{%- from "dice.njk" import die, dice -%}
+{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro sheetCta() -%}
+{%- from "blocks.njk" import sheetCta -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Hinweis auf den Online-Block (scoresheet/) -#}
+{{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
+{%- endmacro %}
+
+{% macro rolls() -%}
+{%- from "dice.njk" import dice -%}
 {%- from "figures.njk" import rolls -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
+{{ rolls([
+  { n: r.exR1, dice: [2, [5, "held"], [5, "held"], 1, [5, "held"]] },
+  { n: r.exR2, dice: [[5, "held"], [5, "held"], [5, "held"], 3, 6] },
+  { n: r.exR3, dice: [[5, "held"], [5, "held"], [5, "held"], [5, "held"], 2] }
+], r.exAlt) }}
+{%- endmacro %}
 
-<main class="wrap">
+{% macro upper() -%}
+{%- from "dice.njk" import die -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+<ul class="upper" role="list">
+  {%- for n in range(1, 7) %}
+  <li>
+    {{ die(n, "xs") }}
+    <b>{{ r["up" ~ n] }}</b>
+    <span class="up-goal">3 × {{ n }} = {{ 3 * n }}</span>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
 
-  {% call section("setup", r.setupH, r.setupLead) %}
-    <ul class="rules">
-      <li>{{ r.setup1 | safe }}</li>
-      <li>{{ r.setup2 | safe }}</li>
-      <li>{{ r.setup3 | safe }}</li>
-    </ul>
-    <p>{{ r.setupP | safe }}</p>
-    {#- Hinweis auf den Online-Block (scoresheet/) -#}
-    {{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}
-  {% endcall %}
+{% macro bonus() -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+<div class="bonus">
+  <div class="bonus-n">+35</div>
+  <p>{{ r.bonusP | safe }}</p>
+</div>
+{%- endmacro %}
 
-  {% call section("how-to-play", r.turnH, r.turnLead) %}
-    {{ steps(r.playS) }}
-
-    {#- Beispielzug: Fünfen sammeln. Gold = beiseitegelegt. -#}
-    <h3 class="sub">{{ r.exH }}</h3>
-    {{ rolls([
-      { n: r.exR1, dice: [2, [5, "held"], [5, "held"], 1, [5, "held"]] },
-      { n: r.exR2, dice: [[5, "held"], [5, "held"], [5, "held"], 3, 6] },
-      { n: r.exR3, dice: [[5, "held"], [5, "held"], [5, "held"], [5, "held"], 2] }
-    ], r.exAlt) }}
-    <p>{{ r.exP | safe }}</p>
-
-    <h3 class="sub">{{ r.strikeH }}</h3>
-    <p>{{ r.strikeP | safe }}</p>
-  {% endcall %}
-
-  {% call section("upper", r.upH, r.upLead) %}
-    <ul class="upper" role="list">
-      {%- for n in range(1, 7) %}
-      <li>
-        {{ die(n, "xs") }}
-        <b>{{ r["up" ~ n] }}</b>
-        <span class="up-goal">3 × {{ n }} = {{ 3 * n }}</span>
-      </li>
-      {%- endfor %}
-    </ul>
-    <p>{{ r.upP | safe }}</p>
-    <div class="bonus">
-      <div class="bonus-n">+35</div>
-      <p>{{ r.bonusP | safe }}</p>
+{% macro boxes() -%}
+{%- from "dice.njk" import dice -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Name, Bedingung, Beispielwurf (gold = zählt), Punkte. -#}
+<div class="boxes">
+  {%- for b in [
+    ["three", [[4, "held"], [4, "held"], [4, "held"], 2, 6], "t"],
+    ["four", [[6, "held"], [6, "held"], [6, "held"], [6, "held"], 1], "t"],
+    ["full", [[3, "held"], [3, "held"], [3, "held"], [5, "held"], [5, "held"]], "25"],
+    ["small", [[1, "held"], [2, "held"], [3, "held"], [4, "held"], 4], "30"],
+    ["large", [[2, "held"], [3, "held"], [4, "held"], [5, "held"], [6, "held"]], "40"],
+    ["kniffel", [[2, "held"], [2, "held"], [2, "held"], [2, "held"], [2, "held"]], "50"],
+    ["chance", [6, 5, 3, 3, 1], "t"]
+  ] %}
+  <div class="box">
+    <div class="box-head">
+      <h3>{{ r["lb_" ~ b[0] ~ "H"] }}</h3>
+      <span class="box-pts">{% if b[2] == "t" %}{{ r.ptsTotal }}{% else %}{{ b[2] }}{% endif %}</span>
     </div>
-  {% endcall %}
+    <p>{{ r["lb_" ~ b[0] ~ "P"] | safe }}</p>
+    {{ dice(b[1], "xs") }}
+  </div>
+  {%- endfor %}
+</div>
+{%- endmacro %}
 
-  {% call section("lower", r.lowH, r.lowLead) %}
-    {#- Name, Bedingung, Beispielwurf (gold = zählt), Punkte. -#}
-    <div class="boxes">
-      {%- for b in [
-        ["three", [[4, "held"], [4, "held"], [4, "held"], 2, 6], "t"],
-        ["four", [[6, "held"], [6, "held"], [6, "held"], [6, "held"], 1], "t"],
-        ["full", [[3, "held"], [3, "held"], [3, "held"], [5, "held"], [5, "held"]], "25"],
-        ["small", [[1, "held"], [2, "held"], [3, "held"], [4, "held"], 4], "30"],
-        ["large", [[2, "held"], [3, "held"], [4, "held"], [5, "held"], [6, "held"]], "40"],
-        ["kniffel", [[2, "held"], [2, "held"], [2, "held"], [2, "held"], [2, "held"]], "50"],
-        ["chance", [6, 5, 3, 3, 1], "t"]
-      ] %}
-      <div class="box">
-        <div class="box-head">
-          <h3>{{ r["lb_" ~ b[0] ~ "H"] }}</h3>
-          <span class="box-pts">{% if b[2] == "t" %}{{ r.ptsTotal }}{% else %}{{ b[2] }}{% endif %}</span>
-        </div>
-        <p>{{ r["lb_" ~ b[0] ~ "P"] | safe }}</p>
-        {{ dice(b[1], "xs") }}
-      </div>
-      {%- endfor %}
-    </div>
-  {% endcall %}
-
-  {% call section("scoring", r.scoreH, r.scoreLead) %}
-    <ol class="sum">
-      <li><span>{{ r.sum1 }}</span><b>{{ r.sum1v }}</b></li>
-      <li><span>{{ r.sum2 }}</span><b>{{ r.sum2v }}</b></li>
-      <li><span>{{ r.sum3 }}</span><b>{{ r.sum3v }}</b></li>
-      <li class="total"><span>{{ r.sum4 }}</span><b>{{ r.sum4v }}</b></li>
-    </ol>
-    <h3 class="sub">{{ r.endH }}</h3>
-    <p>{{ r.endP | safe }}</p>
-  {% endcall %}
-
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro sum() -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+<ol class="sum">
+  <li><span>{{ r.sum1 }}</span><b>{{ r.sum1v }}</b></li>
+  <li><span>{{ r.sum2 }}</span><b>{{ r.sum2v }}</b></li>
+  <li><span>{{ r.sum3 }}</span><b>{{ r.sum3v }}</b></li>
+  <li class="total"><span>{{ r.sum4 }}</span><b>{{ r.sum4v }}</b></li>
+</ol>
+{%- endmacro %}

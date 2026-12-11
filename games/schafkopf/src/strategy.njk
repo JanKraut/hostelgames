@@ -1,54 +1,35 @@
-{%- from "blocks.njk" import section, strats, mistakes -%}
-{#- Strategieseite für Schafkopf: Grundprinzip, Hand bewerten (drei Beispielhände), Sau rufen,
-    als Spieler, als Gegenspieler, Schmieren & Zählen, Wenz & Solo, Fehler. Texte unter
-    `strategy`. Karten mit französischen Farben und den Rang-Buchstaben aus rules.rO/rU/rK/rA
-    (wie auf der Regelseite). -#}
-{%- from "card.njk" import card, cardRow -%}
-{%- from "figures.njk" import ruleCards, hands -%}
+{#- Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro hand() -%}
+{%- from "figures.njk" import hands -%}
 {%- set t = lang.t -%}
 {%- set s = t.strategy -%}
 {%- set r = t.rules -%}
-{%- set O = r.rO -%}{%- set U = r.rU -%}{%- set K = r.rK -%}{%- set A = r.rA -%}
+{%- set O = r.rO -%}
+{%- set U = r.rU -%}
+{%- set K = r.rK -%}
+{%- set A = r.rA -%}
+{#- Drei Beispielhände mit je acht Karten: Trümpfe links, dann die Farben. -#}
+{%- set hs = [] %}
+{%- for h in [
+    ["Sau", [[O, "♠"], [U, "♣"], [U, "♦"], [A, "♥"], ["9", "♥"], [A, "♣"], ["10", "♣"], ["7", "♠"]]],
+    ["Wenz", [[U, "♣"], [U, "♠"], [A, "♦"], ["10", "♦"], [K, "♦"], ["9", "♦"], [A, "♣"], [A, "♠"]]],
+    ["Solo", [[O, "♣"], [O, "♠"], [U, "♣"], [U, "♠"], [U, "♦"], [A, "♥"], ["10", "♥"], [A, "♣"]]]
+  ] %}{% set _ = hs.push({ h: s["hand" ~ h[0] ~ "H"], cards: h[1], p: s["hand" ~ h[0] ~ "P"] }) %}{% endfor %}
+{{ hands(hs, s.handAlt) }}
+{%- endmacro %}
 
-
-<main class="wrap">
-  {% call section("principle", s.principleH, s.principle) %}
-    {{ strats(s.principleItems) }}
-  {% endcall %}
-
-  {% call section("hand", s.handH, s.handLead) %}
-    {#- Drei Beispielhände mit je acht Karten: Trümpfe links, dann die Farben. -#}
-    {%- set hs = [] %}
-    {%- for h in [
-        ["Sau", [[O, "♠"], [U, "♣"], [U, "♦"], [A, "♥"], ["9", "♥"], [A, "♣"], ["10", "♣"], ["7", "♠"]]],
-        ["Wenz", [[U, "♣"], [U, "♠"], [A, "♦"], ["10", "♦"], [K, "♦"], ["9", "♦"], [A, "♣"], [A, "♠"]]],
-        ["Solo", [[O, "♣"], [O, "♠"], [U, "♣"], [U, "♠"], [U, "♦"], [A, "♥"], ["10", "♥"], [A, "♣"]]]
-      ] %}{% set _ = hs.push({ h: s["hand" ~ h[0] ~ "H"], cards: h[1], p: s["hand" ~ h[0] ~ "P"] }) %}{% endfor %}
-    {{ hands(hs, s.handAlt) }}
-    <p class="notup">{{ s.handNote | safe }}</p>
-  {% endcall %}
-
-  {% call section("calling", s.callH, s.callLead) %}
-    {{ strats(s.callItems) }}
-  {% endcall %}
-
-  {% call section("player", s.playerH, s.playerLead) %}
-    {{ strats(s.playerItems) }}
-  {% endcall %}
-
-  {% call section("defending", s.defH, s.defLead) %}
-    {{ strats(s.defItems) }}
-  {% endcall %}
-
-  {% call section("points", s.ptsH, s.ptsLead) %}
-    {{ strats(s.ptsItems) }}
-  {% endcall %}
-
-  {% call section("wenz-solo", s.soloH, s.soloLead) %}
-    {%- set rc = [] %}
-    {%- for g in [[U, "♣"], [U, "♦"], [O, "♣"], [A, "♠"]] %}{% set _ = rc.push({ card: [g[0], g[1]], h: s["solo" ~ loop.index ~ "h"], p: s["solo" ~ loop.index ~ "p"] }) %}{% endfor %}
-    {{ ruleCards(rc) }}
-  {% endcall %}
-
-  {{ mistakes(s) }}
-</main>
+{% macro wenzSolo() -%}
+{%- from "card.njk" import card -%}
+{%- from "figures.njk" import ruleCards -%}
+{%- set t = lang.t -%}
+{%- set s = t.strategy -%}
+{%- set r = t.rules -%}
+{%- set O = r.rO -%}
+{%- set U = r.rU -%}
+{%- set A = r.rA -%}
+{%- set rc = [] %}
+{%- for g in [[U, "♣"], [U, "♦"], [O, "♣"], [A, "♠"]] %}{% set _ = rc.push({ card: [g[0], g[1]], h: s["solo" ~ loop.index ~ "h"], p: s["solo" ~ loop.index ~ "p"] }) %}{% endfor %}
+{{ ruleCards(rc) }}
+{%- endmacro %}

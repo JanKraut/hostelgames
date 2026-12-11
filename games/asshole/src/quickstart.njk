@@ -1,28 +1,20 @@
-{#- Quickstart: kompakter Spickzettel für einen Handybildschirm – Grundregel,
-    Kartenfolge (7 bis Ass), Ränge und Kartentausch („drücken“). Texte unter `quick`. -#}
-{%- from "blocks.njk" import cheatSheet, chRule, chBlock, chRows -%}
+{#- Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro chRanks() -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
+<div class="ch-ranks" role="img" aria-label="{{ r.rankAlt }}">
+  {%- for c in [["7","♣"],["8","♥"],["9","♠"],["10","♦"],["J","♣"],["Q","♥"],["K","♠"],["A","♦","top"]] %}
+  <span class="ch-card{% if c[1] in '♥♦' %} r{% endif %}{% if c[2] %} {{ c[2] }}{% endif %}" aria-hidden="true">{{ c[0] }}<small>{{ c[1] }}</small></span>
+  {%- endfor %}
+</div>
+<div class="ch-rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
+{%- endmacro %}
+
+{% macro chRows() -%}
+{%- from "blocks.njk" import chRows -%}
+{%- set t = lang.t -%}
 {%- set k = t.quick -%}
-
-<main class="wrap quick">
-  {% call cheatSheet(k.h) %}
-      {{ chRule("&gt;", k.ruleH, k.rule) }}
-
-      {% call chBlock(r.rankH) %}
-        <div class="ch-ranks" role="img" aria-label="{{ r.rankAlt }}">
-          {%- for c in [["7","♣"],["8","♥"],["9","♠"],["10","♦"],["J","♣"],["Q","♥"],["K","♠"],["A","♦","top"]] %}
-          <span class="ch-card{% if c[1] in '♥♦' %} r{% endif %}{% if c[2] %} {{ c[2] }}{% endif %}" aria-hidden="true">{{ c[0] }}<small>{{ c[1] }}</small></span>
-          {%- endfor %}
-        </div>
-        <div class="ch-rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
-        <p>{{ k.rankNote | safe }}</p>
-      {% endcall %}
-
-      {% call chBlock(k.swapH) %}
-        {{ chRows([["👑↔🍑", k.swap1], ["🎩↔😬", k.swap2], ["🧑‍🌾", k.swap3]]) }}
-      {% endcall %}
-  {% endcall %}
-
-  {% include "quiz.njk" %}
-</main>
+{{ chRows([["👑↔🍑", k.swap1], ["🎩↔😬", k.swap2], ["🧑‍🌾", k.swap3]]) }}
+{%- endmacro %}

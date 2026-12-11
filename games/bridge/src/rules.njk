@@ -1,130 +1,108 @@
-{%- from "blocks.njk" import section, steps, variants, faq -%}
-{%- from "card.njk" import card, cardRow -%}
-{%- from "figures.njk" import tariff -%}
-{#- Regelseite, eine pro Sprache. Abschnitte: Aufbau & Tisch, Reizen, Spielablauf & Dummy,
-    Wertung & Rubber, Varianten, FAQ, Teilen.
-    Texte in i18n/*.json (unter "rules"). Karten aus card.njk im Core. -#}
+{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
+    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t. -#}
+
+{% macro compass() -%}
 {%- set t = lang.t -%}
 {%- set r = t.rules -%}
+{#- Vier Spieler am Tisch: Nord & Süd sitzen gegenüber und spielen zusammen gegen Ost & West. -#}
+<div class="compass wood" role="img" aria-label="{{ r.tableAlt }}">
+  <div class="seat seat-n pair-a"><b>{{ r.seatN }}</b><span>{{ r.pairNS }}</span></div>
+  <div class="seat seat-w pair-b"><b>{{ r.seatW }}</b><span>{{ r.pairEW }}</span></div>
+  <div class="table-mid">{{ r.tableCenter }}</div>
+  <div class="seat seat-e pair-b"><b>{{ r.seatE }}</b><span>{{ r.pairEW }}</span></div>
+  <div class="seat seat-s pair-a"><b>{{ r.seatS }}</b><span>{{ r.pairNS }}</span></div>
+</div>
+{%- endmacro %}
 
-<main class="wrap">
+{% macro ranks() -%}
+{%- from "card.njk" import cardRow -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+<div class="ranks" role="img" aria-label="{{ r.rankAlt }}">
+  {{ cardRow([["2","♣"],["3","♦"],["4","♥"],["5","♠"],["6","♣"],["7","♦"],["8","♥"],["9","♠"],["10","♣"],["J","♦"],["Q","♥"],["K","♠"],["A","♠","gold"]]) }}
+</div>
+<div class="rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
+{%- endmacro %}
 
-  {% call section("setup", r.setupH, r.setupLead) %}
+{% macro suits() -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{#- Rangfolge der Farben in der Reizung: von Treff (niedrig) bis Sans Atout / No Trump (hoch). -#}
+<ul class="suits">
+  {%- for s in [
+    ["♣", "sClub", false],
+    ["♦", "sDia", true],
+    ["♥", "sHeart", true],
+    ["♠", "sSpade", false],
+    [r.sNtSym, "sNt", false]
+  ] %}
+  <li{% if loop.last %} class="suit-nt"{% endif %}>
+    <span class="suit{% if s[2] %} r{% endif %}{% if loop.last %} nt{% endif %}" aria-hidden="true">{{ s[0] }}</span>
+    <b>{{ r[s[1]] }}</b>
+    <span>{{ r[s[1] ~ "S"] }}</span>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
 
-    {#- Vier Spieler am Tisch: Nord & Süd sitzen gegenüber und spielen zusammen gegen Ost & West. -#}
-    <div class="compass wood" role="img" aria-label="{{ r.tableAlt }}">
-      <div class="seat seat-n pair-a"><b>{{ r.seatN }}</b><span>{{ r.pairNS }}</span></div>
-      <div class="seat seat-w pair-b"><b>{{ r.seatW }}</b><span>{{ r.pairEW }}</span></div>
-      <div class="table-mid">{{ r.tableCenter }}</div>
-      <div class="seat seat-e pair-b"><b>{{ r.seatE }}</b><span>{{ r.pairEW }}</span></div>
-      <div class="seat seat-s pair-a"><b>{{ r.seatS }}</b><span>{{ r.pairNS }}</span></div>
-    </div>
+{% macro auctionWrap() -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+<div class="auction-wrap">
+  <table class="auction" aria-label="{{ r.aucAlt }}">
+    <thead>
+      <tr>
+        <th scope="col">{{ r.seatN }}</th>
+        <th scope="col">{{ r.seatE }}</th>
+        <th scope="col">{{ r.seatS }}</th>
+        <th scope="col">{{ r.seatW }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="bid bid-r">1♥</span></td>
+        <td class="bid-pass">{{ r.aucPass }}</td>
+        <td><span class="bid bid-r">2♥</span></td>
+        <td class="bid-pass">{{ r.aucPass }}</td>
+      </tr>
+      <tr>
+        <td><span class="bid bid-r bid-win">4♥</span></td>
+        <td class="bid-pass">{{ r.aucPass }}</td>
+        <td class="bid-pass">{{ r.aucPass }}</td>
+        <td class="bid-pass">{{ r.aucPass }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="tr-note">{{ r.aucNote | safe }}</p>
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.rankH }}</h3>
-    <p>{{ r.rankLead | safe }}</p>
-    <div class="ranks" role="img" aria-label="{{ r.rankAlt }}">
-      {{ cardRow([["2","♣"],["3","♦"],["4","♥"],["5","♠"],["6","♣"],["7","♦"],["8","♥"],["9","♠"],["10","♣"],["J","♦"],["Q","♥"],["K","♠"],["A","♠","gold"]]) }}
-    </div>
-    <div class="rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>
+{% macro trick() -%}
+{%- from "card.njk" import card -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+<ol class="trick" aria-label="{{ r.trickAlt }}">
+  {%- for m in [
+    [r.seatE, "K", "♠", r.trick1],
+    [r.seatS, "4", "♠", r.trick2],
+    [r.seatW, "A", "♠", r.trick3],
+    [r.seatN, "3", "♥", r.trick4]
+  ] %}
+  <li class="{{ 'tr-win' if loop.last }}">
+    <span class="tr-who">{{ m[0] }}</span>
+    <span class="tr-cards" aria-hidden="true">{{ card(m[1], m[2], "xs", pip=false) }}</span>
+    <span class="tr-say">{{ m[3] }}</span>
+  </li>
+  {%- endfor %}
+</ol>
+<p class="tr-note">{{ r.trickNote | safe }}</p>
+{%- endmacro %}
 
-    <h3 class="sub">{{ r.dealH }}</h3>
-    <p>{{ r.dealP | safe }}</p>
-  {% endcall %}
-
-  {% call section("bidding", r.bidH, r.bidLead) %}
-
-    {#- Rangfolge der Farben in der Reizung: von Treff (niedrig) bis Sans Atout / No Trump (hoch). -#}
-    <ul class="suits">
-      {%- for s in [
-        ["♣", "sClub", false],
-        ["♦", "sDia", true],
-        ["♥", "sHeart", true],
-        ["♠", "sSpade", false],
-        [r.sNtSym, "sNt", false]
-      ] %}
-      <li{% if loop.last %} class="suit-nt"{% endif %}>
-        <span class="suit{% if s[2] %} r{% endif %}{% if loop.last %} nt{% endif %}" aria-hidden="true">{{ s[0] }}</span>
-        <b>{{ r[s[1]] }}</b>
-        <span>{{ r[s[1] ~ "S"] }}</span>
-      </li>
-      {%- endfor %}
-    </ul>
-
-    <h3 class="sub">{{ r.lvlH }}</h3>
-    <p>{{ r.lvlP | safe }}</p>
-
-    {{ steps(r.biddingS) }}
-
-    {#- Beispiel-Reizung: Nord eröffnet 1♥, Süd hebt auf 2♥, Nord reizt Vollspiel 4♥, drei Pässe. -#}
-    <h3 class="sub">{{ r.aucH }}</h3>
-    <div class="auction-wrap">
-      <table class="auction" aria-label="{{ r.aucAlt }}">
-        <thead>
-          <tr>
-            <th scope="col">{{ r.seatN }}</th>
-            <th scope="col">{{ r.seatE }}</th>
-            <th scope="col">{{ r.seatS }}</th>
-            <th scope="col">{{ r.seatW }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="bid bid-r">1♥</span></td>
-            <td class="bid-pass">{{ r.aucPass }}</td>
-            <td><span class="bid bid-r">2♥</span></td>
-            <td class="bid-pass">{{ r.aucPass }}</td>
-          </tr>
-          <tr>
-            <td><span class="bid bid-r bid-win">4♥</span></td>
-            <td class="bid-pass">{{ r.aucPass }}</td>
-            <td class="bid-pass">{{ r.aucPass }}</td>
-            <td class="bid-pass">{{ r.aucPass }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="tr-note">{{ r.aucNote | safe }}</p>
-  {% endcall %}
-
-  {% call section("how-to-play", r.playH, r.playLead) %}
-    {{ steps(r.playS) }}
-
-    {#- Beispielstich im Kontrakt 4♥: Ost spielt K♠, Süd (Dummy) legt 4♠, West übernimmt mit A♠,
-        Nord (Alleinspieler) hat kein Pik und sticht mit 3♥. -#}
-    <h3 class="sub">{{ r.trickH }}</h3>
-    <ol class="trick" aria-label="{{ r.trickAlt }}">
-      {%- for m in [
-        [r.seatE, "K", "♠", r.trick1],
-        [r.seatS, "4", "♠", r.trick2],
-        [r.seatW, "A", "♠", r.trick3],
-        [r.seatN, "3", "♥", r.trick4]
-      ] %}
-      <li class="{{ 'tr-win' if loop.last }}">
-        <span class="tr-who">{{ m[0] }}</span>
-        <span class="tr-cards" aria-hidden="true">{{ card(m[1], m[2], "xs", pip=false) }}</span>
-        <span class="tr-say">{{ m[3] }}</span>
-      </li>
-      {%- endfor %}
-    </ol>
-    <p class="tr-note">{{ r.trickNote | safe }}</p>
-  {% endcall %}
-
-  {% call section("scoring", r.scH, r.scLead) %}
-    {%- set rows = [] %}
-    {%- for i in range(1, 8) %}{% set _ = rows.push([r["sc" ~ i], r["sc" ~ i ~ "v"]]) %}{% endfor %}
-    {{ tariff([r.scWhat, r.scPts], rows) }}
-    <p>{{ r.scP | safe }}</p>
-
-    <h3 class="sub">{{ r.vulH }}</h3>
-    <p>{{ r.vulP | safe }}</p>
-
-    <h3 class="sub">{{ r.scExH }}</h3>
-    <p>{{ r.scExP | safe }}</p>
-  {% endcall %}
-
-  {{ variants(r) }}
-
-  {{ faq(r) }}
-
-  {% include "quiz.njk" %}
-</main>
+{% macro scoring() -%}
+{%- from "figures.njk" import tariff -%}
+{%- set t = lang.t -%}
+{%- set r = t.rules -%}
+{%- set rows = [] %}
+{%- for i in range(1, 8) %}{% set _ = rows.push([r["sc" ~ i], r["sc" ~ i ~ "v"]]) %}{% endfor %}
+{{ tariff([r.scWhat, r.scPts], rows) }}
+{%- endmacro %}
