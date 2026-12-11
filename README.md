@@ -18,18 +18,16 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
 | `hub/src/<name>.njk` | Eigene Seiten des Hubs (Textseiten und Werkzeuge): Liste in `hub/src/_data/hubpages.js`, Rahmen `layouts/hubpage.njk`, Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
 | `hub/src/_includes/hubnav.njk`, `hubmenu.njk` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien in `hub/src/_data/menu.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
-| `scripts/build-all.js` | Baut Hub und alle Spiele in ein gemeinsames `_site/` |
-| `scripts/run.js` | `npm start/test/check -- <slug>` für ein Spiel |
 | `scripts/new-game/` | Legt ein neues Spiel an (`npm run new-game`): `index.js`, Vorlage `template/`, Spielfamilien `families.js` und `families/` |
-| `scripts/run.js`, `scripts/build-all.js` | Starten Prüfung, Build, Dev-Server und Tests eines Spiels (`npm run build -- <slug>` usw.) bzw. bauen alles nach `_site/` |
+| `scripts/run.js`, `scripts/build-all.js` | Starten Prüfung, Build, Dev-Server und Tests eines Spiels oder des Hubs (`npm run build -- <slug|hub>` usw.) bzw. bauen alles nach `_site/`; Befehle und Configs gemeinsam in `scripts/lib/sites.js` |
 | `scripts/compare/` | Vergleichsstand (`npm run compare`): baut einen älteren Stand und den Arbeitsstand und vergleicht beide |
 | `scripts/readme-games.js` | Schreibt die Tabelle „Alle Spiele“ aus den `game.json`-Dateien |
 | `scripts/ci/` | `plan.js` (mit Tests) bestimmt, welche Spiele getestet und deployt werden (geänderte Dateien) |
 | `.github/workflows/ci.yml` | Build und Tests bei jedem Push und Pull Request; auf `main` danach **automatisches Deployment** auf Github Pages |
 
-Die Workspaces (npm) sind `packages/*` und `hub`. Spiele sind keine eigenen Pakete: Sie haben weder `package.json`
-noch Configs. `scripts/run.js` startet Eleventy und Playwright im Ordner des Spiels mit der Konfiguration
-aus dem Core (`packages/core/config/`). Abhängigkeiten werden einmal im Root installiert.
+Einziger Workspace (npm) ist `packages/core`. Spiele und Hub sind keine eigenen Pakete: Sie haben keine
+`package.json`. `scripts/run.js` startet Eleventy und Playwright im Ordner des Spiels mit der Konfiguration
+aus dem Core (`packages/core/config/`), beim Hub mit `hub/eleventy.config.js`. Abhängigkeiten werden einmal im Root installiert.
 
 ### Aufbau eines Spiels
 

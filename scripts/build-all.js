@@ -16,8 +16,9 @@ import { spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
-import games, { ROOT } from "../packages/core/lib/games.js";
+import games from "../packages/core/lib/games.js";
 import { PAGES_PREFIX, PAGES_ORIGIN } from "../packages/core/lib/site.js";
+import { ROOT, commands, site } from "./lib/sites.js";
 
 // npm run build -- <slug>: only that game (or the hub), as for its own domain.
 if (process.argv[2]) {
@@ -25,12 +26,7 @@ if (process.argv[2]) {
   process.exit(result.status ?? 1);
 }
 
-const root = fileURLToPath(ROOT);
-// Eleventy is installed once, in the root node_modules. Games use the core's config.
-const ELEVENTY = join(root, "node_modules/@11ty/eleventy/cmd.cjs");
-const GAME_CONFIG = `--config=${join(root, "packages/core/config/eleventy.js")}`;
-const CHECK_I18N = join(root, "packages/core/scripts/check-i18n.js");
-const OUT = join(root, "_site");
+const OUT = join(ROOT, "_site");
 
 let prefix = process.env.SITE_PATH_PREFIX ?? PAGES_PREFIX;
 if (!prefix.startsWith("/")) prefix = `/${prefix}`;
@@ -50,13 +46,15 @@ const built = games().filter((game) => !indexable || (game.status === "live" && 
 
 rmSync(OUT, { recursive: true, force: true });
 
-run(`hub → ${prefix}`, join(root, "hub"), [process.execPath, ELEVENTY, "--quiet", `--output=${OUT}`], { SITE_PATH_PREFIX: prefix });
-
-for (const game of built) {
-  const dir = fileURLToPath(game.dir);
-  const gamePrefix = `${prefix}${game.path}/`;
-  run(`${game.slug}: check`, dir, [process.execPath, CHECK_I18N]);
-  run(`${game.slug} → ${gamePrefix}`, dir, [process.execPath, ELEVENTY, GAME_CONFIG, "--quiet", `--output=${join(OUT, game.path)}`], { SITE_PATH_PREFIX: gamePrefix });
+/** Check and build of one site (scripts/lib/sites.js) into out, under prefix. */
+function buildSite(name, out, sitePrefix) {
+  const target = site(name);
+  const [check, eleventy] = commands("build", target, ["--quiet", `--output=${out}`]);
+  run(`${name}: check`, target.dir, check);
+  run(`${name} → ${sitePrefix}`, target.dir, eleventy, { SITE_PATH_PREFIX: sitePrefix });
 }
+
+buildSite("hub", OUT, prefix);
+for (const game of built) buildSite(game.slug, join(OUT, game.path), `${prefix}${game.path}/`);
 
 console.log(`\n✓ Built ${built.length} game(s) and the hub into _site/ (path prefix ${prefix})`);

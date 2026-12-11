@@ -12,8 +12,8 @@
 // Texts: one folder per language, one file per page (i18n/<code>/common.json, rules.json …,
 // see lib/texts.js). Messages name the key: rules.setupH lives in <code>/rules.json, h1 in <code>/common.json.
 //
-//   hostelgames-check-i18n [--dir i18n] [--languages <file>] [--templates a.njk,b.njk]
-//                          [--default en] [--strict en,de]
+//   node packages/core/scripts/check-i18n.js [--dir i18n] [--languages <file>] [--templates a.njk,b.njk]
+//                                           [--default en] [--strict en,de]
 //
 // Paths are relative to the current folder (the game's folder). Without --languages the
 // languages of the game come from its game.json (@hostelgames/core/game); without --templates

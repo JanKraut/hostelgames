@@ -4,8 +4,7 @@
   "description": "Hostel Games – card games from every hostel in the world. Monorepo: shared core, one folder per game.",
   "type": "module",
   "workspaces": [
-    "packages/*",
-    "hub"
+    "packages/*"
   ],
   "scripts": {
     "build": "node scripts/build-all.js",
