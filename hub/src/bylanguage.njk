@@ -13,7 +13,9 @@ layout: layouts/hub.njk
 {%- set t = lang.t -%}
 {%- set p = t.language -%}
 {%- set f = t.filter -%}
-{%- set langs = filters.languages(lang.code) -%}
+{#- Languages with their games and counts: hub/lib/view.js languages. -#}
+{%- set v = views.languages(lang) -%}
+{%- set langs = v.langs -%}
 
 {{ secnav(t.navLabel, t.navMore, [
   ["languages", p.listNav],
@@ -22,21 +24,19 @@ layout: layouts/hub.njk
 
 <main class="wrap">
   <section id="languages">
-    <h2>{{ p.listH | replace("{n}", langs.length) }}</h2>
+    <h2>{{ v.heading }}</h2>
     <p class="lead">{{ p.lead | safe }}</p>
     <ul class="langjump">
       {%- for l in langs %}
-      {%- set n = l.games.length %}
-      <li><a href="#lang-{{ l.code }}"><span class="langjump-flag" aria-hidden="true">{{ l.flag }}</span><span class="langjump-name" lang="{{ l.code }}">{{ l.name }}</span><small>{{ (f.countOne if n == 1 else f.count) | replace("{n}", n) }}</small></a></li>
+      <li><a href="#lang-{{ l.code }}"><span class="langjump-flag" aria-hidden="true">{{ l.flag }}</span><span class="langjump-name" lang="{{ l.code }}">{{ l.name }}</span><small>{{ l.count }}</small></a></li>
       {%- endfor %}
     </ul>
   </section>
 
   {%- for l in langs %}
-  {%- set n = l.games.length %}
   <section id="lang-{{ l.code }}" class="langsec">
     <h2><span aria-hidden="true">{{ l.flag }}</span> <span lang="{{ l.code }}">{{ l.name }}</span></h2>
-    <p class="hubnote">{{ (p.inOne if n == 1 else p.inMany) | replace("{n}", n) }}</p>
+    <p class="hubnote">{{ l.inText }}</p>
     {{ gameLinks(l.games, lang, t, site, l.code) }}
   </section>
   {%- endfor %}

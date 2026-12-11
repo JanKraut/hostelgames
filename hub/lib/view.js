@@ -1,0 +1,331 @@
+// What the templates of hostelgames.com show, worked out without a template: links to games, names,
+// player counts, the menu, the footer and the content of each filter page. The templates in hub/src/
+// only print what these functions return (as the core's lib/view.js does for the game pages).
+//
+//   hubView(data)   the functions bound to the hub's data (hubData in hub/lib/data.js), global `views`
+//
+// The plain helpers below (gameHref, gameName …) only work with what they are given.
+
+/** Icons of the games coming soon among "Popular" (icon names of hubmenu-macros.njk; default "die"). */
+export const SOON_ICONS = { busfahrer: "bus", beerpong: "pong", neverhaveiever: "hand" };
+
+/** "{n} games" style texts: every {name} replaced by values[name] (all occurrences, like Nunjucks replace). */
+export function fill(text, values) {
+  let out = text ?? "";
+  for (const [name, value] of Object.entries(values)) out = out.replaceAll(`{${name}}`, () => String(value));
+  return out;
+}
+
+/** "1 game" / "{n} games": countOne for exactly one, otherwise count. */
+export const countText = (texts, n) => fill(n === 1 ? texts.countOne : texts.count, { n });
+
+/** Folder of a game: its own domain on hostelgames.com, else /<path>/ next to the hub (also in the preview). */
+export const gameBase = (game, site) => (site.indexable && game.domain ? `${game.domain}/` : `/${game.path}/`);
+
+/** Start page of a game in the page's language (if the game has it); sub = a page of the game, e.g. "play/". */
+export const gameHref = (game, lang, site, sub = "") => gameBase(game, site) + (game.languages.includes(lang.code) ? lang.path.replace("/", "") : "") + sub;
+
+/** A game in a given language (language page): its start page in that language. */
+export const gameHrefIn = (game, code, site, sub = "") => gameBase(game, site) + (code === "en" ? "" : `${code}/`) + sub;
+
+/** Name of a game in the page's language (t.games.<slug>.name, from the game's texts), otherwise game.json. */
+export const gameName = (game, t) => t.games?.[game.slug]?.name || game.name;
+
+/** "2–6 players" / "4 players" (texts mPlayers, mPlayersN); "" without "players" in game.json. */
+export function playersText(game, t) {
+  if (!game.players) return "";
+  if (game.players.min === game.players.max) return fill(t.mPlayersN, { n: game.players.min });
+  return fill(t.mPlayers, { min: game.players.min, max: game.players.max });
+}
+
+/** Small picture of a game: cards [rank, suit] → { rank, suit }, numbers → { die }. */
+export const artItems = (items = []) => items.map((a) => (Array.isArray(a) ? { rank: a[0], suit: a[1] } : { die: a }));
+
+/** Start pages of the games for "random game" (data-games): plain strings, a root-relative address
+ *  with the path prefix (HtmlBasePlugin only fixes href, not data-games). */
+export const randomGameUrls = (games, lang, site) =>
+  games.map((game) => {
+    const url = gameHref(game, lang, site);
+    return url[0] === "/" ? site.pathPrefix.slice(0, -1) + url : url;
+  });
+
+/** Head of a hub page (layouts/hub.njk): canonical, alternate links and the folder of the page in
+ *  every language (subpaths, for the language menu and the redirect; null on the start page). */
+export function hubHead(languages, lang, subpath, subpaths) {
+  const folder = (l) => (subpaths ? subpaths[l.code] ?? "" : "");
+  const links = languages.map((l) => ({ hreflang: l.htmlLang, href: l.url + folder(l) }));
+  return {
+    canonical: lang.url + (subpath || ""),
+    alternates: [...links, { hreflang: "x-default", href: languages[0].url + folder(languages[0]) }],
+  };
+}
+
+/** Tile of a game (gametiles.njk): name, tagline, meta line, badges and the link.
+ *  langCode: link to that language version (language page); sub: a page of the game, e.g. "scoresheet/". */
+export function gameTile(game, lang, t, site, langCode = "", sub = "") {
+  const gt = t.games?.[game.slug] ?? {};
+  const players = playersText(game, t);
+  return {
+    name: game.label || gt.name || game.name,
+    tagline: gt.tagline,
+    meta: players + (game.players && game.duration ? " · " : "") + (game.duration ?? ""),
+    soon: Boolean(game.soon),
+    sheet: !game.soon && game.pages.includes("scoresheet"),
+    draft: game.status === "draft" && !game.soon,
+    href: langCode && langCode !== lang.code ? gameHrefIn(game, langCode, site, sub) : gameHref(game, lang, site, sub),
+    hreflang: langCode,
+  };
+}
+
+/** Compact link to a game (gametiles.njk gameLinks): name and link, or "soon" without a link. */
+export function gameLink(game, lang, t, site, langCode = "") {
+  return {
+    name: game.label || (t.games?.[game.slug] ? t.games[game.slug].name : undefined) || game.name,
+    soon: Boolean(game.soon),
+    href: langCode ? gameHrefIn(game, langCode, site) : gameHref(game, lang, site),
+    hreflang: langCode,
+  };
+}
+
+/** The functions the templates call as views.<name>(…), bound to the hub's data. */
+export function hubView({ site, languages, games, categories, filters, filterLimits, hubpages, menu }) {
+  const url = (key, lang) => hubpages.url(key, lang);
+  /** Labels of the "Find" menu by key (menu.findItems). */
+  const findLabel = (m, key) => m.findItems.find((i) => i.key === key)?.label ?? "";
+  /** An entry of the menus: { icon, label, url, sub, soon }. */
+  const entry = (icon, label, href = "", sub = "", soon = false) => ({ icon, label, url: href, sub, soon });
+  const comingNames = (t, keys) => keys.map((key) => t.menu.soon[key]);
+
+  return {
+    gameHref,
+    gameName,
+    playersText,
+    artItems,
+    countText,
+
+    /** <head> of a hub page and the folder of the page in every language. */
+    head(lang, textKey, subpath) {
+      const subpaths = textKey ? hubpages.subpaths(textKey) : null;
+      return { ...hubHead(languages, lang, subpath, subpaths), subpaths };
+    },
+
+    /** Menu of the hub (hubnav.njk on wide screens, hubmenu.njk on phones). */
+    menu(lang) {
+      const t = lang.t;
+      const m = t.menu;
+      const tile = (game) => ({
+        href: gameHref(game, lang, site),
+        art: artItems(menu.art[game.slug]),
+        name: gameName(game, t),
+        players: playersText(game, t),
+        sheet: game.pages.includes("scoresheet"),
+      });
+      return {
+        random: randomGameUrls(games, lang, site),
+        find: [m.findItems.slice(0, 3), m.findItems.slice(3, 6), m.findItems.slice(6, 9)].map((col) =>
+          col.map((f) => entry(f.key, f.label, url(f.key, lang), f.sub, f.key === "finder")),
+        ),
+        categories: menu.categories.map((cat) => {
+          const featured = cat.featured
+            ? {
+                ...m.featured[cat.featured.slug],
+                name: gameName(cat.featured, t),
+                players: playersText(cat.featured, t),
+                play: cat.featured.pages.includes("play"),
+                href: gameHref(cat.featured, lang, site, cat.featured.pages.includes("play") ? "play/" : ""),
+                art: artItems(menu.art[cat.featured.slug]),
+              }
+            : null;
+          return {
+            key: cat.key,
+            label: m[cat.key],
+            popular: cat.popular.map(tile),
+            popularSoon: cat.popularSoon.map((s) => ({ icon: SOON_ICONS[s] || "die", name: m.soon[s], sub: m.soonSub[s] })),
+            more: cat.more.map((e) => (e.game ? { href: gameHref(e.game, lang, site), name: gameName(e.game, t) } : { soon: true, name: m.soon[e.soon] })),
+            sheets: cat.sheets.length ? { href: `${url("sheets", lang)}#${cat.key}`, label: cat.sheets.length > 1 ? m.sheets : m.sheet } : null,
+            // Dice games: a note "no pen needed", printable score sheets and (no featured game yet) the online dice
+            dice: cat.key === "dice",
+            featured,
+            all: { href: url(cat.key, lang), label: m.all[cat.key] },
+          };
+        }),
+        whoStarts: url("whoStarts", lang),
+        offline: url("offline", lang),
+        sheets: url("sheets", lang),
+        online: url("online", lang),
+      };
+    },
+
+    /** Footer of the hub (hubfooter.njk): the four columns as [{ label, url, soon }]. */
+    footer(lang) {
+      const t = lang.t;
+      const m = t.menu;
+      const link = (label, href = "", soon = false) => ({ label, url: href, soon });
+      return {
+        random: randomGameUrls(games, lang, site),
+        popular: menu.footerPopular.map((e) => (e.game ? link(gameName(e.game, t), gameHref(e.game, lang, site)) : link(m.soon[e.soon], "", true))),
+        games: [
+          ...menu.categories.map((cat) => link(m[cat.key], url(cat.key, lang))),
+          link(findLabel(m, "az"), url("az", lang)),
+          link(m.play, url("online", lang)),
+        ],
+        find: ["two", "groups", "quick", "language"].map((key) => link(findLabel(m, key), url(key, lang))),
+        helpers: [
+          link(m.moreItems.whoStarts, url("whoStarts", lang)),
+          link(m.moreItems.sheetsOnline, url("sheets", lang)),
+          link(m.moreItems.offline, url("offline", lang)),
+          link(m.moreItems.print, "", true),
+          link(m.moreItems.quiz, "", true),
+        ],
+      };
+    },
+
+    /** The other filter pages (filterlinks.njk): entries of the "Find" menu that have a page, without this one. */
+    filterLinks(lang, textKey) {
+      return lang.t.menu.findItems.filter((fi) => url(fi.key, lang) && fi.key !== textKey).map((fi) => entry(fi.key, fi.label, url(fi.key, lang), fi.sub));
+    },
+
+    /** Tiles and compact links of games (gametiles.njk). */
+    tile: (game, lang, langCode = "", sub = "") => gameTile(game, lang, lang.t, site, langCode, sub),
+    link: (game, lang, langCode = "") => gameLink(game, lang, lang.t, site, langCode),
+
+    /** QR box of the start page (hubshare.njk): always hostelgames.com, shown as the brand. */
+    share(lang) {
+      const href = `https://hostelgames.com${lang.path}`;
+      return { href, label: href.replace("https://h", "H").replace(/\/$/, "") };
+    },
+
+    /** Start page (index.njk): the big game, quick filters, popular games, the categories with their games. */
+    start(lang) {
+      const t = lang.t;
+      const hero = menu.hero;
+      return {
+        hero: hero && {
+          name: gameName(hero, t),
+          href: gameHref(hero, lang, site),
+          play: hero.pages.includes("play") ? gameHref(hero, lang, site, "play/") : null,
+        },
+        filters: ["two", "groups", "quick", "players", "language"].filter((key) => url(key, lang) && t.menu.findItems.some((i) => i.key === key)).map((key) => ({ href: url(key, lang), label: findLabel(t.menu, key) })),
+        all: url("az", lang),
+        popular: menu.footerPopular.filter((e) => e.game).map((e) => e.game),
+        categories: categories.map((cat) => ({
+          key: cat.key,
+          texts: t.categories[cat.key],
+          all: { href: url(cat.key, lang), label: t.menu.all[cat.key] },
+          games: cat.games.map((game) => {
+            const gt = t.games?.[game.slug] ?? {};
+            const href = gameHref(game, lang, site);
+            const meta = [
+              fill(t.mLanguages, { n: game.languages.length }),
+              ...(game.pages.includes("play") ? [t.mBots] : []),
+              ...(game.players ? [fill(t.mPlayers, { min: game.players.min, max: game.players.max })] : []),
+              ...(game.duration ? [game.duration] : []),
+            ].join(" · ");
+            return {
+              href,
+              name: gt.name || game.name,
+              tagline: gt.tagline,
+              meta,
+              sheet: game.pages.includes("scoresheet") ? `${href}scoresheet/` : null,
+              draft: game.status === "draft",
+            };
+          }),
+        })),
+      };
+    },
+
+    /** Category page (category.njk): its games, links that narrow it down, games coming soon. */
+    category(route, lang) {
+      const t = lang.t;
+      const f = t.filter;
+      const list = filters.withTag(lang.code, route.tag);
+      const menuCat = menu.categories.find((c) => c.key === route.key);
+      const coming = menuCat ? [...menuCat.popularSoon, ...menuCat.more.filter((e) => e.soon).map((e) => e.soon)] : [];
+      const azUrl = url("az", lang);
+      return {
+        list,
+        heading: countText(f, list.length),
+        soonNote: list.some((game) => game.soon),
+        refine: filters.refine
+          .map((tag) => ({ tag, n: filters.countTags(lang.code, [route.tag, tag]) }))
+          .filter((r) => r.n)
+          .map((r) => ({ href: `${azUrl}?c=${route.key}&f=${r.tag}`, label: f.tags[r.tag], n: r.n })),
+        coming: comingNames(t, coming),
+      };
+    },
+
+    /** Filter page (filter.njk): its games, heading, games coming soon, about text with the thresholds. */
+    filter(route, lang) {
+      const t = lang.t;
+      const f = t.filter;
+      const p = t[route.key];
+      const list = filters.withTag(lang.code, route.tag);
+      return {
+        list,
+        heading: list.length ? countText(f, list.length) : f.gamesNav,
+        // "Play online": the tiles open the game itself (page play/), not its rules
+        sub: route.tag === "online" ? "play/" : "",
+        soonNote: list.some((game) => game.soon),
+        coming: comingNames(t, filters.tagSoon[route.key] ?? []),
+        about: (p.about ?? []).map((para) => fill(para, { max: filterLimits.quickMax, min: filterLimits.groupMin })),
+      };
+    },
+
+    /** All games A–Z (allgames.njk): letters with their games, filter buttons, count. */
+    az(lang) {
+      const t = lang.t;
+      const all = filters.byLang[lang.code];
+      const groups = [];
+      for (const game of all) {
+        const group = groups.find((g) => g.letter === game.letter);
+        if (group) group.games.push(game);
+        else groups.push({ letter: game.letter, id: `letter-${game.letter === "#" ? "num" : game.letter.toLowerCase()}`, games: [game] });
+      }
+      return {
+        groups,
+        nav: [...groups.map((g) => [g.id, g.letter]), ["faq", t.filter.faqNav]],
+        cats: ["cards", "dice", "drinking"].map((key) => ({ key, label: t.categories[key].name })),
+        tags: filters.chips.filter((tag) => !["cards", "dice", "drinking"].includes(tag)).map((tag) => ({ tag, label: t.filter.tags[tag] })),
+        count: countText(t.filter, all.length),
+      };
+    },
+
+    /** Games by number of players (byplayers.njk). */
+    players(lang) {
+      const t = lang.t;
+      const p = t.players;
+      const max = filters.playersMax;
+      return filters.players(lang.code).map((sec) => ({
+        id: `players-${sec.n}`,
+        jump: sec.n === "more" ? fill(p.moreShort, { n: max }) : sec.n,
+        heading: sec.n === "more" ? fill(p.moreH, { n: max }) : fill(sec.n === 1 ? p.oneH : p.nH, { n: sec.n }),
+        count: sec.games.length ? countText(t.filter, sec.games.length) : "",
+        games: sec.games,
+      }));
+    },
+
+    /** Games by language (bylanguage.njk). */
+    languages(lang) {
+      const t = lang.t;
+      const langs = filters.languages(lang.code).map((l) => ({
+        ...l,
+        count: countText(t.filter, l.games.length),
+        inText: fill(l.games.length === 1 ? t.language.inOne : t.language.inMany, { n: l.games.length }),
+      }));
+      return { langs, heading: fill(t.language.listH, { n: langs.length }) };
+    },
+
+    /** Online score sheets (sheets.njk): one section per category that has one. */
+    sheets(lang) {
+      const t = lang.t;
+      const cats = ["cards", "dice", "drinking"]
+        .filter((c) => filters.countTags(lang.code, [c, "scoresheet"]))
+        .map((c) => ({ key: c, label: t.categories[c].name, games: filters.withTags(lang.code, [c, "scoresheet"]) }));
+      return {
+        cats,
+        nav: [...cats.map((c) => [c.key, c.label]), ["about", t.sheets.aboutNav], ["faq", t.filter.faqNav]],
+        soonNote: filters.withTag(lang.code, "scoresheet").some((game) => game.soon),
+      };
+    },
+  };
+}

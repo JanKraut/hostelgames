@@ -1,6 +1,6 @@
 // Every page of a site with its address, independent of the static site generator: which page
 // exists in which language, under which address, with which title and description. Eleventy uses
-// it for pagination and permalinks (eleventy.js for games, hub/src/_data/routes.js for the hub);
+// it for pagination and permalinks (eleventy.js for games, hub/lib/data.js for the hub);
 // another generator can build the same list of pages from it (e.g. getStaticPaths in Astro).
 //
 // A route: { page | key, lang, subpath, path, title, description, … }

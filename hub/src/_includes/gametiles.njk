@@ -3,37 +3,31 @@
     A game coming soon (not live on hostelgames.com) has no link and a "soon" badge.
     langCode: link to this language version of the game (language page); default: the page's language.
     sub: a page of the game instead of its start page, e.g. "scoresheet/". -#}
-{%- from "hubmenu-macros.njk" import gameHref, players -%}
+{#- Name, meta line, badges and link of a tile: hub/lib/view.js tile / link. -#}
 
 {% macro gameTile(game, lang, t, site, langCode="", sub="") -%}
-{%- set gt = t.games[game.slug] or {} -%}
+{%- set g = views.tile(game, lang, langCode, sub) -%}
 {%- set inner -%}
-  <span class="game-name">{{ game.label or gt.name or game.name }}</span>
-  {%- if gt.tagline %}
-  <span class="game-tagline">{{ gt.tagline }}</span>
+  <span class="game-name">{{ g.name }}</span>
+  {%- if g.tagline %}
+  <span class="game-tagline">{{ g.tagline }}</span>
   {%- endif %}
   <span class="game-meta">
-    {{- players(game, t) }}{% if game.players and game.duration %} · {% endif %}{{ game.duration }}
+    {{- g.meta }}
   </span>
-  {%- if game.soon %}
+  {%- if g.soon %}
   <span class="game-soonbadge">{{ t.menu.soonBadge }}</span>
-  {%- elif "scoresheet" in game.pages %}
+  {%- elif g.sheet %}
   <span class="game-sheet">{{ t.mSheet }}</span>
   {%- endif %}
-  {%- if game.status == "draft" and not game.soon %}
+  {%- if g.draft %}
   <span class="game-draft">{{ t.draft }}</span>
   {%- endif %}
 {%- endset -%}
-{%- if game.soon -%}
+{%- if g.soon -%}
 <div class="game game-soon">{{ inner | safe }}</div>
 {%- else -%}
-{#- Link to another language version: the start page of the game in that language. -#}
-{%- set href = gameHref(game, lang, site, sub) | trim -%}
-{%- if langCode and langCode != lang.code -%}
-{%- set base = (game.domain + '/' if (site.indexable and game.domain) else '/' + game.path + '/') -%}
-{%- set href = base + ('' if langCode == 'en' else langCode + '/') + sub -%}
-{%- endif -%}
-<a class="game" href="{{ href }}"{% if langCode %} hreflang="{{ langCode }}"{% endif %}>{{ inner | safe }}</a>
+<a class="game" href="{{ g.href }}"{% if g.hreflang %} hreflang="{{ g.hreflang }}"{% endif %}>{{ inner | safe }}</a>
 {%- endif -%}
 {%- endmacro %}
 
@@ -42,15 +36,14 @@
 {% macro gameLinks(list, lang, t, site, langCode="") -%}
 <ul class="glinks">
   {%- for game in list %}
-  {%- set name = game.label or (t.games[game.slug].name if t.games[game.slug]) or game.name %}
+  {%- set g = views.link(game, lang, langCode) %}
   <li>
-    {%- if game.soon %}<span class="glink glink-soon">{{ name }} <small>{{ t.menu.soonBadge }}</small></span>
+    {%- if g.soon %}<span class="glink glink-soon">{{ g.name }} <small>{{ t.menu.soonBadge }}</small></span>
     {%- else %}
-    {%- if langCode %}
-    {%- set base = (game.domain + '/' if (site.indexable and game.domain) else '/' + game.path + '/') %}
-    <a class="glink" href="{{ base + ('' if langCode == 'en' else langCode + '/') }}" hreflang="{{ langCode }}">{{ name }}</a>
+    {%- if g.hreflang %}
+    <a class="glink" href="{{ g.href }}" hreflang="{{ g.hreflang }}">{{ g.name }}</a>
     {%- else %}
-    <a class="glink" href="{{ gameHref(game, lang, site) | trim }}">{{ name }}</a>
+    <a class="glink" href="{{ g.href }}">{{ g.name }}</a>
     {%- endif %}
     {%- endif -%}
   </li>

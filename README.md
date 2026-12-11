@@ -16,8 +16,9 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `packages/core/` | **`@hostelgames/core`**: gemeinsamer Kern aller Seiten, siehe [README](packages/core/README.md) |
 | `games/<slug>/` | Ein Spiel, eigene Eleventy-Seite mit `game.json`, Texten, Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
-| `hub/src/<name>.njk` | Eigene Seiten des Hubs (Textseiten und Werkzeuge): Liste in `hub/src/_data/hubpages.js`, Adressen in `_data/routes.js` (`lib/routes.js`), Rahmen `layouts/hub.njk` (Kopf nur dort: `head-start.njk` / `head-page.njk`), Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
-| `hub/src/_includes/hubnav.njk`, `hubmenu.njk` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien in `hub/src/_data/menu.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
+| `hub/lib/` | Daten und Ansichten des Hubs als reine Funktionen, unabhängig vom Generator: `data.js` (`hubData(site)`: Sprachen, eigene Seiten `HUB_PAGES`, Kategorien, Filterseiten, Menü `MENU`), `view.js` (was jede Vorlage zeigt, in den Vorlagen als `views.<name>(…)`). `hub/src/_data/*.js` reichen nur je einen Teil von `hubData` weiter. Tests: `hub/test/` (laufen mit `npm test -w @hostelgames/core`) |
+| `hub/src/<name>.njk` | Eigene Seiten des Hubs (Textseiten und Werkzeuge): Liste `HUB_PAGES` in `hub/lib/data.js`, Adressen aus `hubRoutes` (`packages/core/lib/routes.js`), Rahmen `layouts/hub.njk` (Kopf nur dort: `head-start.njk` / `head-page.njk`), Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
+| `hub/src/_includes/hubnav.njk`, `hubmenu.njk` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien `MENU` in `hub/lib/data.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
 | `scripts/new-game/` | Legt ein neues Spiel an (`npm run new-game`): `index.js`, Vorlage `template/`, Spielfamilien `families.js` und `families/` |
 | `scripts/run.js`, `scripts/build-all.js` | Starten Prüfung, Build, Dev-Server und Tests eines Spiels oder des Hubs (`npm run build -- <slug|hub>` usw.) bzw. bauen alles nach `_site/`; Befehle und Configs gemeinsam in `scripts/lib/sites.js` |
 | `scripts/compare/` | Vergleichsstand (`npm run compare`): baut einen älteren Stand und den Arbeitsstand und vergleicht beide |
@@ -214,7 +215,7 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 `packages/core/lib/games.js`): Kategorie, `two` (2 Personen möglich), `groups` (ab `GROUP_MIN` = 7 Personen),
 `quick` (oberer Wert von `duration` höchstens `QUICK_MAX` = 20 Minuten), `scoresheet`, `online` (`play`),
 dazu von Hand `nogear` (Feld `tags`).
-Ein neues Spiel erscheint so ohne weitere Arbeit auf allen passenden Seiten (`hub/src/_data/filters.js`).
+Ein neues Spiel erscheint so ohne weitere Arbeit auf allen passenden Seiten (`hubFilters` in `hub/lib/data.js`).
 Auf hostelgames.com stehen Spiele im Entwurf dort mit „bald“ und ohne Link.
 
 Eine neue Sprache, die noch kein Spiel hat, kommt zuerst nach `packages/core/lib/languages.js`

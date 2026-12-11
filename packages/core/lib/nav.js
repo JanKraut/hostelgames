@@ -5,7 +5,7 @@
 //                    doesn't have comes from its fallback, e.g. es for es-419, then English)
 //   nav.links("de")  where each menu entry points, for a page in that language
 //
-// Entries point to the overview pages of hostelgames.com (hub/src/_data/hubpages.js), in the page's
+// Entries point to the overview pages of hostelgames.com (HUB_PAGES in hub/lib/data.js), in the page's
 // language if the hub has it, otherwise in English; their folders are translated per language
 // (<key>.slug in hub/i18n/<code>/<key>.json). "Find a game" (game finder) has no page
 // yet and points to the hub start page. Links to other games only name games the site may show: in the preview (GitHub Pages)

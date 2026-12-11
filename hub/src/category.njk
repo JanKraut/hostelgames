@@ -10,19 +10,14 @@ layout: layouts/hub.njk
 {#- Main category page: card, dice or drinking games (filters.categoryEntries; the games come
     from "category" in their game.json). Below the tiles: links that narrow the category down
     (the A–Z list with ?c=<category>&f=<tag>, only tags that at least one game of the category has)
-    and the games of the menu that don't exist yet (_data/menu.js: soon, popularSoon; names menu.soon).
+    and the games of the menu that don't exist yet (MENU in hub/lib/data.js: soon, popularSoon; names menu.soon).
     Texts under <key> (cards, dice, drinking) in the hub's i18n plus the shared texts under `filter`. -#}
 {%- set t = lang.t -%}
 {%- set p = t[route.key] -%}
 {%- set f = t.filter -%}
-{%- set list = filters.withTag(lang.code, route.tag) -%}
-{%- set azUrl = hubpages.url("az", lang) -%}
-{#- (set inside a for loop doesn't reach outside it; push into a list does) -#}
-{%- set found = [] -%}
-{%- for c in menu.categories %}{% if c.key == route.key %}{% set found = (found.push(c), found) %}{% endif %}{% endfor -%}
-{%- set menuCat = found[0] -%}
-{%- set coming = menuCat.popularSoon.slice() if menuCat else [] -%}
-{%- if menuCat %}{% for e in menuCat.more %}{% if e.soon %}{% set coming = (coming.push(e.soon), coming) %}{% endif %}{% endfor %}{% endif -%}
+{#- Games, heading, refine links and games coming soon: hub/lib/view.js category. -#}
+{%- set v = views.category(route, lang) -%}
+{%- set list = v.list -%}
 
 {{ secnav(t.navLabel, t.navMore, [
   ["games", f.gamesNav],
@@ -32,32 +27,26 @@ layout: layouts/hub.njk
 
 <main class="wrap">
   <section id="games">
-    <h2>{{ (f.countOne if list.length == 1 else f.count) | replace("{n}", list.length) }}</h2>
+    <h2>{{ v.heading }}</h2>
     <p class="lead">{{ p.lead | safe }}</p>
     {{ gameTiles(list, lang, t, site) }}
-    {%- if list | selectattr("soon") | length %}
+    {%- if v.soonNote %}
     <p class="hubnote">{{ f.soonNote }}</p>
     {%- endif %}
-
-    {%- set refine = [] %}
-    {%- for tag in filters.refine %}
-    {%- set n = filters.countTags(lang.code, [route.tag, tag]) %}
-    {%- if n %}{% set refine = (refine.push([tag, n]), refine) %}{% endif %}
-    {%- endfor %}
-    {%- if refine.length %}
+    {%- if v.refine.length %}
     <h3 class="refine-h">{{ f.refineH }}</h3>
     <ul class="glinks">
-      {%- for r in refine %}
-      <li><a class="glink" href="{{ azUrl }}?c={{ route.key }}&amp;f={{ r[0] }}">{{ f.tags[r[0]] }} <small>{{ r[1] }}</small></a></li>
+      {%- for r in v.refine %}
+      <li><a class="glink" href="{{ r.href }}">{{ r.label }} <small>{{ r.n }}</small></a></li>
       {%- endfor %}
     </ul>
     {%- endif %}
 
-    {%- if coming.length %}
+    {%- if v.coming.length %}
     <h3 class="refine-h">{{ f.comingH }}</h3>
     <ul class="glinks">
-      {%- for s in coming %}
-      <li><span class="glink glink-soon">{{ t.menu.soon[s] }} <small>{{ t.menu.soonBadge }}</small></span></li>
+      {%- for name in v.coming %}
+      <li><span class="glink glink-soon">{{ name }} <small>{{ t.menu.soonBadge }}</small></span></li>
       {%- endfor %}
     </ul>
     {%- endif %}

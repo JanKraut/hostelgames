@@ -13,7 +13,8 @@ layout: layouts/hub.njk
 {%- set t = lang.t -%}
 {%- set p = t.players -%}
 {%- set f = t.filter -%}
-{%- set sections = filters.players(lang.code) -%}
+{#- Sections with heading, jump label and count: hub/lib/view.js players. -#}
+{%- set sections = views.players(lang) -%}
 
 {{ secnav(t.navLabel, t.navMore, [
   ["numbers", p.listNav],
@@ -26,16 +27,16 @@ layout: layouts/hub.njk
     <p class="lead">{{ p.lead | safe }}</p>
     <ul class="numjump">
       {%- for sec in sections %}
-      <li><a href="#players-{{ sec.n }}">{{ (p.moreShort | replace("{n}", filters.playersMax)) if sec.n == "more" else sec.n }}</a></li>
+      <li><a href="#{{ sec.id }}">{{ sec.jump }}</a></li>
       {%- endfor %}
     </ul>
   </section>
 
   {%- for sec in sections %}
-  <section id="players-{{ sec.n }}" class="langsec">
-    <h2>{{ (p.moreH | replace("{n}", filters.playersMax)) if sec.n == "more" else ((p.oneH if sec.n == 1 else p.nH) | replace("{n}", sec.n)) }}</h2>
+  <section id="{{ sec.id }}" class="langsec">
+    <h2>{{ sec.heading }}</h2>
     {%- if sec.games.length %}
-    <p class="hubnote">{{ (f.countOne if sec.games.length == 1 else f.count) | replace("{n}", sec.games.length) }}</p>
+    <p class="hubnote">{{ sec.count }}</p>
     {{ gameLinks(sec.games, lang, t, site) }}
     {%- else %}
     <p class="hubnote">{{ p.noGame }}</p>

@@ -29,6 +29,7 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
 
 ## Feste Regeln
 - **Bei Arbeit an einem Spiel nur Dateien in `games/<slug>/` ändern.** Fehlt etwas im Core, Jan fragen.
+- **Vorlagen geben nur aus:** Listen bauen, Texte über berechnete Keys suchen und Entscheidungen über mehrere Werte gehören in JavaScript – Core: `packages/core/lib/view.js`, Hub: `hub/lib/` (`data.js`, `view.js`), nicht in `.njk`.
 - **Core-Bausteine nur über die Steckplätze ersetzen** (`src/_includes/`, Liste in `packages/core/lib/slots.js`: `hero-art`, `factsheet-*`, `quiz-stage`, `quiz-data`, `notfound-art`); `npm run check` meldet alles andere.
 - **Eigene Styles nur in `src/assets/styles.css`** (Ausnahme: Bot-Spiel in `src/assets/game/`).
 - **Neue Seite:** in `pages` der `game.json` eintragen; Regeln, Strategie und Kurzanleitung entstehen aus `sections`, `strategySections` und `quickstart` der `game.json`, Werkzeug-Seiten (`scoresheet.njk`, `play.njk`) brauchen ihre Datei in `src/`.

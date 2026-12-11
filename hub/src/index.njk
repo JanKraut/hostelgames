@@ -10,6 +10,8 @@ share: true
     (t.games.<slug>) come from the games' own texts, see _data/languages.js. -#}
 {%- set t = lang.t -%}
 {%- from "gametiles.njk" import gameTile -%}
+{#- Links, names and meta lines: hub/lib/view.js start. -#}
+{%- set v = views.start(lang) -%}
 
 <main class="wrap hub">
   {#- Popular games (menu.footerPopular, games that exist only): heading, quick filters (wide
@@ -22,27 +24,25 @@ share: true
       </div>
       <div class="pop-links">
         <nav class="pop-filters" aria-label="{{ t.popular.filters }}">
-          {%- for key in ["two", "groups", "quick", "players", "language"] %}
-          {%- for i in t.menu.findItems %}{% if i.key == key and hubpages.url(key, lang) %}
-          <a href="{{ hubpages.url(key, lang) }}">{{ i.label }}</a>
-          {%- endif %}{% endfor %}
+          {%- for link in v.filters %}
+          <a href="{{ link.href }}">{{ link.label }}</a>
           {%- endfor %}
         </nav>
-        <a class="ctabtn go" href="{{ hubpages.url('az', lang) }}">{{ t.popular.all }}<span class="go-ic" aria-hidden="true"></span></a>
+        <a class="ctabtn go" href="{{ v.all }}">{{ t.popular.all }}<span class="go-ic" aria-hidden="true"></span></a>
       </div>
     </div>
     <ul class="games">
-      {%- for e in menu.footerPopular %}{% if e.game %}
-      <li>{{ gameTile(e.game, lang, t, site) }}</li>
-      {%- endif %}{% endfor %}
+      {%- for game in v.popular %}
+      <li>{{ gameTile(game, lang, t, site) }}</li>
+      {%- endfor %}
     </ul>
   </section>
 
-  {#- One section per category (src/_data/categories.js: order from CATEGORIES in core,
+  {#- One section per category (hubCategories in hub/lib/data.js: order from CATEGORIES in core,
       games by "category" in their game.json).
       A category without games yet still shows, with a short "coming soon" line. -#}
-  {%- for cat in categories %}
-  {%- set ct = t.categories[cat.key] %}
+  {%- for cat in v.categories %}
+  {%- set ct = cat.texts %}
   <section class="cat" id="{{ cat.key }}" aria-labelledby="{{ cat.key }}-h">
   <h2 id="{{ cat.key }}-h">{{ ct.name }}</h2>
   <p class="cat-lead">{{ ct.lead }}</p>
@@ -51,40 +51,34 @@ share: true
   {%- else %}
   <ul class="games">
     {%- for game in cat.games %}
-    {%- set gt = t.games[game.slug] or {} %}
-    {#- Same language on the game's site, if the game has it. -#}
-    {%- set langPath = lang.path | replace("/", "", 1) if (lang.code in game.languages) else "" %}
     <li>
       {#- Live on hostelgames.com: link to the game's own domain. In the preview (GitHub Pages)
-          the games are built next to the hub, under /<path>/. -#}
-      <a class="game" href="{{ (game.domain + '/' if (site.indexable and game.domain) else '/' + game.path + '/') + langPath }}">
-        <span class="game-name">{{ gt.name or game.name }}</span>
-        {%- if gt.tagline %}
-        <span class="game-tagline">{{ gt.tagline }}</span>
+          the games are built next to the hub, under /<path>/. Same language on the game's site, if the game has it. -#}
+      <a class="game" href="{{ game.href }}">
+        <span class="game-name">{{ game.name }}</span>
+        {%- if game.tagline %}
+        <span class="game-tagline">{{ game.tagline }}</span>
         {%- endif %}
         <span class="game-meta">
-          {{- t.mLanguages | replace("{n}", game.languages.length) }}
-          {%- if "play" in game.pages %} · {{ t.mBots }}{% endif %}
-          {%- if game.players %} · {{ t.mPlayers | replace("{min}", game.players.min) | replace("{max}", game.players.max) }}{% endif %}
-          {%- if game.duration %} · {{ game.duration }}{% endif %}
+          {{- game.meta }}
         </span>
-        {%- if "scoresheet" in game.pages %}
+        {%- if game.sheet %}
         <span class="game-sheet">{{ t.mSheet }}</span>
         {%- endif %}
-        {%- if game.status == "draft" %}
+        {%- if game.draft %}
         <span class="game-draft">{{ t.draft }}</span>
         {%- endif %}
       </a>
       {#- Online-Block (page "scoresheet" in game.json): extra link straight to it. -#}
-      {%- if "scoresheet" in game.pages %}
-      <a class="game-extra" href="{{ (game.domain + '/' if (site.indexable and game.domain) else '/' + game.path + '/') + langPath }}scoresheet/">{{ t.sheetOpen }}</a>
+      {%- if game.sheet %}
+      <a class="game-extra" href="{{ game.sheet }}">{{ t.sheetOpen }}</a>
       {%- endif %}
     </li>
     {%- endfor %}
   </ul>
   {%- endif %}
   {#- Link to the category page (category.njk) -#}
-  <a class="cat-all" href="{{ hubpages.url(cat.key, lang) }}">{{ t.menu.all[cat.key] }} <span aria-hidden="true">→</span></a>
+  <a class="cat-all" href="{{ cat.all.href }}">{{ cat.all.label }} <span aria-hidden="true">→</span></a>
   </section>
   {%- endfor %}
   {#- Last block: QR code for the table (hubshare.njk, qrcode.js through `share: true`) -#}

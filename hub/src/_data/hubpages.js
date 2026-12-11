@@ -1,53 +1,5 @@
-// The hub's own pages besides the start page (text pages and tools). Each page has a folder below
-// every language folder, translated per language: <key>.slug in the hub's i18n, e.g.
-// hostelgames.com/who-goes-first/ and hostelgames.com/de/wer-faengt-an/.
-// Texts of a page: <key> in the hub's i18n (slug, seoT, seoD, h1, sub, …).
-//
-// Games without a domain of their own sit in the same place (hostelgames.com/kniffel/). A clash is
-// unlikely, but the build stops if a folder is a game's path or a language code.
-//
-// New page: add its key here, create hub/src/<name>.njk (front matter: pagination over routes.page.<key>
-// with alias route, layout: layouts/hub.njk – address and title come from _data/routes.js) and its texts
-// in their own file per language: i18n/en/<key>.json, i18n/de/<key>.json (file name = key).
-import games from "@hostelgames/core/games";
-import { LANGUAGE_CODES } from "@hostelgames/core/languages";
-import { translatedSubpaths } from "@hostelgames/core/routes";
-import languages from "./languages.js";
+// The hub's own pages: list, translated folders, addresses (hubPages) – worked out in hub/lib/data.js.
+import { hubData } from "../../lib/data.js";
+import site from "./site.js";
 
-// Filter pages ("Find" menu): az, quick, two, groups, language, players, online, nogear; online score sheets: sheets; category pages: cards, dice,
-// drinking – see _data/filters.js.
-const list = [
-  { key: "offline" },
-  { key: "whoStarts" },
-  { key: "az" },
-  { key: "quick" },
-  { key: "two" },
-  { key: "groups" },
-  { key: "language" },
-  { key: "players" },
-  { key: "online" },
-  { key: "nogear" },
-  { key: "sheets" },
-  { key: "cards" },
-  { key: "dice" },
-  { key: "drinking" },
-];
-
-/** Folder of a page in every language: { en: "who-goes-first/", de: "wer-faengt-an/" } (lib/routes.js). */
-const subpaths = (key) => translatedSubpaths(languages, key);
-
-const taken = new Map(games().map((game) => [game.path, game.slug]));
-for (const { key } of list) {
-  for (const [code, folder] of Object.entries(subpaths(key))) {
-    const slug = folder.slice(0, -1);
-    if (taken.has(slug)) throw new Error(`hub: ${key}.slug (${code}) "${slug}" is the path of game ${taken.get(slug)}`);
-    if (LANGUAGE_CODES.includes(slug)) throw new Error(`hub: ${key}.slug (${code}) "${slug}" is a language code`);
-  }
-}
-
-/** Address of a page in a language (e.g. "/de/schnelle-spiele/"), "" if there is no such page (menu entries without a page). */
-function url(key, lang) {
-  return list.some((page) => page.key === key) ? lang.path + subpaths(key)[lang.code] : "";
-}
-
-export default { list, subpaths, url };
+export default hubData(site).hubpages;
