@@ -40,8 +40,8 @@ liegen nur seine eigenen Inhalte:
 | Pfad | Inhalt |
 | --- | --- |
 | `game.json` | Einzige Quelle für Name, Kategorie, Domain, Status, Sprachen, Seiten, Steckbrief, ähnliche Spiele |
-| `src/index.njk` | Regelseite (`/`, `/de/` …), ohne Front Matter: Adresse, Layout, Titel, Kopf, Weiter-Kästen, Teilen-Box und Footer setzt der Core |
-| `src/strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk` | optionale weitere Seiten, müssen zu `pages` in `game.json` passen |
+| `src/rules.njk`, `strategy.njk`, `quickstart.njk` | nur die **Sonderfälle** der Seite (Makros, aufgerufen mit `{ "figure": "<name>" }` in der `game.json`); ohne Sonderfälle keine Datei. Den Inhalt der Seite (Abschnitte, Absätze, Listen …) baut der Core aus `sections`, `strategySections` und `quickstart` der `game.json` ([Aufbau](docs/core-components.md#inhalt-der-seiten-gamejson-packagescorelibcontentjs), Übersicht: [`docs/sonderfaelle.md`](docs/sonderfaelle.md)) |
+| `src/scoresheet.njk`, `play.njk` | optionale Werkzeug-Seiten (ganze Seiten), müssen zu `pages` in `game.json` passen |
 | `src/_includes/hero-art.njk`, `factsheet-art.njk` | eigene Grafiken für Kopfbereich und Steckbrief (optional: `notfound-art.njk`, `quiz-stage.njk`) |
 | `i18n/<code>/` | Texte pro Sprache, Referenz `en/`; eine Datei pro Seite: `common.json` (oberste Ebene: `h1`, `sub`, `goal`, `seo`, `info`, `nf…` …), `rules.json`, `strategy.json`, `quick.json`, `sheet.json`, `quiz.json` (Dateiname = Key) |
 | `src/assets/favicon.svg`, `styles.css` | Favicon und eigene Styles zusätzlich zu `core.css` (optional z. B. `quiz.js`, `scoresheet.js`, `game/`) |
@@ -161,20 +161,21 @@ Danach nur noch Inhalt:
 2. Bilder: `src/_includes/hero-art.njk` (Kopf), `factsheet-art.njk` (Steckbrief), Favicon
    `src/assets/favicon.svg` (danach `node scripts/generate-icons.js <slug> --force`).
 3. Spielspezifische Abschnitte der Regelseite kommen zwischen Spielablauf (`how-to-play`) und
-   Wertung (`scoring`): `<section id="…">` in `src/index.njk`, die ID in `sections` der `game.json`,
-   die Beschriftung in `rules.nav.<id>` – sonst nichts (Leiste und Tests kommen von selbst).
+   Wertung (`scoring`): ein Eintrag `{ "id", "h", "content" }` in `sections` der `game.json`, die
+   Beschriftung in `rules.nav.<id>` – sonst nichts (Leiste und Tests kommen von selbst). Was nicht aus
+   den Bausteinen entsteht, als Makro in `src/rules.njk` (`{ "figure": "<name>" }`).
    Eigene Styles nur in `src/assets/styles.css`.
 4. `npm run build -- <slug>` und `npm test -- <slug>`.
 
-Seiten brauchen kein Front Matter und binden Kopf, Teilen-Box und Footer nicht selbst ein: Der
-Core macht jede Seite aus `pages` einmal pro Sprache, mit Adresse, Titel/Beschreibung aus
+Regeln, Strategie und Kurzanleitung baut der Core aus der `game.json` (`packages/core/pages/content.njk`);
+Werkzeug-Seiten (`scoresheet.njk`, `play.njk`) brauchen kein Front Matter und binden Kopf, Teilen-Box und
+Footer nicht selbst ein: Der Core macht jede Seite aus `pages` einmal pro Sprache, mit Adresse, Titel/Beschreibung aus
 `seo.<seite>T`/`D` und dem Layout, das Kopf (`head-hero.njk`), die Weiter-Kästen (immer aus dem Core,
 `packages/core/lib/next.js`, auf jeder Seite – auch Online-Block und Spielen), die Teilen-Box am Ende
 von `<main>` und den Footer ergänzt. Das Quiz
-(`{% include "quiz.njk" %}` nach der FAQ, steht schon in jeder Regelseite) erscheint, sobald
+(`"practice"` in `sections`, nach der FAQ; auf der Kurzanleitung immer am Ende) erscheint, sobald
 `quiz.json` Fragen hat (`questions`, ohne JavaScript; Format oben in `packages/core/assets/quiz-list.js`)
-oder es `src/assets/quiz.js` gibt (Fragen, die das Spiel selbst erzeugt). Kurzanleitung: `{% call cheatSheet(k.h) %}…{% endcall %}` und
-`chRule(icon, überschrift, text)` aus `blocks.njk`.
+oder es `src/assets/quiz.js` gibt (Fragen, die das Spiel selbst erzeugt).
 
 Alles Gemeinsame – Layout (`layout: game`), Kopf (`head-hero.njk`), Sprachmenü, Seitenreiter, Karten
 (`card.njk`), Würfel (`dice.njk`), Bausteine (`blocks.njk`: Abschnittsnavigation, Schritte,
@@ -199,9 +200,10 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | `category` | `"cards"` / `"dice"` / `"drinking"` | Abschnitt auf der Startseite (Kartenspiele, Würfelspiele, Trinkspiele); Liste und Reihenfolge: `CATEGORIES` in `packages/core/lib/games.js` |
 | `status` | `"draft"` / `"live"` | `draft`: nur in der Vorschau (GitHub Pages, mit Hinweis), nicht auf hostelgames.com, kein Deploy auf die eigene Domain |
 | `languages` | `["en", "de", "fr"]` | angebotene Sprachen, `en` und `de` immer. Flagge, Name, Fallback und Reihenfolge im Menü: `packages/core/lib/languages.js` |
-| `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots. Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien in `src/` passen (`index.njk`, `strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk`) |
-| `sections` | `["setup", "how-to-play", "swap", "scoring", "variants", "faq", "practice"]` | Abschnitte (Anker-IDs) der Regelseite in der Reihenfolge der Abschnittsleiste – die einzige Stelle, an der sie stehen. Das Layout baut daraus die Leiste (Beschriftung `rules.nav.<id>`), `npm run check` und die Tests prüfen die Seite dagegen. Immer `setup`, `how-to-play`, `variants`, `faq`; `scoring` nach `how-to-play`; `practice` = Quiz |
-| `strategySections` | `["principle", "swap", "endgame", "mistakes"]` | Abschnitte (Anker-IDs) der Strategieseite in der Reihenfolge der Abschnittsleiste (Beschriftung `strategy.nav.<id>`), nur mit `strategy` in `pages`, keine Mindestanzahl |
+| `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots. Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien in `src/` passen (`rules.njk`, `strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk`) |
+| `sections` | `[{ "id": "setup", "h": "setupH", "content": [{ "p": "setupP" }] }, …, "variants", "faq", "practice"]` | Abschnitte der Regelseite mit ihrem Inhalt, in der Reihenfolge der Seite und der Abschnittsleiste (Beschriftung `rules.nav.<id>`) – die einzige Stelle, an der sie stehen ([Aufbau](docs/core-components.md#inhalt-der-seiten-gamejson-packagescorelibcontentjs)). Immer `setup`, `how-to-play`, `variants`, `faq`; `scoring` nach `how-to-play`; `practice` = Quiz |
+| `strategySections` | `[{ "id": "principle", "h": "principleH", "content": […] }, …, "mistakes"]` | Abschnitte der Strategieseite mit Inhalt (Beschriftung `strategy.nav.<id>`), nur mit `strategy` in `pages`, keine Mindestanzahl |
+| `quickstart` | `{ "content": [{ "rule": ["ruleH", "rule"], "icon": "4" }, …] }` | Inhalt der Kurzanleitung (Spickzettel), nur mit `quickstart` in `pages` |
 | `related` | `["president"]` | ähnliche Spiele (Slugs), optional |
 | `players`, `duration` | `{ "min": 3, "max": 6 }`, `"20–30 min"` | optional, für die Startseite und die Filterseiten (siehe unten) |
 | `tags` | `["nogear"]` | optional: Filter-Tags, die sich nicht ableiten lassen (`MANUAL_TAGS`); `nogear` = braucht weder Karten noch Würfel |

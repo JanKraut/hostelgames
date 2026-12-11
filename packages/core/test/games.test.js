@@ -20,7 +20,7 @@ const BASE = {
 };
 
 /** Writes a game folder with game.json and the given templates in src/, returns the game.json path. */
-function gameDir(json, templates = ["index.njk"], texts = {}) {
+function gameDir(json, templates = ["rules.njk"], texts = {}) {
   const dir = mkdtempSync(join(tmpdir(), "game-"));
   mkdirSync(join(dir, "src"), { recursive: true });
   mkdirSync(join(dir, "i18n"), { recursive: true });
@@ -68,9 +68,9 @@ for (const [what, change, message] of [
 
 test("pages and templates must agree, both ways", () => {
   assert.throws(() => readGame(gameDir({ ...BASE, pages: ["rules", "play"] })), /src\/play\.njk is missing/);
-  assert.throws(() => readGame(gameDir(BASE, ["index.njk", "play.njk"])), /"pages" must contain "play"/);
-  assert.ok(readGame(gameDir({ ...BASE, pages: ["rules", "play"] }, ["index.njk", "play.njk"])));
-  assert.ok(readGame(gameDir({ ...BASE, pages: ["rules", "scoresheet"] }, ["index.njk", "scoresheet.njk"])));
+  assert.throws(() => readGame(gameDir(BASE, ["rules.njk", "play.njk"])), /"pages" must contain "play"/);
+  assert.ok(readGame(gameDir({ ...BASE, pages: ["rules", "play"] }, ["rules.njk", "play.njk"])));
+  assert.ok(readGame(gameDir({ ...BASE, pages: ["rules", "scoresheet"] }, ["rules.njk", "scoresheet.njk"])));
 });
 
 test("factsheet: scales with two info texts and 0–100, two groups of 1–3 people", () => {
@@ -83,7 +83,7 @@ test("factsheet: scales with two info texts and 0–100, two groups of 1–3 peo
 });
 
 test("languages: codes from game.json, menu order and flags from the core, texts with fallback", () => {
-  const file = gameDir({ ...BASE, languages: ["de", "en", "es-419"] }, ["index.njk"], {
+  const file = gameDir({ ...BASE, languages: ["de", "en", "es-419"] }, ["rules.njk"], {
     en: { title: "Rules", more: "More" },
     de: { title: "Regeln" },
     "es-419": { title: "Reglas" },
@@ -108,7 +108,7 @@ test("the games in this repo are valid, drafts are hidden live", () => {
 });
 
 test("gameTitle: name or h1 and tagline of a language, then its fallback and English, then game.json", () => {
-  const file = gameDir({ ...BASE, languages: ["en", "de", "es", "es-419"] }, ["index.njk"], {
+  const file = gameDir({ ...BASE, languages: ["en", "de", "es", "es-419"] }, ["rules.njk"], {
     en: { h1: "Yatzy", tagline: "Five dice" },
     de: { h1: "Kniffel", tagline: "Fünf Würfel" },
     es: { h1: "Generala" },
@@ -121,7 +121,7 @@ test("gameTitle: name or h1 and tagline of a language, then its fallback and Eng
   assert.deepEqual(gameTitle(game, "fr"), { name: "Yatzy", tagline: "Five dice" });
 
   // "name" wins over "h1" (when the heading is more than the name), in every language.
-  const named = gameDir(BASE, ["index.njk"], { en: { h1: "Kniffel in 3 minutes", name: "Kniffel" }, de: { h1: "Kniffel in 3 Minuten" } });
+  const named = gameDir(BASE, ["rules.njk"], { en: { h1: "Kniffel in 3 minutes", name: "Kniffel" }, de: { h1: "Kniffel in 3 Minuten" } });
   assert.equal(gameTitle({ ...readGame(named), dir: pathToFileURL(named.replace("game.json", "")) }, "de").name, "Kniffel");
 
   // Without texts: the name from game.json, no tagline.

@@ -41,19 +41,24 @@ const TITLES = { rules: "rulesT", strategy: "strategyT", quickstart: "quickT", s
 // Name of each tab: lang.t.<key> (the game against bots has its own, from the menu texts).
 const TABS = { rules: "pgRules", strategy: "pgStrategy", quickstart: "pgQuick", scoresheet: "pgSheet" };
 // Template of each page in src/ (lib/games.js PAGES).
-const TEMPLATES = { rules: "index.njk", strategy: "strategy.njk", quickstart: "quickstart.njk" };
+const TEMPLATES = { rules: "rules.njk", strategy: "strategy.njk", quickstart: "quickstart.njk" };
 // Text of an HTML string, as the page shows it.
 const plain = (html = "") => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&").trim();
 
 /**
  * Pages that show the practice quiz: with src/assets/quiz.js or questions in the texts
- * (quiz.questions), every content page whose template includes quiz.njk (rules page; the quick
- * start too, if it includes it).
+ * (quiz.questions), every content page with the quiz: built from data (lib/content.js) the rules
+ * page with "practice" and the quick start; otherwise each page whose template includes quiz.njk.
  */
 function quizPages(game, languages) {
   if (!existsSync("src/assets/quiz.js") && !languages[0]?.t.quiz?.questions) return [];
   return Object.entries(TEMPLATES)
-    .filter(([name, file]) => game.pages.includes(name) && existsSync(`src/${file}`) && readFileSync(`src/${file}`, "utf8").includes('include "quiz.njk"'))
+    .filter(([name, file]) => {
+      if (!game.pages.includes(name)) return false;
+      // Pages built from data (lib/content.js): the quiz is "practice" in sections, and always on the quick start.
+      if (game.content?.[name]) return name === "quickstart" || (name === "rules" && game.sections.includes("practice"));
+      return existsSync(`src/${file}`) && readFileSync(`src/${file}`, "utf8").includes('include "quiz.njk"');
+    })
     .map(([name]) => name);
 }
 

@@ -2,6 +2,29 @@
 
 Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen kann – ohne `packages/core/` einzeln lesen zu müssen. Alles andere gehört erst bei Bedarf in `src/assets/styles.css`.
 
+## Inhalt der Seiten (`game.json`, `packages/core/lib/content.js`)
+
+Regeln, Strategie und Kurzanleitung entstehen aus der `game.json`; die Core-Seite `pages/content.njk` baut sie.
+Nur was nicht aus diesen Bausteinen entsteht, ist ein **Sonderfall**: ein Makro in `src/rules.njk` / `strategy.njk` /
+`quickstart.njk`, aufgerufen mit `{ "figure": "<name>" }`. Übersicht aller Sonderfälle: `docs/sonderfaelle.md`.
+
+```json
+"sections": [
+  { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": ["setup1", "setup2"] }, { "p": "setupP" }] },
+  { "id": "how-to-play", "h": "playH", "content": [{ "steps": "playS" }, { "sub": "turnH" }, { "figure": "decide" }] },
+  "variants", "faq", "practice"
+],
+"strategySections": [{ "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] }, "mistakes"],
+"quickstart": { "content": [{ "rule": ["ruleH", "rule"], "icon": "4" }, { "block": "endH", "content": [{ "p": "end" }, { "figure": "rows" }] }] }
+```
+
+- Abschnitt: `id` (Anker), `h` (Überschrift), optional `lead`; Standardabschnitte als Text: `variants`, `faq`, `practice` (Quiz), `mistakes` (Strategie).
+- Bausteine: `p`, `lead`, `note` (`p.note`), `warn` (`p.notup`), `sub` (`h3.sub`), `list` (`ul.rules`), `steps`, `strats`, `figure`.
+- Kurzanleitung: `rule` (`[überschrift, text]` + `icon`), `block` (Überschrift, optional `text`, `content` mit `p`, `note`, `figure`), `figure`; `"two": false` = eine Spalte.
+- Keys gelten in den Texten der Seite (`rules`, `strategy`, `quick`), auch mit Punkten (`phases.0.h`); `/` am Anfang = ab oberster Ebene (`/rules.winH`, `/goal`).
+- Im JSON nur Text-Keys und Bausteinnamen – keine Bedingungen, Klassen oder HTML. Alles andere ist ein Sonderfall.
+- Sonderfall: `{% macro name() %}` in der Seitendatei; darin selbst importieren und `{%- set t = lang.t -%}` setzen (`lang`, `site` sind da). Ein neuer Baustein kommt nur in den Core, wenn ihn mehrere Spiele brauchen.
+
 ## Nunjucks-Makros
 
 ```njk
@@ -13,7 +36,7 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 
 - Abschnittsleiste der **Regelseite**: kommt vom Layout (`sectionNav`) aus `sections` der `game.json`, Beschriftung `rules.nav.<anker-id>` – nicht selbst einbauen.
 - Abschnittsleisten setzt das Layout: Regelseite aus `sections`, Strategieseite aus `strategySections` der `game.json` (Beschriftung `rules.nav.<id>` / `strategy.nav.<id>`). `secnav(t.navLabel, t.navMore, […])` nur noch für den Hub. Was nicht in eine Zeile passt, wandert ins Menü „Mehr“ (`core.js`); das Bot-Spiel steht nicht in der Leiste, nur in den Seiten-Links im Kopf.
-- `{% call section("swap", r.swapH, r.swapLead) %}…{% endcall %}` – Abschnitt mit `h2` und optionalem `.lead` (statt `<section>` von Hand).
+- `{% call section("swap", r.swapH, r.swapLead) %}…{% endcall %}` – Abschnitt mit `h2` und optionalem `.lead`; auf Regel- und Strategieseite setzt ihn der Core aus `sections` (siehe oben).
 - `decide({ q, sub?, branches: [{ h, kind?: "yes"|"no", p?, steps?, note? }], next? })` – Entscheidung auf Filz (`.decide`, z. B. „passt die Karte?“); `note` = gestrichelter Hinweis am Ende des Zweigs.
 - `steps(r.playS)` – nummerierte Liste aus dem Array `[{ h, p }, …]`; Name **immer** `<abschnitt>S` (`setupS`, `playS` für `how-to-play`, `swapS` …).
 - `variants(r, id="variants")` – `varH`, optional `varLead`, Array `variants`.
@@ -26,11 +49,11 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
   Texte `cta<Ziel>H/P/Btn` (Ziel `Rules`, `Strat`, `Quick`, `Sheet`, `Play`): zuerst die Texte der Seite selbst (`rules`, `strategy`, `quick`, `sheet`, `game`), dann Standard `next.*`, dann die anderen Seiten – jeder Text wird also nur einmal geschrieben.
 - `<div class="bonus">Bild<p>…</p></div>` – Kasten mit Bild links und Text rechts (Kniffel-Bonus, vierter König).
 - `sheetCta(href, text, btn)` – Inline-Hinweis auf `scoresheet/`.
-- `cheatSheet(k.h, two=true)` (`{% call %}…{% endcall %}`) + `chRule(icon, heading, text, extra="")` + `chBlock(heading, text="", extra="")` (optional als `{% call %}` für Listen) + `chRows([[badge, text, klasse?], …], round=false)` (Zeilen mit Abzeichen) – Spickzettel auf `quickstart.njk`.
+- `cheatSheet(k.h, two=true)` (`{% call %}…{% endcall %}`) + `chRule(icon, heading, text, extra="")` + `chBlock(heading, text="", extra="")` (optional als `{% call %}` für Listen) + `chRows([[badge, text, klasse?], …], round=false)` (Zeilen mit Abzeichen) – Spickzettel der Kurzanleitung (Rahmen, `chRule`, `chBlock`, `chNote` setzt der Core aus `quickstart`; die anderen in Sonderfällen).
   Listen mit Mini-Karten im Spickzettel (Karten `[rang, farbe, klasse?]`, Rang ohne Farbe = Bereich wie `"2–10"`):
   `chVals([{ card, value, best? }], style="vals"|"inline"|"tiles")` (Kartenwerte; `inline` = vier Kacheln mit Wert neben der Karte wie bei Bridge, `tiles` = Kacheln mit Wert unter der Karte wie bei Mau-Mau), `chSpecials([{ cards, text, kind?: "any"|"order", wide? }])` (Sonderkarten, 4 Karten = Fächer),
   `chPowers([{ cards, text }])` (Fähigkeiten), `chTrumps([{ label, cards }], ariaLabel)` (Trumpfreihen),
-  `chLegend(text | [[text, "any"|"order"], …])` (Textzeile oder Farbkästchen), `chNote(text)`. Am Ende jeder Kurzanleitung `{% include "quiz.njk" %}`.
+  `chLegend(text | [[text, "any"|"order"], …])` (Textzeile oder Farbkästchen), `chNote(text)`. Das Quiz am Ende der Kurzanleitung setzt der Core.
 
 **Bild-Blöcke (`figures.njk`)** – Karten als `[rang, farbe, extra?]`, Würfel wie bei `dice()`:
 - `specials([{ cards, h, p, tag?: { text, kind: "any"|"order" }, note?, list? }], extra="")` – Sonderkarten/Kräfte (`.specials`): 1 Karte normal, 2–3 überlappend, 4 als Fächer. Mit `group: "tilt"` (Cabo) oder `"overlap"` (Cambio) stehen alle Karten klein nebeneinander, die zweite schräg.

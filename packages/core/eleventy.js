@@ -42,6 +42,7 @@ import tracking from "./data/tracking.js";
 import { createNav } from "./lib/nav.js";
 import { PAGES } from "./lib/games.js";
 import { gameRoutes } from "./lib/routes.js";
+import { fromData, quickOf, sectionsOf } from "./lib/content.js";
 import { nextStepItems } from "./lib/next.js";
 import { CORE, CORE_ASSETS, assetVersion, copiedFiles, finishBuild, hasOwnManifest } from "./lib/output.js";
 
@@ -93,9 +94,11 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
 
   // ---------- Shared includes ----------
   // Nunjucks looks in the site's own _includes first, then in core/includes.
+  // After them src/ itself, so the core content page can import a game's page file (src/rules.njk …).
   eleventyConfig.on("eleventy.engine.njk", ({ environment }) => {
     for (const loader of environment.loaders) {
       if (Array.isArray(loader.searchPaths) && !loader.searchPaths.includes(INCLUDES)) loader.searchPaths.push(INCLUDES);
+      if (site.game && Array.isArray(loader.searchPaths) && !loader.searchPaths.includes(srcDir)) loader.searchPaths.push(srcDir);
     }
   });
 
@@ -104,7 +107,7 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
   eleventyConfig.addLayoutAlias("game", relative(join(process.cwd(), includes), join(INCLUDES, "layouts/game.njk")));
 
   // ---------- Pages of a game: no front matter needed ----------
-  // Every page that game.json can list (src/index.njk, strategy.njk, quickstart.njk, scoresheet.njk,
+  // Every page that game.json can list (src/rules.njk, strategy.njk, quickstart.njk, scoresheet.njk,
   // play.njk) is made once per language, with layout "game". Address, title and description come
   // from its route (lib/routes.js: gameRoutes). Content pages (rules, strategy, quick start) also get
   // the header (head-hero.njk); every page gets the share box at the end of <main> and the footer from
@@ -115,7 +118,8 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
     const pageOf = (data) => {
       const input = data.page?.inputPath;
       if (!input || basename(dirname(input)) !== basename(srcDir)) return undefined;
-      return Object.keys(PAGES).find((page) => PAGES[page] === basename(input));
+      const file = basename(input).replace(/^hostelgames-content-/, "");
+      return Object.keys(PAGES).find((page) => PAGES[page] === file);
     };
     const routeOf = (data) => {
       const page = pageOf(data);
@@ -138,6 +142,22 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
       pageTitle: (data) => routeOf(data)?.title,
       pageDescription: (data) => routeOf(data)?.description,
     });
+  }
+
+  // ---------- Pages built from data (lib/content.js) ----------
+  // Rules, strategy and quick start with their content in game.json: the core page pages/content.njk,
+  // once per language like every page. The game's page file (if any) only holds its special parts
+  // (macros, { "figure": "<name>" }), so it is not a page itself.
+  if (site.game && languages) {
+    eleventyConfig.addNunjucksGlobal("sectionsOf", sectionsOf);
+    eleventyConfig.addNunjucksGlobal("quickOf", quickOf);
+    const contentPage = readFileSync(join(CORE, "pages/content.njk"), "utf8");
+    for (const page of ["rules", "strategy", "quickstart"].filter((p) => site.game.pages.includes(p) && fromData(site.game, p))) {
+      const file = PAGES[page];
+      const special = existsSync(join(srcDir, file));
+      if (special) eleventyConfig.ignores.add(`./${join(srcDir, file)}`);
+      eleventyConfig.addTemplate(`hostelgames-content-${file}`, contentPage, { contentPage: page, specialFile: special ? file : "content-none.njk" });
+    }
   }
 
   // ---------- 404 page of a game ----------

@@ -125,7 +125,7 @@ const imports = [
   uses("die") ? `{%- from "dice.njk" import die -%}` : "",
 ].filter(Boolean);
 writeFileSync(
-  join(dir, "src/index.njk"),
+  join(dir, "src/rules.njk"),
   `${imports.join("\n")}
 {#- Regelseite, eine pro Sprache. Die Abschnitte (Anker-IDs) und ihre Reihenfolge stehen nur in
     "sections" der game.json – daraus entsteht die Abschnittsleiste (Beschriftung rules.nav.<id>).
@@ -223,5 +223,5 @@ Next steps:
      tagline for the hub page in common.json (en + de), quiz questions in quiz.json (check each against
      the rules), rules for the game in games/${slug}/CLAUDE.md, facts in game.json.
   2. Pictures: src/_includes/hero-art.njk, factsheet-art.njk, src/assets/favicon.svg; cards and dice
-     in the building blocks of src/index.njk. Sections: "sections" in game.json (one place).
+     in the building blocks of src/rules.njk. Sections: "sections" in game.json (one place).
   3. npm run build -- ${slug}   ·   npm start -- ${slug}   ·   npm test -- ${slug}`);
