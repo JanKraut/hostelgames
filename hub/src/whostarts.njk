@@ -1,16 +1,10 @@
 ---
 pagination:
-  data: languages
+  data: routes.page.whoStarts
   size: 1
-  alias: lang
-permalink: "{{ lang.path }}{{ lang.t.whoStarts.slug }}/"
+  alias: route
 layout: layouts/hubpage.njk
-textKey: whoStarts
 script: whostarts.js
-eleventyComputed:
-  subpath: "{{ lang.t.whoStarts.slug }}/"
-  pageTitle: "{{ lang.t.whoStarts.seoT }}"
-  pageDescription: "{{ lang.t.whoStarts.seoD }}"
 ---
 {%- from "blocks.njk" import secnav, faq -%}
 {#- Tool "Who goes first?" (assets/whostarts.js, styles .wgf in hub.css). Two ways:

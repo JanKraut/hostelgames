@@ -41,14 +41,10 @@ import legal from "./data/legal.js";
 import tracking from "./data/tracking.js";
 import { createNav } from "./lib/nav.js";
 import { PAGES } from "./lib/games.js";
-import { SUBPATHS } from "./lib/sitemap.js";
+import { gameRoutes } from "./lib/routes.js";
 import { nextStepItems } from "./lib/next.js";
 import { CORE, CORE_ASSETS, assetVersion, copiedFiles, finishBuild, hasOwnManifest } from "./lib/output.js";
 
-// Pages with header, share box and sections; the tools (scoresheet, play) have their own frame.
-const CONTENT_PAGES = ["rules", "strategy", "quickstart"];
-// Title and description of each page: seo.<key>T and seo.<key>D in the game's i18n.
-export const PAGE_SEO = { rules: "rules", strategy: "strategy", quickstart: "quick", scoresheet: "sheet", play: "play" };
 // Data of the core's own 404 template: one page (size larger than the number of languages), no layout of a page.
 const NOT_A_PAGE = { pagination: { size: 1000 }, layout: false, eleventyExcludeFromCollections: true };
 const INCLUDES = join(CORE, "includes");
@@ -109,36 +105,36 @@ export default function hostelgamesCore(eleventyConfig, options = {}) {
 
   // ---------- Pages of a game: no front matter needed ----------
   // Every page that game.json can list (src/index.njk, strategy.njk, quickstart.njk, scoresheet.njk,
-  // play.njk) is made once per language, with layout "game", its address (lib/sitemap.js SUBPATHS)
-  // and title / description from seo.<key>T / <key>D (PAGE_SEO). Content pages (rules, strategy,
-  // quick start) also get the header (hero.njk), the share box at the end of <main> and the footer
-  // from the layout. A page's front matter only sets what is special (scripts, styles, its own
+  // play.njk) is made once per language, with layout "game". Address, title and description come
+  // from its route (lib/routes.js: gameRoutes). Content pages (rules, strategy, quick start) also get
+  // the header (hero.njk); every page gets the share box at the end of <main> and the footer from
+  // the layout. A page's front matter only sets what is special (scripts, styles, its own
   // eleventyComputed …) and wins over these defaults.
   if (site.game && languages) {
+    const routes = gameRoutes(site.game, languages);
     const pageOf = (data) => {
       const input = data.page?.inputPath;
       if (!input || basename(dirname(input)) !== basename(srcDir)) return undefined;
       return Object.keys(PAGES).find((page) => PAGES[page] === basename(input));
     };
-    const content = (data) => CONTENT_PAGES.includes(pageOf(data));
-    const seo = (data, end) => {
+    const routeOf = (data) => {
       const page = pageOf(data);
-      return page ? data.lang?.t.seo?.[`${PAGE_SEO[page]}${end}`] : undefined;
+      return page && routes.find((route) => route.page === page && route.lang.code === data.lang?.code);
     };
     eleventyConfig.addGlobalData("pagination", { data: "languages", size: 1, alias: "lang" });
     eleventyConfig.addGlobalData("layout", "game");
     eleventyConfig.addGlobalData("permalink", () => (data) => {
-      const page = pageOf(data);
-      if (!page) throw new Error(`${data.page.inputPath}: not a page of game.json (${Object.values(PAGES).join(", ")}) – set a permalink`);
-      return `${data.lang.path}${SUBPATHS[page]}`;
+      const route = routeOf(data);
+      if (!route) throw new Error(`${data.page.inputPath}: not a page of game.json (${Object.values(PAGES).join(", ")}) – set a permalink`);
+      return route.path;
     });
     eleventyConfig.addGlobalData("eleventyComputed", {
-      subpath: (data) => (pageOf(data) ? SUBPATHS[pageOf(data)] : undefined),
-      hero: content,
+      subpath: (data) => routeOf(data)?.subpath,
+      hero: (data) => Boolean(routeOf(data)?.hero),
       // Share box and "Weiter"-Kästen: on every page of the game (rules, strategy, quick start, score sheet, play)
-      share: (data) => Boolean(pageOf(data)),
-      pageTitle: (data) => seo(data, "T"),
-      pageDescription: (data) => seo(data, "D"),
+      share: (data) => Boolean(routeOf(data)),
+      pageTitle: (data) => routeOf(data)?.title,
+      pageDescription: (data) => routeOf(data)?.description,
     });
   }
 

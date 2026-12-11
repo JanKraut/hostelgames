@@ -2,8 +2,7 @@
 pagination:
   data: filters.entries
   size: 1
-  alias: entry
-permalink: "{{ entry.lang.path }}{{ entry.lang.t[entry.key].slug }}/"
+  alias: route
 layout: layouts/hubpage.njk
 ---
 {%- from "blocks.njk" import secnav, faq -%}
@@ -15,9 +14,9 @@ layout: layouts/hubpage.njk
     Same template for every such page; texts under <key> in the hub's i18n plus the shared
     texts under `filter`. Thresholds ({max}, {min}) come from core (QUICK_MAX, GROUP_MIN). -#}
 {%- set t = lang.t -%}
-{%- set p = t[entry.key] -%}
+{%- set p = t[route.key] -%}
 {%- set f = t.filter -%}
-{%- set list = filters.withTag(lang.code, entry.tag) -%}
+{%- set list = filters.withTag(lang.code, route.tag) -%}
 {%- set live = list | rejectattr("soon") | length -%}
 {%- set n = list.length -%}
 
@@ -33,14 +32,14 @@ layout: layouts/hubpage.njk
     <p class="lead">{{ p.lead | safe }}</p>
     {%- if list.length %}
     {#- "Play online": the tiles open the game itself (page play/), not its rules -#}
-    {{ gameTiles(list, lang, t, site, "", "play/" if entry.tag == "online" else "") }}
+    {{ gameTiles(list, lang, t, site, "", "play/" if route.tag == "online" else "") }}
     {%- else %}
     <p class="fempty">{{ f.empty }}</p>
     {%- endif %}
     {%- if live < list.length %}
     <p class="hubnote">{{ f.soonNote }}</p>
     {%- endif %}
-    {%- set coming = filters.tagSoon[entry.key] or [] %}
+    {%- set coming = filters.tagSoon[route.key] or [] %}
     {%- if coming.length %}
     <h3 class="refine-h">{{ f.comingH }}</h3>
     <ul class="glinks">

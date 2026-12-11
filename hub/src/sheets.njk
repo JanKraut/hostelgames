@@ -1,15 +1,9 @@
 ---
 pagination:
-  data: languages
+  data: routes.page.sheets
   size: 1
-  alias: lang
-permalink: "{{ lang.path }}{{ lang.t.sheets.slug }}/"
+  alias: route
 layout: layouts/hubpage.njk
-textKey: sheets
-eleventyComputed:
-  subpath: "{{ lang.t.sheets.slug }}/"
-  pageTitle: "{{ lang.t.sheets.seoT }}"
-  pageDescription: "{{ lang.t.sheets.seoD }}"
 ---
 {%- from "blocks.njk" import secnav, faq -%}
 {%- from "gametiles.njk" import gameTiles -%}

@@ -14,7 +14,7 @@
 // (score sheet and game against bots), then in strategy, quick, rules, sheet, game – so a game writes a
 // text once and every page uses it.
 
-import { SUBPATHS } from "./sitemap.js";
+import { SUBPATHS } from "./routes.js";
 
 const ORDER = {
   rules: ["strategy", "tool", "quickstart"],

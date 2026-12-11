@@ -2,9 +2,9 @@
 layout: layouts/hub.njk
 ---
 {#- Text page or tool of the hub (hostelgames.com/<path>/, list in _data/hubpages.js), one per language.
-    The page sets in its front matter: textKey (its texts in the hub's i18n), permalink and subpath
-    from <textKey>.slug (its folder, translated per language), pageTitle / pageDescription from
-    <textKey>.seoT / seoD.
+    Every page paginates over its routes (_data/routes.js, alias route); src.11tydata.js sets from it
+    textKey (its texts in the hub's i18n), permalink and subpath (its folder from <textKey>.slug,
+    translated per language), pageTitle / pageDescription (<textKey>.seoT / seoD).
     Header exactly like the start page (same logo, heading size and spacing; game pages have
     their own header); heading <textKey>.h1, intro <textKey>.sub (empty = none). The page itself brings everything below: section navigation
     (secnav from blocks.njk) and <main class="wrap">. Footer: hubfooter.njk. -#}

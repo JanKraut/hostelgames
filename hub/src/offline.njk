@@ -1,15 +1,9 @@
 ---
 pagination:
-  data: languages
+  data: routes.page.offline
   size: 1
-  alias: lang
-permalink: "{{ lang.path }}{{ lang.t.offline.slug }}/"
+  alias: route
 layout: layouts/hubpage.njk
-textKey: offline
-eleventyComputed:
-  subpath: "{{ lang.t.offline.slug }}/"
-  pageTitle: "{{ lang.t.offline.seoT }}"
-  pageDescription: "{{ lang.t.offline.seoD }}"
 ---
 {%- from "blocks.njk" import secnav, steps, faq, nextSteps -%}
 {#- Text page: the games work offline (service worker of each game, packages/core/assets/sw.js:

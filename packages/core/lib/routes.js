@@ -1,0 +1,58 @@
+// Every page of a site with its address, independent of the static site generator: which page
+// exists in which language, under which address, with which title and description. Eleventy uses
+// it for pagination and permalinks (eleventy.js for games, hub/src/_data/routes.js for the hub);
+// another generator can build the same list of pages from it (e.g. getStaticPaths in Astro).
+//
+// A route: { page | key, lang, subpath, path, title, description, … }
+//   lang     the language object (lib/languages.js) with its texts lang.t
+//   subpath  folder of the page below the language folder ("", "strategy/", "wer-faengt-an/")
+//   path     root-relative address without the site's path prefix (lang.path + subpath)
+
+/** Folder of each page of a game below a language folder; the same in every language. */
+export const SUBPATHS = { rules: "", strategy: "strategy/", quickstart: "quickstart/", play: "play/", scoresheet: "scoresheet/" };
+
+/** Pages with header (hero), sections and share box; the tools (scoresheet, play) have their own frame. */
+export const CONTENT_PAGES = ["rules", "strategy", "quickstart"];
+
+/** Title and description of each page of a game: seo.<key>T and seo.<key>D in its texts. */
+export const PAGE_SEO = { rules: "rules", strategy: "strategy", quickstart: "quick", scoresheet: "sheet", play: "play" };
+
+/** Pages of a game (game.pages) in every language, in the order of game.pages, then languages. */
+export function gameRoutes(game, languages) {
+  return game.pages.flatMap((page) =>
+    languages.map((lang) => ({
+      page,
+      lang,
+      subpath: SUBPATHS[page],
+      path: lang.path + SUBPATHS[page],
+      title: lang.t.seo?.[`${PAGE_SEO[page]}T`],
+      description: lang.t.seo?.[`${PAGE_SEO[page]}D`],
+      hero: CONTENT_PAGES.includes(page),
+    })),
+  );
+}
+
+/** Folder of a page with a translated address in every language: <key>.slug in the texts,
+ *  e.g. { en: "who-goes-first/", de: "wer-faengt-an/" }. */
+export function translatedSubpaths(languages, key) {
+  return Object.fromEntries(
+    languages.map((lang) => {
+      const slug = lang.t[key]?.slug;
+      if (!slug || !/^[a-z0-9-]+$/.test(slug)) throw new Error(`${key}.slug (${lang.code}) must be lower case letters, digits and "-"`);
+      return [lang.code, `${slug}/`];
+    }),
+  );
+}
+
+/** Pages of the hub: the start page (seo.title / seo.description) and each page in keys with its
+ *  translated folder (texts <key>.slug, seoT, seoD). { start: [route …], page: { <key>: [route …] } } */
+export function hubRoutes(languages, keys) {
+  const start = languages.map((lang) => ({ key: undefined, lang, subpath: "", path: lang.path, title: lang.t.seo?.title, description: lang.t.seo?.description }));
+  const page = Object.fromEntries(
+    keys.map((key) => {
+      const subpaths = translatedSubpaths(languages, key);
+      return [key, languages.map((lang) => ({ key, lang, subpath: subpaths[lang.code], path: lang.path + subpaths[lang.code], title: lang.t[key].seoT, description: lang.t[key].seoD }))];
+    }),
+  );
+  return { start, page };
+}
