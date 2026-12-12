@@ -1,0 +1,6 @@
+---
+// A row of dice. Items are numbers or [n, extra].
+import Die from "./Die.astro";
+const { list = [], size = "" } = Astro.props;
+---
+<span class="dicerow">{list.map((d) => (d?.length ? <Die n={d[0]} size={size} extra={d[1]} /> : <Die n={d} size={size} />))}</span>

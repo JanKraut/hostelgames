@@ -1,0 +1,8 @@
+---
+// A playing card (styles in assets/css/03-cards-dice.css). size: "" | "sm" | "xs"; extra: more classes,
+// e.g. "gold"; pip = false: without the big suit in the middle.
+import { isRed } from "../lib/view.js";
+const { rank, suit, size = "", extra = "", pip = true } = Astro.props;
+const cls = ["card", isRed(suit) && "r", size, extra].filter(Boolean).join(" ");
+---
+<div class={cls}><div class="c">{rank}<span>{suit}</span></div>{pip && <div class="pip">{suit}</div>}</div>

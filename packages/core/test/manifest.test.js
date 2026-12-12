@@ -40,7 +40,7 @@ test("buildManifest includes svg and whichever PNG icons exist", () => {
 test("every game in this repo has all 5 app icon files", () => {
   for (const game of games()) {
     const dir = fileURLToPath(game.dir);
-    const manifest = buildManifest(game, join(dir, "src/assets"));
+    const manifest = buildManifest(game, join(dir, "assets"));
     assert.equal(manifest.icons.length, 4, `${game.slug}: expected svg + 3 PNG icons`);
   }
 });

@@ -2,10 +2,9 @@
   "name": "@hostelgames/core",
   "version": "0.1.0",
   "private": true,
-  "description": "Shared core of all Hostel Games sites: design, fonts, playing cards, light/dark switch, language menu, tracking, offline, i18n check.",
+  "description": "Shared core of all Hostelgames sites: Astro components and layout, design, fonts, playing cards, light/dark switch, language menu, tracking, offline, i18n check.",
   "type": "module",
   "exports": {
-    "./eleventy": "./eleventy.js",
     "./site": "./lib/site.js",
     "./game": "./lib/game.js",
     "./config/*": "./config/*.js",
@@ -19,11 +18,17 @@
     "./view": "./lib/view.js",
     "./data/*": "./data/*",
     "./scripts/*": "./scripts/*",
-    "./testing": "./testing/playwright.js"
+    "./testing": "./testing/playwright.js",
+    "./components": "./components/index.js",
+    "./components/*": "./components/*",
+    "./layouts/*": "./layouts/*",
+    "./urls": "./lib/urls.js",
+    "./output": "./lib/output.js",
+    "./content": "./lib/content.js"
   },
   "dependencies": {
-    "@11ty/eleventy": "3.1.8",
     "@fontsource/manrope": "5.3.0",
+    "astro": "7.5.1",
     "js-yaml": "4.3.2",
     "markdown-it": "14.3.3",
     "qrcode-generator": "1.4.4"

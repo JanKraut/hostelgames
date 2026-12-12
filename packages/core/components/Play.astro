@@ -1,0 +1,75 @@
+---
+// Game against bots: the frame of every game's pages/play.astro (styles: assets/css/play.css, script:
+// assets/play.js). Its header (back link, title, intro) is HeadPlay.astro, set by the layout.
+// The game's page passes its table as the content (it stands in #table below the top bar) and optional
+//   options  { bots: [1, 2, 3, 4], botsDefault: 2, levels: ["easy", "normal"], levelDefault: "normal" }
+// Three views, switched by assets/play.js (startPlay): settings (#setup), table (#table), game over (#over,
+// on top of the table). Texts: `game` of the game, standard texts underneath (back, setupH, yourName, bots,
+// level, easy, normal, start, overH, again, settings, stats…); a level's label is game.<level>.
+// All texts of `game` go to the script as JSON (#game-text).
+import { playSettings } from "../lib/view.js";
+const { options } = Astro.props;
+const { lang, t } = Astro.locals.hg;
+const g = t.game;
+const o = playSettings(options);
+---
+<main class="wrap game">
+  <!-- 1. Settings -->
+  <section id="setup" class="js-only gamebox">
+    <h2>{g.setupH}</h2>
+    <form id="setup-form">
+      <label class="namefield">
+        <span>{g.yourName}</span>
+        <input type="text" name="player" maxlength="20" autocomplete="given-name" placeholder={g.you}>
+      </label>
+      <fieldset>
+        <legend>{g.bots}</legend>
+        <div class="choices">
+          {o.bots.map((n) => (
+          <label><input type="radio" name="bots" value={n} checked={n == o.botsDefault}><span>{n}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      {o.levels.length > 1 ? (
+      <fieldset>
+        <legend>{g.level}</legend>
+        <div class="choices">
+          {o.levels.map((level) => (
+          <label><input type="radio" name="level" value={level} checked={level == o.levelDefault}><span>{g[level]}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      ) : (
+      <input type="hidden" name="level" value={o.levels[0]}>
+      )}
+      <button type="submit" class="bigbtn">{g.start}</button>
+    </form>
+    <div class="statsbox" data-stats></div>
+  </section>
+
+  <!-- 2. The table (the game's own markup) -->
+  <section id="table" class="js-only table" hidden>
+    <div class="topbar">
+      <a href={lang.path}>← {g.back}</a>
+      <span>{g.h1}</span>
+    </div>
+<slot />
+  </section>
+
+  <!-- 3. Game over, on top of the table -->
+  <section id="over" class="js-only overlay" hidden>
+    <div class="gamebox overbox" role="dialog" aria-modal="true" aria-labelledby="over-h">
+      <h2 id="over-h">{g.overH}</h2>
+      <p id="over-text" class="overtext"></p>
+      <ol id="ranking" class="ranking"></ol>
+      <div class="overbtns">
+        <button type="button" id="btn-again" class="bigbtn">{g.again}</button>
+        <button type="button" id="btn-settings" class="bigbtn secondary">{g.settings}</button>
+      </div>
+      <div class="statsbox" data-stats></div>
+    </div>
+  </section>
+
+  <script type="application/json" id="game-text" is:inline set:html={JSON.stringify(g)}></script>
+  <script type="application/json" id="play-levels" is:inline set:html={JSON.stringify(o.levels)}></script>
+</main>

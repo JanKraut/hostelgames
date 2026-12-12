@@ -1,0 +1,20 @@
+---
+// Example rolls on felt (dice games): items: [{ n: "1st roll", dice: [2, [5, "held"], …] }, …].
+// A roll with a target (Jule) has need, one die and a result instead of dice:
+// { n: "Anna", need: "needs 3", die: 3, hit: true, res: "hit" } (hit = gold die, result in bold).
+import Dice from "./Dice.astro";
+import Die from "./Die.astro";
+const { items = [], label } = Astro.props;
+---
+<div class="rolls" role="img" aria-label={label}>
+  {items.map((item) => item.need ? (
+  <div class={item.hit ? "roll target hit" : "roll target"}>
+    <p class="roll-n">{item.n}</p>
+    <span class="roll-need">{item.need}</span>
+    <Die n={item.die} size="sm" extra={item.hit ? "held" : ""} />
+    <span class="roll-res">{item.res}</span>
+  </div>
+  ) : (
+  <div class="roll"><p class="roll-n">{item.n}</p><Dice list={item.dice} size="sm" /></div>
+  ))}
+</div>

@@ -1,0 +1,29 @@
+---
+// Card values: cards with their points, in one of three looks.
+// items: [{ cards: [["K", "♥"]], value: "0", label?, best? }, …]; best = highlighted (best card).
+// style "points" (default: boxes on paper, Doppelkopf, Bridge, Mau-Mau, Schafkopf; size "xs" | "sm",
+//       pip=false = cards without the big suit),
+//       "felt"  (small cards with their value on felt, Cabo),
+//       "boxes" (big boxes with card, value and label, two cards tilted, Cambio).
+import Card from "./Card.astro";
+const { items = [], size = "xs", pip = true, style = "points" } = Astro.props;
+---
+{style === "felt" ? (
+<ul class="values felt" role="list">
+  {items.map((item) => (
+  <li class={item.best ? "best" : undefined}><Card rank={item.cards[0][0]} suit={item.cards[0][1]} size="xs" extra={item.cards[0][2]} /><span>{item.value}</span></li>
+  ))}
+</ul>
+) : style === "boxes" ? (
+<ul class="values boxes">
+  {items.map((item) => (
+  <li>{item.cards.length === 1 ? <Card rank={item.cards[0][0]} suit={item.cards[0][1]} size="sm" extra={item.cards[0][2]} pip={item.cards[0][2] !== "joker"} /> : <div class="v-pair">{item.cards.map((c) => <Card rank={c[0]} suit={c[1]} size="sm" extra={c[2]} />)}</div>}<b>{item.value}</b><span>{item.label}</span></li>
+  ))}
+</ul>
+) : (
+<ul class="points" role="list">
+  {items.map((item) => (
+  <li><Card rank={item.cards[0][0]} suit={item.cards[0][1]} size={size} extra={item.cards[0][2]} pip={pip} /><b>{item.value}</b></li>
+  ))}
+</ul>
+)}

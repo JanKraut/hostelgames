@@ -1,0 +1,52 @@
+---
+// Rules, strategy and quick start page of a game, built from its content in game.json (lib/content.js):
+// sections and blocks with their texts; what is special to the game comes from its figures/<page>.astro as
+// a named part: { "figure": "<name>" } renders that file with name="<name>". Rendered by astro/page.astro for
+// every page built from data. Header, section bar, "Weiter"-Kästen, share box and footer come from the
+// layout as on every page.
+import Block from "./Block.astro";
+import ChBlock from "./ChBlock.astro";
+import ChNote from "./ChNote.astro";
+import ChRule from "./ChRule.astro";
+import CheatSheet from "./CheatSheet.astro";
+import Faq from "./Faq.astro";
+import Mistakes from "./Mistakes.astro";
+import Quiz from "./Quiz.astro";
+import Section from "./Section.astro";
+import Variants from "./Variants.astro";
+import { quickOf, sectionsOf } from "../lib/content.js";
+const { site, t, page } = Astro.locals.hg;
+const q = page === "quickstart" ? quickOf(site.game, t) : null;
+const sections = page === "quickstart" ? [] : sectionsOf(site.game, page, t);
+---
+{q ? (
+<main class="wrap quick">
+  <CheatSheet heading={q.heading} two={q.two}>
+    {q.blocks.map((b) => b.type === "rule" ? (
+      <ChRule icon={b.icon} heading={b.h} text={b.text} />
+    ) : b.type === "block" ? (
+      <ChBlock heading={b.h} text={b.text}>
+        {b.content.map((inner) => (inner.type === "note" ? <ChNote text={inner.text} /> : <Block b={inner} />))}
+      </ChBlock>
+    ) : (
+      <Block b={b} />
+    ))}
+  </CheatSheet>
+
+  <Quiz />
+</main>
+) : (
+<main class="wrap">
+  {sections.map((sec) => sec.standard ? (
+    sec.id === "variants" ? <Variants texts={t.rules} />
+    : sec.id === "faq" ? <Faq texts={t.rules} />
+    : sec.id === "mistakes" ? <Mistakes texts={t.strategy} />
+    : sec.id === "practice" ? <Quiz />
+    : null
+  ) : (
+  <Section id={sec.id} heading={sec.h} lead={sec.lead}>
+    {sec.blocks.map((b) => <Block b={b} />)}
+  </Section>
+  ))}
+</main>
+)}

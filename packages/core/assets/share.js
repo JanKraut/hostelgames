@@ -1,6 +1,6 @@
 // "Share" boxes of @hostelgames/core: QR code, copy and share buttons.
-// Loaded on every page: the QR button at the top (sitehead.njk) opens a box as a popup.
-// Pages with `share: true` also have one at the bottom (share.njk) and load qrcode.js right
+// Loaded on every page: the QR button at the top (Sitehead.astro) opens a box as a popup.
+// Pages with `share: true` also have one at the bottom (Share.astro) and load qrcode.js right
 // away; on all others qrcode.js is fetched when the popup is first opened.
 // The link is readable and clickable without this file.
 

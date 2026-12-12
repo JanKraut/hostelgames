@@ -1,0 +1,13 @@
+---
+// "Share the guide" box with QR code, pointing to the page it is on. The layout puts it at the end of
+// <main> on every page of a game (with qrcode.js loaded right away). The QR button at the top of every
+// page opens the same box as a popup (Sitehead.astro).
+// Texts from the game's i18n: shH, shLead, shAlt, shBtn, shCopy, shCopied, shClose.
+import Sharebox from "./Sharebox.astro";
+const { t, lang, subpath } = Astro.locals.hg;
+---
+<section id="share">
+  <div class="sharebox">
+    <Sharebox t={t} url={lang.url + (subpath || "")} ids={true} />
+  </div>
+</section>

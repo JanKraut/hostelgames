@@ -1,0 +1,14 @@
+---
+// Chances (dice games): items: [{ dice: [[6, "held"], 0], goal: "a 6 with one die", pct: "17 %" }, …].
+import Dice from "./Dice.astro";
+const { items = [] } = Astro.props;
+---
+<ul class="odds" role="list">
+  {items.map((item) => (
+  <li>
+    <Dice list={item.dice} size="xs" />
+    <span class="odds-goal">{item.goal}</span>
+    <b class="odds-pct">{item.pct}</b>
+  </li>
+  ))}
+</ul>

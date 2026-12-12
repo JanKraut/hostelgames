@@ -372,7 +372,7 @@
   gap: 0.25rem;
 }
 
-/* blocks.njk chVals style "inline": four tiles, value next to the card (Bridge honours) */
+/* ChVals.astro style "inline": four tiles, value next to the card (Bridge honours) */
 .ch-honors {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -399,7 +399,7 @@
   height: 38px;
 }
 
-/* blocks.njk chVals style "tiles": tiles with the value under the card (Mau-Mau points) */
+/* ChVals.astro style "tiles": tiles with the value under the card (Mau-Mau points) */
 .ch-pts {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));

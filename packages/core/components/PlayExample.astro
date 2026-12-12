@@ -1,0 +1,22 @@
+---
+// Example move (Mau-Mau strategy): the top card and the own hand, the best card outlined "gold".
+// ex: { h, alt, top: { label, card }, hand: { label, cards }, why }
+import AnyCard from "./AnyCard.astro";
+const { ex } = Astro.props;
+---
+<figure class="playex">
+  <figcaption>{ex.h}</figcaption>
+  <div class="px-row" role="img" aria-label={ex.alt}>
+    <div class="px-box">
+      <p class="px-lbl">{ex.top.label}</p>
+      <AnyCard c={ex.top.card} size="sm" />
+    </div>
+    <div class="px-box px-hand">
+      <p class="px-lbl">{ex.hand.label}</p>
+      <div class="px-cards">
+        {ex.hand.cards.map((c) => <AnyCard c={c} size="sm" />)}
+      </div>
+    </div>
+  </div>
+  <p><Fragment set:html={ex.why} /></p>
+</figure>

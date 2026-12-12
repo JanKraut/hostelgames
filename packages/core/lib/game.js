@@ -1,6 +1,6 @@
 // The game in the current folder (npm scripts of a game run in games/<slug>/):
 // its site (address, game.json) and its languages with their texts.
-// Used by the game config (config/eleventy.js), check-i18n and the game's tests:
+// Used by check-i18n and the game's tests (the build makes its own, astro/target.js):
 //
 //   import { site, languages, figures } from "@hostelgames/core/game";
 import { existsSync } from "node:fs";
@@ -19,6 +19,6 @@ export const site = createSite(pathToFileURL(gameFile));
 export const languages = createLanguages(site, pathToFileURL(join(GAME_DIR, "i18n/")));
 
 /** Data of the game's special parts (figures.js next to game.json: which cards, values and texts a
- *  picture shows), {} without the file. The page files (src/rules.njk …) call them as figures.<name>(t). */
+ *  picture shows), {} without the file. The page files (figures/rules.astro …) call them as figures.<name>(t). */
 const figuresFile = join(GAME_DIR, "figures.js");
 export const figures = existsSync(figuresFile) ? { ...(await import(pathToFileURL(figuresFile))) } : {};

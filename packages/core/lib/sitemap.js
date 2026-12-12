@@ -5,7 +5,7 @@
 // Games without a domain of their own and the GitHub Pages preview get neither file.
 //
 // Written after the build by lib/output.js (finishBuild); the hub passes its hosted games and
-// its own pages (hub/eleventy.config.js, option sitemap).
+// its own pages (astro/target.js, option sitemap).
 import { languageList } from "./languages.js";
 import { SUBPATHS } from "./routes.js";
 

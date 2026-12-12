@@ -1,0 +1,28 @@
+---
+// Big header of the rules, strategy and quick start pages, below the header row (the layout sets the frame
+// <header class="hero"> and the header row, layouts/Game.astro): title, intro, the game's picture, goal and,
+// on the rules page, the fact sheet (subpath decides which texts it shows).
+// Texts (game's i18n, as in Shithead):
+//   rules page        rules.h1 + rules.h1sub, sub
+//   quick start       h1 (short title, never a second line), sub
+//   other pages       <page>.h1 + <page>.h1sub, <page>.sub (e.g. strategy.h1)
+//   every page        goal
+// The second line (h1sub) only shows when its text is not empty ("" = no second line). Which texts: lib/view.js heroTexts.
+// Picture: the game's art/hero-art.astro (core default: none).
+// Fact sheet: only on the rules page, when game.json has "factsheet" (Factsheet.astro).
+import Factsheet from "./Factsheet.astro";
+import { heroTexts } from "../lib/view.js";
+const { site, lang, subpath, art } = Astro.locals.hg;
+const t = lang.t;
+const here = subpath || "";
+const hero = heroTexts(t, here);
+const HeroArt = art["hero-art"];
+---
+    <h1><Fragment set:html={hero.heading} />{hero.second && <span class="h1-sub"> {hero.second}</span>}</h1>
+    <p><Fragment set:html={hero.intro} /></p>
+    {HeroArt && <HeroArt />}
+    <div class="goal">
+      <div class="goal-icon" aria-hidden="true">🎯</div>
+      <p><Fragment set:html={t.goal} /></p>
+    </div>
+    {!here && site.game.factsheet && <Factsheet />}

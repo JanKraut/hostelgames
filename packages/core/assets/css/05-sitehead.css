@@ -1,4 +1,4 @@
-/* ---------- Top of every page (includes/sitehead.njk) ----------
+/* ---------- Top of every page (components/Sitehead.astro) ----------
    First row on the right: menu "All games", QR button, light / dark switch, language menu.
    Game pages add a second row: name and hostelgames tag on the left, links to the game's
    pages on the right. On phones (below 40rem) the tag moves to the top
@@ -395,7 +395,7 @@
   }
 }
 
-/* The hostelgames luggage tag with the one-line word mark (gamelogo.njk), hanging on a
+/* The hostelgames luggage tag with the one-line word mark (Gamelogo.astro), hanging on a
    string from the top edge of the page and tipped slightly, as if hooked up there. Its letters
    are as big as the old text tag's (cap height about 9px). Everything is sized in em of the
    tag's height (font-size), so "by" and the string scale with it. The tag turns around its

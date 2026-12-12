@@ -1,0 +1,24 @@
+---
+// Steps in a row on felt with curved arrows between them, in the style of DealScene (Shithead: hand, then
+// face-up, then face-down cards). items: [{ cards, layout?, h, p }, …] – layout "fan" (fanned), "stacks"
+// (each card on a face-down card) or "backs" (overlapping); small cards.
+import AnyCard from "./AnyCard.astro";
+import Back from "./Back.astro";
+import Card from "./Card.astro";
+const { items = [] } = Astro.props;
+---
+<div class="dealvis phasevis">
+  {items.map((item, i) => (<>
+  {i > 0 && <svg class="pv-arrow" viewBox="0 0 40 24" aria-hidden="true"><path d="M3 16 C 12 4, 26 4, 35 13"/><path d="M27 12 L36 14 L34 5"/></svg>}
+  <div class="pv-step">
+    {item.layout === "stacks" ? (
+    <div class="pv-cards" aria-hidden="true">
+      {item.cards.map((c) => <div class="pv-stack"><Back size="xs" /><Card rank={c[0]} suit={c[1]} size="xs" extra={c[2]} pip={false} /></div>)}
+    </div>
+    ) : (
+    <div class={item.layout ? `pv-cards pv-${item.layout}` : "pv-cards"} aria-hidden="true">{item.cards.map((c) => <AnyCard c={c} size="xs" pip={false} />)}</div>
+    )}
+    <p class="dv-note"><b>{item.h}</b><Fragment set:html={item.p} /></p>
+  </div>
+  </>))}
+</div>

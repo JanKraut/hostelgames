@@ -1,0 +1,9 @@
+---
+// A highlighted rule of the cheat sheet with a big icon (text or emoji; extra: more classes on the icon,
+// e.g. "ch-emoji").
+const { icon, heading, text, extra = "" } = Astro.props;
+---
+<div class="ch-block ch-rule">
+        <div class={extra ? `ch-icon ${extra}` : "ch-icon"} aria-hidden="true"><Fragment set:html={icon} /></div>
+        <div><h3>{heading}</h3><p><Fragment set:html={text} /></p></div>
+      </div>

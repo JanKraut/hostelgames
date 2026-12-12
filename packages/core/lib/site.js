@@ -17,11 +17,13 @@ export const HUB = JSON.parse(readFileSync(new URL("hub/hub.json", ROOT), "utf8"
 
 /**
  * @param {URL|string|null} gameFile  the game's game.json, or null for the hub
+ * @param {object} [where]            origin and pathPrefix of this site; default from SITE_ORIGIN /
+ *                                    SITE_PATH_PREFIX (a build with several sites passes them per site)
  */
-export function createSite(gameFile) {
+export function createSite(gameFile, where = {}) {
   const game = gameFile ? readGame(gameFile) : null;
-  const origin = (process.env.SITE_ORIGIN ?? PAGES_ORIGIN).replace(/\/$/, "");
-  let pathPrefix = process.env.SITE_PATH_PREFIX ?? (game ? `${PAGES_PREFIX}${game.path}/` : PAGES_PREFIX);
+  const origin = (where.origin ?? process.env.SITE_ORIGIN ?? PAGES_ORIGIN).replace(/\/$/, "");
+  let pathPrefix = where.pathPrefix ?? process.env.SITE_PATH_PREFIX ?? (game ? `${PAGES_PREFIX}${game.path}/` : PAGES_PREFIX);
   if (!pathPrefix.startsWith("/")) pathPrefix = `/${pathPrefix}`;
   if (!pathPrefix.endsWith("/")) pathPrefix += "/";
   const indexable = !origin.includes("github.io");

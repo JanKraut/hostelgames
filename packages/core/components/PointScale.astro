@@ -1,0 +1,12 @@
+---
+// Points and what they are good for, on felt (Bridge): rows: [{ pts, label }, …].
+const { caption, rows = [] } = Astro.props;
+---
+<figure class="pointladder">
+  <figcaption>{caption}</figcaption>
+  <ul class="ladder-rows">
+    {rows.map((row) => (
+    <li><b>{row.pts}</b><span><Fragment set:html={row.label} /></span></li>
+    ))}
+  </ul>
+</figure>

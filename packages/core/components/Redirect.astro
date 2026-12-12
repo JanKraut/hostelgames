@@ -1,0 +1,20 @@
+---
+// Only on English pages: send visitors who picked a language in the menu to the same page in that
+// language. Everyone else stays on English, whatever their browser language is.
+import { redirectTargets } from "../lib/view.js";
+const { languages, site, subpath, subpaths } = Astro.locals.hg;
+const targets = redirectTargets(languages, site, subpath, subpaths);
+const map = (key) => targets.map((l) => `"${l.code}": "${l[key]}"`).join(", ");
+const script = `(function () {
+  var paths = {${map("path")}};
+  var saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  // Page below the language folder, e.g. "play/"; per language where the folder is translated (subpaths).
+  var subs = {${map("sub")}};
+  var base = paths[saved];
+  var target = base && base + subs[saved];
+  if (target && target !== location.pathname) location.replace(target + location.hash);
+})();
+`;
+---
+<script is:inline set:html={script}></script>

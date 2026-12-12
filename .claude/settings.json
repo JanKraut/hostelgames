@@ -5,7 +5,7 @@
       "Read(./_site/**)",
       "Read(./games/*/_site/**)",
       "Read(./hub/_site/**)",
-      "Read(./packages/core/includes/logomark*.njk)",
+      "Read(./packages/core/components/Logomark*.astro)",
       "Read(./**/*.png)",
       "Read(./**/*.ico)"
     ]

@@ -17,7 +17,7 @@
 //              Flag, name and fallback of each language: lib/languages.js
 //   pages      the pages it has, e.g. ["rules", "strategy", "quickstart", "play"];
 //              "play" = a game against bots, "scoresheet" = an online score sheet (e.g. Kniffel).
-//              Must match the files in src/ (see PAGES).
+//              Must match the files of the game (see PAGES).
 //   sections   anchors of the rules page in the order of its section bar, e.g.
 //              ["setup", "how-to-play", "swap", "scoring", "variants", "faq"]. The only place they are
 //              listed: the layout makes the section bar from it (label rules.nav.<id>), check-i18n and
@@ -58,13 +58,14 @@ export function folderOf(domain, file = "") {
   return folder;
 }
 
-/** Each page a game can have and the template in its src/ that makes it. */
+/** Each page a game can have and its file in the game's folder: rules, strategy and quick start are built
+ *  from game.json, their file only holds the special parts (optional); the tools are pages of their own. */
 export const PAGES = {
-  rules: "rules.njk",
-  strategy: "strategy.njk",
-  quickstart: "quickstart.njk",
-  play: "play.njk",
-  scoresheet: "scoresheet.njk",
+  rules: "figures/rules.astro",
+  strategy: "figures/strategy.astro",
+  quickstart: "figures/quickstart.astro",
+  play: "pages/play.astro",
+  scoresheet: "pages/scoresheet.astro",
 };
 export const STATUSES = ["draft", "live"];
 // Sections of the hub page, in this order. Names and intros: categories.<key> in the hub's i18n.
@@ -101,19 +102,19 @@ export function readGame(file) {
   if (!list(game.pages)) fail(`"pages" must be a list, e.g. ["rules", "strategy", "quickstart"]`);
   for (const page of game.pages) if (!(page in PAGES)) fail(`unknown page "${page}" – known: ${Object.keys(PAGES).join(", ")}`);
   if (!game.pages.includes("rules")) fail(`"pages" must contain "rules"`);
-  // pages and the templates in src/ must agree, so "pages" can be relied on (hub, monitoring).
-  const src = new URL("src/", file instanceof URL ? file : pathToFileURL(file));
-  // Rules, strategy and quick start come from game.json (lib/content.js); their page file only holds
-  // special parts and may be missing. The tools (scoresheet, play) are page files.
+  // pages and the files of the game must agree, so "pages" can be relied on (hub, monitoring).
+  const folder = new URL("./", file instanceof URL ? file : pathToFileURL(file));
+  // Rules, strategy and quick start come from game.json (lib/content.js); their file (figures/<page>.astro)
+  // only holds special parts and may be missing. The tools (scoresheet, play) are pages (pages/<page>.astro).
   splitContent(game);
   for (const page of ["rules", "strategy", "quickstart"]) {
     if (game.pages.includes(page) && !fromData(game, page)) fail(`"${CONTENT_FIELDS[page]}": the content of the page "${page}" (sections with "id", "h", "content" – docs/core-components.md)`);
     for (const problem of contentProblems(game, page)) fail(problem);
   }
   for (const [page, template] of Object.entries(PAGES)) {
-    const exists = existsSync(new URL(template, src));
-    if (game.pages.includes(page) && !exists && !fromData(game, page)) fail(`"pages" contains "${page}" but src/${template} is missing`);
-    if (!game.pages.includes(page) && exists) fail(`src/${template} exists, so "pages" must contain "${page}"`);
+    const exists = existsSync(new URL(template, folder));
+    if (game.pages.includes(page) && !exists && !fromData(game, page)) fail(`"pages" contains "${page}" but ${template} is missing`);
+    if (!game.pages.includes(page) && exists) fail(`${template} exists, so "pages" must contain "${page}"`);
   }
 
   if (!list(game.sections)) fail(`"sections" must list the anchors of the rules page, e.g. ["setup", "how-to-play", "scoring", "variants", "faq"]`);
