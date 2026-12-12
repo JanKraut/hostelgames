@@ -23,7 +23,7 @@ import Share from "../components/Share.astro";
 import Sitehead from "../components/Sitehead.astro";
 import TrackingBody from "../components/TrackingBody.astro";
 import TrackingHead from "../components/TrackingHead.astro";
-import { CORE_FONTS, gameHead, headerClass, mainAttributes } from "../lib/view.js";
+import { CORE_FONTS, gameHead, headerClass, mainAttributes, scriptJson } from "../lib/view.js";
 import { nextStepItems } from "../lib/next.js";
 const { styles, scripts = [], classicScripts = [], ogImage } = Astro.props;
 const { site, lang, languages, subpath, notFound, pageTitle, pageDescription, siteFiles, assetVersion, head, share, page } = Astro.locals.hg;
@@ -57,7 +57,7 @@ const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 <meta property="og:image:alt" content={h.ogImage.alt}>
 <meta name="twitter:card" content="summary_large_image">
 </>)}
-{h.jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(h.jsonLd)}></script>}
+{h.jsonLd && <script type="application/ld+json" is:inline set:html={scriptJson(h.jsonLd)}></script>}
 </>)}
 <script is:inline>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 {h.redirect && <Redirect />}

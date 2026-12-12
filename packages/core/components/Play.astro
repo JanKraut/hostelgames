@@ -7,7 +7,7 @@
 // on top of the table). Texts: `game` of the game, standard texts underneath (back, setupH, yourName, bots,
 // level, easy, normal, start, overH, again, settings, stats…); a level's label is game.<level>.
 // All texts of `game` go to the script as JSON (#game-text).
-import { playSettings } from "../lib/view.js";
+import { playSettings, scriptJson } from "../lib/view.js";
 const { options } = Astro.props;
 const { lang, t } = Astro.locals.hg;
 const g = t.game;
@@ -69,5 +69,5 @@ const o = playSettings(options);
     </div>
   </section>
 
-  <script type="application/json" id="game-text" is:inline set:html={JSON.stringify(g)}></script>
-  <script type="application/json" id="play-levels" is:inline set:html={JSON.stringify(o.levels)}></script>
+  <script type="application/json" id="game-text" is:inline set:html={scriptJson(g)}></script>
+  <script type="application/json" id="play-levels" is:inline set:html={scriptJson(o.levels)}></script>

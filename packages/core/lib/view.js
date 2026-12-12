@@ -33,6 +33,12 @@ export function mainAttributes(page) {
   return { class: "wrap" };
 }
 
+/** Data for a <script type="application/json"> or JSON-LD block (set:html): JSON with <, > and & escaped, so a text
+ *  containing "</script>" cannot end the block early. JSON.parse reads it unchanged. */
+export function scriptJson(data) {
+  return JSON.stringify(data).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+}
+
 export const CORE_FONTS = ["manrope-latin-400-normal.woff2", "manrope-latin-800-normal.woff2"];
 
 /** <link rel="alternate"> of a page in every language: [{ hreflang, href }], x-default last.

@@ -5,7 +5,7 @@
 // sheet (#sheet-game), final score (#sheet-result). Table, lists and the input dialog are built by the
 // script. Texts: `sheet` of the game (core standard texts underneath). A page can pass extra texts to the
 // script as `extra` (an object).
-import { sheetData } from "../lib/view.js";
+import { scriptJson, sheetData } from "../lib/view.js";
 const { extra } = Astro.props;
 const { site, lang, t } = Astro.locals.hg;
 const s = t.sheet;
@@ -74,4 +74,4 @@ const s = t.sheet;
     </form>
   </dialog>
 
-<script type="application/json" id="sheet-texts" is:inline set:html={JSON.stringify(sheetData(lang, site.game, s, extra))}></script>
+<script type="application/json" id="sheet-texts" is:inline set:html={scriptJson(sheetData(lang, site.game, s, extra))}></script>

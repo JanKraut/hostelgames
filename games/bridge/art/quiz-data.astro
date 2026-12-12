@@ -1,5 +1,6 @@
 ---
 // Data of the practice quiz (assets/quiz.js): the No Trump sign of the page language (NT / SA).
+import { scriptJson } from "@hostelgames/core/view";
 const { t } = Astro.locals.hg;
 ---
-<script type="application/json" id="quiz-data" is:inline set:html={JSON.stringify({ nt: t.rules.sNtSym })}></script>
+<script type="application/json" id="quiz-data" is:inline set:html={scriptJson({ nt: t.rules.sNtSym })}></script>

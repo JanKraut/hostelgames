@@ -8,7 +8,7 @@
 // Props: script (a module in /assets/, e.g. "allgames.js"; a page of the register names its own) and share
 // (qrcode.js right away: the QR box at the end of the start page).
 import { Redirect, Sitehead, TrackingBody, TrackingHead } from "@hostelgames/core/components";
-import { CORE_FONTS } from "@hostelgames/core/view";
+import { CORE_FONTS, scriptJson } from "@hostelgames/core/view";
 import HeadPage from "../components/HeadPage.astro";
 import HeadStart from "../components/HeadStart.astro";
 import HubFooter from "../components/HubFooter.astro";
@@ -30,7 +30,7 @@ const script = route.page?.script ?? Astro.props.script;
 {!site.indexable && <meta name="robots" content="noindex">}
 <link rel="canonical" href={h.canonical}>
 {h.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href}>)}
-{views.structuredData(route, lang).map((data) => <script type="application/ld+json" is:inline set:html={JSON.stringify(data)}></script>)}
+{views.structuredData(route, lang).map((data) => <script type="application/ld+json" is:inline set:html={scriptJson(data)}></script>)}
 <script is:inline>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 {lang.path === "/" && <Redirect />}
 <TrackingHead />
