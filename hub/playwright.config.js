@@ -3,7 +3,7 @@
 // Desktop Chrome and on a phone (Pixel 7), served under its path prefix like GitHub Pages.
 import { fileURLToPath } from "node:url";
 import { defineConfig, devices } from "@playwright/test";
-import site from "./src/_data/site.js";
+import site from "./lib/site.js";
 
 const HUB = fileURLToPath(new URL(".", import.meta.url));
 const SERVE = fileURLToPath(new URL("../packages/core/scripts/serve.js", import.meta.url));

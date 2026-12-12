@@ -1,0 +1,19 @@
+---
+// Tile of a game on the list pages (same look as on the start page, .games / .game in hub.css). A game coming
+// soon (not live on hostelgames.com) has no link and a "soon" badge. langCode: link to this language version of
+// the game (language page); default: the page's language. sub: a page of the game instead of its start page,
+// e.g. "scoresheet/". Name, meta line, badges and link: hub/lib/view.js tile.
+const { game, langCode = "", sub = "" } = Astro.props;
+const { views, lang } = Astro.locals.hg;
+const t = lang.t;
+const g = views.tile(game, lang, langCode, sub);
+const Tag = g.soon ? "div" : "a";
+---
+<Tag class={g.soon ? "game game-soon" : "game"} href={g.soon ? undefined : g.href} hreflang={!g.soon && g.hreflang ? g.hreflang : undefined}>
+  <span class="game-name">{g.name}</span>
+  {g.tagline && <span class="game-tagline">{g.tagline}</span>}
+  <span class="game-meta">{g.meta}
+  </span>
+  {g.soon ? <span class="game-soonbadge">{t.menu.soonBadge}</span> : g.sheet && <span class="game-sheet">{t.mSheet}</span>}
+  {g.draft && <span class="game-draft">{t.draft}</span>}
+</Tag>

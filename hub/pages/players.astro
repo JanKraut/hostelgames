@@ -1,0 +1,36 @@
+---
+// Games by number of players (type "players" in hub/lib/pages.js): one section per number from 1 to the maximum
+// and one for larger groups, from "players" in game.json. A number without games still shows (text
+// players.noGame). Texts under `players`. Sections: hub/lib/view.js players; frame: ListPage.astro.
+import GameLinks from "../components/GameLinks.astro";
+import ListPage from "../components/ListPage.astro";
+import Hub from "../layouts/Hub.astro";
+const { views, lang } = Astro.locals.hg;
+const t = lang.t;
+const p = t.players;
+const v = views.players(lang);
+---
+<Hub>
+<ListPage nav={v.nav} texts={p}>
+  <section id="numbers">
+    <h2>{p.listH}</h2>
+    <p class="lead"><Fragment set:html={p.lead} /></p>
+    <ul class="numjump">
+      {v.sections.map((sec) => (
+      <li><a href={`#${sec.id}`}>{sec.jump}</a></li>
+      ))}
+    </ul>
+  </section>
+  {v.sections.map((sec) => (
+  <section id={sec.id} class="langsec">
+    <h2>{sec.heading}</h2>
+    {sec.games.length ? (<>
+    <p class="hubnote">{sec.count}</p>
+    <GameLinks list={sec.games} />
+    </>) : (
+    <p class="hubnote">{p.noGame}</p>
+    )}
+  </section>
+  ))}
+</ListPage>
+</Hub>

@@ -1,0 +1,33 @@
+---
+// Games by language (type "languages" in hub/lib/pages.js): every language some game offers ("languages" in
+// game.json; names and flags from @hostelgames/core/languages), with its games. The tiles link straight to
+// that language version of the game. Texts under `language`. Languages and counts: hub/lib/view.js
+// languages; frame: ListPage.astro.
+import GameLinks from "../components/GameLinks.astro";
+import ListPage from "../components/ListPage.astro";
+import Hub from "../layouts/Hub.astro";
+const { views, lang } = Astro.locals.hg;
+const t = lang.t;
+const p = t.language;
+const v = views.languages(lang);
+---
+<Hub>
+<ListPage nav={v.nav} texts={p}>
+  <section id="languages">
+    <h2>{v.heading}</h2>
+    <p class="lead"><Fragment set:html={p.lead} /></p>
+    <ul class="langjump">
+      {v.langs.map((l) => (
+      <li><a href={`#lang-${l.code}`}><span class="langjump-flag" aria-hidden="true">{l.flag}</span><span class="langjump-name" lang={l.code}>{l.name}</span><small>{l.count}</small></a></li>
+      ))}
+    </ul>
+  </section>
+  {v.langs.map((l) => (
+  <section id={`lang-${l.code}`} class="langsec">
+    <h2><span aria-hidden="true">{l.flag}</span> <span lang={l.code}>{l.name}</span></h2>
+    <p class="hubnote">{l.inText}</p>
+    <GameLinks list={l.games} langCode={l.code} />
+  </section>
+  ))}
+</ListPage>
+</Hub>

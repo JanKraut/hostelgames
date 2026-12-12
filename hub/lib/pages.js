@@ -7,22 +7,22 @@
 //   2. its texts in their own file per language: hub/i18n/<code>/<key>.json (slug, seoT, seoD, h1, sub, …)
 //   3. if it belongs in a menu: its key in FIND_MENU or MORE_MENU (label in menu.json: findItems.<key> /
 //      moreItems.<label>), in the footer: FOOTER
-// No template: each type has one (hub/src/<type>.njk), a text page is built from its sections here.
+// No template: each type has one (hub/pages/<type>.astro), a text page is built from its sections here.
 //
 // Each page has a folder below every language folder, translated per language: <key>.slug in the
 // texts, e.g. hostelgames.com/who-goes-first/ and hostelgames.com/de/wer-faengt-an/.
 
 /**
- * Types of page, each with one template in hub/src/:
- *   text      text page from its sections (text.njk): sections, optional next (box at the end) and
+ * Types of page, each with one page component in hub/pages/:
+ *   text      text page from its sections (text.astro): sections, optional next (box at the end) and
  *             script (/assets/<script>, e.g. a tool on the page)
- *   filter    every game with one tag (filter.njk): tag, optional soon (games without a folder yet)
- *   category  a main category (category.njk): tag = category; games coming soon from the menu (MENU in data.js)
- *   az        all games A–Z with filter buttons (allgames.njk)
- *   players   games by number of players (byplayers.njk)
- *   languages games by language (bylanguage.njk)
- *   sheets    online score sheets by category (sheets.njk)
- *   guide     overview of the Guide (guide.njk); its articles are files in hub/guide/ (hub/lib/guide.js, article.njk)
+ *   filter    every game with one tag (filter.astro): tag, optional soon (games without a folder yet)
+ *   category  a main category (category.astro): tag = category; games coming soon from the menu (MENU in data.js)
+ *   az        all games A–Z with filter buttons (az.astro)
+ *   players   games by number of players (players.astro)
+ *   languages games by language (languages.astro)
+ *   sheets    online score sheets by category (sheets.astro)
+ *   guide     overview of the Guide (guide.astro); its articles are files in hub/guide/ (hub/lib/guide.js, article.astro)
  *
  * draft: true – the page is only built in the preview (GitHub Pages), not on hostelgames.com; there the
  * menus show it with "soon" and without a link. Remove it to put the page live.
@@ -32,10 +32,10 @@ export const TYPES = ["text", "filter", "category", "az", "players", "languages"
 /**
  * Sections of a text page, in order. Keys are texts of the page (lang.t.<page key>.<key>):
  *   { id, h, nav?, lead?, content: [block …] }   a section; nav = label in the section bar (none: not in the bar)
- *   { id, nav?, figure }                           a whole section from a macro in hub/src/_includes/hubfigures.njk
+ *   { id, nav?, figure }                           a whole section from hub/components/HubFigures.astro
  *   "faq"                                          the FAQ (faqH, faq: [{ q, a }], label faqNav)
  * Blocks: { p }, { lead }, { note } (small note), { list } (list of texts), { steps } (list of { h, p }),
- *         { figure } (macro in hubfigures.njk).
+ *         { figure } (part of hub/components/HubFigures.astro).
  */
 export const PAGES = [
   {

@@ -1,0 +1,46 @@
+---
+// All games A–Z (type "az" in hub/lib/pages.js), grouped by first letter. Above the list filter buttons
+// (assets/allgames.js): one category (all / cards / dice / drinking) plus any number of tags (2 players, large
+// groups, quick, score sheet); a game must have all chosen tags. The choice is kept in the address
+// (?c=cards&f=two,quick), so a filtered list can be shared. Without JavaScript the full list shows.
+// Texts under `az` and `filter`. Letters, buttons and count: hub/lib/view.js az; frame: ListPage.astro.
+import GameTiles from "../components/GameTiles.astro";
+import ListPage from "../components/ListPage.astro";
+import Hub from "../layouts/Hub.astro";
+const { views, lang } = Astro.locals.hg;
+const t = lang.t;
+const a = t.az;
+const f = t.filter;
+const v = views.az(lang);
+---
+<Hub script="allgames.js">
+<ListPage nav={v.nav} texts={a}>
+  <section id="games" class="az" data-count={f.count} data-count-one={f.countOne}>
+    <div class="fbar js-only">
+      <div class="fseg" role="group" aria-label={a.catLabel}>
+        <button type="button" class="fbtn" data-cat="" aria-pressed="true">{a.allCats}</button>
+        {v.cats.map((c) => (
+        <button type="button" class="fbtn" data-cat={c.key} aria-pressed="false">{c.label}</button>
+        ))}
+      </div>
+      <div class="ftags" role="group" aria-label={a.tagLabel}>
+        {v.tags.map((c) => (
+        <button type="button" class="fbtn" data-tag={c.tag} aria-pressed="false">{c.label}</button>
+        ))}
+      </div>
+    </div>
+    <p class="fcount" aria-live="polite">{v.count}</p>
+    {v.groups.map((g) => (
+    <div class="az-letter" id={g.id}>
+      <h2>{g.letter}</h2>
+      <GameTiles list={g.games} />
+    </div>
+    ))}
+
+    <div class="fempty" hidden>
+      <p>{a.empty}</p>
+      <button type="button" class="ctabtn js-reset">{a.reset}</button>
+    </div>
+  </section>
+</ListPage>
+</Hub>

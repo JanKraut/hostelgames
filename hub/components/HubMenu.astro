@@ -1,0 +1,87 @@
+---
+// Menu of hostelgames.com on phones and narrow screens: burger button at the end of the top row (slot "menu"
+// of the core Sitehead.astro), after QR and language. The panel lists Find, the game categories and More as
+// accordion sections (<details name="hubacc">: one open at a time, class "nested" so core.js leaves them
+// alone); at the bottom "Play online" and the light / dark switch. Same content as HubNav.astro (wide screens),
+// stacked. Links, names and pictures of every entry: hub/lib/view.js menu.
+import { Themeswitch } from "@hostelgames/core/components";
+import Art from "./Art.astro";
+import Icon from "./Icon.astro";
+import Item from "./Item.astro";
+const { views, lang } = Astro.locals.hg;
+const m = lang.t.menu;
+const v = views.menu(lang);
+const dice = m.featured.dice;
+---
+<details class="hm">
+  <summary class="topbtn hm-btn" aria-label={m.open}>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="b-open" d="M4 6h16M4 12h16M4 18h16"/><path class="b-close" d="M6 6l12 12M18 6 6 18"/></svg>
+  </summary>
+  <nav class="hm-panel" aria-label={m.label}>
+
+    <details class="hm-sec nested" name="hubacc">
+      <summary class="hm-sum hn-sm">{m.find}<Icon name="chev" size={14} /></summary>
+      <div class="hm-body">
+        {v.find.map((grp) => (
+        <div class="hm-grp">{grp.map((f) => <Item {...f} m={m} />)}</div>
+        ))}
+        <a class="hn-item hm-random js-random" href={lang.path} data-games={JSON.stringify(v.random)}><span class="hn-ic"><Icon name="shuffle" /></span><span class="hn-tx">{m.randomK}<small>{m.randomH}</small></span><span class="hn-arr" aria-hidden="true">→</span></a>
+      </div>
+    </details>
+
+    {v.categories.map((cat) => (
+    <details class="hm-sec nested" name="hubacc">
+      <summary class="hm-sum">{cat.label}<Icon name="chev" size={14} /></summary>
+      <div class="hm-body">
+        {cat.featured ? (
+        <div class="hm-catch">
+          <span class="hm-ct"><span class="hn-k">{cat.featured.k}</span><span class="hn-h">{cat.featured.name}</span><span class="hn-s">{cat.featured.players}{cat.featured.sub && <> · {cat.featured.sub}</>}</span></span>
+          {cat.featured.play ? <a class="hn-cta" href={cat.featured.href}><Icon name="play" size={14} />{m.play}</a> : <a class="hn-cta" href={cat.featured.href}>{cat.featured.btn}</a>}
+        </div>
+        ) : cat.dice && (
+        <div class="hm-catch">
+          <span class="hm-ct"><span class="hn-k">{dice.k}</span><span class="hn-h">{dice.h}</span><span class="hn-s">{dice.sub}</span></span>
+          <a class="hn-cta">{dice.btn}</a>
+        </div>
+        )}
+
+        <span class="hn-cap">{m.popular}</span>
+        <div class="hm-grp">
+          {cat.popular.map((g) => (
+          <a class="hn-game" href={g.href}><Art items={g.art} /><span class="hn-tx">{g.name}<small>{g.players}</small></span>{g.sheet && <span class="hn-badge">{m.sheetBadge}</span>}</a>
+          ))}
+          {cat.popularSoon.map((s) => (
+          <a class="hn-game"><span class="hn-art hn-art-ic" aria-hidden="true"><Icon name={s.icon} size={22} /></span><span class="hn-tx">{s.name}<small>{s.sub}</small></span><span class="hn-soon">{m.soonBadge}</span></a>
+          ))}
+        </div>
+        {cat.dice && <p class="hn-note"><span class="hn-ic"><Icon name="nopen" /></span><span><b>{m.noPenH}:</b> {m.noPenP}</span></p>}
+
+        <span class="hn-cap">{m.moreH[cat.key]}</span>
+        <div class="hm-grp">
+          <div class="hm-chips">
+            {cat.more.map((e) => (!e.soon ? <a class="hm-chip" href={e.href}>{e.name}</a> : <a class="hm-chip is-soon">{e.name}<span class="hn-soon">{m.soonBadge}</span></a>))}
+          </div>
+          {cat.sheets && <a class="hn-item" href={cat.sheets.href}><span class="hn-ic"><Icon name="sheet" /></span><span class="hn-tx">{cat.sheets.label}</span><span class="hn-arr" aria-hidden="true">→</span></a>}
+          {cat.dice && <Item icon="print" label={m.printSheets} url="" sub={m.printSheetsSub} soon={true} m={m} />}
+        </div>
+        <a class="ctabtn go hn-all hm-all" href={cat.all.href}>{cat.all.label}<span class="go-ic" aria-hidden="true"></span></a>
+      </div>
+    </details>
+    ))}
+
+    <details class="hm-sec nested" name="hubacc">
+      <summary class="hm-sum hn-sm">{m.more}<Icon name="chev" size={14} /></summary>
+      <div class="hm-body">
+        {v.more.map((group) => (<>
+        <span class="hn-cap">{group.h}</span>
+        <div class="hm-grp">{group.items.map((e) => <Item {...e} m={m} />)}</div>
+        </>))}
+      </div>
+    </details>
+
+    <div class="hm-foot">
+      <a class="hn-play" href={v.online}><Icon name="play" size={14} />{m.play}</a>
+      <span class="hm-theme"><Themeswitch /></span>
+    </div>
+  </nav>
+</details>

@@ -1,0 +1,42 @@
+---
+// Every text page of the hub (type "text" in hub/lib/pages.js): its sections in the order of the register,
+// with their texts (lang.t.<page key>); section bar, FAQ and the box at the end from there too. Special parts
+// (a tool, a picture): HubFigures.astro. Content: hub/lib/view.js textPage. A page with a script (e.g. the
+// tool "Who goes first?") names it in the register (script).
+import { Faq, NextSteps, Secnav, Steps } from "@hostelgames/core/components";
+import HubFigures from "../components/HubFigures.astro";
+import Hub from "../layouts/Hub.astro";
+const { views, lang, route } = Astro.locals.hg;
+const t = lang.t;
+const v = views.textPage(route, lang);
+---
+<Hub>
+<Secnav label={t.navLabel} more={t.navMore} items={v.nav} />
+
+<main class="wrap">
+  {v.sections.map((s) => s.faq ? (
+  <Faq texts={v.texts} />
+  ) : s.figure ? (
+  <HubFigures name={s.figure} />
+  ) : (
+  <section id={s.id}>
+    <h2>{s.h}</h2>
+    {s.lead && <p class="lead"><Fragment set:html={s.lead} /></p>}
+    {s.blocks.map((b) => b.type === "p" ? <p><Fragment set:html={b.text} /></p>
+      : b.type === "lead" ? <p class="lead"><Fragment set:html={b.text} /></p>
+      : b.type === "note" ? <p class="hubnote"><Fragment set:html={b.text} /></p>
+      : b.type === "list" ? (
+    <ul class="variants">
+      {b.text.map((item) => (
+      <li><Fragment set:html={item} /></li>
+      ))}
+    </ul>
+      )
+      : b.type === "steps" ? <Steps items={b.text} />
+      : b.type === "figure" ? <HubFigures name={b.name} />
+      : null)}
+  </section>
+  ))}
+  {v.next && <NextSteps items={v.next} />}
+</main>
+</Hub>

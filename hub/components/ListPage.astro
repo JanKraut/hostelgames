@@ -1,0 +1,32 @@
+---
+// Frame of the list pages of the hub (filter, category, A–Z, by players, by language, score sheets): section
+// bar, then the page's own part (content), then – if the page has one – the section "about" (texts.aboutH,
+// about: paragraphs, already filled in), the FAQ (texts.faqH, faq) and the box "Find more games" (the other
+// entries of the "Find" menu, hub/lib/view.js filterLinks).
+// nav: [[id, label], …] of the section bar (views.<type>(…).nav).
+import { Faq, Secnav } from "@hostelgames/core/components";
+import Item from "./Item.astro";
+const { nav, texts, about = null } = Astro.props;
+const { views, lang, textKey } = Astro.locals.hg;
+const t = lang.t;
+---
+<Secnav label={t.navLabel} more={t.navMore} items={nav} />
+
+<main class="wrap">
+<slot />
+  {about && (
+  <section id="about">
+    <h2>{texts.aboutH}</h2>
+    {about.map((para) => (
+    <p><Fragment set:html={para} /></p>
+    ))}
+  </section>
+  )}
+
+  <Faq texts={texts} />
+
+  <section id="more-filters" class="flinks">
+  <h2>{t.filter.moreH}</h2>
+  <div class="flinks-grid">{views.filterLinks(lang, textKey).map((e) => <Item {...e} m={t.menu} />)}</div>
+</section>
+</main>

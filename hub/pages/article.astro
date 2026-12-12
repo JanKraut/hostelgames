@@ -1,0 +1,28 @@
+---
+// An article of the Guide (hub/guide/<id>/<code>.md, hub/lib/guide.js): title and description in the header
+// (HeadPage.astro), then date, the text (Markdown), the games it names as tiles and the way back to the
+// overview. A language without its own file shows the English text (note guide.inEnglish).
+// Content: hub/lib/view.js article.
+import GameTiles from "../components/GameTiles.astro";
+import Hub from "../layouts/Hub.astro";
+const { views, lang, route } = Astro.locals.hg;
+const t = lang.t;
+const g = t.guide;
+const v = views.article(route, lang);
+---
+<Hub>
+<main class="wrap guide-article">
+  <p class="hubnote"><time datetime={v.datetime}>{v.date}</time>{!v.own && <> · {g.inEnglish}</>}</p>
+  <article class="guide-text" lang={v.own ? lang.htmlLang : "en"}>
+<Fragment set:html={v.html} />
+  </article>
+  {v.games.length > 0 && (
+  <section id="games">
+    <h2>{g.gamesH}</h2>
+    <GameTiles list={v.games} />
+  </section>
+  )}
+
+  <p class="guide-back"><a class="ctabtn go" href={v.back}>{g.back}<span class="go-ic" aria-hidden="true"></span></a></p>
+</main>
+</Hub>

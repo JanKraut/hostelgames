@@ -1,0 +1,6 @@
+---
+// Small picture of a game in the hub menu: items from views.artItems – { rank, suit } as mini cards, { die } as dice.
+import { ChCard, Die } from "@hostelgames/core/components";
+const { items = [] } = Astro.props;
+---
+<span class="hn-art" aria-hidden="true">{items.map((a) => (a.die ? <Die n={a.die} size="xs" /> : <ChCard rank={a.rank} suit={a.suit} />))}</span>
