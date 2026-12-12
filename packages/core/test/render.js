@@ -7,6 +7,8 @@
 //
 // Whitespace in the result is collapsed and removed between tags, so tests match the markup, not its layout;
 // with { spaces: true } it is only collapsed (for a space between two inline elements that shows on the page).
+// The container API is still experimental in Astro (experimental_AstroContainer): this file is the only place that uses
+// it, so an Astro update that changes it (Dependabot PR, README „Updates“) only needs a change here.
 import { fileURLToPath } from "node:url";
 import { experimental_AstroContainer } from "astro/container";
 import { getViteConfig } from "astro/config";

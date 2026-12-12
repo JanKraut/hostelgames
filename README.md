@@ -253,6 +253,15 @@ Ein Workflow (`.github/workflows/ci.yml`) testet und deployt:
     immer noindex. Einmalig nötig: *Settings → Pages → Source: GitHub Actions*.
 - **Von Hand** (*Actions → CI & Deploy → Run workflow*): alles testen und – auf `main` – alles deployen.
 
+### Updates
+
+Versionen stehen fest im `package.json` (z. B. `astro` 7.5.1), damit jeder Build gleich ist. Neue Versionen
+schlägt Dependabot jeden Montag als Pull Request vor (`.github/dependabot.yml`, Astro-Pakete zusammen, GitHub
+Actions monatlich); die CI baut und testet sie wie jeden PR. Sicherheitsupdates kommen sofort, wenn sie unter
+*Settings → Code security → Dependabot security updates* eingeschaltet sind. Die Komponenten-Tests nutzen Astros
+Container-API, die noch als experimentell gilt (`experimental_AstroContainer`): ändert ein Update sie, ist nur
+`packages/core/test/render.js` anzupassen.
+
 ### Ordner und Zugangsdaten
 
 Die Zugangsdaten im Environment **`hetzner-webhosting`** (Secrets `HETZNER_HOST`, `HETZNER_USER`,
