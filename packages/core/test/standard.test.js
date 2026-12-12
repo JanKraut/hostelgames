@@ -92,9 +92,9 @@ test("core blocks only use standard texts, or texts every game writes itself", (
     ["quiz", "q", ["components/Quiz.astro", "components/QuizStage.astro"]],
     ["quiz", "text", ["assets/quiz.js", "assets/quiz-list.js"]],
     ["info", "i", ["components/Factsheet.astro", "components/FactsheetGear.astro", "components/FactsheetPlayers.astro"]],
-    ["legal", "lt", ["components/Footer.astro", "components/TrackingBody.astro", "components/CookieSettings.astro"]],
+    ["legal", "lt", ["components/GameFooter.astro", "components/TrackingBody.astro", "components/CookieSettings.astro"]],
     ["", "t", ["components/Sharebox.astro", "components/Share.astro", "components/Sitehead.astro", "components/Themeswitch.astro", "components/HeadHero.astro", "components/HeadNotfound.astro"]],
-    ["", "lang.t", ["layouts/Game.astro", "components/Footer.astro"]],
+    ["", "lang.t", ["layouts/Game.astro", "components/GameFooter.astro"]],
   ];
   const english = flatten(standardTexts("en"));
   const used = [];

@@ -37,7 +37,7 @@ export { default as FactsheetPlayers } from "./FactsheetPlayers.astro";
 export { default as Faq } from "./Faq.astro";
 export { default as Finesse } from "./Finesse.astro";
 export { default as Flag } from "./Flag.astro";
-export { default as Footer } from "./Footer.astro";
+export { default as GameFooter } from "./GameFooter.astro";
 export { default as Gamelogo } from "./Gamelogo.astro";
 export { default as HandPoints } from "./HandPoints.astro";
 export { default as Hands } from "./Hands.astro";

@@ -11,7 +11,7 @@
 // play.css on play/). Name, languages, pages and optional alternateName come from game.json (site.game);
 // its "sections" make the section bar of the rules page (SectionNav.astro). Optional files of the game
 // (siteFiles): favicon.ico, manifest.webmanifest, assets/apple-touch-icon.png and assets/og-image.png.
-import Footer from "../components/Footer.astro";
+import GameFooter from "../components/GameFooter.astro";
 import HeadHero from "../components/HeadHero.astro";
 import HeadNotfound from "../components/HeadNotfound.astro";
 import HeadPlay from "../components/HeadPlay.astro";
@@ -96,6 +96,6 @@ const main = Astro.slots.has("default") ? mainAttributes(page) : null;
   </>)}
 </main>
 )}
-<Footer />
+<GameFooter />
 </body>
 </html>
