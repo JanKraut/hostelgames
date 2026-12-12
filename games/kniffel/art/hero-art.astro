@@ -1,0 +1,6 @@
+---
+// Picture in the big header (core components/HeadHero.astro), between the intro and the goal.
+// Fünf Würfel, frisch geworfen: ein Kniffel aus Sechsen.
+import { Die } from "@hostelgames/core/components";
+---
+<div class="throw" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Die n={6} />)}</div>

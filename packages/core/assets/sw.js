@@ -1,5 +1,5 @@
 // Service worker: makes the whole site available offline.
-// This is a template from @hostelgames/core: its eleventy plugin writes it to <output>/sw.js
+// This is a template from @hostelgames/core: the build writes it to <output>/sw.js (lib/output.js)
 // after each build and fills in the cache name, the file list and a version hash of all files.
 // Each game has its own cache name, so games sharing one domain (hostelgames.com/<game>/)
 // never delete each other's caches.

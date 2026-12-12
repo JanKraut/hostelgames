@@ -1,7 +1,7 @@
 // Content of the rules, strategy and quick start pages as data (game.json), independent of the
-// static site generator. A core page (pages/content.njk) builds each page from it; what is special
-// to one game stands in the game's page file (src/rules.njk, strategy.njk, quickstart.njk) as a
-// named part (Nunjucks macro), called by { "figure": "<name>" }.
+// static site generator. A core component (components/ContentPage.astro) builds each page from it; what
+// is special to one game stands in the game's page file (figures/rules.astro, strategy.astro,
+// quickstart.astro) as a named part ({name === "<name>" && …}), called by { "figure": "<name>" }.
 //
 // Rules page    game.json "sections":         [{ id, h, lead?, content: [block …] }, "variants", "faq", "practice"]
 // Strategy page game.json "strategySections": [{ id, h, lead?, content: [block …] }, "mistakes"]
@@ -125,7 +125,7 @@ export function contentKeys(game, page) {
   return value.filter((entry) => typeof entry === "object").flatMap((entry) => [entry.h, ...(entry.lead ? [entry.lead] : []), ...keysOf(entry.content)]);
 }
 
-/** Blocks with their texts, ready for the template: { type, text | texts | name, first? }. */
+/** Blocks with their texts, ready for the components: { type, text | texts | name, first? }. */
 function resolveBlocks(blocks, t, page, allowed, lead) {
   return (blocks ?? []).map((block, i) => {
     const type = kindOf(block, allowed);

@@ -3,7 +3,7 @@
 // Run: npm run build -- hub && npm test -- hub
 import { test, expect, open } from "@hostelgames/core/testing";
 import { hubData } from "../lib/data.js";
-import site from "../src/_data/site.js";
+import site from "../lib/site.js";
 
 const data = hubData(site);
 const { languages, routes } = data;

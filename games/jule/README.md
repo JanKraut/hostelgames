@@ -5,4 +5,4 @@ Webseite zum Würfelspiel Jule (mit der Variante Stumme Jule), Teil des Monorepo
 
 ## Besonderheiten
 
-- `src/assets/quiz.js` – Übungsquiz „Zählt der Wurf?“ (Zettel bisher und ein Würfel; Rahmen und Ablauf aus dem Core).
+- `assets/quiz.js` – Übungsquiz „Zählt der Wurf?“ (Zettel bisher und ein Würfel; Rahmen und Ablauf aus dem Core).

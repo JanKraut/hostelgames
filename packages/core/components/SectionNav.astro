@@ -1,0 +1,10 @@
+---
+// Section bar of the rules and the strategy page, set by the layout: the anchors in "sections" (rules page)
+// or "strategySections" (strategy page) of game.json, in that order, labelled rules.nav.<id> /
+// strategy.nav.<id> (standard texts for setup, variants, faq, practice, principle, mistakes). The quiz
+// (practice) is marked js-only (items: lib/view.js sectionNavItems).
+import Secnav from "./Secnav.astro";
+import { sectionNavItems } from "../lib/view.js";
+const { t, game, page = "rules" } = Astro.props;
+---
+<Secnav label={t.navLabel} more={t.navMore} items={sectionNavItems(t, game, page)} />

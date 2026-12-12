@@ -1,0 +1,26 @@
+---
+// Online score sheets (type "sheets" in hub/lib/pages.js): every game with "scoresheet" in its pages (tag
+// scoresheet), one section per category (ids cards, dice, drinking – the menu links to them). Tiles open the
+// score sheet itself. Categories without a score sheet are left out. Texts under `sheets`.
+// Categories and games: hub/lib/view.js sheets; frame: ListPage.astro.
+import GameTiles from "../components/GameTiles.astro";
+import ListPage from "../components/ListPage.astro";
+import Hub from "../layouts/Hub.astro";
+const { views, lang } = Astro.locals.hg;
+const t = lang.t;
+const p = t.sheets;
+const f = t.filter;
+const v = views.sheets(lang);
+---
+<Hub>
+<ListPage nav={v.nav} texts={p} about={v.about}>
+  <p class="lead"><Fragment set:html={p.lead} /></p>
+  {v.cats.map((c) => (
+  <section id={c.key}>
+    <h2>{c.label}</h2>
+    <GameTiles list={c.games} langCode="" sub="scoresheet/" />
+  </section>
+  ))}
+  {v.soonNote && <p class="hubnote">{f.soonNote}</p>}
+</ListPage>
+</Hub>

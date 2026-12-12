@@ -1,0 +1,53 @@
+---
+// Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus t.
+import { ChLegend, ChVals } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const r = t.rules;
+const k = t.quick;
+const suits = [
+  ["♣", r.sClub, "20", "5♣", false],
+  ["♦", r.sDia, "20", "5♦", true],
+  ["♥", r.sHeart, "30", "4♥", true],
+  ["♠", r.sSpade, "30", "4♠", false],
+  [r.sNtSym, r.sNt, "40+30", "3" + r.sNtSym, false],
+];
+const ranks = [["2", "♣"], ["3", "♦"], ["4", "♥"], ["5", "♠"], ["6", "♣"], ["7", "♦"], ["8", "♥"], ["9", "♠"], ["10", "♣"], ["J", "♦"], ["Q", "♥"], ["K", "♠"], ["A", "♠"]];
+---
+{name === "chSuits" && (<>
+<ul class="ch-suits">
+  {suits.map((s, i) => (
+  <li>
+    <span class={["ch-sym", s[4] && "r", i === suits.length - 1 && "nt"].filter(Boolean).join(" ")} aria-hidden="true">{s[0]}</span>
+    <span class="ch-sname">{s[1]}</span>
+    <span class="ch-spts">{s[2]}</span>
+    <b class="ch-sgame">{s[3]}</b>
+  </li>
+  ))}
+</ul>
+<ChLegend content={k.suitsNote} />
+</>)}
+{name === "chVals" && (<>
+<ChVals items={[{ card: ["A", "♠"], value: "4" }, { card: ["K", "♥"], value: "3" }, { card: ["Q", "♦"], value: "2" }, { card: ["J", "♣"], value: "1" }]} style="inline" />
+<ul class="ch-targets">
+  {k.hcpTargets.map((item) => (
+  <li><b>{item.pts}</b><span>{item.label}</span></li>
+  ))}
+</ul>
+</>)}
+{name === "chScore" && (
+<ul class="ch-score">
+  {k.scoreRows.map((row) => (
+  <li><span><Fragment set:html={row.label} /></span><b>{row.val}</b></li>
+  ))}
+</ul>
+)}
+{name === "chRanks" && (<>
+<div class="ch-ranks" aria-hidden="true">
+  {ranks.map((c) => (
+  <span class={"♥♦".includes(c[1]) ? "ch-card r" : "ch-card"}>{c[0]}<small>{c[1]}</small></span>
+  ))}
+</div>
+<div class="ch-rankscale" aria-hidden="true"><span>{r.rankLow}</span><span>{r.rankHigh}</span></div>
+</>)}

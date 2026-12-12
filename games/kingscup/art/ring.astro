@@ -1,0 +1,12 @@
+---
+// Ring of face-down cards around the King's Cup (styles in assets/styles.css): n card backs in a circle,
+// the cup (core Cup.astro) in the centre. Own part of King's Cup (not a slot), used by art/hero-art.astro.
+import { Cup } from "@hostelgames/core/components";
+const { n = 14 } = Astro.props;
+---
+<div class="ring" style={`--n: ${n}`}>
+  {Array.from({ length: n }, (_, i) => (
+  <div class="ring-card" style={`--i: ${i}`}><div class="card xs back"></div></div>
+  ))}
+  <Cup extra="ring-cup" />
+</div>

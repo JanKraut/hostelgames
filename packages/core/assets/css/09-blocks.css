@@ -426,7 +426,7 @@ ol.steps p {
   line-height: 1.45;
 }
 
-/* blocks.njk decide: branch kind "yes" / "no", dashed hint at the end of a branch */
+/* Decide.astro: branch kind "yes" / "no", dashed hint at the end of a branch */
 .yes-br .bh {
   color: var(--card-green);
 }
@@ -512,7 +512,7 @@ ol.steps p {
   font-size: 0.95rem;
 }
 
-/* Label after the heading of a special card (figures.njk specials: tag.kind "any" / "order") */
+/* Label after the heading of a special card (Specials.astro: tag.kind "any" / "order") */
 .sp-tag {
   display: inline-block;
   margin-inline-start: 0.3rem;
@@ -627,7 +627,7 @@ ol.steps p {
   font-size: 1.1rem;
 }
 
-/* figures.njk cardPoints style "felt": small cards with their value on felt (Cabo) */
+/* CardPoints.astro style "felt": small cards with their value on felt (Cabo) */
 .values {
   margin: 1rem 0;
   padding: 0;
@@ -662,7 +662,7 @@ ol.steps p {
   outline-offset: 2px;
 }
 
-/* figures.njk cardPoints style "boxes": card, big value and label in a box (Cambio) */
+/* CardPoints.astro style "boxes": card, big value and label in a box (Cambio) */
 .values.boxes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -716,7 +716,7 @@ ol.steps p {
   transform: rotate(6deg);
 }
 
-/* figures.njk specials group "tilt": small cards, the second tilted (Cabo) */
+/* Specials.astro group "tilt": small cards, the second tilted (Cabo) */
 .sp-group.tilt {
   display: flex;
   justify-content: center;

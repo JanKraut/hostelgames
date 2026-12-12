@@ -1,19 +1,19 @@
 // Engine of the practice quiz, the same in every game (@hostelgames/core, published as
-// /assets/core/quiz.js). Markup: includes/quiz.njk. The game's own /assets/quiz.js only knows
+// /assets/core/quiz.js). Markup: components/Quiz.astro. The game's own /assets/quiz.js only knows
 // its rules and starts the quiz:
 //
 //   import { startQuiz, cardHTML, pick, RANKS, SUITS } from "./core/quiz.js";
 //
 //   startQuiz({
-//     // New question: show it in the stage (quiz-stage.njk), return what judge needs.
+//     // New question: show it in the stage (QuizStage.astro), return what judge needs.
 //     deal: () => { …; return { top, mine } },
 //     // Is the answer "yes" right? Returns [allowed, explanation] (text = quiz.* texts).
 //     judge: ({ top, mine }, text) => [true, text.same],
 //   });
 //
 // The engine handles the yes / no buttons, feedback, next question and score.
-// Helpers for the picture (quiz-stage.njk): cardHTML, cardsHTML (several cards, overlapping),
-// dieHTML, claim (text below the single card) and quizData (the game's _includes/quiz-data.njk).
+// Helpers for the picture (QuizStage.astro): cardHTML, cardsHTML (several cards, overlapping),
+// dieHTML, claim (text below the single card) and quizData (the game's art/quiz-data.astro).
 
 const $ = (id) => document.getElementById(id);
 
@@ -26,7 +26,7 @@ export const pick = (list) => list[Math.floor(Math.random() * list.length)];
 /** Fills {placeholders} of a text: fill("{a} of {b}", { a: 1, b: 2 }). */
 export const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 
-/** A playing card, same markup as card() in includes/card.njk. */
+/** A playing card, same markup as components/Card.astro. */
 export function cardHTML(rank, suit) {
   const red = suit === "♥" || suit === "♦" ? " r" : "";
   return `<div class="card${red}"><div class="c">${rank}<span>${suit}</span></div><div class="pip">${suit}</div></div>`;
@@ -35,10 +35,10 @@ export function cardHTML(rank, suit) {
 /** Several overlapping cards, e.g. a pair: cardsHTML([["8", "♠"], ["8", "♥"]]). */
 export const cardsHTML = (cards) => `<div class="quiz-hand">${cards.map(([rank, suit]) => cardHTML(rank, suit)).join("")}</div>`;
 
-// Pip positions 1–9 in the 3 × 3 grid, matching die() in includes/dice.njk.
+// Pip positions 1–9 in the 3 × 3 grid, matching components/Die.astro.
 const PIPS = [[], [5], [3, 7], [3, 5, 7], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
 
-/** A die showing n, same markup as die() in includes/dice.njk. */
+/** A die showing n, same markup as components/Die.astro. */
 export function dieHTML(n) {
   let cells = "";
   for (let i = 1; i <= 9; i++) cells += PIPS[n].includes(i) ? '<i class="p"></i>' : "<i></i>";
@@ -52,7 +52,7 @@ export function claim(html) {
   box.hidden = !html;
 }
 
-/** The game's data from _includes/quiz-data.njk ({} without it). */
+/** The game's data from art/quiz-data.astro ({} without it). */
 export function quizData() {
   const el = $("quiz-data");
   return el ? JSON.parse(el.textContent) : {};

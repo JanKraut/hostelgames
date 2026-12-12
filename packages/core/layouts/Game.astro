@@ -1,0 +1,101 @@
+---
+// Frame of every page of a game. astro/page.astro sets the page's context (Astro.locals.hg): site, lang,
+// languages, subpath ("" or "strategy/" …), pageTitle, pageDescription (seo.<page>T / D), the kind of header
+// (head: Head<Kind>.astro below the header row, lib/routes.js HEADS), share (the "Weiter"-Kästen and the share
+// box at the end of <main>, qrcode.js loaded right away) and notFound (404 page). Every page gets the footer.
+// The layout writes <main> around the page's content (attributes per page: lib/view.js mainAttributes), then the
+// "Weiter"-Kästen and the share box – content pages, Sheet.astro and Play.astro only fill it; a page without
+// content (404) has no <main>. A tool page of a game (pages/scoresheet.astro, pages/play.astro) puts its content
+// in here and may pass styles, classicScripts and scripts (ES modules) as lists of /assets/… paths.
+// The game's own /assets/styles.css is always loaded after core.css (and sheet.css on the page scoresheet/,
+// play.css on play/). Name, languages, pages and optional alternateName come from game.json (site.game);
+// its "sections" make the section bar of the rules page (SectionNav.astro). Optional files of the game
+// (siteFiles): favicon.ico, manifest.webmanifest, assets/apple-touch-icon.png and assets/og-image.png.
+import Footer from "../components/Footer.astro";
+import HeadHero from "../components/HeadHero.astro";
+import HeadNotfound from "../components/HeadNotfound.astro";
+import HeadPlay from "../components/HeadPlay.astro";
+import HeadSheet from "../components/HeadSheet.astro";
+import NextSteps from "../components/NextSteps.astro";
+import Redirect from "../components/Redirect.astro";
+import SectionNav from "../components/SectionNav.astro";
+import Share from "../components/Share.astro";
+import Sitehead from "../components/Sitehead.astro";
+import TrackingBody from "../components/TrackingBody.astro";
+import TrackingHead from "../components/TrackingHead.astro";
+import { CORE_FONTS, gameHead, headerClass, mainAttributes } from "../lib/view.js";
+import { nextStepItems } from "../lib/next.js";
+const { styles, scripts = [], classicScripts = [], ogImage } = Astro.props;
+const { site, lang, languages, subpath, notFound, pageTitle, pageDescription, siteFiles, assetVersion, head, share, page } = Astro.locals.hg;
+const sub = subpath || "";
+const game = site.game;
+// What depends on the page (noindex, addresses, og:image, JSON-LD, stylesheets, section bar): lib/view.js gameHead.
+const h = gameHead({ site, lang, languages, subpath: sub, notFound, pageDescription, ogImage, siteFiles, styles });
+const Head = { hero: HeadHero, sheet: HeadSheet, play: HeadPlay, notfound: HeadNotfound }[head];
+const main = Astro.slots.has("default") ? mainAttributes(page) : null;
+---
+<!DOCTYPE html>
+<html lang={lang.htmlLang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{pageTitle}</title>
+<meta name="description" content={pageDescription}>
+{h.noindex && <meta name="robots" content="noindex">}
+{h.canonical && (<>
+<link rel="canonical" href={h.canonical}>
+{h.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href}>)}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={game.name}>
+<meta property="og:title" content={pageTitle}>
+<meta property="og:description" content={pageDescription}>
+<meta property="og:url" content={h.canonical}>
+{h.ogImage && (<>
+<meta property="og:image" content={h.ogImage.url}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={h.ogImage.alt}>
+<meta name="twitter:card" content="summary_large_image">
+</>)}
+{h.jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(h.jsonLd)}></script>}
+</>)}
+<script is:inline>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
+{h.redirect && <Redirect />}
+<TrackingHead />
+<meta name="theme-color" content="#f4cf71" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
+{siteFiles?.faviconIco && <link rel="icon" href="/favicon.ico" sizes="48x48">}
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+{siteFiles?.appleTouchIcon && <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">}
+{siteFiles?.manifest && <link rel="manifest" href="/manifest.webmanifest">}
+{CORE_FONTS.map((file) => <link rel="preload" href={`/assets/core/fonts/${file}`} as="font" type="font/woff2" crossorigin>)}
+{h.stylesheets.map((href) => <link rel="stylesheet" href={`${href}?v=${assetVersion}`}>)}
+{share && <script is:inline src={`/assets/core/qrcode.js?v=${assetVersion}`} defer></script>}
+{classicScripts.map((src) => <script is:inline src={`${src}?v=${assetVersion}`} defer></script>)}
+<script type="module" is:inline src={`/assets/core/core.js?v=${assetVersion}`}></script>
+<script type="module" is:inline src={`/assets/core/share.js?v=${assetVersion}`}></script>
+{scripts.map((src) => <script type="module" is:inline src={`${src}?v=${assetVersion}`}></script>)}
+</head>
+<body>
+<TrackingBody />
+{Head && (
+<header class={headerClass(head)}>
+  <div class="wrap">
+    <Sitehead />
+    <Head />
+  </div>
+</header>
+)}
+{h.sectionNav && <SectionNav t={lang.t} game={game} page={h.sectionNav} />}
+{main && (
+<main {...main}>
+  <slot />
+  {share && (<>
+  <NextSteps items={nextStepItems(lang.t, lang.path, sub, game.pages)} />
+  <Share />
+  </>)}
+</main>
+)}
+<Footer />
+</body>
+</html>

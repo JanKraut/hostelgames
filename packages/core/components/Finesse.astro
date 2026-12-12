@@ -1,0 +1,19 @@
+---
+// Playing towards a card (finesse, trick games): three seats side by side (on phones one below the other).
+// f: { h, alt, seats: [{ seat: "dummy" | "opp" | "you", label, cards, step? }, …], why }
+import CardRow from "./CardRow.astro";
+const { f } = Astro.props;
+---
+<figure class="finesse">
+  <figcaption>{f.h}</figcaption>
+  <div class="fn-board" role="img" aria-label={f.alt}>
+    {f.seats.map((seat) => (
+    <div class={`fn-pos fn-${seat.seat}`}>
+      <span class="fn-lbl">{seat.label}</span>
+      <div class="fn-cards"><CardRow cards={seat.cards} size="xs" /></div>
+      {seat.step && <span class="fn-step">{seat.step}</span>}
+    </div>
+    ))}
+  </div>
+  <p class="fn-why"><Fragment set:html={f.why} /></p>
+</figure>

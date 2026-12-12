@@ -1,0 +1,41 @@
+---
+// Practice quiz of every game: a block at the end of the rules page (section "practice" in game.json) and
+// of the quick start. Two kinds, no change to the page for either:
+// - questions in the texts only (quiz.questions, no JavaScript in the game): the core's
+//   /assets/core/quiz-list.js asks them in random order – format at the top of assets/quiz-list.js;
+// - generated questions: the game's assets/quiz.js (its rules) starts the core engine /assets/core/quiz.js;
+//   it wins over quiz.questions.
+// Hidden without JavaScript. Texts (i18n), all under `quiz`: h heading (on the quick start quick.tryH, if the
+// game has it), lead, q, next and the game's explanations; yesBtn, noBtn, right, wrong, yes, no and score are
+// standard texts of the core.
+// The picture of the question: QuizStage.astro, or the game's art/quiz-stage.astro. Data the rules need from
+// other texts: the game's optional art/quiz-data.astro writes <script type="application/json" id="quiz-data">.
+// Whether it shows, its heading and its script: lib/view.js quizOf.
+import QuizStage from "./QuizStage.astro";
+import { quizOf } from "../lib/view.js";
+const { t, subpath, siteFiles, assetVersion, art } = Astro.locals.hg;
+const quiz = quizOf(t, subpath, siteFiles);
+const q = quiz?.texts;
+const Stage = art["quiz-stage"] ?? QuizStage;
+const Data = art["quiz-data"];
+---
+{quiz && (
+<section id="practice" class="js-only">
+  <h2>{quiz.h}</h2>
+  <p class="lead"><Fragment set:html={q.lead} /></p>
+  <div class="trainer" aria-live="polite">
+    <Stage />
+    <p class="q">{q.q}</p>
+    <div class="btns" id="btns">
+      <button class="yes" data-a="1">{q.yesBtn}</button>
+      <button class="no" data-a="0">{q.noBtn}</button>
+    </div>
+    <div class="fb" id="fb"></div>
+    <button class="next" id="next" hidden>{q.next}</button>
+    <div class="score" id="score"></div>
+  </div>
+  {Data && <Data />}
+  <script type="application/json" id="quiz-text" is:inline set:html={JSON.stringify(t.quiz)}></script>
+  <script type="module" is:inline src={`${quiz.script}?v=${assetVersion}`}></script>
+</section>
+)}

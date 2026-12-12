@@ -1,0 +1,39 @@
+---
+// Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
+import { Card, Specials, Stack } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+const s = t.strategy;
+const before = [["10", "♥", "gold"], ["K", "♠", "gold"], ["5", "♣"]];
+const after = [["4", "♦", "gold"], ["8", "♣", "gold"], ["5", "♣"]];
+---
+{/* Swap example: before and after. 10 and king from the hand change places with 4 and 8 on the table (outlined). */}
+{name === "swap" && (
+<figure class="swapex">
+  <figcaption>{s.exH}</figcaption>
+  <div class="sx-pair" role="img" aria-label={s.exAlt}>
+    <div class="sx-panel">
+      <p class="sx-title">{s.exBefore}</p>
+      <p class="sx-label">{s.exHand}</p>
+      <div class="dv-fan">{before.map((c) => <Card rank={c[0]} suit={c[1]} size="sm" extra={c[2]} />)}</div>
+      <p class="sx-label">{s.exUp}</p>
+      <div class="dv-table"><Stack rank="4" suit="♦" extra="gold" /><Stack rank="8" suit="♣" extra="gold" /><Stack rank="Q" suit="♥" /></div>
+    </div>
+    <svg class="sx-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 H38"/><path d="M28 13 L40 24 L28 35"/></svg>
+    <div class="sx-panel">
+      <p class="sx-title">{s.exAfter}</p>
+      <p class="sx-label">{s.exHand}</p>
+      <div class="dv-fan">{after.map((c) => <Card rank={c[0]} suit={c[1]} size="sm" extra={c[2]} />)}</div>
+      <p class="sx-label">{s.exUp}</p>
+      <div class="dv-table"><Stack rank="10" suit="♥" extra="gold" /><Stack rank="K" suit="♠" extra="gold" /><Stack rank="Q" suit="♥" /></div>
+    </div>
+  </div>
+  <p><Fragment set:html={s.exWhy} /></p>
+  <div class="sx-variant">
+    <div class="sx-mini" role="img" aria-label={s.exVariantAlt}><Card rank="10" suit="♥" size="xs" /><Card rank="6" suit="♠" size="xs" /><Card rank="6" suit="♦" size="xs" /></div>
+    <p><Fragment set:html={s.exVariant} /></p>
+  </div>
+</figure>
+)}
+{name === "usingSpecialCards" && <Specials items={figures.usingSpecialCards(t)} />}

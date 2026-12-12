@@ -14,29 +14,31 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | Pfad | Inhalt |
 | --- | --- |
 | `packages/core/` | **`@hostelgames/core`**: gemeinsamer Kern aller Seiten, siehe [README](packages/core/README.md) |
-| `games/<slug>/` | Ein Spiel, eigene Eleventy-Seite mit `game.json`, Texten, Tests. |
+| `astro/`, `astro.config.mjs` | **Ein Astro-Projekt** für Hub und alle Spiele: `target.js` (welche Seiten ein Build enthält: alles, nur der Hub oder ein Spiel), `page.astro` (die eine Route für alle Seiten), `middleware.js` (Pfad-Präfix in allen Adressen), `assets.js` (Dateien neben den Seiten: Core-Assets, `core.css`, Sitemap, Manifest, Service Worker), `config.js` |
+| `games/<slug>/` | Ein Spiel mit `game.json`, Texten, Sonderfällen, Bildern und Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
-| `hub/lib/pages.js` | **Seitenregister** von hostelgames.com: jede Hub-Seite einmal mit ihrem Typ (`text`, `filter`, `category`, `az`, `players`, `languages`, `sheets`, `guide`), optional `draft: true` (nur in der Vorschau) und was der Typ braucht (Tag, Abschnitte einer Textseite …); dazu die Menüs „Finden“ (`FIND_MENU`) und „Mehr“ (`MORE_MENU`), Footer (`FOOTER`) und Schnellfilter der Startseite. Menü, Footer, „Weitere Spiele finden“, Sitemap, Adressen und Tests ergeben sich daraus. **Neue Hub-Seite:** Eintrag hier + Texte `hub/i18n/<code>/<key>.json`, keine neue Vorlage |
-| `hub/guide/` | **Guide**: ein Ordner pro Artikel, eine Markdown-Datei pro Sprache mit Kopfdaten (`slug`, `title`, `description`, `date`, `games`, `draft`). Übersicht (`guide.njk`), Artikelseiten (`article.njk`), Adressen, Sitemap und Tests entstehen daraus (`hub/lib/guide.js`). Vorlage: `docs/vorlage-guide-artikel.md`. Die Übersicht steht als Entwurf im Register (`draft: true`): nur in der Vorschau, auf hostelgames.com im Menü mit „bald“ |
+| `hub/lib/pages.js` | **Seitenregister** von hostelgames.com: jede Hub-Seite einmal mit ihrem Typ (`text`, `filter`, `category`, `az`, `players`, `languages`, `sheets`, `guide`), optional `draft: true` (nur in der Vorschau) und was der Typ braucht (Tag, Abschnitte einer Textseite …); dazu die Menüs „Finden“ (`FIND_MENU`) und „Mehr“ (`MORE_MENU`), Footer (`FOOTER`) und Schnellfilter der Startseite. Menü, Footer, „Weitere Spiele finden“, Sitemap, Adressen und Tests ergeben sich daraus. **Neue Hub-Seite:** Eintrag hier + Texte `hub/i18n/<code>/<key>.json`, keine neue Seitendatei |
+| `hub/guide/` | **Guide**: ein Ordner pro Artikel, eine Markdown-Datei pro Sprache mit Kopfdaten (`slug`, `title`, `description`, `date`, `games`, `draft`). Übersicht (`hub/pages/guide.astro`), Artikelseiten (`hub/pages/article.astro`), Adressen, Sitemap und Tests entstehen daraus (`hub/lib/guide.js`). Vorlage: `docs/vorlage-guide-artikel.md`. Die Übersicht steht als Entwurf im Register (`draft: true`): nur in der Vorschau, auf hostelgames.com im Menü mit „bald“ |
 | `hub/hub.json` | Domain, Sprachen und `strict` (Sprachen, die vollständig sein müssen – `npm run check -- hub` bricht sonst ab; die anderen fallen auf Englisch zurück, mit Warnung) |
-| `hub/lib/` | Daten und Ansichten des Hubs als reine Funktionen, unabhängig vom Generator: `data.js` (`hubData(site)`: Sprachen, Seiten aus dem Register mit `byType`, Kategorien, Spiele je Filter, Menü `MENU`), `view.js` (was jede Vorlage zeigt, in den Vorlagen als `views.<name>(…)`, auch die strukturierten Daten jeder Seite: WebSite, FAQPage, ItemList, Article). `hub/src/_data/*.js` reichen nur je einen Teil von `hubData` weiter. Tests: `hub/test/` (Unit-Tests, laufen mit `npm test -w @hostelgames/core`), `hub/tests/site.spec.js` (Browser-Tests aller Hub-Seiten in allen Sprachen, `npm test -- hub`, Config `hub/playwright.config.js`) |
-| `hub/src/<typ>.njk` | Eine Vorlage pro Seitentyp, sie baut alle Seiten dieses Typs (`hubpages.byType.<typ>`): `text.njk` (Textseiten aus ihren Abschnitten im Register, Sonderteile als Makros in `_includes/hubfigures.njk`), `filter.njk`, `category.njk`, `allgames.njk`, `byplayers.njk`, `bylanguage.njk`, `sheets.njk` (Listenseiten im gemeinsamen Rahmen `_includes/listpage.njk`), dazu die Startseite `index.njk`. Adressen aus `hubRoutes` (`packages/core/lib/routes.js`), Rahmen `layouts/hub.njk` (Kopf nur dort: `head-start.njk` / `head-page.njk`), Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
-| `hub/src/_includes/hubnav.njk`, `hubmenu.njk` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien `MENU` in `hub/lib/data.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
+| `hub/lib/` | Daten und Ansichten des Hubs als reine Funktionen, unabhängig vom Generator: `data.js` (`hubData(site)`: Sprachen, Seiten aus dem Register mit `byType`, Kategorien, Spiele je Filter, Menü `MENU`), `view.js` (was jede Seite zeigt, in den Komponenten als `views.<name>(…)`, auch die strukturierten Daten jeder Seite: WebSite, FAQPage, ItemList, Article), `site.js` und `languages.js` (Adresse und Sprachen für Tests und Übersetzungsprüfung). Tests: `hub/test/` (Unit-Tests, laufen mit `npm test -w @hostelgames/core`), `hub/tests/site.spec.js` (Browser-Tests aller Hub-Seiten in allen Sprachen, `npm test -- hub`, Config `hub/playwright.config.js`) |
+| `hub/pages/<typ>.astro` | Eine Seitendatei pro Seitentyp, sie baut alle Seiten dieses Typs (`hubpages.byType.<typ>`): `text.astro` (Textseiten aus ihren Abschnitten im Register, Sonderteile in `components/HubFigures.astro`), `filter.astro`, `category.astro`, `az.astro`, `players.astro`, `languages.astro`, `sheets.astro` (Listenseiten im gemeinsamen Rahmen `components/ListPage.astro`), `guide.astro`, `article.astro`, dazu die Startseite `start.astro`. Adressen aus `hubRoutes` (`packages/core/lib/routes.js`), Rahmen `layouts/Hub.astro` (Kopf nur dort: `HeadStart.astro` / `HeadPage.astro`), Texte im i18n des Hubs. Der Ordner ist pro Sprache übersetzt (`<key>.slug`, z. B. `/who-goes-first/`, `/de/wer-faengt-an/`) |
+| `hub/components/HubNav.astro`, `HubMenu.astro` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien `MENU` in `hub/lib/data.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
 | `scripts/new-game/` | Legt ein neues Spiel an (`npm run new-game`): `index.js`, Vorlage `template/`, Spielfamilien `families.js` und `families/` |
-| `scripts/run.js`, `scripts/build-all.js` | Starten Prüfung, Build, Dev-Server und Tests eines Spiels oder des Hubs (`npm run build -- <slug|hub>` usw.) bzw. bauen alles nach `_site/`; Befehle und Configs gemeinsam in `scripts/lib/sites.js` |
+| `scripts/run.js`, `scripts/build-all.js` | Starten Prüfung, Build, Dev-Server und Tests eines Spiels oder des Hubs (`npm run build -- <slug|hub>` usw.) bzw. bauen alles nach `_site/`; Befehle gemeinsam in `scripts/lib/sites.js`, Astro über `scripts/astro.js` |
 | `scripts/compare/` | Vergleichsstand (`npm run compare`): baut einen älteren Stand und den Arbeitsstand und vergleicht beide |
 | `scripts/readme-games.js` | Schreibt die Tabelle „Alle Spiele“ aus den `game.json`-Dateien |
 | `scripts/ci/` | `plan.js` (mit Tests) bestimmt, welche Spiele getestet und deployt werden (geänderte Dateien) |
 | `.github/workflows/ci.yml` | Build und Tests bei jedem Push und Pull Request; auf `main` danach **automatisches Deployment** auf Github Pages |
 
 Einziger Workspace (npm) ist `packages/core`. Spiele und Hub sind keine eigenen Pakete: Sie haben keine
-`package.json`. `scripts/run.js` startet Eleventy und Playwright im Ordner des Spiels mit der Konfiguration
-aus dem Core (`packages/core/config/`), beim Hub mit `hub/eleventy.config.js`. Abhängigkeiten werden einmal im Root installiert.
+`package.json` und keine Konfiguration. Ein Astro-Projekt (`astro/`) baut alle; `scripts/run.js` startet Astro
+für ein Spiel, den Hub oder alles und Playwright mit der Konfiguration aus dem Core (`packages/core/config/playwright.js`)
+bzw. `hub/playwright.config.js`. Abhängigkeiten werden einmal im Root installiert. JavaScript, kein TypeScript.
 
 ### Aufbau eines Spiels
 
 Alle Ordner unter `games/<slug>/` folgen demselben Grundgerüst. Alles Gemeinsame – Design, Schrift,
-Seitenrahmen (`layout: game`), Kopf/Footer, Sprachmenü, Seitenreiter, Teilen-Box, Steckbrief,
+Seitenrahmen (`layouts/Game.astro`), Kopf/Footer, Sprachmenü, Seitenreiter, Teilen-Box, Steckbrief,
 Quiz-Rahmen, 404-Seite, Sitemap, Offline-Service-Worker, `site`/`languages`, `check-i18n` und
 Basis-Tests (`siteTests`) – kommt aus [`@hostelgames/core`](packages/core/README.md). Im Spiel selbst
 liegen nur seine eigenen Inhalte:
@@ -44,12 +46,13 @@ liegen nur seine eigenen Inhalte:
 | Pfad | Inhalt |
 | --- | --- |
 | `game.json` | Einzige Quelle für Name, Kategorie, Domain, Status, Sprachen, Seiten, Steckbrief, ähnliche Spiele |
-| `src/rules.njk`, `strategy.njk`, `quickstart.njk` | nur die **Sonderfälle** der Seite (Makros, aufgerufen mit `{ "figure": "<name>" }` in der `game.json`); ohne Sonderfälle keine Datei. Den Inhalt der Seite (Abschnitte, Absätze, Listen …) baut der Core aus `sections`, `strategySections` und `quickstart` der `game.json` ([Aufbau](docs/core-components.md#inhalt-der-seiten-gamejson-packagescorelibcontentjs), Übersicht: [`docs/sonderfaelle.md`](docs/sonderfaelle.md)) |
-| `figures.js` | optional: **Daten der Sonderfälle** (welche Karten, Werte und Texte eine Grafik zeigt, z. B. Kartenwerte, Tarif-Tabellen aus nummerierten Texten). Die Makros in `src/rules.njk` usw. rufen sie als `figures.<name>(t)` auf und geben nur aus; Helfer in `@hostelgames/core/figures` (`cardValues`, `numberedRows`, `textCards`, `oddsItems`, `escapeHtml`) |
-| `src/scoresheet.njk`, `play.njk` | optionale Werkzeug-Seiten (ganze Seiten), müssen zu `pages` in `game.json` passen |
-| `src/_includes/hero-art.njk`, `factsheet-art.njk` | eigene Grafiken für Kopfbereich und Steckbrief (optional: `notfound-art.njk`, `quiz-stage.njk`) |
+| `figures/rules.astro`, `strategy.astro`, `quickstart.astro` | nur die **Sonderfälle** der Seite, eine Datei pro Seite: je Sonderfall ein Teil `{name === "<name>" && …}`, aufgerufen mit `{ "figure": "<name>" }` in der `game.json`; ohne Sonderfälle keine Datei. Den Inhalt der Seite (Abschnitte, Absätze, Listen …) baut der Core aus `sections`, `strategySections` und `quickstart` der `game.json` ([Aufbau](docs/core-components.md#inhalt-der-seiten-gamejson-packagescorelibcontentjs), Übersicht: [`docs/sonderfaelle.md`](docs/sonderfaelle.md)) |
+| `figures.js` | optional: **Daten der Sonderfälle** (welche Karten, Werte und Texte eine Grafik zeigt, z. B. Kartenwerte, Tarif-Tabellen aus nummerierten Texten). Die Seitendateien (`figures/rules.astro` usw.) rufen sie als `figures.<name>(t)` auf und geben nur aus; Helfer in `@hostelgames/core/figures` (`cardValues`, `numberedRows`, `textCards`, `oddsItems`, `escapeHtml`) |
+| `pages/scoresheet.astro`, `play.astro` | optionale Werkzeug-Seiten (ganze Seiten im Core-Layout), müssen zu `pages` in `game.json` passen |
+| `art/hero-art.astro`, `factsheet-art.astro` | eigene Grafiken für Kopfbereich und Steckbrief, die **Steckplätze** (optional: `notfound-art`, `quiz-stage`, `quiz-data`, `factsheet-players`, `factsheet-gear`; Liste in `packages/core/lib/slots.js`); andere Dateien in `art/` sind eigene Teile des Spiels |
 | `i18n/<code>/` | Texte pro Sprache, Referenz `en/`; eine Datei pro Seite: `common.json` (oberste Ebene: `h1`, `sub`, `goal`, `seo`, `info`, `nf…` …), `rules.json`, `strategy.json`, `quick.json`, `sheet.json`, `quiz.json` (Dateiname = Key) |
-| `src/assets/favicon.svg`, `styles.css` | Favicon und eigene Styles zusätzlich zu `core.css` (optional z. B. `quiz.js`, `scoresheet.js`, `game/`) |
+| `assets/favicon.svg`, `styles.css` | Favicon und eigene Styles zusätzlich zu `core.css`, veröffentlicht unter `/assets/` (optional z. B. `quiz.js`, `scoresheet.js`, App-Icons, `game/`) |
+| `favicon.ico`, `.htaccess` | Dateien für die Wurzel der Seite (`.htaccess` nur auf der eigenen Domain) |
 | `tests/site.spec.js` | Playwright-Tests (`siteTests` aus dem Core + spielspezifische Checks) |
 
 Das `README.md` eines Spiels enthält nur, was es vom Standard-Aufbau abhebt (eigene Dateien, Tests,
@@ -108,14 +111,18 @@ SITE_ORIGIN=https://hostelgames.com SITE_PATH_PREFIX=/ npm run compare   # wie a
 
 Die Referenz wird in einem eigenen Git-Worktree gebaut (`.compare/base`, nicht im Repo) und wiederverwendet,
 solange der Ref auf denselben Commit zeigt. Verglichen werden alle Dateien des Builds: neue, entfernte und
-geänderte, HTML bereinigt (ohne Asset-Version, Service-Worker-Version und Leerraum zwischen Tags), dazu
-Screenshots von Desktop und Handy. Ergebnis: `.compare/report.md` (mit Diff) und abweichende Bilder in
+geänderte, HTML bereinigt (neu eingelesen und ausgegeben mit parse5, ohne Asset-Version und Service-Worker-Version;
+Schreibweise und Reihenfolge von Attributen zählen nicht, Leerraum nur, wo ein Browser ihn zeigt: neben Block-Elementen
+nicht, zwischen Inline-Elementen und Text als ein Leerzeichen). Seiten, die sich nur im Leerraum zwischen Inline-Elementen
+unterscheiden, stehen in einer eigenen Liste – ob man das sieht, hängt am CSS (z. B. nicht in einer Flex-Zeile), das
+entscheiden die Screenshots (bei vielen solchen Seiten mit `--shots=all`). Dazu Screenshots und der sichtbare Text
+(Titel und `innerText`) von Desktop und Handy. Ergebnis: `.compare/report.md` (mit Diff) und abweichende Bilder in
 `.compare/shots/`. Exit-Code 1 bei Unterschieden. Der Vergleich sagt, *was* sich ändert, nicht ob es richtig ist.
 
 ## Adressen und Builds
 
 Jede Seite bekommt Adresse und Pfad-Präfix beim Build über Umgebungsvariablen
-(`packages/core/lib/site.js`):
+(`packages/core/lib/site.js`, welche Seiten ein Build enthält: `astro/target.js`):
 
 | Ziel | `SITE_ORIGIN` | `SITE_PATH_PREFIX` | Befehl |
 | --- | --- | --- | --- |
@@ -123,10 +130,13 @@ Jede Seite bekommt Adresse und Pfad-Präfix beim Build über Umgebungsvariablen
 | Hauptdomain | `https://hostelgames.com` | `/` | `npm run build` |
 | Eigene Domain eines Spiels | z. B. `https://shitheadgame.de` | `/` | `npm run build -- shithead` |
 
-`npm run build` legt die Startseite nach `_site/` und jedes Spiel nach `_site/<path>/`, mit passendem
-Präfix. Eine Spiel-Domain baut nur dieses Spiel (Ausgabe in `games/<slug>/_site/`); stimmt die Adresse
-mit `domain` aus seiner `game.json` überein, kommt seine `.htaccess` dazu. Ebenso bekommt der Hub
-seine `hub/src/.htaccess` nur beim Build für `https://hostelgames.com`.
+`npm run build` legt in **einem** Astro-Build die Startseite nach `_site/` und jedes Spiel nach `_site/<path>/`,
+mit passendem Präfix (Entwürfe nur in der Vorschau). Eine Spiel-Domain baut nur dieses Spiel (Ausgabe in
+`games/<slug>/_site/`); stimmt die Adresse mit `domain` aus seiner `game.json` überein, kommt seine `.htaccess`
+dazu. Ebenso bekommt der Hub seine `hub/.htaccess` nur beim Build für `https://hostelgames.com`. Ein Build
+übersetzt nur die Astro-Dateien seiner Seiten: Ein kaputter Entwurf hält den Build eines Live-Spiels nicht auf.
+Seiten und Adressen schreiben Adressen immer so, als läge die Seite an der Wurzel ihrer Domain (`/de/`,
+`/assets/…`); den Präfix setzt `astro/middleware.js` (`packages/core/lib/urls.js`).
 Alles auf `github.io` bekommt `noindex` und keine Sitemap.
 
 ## Neues Spiel anlegen
@@ -164,28 +174,29 @@ Danach nur noch Inhalt:
    `npm run check -- <slug>` listet sie. Spielregeln und Begriffe in die `CLAUDE.md`
    (Aufbau: [`docs/vorlage-spiel-claude.md`](docs/vorlage-spiel-claude.md)), Tagline für die Startseite
    in `common.json` (`tagline`, de + en; `--tagline` füllt en), Steckbrief in `game.json` (Felder siehe unten).
-2. Bilder: `src/_includes/hero-art.njk` (Kopf), `factsheet-art.njk` (Steckbrief), Favicon
-   `src/assets/favicon.svg` (danach `node scripts/generate-icons.js <slug> --force`).
+2. Bilder: `art/hero-art.astro` (Kopf), `art/factsheet-art.astro` (Steckbrief), Favicon
+   `assets/favicon.svg` (danach `node scripts/generate-icons.js <slug> --force`).
 3. Spielspezifische Abschnitte der Regelseite kommen zwischen Spielablauf (`how-to-play`) und
    Wertung (`scoring`): ein Eintrag `{ "id", "h", "content" }` in `sections` der `game.json`, die
    Beschriftung in `rules.nav.<id>` – sonst nichts (Leiste und Tests kommen von selbst). Was nicht aus
-   den Bausteinen entsteht, als Makro in `src/rules.njk` (`{ "figure": "<name>" }`).
-   Eigene Styles nur in `src/assets/styles.css`.
+   den Bausteinen entsteht, als Teil `{name === "<name>" && …}` in `figures/rules.astro` (`{ "figure": "<name>" }`).
+   Eigene Styles nur in `assets/styles.css`.
 4. `npm run build -- <slug>` und `npm test -- <slug>`.
 
-Regeln, Strategie und Kurzanleitung baut der Core aus der `game.json` (`packages/core/pages/content.njk`);
-Werkzeug-Seiten (`scoresheet.njk`, `play.njk`) brauchen kein Front Matter und binden Kopf, Teilen-Box und
-Footer nicht selbst ein: Der Core macht jede Seite aus `pages` einmal pro Sprache, mit Adresse, Titel/Beschreibung aus
-`seo.<seite>T`/`D` und dem Layout, das Kopf (`head-hero.njk`), die Weiter-Kästen (immer aus dem Core,
-`packages/core/lib/next.js`, auf jeder Seite – auch Online-Block und Spielen), die Teilen-Box am Ende
-von `<main>` und den Footer ergänzt. Das Quiz
+Regeln, Strategie und Kurzanleitung baut der Core aus der `game.json` (`packages/core/components/ContentPage.astro`);
+Werkzeug-Seiten (`pages/scoresheet.astro`, `pages/play.astro`) setzen nur ihren Inhalt ins Core-Layout und binden Kopf,
+Teilen-Box und Footer nicht selbst ein: `astro/page.astro` macht jede Seite aus `pages` einmal pro Sprache, mit Adresse,
+Titel/Beschreibung aus `seo.<seite>T`/`D` und dem Layout, das Kopf (`HeadHero.astro`), `<main>` um den Inhalt, darin am Ende
+die Weiter-Kästen (immer aus dem Core, `packages/core/lib/next.js`, auf jeder Seite – auch Online-Block und Spielen) und
+die Teilen-Box sowie den Footer ergänzt. Das Quiz
 (`"practice"` in `sections`, nach der FAQ; auf der Kurzanleitung immer am Ende) erscheint, sobald
 `quiz.json` Fragen hat (`questions`, ohne JavaScript; Format oben in `packages/core/assets/quiz-list.js`)
-oder es `src/assets/quiz.js` gibt (Fragen, die das Spiel selbst erzeugt).
+oder es `assets/quiz.js` gibt (Fragen, die das Spiel selbst erzeugt).
 
-Alles Gemeinsame – Layout (`layout: game`), Kopf (`head-hero.njk`), Sprachmenü, Seitenreiter, Karten
-(`card.njk`), Würfel (`dice.njk`), Bausteine (`blocks.njk`: Abschnittsnavigation, Schritte,
-Varianten, FAQ, Weiter-Kästen), Teilen-Box, Quiz, 404-Seite, Footer und Tracking – kommt aus dem
+Alles Gemeinsame – Layout (`layouts/Game.astro`), Kopf (`HeadHero.astro`), Sprachmenü, Seitenreiter, Karten
+(`Card.astro`), Würfel (`Die.astro`, `Dice.astro`), Bausteine (Abschnittsnavigation, Schritte, Varianten, FAQ,
+Weiter-Kästen, Bilder wie `Specials` oder `Tariff`; alle in `packages/core/components/`, Übersicht
+[`docs/core-components.md`](docs/core-components.md)), Teilen-Box, Quiz, 404-Seite, Footer und Tracking – kommt aus dem
 Core. Standardtexte (Teilen-Box, Seitennamen, Quiz, 404, Steckbrief-Beschriftungen,
 Standardüberschriften, Weiter-Kästen) stehen in `packages/core/i18n/standard/`; in die Texte des
 Spiels gehört nur, was es anders sagt. Tests: `siteTests({ languages, site })` aus
@@ -206,14 +217,14 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | `category` | `"cards"` / `"dice"` / `"drinking"` | Abschnitt auf der Startseite (Kartenspiele, Würfelspiele, Trinkspiele); Liste und Reihenfolge: `CATEGORIES` in `packages/core/lib/games.js` |
 | `status` | `"draft"` / `"live"` | `draft`: nur in der Vorschau (GitHub Pages, mit Hinweis), nicht auf hostelgames.com, kein Deploy auf die eigene Domain |
 | `languages` | `["en", "de", "fr"]` | angebotene Sprachen, `en` und `de` immer. Flagge, Name, Fallback und Reihenfolge im Menü: `packages/core/lib/languages.js` |
-| `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots. Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien in `src/` passen (`rules.njk`, `strategy.njk`, `quickstart.njk`, `scoresheet.njk`, `play.njk`) |
+| `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots. Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien des Spiels passen (`figures/rules.astro`, `figures/strategy.astro`, `figures/quickstart.astro`, `pages/scoresheet.astro`, `pages/play.astro`) |
 | `sections` | `[{ "id": "setup", "h": "setupH", "content": [{ "p": "setupP" }] }, …, "variants", "faq", "practice"]` | Abschnitte der Regelseite mit ihrem Inhalt, in der Reihenfolge der Seite und der Abschnittsleiste (Beschriftung `rules.nav.<id>`) – die einzige Stelle, an der sie stehen ([Aufbau](docs/core-components.md#inhalt-der-seiten-gamejson-packagescorelibcontentjs)). Immer `setup`, `how-to-play`, `variants`, `faq`; `scoring` nach `how-to-play`; `practice` = Quiz |
 | `strategySections` | `[{ "id": "principle", "h": "principleH", "content": […] }, …, "mistakes"]` | Abschnitte der Strategieseite mit Inhalt (Beschriftung `strategy.nav.<id>`), nur mit `strategy` in `pages`, keine Mindestanzahl |
 | `quickstart` | `{ "content": [{ "rule": ["ruleH", "rule"], "icon": "4" }, …] }` | Inhalt der Kurzanleitung (Spickzettel), nur mit `quickstart` in `pages` |
 | `related` | `["president"]` | ähnliche Spiele (Slugs), optional |
 | `players`, `duration` | `{ "min": 3, "max": 6 }`, `"20–30 min"` | optional, für die Startseite und die Filterseiten (siehe unten) |
 | `tags` | `["nogear"]` | optional: Filter-Tags, die sich nicht ableiten lassen (`MANUAL_TAGS`); `nogear` = braucht weder Karten noch Würfel |
-| `factsheet` | `{ "scales": [["luck", "skill", 35], ["easy", "complex", 20], ["kids", "adults", 15]], "people": [2, 3] }` | optional: Steckbrief im Kopf der Regelseite (`packages/core/includes/factsheet.njk`). `scales`: zwei Texte aus `info` und ein Wert 0–100; `people`: Personen im Symbol der beiden Spielergruppen (1–3); `id`: Anker (Standard `factsheet`) |
+| `factsheet` | `{ "scales": [["luck", "skill", 35], ["easy", "complex", 20], ["kids", "adults", 15]], "people": [2, 3] }` | optional: Steckbrief im Kopf der Regelseite (`packages/core/components/Factsheet.astro`). `scales`: zwei Texte aus `info` und ein Wert 0–100; `people`: Personen im Symbol der beiden Spielergruppen (1–3); `id`: Anker (Standard `factsheet`) |
 | `testShards`, `deploy.environment` | `3` | nur für die CI, siehe unten |
 
 **Filter-Tags** (Seiten des Finden-Menüs und Kategorie-Seiten auf hostelgames.com) entstehen automatisch aus diesen Feldern (`gameTags` in
@@ -224,14 +235,14 @@ Ein neues Spiel erscheint so ohne weitere Arbeit auf allen passenden Seiten (`hu
 Auf hostelgames.com stehen Spiele im Entwurf dort mit „bald“ und ohne Link.
 
 Eine neue Sprache, die noch kein Spiel hat, kommt zuerst nach `packages/core/lib/languages.js`
-(und ihre Flagge nach `packages/core/includes/flags.njk`), dann in `languages` des Spiels.
+(und ihre Flagge nach `packages/core/components/Flag.astro`), dann in `languages` des Spiels.
 
 ## Deployment
 
 Ein Workflow (`.github/workflows/ci.yml`) testet und deployt:
 
 - **Jeder Pull Request und Push:** Übersetzungen prüfen und alles bauen; Browser-Tests **nur für
-  Spiele, die sich geändert haben** (`scripts/ci/plan.js`). Änderungen in `packages/`, `scripts/`,
+  Spiele, die sich geändert haben** (`scripts/ci/plan.js`). Änderungen in `packages/`, `scripts/`, `astro/`,
   `.github/` oder `package*.json` zählen für alle Spiele – außer `package-lock.json` ändert sich nur beim
   Workspace eines Spiels (`games/<slug>`, z. B. beim Anlegen eines neuen Spiels): dann zählt nur dieses. Die Tests laufen im Playwright-Container
   (Chromium vorinstalliert) und verteilt auf mehrere Runner (`testShards` in `game.json`).
@@ -268,7 +279,7 @@ deployen; `scripts/ci/plan.js` bricht dann ab.
 ### Tracking
 
 Web-Analyse wird beim Build über Umgebungsvariablen eingeschaltet (`packages/core/data/tracking.js`,
-Code in `packages/core/includes/tracking-*.njk`). Ohne Variablen – lokal, in den Tests und auf GitHub
+Code in `packages/core/components/Tracking*.astro`). Ohne Variablen – lokal, in den Tests und auf GitHub
 Pages – steht kein Tracking-Code in den Seiten.
 
 | Variable | Werte |

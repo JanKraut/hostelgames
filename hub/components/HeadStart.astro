@@ -1,0 +1,32 @@
+---
+// Header of the start page below the header row (frame and header row: layouts/Hub.astro): heading, intro
+// and the most popular game next to cards, dice and a cup.
+// The most popular game (hub/lib/data.js: HERO) in a white box, next to cards, dice and a cup: card, dice
+// and drinking games. Phones: the picture above the box.
+import { Card, Cup, Die, ShitheadCard } from "@hostelgames/core/components";
+const { views, lang } = Astro.locals.hg;
+const t = lang.t;
+const hg = views.start(lang).hero;
+---
+    <h1>{t.h1}</h1>
+    <p>{t.sub}</p>
+    <div class="hub-hero">
+      {hg && (
+      <div class="hub-feature">
+        <div class="hub-feature-card" aria-hidden="true"><ShitheadCard /></div>
+        <div class="hub-feature-tx">
+          <h2>{hg.name}</h2>
+          <p>{t.feature.text}</p>
+          <div class="hub-feature-btns">
+            <a class="ctabtn go" href={hg.href}>{t.feature.rules}<span class="go-ic" aria-hidden="true"></span></a>
+            {hg.play && <a class="hub-play" href={hg.play}><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>{t.feature.bots}</a>}
+          </div>
+        </div>
+      </div>
+      )}
+      <div class="hub-art" aria-hidden="true">
+        <div class="fan"><Card rank="A" suit="♥" /><Card rank="K" suit="♠" /><Card rank="10" suit="♦" /><ShitheadCard /></div>
+        <div class="hub-art-dice"><Die n={5} /><Die n={6} /></div>
+        <Cup extra="hub-art-cup" />
+      </div>
+    </div>

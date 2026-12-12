@@ -1,0 +1,6 @@
+---
+// Picture in the fact sheet box "What you need" (core components/FactsheetGear.astro).
+import { Die, SheetIcon } from "@hostelgames/core/components";
+---
+<span class="fs-dice">{[1, 3, 5, 2, 6].map((n) => <Die n={n} size="fs" />)}</span>
+<SheetIcon />

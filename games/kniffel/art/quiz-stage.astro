@@ -1,0 +1,12 @@
+---
+// Picture of a Kniffel quiz question: five rolled dice and the target box from the lower section.
+const { t } = Astro.locals.hg;
+const r = t.rules;
+const boxes = { three: r.lb_threeH, four: r.lb_fourH, full: r.lb_fullH, small: r.lb_smallH, large: r.lb_largeH, kniffel: r.lb_kniffelH };
+---
+<div class="quiz-stage">
+  <div id="quizDice" class="dicerow" role="img" aria-label={t.quiz.roll}></div>
+  <div class="lbl">{t.quiz.box}</div>
+  <div id="quizBox" class="quiz-box"></div>
+</div>
+<script type="application/json" id="quiz-boxes" is:inline set:html={JSON.stringify(boxes)}></script>

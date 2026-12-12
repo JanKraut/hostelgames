@@ -1,0 +1,13 @@
+---
+// Section "Variants": texts.varH, texts.varLead (optional), texts.variants (array of HTML strings).
+const { texts, id = "variants" } = Astro.props;
+---
+<section id={id}>
+  <h2>{texts.varH}</h2>
+  {texts.varLead && <p class="lead"><Fragment set:html={texts.varLead} /></p>}
+  <ul class="variants">
+    {(texts.variants ?? []).map((item) => (
+    <li><Fragment set:html={item} /></li>
+    ))}
+  </ul>
+</section>

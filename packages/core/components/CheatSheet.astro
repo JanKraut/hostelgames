@@ -1,0 +1,11 @@
+---
+// Quick start (styles in assets/css/10-quickstart.css): the cheat sheet card with its heading and its
+// blocks as content. two = false: one column on wide screens.
+const { heading, two = true } = Astro.props;
+---
+<section id="cheat-sheet">
+    <div class={two ? "cheat cheat2" : "cheat"}>
+      <h2>{heading}</h2>
+<slot />
+    </div>
+  </section>

@@ -1,0 +1,36 @@
+---
+// Main category page (type "category" in hub/lib/pages.js): card, dice or drinking games (the games come from
+// "category" in their game.json). Below the tiles: links that narrow the category down (the A–Z list with
+// ?c=<category>&f=<tag>, only tags that at least one game of the category has) and the games of the menu that
+// don't exist yet (MENU in hub/lib/data.js: soon, popularSoon; names menu.soon). Texts under <key> (cards,
+// dice, drinking) plus the shared texts under `filter`. Games, heading, refine links: hub/lib/view.js
+// category; frame: ListPage.astro.
+import ComingSoon from "../components/ComingSoon.astro";
+import GameTiles from "../components/GameTiles.astro";
+import ListPage from "../components/ListPage.astro";
+import Hub from "../layouts/Hub.astro";
+const { views, lang, route } = Astro.locals.hg;
+const t = lang.t;
+const p = t[route.key];
+const f = t.filter;
+const v = views.category(route, lang);
+---
+<Hub>
+<ListPage nav={v.nav} texts={p} about={v.about}>
+  <section id="games">
+    <h2>{v.heading}</h2>
+    <p class="lead"><Fragment set:html={p.lead} /></p>
+    <GameTiles list={v.list} />
+    {v.soonNote && <p class="hubnote">{f.soonNote}</p>}
+    {v.refine.length > 0 && (<>
+    <h3 class="refine-h">{f.refineH}</h3>
+    <ul class="glinks">
+      {v.refine.map((r) => (
+      <li><a class="glink" href={r.href}>{r.label} <small>{r.n}</small></a></li>
+      ))}
+    </ul>
+    </>)}
+    <ComingSoon names={v.coming} />
+  </section>
+</ListPage>
+</Hub>

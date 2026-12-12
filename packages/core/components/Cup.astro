@@ -1,0 +1,11 @@
+---
+// The cup of the drinking games: glass, drink, foam (styles in assets/css/03-cards-dice.css).
+// extra: more classes, e.g. "ring-cup". Used by King’s Cup and the hub.
+const { extra = "" } = Astro.props;
+---
+<svg class={extra ? `cup ${extra}` : "cup"} viewBox="0 0 64 72" aria-hidden="true">
+  <path class="cup-drink" d="M13 22h38l-4.6 40.5a6 6 0 0 1-6 5.5H23.6a6 6 0 0 1-6-5.5z"/>
+  <path class="cup-foam" d="M11 22c0-6 5-9 9-8 2-5 9-7 13-3 4-3 11-1 12 4 5 0 8 3 8 7z"/>
+  <path class="cup-glass" d="M10 14h44l-6 49a7 7 0 0 1-7 6H23a7 7 0 0 1-7-6z"/>
+  <path class="cup-shine" d="M19 28l3 30"/>
+</svg>

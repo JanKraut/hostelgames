@@ -1,5 +1,5 @@
 // Daten der Sonderfälle von Jule: welche Würfel und Texte eine Grafik zeigt. Das Markup steht in den
-// Seitendateien (src/rules.njk, src/strategy.njk, src/quickstart.njk), dort aufgerufen als figures.<name>(lang.t).
+// Seitendateien (figures/rules.astro, figures/strategy.astro, figures/quickstart.astro), dort aufgerufen als figures.<name>(t).
 import { oddsItems } from "@hostelgames/core/figures";
 
 /** Strategie: exakte Wahrscheinlichkeiten für Jule und Varianten (1/6 ≈ 17 %, 1−(5/6)³ ≈ 42 %,

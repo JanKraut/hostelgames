@@ -1,14 +1,16 @@
 # Hostelgames
 
-Monorepo für Spiel-Webseiten (Eleventy 3, Nunjucks, npm-Workspaces für Core und Hub, Node 24).
+Monorepo für Spiel-Webseiten (Astro 7, ein Astro-Projekt für Hub und alle Spiele, JavaScript ohne TypeScript, npm-Workspace für den Core, Node 24).
 Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.md`.
 
-- `packages/core/` Gemeinsames (`@hostelgames/core`): Design (`assets/css/`, je Bereich eine Datei, wird zu `core.css`), Layout (`layout: game`),
-  Konfiguration für alle Spiele (`config/eleventy.js`, `config/playwright.js`; Spiele haben keine eigene), `site`/`languages`/Sitemap,
-  Hero, Steckbrief, Karten (`card.njk`), Würfel (`dice.njk`), Bausteine (`blocks.njk`), Quiz
-  (`quiz.njk`), 404-Seite, Teilen-Box, Sprachmenü, Footer, Tracking, `check-i18n` und `siteTests`.
-  Gemeinsames gehört hierher, nicht ins Spiel.
-- `hub/` hostelgames.com, listet `games/*/game.json`. **Neue Hub-Seite:** Eintrag im Seitenregister `hub/lib/pages.js` (Typ, Abschnitte, Menü/Footer) und Texte `hub/i18n/<code>/<key>.json` – keine eigene Vorlage. **Artikel im Guide:** `hub/guide/<id>/<code>.md`, Aufbau in `docs/vorlage-guide-artikel.md`.
+- `astro/` das Astro-Projekt (`astro.config.mjs` → `astro/config.js`): welche Seiten ein Build enthält (`target.js`),
+  die eine Route für alle Seiten (`page.astro`), Pfad-Präfix (`middleware.js`), Dateien neben den Seiten (`assets.js`).
+- `packages/core/` Gemeinsames (`@hostelgames/core`): Design (`assets/css/`, je Bereich eine Datei, wird zu `core.css`),
+  Layout (`layouts/Game.astro`), Komponenten (`components/*.astro`, Import über `@hostelgames/core/components`):
+  Hero, Steckbrief, Karten (`Card.astro`), Würfel (`Die.astro`), Bausteine, Bilder, Quiz (`Quiz.astro`), 404-Seite,
+  Teilen-Box, Sprachmenü, Footer, Tracking; dazu `site`/`languages`/Sitemap, Playwright-Konfiguration für alle Spiele
+  (`config/playwright.js`), `check-i18n` und `siteTests`. Gemeinsames gehört hierher, nicht ins Spiel.
+- `hub/` hostelgames.com, listet `games/*/game.json`. **Neue Hub-Seite:** Eintrag im Seitenregister `hub/lib/pages.js` (Typ, Abschnitte, Menü/Footer) und Texte `hub/i18n/<code>/<key>.json` – keine eigene Seitendatei (eine pro Typ in `hub/pages/`). **Artikel im Guide:** `hub/guide/<id>/<code>.md`, Aufbau in `docs/vorlage-guide-artikel.md`.
 - `games/<slug>/` ein Spiel mit eigener `CLAUDE.md` (nur Spielregeln, feste Begriffe und
   Regeln für Besonderheiten). Welche Dateien besonders sind, steht nur im `README.md` des Spiels.
   `game.json` ist die einzige Quelle für `category`, `domain`, `status`, `languages`, `pages` und
@@ -20,20 +22,21 @@ Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.m
 Neues Spiel: `npm run new-game -- <slug> --name "Name" [--family trick|shedding|climbing|golf|dice|drinking] [--domain https://…]`
 (Familien: `npm run new-game -- --families`), dann nur die
 `TODO`-Texte (de + en, `npm run check -- <slug>` listet sie), `CLAUDE.md` und Bilder füllen. Kein anderes Spiel als Vorlage lesen.
-Verfügbare Core-Makros, CSS-Klassen, Tokens, Standard-Keys und Quiz-/Block-Helfer: `docs/core-components.md` (statt `packages/core/` einzeln zu lesen).
+Verfügbare Core-Komponenten, CSS-Klassen, Tokens, Standard-Keys und Quiz-/Block-Helfer: `docs/core-components.md` (statt `packages/core/` einzeln zu lesen).
 
 Vor jedem Commit: `npm run check -- <slug>`, `npm run build -- <slug>`, `npm test -- <slug>` (am Hub: `hub` statt `<slug>`).
 
 Lesesperre (`.claude/settings.json`): `package-lock.json`, `_site/`, Bilder (`*.png`, `*.ico`) und die
-erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-logo.py`).
+erzeugten `Logomark*.astro` nicht lesen (Logo neu: `packages/core/scripts/build-logo.py`).
 
 ## Feste Regeln
 - **Bei Arbeit an einem Spiel nur Dateien in `games/<slug>/` ändern.** Fehlt etwas im Core, Jan fragen.
-- **Vorlagen geben nur aus:** Listen bauen, Texte über berechnete Keys suchen und Entscheidungen über mehrere Werte gehören in JavaScript – Core: `packages/core/lib/view.js`, Hub: `hub/lib/` (`data.js`, `view.js`), Sonderfälle eines Spiels: `games/<slug>/figures.js` (aufgerufen als `figures.<name>(t)`), nicht in `.njk`.
-- **Core-Bausteine nur über die Steckplätze ersetzen** (`src/_includes/`, Liste in `packages/core/lib/slots.js`: `hero-art`, `factsheet-*`, `quiz-stage`, `quiz-data`, `notfound-art`); `npm run check` meldet alles andere.
-- **Eigene Styles nur in `src/assets/styles.css`** (Ausnahme: Bot-Spiel in `src/assets/game/`).
-- **Neue Seite:** in `pages` der `game.json` eintragen; Regeln, Strategie und Kurzanleitung entstehen aus `sections`, `strategySections` und `quickstart` der `game.json`, Werkzeug-Seiten (`scoresheet.njk`, `play.njk`) brauchen ihre Datei in `src/`.
-- **Seitendateien (`src/rules.njk`, `strategy.njk`, `quickstart.njk`) nur für Sonderfälle:** Makros, aufgerufen mit `{ "figure": "<name>" }` in der `game.json` (Aufbau: `docs/core-components.md`, Übersicht `docs/sonderfaelle.md`, `npm run readme` aktualisiert sie). Absätze, Listen, Unterüberschriften, Schritte und Tipps nie als HTML, sondern als Baustein in der `game.json`.
+- **Komponenten geben nur aus:** Listen bauen, Texte über berechnete Keys suchen und Entscheidungen über mehrere Werte gehören in JavaScript – Core: `packages/core/lib/view.js`, Hub: `hub/lib/` (`data.js`, `view.js`), Sonderfälle eines Spiels: `games/<slug>/figures.js` (aufgerufen als `figures.<name>(t)`), nicht in `.astro`.
+- **Adressen immer ab der Wurzel der Seite schreiben** (`/de/`, `/assets/…`, `lang.path + "scoresheet/"`): den Pfad-Präfix (Vorschau, hostelgames.com/<ordner>/) setzt `astro/middleware.js`.
+- **Core-Bausteine nur über die Steckplätze ersetzen** (`art/<steckplatz>.astro`, Liste in `packages/core/lib/slots.js`: `hero-art`, `factsheet-*`, `quiz-stage`, `quiz-data`, `notfound-art`); andere Dateien in `art/` sind eigene Teile und müssen vom Spiel importiert werden (`npm run check`).
+- **Eigene Styles nur in `assets/styles.css`** (Ausnahme: Bot-Spiel in `assets/game/`).
+- **Neue Seite:** in `pages` der `game.json` eintragen; Regeln, Strategie und Kurzanleitung entstehen aus `sections`, `strategySections` und `quickstart` der `game.json`, Werkzeug-Seiten brauchen ihre Datei (`pages/scoresheet.astro`, `pages/play.astro`, im Core-Layout `@hostelgames/core/layouts/Game.astro`).
+- **Seitendateien (`figures/rules.astro`, `strategy.astro`, `quickstart.astro`) nur für Sonderfälle**, eine Datei pro Seite: je Sonderfall ein Teil `{name === "<name>" && …}`, aufgerufen mit `{ "figure": "<name>" }` in der `game.json` (Aufbau: `docs/core-components.md`, Übersicht `docs/sonderfaelle.md`, `npm run readme` aktualisiert sie). Absätze, Listen, Unterüberschriften, Schritte und Tipps nie als HTML, sondern als Baustein in der `game.json`.
 - **Weiter-Kästen und Teilen-Box** setzt der Core auf jeder Seite (`packages/core/lib/next.js`) – nie selbst bauen.
 - **Live gehen:** Neue Spiele bleiben `draft`, bis Jan sie freigibt (`status` in `game.json` nur auf Wunsch von Jan ändern).
 - **Kein Spiel gegen Bots (`play`, Engine, Bots), solange Jan es nicht ausdrücklich für dieses Spiel sagt** – auch nicht als Entwurf oder Vorbereitung.
@@ -50,10 +53,10 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
   Abschnittsleiste (Beschriftung `rules.nav.<anker-id>`). Neuer Abschnitt: `{ "id", "h", "lead"?, "content" }` in `sections`, Text in `rules.nav`.
 - **Strategieseite** genauso: Abschnitte mit Inhalt nur in `strategySections` der `game.json` (Beschriftung
   `strategy.nav.<anker-id>`, Standard für `principle` und `mistakes`), keine Mindestanzahl.
-- **Kopfbild:** jedes Spiel hat ein eigenes (`src/_includes/hero-art.njk`).
+- **Kopfbild:** jedes Spiel hat ein eigenes (`art/hero-art.astro`).
 - **Quiz:** Block am Ende der Regelseite und der Kurzanleitung, kein eigener Reiter. Feste Fragen nur in `quiz.json`
   (`questions`: `q`, `a` true/false, `why`, Bild `cards`/`dice`/`claim`), ohne JavaScript; nur für
-  Fragen, die das Spiel selbst erzeugt, `src/assets/quiz.js`.
+  Fragen, die das Spiel selbst erzeugt, `assets/quiz.js`.
 - **Design:** keine Akzentfarbe pro Spiel oder Kategorie, keine neuen Farben – nur Core-Tokens, auch für
   Schatten und halbdurchsichtige Flächen (`--shade-NN`, `--light-NN`); `npm run check` warnt bei festen Farbwerten.
 
@@ -70,7 +73,7 @@ erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-lo
   alle Texte der Regelseite unter `rules` (Abschnittsleiste `nav.<anker-id>`, Standard für `setup`, `variants`, `faq`, `practice`;
   Abschnitte `setupH`, `setupLead` …; Listen sind Arrays, keine nummerierten Keys: `variants: ["…"]`,
   `faq: [{ "q", "a" }]`, Schritte `<abschnitt>S: [{ "h", "p" }]` mit der Anker-ID des Abschnitts (`setupS`, `playS` für `how-to-play`, `swapS` …,
-  Aufruf `steps(r.playS)`); neuer Eintrag = neues Element im Array, in jeder Sprache gleich viele; im Template
+  Baustein `{ "steps": "playS" }`); neuer Eintrag = neues Element im Array, in jeder Sprache gleich viele; in Seitendateien
   `r = t.rules`); weitere Seiten unter `strategy`, `quick`, `sheet`; Quiz alles unter `quiz` (`h`, `lead`, `q`, `next` …), 404 `nf…`.
 - Standardtexte (Überschriften wie Aufbau, Varianten, FAQ, Fehler, Weiter-Kästen usw.) kommen aus
   `packages/core/i18n/standard/`. Im Spiel nur eintragen, wenn es etwas anderes sagt.

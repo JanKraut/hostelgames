@@ -1,0 +1,2013 @@
+/* Hub page (hostelgames.com). Colours, fonts, header and footer come from
+   @hostelgames/core (assets/core/core.css). */
+
+/* Header: the top row (Sitehead.astro, from core) with the big logo on the left (link to the
+   start page, its top in line with the icons) and QR button, light / dark switch and language
+   menu on the right; below it the heading. */
+.sitehead:has(.sitelogo) {
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.sitelogo {
+  display: inline-block;
+  margin: 0.3rem 0 0 -0.4rem;
+  border-radius: 0.6rem;
+}
+
+/* The heading is a sentence here, not just the name (the logo shows the name) */
+.sitehead ~ h1 {
+  max-width: 22ch;
+  font-size: clamp(2rem, 6.5vw, 3.4rem);
+  line-height: 1.08;
+}
+
+.logo {
+  /* Colours of the word mark (core component Logomark.astro); card and die keep their dark edge */
+  --lg-ink: var(--head-text);
+  --lg-gold: var(--gold);
+  --lg-red: #d2452f;
+  display: block;
+  width: auto;
+  height: 7rem;
+}
+
+@media (max-width: 30rem) {
+  .logo {
+    height: 5.6rem;
+  }
+}
+
+.hub {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* ---------- Start page: the big game in the header, cards, dice and a cup ---------- */
+
+/* Box of the most popular game (menu.js: HERO) and the picture next to it; phones: picture on top */
+.hub-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 1.6rem;
+}
+
+.hub-feature {
+  display: flex;
+  gap: 1.1rem;
+  align-items: center;
+  padding: 1.1rem 1.3rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 24px var(--shade-12);
+}
+
+.hub-feature-card {
+  flex: none;
+}
+
+.hub-feature-card .card {
+  --w: 62px;
+  rotate: -6deg;
+}
+
+.hub-feature h2 {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.hero .hub-feature p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.hub-feature-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.hub-feature-btns .ctabtn.go,
+.pop .ctabtn.go {
+  margin-inline: 0;
+}
+
+/* Dark button next to the arrow button: play against bots */
+.hub-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 6px;
+  background: var(--card-ink);
+  color: var(--felt);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hub-play:hover {
+  box-shadow: 0 4px 12px var(--shade-20);
+}
+
+/* Picture: card fan with the Shithead card, two dice, the cup of the drinking games */
+.hub-art {
+  position: relative;
+  width: 15rem;
+  height: 12rem;
+}
+
+.hub-art .fan {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 12rem;
+  height: 8.5rem;
+  margin: 0;
+  translate: -50% 0;
+}
+
+.hub-art .card {
+  --w: 62px;
+}
+
+.hub-art-dice {
+  position: absolute;
+  bottom: 0.3rem;
+  left: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hub-art-dice .die {
+  --d: 36px;
+}
+
+.hub-art-dice .die:first-child {
+  rotate: -12deg;
+}
+
+.hub-art-dice .die:last-child {
+  rotate: 9deg;
+  translate: 0 -6px;
+}
+
+.hub-art .hub-art-cup {
+  position: absolute;
+  right: 0.2rem;
+  bottom: 0;
+  width: 4.4rem;
+  height: 5rem;
+  rotate: 6deg;
+}
+
+@media (max-width: 40rem) {
+  .hub-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hub-art {
+    order: -1;
+    justify-self: center;
+  }
+}
+
+/* ---------- Start page: popular games ---------- */
+
+/* Heading, quick filters (wide screens only) and "All games A–Z", then the game tiles */
+.pop-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+}
+
+.pop-head h2 {
+  margin: 0;
+}
+
+.pop-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pop-filters a {
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pop-filters a:hover {
+  border-color: var(--gold-line);
+}
+
+@media (max-width: 40rem) {
+  .pop-filters {
+    display: none;
+  }
+
+  .pop-links {
+    justify-content: flex-start;
+  }
+}
+
+/* One section per category (Card games, Drinking games, Dice games) */
+.cat {
+  padding-top: 1.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.cat-lead {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+/* A category without games yet */
+.cat-soon {
+  margin: 1rem 0 0;
+  border: 1.5px dashed var(--line);
+  border-radius: 1rem;
+  padding: 1rem 1.3rem;
+  color: var(--muted);
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game {
+  display: grid;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.2rem 1.3rem;
+  border: 1.5px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.game:hover {
+  border-color: var(--gold-line);
+}
+
+.game-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--font-display-weight);
+}
+
+.game-tagline {
+  color: var(--muted);
+}
+
+.game-meta {
+  color: var(--gold-line);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Game with an online score sheet ("scoresheet" in pages): badge in the card, link below it */
+.games li:has(.game-extra) {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0.4rem;
+}
+
+.game-sheet {
+  justify-self: start;
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  background: var(--felt);
+  color: var(--felt-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.game-extra {
+  justify-self: start;
+  padding: 0.5rem 0.2rem;
+  color: var(--gold-line);
+  font-weight: 800;
+}
+
+/* Only in the preview: a game that is not live yet */
+.game-draft {
+  justify-self: start;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+/* ---------- Text pages and tools (layouts/Hub.astro, HeadPage.astro) ---------- */
+
+/* Header: exactly as on the start page (same classes, no rules of its own here) */
+
+.hubnote {
+  color: var(--muted);
+}
+
+/* Offline page: home screen instructions for iPhone and Android side by side */
+.howto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.howto-box {
+  padding: 1rem 1.2rem;
+  border: 1.5px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.howto-box h3 {
+  margin: 0 0 0.5rem;
+}
+
+.howto-box ol {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+}
+
+.howto-box li + li {
+  margin-top: 0.35rem;
+}
+
+/* ---------- Tool "Who goes first?" (assets/whostarts.js) ---------- */
+
+.wgf-modes {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  border: 1.5px solid var(--control-line);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.wgf-mode {
+  padding: 0.6rem 1.3rem;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wgf-mode + .wgf-mode {
+  border-inline-start: 1.5px solid var(--control-line);
+}
+
+.wgf-mode[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--card-ink);
+}
+
+/* Finger field: takes every touch, no scrolling, zooming, selecting or context menu */
+.wgf-pad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(62vh, 32rem);
+  padding: 1.5rem;
+  border: 2px dashed var(--control-line);
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+}
+
+.wgf-status {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  max-width: 18rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+
+.wgf-pad.is-picked .wgf-status {
+  color: var(--ink-strong);
+}
+
+.wgf-finger {
+  --c: var(--gold);
+  --size: 6.5rem;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--c) 35%, transparent);
+  pointer-events: none;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.wgf-finger.f1 { --c: var(--red); }
+.wgf-finger.f2 { --c: var(--card-green); }
+.wgf-finger.f3 { --c: var(--wood-a); }
+.wgf-finger.f4 { --c: var(--gold-line); }
+.wgf-finger.f5 { --c: var(--ko); }
+.wgf-finger.f6 { --c: var(--ok); }
+.wgf-finger.f7 { --c: var(--felt); }
+
+/* While the fingers rest: a ring closes around each of them (2 s, HOLD_MS in the script) */
+.wgf-finger::after {
+  content: "";
+  position: absolute;
+  inset: -0.9rem;
+  border-radius: 50%;
+  border: 0.3rem solid var(--c);
+  opacity: 0;
+}
+
+.is-waiting .wgf-finger::after {
+  animation: wgf-hold 2s linear forwards;
+}
+
+@keyframes wgf-hold {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.wgf-finger.is-winner {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 0.6rem color-mix(in srgb, var(--c) 45%, transparent), 0 0 0 100vmax color-mix(in srgb, var(--c) 18%, transparent);
+}
+
+.wgf-finger.is-out {
+  transform: scale(0.6);
+  opacity: 0.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wgf-finger {
+    transition: none;
+  }
+
+  .is-waiting .wgf-finger::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Names */
+.wgf-form {
+  display: grid;
+  grid-template-columns: 1fr 9rem;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 30rem) {
+  .wgf-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wgf-field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.wgf-field textarea,
+.wgf-field input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--control-line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+
+.wgf-field textarea {
+  resize: vertical;
+}
+
+.wgf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Rectangular buttons with rounded corners, colours as the core's CTA button */
+.wgf-btn {
+  padding: 0.85rem 1.4rem;
+  border: 2px solid var(--gold);
+  border-radius: 0.75rem;
+  background: var(--gold);
+  color: var(--card-ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wgf-btn-2 {
+  background: transparent;
+  border-color: var(--control-line);
+  color: var(--ink);
+}
+
+.wgf-btn:hover {
+  box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.08);
+}
+
+.wgf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wgf-chips:empty {
+  display: none;
+}
+
+.wgf-chips li {
+  padding: 0.45rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.wgf-chips li.is-lit,
+.wgf-chips li.is-winner {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--card-ink);
+}
+
+.wgf-chips li.is-winner {
+  transform: scale(1.08);
+}
+
+.wgf-winner {
+  margin: 1rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.wgf-winner:empty {
+  display: none;
+}
+
+.wgf-order h3 {
+  margin: 1rem 0 0.4rem;
+}
+
+.wgf-order ol {
+  margin: 0;
+  padding-inline-start: 1.6rem;
+  font-weight: 700;
+}
+
+/* Dice: one row per round, each player with the die they rolled */
+.wgf-form-dice {
+  grid-template-columns: 12rem auto;
+  align-items: end;
+  justify-content: start;
+}
+
+.wgf-round {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wgf-round li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  font-weight: 700;
+  transition: opacity 0.2s;
+}
+
+.wgf-round li.is-out {
+  opacity: 0.45;
+}
+
+.wgf-round li.is-winner {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold) inset;
+}
+
+.wgf-round.is-rolling .die {
+  animation: wgf-shake 0.12s linear infinite alternate;
+}
+
+@keyframes wgf-shake {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+.wgf-tie {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* ---------- Menu of hostelgames.com (HubNav.astro wide, HubMenu.astro phones) ----------
+   Top row: logo | Find | card, dice, drinking games (bigger) | More | Play online | tools.
+   The row is wider than the page text (up to 76rem); panels are cards below the row that
+   reach a little into the header. Below 79rem (phones, narrow windows): burger at the end of the row. */
+
+.sitehead:has(.hubnav) {
+  align-items: center;
+  width: min(76rem, calc(100vw - 2rem));
+  margin-left: calc(50% - min(38rem, 50vw - 1rem));
+}
+
+.hubnav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: 0.6rem;
+}
+
+.hn-btn,
+.hm-btn {
+  list-style: none;
+  cursor: pointer;
+}
+
+.hn-btn::-webkit-details-marker,
+.hm-btn::-webkit-details-marker,
+.hm-sum::-webkit-details-marker {
+  display: none;
+}
+
+.hn-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.6rem;
+  padding: 0 0.7rem;
+  border-radius: 8px;
+  color: var(--head-text);
+  font-size: 1.05rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hn-btn.hn-sm {
+  color: var(--head-soft);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.hn-btn:hover {
+  background: var(--head-chip);
+}
+
+.hn[open] > .hn-btn {
+  background: var(--surface);
+  color: var(--ink-strong);
+}
+
+.hn[open] > .hn-btn .hn-i,
+.hm-sec[open] > .hm-sum .hn-i {
+  transform: rotate(180deg);
+}
+
+.hn-sep {
+  width: 1px;
+  height: 1.6rem;
+  margin: 0 0.3rem;
+  background: var(--shade-20);
+}
+
+.hn-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.6rem;
+  margin-left: auto;
+  padding: 0 1rem;
+  border-radius: 8px;
+  background: var(--felt-btn);
+  color: var(--felt-btn-text);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Panel: a card below the row, as wide as the row */
+.hn-panel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  /* Line around it, so the panel stands out from the page also in dark mode */
+  box-shadow: 0 0 0 1px var(--line), 0 8px 24px var(--shade-16);
+  color: var(--ink);
+  text-align: left;
+}
+
+.hn-panel-small {
+  left: auto;
+  width: min(62rem, 100%);
+}
+
+.hn-panel-small .hn-tx {
+  white-space: nowrap;
+}
+
+.hn-row {
+  display: flex;
+}
+
+.hn-cols {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  padding: 1.2rem 0.8rem;
+}
+
+.hn-col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.2rem 1rem;
+}
+
+.hn-col + .hn-col {
+  border-left: 1px solid var(--line);
+}
+
+.hn-cap {
+  margin: 0.2rem 0.6rem 0.4rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Entries: icon, label (second line small), "soon" */
+.hn-item,
+.hn-game {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.2rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hn-item,
+.hn-game,
+.hn-name,
+.hm-chip {
+  transition: background-color 0.15s;
+}
+
+.hn-item[href]:hover,
+.hn-game[href]:hover,
+.hn-name[href]:hover,
+.hm-chip[href]:hover {
+  background: var(--summary-hover);
+}
+
+/* Buttons (Play online, All … games, tile buttons): darker, as .ctabtn in the core */
+.hn-play,
+.hn-cta {
+  transition: box-shadow 0.15s;
+}
+
+.hn-cta[href]:hover {
+  box-shadow: inset 0 0 0 100vmax var(--shade-10), 0 4px 12px var(--shade-20);
+}
+
+/* Dark button: lighter, as .shbtn.primary in the core */
+.hn-play:hover {
+  box-shadow: inset 0 0 0 100vmax var(--light-14), 0 4px 12px var(--shade-20);
+}
+
+.hn-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 6px;
+  background: var(--summary-hover);
+  color: var(--gold-line);
+}
+
+.hn-tx {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.hn-tx small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hn-soon {
+  flex: none;
+  margin-left: auto;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.hn-badge {
+  flex: none;
+  margin-left: auto;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: var(--summary-hover);
+  color: var(--gold-line);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.hn-arr {
+  margin-left: auto;
+  color: var(--gold-line);
+  font-weight: 800;
+}
+
+/* Small picture of a game: mini cards or dice on a light tile */
+.hn-art {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3rem;
+  border-radius: 6px;
+  background: var(--summary-hover);
+}
+
+.hn-art .ch-card {
+  min-width: 22px;
+  height: 30px;
+  margin: 0 -5px;
+  font-size: 0.72rem;
+}
+
+.hn-art .ch-card:nth-child(odd) {
+  transform: rotate(-9deg);
+}
+
+.hn-art .ch-card:nth-child(even) {
+  transform: rotate(8deg) translateY(2px);
+}
+
+.hn-art .die {
+  --d: 20px;
+  margin: 0 1px;
+}
+
+.hn-art .die:nth-child(odd) {
+  transform: rotate(-10deg);
+}
+
+.hn-art .die:nth-child(even) {
+  transform: rotate(9deg) translateY(3px);
+}
+
+.hn-art-ic {
+  color: var(--ink);
+}
+
+.hn-game .hn-tx {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* "More games": names in two columns, games still to come lighter */
+.hn-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0 1rem;
+}
+
+.hn-name {
+  display: block;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  color: inherit;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.hn-name .hn-soon {
+  display: inline-block;
+  margin-left: 0.4rem;
+  vertical-align: 0.1em;
+  line-height: 1.2;
+}
+
+.hn-name.is-soon {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+
+
+.hn-line {
+  position: relative;
+  margin-top: 1.1rem;
+}
+
+/* Separating line above it, outside the entry, so the hover stays rounded */
+.hn-line::before {
+  content: "";
+  position: absolute;
+  top: -0.55rem;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--line);
+}
+
+.hn-note {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: auto 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 8px;
+  background: var(--summary-hover);
+  font-size: 0.9rem;
+}
+
+.hn-note .hn-ic {
+  background: var(--surface);
+}
+
+/* Big dark tile on the right */
+.hn-catch {
+  position: relative;
+  display: flex;
+  flex: 0 0 19rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  overflow: hidden;
+  padding: 1.5rem;
+  background: var(--felt-btn);
+  color: var(--paper);
+}
+
+.hn-k {
+  color: var(--felt-btn-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hn-h {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hn-h-big {
+  font-size: 2.1rem;
+}
+
+.hn-s {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.hn-catch p {
+  margin: 0.6rem 0 1rem;
+  color: var(--paper);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.hn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.8rem;
+  margin-top: auto;
+  padding: 0 1.1rem;
+  border-radius: 8px;
+  background: var(--felt-btn-text);
+  color: var(--felt-btn);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hn-catch > .hn-art {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.4rem;
+  background: none;
+}
+
+.hn-catch > .hn-art .ch-card {
+  min-width: 26px;
+  height: 36px;
+}
+
+.hn-catch > .hn-art .die {
+  --d: 28px;
+}
+
+/* Bottom bar with "All … games" */
+.hn-bar {
+  padding: 0.8rem 1.4rem;
+  border-top: 1px solid var(--line);
+  background: var(--page);
+}
+
+/* Button with arrow from the core (.ctabtn.go, as on the game pages), here left-aligned */
+.hn-bar .hn-all {
+  margin-inline: 0;
+}
+
+a.hn-item:not([href]),
+a.hn-game:not([href]),
+a.hn-name:not([href]),
+a.hn-all:not([href]),
+a.hn-cta:not([href]),
+a.hm-chip:not([href]) {
+  cursor: default;
+}
+
+/* ---------- Phones and narrow screens: burger menu ---------- */
+.hm {
+  display: none;
+}
+
+.hm-btn .b-close,
+.hm[open] .b-open {
+  display: none;
+}
+
+.hm[open] .b-close {
+  display: inline;
+}
+
+.hm[open] > .hm-btn {
+  background: var(--surface);
+  color: var(--ink-strong);
+}
+
+.hm-panel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  /* Line around it, so the panel stands out from the page also in dark mode */
+  box-shadow: 0 0 0 1px var(--line), 0 8px 24px var(--shade-16);
+  color: var(--ink);
+  text-align: left;
+}
+
+.hm-sec {
+  border-bottom: 1px solid var(--line);
+}
+
+.hm-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.2rem;
+  padding: 0 1.1rem;
+  list-style: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.hm-sum.hn-sm {
+  color: var(--muted);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.hm-sec[open] > .hm-sum,
+.hm-body {
+  background: var(--page);
+}
+
+.hm-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0.2rem 0.75rem 0.9rem;
+}
+
+.hm-body .hn-cap {
+  margin: 0.9rem 0.4rem 0.2rem;
+}
+
+.hm-grp {
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.35rem;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.hm-body .hn-cap + .hm-grp {
+  margin-top: 0.2rem;
+}
+
+.hm-grp > .hn-item + .hn-item,
+.hm-grp > .hn-game + .hn-game,
+.hm-chips + .hn-item {
+  position: relative;
+  margin-top: 1px;
+}
+
+/* Separating line in the 1px gap between entries, so the hover stays rounded */
+.hm-grp > .hn-item + .hn-item::before,
+.hm-grp > .hn-game + .hn-game::before,
+.hm-chips + .hn-item::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--line);
+}
+
+.hm-random {
+  margin-top: 0.5rem;
+  border: 1.5px dashed var(--control-line);
+  border-radius: 8px;
+}
+
+.hm-catch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 0.9rem;
+  border-radius: 8px;
+  background: var(--felt-btn);
+  color: var(--paper);
+}
+
+.hm-ct {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hm-catch .hn-h {
+  font-size: 1.15rem;
+}
+
+.hm-catch .hn-s {
+  font-size: 0.8rem;
+}
+
+.hm-catch .hn-cta {
+  height: 2.5rem;
+  margin: 0 0 0 auto;
+  padding: 0 0.8rem;
+  font-size: 0.9rem;
+}
+
+.hm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 0.35rem;
+}
+
+.hm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  background: var(--page);
+  box-shadow: 0 0 0 1px var(--line);
+  color: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hm-chip.is-soon {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.hm-chip .hn-soon {
+  margin-left: 0;
+}
+
+.hm-body .hm-all {
+  grid-template-columns: 1fr 2.4rem;
+  width: 100%;
+  margin-top: 0.7rem;
+}
+
+.hm-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+}
+
+.hm-foot .hn-play {
+  flex: 1;
+  margin: 0;
+}
+
+@media (max-width: 79rem) {
+  .hubnav {
+    display: none;
+  }
+
+  .hm {
+    display: block;
+  }
+
+  /* Light / dark switch moves into the menu, as on the game pages */
+  .sitehead:has(.hm) .toptheme {
+    display: none;
+  }
+
+  .sitehead:has(.hubnav) {
+    width: auto;
+    margin-left: 0;
+  }
+}
+
+/* ---------- Filter pages (pages/az.astro, pages/filter.astro, pages/languages.astro; data: lib/data.js) ---------- */
+
+/* Game coming soon (not live on hostelgames.com): tile without link */
+.game-soon {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.game-soon .game-name {
+  color: var(--ink);
+}
+
+.game-soonbadge {
+  justify-self: start;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--control-line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* A–Z: filter buttons – one category (.fseg) plus any number of tags (.ftags) */
+.fbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.fseg,
+.ftags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fbtn {
+  padding: 0.5rem 0.95rem;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.fseg .fbtn,
+.ftags .fbtn {
+  border: 1.5px solid var(--control-line);
+  border-radius: 8px;
+}
+
+.fbtn[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--card-ink);
+}
+
+.fbtn:focus-visible {
+  outline: 2px solid var(--gold-line);
+  outline-offset: -2px;
+}
+
+.fcount {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.az-letter {
+  scroll-margin-top: 1rem;
+}
+
+.az-letter h2 {
+  margin: 1.5rem 0 0;
+  font-size: 1.6rem;
+}
+
+.fempty {
+  margin-top: 1rem;
+  padding: 1rem 1.3rem;
+  border: 1.5px dashed var(--line);
+  border-radius: 8px;
+}
+
+.fempty p {
+  margin: 0 0 0.75rem;
+}
+
+/* Games by language: jump list and one section per language */
+.langjump {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.langjump a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-items: center;
+  padding: 0.55rem 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.langjump a:hover {
+  border-color: var(--gold-line);
+}
+
+.langjump-flag {
+  grid-row: span 2;
+  font-size: 1.5rem;
+}
+
+.langjump small {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.langsec {
+  scroll-margin-top: 1rem;
+}
+
+/* "Find more games": the other filter pages, entries as in the Find menu */
+.flinks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+/* Games by language: compact list of names (GameLinks.astro) */
+.glinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glink {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.glink:hover {
+  border-color: var(--gold-line);
+}
+
+.glink-soon {
+  border-style: dashed;
+  color: var(--muted);
+}
+
+.glink-soon small {
+  margin-inline-start: 0.25rem;
+  font-size: 0.75rem;
+}
+
+/* ---------- Footer (HubFooter.astro) ---------- */
+/* Same colours as the header (yellow in light mode, dark in dark mode). Logo, a line about
+   the site and the die "Roll for a game"; four columns of links; bottom row with copyright,
+   legal links, cookie settings and the language menu. Columns wrap on narrow screens
+   (two side by side on phones). */
+
+/* Overrides the plain core footer (06-footer-consent.css: centred, padding, narrow paragraphs) */
+.hubfoot {
+  margin-top: 3rem;
+  padding: 0;
+  background: var(--head-bg);
+  color: var(--head-text);
+  font-size: 1rem;
+  text-align: start;
+}
+
+.hubfoot p {
+  max-width: none;
+  margin: 0;
+}
+
+.hf-wrap {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 0;
+}
+
+.hf-top {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1.6fr) repeat(4, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.hf-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 18rem;
+}
+
+.hf-logo {
+  --lg-ink: var(--head-text);
+  --lg-gold: var(--gold);
+  --lg-red: #d2452f;
+  display: block;
+}
+
+.hf-logo svg {
+  display: block;
+  width: 11.5rem;
+  height: auto;
+}
+
+.hf-tagline {
+  margin: 0;
+  color: var(--head-soft);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* The die: dark button in light mode, light button in dark mode */
+.hf-random {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-sizing: border-box;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.85rem;
+  border-radius: 8px;
+  background: var(--head-text);
+  color: var(--head-bg);
+  text-decoration: none;
+}
+
+.hf-random:hover .hf-die {
+  transform: rotate(14deg);
+}
+
+.hf-die {
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  transform: rotate(-8deg);
+  transition: transform 0.25s;
+}
+
+.hf-die rect {
+  fill: var(--head-bg);
+}
+
+.hf-die circle {
+  fill: var(--head-text);
+}
+
+.hf-random-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  line-height: 1.2;
+}
+
+.hf-random-tx b {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.hf-random-tx small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.hf-col h2 {
+  margin: 0 0 1rem;
+  color: var(--head-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hf-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hf-col li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hf-col a {
+  color: var(--head-text);
+  text-decoration: none;
+}
+
+.hf-col a[href]:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--head-accent);
+  text-underline-offset: 0.2em;
+}
+
+.hf-off {
+  color: var(--head-soft);
+}
+
+.hf-col .hn-soon {
+  margin-left: 0;
+  border-color: var(--head-chip-border);
+  background: var(--head-chip);
+  color: var(--head-soft);
+}
+
+.hf-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.75rem;
+  margin-top: 3rem;
+  padding: 1.25rem 0 1.5rem;
+  border-top: 1px solid var(--head-chip-border);
+  color: var(--head-soft);
+  font-size: 0.85rem;
+}
+
+.hf-copy {
+  margin: 0;
+}
+
+.hf-copy a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration-color: var(--head-accent);
+  text-underline-offset: 0.2em;
+}
+
+.hf-copy .heart {
+  width: 0.95em;
+  height: 0.95em;
+  fill: var(--red);
+  vertical-align: -0.12em;
+}
+
+.hf-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.4rem;
+}
+
+.hf-legal > a,
+.hf-legal > button {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.hf-legal > a:hover,
+.hf-legal > button:hover {
+  color: var(--head-text);
+  text-decoration: underline;
+  text-decoration-color: var(--head-accent);
+  text-underline-offset: 0.2em;
+}
+
+/* Language menu (core Langmenu.astro) as a button; the list opens upwards */
+.hf-lang .langmenu summary {
+  border: 1px solid var(--head-chip-border);
+  background: var(--head-chip);
+  color: var(--head-text);
+}
+
+.hf-lang .langmenu summary:hover {
+  background: var(--head-chip-hover);
+}
+
+.hf-lang .langmenu ul {
+  top: auto;
+  bottom: calc(100% + 0.4rem);
+}
+
+@media (max-width: 64rem) {
+  .hf-top {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hf-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hf-wrap {
+    padding: 2.25rem 1.5rem 0;
+  }
+
+  .hf-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+
+  .hf-brand {
+    max-width: none;
+  }
+
+  .hf-logo svg {
+    width: 9.5rem;
+  }
+
+  .hf-random {
+    align-self: stretch;
+  }
+
+  .hf-col li {
+    min-height: 2.25rem;
+  }
+
+  .hf-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+
+  .hf-legal {
+    align-self: stretch;
+  }
+
+  /* Own row, on the far right; the list opens right above the button, as in the header */
+  .hf-lang {
+    order: -1;
+    display: flex;
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* Category pages and empty filter pages (pages/category.astro, pages/filter.astro) */
+.refine-h {
+  margin: 1.5rem 0 0;
+}
+
+p.fempty {
+  color: var(--muted);
+}
+
+/* By number of players: jump list 1 … 10, 10+ */
+.numjump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numjump a {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.numjump a:hover {
+  border-color: var(--gold-line);
+}
+
+/* Start page: link from each category section to its category page */
+.cat-all {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.4rem 0.2rem;
+  color: var(--gold-line);
+  font-weight: 800;
+}
+
+/* ---------- "At the table? Share this page." (components/HubShare.astro, end of the start page) ----------
+   Core classes (.sharebox, .qr, .shurl, .shbtn) so core share.js draws the QR code and wires the
+   buttons; the yellow box of the core share box is turned into a light card here, because the
+   footer right below it is yellow. QR code in a yellow frame, buttons as the core arrow button. */
+.sharebox.hubshare {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.4rem 2.2rem;
+  margin-top: 3.5rem;
+  padding: 1.8rem 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+}
+
+/* Without JavaScript there is no code: text only, full width */
+html:not(.js) .hubshare-qr {
+  display: none;
+}
+
+html:not(.js) .sharebox.hubshare {
+  grid-template-columns: 1fr;
+}
+
+.hubshare-qr {
+  padding: 0.7rem;
+  border-radius: 16px;
+  background: var(--felt);
+  transform: rotate(-3deg);
+  box-shadow: 0 6px 16px var(--shade-16);
+}
+
+.hubshare .qr {
+  width: 9.5rem;
+  margin: 0;
+  padding: 6px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* Keep the place of the code while qrcode.js loads (core hides an empty .qr) */
+.hubshare .qr:empty {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.sharebox.hubshare h2 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.45rem, 3.2vw, 1.9rem);
+  line-height: 1.15;
+  color: var(--ink-strong);
+}
+
+.hubshare .shlead {
+  max-width: 34rem;
+  margin: 0 0 1.2rem;
+  color: var(--muted);
+}
+
+.hubshare-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.7rem;
+}
+
+/* The address as a chip */
+.hubshare .shurl {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* "Copy link" and "Share": like the core arrow button (.ctabtn.go), icon in a lighter square */
+.hubshare .shbtn {
+  display: inline-grid;
+  grid-template-columns: auto 2.2rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.1rem;
+  border-radius: 6px;
+  background: var(--felt);
+  color: var(--card-ink);
+  font: 800 1rem/1.2 var(--font-body);
+}
+
+.hubshare .shbtn[hidden] {
+  display: none;
+}
+
+.hubshare .shbtn::after {
+  content: "";
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 4px;
+  background-color: var(--light-45);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1d21' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='12' height='12' rx='2'/%3E%3Cpath d='M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2'/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 1.15rem;
+  background-repeat: no-repeat;
+}
+
+.hubshare .shshare::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1d21' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3M7 8l5-5 5 5'/%3E%3Cpath d='M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7'/%3E%3C/svg%3E");
+}
+
+@media (hover: hover) {
+  .hubshare .shbtn:hover {
+    box-shadow: inset 0 0 0 100vmax var(--shade-10), 0 4px 12px var(--shade-20);
+  }
+}
+
+@media (max-width: 40rem) {
+  .sharebox.hubshare {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 1.6rem 1.2rem;
+    text-align: center;
+  }
+
+  .hubshare .qr {
+    width: min(13rem, 60vw);
+  }
+
+  .hubshare .shlead {
+    margin-inline: auto;
+  }
+
+  .hubshare-row {
+    justify-content: center;
+  }
+}
+
+/* ---------- Guide (pages/guide.astro, pages/article.astro) ---------- */
+.guide-text {
+  max-width: 44rem;
+}
+
+.guide-text h2 {
+  margin-top: 2.2rem;
+}
+
+.guide-text ul,
+.guide-text ol {
+  padding-left: 1.3rem;
+}
+
+.guide-text li + li {
+  margin-top: 0.4rem;
+}
+
+.guide-back {
+  margin-top: 2.4rem;
+}
+
+.guide-article > .hubnote:first-child {
+  margin-top: 2rem;
+}

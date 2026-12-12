@@ -1,0 +1,62 @@
+---
+// Start page, one per language (languages in hub/hub.json). Names and taglines of the games (t.games.<slug>)
+// come from the games' own texts (hubLanguages in hub/lib/data.js). Links, names and meta lines: hub/lib/view.js start.
+import GameTile from "../components/GameTile.astro";
+import HubShare from "../components/HubShare.astro";
+import Hub from "../layouts/Hub.astro";
+const { views, lang } = Astro.locals.hg;
+const t = lang.t;
+const v = views.start(lang);
+---
+<Hub share={true}>
+<main class="wrap hub">
+  <section class="pop" aria-labelledby="pop-h">
+    <div class="pop-head">
+      <div>
+        <h2 id="pop-h">{t.popular.h}</h2>
+        <p class="cat-lead">{t.popular.lead}</p>
+      </div>
+      <div class="pop-links">
+        <nav class="pop-filters" aria-label={t.popular.filters}>
+          {v.filters.map((link) => (
+          <a href={link.href}>{link.label}</a>
+          ))}
+        </nav>
+        <a class="ctabtn go" href={v.all}>{t.popular.all}<span class="go-ic" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <ul class="games">
+      {v.popular.map((game) => (
+      <li><GameTile game={game} /></li>
+      ))}
+    </ul>
+  </section>
+  {v.categories.map((cat) => (
+  <section class="cat" id={cat.key} aria-labelledby={`${cat.key}-h`}>
+  <h2 id={`${cat.key}-h`}>{cat.texts.name}</h2>
+  <p class="cat-lead">{cat.texts.lead}</p>
+  {!cat.games.length ? (
+  <p class="cat-soon">{t.catSoon}</p>
+  ) : (
+  <ul class="games">
+    {cat.games.map((game) => (
+    <li>
+      <a class="game" href={game.href}>
+        <span class="game-name">{game.name}</span>
+        {game.tagline && <span class="game-tagline">{game.tagline}</span>}
+        <span class="game-meta">{game.meta}
+        </span>
+        {game.sheet && <span class="game-sheet">{t.mSheet}</span>}
+        {game.draft && <span class="game-draft">{t.draft}</span>}
+      </a>
+      {game.sheet && <a class="game-extra" href={game.sheet}>{t.sheetOpen}</a>}
+    </li>
+    ))}
+  </ul>
+  )}
+  <a class="cat-all" href={cat.all.href}>{cat.all.label} <span aria-hidden="true">→</span></a>
+  </section>
+  ))}
+  <HubShare />
+</main>
+</Hub>

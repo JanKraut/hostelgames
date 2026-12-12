@@ -1,0 +1,82 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+import { Card, CardRow, Tariff } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+const r = t.rules;
+const moves = [
+  [r.seatE, "K", "♠", r.trick1],
+  [r.seatS, "4", "♠", r.trick2],
+  [r.seatW, "A", "♠", r.trick3],
+  [r.seatN, "3", "♥", r.trick4],
+];
+---
+{name === "compass" && (
+<div class="compass wood" role="img" aria-label={r.tableAlt}>
+  <div class="seat seat-n pair-a"><b>{r.seatN}</b><span>{r.pairNS}</span></div>
+  <div class="seat seat-w pair-b"><b>{r.seatW}</b><span>{r.pairEW}</span></div>
+  <div class="table-mid">{r.tableCenter}</div>
+  <div class="seat seat-e pair-b"><b>{r.seatE}</b><span>{r.pairEW}</span></div>
+  <div class="seat seat-s pair-a"><b>{r.seatS}</b><span>{r.pairNS}</span></div>
+</div>
+)}
+{name === "ranks" && (<>
+<div class="ranks" role="img" aria-label={r.rankAlt}>
+  <CardRow cards={[["2", "♣"], ["3", "♦"], ["4", "♥"], ["5", "♠"], ["6", "♣"], ["7", "♦"], ["8", "♥"], ["9", "♠"], ["10", "♣"], ["J", "♦"], ["Q", "♥"], ["K", "♠"], ["A", "♠", "gold"]]} />
+</div>
+<div class="rankscale" aria-hidden="true"><span>{r.rankLow}</span><span>{r.rankHigh}</span></div>
+</>)}
+{name === "suits" && (
+<ul class="suits">
+  {figures.suits(t).map((s) => (
+  <li class={s.nt ? "suit-nt" : undefined}>
+    <span class={["suit", s.red && "r", s.nt && "nt"].filter(Boolean).join(" ")} aria-hidden="true">{s.symbol}</span>
+    <b>{s.name}</b>
+    <span>{s.sub}</span>
+  </li>
+  ))}
+</ul>
+)}
+{name === "auctionWrap" && (<>
+<div class="auction-wrap">
+  <table class="auction" aria-label={r.aucAlt}>
+    <thead>
+      <tr>
+        <th scope="col">{r.seatN}</th>
+        <th scope="col">{r.seatE}</th>
+        <th scope="col">{r.seatS}</th>
+        <th scope="col">{r.seatW}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="bid bid-r">1♥</span></td>
+        <td class="bid-pass">{r.aucPass}</td>
+        <td><span class="bid bid-r">2♥</span></td>
+        <td class="bid-pass">{r.aucPass}</td>
+      </tr>
+      <tr>
+        <td><span class="bid bid-r bid-win">4♥</span></td>
+        <td class="bid-pass">{r.aucPass}</td>
+        <td class="bid-pass">{r.aucPass}</td>
+        <td class="bid-pass">{r.aucPass}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="tr-note"><Fragment set:html={r.aucNote} /></p>
+</>)}
+{name === "trick" && (<>
+<ol class="trick" aria-label={r.trickAlt}>
+  {moves.map((m, i) => (
+  <li class={i === moves.length - 1 ? "tr-win" : ""}>
+    <span class="tr-who">{m[0]}</span>
+    <span class="tr-cards" aria-hidden="true"><Card rank={m[1]} suit={m[2]} size="xs" pip={false} /></span>
+    <span class="tr-say">{m[3]}</span>
+  </li>
+  ))}
+</ol>
+<p class="tr-note"><Fragment set:html={r.trickNote} /></p>
+</>)}
+{name === "scoring" && <Tariff {...figures.scoring(t)} />}

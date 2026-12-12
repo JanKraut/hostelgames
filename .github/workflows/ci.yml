@@ -58,7 +58,7 @@ jobs:
       # game.json checks and languages (no browser, a few seconds)
       - run: npm test -w @hostelgames/core
       # what counts as changed (scripts/ci/plan.js)
-      - run: node --test scripts/ci/plan.test.js
+      - run: node --test scripts/ci/plan.test.js scripts/compare/normalize.test.js
       # table "Alle Spiele" in README.md matches the game.json files (scripts/readme-games.js)
       - run: node scripts/readme-games.js --check
       # docs/sonderfaelle.md matches the game.json files (scripts/special-parts.js)
@@ -84,6 +84,10 @@ jobs:
         include: ${{ fromJSON(needs.plan.outputs.tests) }}
     steps:
       - uses: actions/checkout@v7
+      # Astro needs a current Node (24, as everywhere else), whatever the Playwright image brings.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
       - uses: actions/cache@v6
         with:
           path: ~/.npm

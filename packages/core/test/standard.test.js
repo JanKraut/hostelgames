@@ -85,16 +85,16 @@ test("core blocks only use standard texts, or texts every game writes itself", (
   const read = (...files) => files.map((file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8").replace(/\{#[\s\S]*?#\}|^\s*(?:\/\/|\*|\/\*).*$/gm, "")).join("\n");
   // [texts, name of the variable in these files, files]
   const BLOCKS = [
-    ["sheet", "s", ["includes/sheet.njk", "includes/head-sheet.njk"]],
+    ["sheet", "s", ["components/Sheet.astro", "components/HeadSheet.astro"]],
     ["sheet", "t", ["assets/scoresheet.js", "assets/scoresheet-rounds.js"]],
-    ["game", "g", ["includes/play.njk", "includes/head-play.njk"]],
+    ["game", "g", ["components/Play.astro", "components/HeadPlay.astro"]],
     ["game", "T", ["assets/play.js"]],
-    ["quiz", "q", ["includes/quiz.njk", "includes/quiz-stage.njk"]],
+    ["quiz", "q", ["components/Quiz.astro", "components/QuizStage.astro"]],
     ["quiz", "text", ["assets/quiz.js", "assets/quiz-list.js"]],
-    ["info", "i", ["includes/factsheet.njk", "includes/factsheet-gear.njk", "includes/factsheet-players.njk"]],
-    ["legal", "lt", ["includes/footer.njk", "includes/tracking-body.njk"]],
-    ["", "t", ["includes/sharebox.njk", "includes/share.njk", "includes/sitehead.njk", "includes/themeswitch.njk", "includes/head-hero.njk", "includes/head-notfound.njk"]],
-    ["", "lang.t", ["includes/layouts/game.njk", "includes/footer.njk"]],
+    ["info", "i", ["components/Factsheet.astro", "components/FactsheetGear.astro", "components/FactsheetPlayers.astro"]],
+    ["legal", "lt", ["components/Footer.astro", "components/TrackingBody.astro"]],
+    ["", "t", ["components/Sharebox.astro", "components/Share.astro", "components/Sitehead.astro", "components/Themeswitch.astro", "components/HeadHero.astro", "components/HeadNotfound.astro"]],
+    ["", "lang.t", ["layouts/Game.astro", "components/Footer.astro"]],
   ];
   const english = flatten(standardTexts("en"));
   const used = [];

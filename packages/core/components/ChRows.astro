@@ -1,0 +1,10 @@
+---
+// Rows of the cheat sheet with a badge in front (inside a ChBlock).
+// items: [[badge (text or emoji), text (HTML), class of the row?], …]; round = round badges.
+const { items = [], round = false } = Astro.props;
+---
+<ul class="ch-rows" role="list">
+          {items.map((item) => (
+          <li class={item[2] || undefined}><span class={round ? "ch-badge round" : "ch-badge"} aria-hidden="true"><Fragment set:html={item[0]} /></span><span><Fragment set:html={item[1]} /></span></li>
+          ))}
+        </ul>

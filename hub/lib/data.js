@@ -3,9 +3,10 @@
 // filter pages and the menu. Each function only works with what it is given (no module state), so
 // tests and any other generator can call it with their own site or list of games.
 //
-//   hubData(site)   everything at once, for the templates (hub/src/_data/*.js take one part each)
+//   hubData(site)   everything at once (astro/target.js builds the hub's routes from it)
 //
-// Where each part is shown: hub/src/_data/*.js (one global per part) and the templates in hub/src/.
+// Where each part is shown: the page components in hub/pages/ and hub/components/, through the
+// functions of hub/lib/view.js (Astro.locals.hg.views).
 import { readFileSync } from "node:fs";
 import allGames, { CATEGORIES, GROUP_MIN, QUICK_MAX, gameTags, gameTitle, minutesOf, visibleGames } from "@hostelgames/core/games";
 import { LANGUAGES, LANGUAGE_CODES, createLanguages } from "@hostelgames/core/languages";
@@ -44,9 +45,9 @@ export function hubLanguages(site, games = allGames()) {
 export const HUB_PAGES = PAGE_KEYS;
 
 /**
- * { list: [page …], byType, subpaths(key), url(key, lang) } for the templates.
+ * { list: [page …], byType, subpaths(key), url(key, lang) } for the routes and pages.
  *   list            the pages of the register (hub/lib/pages.js) with key, type and what the type needs
- *   byType.<type>   one route per page of that type and language, with its page (pagination of hub/src/<type>.njk)
+ *   byType.<type>   one route per page of that type and language, with its page (page file hub/pages/<type>.astro)
  *   subpaths(key)   folder of a page in every language: { en: "who-goes-first/", de: "wer-faengt-an/" }
  *   url(key, lang)  address of a page in a language (e.g. "/de/schnelle-spiele/"), "" if there is no
  *                   such page (menu entries without a page)
@@ -71,7 +72,7 @@ export function hubPages(languages, games = allGames(), { pages = PAGES } = {}) 
   }
   const url = (key, lang) => (keys.includes(key) ? lang.path + subpaths(key)[lang.code] : "");
   const byType = Object.fromEntries(
-    // Every type, also without a page on this site (a draft on hostelgames.com): its template builds nothing then.
+    // Every type, also without a page on this site (a draft on hostelgames.com): its page component builds nothing then.
     TYPES.map((type) => [
       type,
       pages.filter((page) => page.type === type).flatMap((page) => routes.page[page.key].map((route) => ({ ...route, page, tag: page.tag }))),
@@ -98,7 +99,7 @@ const liveFirst = (list) => [...list.filter((game) => !game.soon), ...list.filte
  * Games for the list pages of the hub (filter, category, A–Z …; which pages: hub/lib/pages.js): every game with its filter tags (gameTags, derived from
  * game.json), so pages fill themselves – a new game appears on every page it fits.
  *
- *   chips               the filter buttons on "All games A–Z" (allgames.njk), in this order
+ *   chips               the filter buttons on "All games A–Z" (pages/az.astro), in this order
  *   byLang              per language code: all games sorted by their name in that language
  *   players(code)       the games for each number of players (page "By number of players")
  *
@@ -161,7 +162,7 @@ export const FILTER_LIMITS = { quickMax: QUICK_MAX, groupMin: GROUP_MIN };
 // ---------- Menu ----------
 
 /**
- * Menu of hostelgames.com (hubnav.njk, hubmenu.njk): what each game category shows.
+ * Menu of hostelgames.com (HubNav.astro, HubMenu.astro): what each game category shows.
  *   featured  big dark tile on the right (desktop) / on top (phone): a game slug; null = none
  *   popular   a few games as rows with a small picture
  *   popularSoon / soon  games that don't exist yet, shown with "soon" (names: menu.soon.<key>)
@@ -202,7 +203,7 @@ export const MENU_ART = {
 // yet (name: menu.soon.<key>, shown with "soon"). A game the site doesn't show is skipped.
 const FOOTER_POPULAR = ["shithead", "cambio", "president", "cabo", { soon: "bullshit" }, "kingscup"];
 
-// Start page: the game in the big header box (hostelgames.com/, index.njk); null = no box.
+// Start page: the game in the big header box (hostelgames.com/, pages/start.astro); null = no box.
 const HERO = "shithead";
 
 /**
@@ -242,8 +243,8 @@ const cache = new WeakMap();
 /**
  * All data of the hub for one site (createSite(null)): site, languages, games (shown on the hub:
  * all in the preview, live only on hostelgames.com), categories, filters, filterLimits, hubpages,
- * menu, routes and views (what each template shows, hub/lib/view.js – a global of the templates,
- * set in hub/eleventy.config.js). Worked out once per site.
+ * menu, routes and views (what each page shows, hub/lib/view.js – handed to the pages
+ * in Astro.locals.hg.views by astro/page.astro). Worked out once per site.
  */
 export function hubData(site) {
   if (!cache.has(site)) {

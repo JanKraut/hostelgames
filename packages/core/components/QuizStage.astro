@@ -1,0 +1,23 @@
+---
+// Picture of a quiz question (core default), filled by the game's assets/quiz.js. Two kinds, chosen by
+// the game's texts:
+// - quiz.top + quiz.mine: two places side by side, "on top" (#topCard) and "your card" (#myCard) – a card
+//   (cardHTML), several cards (cardsHTML) or anything else the game puts in;
+// - quiz.card: one place (#quizCard, a card or a die) with an optional claim below it (#quizClaim, set with
+//   claim() – empty = hidden), e.g. "12 points" or "Waterfall". Also the stage of the questions in the texts
+//   (quiz.questions, assets/quiz-list.js): cards and/or dice, hidden for a question without a picture.
+// Replace it with art/quiz-stage.astro in the game only for a picture that fits neither.
+const q = Astro.locals.hg.t.quiz;
+---
+{q.top ? (
+<div class="duel">
+  <div><div id="topCard"></div><div class="lbl">{q.top}</div></div>
+  <div><div id="myCard"></div><div class="lbl">{q.mine}</div></div>
+</div>
+) : (
+<div class="quiz-stage" id="quizStage">
+  <div id="quizCard"></div>
+  {q.card && <div class="lbl">{q.card}</div>}
+  <div id="quizClaim" class="quiz-claim" hidden></div>
+</div>
+)}

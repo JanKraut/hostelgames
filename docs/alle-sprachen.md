@@ -11,7 +11,7 @@ Gilt genauso für einzelne Sprachen („… Spanisch und Französisch“).
    Sprachen gleich lassen; bei `en / de` aus Englisch übersetzen und überall einheitlich nutzen.
 5. Neue Sprachcodes in `languages` der game.json eintragen. Eine Sprache, die
    es noch in keinem Spiel gibt, zuerst in packages/core/lib/languages.js
-   (Flagge in packages/core/includes/flags.njk).
+   (Flagge in packages/core/components/Flag.astro).
 6. check (jetzt ohne Warnungen), build, Tests – dann committen.
 7. Melden: neue/aktualisierte Sprachen + unsicher übersetzte Begriffe.
 

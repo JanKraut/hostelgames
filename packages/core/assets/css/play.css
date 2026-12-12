@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Spiel gegen Bots (play/, includes/play.njk): Rahmen für jedes Spiel mit Bot-Spiel.
+   Spiel gegen Bots (play/, components/Play.astro): Rahmen für jedes Spiel mit Bot-Spiel.
    Einstellungen (Name, Bots, Schwierigkeit), Kopfzeile am Tisch, Spielende über dem
-   Tisch, Statistik. Den Tisch selbst gestaltet das Spiel in src/assets/game/game.css.
+   Tisch, Statistik. Den Tisch selbst gestaltet das Spiel in assets/game/game.css.
    Wird nur auf play/ geladen. Nur Core-Tokens.
    ========================================================================== */
 

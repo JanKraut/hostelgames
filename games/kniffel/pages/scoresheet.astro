@@ -1,0 +1,16 @@
+---
+// Online-Block: Kniffel auf einem Gerät, gespeichert nur im Browser (localStorage).
+// Rahmen und Ansichten kommen aus dem Core (Sheet.astro), die Regeln aus assets/scoresheet.js.
+// Feldnamen für den Eingabe-Dialog kommen aus den Regeltexten (up1–up6, lb_*H).
+import { Sheet } from "@hostelgames/core/components";
+import Game from "@hostelgames/core/layouts/Game.astro";
+const r = Astro.locals.hg.t.rules;
+const extra = {
+  fields: {
+    ones: r.up1, twos: r.up2, threes: r.up3, fours: r.up4, fives: r.up5, sixes: r.up6,
+    three: r.lb_threeH, four: r.lb_fourH, full: r.lb_fullH, small: r.lb_smallH,
+    large: r.lb_largeH, kniffel: r.lb_kniffelH, chance: r.lb_chanceH,
+  },
+};
+---
+<Game scripts={["/assets/scoresheet.js"]}><Sheet extra={extra} /></Game>

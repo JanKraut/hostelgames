@@ -1,0 +1,87 @@
+---
+// Special parts of the hub's text pages: { "figure": "<name>" } in the register (hub/lib/pages.js) renders
+// this file with that name – as a block inside a section, or as a whole section. Data that has to be put
+// together comes from hub/lib/view.js.
+//   homeScreen     offline page: adding to the home screen, one box per system
+//   whoStartsTool  tool "Who goes first?" (assets/whostarts.js, styles .wgf in hub.css), the whole section #tool.
+//                  Three ways – finger (everyone puts a finger on the screen, one is picked at random), names
+//                  (names or a number of players → first player or the whole order), dice (everyone rolls, the
+//                  highest starts, ties roll again). Texts under `whoStarts`; texts the script needs in data-*.
+const { name } = Astro.props;
+const { views, lang } = Astro.locals.hg;
+const w = lang.t.whoStarts;
+---
+{name === "homeScreen" && (
+<div class="howto">
+      {views.homeScreen(lang).map((box) => (
+      <div class="howto-box">
+        <h3>{box.h}</h3>
+        <ol>
+          {box.steps.map((item) => (
+          <li><Fragment set:html={item} /></li>
+          ))}
+        </ol>
+      </div>
+      ))}
+    </div>
+)}
+{name === "whoStartsTool" && (
+<section id="tool" class="wgf"
+    data-hint={w.padHint} data-more={w.padMore} data-hold={w.padHold}
+    data-picked={w.padPicked} data-again={w.padAgain}
+    data-start={w.resultStart} data-player={w.playerN} data-tie={w.diceTie}>
+    <noscript><p class="hubnote">{w.noJs}</p></noscript>
+
+    <div class="wgf-modes js-only" role="group" aria-label={w.modeLabel}>
+      <button type="button" class="wgf-mode" data-mode="finger" aria-pressed="true">{w.modeFinger}</button>
+      <button type="button" class="wgf-mode" data-mode="names" aria-pressed="false">{w.modeNames}</button>
+      <button type="button" class="wgf-mode" data-mode="dice" aria-pressed="false">{w.modeDice}</button>
+    </div>
+
+    <div class="wgf-panel js-only" data-panel="finger">
+      <div class="wgf-pad" aria-describedby="wgf-status">
+        <p class="wgf-status" id="wgf-status" aria-live="polite">{w.padHint}</p>
+      </div>
+      <p class="hubnote wgf-notouch" hidden>{w.noTouch}</p>
+    </div>
+
+    <div class="wgf-panel js-only" data-panel="names" hidden>
+      <div class="wgf-form">
+        <label class="wgf-field">
+          <span>{w.namesLabel}</span>
+          <textarea class="wgf-names" rows="5" placeholder={w.namesPh} autocomplete="off" spellcheck="false"></textarea>
+        </label>
+        <label class="wgf-field wgf-count">
+          <span>{w.countLabel}</span>
+          <input class="wgf-num" type="number" inputmode="numeric" min="2" max="20" value="4">
+        </label>
+      </div>
+      <div class="wgf-actions">
+        <button type="button" class="wgf-btn" data-action="pick">{w.pickBtn}</button>
+        <button type="button" class="wgf-btn wgf-btn-2" data-action="order">{w.orderBtn}</button>
+      </div>
+      <div class="wgf-result" aria-live="polite">
+        <ul class="wgf-chips"></ul>
+        <p class="wgf-winner"></p>
+        <div class="wgf-order" hidden>
+          <h3>{w.resultOrder}</h3>
+          <ol></ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="wgf-panel js-only" data-panel="dice" hidden>
+      <div class="wgf-form wgf-form-dice">
+        <label class="wgf-field wgf-count">
+          <span>{w.diceCount}</span>
+          <input class="wgf-dicenum" type="number" inputmode="numeric" min="2" max="12" value="4">
+        </label>
+        <button type="button" class="wgf-btn" data-action="roll">{w.diceBtn}</button>
+      </div>
+      <div class="wgf-result" aria-live="polite">
+        <div class="wgf-rounds"></div>
+        <p class="wgf-winner wgf-dicewinner"></p>
+      </div>
+    </div>
+  </section>
+)}

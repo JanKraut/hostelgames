@@ -1,0 +1,52 @@
+---
+// Footer of hostelgames.com (start page and every hub page; game pages keep the core Footer.astro).
+// Left: logo, one line about the site and the die "Roll for a game" (a random game, core.js .js-random, same
+// list as the menu). Then four columns: popular games (menu.footerPopular), games, find a game, game helpers.
+// Entries without a page yet stay without a link (as in the menu), not-yet-built ones show "soon". Bottom row:
+// copyright, legal links (core data/legal.js), cookie settings (only with tracking: reopens the consent
+// banner) and the language menu. Texts: footer.* and menu.* in the hub's i18n.
+// Entries of the four columns ({ label, url, soon }) and the random game: hub/lib/view.js footer.
+import { Langmenu, Logomark } from "@hostelgames/core/components";
+import legal from "@hostelgames/core/data/legal.js";
+import tracking from "@hostelgames/core/data/tracking.js";
+const { views, lang } = Astro.locals.hg;
+const t = lang.t;
+const m = t.menu;
+const f = t.footer;
+const lt = t.legal;
+const v = views.footer(lang);
+const columns = [["hf-popular", f.popularH, v.popular], ["hf-games", f.gamesH, v.games], ["hf-find", f.findH, v.find], ["hf-helpers", f.helpersH, v.helpers]];
+---
+<footer class="hubfoot">
+  <div class="hf-wrap">
+    <div class="hf-top">
+      <div class="hf-brand">
+        <a class="hf-logo" href={lang.path} aria-label={f.home}>
+          <svg viewBox="0 0 462 222" aria-hidden="true"><Logomark /></svg>
+        </a>
+        <p class="hf-tagline">{f.tagline}</p>
+        <a class="hf-random js-random" href={lang.path} data-games={JSON.stringify(v.random)}>
+          <svg class="hf-die" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="7"/><circle cx="10" cy="10" r="2.6"/><circle cx="24" cy="10" r="2.6"/><circle cx="17" cy="17" r="2.6"/><circle cx="10" cy="24" r="2.6"/><circle cx="24" cy="24" r="2.6"/></svg>
+          <span class="hf-random-tx"><b>{f.random}</b><small>{f.randomSub}</small></span>
+        </a>
+      </div>
+      {columns.map(([id, heading, entries]) => (<>
+
+      <nav class="hf-col" aria-labelledby={id}>
+        <h2 id={id}>{heading}</h2>
+        <ul>{entries.map((e) => <li>{e.soon ? <><span class="hf-off">{e.label}</span><span class="hn-soon">{m.soonBadge}</span></> : <a href={e.url || undefined}>{e.label}</a>}</li>)}</ul>
+      </nav>
+      </>))}
+    </div>
+
+    <div class="hf-bottom">
+      <p class="hf-copy">© 2026 Hostelgames · {f.project} <a href="https://mut-im-rucksack.de/" target="_blank" rel="noopener">Mut im Rucksack</a> · Made with <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.4 3 5 6.5 5c2.1 0 3.6 1.2 4.5 2.6h2C13.9 6.2 15.4 5 17.5 5 21 5 22.9 8.4 21.5 11.7 19.5 16.4 12 21 12 21Z"/></svg> by Jan Kraut</p>
+      <div class="hf-legal">
+        <a href={legal.imprintUrl} target="_blank" rel="noopener">{lt.imprint}</a>
+        <a href={legal.privacyUrl} target="_blank" rel="noopener">{lt.privacy}</a>
+        {tracking.provider && <button type="button" data-consent-open>{f.cookies}</button>}
+        <span class="hf-lang"><Langmenu /></span>
+      </div>
+    </div>
+  </div>
+</footer>

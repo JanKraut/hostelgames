@@ -12,7 +12,7 @@ if ("serviceWorker" in navigator) {
 
 // ---------- Light / dark switch ----------
 // Without a saved choice the page follows the system setting (CSS media query).
-// The choice is applied before the page is drawn by the inline script in base.njk.
+// The choice is applied before the page is drawn by the inline script in the layouts (layouts/Game.astro, hub/layouts/Hub.astro).
 
 const root = document.documentElement;
 // Colours of the browser bar, taken from the <meta name="theme-color"> tags of the page.
@@ -111,9 +111,9 @@ for (const link of document.querySelectorAll(".js-random")) {
 }
 
 // ---------- Consent banner ----------
-// Only on sites with tracking (includes/tracking-body.njk). Shown until the visitor
+// Only on sites with tracking (components/TrackingBody.astro). Shown until the visitor
 // accepts or declines; the choice is kept for data-days days in localStorage "consent".
-// "Accept" loads the tracking (window.hgTracking from tracking-head.njk). Escape only
+// "Accept" loads the tracking (window.hgTracking from TrackingHead.astro). Escape only
 // closes the banner for this page, like on mut-im-rucksack.de. A button with
 // data-consent-open (cookie settings in the hub's footer) shows the banner again.
 

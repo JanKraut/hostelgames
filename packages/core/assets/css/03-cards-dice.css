@@ -99,7 +99,7 @@
   box-shadow: inset 0 0 0 2px rgba(60, 32, 12, 0.35), 0 5px 0 var(--wood-edge), 0 10px 18px rgba(0, 0, 0, 0.18);
 }
 
-/* ---------- The Shithead card (includes/shithead-card.njk; Shithead, hub) ---------- */
+/* ---------- The Shithead card (components/ShitheadCard.astro; Shithead, hub) ---------- */
 
 /* The Shithead card card: the pile instead of rank and suit */
 .card.sh .c {
@@ -137,7 +137,7 @@
   color: var(--card-brown);
 }
 
-/* ---------- Cup (includes/cup.njk; King’s Cup, hub) ---------- */
+/* ---------- Cup (components/Cup.astro; King’s Cup, hub) ---------- */
 
 .cup {
   flex: none;
@@ -171,7 +171,7 @@
   stroke-linecap: round;
 }
 
-/* ---------- Dice (includes/dice.njk) ---------- */
+/* ---------- Dice (components/Die.astro, Dice.astro) ---------- */
 
 .die {
   --d: 52px;
@@ -229,7 +229,7 @@
   opacity: 0.55;
 }
 
-/* ---------- Kopfbereich der Würfelspiele: geworfene Würfel (hero-art.njk: <div class="throw">) ----------
+/* ---------- Kopfbereich der Würfelspiele: geworfene Würfel (art/hero-art.astro: <div class="throw">) ----------
    Bis zu sechs Würfel; schmale Handys passt das Spiel selbst an (Abstand, Größe). */
 
 .throw {
@@ -265,7 +265,7 @@
   }
 }
 
-/* ---------- Steckbrief der Würfelspiele: Würfel, Block und Stift (factsheet-art.njk) ---------- */
+/* ---------- Steckbrief der Würfelspiele: Würfel, Block und Stift (art/factsheet-art.astro) ---------- */
 
 .fs-dice {
   display: flex;

@@ -1,0 +1,67 @@
+---
+// Frame of every hub page (start page, text pages and tools), one per language (hub/hub.json). astro/page.astro
+// sets the page's context (Astro.locals.hg): its route, pageTitle, pageDescription and, below the start page,
+// textKey (its texts in the hub's i18n) and subpath (its folder from <textKey>.slug, translated per language).
+// The frame brings the header (exactly the same on every hub page; game pages have their own), then the page's
+// content, then the footer (HubFooter.astro). A page itself brings everything in between: section navigation
+// (Secnav) and <main class="wrap">. share.js runs on every page: the QR button at the top (Sitehead.astro).
+// Props: script (a module in /assets/, e.g. "allgames.js"; a page of the register names its own) and share
+// (qrcode.js right away: the QR box at the end of the start page).
+import { Redirect, Sitehead, TrackingBody, TrackingHead } from "@hostelgames/core/components";
+import { CORE_FONTS } from "@hostelgames/core/view";
+import HeadPage from "../components/HeadPage.astro";
+import HeadStart from "../components/HeadStart.astro";
+import HubFooter from "../components/HubFooter.astro";
+import HubMenu from "../components/HubMenu.astro";
+import HubNav from "../components/HubNav.astro";
+import Logo from "../components/Logo.astro";
+const { share = false } = Astro.props;
+// hubHead: canonical and alternate addresses of the page (astro/page.astro, hub/lib/view.js head).
+const { site, lang, views, route, textKey, pageTitle, pageDescription, assetVersion, hubHead: h } = Astro.locals.hg;
+const script = route.page?.script ?? Astro.props.script;
+---
+<!DOCTYPE html>
+<html lang={lang.htmlLang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{pageTitle}</title>
+<meta name="description" content={pageDescription}>
+{!site.indexable && <meta name="robots" content="noindex">}
+<link rel="canonical" href={h.canonical}>
+{h.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href}>)}
+{views.structuredData(route, lang).map((data) => <script type="application/ld+json" is:inline set:html={JSON.stringify(data)}></script>)}
+<script is:inline>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
+{lang.path === "/" && <Redirect />}
+<TrackingHead />
+<meta name="theme-color" content="#f4cf71" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+{CORE_FONTS.map((file) => <link rel="preload" href={`/assets/core/fonts/${file}`} as="font" type="font/woff2" crossorigin>)}
+<link rel="stylesheet" href={`/assets/core/fonts.css?v=${assetVersion}`}>
+<link rel="stylesheet" href={`/assets/core/core.css?v=${assetVersion}`}>
+<link rel="stylesheet" href={`/assets/hub.css?v=${assetVersion}`}>
+{script && <script type="module" is:inline src={`/assets/${script}?v=${assetVersion}`}></script>}
+{share && <script is:inline src={`/assets/core/qrcode.js?v=${assetVersion}`} defer></script>}
+<script type="module" is:inline src={`/assets/core/core.js?v=${assetVersion}`}></script>
+<script type="module" is:inline src={`/assets/core/share.js?v=${assetVersion}`}></script>
+</head>
+<body>
+<TrackingBody />
+<header class="hero">
+  <div class="wrap">
+    <Sitehead>
+      <Logo slot="logo" />
+      <HubNav slot="nav" />
+      <HubMenu slot="menu" />
+    </Sitehead>
+    {textKey ? <HeadPage /> : <HeadStart />}
+  </div>
+</header>
+<slot />
+
+<HubFooter />
+</body>
+</html>

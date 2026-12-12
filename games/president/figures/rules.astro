@@ -1,0 +1,41 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+import { CardRow, Check, RankLadder, SwapCards } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const r = t.rules;
+---
+{name === "ranks" && (<>
+<div class="ranks" role="img" aria-label={r.rankAlt}>
+  <CardRow cards={[["3", "♣"], ["4", "♥"], ["5", "♠"], ["6", "♦"], ["7", "♣"], ["8", "♥"], ["9", "♠"], ["10", "♦"], ["J", "♣"], ["Q", "♥"], ["K", "♠"], ["A", "♦"], ["2", "♠", "gold"]]} />
+</div>
+<div class="rankscale" aria-hidden="true"><span>{r.rankLow}</span><span>{r.rankHigh}</span></div>
+</>)}
+{/* Was man ausspielen darf: eine Karte, ein Paar, ein Drilling. */}
+{name === "combos" && (
+<div class="combos" role="img" aria-label={r.comboAlt}>
+  <div class="cb"><div class="cb-cards"><CardRow cards={[["5", "♦"]]} size="xs" /></div><p>{r.cb1}</p></div>
+  <div class="cb"><div class="cb-cards"><CardRow cards={[["8", "♠"], ["8", "♥"]]} size="xs" /></div><p>{r.cb2}</p></div>
+  <div class="cb"><div class="cb-cards"><CardRow cards={[["J", "♣"], ["J", "♦"], ["J", "♠"]]} size="xs" /></div><p>{r.cb3}</p></div>
+</div>
+)}
+{/* Beispiel: auf dem Tisch liegt ein Paar 7er – was darf drauf? */}
+{name === "check" && (
+<Check c={{ top: { cards: [["7", "♥"], ["7", "♣"]], p: r.btTable, alt: r.btTableAlt }, items: [
+  { ok: true, cards: [["10", "♠"], ["10", "♦"]], p: r.btOk },
+  { ok: false, cards: [["K", "♠"]], p: r.btNo1 },
+  { ok: false, cards: [["5", "♥"], ["5", "♣"]], p: r.btNo2 },
+] }} style="list" />
+)}
+{name === "rankLadder" && (
+<RankLadder items={[
+  { icon: "👑", p: r.r1 }, { icon: "🎩", p: r.r2 }, { icon: "🙂", p: r.r3 }, { icon: "😬", p: r.r4 }, { icon: "🧹", p: r.r5 },
+]} style="stairs" />
+)}
+{/* Tausch: der Bettler gibt seine zwei besten Karten (umrandet) ab, der Präsident gibt zwei beliebige zurück. */}
+{name === "swap" && (
+<SwapCards s={{ from: ["🧹", r.swScum], to: ["👑", r.swPres],
+  give: { cards: [["2", "♠", "gold"], ["A", "♥", "gold"]], p: r.swGive },
+  back: { cards: [["4", "♣"], ["6", "♦"]], p: r.swBack } }} label={r.swAlt} style="rows" />
+)}

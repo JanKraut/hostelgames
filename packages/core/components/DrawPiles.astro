@@ -1,0 +1,14 @@
+---
+// Piles on the table with a line under each (Mau-Mau: draw pile, discard pile).
+// piles: [{ cards: [["back"], ["back"], ["back"]], p }, …] – several cards lie on top of each other.
+import AnyCard from "./AnyCard.astro";
+const { piles = [], label } = Astro.props;
+---
+<div class="piles" role="img" aria-label={label}>
+  {piles.map((pile) => (
+  <div class="tb">
+    <div class="tb-pile">{pile.cards.map((c) => <AnyCard c={c} size="sm" />)}</div>
+    <p><Fragment set:html={pile.p} /></p>
+  </div>
+  ))}
+</div>

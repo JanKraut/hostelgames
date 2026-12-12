@@ -1,0 +1,16 @@
+---
+// Hand by suit with points per suit, total and bid (Bridge).
+// h: { h, alt, suits: [["♠", "A K 10 8 4", "7"], …], breakdown, bid, why }
+import { isRed } from "../lib/view.js";
+const { h } = Astro.props;
+---
+<figure class="handex">
+  <figcaption>{h.h}</figcaption>
+  <div class="hx-suits" role="img" aria-label={h.alt}>
+    {h.suits.map((row) => (
+    <div class="hx-row"><span class={isRed(row[0]) ? "hx-suit r" : "hx-suit"}>{row[0]}</span><span class="hx-cards">{row[1]}</span><b class="hx-pts">{row[2]}</b></div>
+    ))}
+  </div>
+  <p class="hx-sum"><span>{h.breakdown}</span><b>{h.bid}</b></p>
+  <p class="hx-why"><Fragment set:html={h.why} /></p>
+</figure>

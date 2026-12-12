@@ -1,0 +1,11 @@
+---
+// Trump order in the cheat sheet: rows [{ label, cards: [["Q", "♣"], …] }, …] from high to low;
+// label = text for screen readers.
+import ChCard from "./ChCard.astro";
+const { rows = [], label } = Astro.props;
+---
+<ul class="ch-trumps" role="list" aria-label={label}>
+          {rows.map((row) => (
+          <li><b>{row.label}</b><span class="ch-run" aria-hidden="true">{row.cards.map((c) => <ChCard rank={c[0]} suit={c[1]} extra={c[2]} />)}</span></li>
+          ))}
+        </ul>

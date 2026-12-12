@@ -1,0 +1,21 @@
+---
+// Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus t.
+import { ChRule, Die } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const k = t.quick;
+---
+{name === "chPath" && (
+<div class="ch-path" role="img" aria-label={k.pathAlt}>
+  <div class="ch-row">
+    <span class="ch-dir">{t.rules.sheetUp} →</span>
+    <span class="ch-dice">{[1, 2, 3, 4, 5, 6].map((n) => <Die n={n} size="fs" />)}</span>
+  </div>
+  <div class="ch-row">
+    <span class="ch-dir">← {t.rules.sheetDown}</span>
+    <span class="ch-dice">{[6, 5, 4, 3, 2, 1].map((n) => <Die n={n} size="fs" />)}</span>
+  </div>
+</div>
+)}
+{name === "chRule" && <ChRule icon="🤫" heading={t.rules.silentH} text={k.silent} extra="ch-emoji" />}

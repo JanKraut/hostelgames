@@ -1,0 +1,6 @@
+---
+// A row of overlapping cards, left to right. cards: [[rank, suit, extra?], …]
+import Card from "./Card.astro";
+const { cards = [], size = "" } = Astro.props;
+---
+{cards.map((c) => <Card rank={c[0]} suit={c[1]} size={size} extra={c[2]} />)}

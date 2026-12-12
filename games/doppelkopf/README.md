@@ -5,4 +5,4 @@ Seiten: Regeln, Strategie, Quickstart. Keine besonderen Dateien.
 
 ## Besonderheiten
 
-- `src/assets/quiz.js` – Übungsquiz „Trumpf oder nicht?“ fürs Normalspiel (Rahmen und Ablauf aus dem Core).
+- `assets/quiz.js` – Übungsquiz „Trumpf oder nicht?“ fürs Normalspiel (Rahmen und Ablauf aus dem Core).

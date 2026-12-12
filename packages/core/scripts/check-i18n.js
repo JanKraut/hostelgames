@@ -12,12 +12,12 @@
 // Texts: one folder per language, one file per page (i18n/<code>/common.json, rules.json …,
 // see lib/texts.js). Messages name the key: rules.setupH lives in <code>/rules.json, h1 in <code>/common.json.
 //
-//   node packages/core/scripts/check-i18n.js [--dir i18n] [--languages <file>] [--templates a.njk,b.njk]
+//   node packages/core/scripts/check-i18n.js [--dir i18n] [--languages <file>] [--templates a.astro,b.astro]
 //                                           [--default en] [--strict en,de]
 //
 // Paths are relative to the current folder (the game's folder). Without --languages the
 // languages of the game come from its game.json (@hostelgames/core/game); without --templates
-// every .njk in src/ and in the core's includes counts.
+// every .astro file of the site's folder and of the core's components counts.
 // The standard texts of the core (i18n/standard/, see lib/languages.js) count as the
 // game's own: a game only stores what it says differently. They are checked in the
 // core's tests, here only the game's files.
@@ -32,11 +32,12 @@
 //   - links to #sections point to sections of the pages (game.json) or of the --templates.
 // Rules, strategy and quick start come from game.json (lib/content.js): every section has its label
 // rules.nav.<id> / strategy.nav.<id> (lib/games.js checks the standard anchors and their order), every
-// text key of the content exists, every special part ({ "figure": … }) is a macro of the page file and
-// every macro there is used. Step lists are named <section>S (setupS, playS for how-to-play …).
+// text key of the content exists, every special part ({ "figure": … }) is a part of the page file
+// (figures/<page>.astro: {name === "<name>" && …}) and every part there is used. Step lists are named
+// <section>S (setupS, playS for how-to-play …).
 // Numbered texts (faq1q, var1, playS1h …) are an error: lists are arrays.
 // Values that are not text (answer and picture of a quiz question) are the same in every language;
-// quiz questions in the texts (quiz.questions, includes/quiz.njk) are checked for their fields.
+// quiz questions in the texts (quiz.questions, components/Quiz.astro) are checked for their fields.
 // Lists (FAQ, variants, steps, strategy tips) are arrays: a language that has a list shows its whole
 // list, so its length must match the default language (error for strict languages, else a warning).
 // Texts that still start with "TODO" (new games, scripts/new-game/template/) are listed as open, not an error.
@@ -64,15 +65,15 @@ const { values: args } = parseArgs({
 
 const DIR = pathToFileURL(resolve(args.dir) + "/");
 // Pages and parts they include; #links in texts point to sections there.
-const njkFiles = (dir) =>
+const astroFiles = (dir) =>
   existsSync(dir)
     ? readdirSync(dir, { recursive: true, withFileTypes: true })
-        .filter((e) => e.isFile() && e.name.endsWith(".njk"))
+        .filter((e) => e.isFile() && e.name.endsWith(".astro") && !e.parentPath.includes("_site") && !e.parentPath.includes("node_modules"))
         .map((e) => join(e.parentPath, e.name))
     : [];
 const templatePaths = args.templates
   ? args.templates.split(",").filter(Boolean).map((path) => resolve(path))
-  : [...njkFiles(resolve("src")), ...njkFiles(new URL("../includes", import.meta.url).pathname)];
+  : [...astroFiles(resolve(".")), ...astroFiles(new URL("../components", import.meta.url).pathname)];
 const TEMPLATES = templatePaths.map((path) => pathToFileURL(path));
 const DEFAULT = args.default;
 const STRICT = new Set([DEFAULT, ...args.strict.split(",").map((code) => code.trim()).filter(Boolean)]);
@@ -136,15 +137,14 @@ function unbalanced(text) {
   return open.length ? `<${open.join(">, <")}> not closed` : null;
 }
 
-// Sections: <section id="…"> and the section macros of blocks.njk:
-// {% call section("id", …) %} / {{ section("id", …) }}, {{ faq(t) }}, {{ variants(t, "id") }}, {{ mistakes(s) }}, {{ nextSteps([…], "id") }}.
+// Sections: <section id="…"> and the section components of the core with a fixed id:
+// <Section id="id" …>, <Faq texts={…} /> (#faq, or id="…"), <Variants …>, <Mistakes …>, <NextSteps …> (#next-steps).
 const idsIn = (text) => [
   ...[...text.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]),
-  ...[...text.matchAll(/(?:\{%-?\s*call|\{\{-?)\s*section\(\s*"([^"]+)"/g)].map((m) => m[1]),
-  ...[...text.matchAll(/\{\{\s*(faq|variants|mistakes)\(\s*[\w.]+\s*(?:,\s*"([^"]+)")?\s*\)/g)].map((m) => m[2] ?? m[1]),
-  ...[...text.matchAll(/\{\{\s*nextSteps\((?:(?!\}\})[\s\S])*?(?:,\s*"([^"]+)")?\s*\)\s*\}\}/g)].map((m) => m[1] ?? "next-steps"),
-  // The quiz block (includes/quiz.njk) is the section #practice.
-  ...(/\{%-?\s*include "quiz\.njk"/.test(text) ? ["practice"] : []),
+  ...[...text.matchAll(/<Section\s+id="([^"]+)"/g)].map((m) => m[1]),
+  ...[...text.matchAll(/<(Faq|Variants|Mistakes|NextSteps)\b([^>]*)>/g)].map((m) => m[2].match(/\bid="([^"]+)"/)?.[1] ?? { Faq: "faq", Variants: "variants", Mistakes: "mistakes", NextSteps: "next-steps" }[m[1]]),
+  // The quiz block (components/Quiz.astro) is the section #practice.
+  ...(/<Quiz\b/.test(text) ? ["practice"] : []),
 ];
 const sectionIds = new Set(TEMPLATES.flatMap((file) => idsIn(readFileSync(file, "utf8"))));
 // Pages built from data (lib/content.js): their sections are those in game.json.
@@ -277,13 +277,13 @@ if (GAME) {
 
 if (GAME) {
   for (const page of ["rules", "strategy", "quickstart"].filter((p) => GAME.pages.includes(p))) {
-    const file = `src/${PAGES[page]}`;
+    const file = PAGES[page];
     const special = existsSync(resolve(file)) ? readFileSync(resolve(file), "utf8") : "";
-    const defined = [...special.matchAll(/\{%-?\s*macro\s+(\w+)\s*\(/g)].map((m) => m[1]);
+    // Each part of the page file: {name === "<name>" && …} (or a test like ["a", "b"].includes(name)).
+    const defined = [...new Set([...special.matchAll(/\bname === "(\w+)"/g)].map((m) => m[1]).concat([...special.matchAll(/\[((?:"\w+",?\s*)+)\]\.includes\(name\)/g)].flatMap((m) => [...m[1].matchAll(/"(\w+)"/g)].map((x) => x[1]))))];
     const called = figuresOf(GAME, page).map((figure) => figure.name);
-    for (const name of called) if (!defined.includes(name)) report(file, null, `{ "figure": "${name}" } in game.json, but there is no {% macro ${name}() %} here`);
-    // Macros that are not figures may be helpers of figures (called in the same file).
-    for (const name of defined) if (!called.includes(name) && !new RegExp(`\\b${name}\\(`).test(special.replace(new RegExp(`macro\\s+${name}\\b`), ""))) report(file, null, `{% macro ${name}() %} is not used – call it from game.json ({ "figure": "${name}" }) or remove it`);
+    for (const name of called) if (!defined.includes(name)) report(file, null, `{ "figure": "${name}" } in game.json, but there is no part {name === "${name}" && …} here`);
+    for (const name of defined) if (!called.includes(name)) report(file, null, `the part "${name}" is not used – call it from game.json ({ "figure": "${name}" }) or remove it`);
     if (special && !defined.length) report(file, null, "page file without special parts – remove it");
     // Every text key of the content exists in the default language.
     for (const key of contentKeys(GAME, page)) {
@@ -296,15 +296,15 @@ if (GAME) {
 // ---------- "Weiter"-Kästen: only from the core (lib/next.js), never built by a game ----------
 
 if (GAME) {
-  for (const file of njkFiles(resolve("src"))) {
+  for (const file of astroFiles(resolve("."))) {
     const text = readFileSync(file, "utf8");
-    if (/\bnextSteps\(|id="(?:next-steps|play-bots)"/.test(text)) {
-      report(relative(process.cwd(), file), null, `remove the own "Weiter"-Kästen (nextSteps): the layout adds them on every page (packages/core/lib/next.js)`);
+    if (/<NextSteps\b|id="(?:next-steps|play-bots)"/.test(text)) {
+      report(relative(process.cwd(), file), null, `remove the own "Weiter"-Kästen (NextSteps): the layout adds them on every page (packages/core/lib/next.js)`);
     }
   }
 }
 
-// ---------- quiz questions in the texts (includes/quiz.njk) ----------
+// ---------- quiz questions in the texts (components/Quiz.astro) ----------
 
 const CARD = /^(10|\S)[♠♥♦♣]$/;
 for (const [code, own] of Object.entries(texts)) {
@@ -329,15 +329,15 @@ for (const [code, own] of Object.entries(texts)) {
 
 // ---------- own parts only in the fixed slots (lib/slots.js) ----------
 
-if (!args.languages) for (const problem of slotProblems(resolve("src/_includes"))) problems.push(problem);
+if (!args.languages) for (const problem of slotProblems(resolve("."))) problems.push(problem);
 
 // ---------- colours only from the core tokens ----------
 
-const STYLES = resolve("src/assets/styles.css");
+const STYLES = resolve("assets/styles.css");
 if (!args.languages && existsSync(STYLES)) {
   const css = readFileSync(STYLES, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const colours = css.split("\n").flatMap((line, i) => (/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(/i.test(line) ? [`${i + 1}: ${line.trim()}`] : []));
-  if (colours.length) console.warn(`⚠ src/assets/styles.css: fixed colours – use the core tokens (01-tokens.css, e.g. --shade-18, --light-35):\n  ${colours.join("\n  ")}`);
+  if (colours.length) console.warn(`⚠ assets/styles.css: fixed colours – use the core tokens (01-tokens.css, e.g. --shade-18, --light-35):\n  ${colours.join("\n  ")}`);
 }
 
 // Open texts of a new game (scripts/new-game/index.js): listed, so they are easy to find.

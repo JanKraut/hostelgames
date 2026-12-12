@@ -1,0 +1,10 @@
+---
+// Numbered steps: items = [{ h, p }, …] (h heading, p text). The list is named after the section it stands
+// in + "S": r.setupS, r.playS (how-to-play), r.swapS, r.caboS … (npm run check rejects other names).
+const { items = [] } = Astro.props;
+---
+<ol class="steps">
+  {items.map((item) => (
+  <li><h3>{item.h}</h3><p><Fragment set:html={item.p} /></p></li>
+  ))}
+</ol>

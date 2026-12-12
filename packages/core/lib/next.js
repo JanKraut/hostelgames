@@ -1,5 +1,5 @@
 // "Weiter"-Kästen (#next-steps) at the end of every page of a game: always two, always from here.
-// The layout puts them before the share box (includes/layouts/game.njk); games never build their own
+// The layout puts them before the share box (layouts/Game.astro); games never build their own
 // (npm run check fails on nextSteps( in a game page, siteTests checks the links of every page).
 //
 // Which pages, in this order, the first two that the game has (game.json "pages"):
@@ -51,7 +51,7 @@ export function nextText(t, page, target, part) {
   throw new Error(`next steps: no text "${key}" for ${target} on the page ${page}`);
 }
 
-/** [[heading, text, href, button], …] for blocks.njk nextSteps; `path` = language folder, e.g. "/de/". */
+/** [[heading, text, href, button], …] for NextSteps.astro; `path` = language folder, e.g. "/de/". */
 export function nextStepItems(t, path, sub, pages) {
   const page = pageOfSub(sub);
   return nextTargets(page, pages).map((target) => [

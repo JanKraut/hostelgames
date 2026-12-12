@@ -1,4 +1,4 @@
-// Header of every site (includes/sitehead.njk): texts and links of the menu "All games".
+// Header of every site (components/Sitehead.astro): texts and links of the menu "All games".
 //
 //   import { createNav } from "@hostelgames/core/nav";   (the core plugin does this)
 //   nav.t("de")      texts of the header in that language (core i18n/<code>.json; what a language

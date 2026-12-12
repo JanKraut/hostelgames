@@ -1,0 +1,33 @@
+---
+// Overview of the Guide (type "guide" in hub/lib/pages.js): one card per article, newest first, in the look of
+// the game tiles. The articles are files in hub/guide/<id>/<code>.md (hub/lib/guide.js), each with its own page
+// (article.astro). Without articles a short note. Texts under `guide`. Cards: hub/lib/view.js guide.
+import Hub from "../layouts/Hub.astro";
+const { views, lang } = Astro.locals.hg;
+const t = lang.t;
+const g = t.guide;
+const v = views.guide(lang);
+---
+<Hub>
+<main class="wrap">
+  <section id="articles">
+    <p class="lead"><Fragment set:html={g.lead} /></p>
+    {v.articles.length ? (
+    <ul class="games guide-list">
+      {v.articles.map((a) => (
+      <li>
+        <a class="game" href={a.href}>
+          <span class="game-name">{a.title}</span>
+          <span class="game-tagline">{a.description}</span>
+          <span class="game-meta">{a.date}</span>
+          {a.draft && <span class="game-draft">{t.draft}</span>}
+        </a>
+      </li>
+      ))}
+    </ul>
+    ) : (
+    <p class="fempty">{g.empty}</p>
+    )}
+  </section>
+</main>
+</Hub>

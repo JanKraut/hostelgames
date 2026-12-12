@@ -1,0 +1,5 @@
+---
+// Data of the practice quiz (assets/quiz.js): the No Trump sign of the page language (NT / SA).
+const { t } = Astro.locals.hg;
+---
+<script type="application/json" id="quiz-data" is:inline set:html={JSON.stringify({ nt: t.rules.sNtSym })}></script>
