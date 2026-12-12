@@ -46,10 +46,15 @@ if (s.kind === "game") {
     if (!Page) throw new Error(`games/${slug}/pages/${route.page}.astro is missing ("${route.page}" in pages of game.json)`);
   }
 } else {
-  Astro.locals.hg = { ...base, views: s.data.views, route, textKey: route.key, type };
+  // Addresses of the page and its folder in every language (subpaths: language menu and redirect), worked out
+  // here before anything renders, so every component reads the same context (hub/lib/view.js head).
+  const hubHead = s.data.views.head(lang, route.key, base.subpath, route);
+  Astro.locals.hg = { ...base, views: s.data.views, route, textKey: route.key, type, hubHead, subpaths: hubHead.subpaths };
   Page = HUB[`/hub/pages/${type}.astro`]?.default;
   if (!Page) throw new Error(`hub/pages/${type}.astro is missing`);
 }
+// Read-only for the components: the context is complete before anything renders (no hand-over during rendering).
+Object.freeze(Astro.locals.hg);
 const content = s.kind === "game" && !route.notFound && CONTENT_PAGES.includes(route.page);
 ---
 {Page ? <Page /> : content ? <Game><ContentPage /></Game> : <Game />}

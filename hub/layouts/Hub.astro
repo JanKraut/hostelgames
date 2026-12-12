@@ -16,12 +16,9 @@ import HubMenu from "../components/HubMenu.astro";
 import HubNav from "../components/HubNav.astro";
 import Logo from "../components/Logo.astro";
 const { share = false } = Astro.props;
-const hg = Astro.locals.hg;
-const { site, lang, views, route, textKey, subpath, pageTitle, pageDescription, assetVersion } = hg;
+// hubHead: canonical and alternate addresses of the page (astro/page.astro, hub/lib/view.js head).
+const { site, lang, views, route, textKey, pageTitle, pageDescription, assetVersion, hubHead: h } = Astro.locals.hg;
 const script = route.page?.script ?? Astro.props.script;
-// Addresses of the page and the folder of the page in every language (subpaths: language menu and redirect): hub/lib/view.js head.
-const h = views.head(lang, textKey, subpath, route);
-hg.subpaths = h.subpaths;
 ---
 <!DOCTYPE html>
 <html lang={lang.htmlLang}>
