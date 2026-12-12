@@ -3,10 +3,10 @@
 // and the most popular game next to cards, dice and a cup.
 // The most popular game (hub/lib/data.js: HERO) in a white box, next to cards, dice and a cup: card, dice
 // and drinking games. Phones: the picture above the box.
-import { Card, Cup, Die, ShitheadCard } from "@hostelgames/core/components";
+import { Card, Cup, DiceFace, ShitheadCard } from "@hostelgames/core/components";
 const { views, lang } = Astro.locals.hg;
 const t = lang.t;
-const hg = views.start(lang).hero;
+const hg = views.hubHome(lang).hero;
 ---
     <h1>{t.h1}</h1>
     <p>{t.sub}</p>
@@ -26,7 +26,7 @@ const hg = views.start(lang).hero;
       )}
       <div class="hub-art" aria-hidden="true">
         <div class="fan"><Card rank="A" suit="♥" /><Card rank="K" suit="♠" /><Card rank="10" suit="♦" /><ShitheadCard /></div>
-        <div class="hub-art-dice"><Die n={5} /><Die n={6} /></div>
+        <div class="hub-art-dice"><DiceFace n={5} /><DiceFace n={6} /></div>
         <Cup extra="hub-art-cup" />
       </div>
     </div>

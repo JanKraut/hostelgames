@@ -55,7 +55,7 @@ Keys suchen und Entscheidungen über mehrere Werte stehen als Funktion in `packa
 ```astro
 import { Section, Steps, Decide, Variants, Faq, Strats, Mistakes, SheetCta, CheatSheet, ChRule, ChBlock, ChRows, ChVals, ChSpecials, ChPowers, ChTrumps, ChLegend, ChNote } from "@hostelgames/core/components";
 import { Specials, RuleCards, CardPoints, Tariff, TrumpRows, Hands, Rolls, Odds } from "@hostelgames/core/components";
-import { Card, Back, Stack, CardRow, AnyCard, ChCard, Die, Dice, SheetIcon, Cup } from "@hostelgames/core/components";
+import { Card, Back, Stack, CardRow, AnyCard, ChCard, DiceFace, Dice, SheetIcon, Cup } from "@hostelgames/core/components";
 ```
 
 Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML gibt der Baustein selbst ungeprüft aus.
@@ -100,7 +100,7 @@ Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML g
   - `<SwapCards s={{ from: [icon, name], to: [icon, name], give: { cards, p }, back: { cards, p } }} label style="boxes"|"rows" />` – Kartentausch: `boxes` ein Kasten pro Richtung (Arschloch), `rows` Spieler links und rechts, Karten mit Pfeilen dazwischen (President).
 - `<Card rank suit size="" extra="" pip={true} />` – `size`: `"" | "sm" | "xs"`, `extra`: z. B. `"gold"`; rote Farben (`♥`, `♦`) automatisch `.r`.
 - `<Back size="sm" />`, `<Stack rank suit extra="" />`, `<CardRow cards={[[rank, suit, extra?], …]} size="" />`, `<AnyCard c={[rank, suit] | ["back"]} size pip />`, `<ChCard rank suit="" extra="" hidden={false} />` (Mini-Karte für die Kurzanleitung).
-- `<Die n size="" extra="" />` – `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `<Dice list={[1, [5, "held"], 0]} size="" />`, `<SheetIcon />` (Block-mit-Stift-SVG für `art/factsheet-art.astro`), `<Cup extra="" />` (Becher der Trinkspiele).
+- `<DiceFace n size="" extra="" />` – ein Würfel, `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `<Dice list={[1, [5, "held"], 0]} size="" />`, `<SheetIcon />` (Block-mit-Stift-SVG für `art/factsheet-art.astro`), `<Cup extra="" />` (Becher der Trinkspiele).
 
 ## Core-CSS-Klassen (ohne eigenes CSS nutzbar)
 

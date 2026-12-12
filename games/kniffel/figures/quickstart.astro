@@ -1,7 +1,7 @@
 ---
 // Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
 // ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus t.
-import { ChLegend, Dice, Die } from "@hostelgames/core/components";
+import { ChLegend, Dice, DiceFace } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t, figures } = Astro.locals.hg;
 const k = t.quick;
@@ -9,7 +9,7 @@ const k = t.quick;
 {name === "chUpper" && (
 <ul class="ch-upper" role="list">
   {figures.upper(t).map((u) => (
-  <li><Die n={u.n} size="xs" /><span>{u.name}</span><b>{u.goal}</b></li>
+  <li><DiceFace n={u.n} size="xs" /><span>{u.name}</span><b>{u.goal}</b></li>
   ))}
 </ul>
 )}

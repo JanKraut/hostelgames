@@ -29,7 +29,7 @@ export { default as Cup } from "./Cup.astro";
 export { default as DealScene } from "./DealScene.astro";
 export { default as Decide } from "./Decide.astro";
 export { default as Dice } from "./Dice.astro";
-export { default as Die } from "./Die.astro";
+export { default as DiceFace } from "./DiceFace.astro";
 export { default as DrawPiles } from "./DrawPiles.astro";
 export { default as Factsheet } from "./Factsheet.astro";
 export { default as FactsheetGear } from "./FactsheetGear.astro";

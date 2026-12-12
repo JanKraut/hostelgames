@@ -1,7 +1,7 @@
 ---
 // Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
 // ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
-import { Dice, Die, Rolls, SheetCta } from "@hostelgames/core/components";
+import { Dice, DiceFace, Rolls, SheetCta } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t, lang, figures } = Astro.locals.hg;
 const r = t.rules;
@@ -19,7 +19,7 @@ const r = t.rules;
 <ul class="upper" role="list">
   {figures.upper(t).map((u) => (
   <li>
-    <Die n={u.n} size="xs" />
+    <DiceFace n={u.n} size="xs" />
     <b>{u.name}</b>
     <span class="up-goal">3 × {u.n} = {u.goal}</span>
   </li>

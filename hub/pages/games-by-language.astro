@@ -1,15 +1,15 @@
 ---
-// Games by language (type "languages" in hub/lib/pages.js): every language some game offers ("languages" in
+// Games by language (type "games-by-language" in hub/lib/pages.js): every language some game offers ("languages" in
 // game.json; names and flags from @hostelgames/core/languages), with its games. The tiles link straight to
 // that language version of the game. Texts under `language`. Languages and counts: hub/lib/view.js
-// languages; frame: ListPage.astro.
+// gamesByLanguage; frame: ListPage.astro.
 import GameLinks from "../components/GameLinks.astro";
 import ListPage from "../components/ListPage.astro";
 import Hub from "../layouts/Hub.astro";
 const { views, lang } = Astro.locals.hg;
 const t = lang.t;
 const p = t.language;
-const v = views.languages(lang);
+const v = views.gamesByLanguage(lang);
 ---
 <Hub>
 <ListPage nav={v.nav} texts={p}>

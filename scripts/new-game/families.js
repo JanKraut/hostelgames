@@ -112,7 +112,7 @@ export const SECTIONS = {
     id: "how-to-play",
     section: { id: "how-to-play", h: "playH", lead: "playLead", content: [{ steps: "playS" }, { figure: "throw" }, { p: "throwP" }] },
     figures: {
-      throw: { note: "Example throw: adjust the dice to the example in the texts.", use: ["Die"], astro: `<div class="throw" role="img" aria-label={r.throwAlt}>{[2, 5, 5, 3, 6].map((n) => <Die n={n} />)}</div>` },
+      throw: { note: "Example throw: adjust the dice to the example in the texts.", use: ["DiceFace"], astro: `<div class="throw" role="img" aria-label={r.throwAlt}>{[2, 5, 5, 3, 6].map((n) => <DiceFace n={n} />)}</div>` },
     },
     texts: texts({
       nav: { "how-to-play": { en: "How to play", de: "Spielablauf" } },
@@ -358,9 +358,9 @@ import { Card } from "@hostelgames/core/components";
 `;
 const throwArt = `---
 // Picture in the big header (core components/HeadHero.astro), between the intro and the goal.
-import { Die } from "@hostelgames/core/components";
+import { DiceFace } from "@hostelgames/core/components";
 ---
-<div class="throw" aria-hidden="true">{[3, 5, 1, 6, 4].map((n) => <Die n={n} />)}</div>
+<div class="throw" aria-hidden="true">{[3, 5, 1, 6, 4].map((n) => <DiceFace n={n} />)}</div>
 `;
 const cardsGear = `---
 // Picture in the fact sheet box "What you need" (core components/FactsheetGear.astro).
@@ -370,9 +370,9 @@ import { Card } from "@hostelgames/core/components";
 `;
 const diceGear = `---
 // Picture in the fact sheet box "What you need" (core components/FactsheetGear.astro).
-import { Die } from "@hostelgames/core/components";
+import { DiceFace } from "@hostelgames/core/components";
 ---
-<span class="fs-dice"><Die n={5} size="fs" /></span>
+<span class="fs-dice"><DiceFace n={5} size="fs" /></span>
 `;
 
 const base = (category) => ({

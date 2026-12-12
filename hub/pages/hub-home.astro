@@ -1,12 +1,12 @@
 ---
 // Start page, one per language (languages in hub/hub.json). Names and taglines of the games (t.games.<slug>)
-// come from the games' own texts (hubLanguages in hub/lib/data.js). Links, names and meta lines: hub/lib/view.js start.
+// come from the games' own texts (hubLanguages in hub/lib/data.js). Links, names and meta lines: hub/lib/view.js hubHome.
 import GameTile from "../components/GameTile.astro";
 import HubShare from "../components/HubShare.astro";
 import Hub from "../layouts/Hub.astro";
 const { views, lang } = Astro.locals.hg;
 const t = lang.t;
-const v = views.start(lang);
+const v = views.hubHome(lang);
 ---
 <Hub share={true}>
 <main class="wrap hub">

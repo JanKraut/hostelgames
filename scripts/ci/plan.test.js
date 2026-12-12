@@ -11,7 +11,7 @@ test("plan: only the changed game is tested", () => {
 });
 
 test("plan: the hub is tested whenever it changes, games in their own folder", () => {
-  const onlyHub = plan({ files: ["hub/pages/start.astro"] });
+  const onlyHub = plan({ files: ["hub/pages/hub-home.astro"] });
   assert.deepEqual(onlyHub.games, []);
   assert.deepEqual(onlyHub.tests, [{ slug: "hub", dir: "hub", shard: "1/1" }]);
   assert.deepEqual(plan({ files: ["games/cabo/figures/rules.astro"] }).tests.map((t) => t.dir), ["games/cabo", "hub"]);

@@ -50,7 +50,7 @@ test("own domain: links to other live games and to hostelgames.com, drafts left 
   const links = createNav(site, all).links("de");
   assert.equal(links.hub, "https://hostelgames.com/de/");
   // Overview pages of the hub, with their German folders
-  assert.equal(links.az, "https://hostelgames.com/de/alle-spiele/");
+  assert.equal(links.allGames, "https://hostelgames.com/de/alle-spiele/");
   assert.equal(links.players, "https://hostelgames.com/de/spiele-nach-spieleranzahl/");
   assert.equal(links.categories[1].href, "https://hostelgames.com/de/wuerfelspiele/");
   assert.equal(links.noGear, "https://hostelgames.com/de/spiele-ohne-karten-und-wuerfel/");
@@ -117,5 +117,5 @@ test("menu links: every hub page exists in every hub language, other languages g
     for (const key of [...Object.values(HUB_PAGES), "cards", "dice", "drinking"]) assert.match(hubSlug(key, code), /^[a-z0-9-]+\/$/, `${key} ${code}`);
   }
   const fr = createNav(site, []).links("fr");
-  assert.equal(fr.az, `https://hostelgames.com/${hubSlug("az", "en")}`);
+  assert.equal(fr.allGames, `https://hostelgames.com/${hubSlug("allGames", "en")}`);
 });

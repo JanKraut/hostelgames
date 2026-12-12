@@ -3,7 +3,7 @@
 //           HOLD_MS, one is picked at random; lifting all fingers starts a new round.
 //   Names:  names (one per line) or a number of players → the first player, or the whole order.
 //   Dice:   a number of players → everyone rolls one die, the highest starts; a tie: only the
-//           tied players roll again, one more row per round. Dice markup as core Die.astro.
+//           tied players roll again, one more row per round. Dice markup as core DiceFace.astro.
 // Chance comes from crypto.getRandomValues. Names are kept on this device only (localStorage).
 // Texts come from data-* attributes of the section (whoStarts in the hub's i18n).
 
@@ -257,7 +257,7 @@ function initNames(root, text) {
 // ---------- Dice ----------
 const PIPS = [[], [5], [3, 7], [3, 5, 7], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
 
-/** A die showing n, same markup as <Die n={n} size="sm" /> in core Die.astro. */
+/** A die showing n, same markup as <DiceFace n={n} size="sm" /> in core DiceFace.astro. */
 function makeDie(n) {
   const die = document.createElement("span");
   die.className = "die sm";

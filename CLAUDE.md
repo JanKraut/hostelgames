@@ -7,7 +7,7 @@ Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.m
   die eine Route für alle Seiten (`page.astro`), Pfad-Präfix (`middleware.js`), Dateien neben den Seiten (`assets.js`).
 - `packages/core/` Gemeinsames (`@hostelgames/core`): Design (`assets/css/`, je Bereich eine Datei, wird zu `core.css`),
   Layout (`layouts/Game.astro`), Komponenten (`components/*.astro`, Import über `@hostelgames/core/components`):
-  Hero, Steckbrief, Karten (`Card.astro`), Würfel (`Die.astro`), Bausteine, Bilder, Quiz (`Quiz.astro`), 404-Seite,
+  Hero, Steckbrief, Karten (`Card.astro`), Würfel (`DiceFace.astro`), Bausteine, Bilder, Quiz (`Quiz.astro`), 404-Seite,
   Teilen-Box, Sprachmenü, Footer, Tracking; dazu `site`/`languages`/Sitemap, Playwright-Konfiguration für alle Spiele
   (`config/playwright.js`), `check-i18n` und `siteTests`. Gemeinsames gehört hierher, nicht ins Spiel.
 - `hub/` hostelgames.com, listet `games/*/game.json`. **Neue Hub-Seite:** Eintrag im Seitenregister `hub/lib/pages.js` (Typ, Abschnitte, Menü/Footer) und Texte `hub/i18n/<code>/<key>.json` – keine eigene Seitendatei (eine pro Typ in `hub/pages/`). **Artikel im Guide:** `hub/guide/<id>/<code>.md`, Aufbau in `docs/vorlage-guide-artikel.md`.

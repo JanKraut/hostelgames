@@ -1,4 +1,4 @@
-// Filter buttons on "All games A–Z" (hub/pages/az.astro). Each game tile's <li> carries its tags
+// Filter buttons on "All games A–Z" (hub/pages/games-a-z.astro). Each game tile's <li> carries its tags
 // (data-tags, from game.json via @hostelgames/core gameTags). One category at a time
 // (data-cat, "" = all) plus any number of tags (data-tag); a game must match all of them.
 // The choice is mirrored in the address (?c=dice&f=two,quick) and read from it on load.
