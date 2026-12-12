@@ -63,3 +63,18 @@ test("routes below the Guide's folder, with the article's folder in every langua
   assert.deepEqual(routes[1].subpaths, { en: "guide/best-games/", de: "guide/beste-spiele/", es: "guia/best-games/" });
   assert.equal(routes[1].title, "Beste Spiele | Hostelgames");
 });
+
+test("links and pictures of the site get the path prefix; HTML links to the site are a problem", () => {
+  const dir = mkdtempSync(join(tmpdir(), "guide-"));
+  mkdirSync(join(dir, "links"));
+  const head = "---\nslug: links\ntitle: Links\ndescription: Links.\ndate: 2026-12-01\n---\n";
+  writeFileSync(join(dir, "links/en.md"), `${head}[Rules](/shitheadgame/de/), [anchor](#top), [web](https://example.com/) ![x](/assets/x.png)`);
+  const withPrefix = (address) => (address.startsWith("/") ? `/hostelgames${address}` : address);
+  const [article] = guideArticles(languages, { dir: pathToFileURL(`${dir}/`), withPrefix });
+  assert.match(article.langs.en.html, /href="\/hostelgames\/shitheadgame\/de\/"/);
+  assert.match(article.langs.en.html, /href="#top"/);
+  assert.match(article.langs.en.html, /href="https:\/\/example\.com\/"/);
+  assert.match(article.langs.en.html, /src="\/hostelgames\/assets\/x\.png"/);
+  writeFileSync(join(dir, "links/en.md"), `${head}<a href="/shitheadgame/">Rules</a>`);
+  assert.throws(() => guideArticles(languages, { dir: pathToFileURL(`${dir}/`), withPrefix }), /with Markdown/);
+});

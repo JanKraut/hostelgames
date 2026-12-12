@@ -255,7 +255,7 @@ export function hubData(site) {
     const routes = hubpages.routes;
     // Guide: articles from hub/guide/ below the folder of the page "guide" (only if the site builds it)
     const articles = hubpages.list.some((page) => page.key === "guide")
-      ? guideArticles(languages, { dir: GUIDE_DIR, indexable: site.indexable, gameSlugs: all.map((game) => game.slug) })
+      ? guideArticles(languages, { dir: GUIDE_DIR, indexable: site.indexable, gameSlugs: all.map((game) => game.slug), withPrefix: site.withPrefix })
       : [];
     const guide = { articles, routes: articles.length ? guideRoutes(languages, articles, hubpages.subpaths("guide")) : [] };
     const data = {

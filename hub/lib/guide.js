@@ -25,7 +25,21 @@ import MarkdownIt from "markdown-it";
 
 export const GUIDE_DIR = new URL("../guide/", import.meta.url);
 
-const markdown = new MarkdownIt({ html: true, typographer: false });
+/** Markdown as HTML; links and pictures of the site (written from "/", e.g. /shitheadgame/de/) get the site's path
+ *  prefix (withPrefix of lib/site.js) – nothing rewrites the finished page. */
+function markdownFor(withPrefix) {
+  const markdown = new MarkdownIt({ html: true, typographer: false });
+  const rules = markdown.renderer.rules;
+  for (const [rule, attribute] of [["link_open", "href"], ["image", "src"]]) {
+    const render = rules[rule] ?? ((tokens, idx, options, env, self) => self.renderToken(tokens, idx, options));
+    rules[rule] = (tokens, idx, options, env, self) => {
+      const address = tokens[idx].attrGet(attribute);
+      if (address) tokens[idx].attrSet(attribute, withPrefix(address));
+      return render(tokens, idx, options, env, self);
+    };
+  }
+  return markdown;
+}
 
 /** Data and text of one file: { meta, body } (front matter between --- lines, then Markdown). */
 export function readArticleFile(text, where = "") {
@@ -42,6 +56,8 @@ function articleProblems(id, code, meta, body, gameSlugs) {
   if (!/^[a-z0-9-]+$/.test(meta.slug ?? "")) problems.push(`${at}: slug must be lower case letters, digits and "-"`);
   for (const field of ["title", "description"]) if (!meta[field]) problems.push(`${at}: ${field} is missing`);
   if (/^#\s/m.test(body)) problems.push(`${at}: use ## for headings – the title is the only main heading`);
+  // Raw HTML is passed on as written: an address of the site there would miss the path prefix.
+  if (/\s(href|src)\s*=\s*["']?\//i.test(body)) problems.push(`${at}: link to pages of the site with Markdown ([text](/path/)), not with HTML`);
   if (code === "en") {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date ?? "")) problems.push(`${at}: date must be YYYY-MM-DD`);
     for (const slug of meta.games ?? []) if (!gameSlugs.includes(slug)) problems.push(`${at}: there is no game "${slug}"`);
@@ -53,10 +69,12 @@ function articleProblems(id, code, meta, body, gameSlugs) {
  * All articles of the Guide for the hub's languages, newest first:
  *   [{ id, date, games: [slug …], draft, langs: { <code>: { slug, title, description, seoT, html, own } } }]
  * own = the language has its own file (false: the English text). Drafts only where shown is false
- * for them (site.indexable: hostelgames.com). Throws on problems (missing fields, # headings, unknown games).
+ * for them (site.indexable: hostelgames.com). withPrefix: lib/site.js, for links and pictures in the text.
+ * Throws on problems (missing fields, # headings, unknown games, HTML links to the site).
  */
-export function guideArticles(languages, { dir = GUIDE_DIR, indexable = false, gameSlugs = [] } = {}) {
+export function guideArticles(languages, { dir = GUIDE_DIR, indexable = false, gameSlugs = [], withPrefix = (address) => address } = {}) {
   if (!existsSync(dir)) return [];
+  const markdown = markdownFor(withPrefix);
   const problems = [];
   const articles = [];
   for (const entry of readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).sort((a, b) => a.name.localeCompare(b.name))) {
