@@ -1,0 +1,14 @@
+---
+// Cards added up on felt (Cambio): items: [{ card, value }, …], total: e.g. "= 10 points".
+import Card from "./Card.astro";
+const { items = [], total, label } = Astro.props;
+---
+<div class="sumvis" role="img" aria-label={label}>
+  <div class="sum-cards">
+    {items.map((item, i) => (<>
+    {i > 0 && <span class="sum-op" aria-hidden="true">+</span>}
+    <div class="sum-c"><Card rank={item.card[0]} suit={item.card[1]} size="xs" extra={item.card[2]} /><b>{item.value}</b></div>
+    </>))}
+  </div>
+  <p class="sum-total">{total}</p>
+</div>

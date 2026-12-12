@@ -1,0 +1,10 @@
+---
+// A block of the cheat sheet (quick start) with heading and text; more content as the component's content.
+// extra: more classes on the block.
+const { heading, text = "", extra = "" } = Astro.props;
+---
+<div class={extra ? `ch-block ${extra}` : "ch-block"}>
+        <h3>{heading}</h3>
+        {text && <p><Fragment set:html={text} /></p>}
+<slot />
+      </div>

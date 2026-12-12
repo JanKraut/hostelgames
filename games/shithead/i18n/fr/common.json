@@ -53,10 +53,10 @@
     "decks2": "2 jeux",
     "timeN": "10",
     "similar": "Shed, Karma, Palace",
-    "cardsH": "Cartes nécessaires",
-    "cardsN": "52 cartes",
+    "gearH": "Cartes nécessaires",
+    "gearN": "52 cartes",
     "joker": "Joker",
-    "cardsAlt": "52 cartes de l’as au roi, sans jokers",
+    "gearAlt": "52 cartes de l’as au roi, sans jokers",
     "intro": "Shithead s’apprend facilement et plaît à tout âge. Il faut un peu d’habileté, mais pour gagner il faut aussi un peu de chance. Avec ces règles simples, tu apprends Shithead en quelques minutes."
   },
   "seo": {

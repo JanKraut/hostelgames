@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Online-Block (scoresheet/, includes/sheet.njk): Neues Spiel, Block, Abrechnung, Eingabe-Dialog.
+   Online-Block (scoresheet/, components/Sheet.astro): Neues Spiel, Block, Abrechnung, Eingabe-Dialog.
    Für alle Spiele mit Block (Kniffel, Cabo, Cambio, Schafkopf …).
    Nur Core-Farben (Amber/Gelb), damit hell und dunkel ohne eigene Werte passen.
    ========================================================================== */

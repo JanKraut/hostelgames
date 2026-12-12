@@ -7,11 +7,11 @@
 //   npm run new-game -- --families      lists the families
 //
 // What it makes: game.json (status draft, languages en + de, pages, the content of the rules, strategy
-// and quick start pages), CLAUDE.md, README.md, the special parts of the rules page (src/rules.njk, their data in figures.js), en/de texts
+// and quick start pages), CLAUDE.md, README.md, the special parts of the rules page (figures/rules.astro, their data in figures.js), en/de texts
 // (every open text starts with "TODO" – `npm run check` lists them), a header picture
 // and fact-sheet picture, a placeholder favicon with the first letter, the app icons
 // (scripts/generate-icons.js) and site.spec.js. Then it updates the table "Alle Spiele" in README.md.
-// No package.json or configs: build and tests run with the core configs (scripts/run.js).
+// No package.json or configs: the one Astro project builds it, tests run with the core config (scripts/run.js).
 //
 // The family (scripts/new-game/families.js) decides the rules page: its sections with their building blocks
 // (card order, trumps, example trick, special cards, card values, powers, example throw, play
@@ -92,7 +92,7 @@ if (family.files) {
 // ---------- game.json ----------
 
 // Rules, strategy and quick start are built from game.json (packages/core/lib/content.js): the sections
-// of the family with their content; special parts (figures) go to src/rules.njk, their lists of cards and texts to figures.js.
+// of the family with their content; special parts (figures) go to figures/rules.astro, their lists of cards and texts to figures.js.
 const blocks = family.sections;
 const sections = [...blocks.map((block) => SECTIONS[block].section), "variants", "faq", "practice"];
 const pages = family.pages ?? ["rules", "strategy", "quickstart"];
@@ -137,22 +137,24 @@ const field = ([key, value]) => {
 };
 writeFileSync(join(dir, "game.json"), `{\n${Object.entries(game).filter(([, value]) => value !== undefined).map(field).join(",\n")}\n}\n`);
 
-// ---------- rules page: special parts of the family (src/rules.njk) ----------
+// ---------- rules page: special parts of the family (figures/rules.astro) ----------
 
 const figures = blocks.flatMap((block) => Object.entries(SECTIONS[block].figures ?? {}));
 if (figures.length) {
-  const macro = ([figure, { from, njk }]) => `{% macro ${figure}() -%}
-${from ? `{%- from "${from[0]}" import ${from[1]} -%}\n` : ""}{%- set t = lang.t -%}
-{%- set r = t.rules -%}
-${njk}
-{%- endmacro %}`;
+  const used = [...new Set(figures.flatMap(([, f]) => f.use ?? []))].sort();
+  const part = ([figure, { note, astro }]) => `${note ? `{/* ${note} */}\n` : ""}{name === "${figure}" && (\n${astro}\n)}`;
+  mkdirSync(join(dir, "figures"), { recursive: true });
   writeFileSync(
-    join(dir, "src/rules.njk"),
-    `{#- Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in
-    game.json ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus lang.t (r = t.rules).
-    Familie: ${opts.family}. Bausteine und Aufbau: docs/core-components.md. -#}
-
-${figures.map(macro).join("\n\n")}
+    join(dir, "figures/rules.astro"),
+    `---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t (r = t.rules).
+// Familie: ${opts.family}. Bausteine und Aufbau: docs/core-components.md.
+${used.length ? `import { ${used.join(", ")} } from "@hostelgames/core/components";\n` : ""}const { name } = Astro.props;
+const { t, lang, figures } = Astro.locals.hg;
+const r = t.rules;
+---
+${figures.map(part).join("\n")}
 `,
   );
   // Data of the special parts (lists of cards and texts) in figures.js, not in the template.
@@ -162,7 +164,7 @@ ${figures.map(macro).join("\n\n")}
     writeFileSync(
       join(dir, "figures.js"),
       `// Daten der Sonderfälle: welche Karten und Texte eine Grafik zeigt. Das Markup steht in den
-// Seitendateien (src/rules.njk …), dort aufgerufen als figures.<name>(lang.t).
+// Seitendateien (figures/rules.astro …), dort aufgerufen als figures.<name>(t).
 ${uses.length ? `import { ${uses.join(", ")} } from "@hostelgames/core/figures";\n` : ""}
 ${data.map(([, f]) => f.js).join("\n\n")}
 `,
@@ -204,13 +206,13 @@ for (const code of ["en", "de"]) {
 
 // ---------- pictures: header, fact sheet, favicon ----------
 
-mkdirSync(join(dir, "src/_includes"), { recursive: true }); // empty folders are not in git
-writeFileSync(join(dir, "src/_includes/hero-art.njk"), family.heroArt);
-writeFileSync(join(dir, "src/_includes/factsheet-art.njk"), family.factsheetArt);
+mkdirSync(join(dir, "art"), { recursive: true }); // empty folders are not in git
+writeFileSync(join(dir, "art/hero-art.astro"), family.heroArt);
+writeFileSync(join(dir, "art/factsheet-art.astro"), family.factsheetArt);
 
 const letter = name.charAt(0).toUpperCase().replace(/[<&>]/g, "");
 writeFileSync(
-  join(dir, "src/assets/favicon.svg"),
+  join(dir, "assets/favicon.svg"),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <!-- Platzhalter: Spielkarte mit dem Anfangsbuchstaben. Durch das eigene Favicon ersetzen,
        danach: node scripts/generate-icons.js ${slug} --force -->
@@ -244,6 +246,6 @@ Next steps:
   1. Texts: games/${slug}/i18n/de/ + en/ (one file per page, all "TODO" – npm run check lists them),
      tagline for the hub page in common.json (en + de), quiz questions in quiz.json (check each against
      the rules), rules for the game in games/${slug}/CLAUDE.md, facts in game.json.
-  2. Pictures: src/_includes/hero-art.njk, factsheet-art.njk, src/assets/favicon.svg; cards and dice
-     in the special parts of src/rules.njk. Pages: "sections", "strategySections", "quickstart" in game.json.
+  2. Pictures: art/hero-art.astro, art/factsheet-art.astro, assets/favicon.svg; cards and dice
+     in the special parts of figures/rules.astro. Pages: "sections", "strategySections", "quickstart" in game.json.
   3. npm run build -- ${slug}   ·   npm start -- ${slug}   ·   npm test -- ${slug}`);

@@ -1,0 +1,64 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+import { Card, CardRow, Check, RankLadder, SwapCards } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const r = t.rules;
+// One trick, move by move. Dana's kings are not beaten, she wins the trick.
+const moves = [
+  [r.pA, [["8", "♣"], ["8", "♥"]]],
+  [r.pB, [["10", "♠"], ["10", "♦"]]],
+  [r.pC, []],
+  [r.pD, [["K", "♣"], ["K", "♥"]]],
+  [r.pA, []],
+  [r.pB, []],
+  [r.pC, []],
+];
+---
+{name === "decks" && (
+<ul class="decks">
+  <li><b>{r.deck1n}</b><span><Fragment set:html={r.deck1} /></span></li>
+  <li><b>{r.deck2n}</b><span><Fragment set:html={r.deck2} /></span></li>
+</ul>
+)}
+{name === "ranks" && (<>
+<div class="ranks" role="img" aria-label={r.rankAlt}>
+  <CardRow cards={[["7", "♣"], ["8", "♥"], ["9", "♠"], ["10", "♦"], ["J", "♣"], ["Q", "♥"], ["K", "♠"], ["A", "♦"]]} />
+</div>
+<div class="rankscale" aria-hidden="true"><span>{r.rankLow}</span><span>{r.rankHigh}</span></div>
+</>)}
+{name === "check" && (
+<Check c={{ q: r.ckQ, top: { cards: [["9", "♠"], ["9", "♥"]], p: r.ckTop }, items: [
+  { ok: true, cards: [["J", "♦"], ["J", "♣"]], p: r.ckYes },
+  { ok: false, cards: [["A", "♣"]], p: r.ckNo1 },
+  { ok: false, cards: [["Q", "♠"], ["Q", "♥"], ["Q", "♦"]], p: r.ckNo2 },
+] }} />
+)}
+{name === "trick" && (<>
+<ol class="trick" aria-label={r.trickAlt}>
+  {moves.map((m, i) => (
+  <li class={`${m[1].length ? "" : "tr-pass"}${i === 3 ? " tr-win" : ""}`}>
+    <span class="tr-who">{m[0]}</span>
+    {m[1].length ? (<>
+    <span class="tr-cards" aria-hidden="true">{m[1].map((c) => <Card rank={c[0]} suit={c[1]} size="xs" pip={false} />)}</span>
+    <span class="tr-what">{m[1][0][0]} {m[1][1][0]}</span>
+    </>) : (
+    <span class="tr-what">{r.pass}</span>
+    )}
+  </li>
+  ))}
+</ol>
+<p class="tr-note"><Fragment set:html={r.trickNote} /></p>
+</>)}
+{name === "rankLadder" && (
+<RankLadder items={[
+  { icon: "👑", h: r.rk1, p: r.rk1w }, { icon: "🎩", h: r.rk2, p: r.rk2w }, { icon: "🧑‍🌾", h: r.rk3, p: r.rk3w },
+  { icon: "😬", h: r.rk4, p: r.rk4w }, { icon: "🍑", h: r.rk5, p: r.rk5w },
+]} />
+)}
+{name === "swapCards" && (
+<SwapCards s={{ from: ["🍑", r.rk5], to: ["👑", r.rk1],
+  give: { cards: [["A", "♠", "gold"], ["K", "♥", "gold"]], p: r.swGive },
+  back: { cards: [["7", "♦"], ["8", "♣"]], p: r.swBack } }} label={r.swAlt} />
+)}

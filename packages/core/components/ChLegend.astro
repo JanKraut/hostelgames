@@ -1,0 +1,6 @@
+---
+// Legend under a list in the cheat sheet: text (HTML) or tags [[text, "any"|"order"], …] (coloured like ChSpecials kinds).
+const { content } = Astro.props;
+const text = typeof content === "string";
+---
+<p class={text ? "ch-legend" : "ch-legend tags"}>{text ? <Fragment set:html={content} /> : content.map((item) => <span class={item[1]}>{item[0]}</span>)}</p>

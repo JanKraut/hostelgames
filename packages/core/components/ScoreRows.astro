@@ -1,0 +1,15 @@
+---
+// Scoring example on felt (Cabo): one row per player.
+// rows: [{ h: name, p?: note after the name, cards, sum: "Sum 6", result: "0" }, …]
+import CardRow from "./CardRow.astro";
+const { rows = [] } = Astro.props;
+---
+<div class="scoreex">
+  {rows.map((row) => (
+  <div class="sx-row">
+    <p class="sx-name"><b>{row.h}</b>{row.p && <Fragment set:html={row.p} />}</p>
+    <div class="sx-cards" aria-hidden="true"><CardRow cards={row.cards} size="xs" /></div>
+    <p class="sx-sum">{row.sum} → <b>{row.result}</b></p>
+  </div>
+  ))}
+</div>

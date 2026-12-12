@@ -88,7 +88,7 @@ footer .heart {
   vertical-align: -0.12em;
 }
 
-/* ---------- Consent banner (only with tracking, see includes/tracking-body.njk) ---------- */
+/* ---------- Consent banner (only with tracking, see components/TrackingBody.astro) ---------- */
 /* Taken from the cookie notice of mut-im-rucksack.de (Blocksy, type 1): white card at the
    bottom left, max. 400px, full-width bar on phones. Dark mode uses the dark surface. */
 

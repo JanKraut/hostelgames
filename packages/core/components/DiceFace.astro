@@ -1,0 +1,9 @@
+---
+// One die showing n (1–6); 0 = a die still to roll (empty, dashed). size: "" | "sm" | "xs";
+// extra: more classes, e.g. "held" (kept aside, gold outline) or "dim" (not counted).
+// The nine places of the 3 × 3 grid, row by row: lib/view.js diePips.
+import { diePips } from "../lib/view.js";
+const { n, size = "", extra = "" } = Astro.props;
+const cls = ["die", n == 0 && "open", size, extra].filter(Boolean).join(" ");
+---
+<span class={cls} data-n={n}>{diePips(n).map((pip) => <i class={pip ? "p" : undefined}></i>)}</span>

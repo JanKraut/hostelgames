@@ -1,0 +1,21 @@
+---
+// Decision on felt: a question and two (or more) branches (Shithead "does a card fit?", Cabo, Cambio).
+// d: { q, sub?, branches: [{ h, kind?, p?, steps?: [HTML …], note? }, …], next? }
+//   kind  "yes" (green heading) or "no" (red heading); note = dashed hint at the end of the branch
+const { d } = Astro.props;
+---
+<div class="decide">
+  <p class="dq">{d.q}</p>
+  {d.sub && <p class="dqs"><Fragment set:html={d.sub} /></p>}
+  <div class="branches">
+    {d.branches.map((b) => (
+    <div class={b.kind ? `br ${b.kind}-br` : "br"}>
+      <div class="bh">{b.h}</div>
+      {b.p && <p class="bp"><Fragment set:html={b.p} /></p>}
+      {b.steps && <ol>{b.steps.map((li) => <li><Fragment set:html={li} /></li>)}</ol>}
+      {b.note && <p class="bp bnote"><Fragment set:html={b.note} /></p>}
+    </div>
+    ))}
+  </div>
+  {d.next && <p class="dnext"><Fragment set:html={d.next} /></p>}
+</div>

@@ -1,0 +1,36 @@
+---
+// Card swap between two players: s: { from: [icon, name], to: [icon, name], give: { cards, p }, back: { cards, p } }
+// – from gives the cards in give (outline them "gold") and gets back.
+// style "boxes" (default, Arschloch): one box per direction. style "rows" (President): from on the left, to on
+// the right, the cards with arrows between them.
+import CardRow from "./CardRow.astro";
+const { s, label, style = "boxes" } = Astro.props;
+---
+{style === "rows" ? (
+<div class="swaprows" role="img" aria-label={label}>
+  <div class="sw-who"><span aria-hidden="true">{s.from[0]}</span>{s.from[1]}</div>
+  <div class="sw-mid">
+    <div class="sw-row">
+      <div class="sw-cards"><CardRow cards={s.give.cards} size="xs" /></div>
+      <svg class="sw-arrow" viewBox="0 0 60 16" aria-hidden="true"><path d="M2 8 H54"/><path d="M47 2 L56 8 L47 14"/></svg>
+      <p><Fragment set:html={s.give.p} /></p>
+    </div>
+    <div class="sw-row back">
+      <div class="sw-cards"><CardRow cards={s.back.cards} size="xs" /></div>
+      <svg class="sw-arrow" viewBox="0 0 60 16" aria-hidden="true"><path d="M58 8 H6"/><path d="M13 2 L4 8 L13 14"/></svg>
+      <p><Fragment set:html={s.back.p} /></p>
+    </div>
+  </div>
+  <div class="sw-who"><span aria-hidden="true">{s.to[0]}</span>{s.to[1]}</div>
+</div>
+) : (
+<div class="give" role="img" aria-label={label}>
+  {[[s.from, s.to, s.give], [s.to, s.from, s.back]].map((dir) => (
+  <div class="gv">
+    <p class="gv-who"><span aria-hidden="true">{dir[0][0]}</span> {dir[0][1]} <span class="gv-arrow" aria-hidden="true">→</span> <span aria-hidden="true">{dir[1][0]}</span> {dir[1][1]}</p>
+    <div class="gv-cards"><CardRow cards={dir[2].cards} size="sm" /></div>
+    <p class="gv-what"><Fragment set:html={dir[2].p} /></p>
+  </div>
+  ))}
+</div>
+)}

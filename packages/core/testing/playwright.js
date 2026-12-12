@@ -44,12 +44,12 @@ const TABS = { rules: "pgRules", strategy: "pgStrategy", quickstart: "pgQuick", 
 const plain = (html = "") => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&").trim();
 
 /**
- * Pages that show the practice quiz: with src/assets/quiz.js or questions in the texts
+ * Pages that show the practice quiz: with assets/quiz.js or questions in the texts
  * (quiz.questions), every content page with the quiz: the rules page with "practice" in sections and
  * the quick start (lib/content.js).
  */
 function quizPages(game, languages) {
-  if (!existsSync("src/assets/quiz.js") && !languages[0]?.t.quiz?.questions) return [];
+  if (!existsSync("assets/quiz.js") && !languages[0]?.t.quiz?.questions) return [];
   return ["rules", "strategy", "quickstart"]
     .filter((name) => {
       if (!game.pages.includes(name)) return false;
@@ -69,12 +69,12 @@ const LEFTOVERS = /undefined|\[object|\{\{|\{%/;
  * nothing wider than a narrow phone; the tabs, fact sheet, FAQ, language redirect, 404 page and the quiz.
  *
  * @param {object} options
- * @param {object[]} options.languages  from src/_data/languages.js
- * @param {object} options.site         from src/_data/site.js (site.game is the game.json)
+ * @param {object[]} options.languages  from @hostelgames/core/game
+ * @param {object} options.site         from @hostelgames/core/game (site.game is the game.json)
  * @param {string[]} [options.quiz]     pages with the practice quiz (core contract: #practice with
  *                                      #btns .yes/.no, #fb, #next, #score), e.g. ["rules", "quickstart"].
- *                                      Default: found by itself (src/assets/quiz.js and the pages that
- *                                      include quiz.njk).
+ *                                      Default: found by itself (assets/quiz.js and the pages that
+ *                                      show the quiz block).
  * @param {boolean} [options.cheatSheetFits]  true: the cheat sheet of the quick start must fit on one phone
  *                                          screen (390 × 844); default: only a warning in the report
  * @param {string[]} [options.redirects]  English pages that send visitors to their saved language

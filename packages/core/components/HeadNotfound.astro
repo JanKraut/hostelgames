@@ -1,0 +1,20 @@
+---
+// Content of the 404 page, all in the header below the header row; frame and header row come from the
+// layout (layouts/Game.astro). English only on purpose; a game only changes the texts in its i18n:
+//   nfT (title), nfH (heading), nfBtn (button to the rules); optional nfCode (small line above),
+//   nfP (paragraph), nfPunch (last line), nfBtnQuick (second button, to the quick start).
+// Picture above the text: the game's art/notfound-art.astro (core default: none).
+const { site, t, art } = Astro.locals.hg;
+const NotfoundArt = art["notfound-art"];
+---
+    <div class="nf-body">
+    {NotfoundArt && <NotfoundArt />}
+    {t.nfCode && <p class="nf-code">{t.nfCode}</p>}
+    <h1>{t.nfH}</h1>
+    {t.nfP && <p><Fragment set:html={t.nfP} /></p>}
+    {t.nfPunch && <p class="nf-punch">{t.nfPunch}</p>}
+    <p class="nf-btns">
+      <a class="ctabtn" href="/">{t.nfBtn}</a>
+      {t.nfBtnQuick && site.game.pages.includes("quickstart") && <a class="ctabtn alt" href="/quickstart/">{t.nfBtnQuick}</a>}
+    </p>
+    </div>

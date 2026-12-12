@@ -1,0 +1,19 @@
+---
+// Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus t.
+import { ChRows } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const r = t.rules;
+const k = t.quick;
+const ranks = [["7", "♣"], ["8", "♥"], ["9", "♠"], ["10", "♦"], ["J", "♣"], ["Q", "♥"], ["K", "♠"], ["A", "♦", "top"]];
+---
+{name === "chRanks" && (<>
+<div class="ch-ranks" role="img" aria-label={r.rankAlt}>
+  {ranks.map((c) => (
+  <span class={["ch-card", "♥♦".includes(c[1]) && "r", c[2]].filter(Boolean).join(" ")} aria-hidden="true">{c[0]}<small>{c[1]}</small></span>
+  ))}
+</div>
+<div class="ch-rankscale" aria-hidden="true"><span>{r.rankLow}</span><span>{r.rankHigh}</span></div>
+</>)}
+{name === "chRows" && <ChRows items={[["👑↔🍑", k.swap1], ["🎩↔😬", k.swap2], ["🧑‍🌾", k.swap3]]} />}

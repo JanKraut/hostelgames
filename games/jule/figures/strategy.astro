@@ -1,0 +1,8 @@
+---
+// Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
+import { Odds } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+---
+{name === "odds" && <Odds items={figures.odds(t)} />}

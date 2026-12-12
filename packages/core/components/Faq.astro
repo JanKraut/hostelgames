@@ -1,0 +1,15 @@
+---
+// Section "FAQ": texts.faqH and texts.faq = [{ q, a }, …] (answers open on tap, no JavaScript).
+const { texts, id = "faq" } = Astro.props;
+---
+<section id={id}>
+  <h2>{texts.faqH}</h2>
+  <div class="faq">
+    {(texts.faq ?? []).map((item) => (
+    <details>
+      <summary>{item.q}</summary>
+      <p><Fragment set:html={item.a} /></p>
+    </details>
+    ))}
+  </div>
+</section>

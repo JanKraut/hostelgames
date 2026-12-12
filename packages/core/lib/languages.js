@@ -15,16 +15,16 @@
 // then the site's, so the site wins and a language never falls back to English while the
 // core has the text in that language.
 //
-// A game's src/_data/languages.js turns its codes into the data the pages need:
+// The build (astro/target.js) and @hostelgames/core/game turn a game's codes into the data the pages need:
 //
 //   import { createLanguages } from "@hostelgames/core/languages";
-//   export default createLanguages(site, new URL("./i18n/", import.meta.url));
+//   const languages = createLanguages(site, new URL("./i18n/", import.meta.url));
 import { existsSync, readFileSync } from "node:fs";
 import { readTexts } from "./texts.js";
 
 export const DEFAULT_LANGUAGE = "en";
 
-/** Every language a site can offer. New language: add it here (and its flag in includes/flags.njk). */
+/** Every language a site can offer. New language: add it here (and its flag in components/Flag.astro). */
 export const LANGUAGES = [
   { code: "en", flag: "🇬🇧", name: "English" },
   { code: "cs", flag: "🇨🇿", name: "Čeština" },

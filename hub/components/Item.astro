@@ -1,0 +1,7 @@
+---
+// A plain entry of the hub menu: icon, label, optional second line, optional "soon". Without url the entry
+// stays, without a link (a page that doesn't exist yet). Entries from hub/lib/view.js: <Item {...e} m={m} />.
+import Icon from "./Icon.astro";
+const { icon, label, url = "", sub = "", soon = false, m = {} } = Astro.props;
+---
+<a class="hn-item" href={url || undefined}><span class="hn-ic"><Icon name={icon} /></span><span class="hn-tx">{label}{sub && <small>{sub}</small>}</span>{soon && <span class="hn-soon">{m.soonBadge}</span>}</a>

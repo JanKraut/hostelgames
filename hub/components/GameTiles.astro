@@ -1,0 +1,11 @@
+---
+// Game tiles of the list pages (filter, category, A–Z, score sheets, Guide article): list = games from
+// hub/lib/data.js (with their filter tags). langCode and sub as in GameTile.astro.
+import GameTile from "./GameTile.astro";
+const { list = [], langCode = "", sub = "" } = Astro.props;
+---
+<ul class="games">
+  {list.map((game) => (
+  <li data-tags={game.tags.join(" ")}><GameTile game={game} langCode={langCode} sub={sub} /></li>
+  ))}
+</ul>

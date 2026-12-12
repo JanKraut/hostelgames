@@ -1,35 +1,40 @@
-// The fixed places where a game puts its own parts into the core's blocks (src/_includes/ of the game).
-// Each slot is a core include with a default (often empty); the game's file of the same name replaces it.
-// Any other file in a game's _includes with the name of a core include would silently replace that
-// core block – an error (npm run check). Files with names of their own (e.g. ring.njk of King's Cup,
-// imported by the game itself) are allowed.
+// The fixed places where a game puts its own pictures into the core's blocks: art/<slot>.astro in the
+// game's folder. Each slot has a default in the core (often nothing); the game's file of the same name is
+// used instead (astro/page.astro finds it by its name).
 //
-// docs/core-components.md lists the slots for games; another generator (Astro) gets the same list.
-import { existsSync, readdirSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+// Other files in a game's art/ are its own parts (e.g. ring.astro of King's Cup), imported by the game's
+// own files; a file there that is neither a slot nor imported anywhere is an error (npm run check) – most
+// likely a misspelt slot.
+//
+// docs/core-components.md lists the slots for games.
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 export const SLOTS = {
-  "hero-art.njk": "picture in the big header (head-hero.njk)",
-  "factsheet-art.njk": "picture in the box \"What you need\" of the fact sheet",
-  "factsheet-players.njk": "the two player groups of the fact sheet",
-  "factsheet-gear.njk": "the box \"What you need\" of the fact sheet",
-  "quiz-stage.njk": "picture of a quiz question (quiz.njk)",
-  "quiz-data.njk": "data for the game's quiz.js from other texts (no core default)",
-  "notfound-art.njk": "picture on the 404 page (head-notfound.njk)",
+  "hero-art": "picture in the big header (HeadHero.astro)",
+  "factsheet-art": "picture in the box \"What you need\" of the fact sheet",
+  "factsheet-players": "the two player groups of the fact sheet",
+  "factsheet-gear": "the box \"What you need\" of the fact sheet",
+  "quiz-stage": "picture of a quiz question (Quiz.astro)",
+  "quiz-data": "data for the game's quiz.js from other texts (no core default)",
+  "notfound-art": "picture on the 404 page (HeadNotfound.astro)",
 };
 
-const CORE_INCLUDES = fileURLToPath(new URL("../includes/", import.meta.url));
+/** .astro files of a game folder (figures/, art/, pages/), as paths relative to it. */
+const astroFiles = (gameDir) =>
+  ["figures", "art", "pages"].flatMap((dir) => (existsSync(join(gameDir, dir)) ? readdirSync(join(gameDir, dir)).filter((f) => f.endsWith(".astro")).map((f) => `${dir}/${f}`) : []));
 
-/** Problems with a game's src/_includes/: files that replace a core include which is not a slot. */
-export function slotProblems(includesDir) {
-  if (!existsSync(includesDir)) return [];
-  const core = new Set(readdirSync(CORE_INCLUDES, { recursive: true }).map(String));
-  return readdirSync(includesDir, { recursive: true })
-    .map(String)
-    .filter((file) => file.endsWith(".njk") && core.has(file) && !SLOTS[file])
-    .map((file) => `src/_includes/${file} replaces the core block ${file} – only these can be replaced: ${Object.keys(SLOTS).join(", ")}`);
+/** Problems with a game's art/: files that are neither a slot nor imported by another file of the game. */
+export function slotProblems(gameDir) {
+  const files = astroFiles(gameDir);
+  const sources = files.map((file) => readFileSync(join(gameDir, file), "utf8")).join("\n");
+  return files
+    .filter((file) => file.startsWith("art/"))
+    .map((file) => file.slice("art/".length, -".astro".length))
+    .filter((name) => !SLOTS[name] && !new RegExp(`["'/]${name}\\.astro["']`).test(sources))
+    .map((name) => `art/${name}.astro is neither a slot (${Object.keys(SLOTS).join(", ")}) nor imported by the game`);
 }
 
-/** Slots a game fills (files of SLOTS in its src/_includes/). */
-export const filledSlots = (includesDir) => (existsSync(includesDir) ? readdirSync(includesDir).filter((file) => SLOTS[file]) : []);
-
+/** Slots a game fills (files of SLOTS in its art/). */
+export const filledSlots = (gameDir) =>
+  existsSync(join(gameDir, "art")) ? readdirSync(join(gameDir, "art")).map((f) => f.replace(/\.astro$/, "")).filter((name) => SLOTS[name]) : [];

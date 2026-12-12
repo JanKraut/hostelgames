@@ -1,0 +1,9 @@
+---
+// Strategy tip list: items is an array of HTML strings (e.g. s.openTips).
+const { items = [] } = Astro.props;
+---
+<ul class="strats">
+  {items.map((item) => (
+  <li><p><Fragment set:html={item} /></p></li>
+  ))}
+</ul>

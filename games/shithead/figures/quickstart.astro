@@ -1,0 +1,26 @@
+---
+// Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus t.
+import { ChLegend, ChSpecials } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const k = t.quick;
+const ranks = [["2", "♠"], ["3", "♥"], ["4", "♣"], ["5", "♦"], ["6", "♠"], ["7", "♥"], ["8", "♣"], ["9", "♦"], ["10", "♠"], ["J", "♥"], ["Q", "♣"], ["K", "♦"], ["A", "♠"]];
+---
+{name === "chSpecials" && (<>
+<ChSpecials items={[
+  { cards: [["2", "♣"]], text: k.sp2, kind: "any" }, { cards: [["3", "♥"]], text: k.sp3, kind: "any" },
+  { cards: [["10", "♦"]], text: k.sp10, kind: "any" }, { cards: [["7", "♠"]], text: k.sp7, kind: "order" },
+  { cards: [["8", "♥"]], text: k.sp8, kind: "order" },
+  { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], text: k.sp4, wide: true },
+]} />
+<ChLegend content={[[k.tagAny, "any"], [k.tagOrder, "order"]]} />
+</>)}
+{name === "chRanks" && (<>
+<div class="ch-ranks" aria-hidden="true">
+  {ranks.map((c) => (
+  <span class={"♥♦".includes(c[1]) ? "ch-card r" : "ch-card"}>{c[0]}<small>{c[1]}</small></span>
+  ))}
+</div>
+<div class="ch-rankscale" aria-hidden="true"><span>{t.rules.rankLow}</span><span>{t.rules.rankHigh}</span></div>
+</>)}

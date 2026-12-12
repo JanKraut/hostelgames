@@ -1,0 +1,6 @@
+---
+// A row of dice. Items are numbers or [n, extra].
+import DiceFace from "./DiceFace.astro";
+const { list = [], size = "" } = Astro.props;
+---
+<span class="dicerow">{list.map((d) => (d?.length ? <DiceFace n={d[0]} size={size} extra={d[1]} /> : <DiceFace n={d} size={size} />))}</span>

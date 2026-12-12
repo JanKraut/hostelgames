@@ -1,14 +1,14 @@
-// What the templates of hostelgames.com show, worked out without a template: links to games, names,
-// player counts, the menu, the footer and the content of each filter page. The templates in hub/src/
-// only print what these functions return (as the core's lib/view.js does for the game pages).
+// What the pages of hostelgames.com show, worked out outside the components: links to games, names,
+// player counts, the menu, the footer and the content of each filter page. The components in hub/pages/
+// and hub/components/ only print what these functions return (as the core's lib/view.js does for the game pages).
 //
-//   hubView(data)   the functions bound to the hub's data (hubData in hub/lib/data.js), global `views`
+//   hubView(data)   the functions bound to the hub's data (hubData in hub/lib/data.js), Astro.locals.hg.views
 //
 // The plain helpers below (gameHref, gameName …) only work with what they are given.
 
 import { FIND_MENU, FOOTER, MORE_MENU, PAGES, START_FILTERS } from "./pages.js";
 
-/** Icons of the games coming soon among "Popular" (icon names of hubmenu-macros.njk; default "die"). */
+/** Icons of the games coming soon among "Popular" (icon names of components/Icon.astro; default "die"). */
 export const SOON_ICONS = { busfahrer: "bus", beerpong: "pong", neverhaveiever: "hand" };
 
 /** "{n} games" style texts: every {name} replaced by values[name] (all occurrences, like Nunjucks replace). */
@@ -51,7 +51,7 @@ export const randomGameUrls = (games, lang, site) =>
     return url[0] === "/" ? site.pathPrefix.slice(0, -1) + url : url;
   });
 
-/** Head of a hub page (layouts/hub.njk): canonical, alternate links and the folder of the page in
+/** Head of a hub page (layouts/Hub.astro): canonical, alternate links and the folder of the page in
  *  every language (subpaths, for the language menu and the redirect; null on the start page). */
 export function hubHead(languages, lang, subpath, subpaths) {
   const folder = (l) => (subpaths ? subpaths[l.code] ?? "" : "");
@@ -62,7 +62,7 @@ export function hubHead(languages, lang, subpath, subpaths) {
   };
 }
 
-/** Tile of a game (gametiles.njk): name, tagline, meta line, badges and the link.
+/** Tile of a game (GameTile.astro, GameTiles.astro): name, tagline, meta line, badges and the link.
  *  langCode: link to that language version (language page); sub: a page of the game, e.g. "scoresheet/". */
 export function gameTile(game, lang, t, site, langCode = "", sub = "") {
   const gt = t.games?.[game.slug] ?? {};
@@ -79,7 +79,7 @@ export function gameTile(game, lang, t, site, langCode = "", sub = "") {
   };
 }
 
-/** Compact link to a game (gametiles.njk gameLinks): name and link, or "soon" without a link. */
+/** Compact link to a game (GameLinks.astro): name and link, or "soon" without a link. */
 export function gameLink(game, lang, t, site, langCode = "") {
   return {
     name: game.label || (t.games?.[game.slug] ? t.games[game.slug].name : undefined) || game.name,
@@ -89,7 +89,7 @@ export function gameLink(game, lang, t, site, langCode = "") {
   };
 }
 
-/** The functions the templates call as views.<name>(…), bound to the hub's data. */
+/** The functions the components call as views.<name>(…), bound to the hub's data. */
 export function hubView({ site, languages, games, categories, filters, filterLimits, hubpages, menu, guide = { articles: [] } }) {
   const url = (key, lang) => hubpages.url(key, lang);
   /** Label of an entry of the "Find" menu (menu.findItems.<key>.label). */
@@ -118,7 +118,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return { ...hubHead(languages, lang, subpath, subpaths), subpaths };
     },
 
-    /** Heading and intro of a hub page below the header row (head-page.njk): <key>.h1 / .sub, an article its title. */
+    /** Heading and intro of a hub page below the header row (HeadPage.astro): <key>.h1 / .sub, an article its title. */
     pageHead(route, lang) {
       if (route?.article) return { h1: route.article.langs[lang.code].title, sub: route.article.langs[lang.code].description };
       const p = lang.t[route.key] ?? {};
@@ -126,7 +126,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
     },
 
     /**
-     * Structured data of a hub page (schema.org, JSON-LD in layouts/hub.njk), from what the page shows:
+     * Structured data of a hub page (schema.org, JSON-LD in layouts/Hub.astro), from what the page shows:
      *   start page        WebSite (name, address, language, publisher)
      *   every page with a FAQ (texts <key>.faq)   FAQPage with its questions and answers (text without HTML)
      *   list pages        ItemList of the games they link (filter, category, A–Z, score sheets; not those coming
@@ -173,11 +173,11 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         return out;
       }
       const type = route.page?.type;
-      if (type === "filter") out.push(list(gameItems(filters.withTag(lang.code, route.tag), route.tag === "online" ? "play/" : "")));
-      if (type === "category") out.push(list(gameItems(filters.withTag(lang.code, route.tag))));
-      if (type === "az") out.push(list(gameItems(filters.byLang[lang.code])));
-      if (type === "sheets") out.push(list(gameItems(filters.withTag(lang.code, "scoresheet"), "scoresheet/")));
-      if (type === "guide") out.push(list(guide.articles.map((article) => ({ url: `${url("guide", lang)}${article.langs[lang.code].slug}/`, name: article.langs[lang.code].title }))));
+      if (type === "games-with-tag") out.push(list(gameItems(filters.withTag(lang.code, route.tag), route.tag === "online" ? "play/" : "")));
+      if (type === "games-in-category") out.push(list(gameItems(filters.withTag(lang.code, route.tag))));
+      if (type === "games-a-z") out.push(list(gameItems(filters.byLang[lang.code])));
+      if (type === "games-with-scoresheet") out.push(list(gameItems(filters.withTag(lang.code, "scoresheet"), "scoresheet/")));
+      if (type === "guide-overview") out.push(list(guide.articles.map((article) => ({ url: `${url("guide", lang)}${article.langs[lang.code].slug}/`, name: article.langs[lang.code].title }))));
       out.splice(0, out.length, ...out.filter(Boolean));
       const faq = lang.t[route.key]?.faq;
       if (Array.isArray(faq) && faq.length) {
@@ -191,8 +191,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return out;
     },
 
-    /** Overview of the Guide (guide.njk): one card per article, newest first. */
-    guide(lang) {
+    /** Overview of the Guide (pages/guide-overview.astro): one card per article, newest first. */
+    guideOverview(lang) {
       const date = new Intl.DateTimeFormat(lang.htmlLang, { dateStyle: "long", timeZone: "UTC" });
       const base = url("guide", lang);
       return {
@@ -203,8 +203,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** An article of the Guide (article.njk): text, date, its games as tiles, back to the overview. */
-    article(route, lang) {
+    /** An article of the Guide (pages/guide-article.astro): text, date, its games as tiles, back to the overview. */
+    guideArticle(route, lang) {
       const article = route.article;
       const a = article.langs[lang.code];
       const date = new Intl.DateTimeFormat(lang.htmlLang, { dateStyle: "long", timeZone: "UTC" });
@@ -219,7 +219,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** Menu of the hub (hubnav.njk on wide screens, hubmenu.njk on phones). */
+    /** Menu of the hub (HubNav.astro on wide screens, HubMenu.astro on phones). */
     menu(lang) {
       const t = lang.t;
       const m = t.menu;
@@ -262,7 +262,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** Footer of the hub (hubfooter.njk): the four columns as [{ label, url, soon }]. */
+    /** Footer of the hub (HubFooter.astro): the four columns as [{ label, url, soon }]. */
     footer(lang) {
       const t = lang.t;
       const m = t.menu;
@@ -272,7 +272,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         popular: menu.footerPopular.map((e) => (e.game ? link(gameName(e.game, t), gameHref(e.game, lang, site)) : link(m.soon[e.soon], "", true))),
         games: [
           ...menu.categories.map((cat) => link(m[cat.key], url(cat.key, lang))),
-          link(findLabel(m, "az"), url("az", lang)),
+          link(findLabel(m, "allGames"), url("allGames", lang)),
           link(m.play, url("online", lang)),
         ],
         find: FOOTER.find.map((key) => link(findLabel(m, key), url(key, lang))),
@@ -280,23 +280,23 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** Box "Find more games" at the end of every list page (listpage.njk): entries of the "Find" menu that have a page, without this one. */
+    /** Box "Find more games" at the end of every list page (ListPage.astro): entries of the "Find" menu that have a page, without this one. */
     filterLinks(lang, textKey) {
       return FIND_MENU.filter((key) => url(key, lang) && key !== textKey).map((key) => findEntry(lang.t.menu, key, lang));
     },
 
-    /** Tiles and compact links of games (gametiles.njk). */
+    /** Tiles and compact links of games (GameTile.astro, GameTiles.astro). */
     tile: (game, lang, langCode = "", sub = "") => gameTile(game, lang, lang.t, site, langCode, sub),
     link: (game, lang, langCode = "") => gameLink(game, lang, lang.t, site, langCode),
 
-    /** QR box of the start page (hubshare.njk): always hostelgames.com, shown as the brand. */
+    /** QR box of the start page (HubShare.astro): always hostelgames.com, shown as the brand. */
     share(lang) {
       const href = `https://hostelgames.com${lang.path}`;
       return { href, label: href.replace("https://h", "H").replace(/\/$/, "") };
     },
 
-    /** Start page (index.njk): the big game, quick filters, popular games, the categories with their games. */
-    start(lang) {
+    /** Start page (pages/hub-home.astro): the big game, quick filters, popular games, the categories with their games. */
+    hubHome(lang) {
       const t = lang.t;
       const hero = menu.hero;
       return {
@@ -306,7 +306,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
           play: hero.pages.includes("play") ? gameHref(hero, lang, site, "play/") : null,
         },
         filters: START_FILTERS.filter((key) => url(key, lang) && t.menu.findItems[key]).map((key) => ({ href: url(key, lang), label: findLabel(t.menu, key) })),
-        all: url("az", lang),
+        all: url("allGames", lang),
         popular: menu.footerPopular.filter((e) => e.game).map((e) => e.game),
         categories: categories.map((cat) => ({
           key: cat.key,
@@ -334,9 +334,9 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** Text page (text.njk, type "text" in the register): its sections with their texts (lang.t.<key>),
+    /** Info page (pages/info-page.astro, type "info-page" in the register): its sections with their texts (lang.t.<key>),
      *  the section bar and the box at the end. */
-    textPage(route, lang) {
+    infoPage(route, lang) {
       const page = route.page;
       const texts = lang.t[page.key] ?? {};
       const sections = page.sections.map((s) => {
@@ -362,20 +362,20 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** Offline page: adding to the home screen on iPhone and Android (hubfigures.njk homeScreen). */
+    /** Offline page: adding to the home screen on iPhone and Android (HubFigures.astro homeScreen). */
     homeScreen(lang) {
       const o = lang.t.offline;
       return ["ios", "android"].map((sys) => ({ h: o[`${sys}H`], steps: o[sys] }));
     },
 
-    /** Category page (category.njk): its games, links that narrow it down, games coming soon. */
-    category(route, lang) {
+    /** Category page (pages/games-in-category.astro): its games, links that narrow it down, games coming soon. */
+    gamesInCategory(route, lang) {
       const t = lang.t;
       const f = t.filter;
       const list = filters.withTag(lang.code, route.tag);
       const menuCat = menu.categories.find((c) => c.key === route.key);
       const coming = menuCat ? [...menuCat.popularSoon, ...menuCat.more.filter((e) => e.soon).map((e) => e.soon)] : [];
-      const azUrl = url("az", lang);
+      const allUrl = url("allGames", lang);
       const p = t[route.key];
       return {
         nav: [["games", f.gamesNav], ["about", p.aboutNav], ["faq", f.faqNav]],
@@ -386,13 +386,13 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         refine: filters.refine
           .map((tag) => ({ tag, n: filters.countTags(lang.code, [route.tag, tag]) }))
           .filter((r) => r.n)
-          .map((r) => ({ href: `${azUrl}?c=${route.key}&f=${r.tag}`, label: f.tags[r.tag], n: r.n })),
+          .map((r) => ({ href: `${allUrl}?c=${route.key}&f=${r.tag}`, label: f.tags[r.tag], n: r.n })),
         coming: comingNames(t, coming),
       };
     },
 
-    /** Filter page (filter.njk): its games, heading, games coming soon, about text with the thresholds. */
-    filter(route, lang) {
+    /** Games with one tag (pages/games-with-tag.astro): its games, heading, games coming soon, about text with the thresholds. */
+    gamesWithTag(route, lang) {
       const t = lang.t;
       const f = t.filter;
       const p = t[route.key];
@@ -409,8 +409,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** All games A–Z (allgames.njk): letters with their games, filter buttons, count. */
-    az(lang) {
+    /** All games A–Z (pages/games-a-z.astro): letters with their games, filter buttons, count. */
+    gamesAZ(lang) {
       const t = lang.t;
       const all = filters.byLang[lang.code];
       const groups = [];
@@ -428,8 +428,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** Games by number of players (byplayers.njk): section bar and one section per number. */
-    players(lang) {
+    /** Games by number of players (pages/games-by-players.astro): section bar and one section per number. */
+    gamesByPlayers(lang) {
       const t = lang.t;
       const p = t.players;
       const max = filters.playersMax;
@@ -443,8 +443,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return { nav: [["numbers", p.listNav], ["faq", t.filter.faqNav]], sections };
     },
 
-    /** Games by language (bylanguage.njk). */
-    languages(lang) {
+    /** Games by language (pages/games-by-language.astro). */
+    gamesByLanguage(lang) {
       const t = lang.t;
       const langs = filters.languages(lang.code).map((l) => ({
         ...l,
@@ -454,8 +454,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return { nav: [["languages", t.language.listNav], ["faq", t.filter.faqNav]], langs, heading: fill(t.language.listH, { n: langs.length }) };
     },
 
-    /** Online score sheets (sheets.njk): one section per category that has one. */
-    sheets(lang) {
+    /** Online score sheets (pages/games-with-scoresheet.astro): one section per category that has one. */
+    gamesWithScoresheet(lang) {
       const t = lang.t;
       const cats = ["cards", "dice", "drinking"]
         .filter((c) => filters.countTags(lang.code, [c, "scoresheet"]))

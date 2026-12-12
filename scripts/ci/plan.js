@@ -8,7 +8,7 @@
 //   ALL=true      treat everything as changed (manual run of the workflow).
 //
 // A game counts as changed if a file in games/<slug>/ changed. A change in shared code
-// (packages/, scripts/, .github/, package.json, package-lock.json) counts for every game.
+// (packages/, scripts/, astro/, astro.config.mjs, .github/, package.json, package-lock.json) counts for every game.
 // Games have no package.json of their own, so adding a game only changes games/<slug>/ and README.md.
 // The hub (hostelgames.com) changes with hub/ or with any change that changes a game.
 //
@@ -32,7 +32,7 @@ import { appendFileSync, readFileSync } from "node:fs";
 import games, { ROOT, folderOf } from "../../packages/core/lib/games.js";
 
 export const DEFAULT_ENVIRONMENT = "hetzner-webhosting";
-const SHARED = [/^packages\//, /^scripts\//, /^\.github\//, /^package(-lock)?\.json$/];
+const SHARED = [/^packages\//, /^scripts\//, /^astro\//, /^astro\.config\.mjs$/, /^\.github\//, /^package(-lock)?\.json$/];
 
 function changedFiles(base, head) {
   if (!base || /^0+$/.test(base)) return null; // unknown: everything

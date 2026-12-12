@@ -1,0 +1,241 @@
+// Tests for the building blocks of the game pages (components/*.astro), without a browser: blocks, pictures
+// (figures) and the frame of the game against bots. Run: npm test -w @hostelgames/core
+import assert from "node:assert/strict";
+import { after, test } from "node:test";
+import { close, render } from "./render.js";
+
+after(close);
+const count = (html, needle) => html.split(needle).length - 1;
+
+test("Section: heading, optional lead, content", async () => {
+  const html = await render("Section", { id: "swap", heading: "Swap", lead: "Before the start" }, { slots: { default: "<p>x</p>" } });
+  assert.match(html, /^<section id="swap"><h2>Swap<\/h2><p class="lead">Before the start<\/p><p>x<\/p><\/section>$/);
+  assert.doesNotMatch(await render("Section", { id: "a", heading: "A" }), /lead/);
+});
+
+test("Decide: question, branches with optional text and steps, next line", async () => {
+  const html = await render("Decide", { d: { q: "Draw or take?", branches: [{ h: "Draw", p: "From the stock", steps: ["Look", "Keep"] }, { h: "Take" }], next: "Then…" } });
+  assert.equal(count(html, 'class="br"'), 2);
+  assert.equal(count(html, "<li>"), 2);
+  assert.equal(count(html, 'class="bp"'), 1);
+  assert.match(html, /<p class="dnext">Then…<\/p>/);
+  assert.doesNotMatch(html, /dqs/);
+});
+
+test("Decide: branch kind and note", async () => {
+  const html = await render("Decide", { d: { q: "Fits?", branches: [{ h: "Yes", kind: "yes" }, { h: "No", kind: "no", note: "Or pick up" }] } });
+  assert.match(html, /<div class="br yes-br">/);
+  assert.match(html, /<div class="br no-br">.*<p class="bp bnote">Or pick up<\/p>/);
+});
+
+test("ChRows: badge rows, optional class and round badges", async () => {
+  const html = await render("ChRows", { items: [["1", "<b>one</b>"], ["→", "two", "last"]], round: true });
+  assert.equal(count(html, 'class="ch-badge round"'), 2);
+  assert.match(html, /<li><span class="ch-badge round" aria-hidden="true">1<\/span><span><b>one<\/b><\/span><\/li>/);
+  assert.match(html, /<li class="last">/);
+});
+
+test("cheat sheet lists: values, special cards, powers, trumps, legend, note", async () => {
+  const vals = await render("ChVals", { items: [{ card: ["K", "♥♦"], value: "0", best: true }, { card: ["2–10"], value: "2–10" }, { card: ["★", "", "j"], value: "0" }] });
+  assert.equal(count(vals, "<li"), 3);
+  assert.match(vals, /<li class="best"><span class="ch-card r" aria-hidden="true">K<small>♥♦<\/small><\/span><b>0<\/b>/);
+  assert.match(vals, /<span class="ch-card" aria-hidden="true">2–10<\/span>/);
+  assert.match(vals, /<span class="ch-card j" aria-hidden="true">★<\/span>/);
+
+  assert.match(await render("ChVals", { items: [{ card: ["A", "♠"], value: "4" }], style: "inline" }), /^<div class="ch-honors" aria-hidden="true"><span><span class="ch-card">A<small>♠<\/small><\/span><b>4<\/b><\/span><\/div>$/);
+  assert.match(await render("ChVals", { items: [{ card: ["J", "♣"], value: "20" }], style: "tiles" }), /^<ul class="ch-pts" role="list"><li><span class="ch-card" aria-hidden="true">J<small>♣<\/small><\/span><b>20<\/b><\/li><\/ul>$/);
+
+  const specials = await render("ChSpecials", { items: [{ cards: [["2", "♣"]], text: "<b>Reset</b>", kind: "any" }, { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], text: "Burn", wide: true }] });
+  assert.match(specials, /<li class="any"><span class="ch-card" aria-hidden="true">2<small>♣<\/small><\/span><span><b>Reset<\/b><\/span><\/li>/);
+  assert.match(specials, /<li class="wide"><span class="ch-four" aria-hidden="true">/);
+
+  const powers = await render("ChPowers", { items: [{ cards: [["7", "♣"], ["8", "♦"]], text: "Peek" }] });
+  assert.equal(count(powers, 'class="ch-card'), 2);
+  assert.match(powers, /<span class="ch-pair" aria-hidden="true">/);
+
+  const trumps = await render("ChTrumps", { rows: [{ label: "Queens", cards: [["Q", "♣"], ["Q", "♠"]] }], label: "Trumps" });
+  assert.match(trumps, /<ul class="ch-trumps" role="list" aria-label="Trumps"><li><b>Queens<\/b><span class="ch-run" aria-hidden="true">/);
+
+  assert.match(await render("ChLegend", { content: [["Anytime", "any"], ["In order", "order"]] }), /<p class="ch-legend tags"><span class="any">Anytime<\/span><span class="order">In order<\/span><\/p>/);
+  assert.match(await render("ChLegend", { content: "<b>Σ</b> = sum" }), /<p class="ch-legend"><b>Σ<\/b> = sum<\/p>/);
+  assert.match(await render("ChNote", { text: "note" }), /<p class="ch-note">note<\/p>/);
+});
+
+test("ChBlock: heading and text, or more content", async () => {
+  assert.match(await render("ChBlock", { heading: "Deal", text: "5 each" }), /^<div class="ch-block"><h3>Deal<\/h3><p>5 each<\/p><\/div>$/);
+  assert.match(await render("ChBlock", { heading: "Values" }, { slots: { default: "<ul></ul>" } }), /<h3>Values<\/h3><ul><\/ul>/);
+});
+
+test("Specials: one card, overlapping cards, fan of four, tag, note, list, extra line", async () => {
+  const html = await render("Specials", {
+    items: [
+      { cards: [["2", "♣"]], h: "Reset", p: "Anything goes", tag: { text: "Anytime", kind: "any" }, note: "Default: 2" },
+      { cards: [["7", "♣"], ["8", "♦"]], h: "Peek", list: ["Own card"] },
+      { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], h: "Burn" },
+    ],
+    extra: "Four of a kind burns",
+  });
+  assert.equal(count(html, 'class="sp"'), 3);
+  assert.match(html, /<h3>Reset <span class="sp-tag any">Anytime<\/span><\/h3>/);
+  assert.match(html, /class="sp-default">Default: 2</);
+  assert.match(html, /class="sp-cards"/);
+  assert.match(html, /class="four"/);
+  assert.match(html, /<ul class="sp-list"><li>Own card<\/li><\/ul>/);
+  assert.match(html, /<p class="sp-extra">Four of a kind burns<\/p>/);
+});
+
+test("RuleCards, CardPoints, Tariff", async () => {
+  const cards = await render("RuleCards", { items: [{ card: ["7", "♥"], id: "7", h: "Seven", p: "Draw two" }] });
+  assert.match(cards, /^<div class="rulecards two"><div class="rulecard" id="card-7">/);
+  assert.match(cards, /<h3>Seven<\/h3><p>Draw two<\/p>/);
+
+  const points = await render("CardPoints", { items: [{ cards: [["A", "♠"]], value: "11" }], size: "xs", pip: false });
+  assert.match(points, /^<ul class="points" role="list"><li><div class="card xs"><div class="c">A<span>♠<\/span><\/div><\/div><b>11<\/b><\/li><\/ul>$/);
+  const felt = await render("CardPoints", { items: [{ cards: [["K", "♥"]], value: "0", best: true }], style: "felt" });
+  assert.match(felt, /^<ul class="values felt" role="list"><li class="best">.*<span>0<\/span><\/li><\/ul>$/);
+  const boxes = await render("CardPoints", { items: [{ cards: [["★", "", "joker"]], value: "0", label: "Joker" }, { cards: [["J", "♣"], ["Q", "♥"]], value: "10", label: "Face cards" }], style: "boxes" });
+  assert.match(boxes, /<div class="card sm joker"><div class="c">★<span><\/span><\/div><\/div>/); // joker without the big suit
+  assert.doesNotMatch(boxes.split("<li>")[1], /class="pip"/);
+  assert.match(boxes, /<div class="v-pair">.*<\/div><b>10<\/b><span>Face cards<\/span>/);
+
+  const table = await render("Tariff", { head: ["Game", "Points"], rows: [["Sauspiel", "20"], ["Solo", "50"]] });
+  assert.equal(count(table, '<th scope="col">'), 2);
+  assert.equal(count(table, '<th scope="row">'), 2);
+  assert.match(table, /<th scope="row">Solo<\/th><td>50<\/td>/);
+});
+
+test("TrumpRows, Hands, Rolls, Odds", async () => {
+  const trumps = await render("TrumpRows", { rows: [{ label: "Queens", cards: [["Q", "♣"], ["Q", "♠"]] }], label: "Trump order" });
+  assert.match(trumps, /<div class="trumps" role="img" aria-label="Trump order">/);
+  assert.match(trumps, /<p class="tp-label">Queens<\/p>/);
+
+  const hands = await render("Hands", { items: [{ h: "Strong", cards: [["A", "♣"]], p: "Play it" }], label: "Example hands" });
+  assert.match(hands, /<div class="hand"><h3>Strong<\/h3><div class="hand-cards" aria-hidden="true">/);
+
+  const rolls = await render("Rolls", { items: [{ n: "1st", dice: [2, [5, "held"]] }], label: "Example" });
+  assert.match(rolls, /<p class="roll-n">1st<\/p>/);
+  assert.match(rolls, /held/);
+
+  const odds = await render("Odds", { items: [{ dice: [[6, "held"], 0], goal: "a six", pct: "17 %" }] });
+  assert.match(odds, /<span class="odds-goal">a six<\/span><b class="odds-pct">17 %<\/b>/);
+});
+
+test("Play frame: settings from options, the game's table, game over, texts for the script", async () => {
+  const locals = { hg: { lang: { path: "/" }, t: { game: { back: "Rules", h1: "Play", sub: "x", easy: "Easy", normal: "Normal", hard: "Hard", you: "You" } } } };
+  const page = (options) => render("Play", { options }, { locals, slots: { default: '<div id="board"></div>' } });
+  const standard = await page();
+  assert.equal(count(standard, 'name="bots"'), 4);
+  assert.match(standard, /name="bots" value="2" checked/);
+  assert.match(standard, /name="level" value="normal" checked/);
+  assert.match(standard, /<section id="table" class="js-only table" hidden><div class="topbar">.*<div id="board"><\/div>/);
+  assert.match(standard, /<section id="over"/);
+  assert.match(standard, /id="play-levels">\["easy","normal"\]</);
+
+  const custom = await page({ bots: [1, 2], botsDefault: 1, levels: ["normal", "hard"], levelDefault: "hard" });
+  assert.equal(count(custom, 'name="bots"'), 2);
+  assert.match(custom, /name="bots" value="1" checked/);
+  assert.match(custom, /value="hard" checked><span>Hard<\/span>/);
+
+  const single = await page({ levels: ["normal"] });
+  assert.match(single, /<input type="hidden" name="level" value="normal">/);
+  assert.equal(count(single, "<legend>"), 1); // only "bots", no level choice
+});
+
+test("DealScene: hand fan with note, stacks, notes with arrows; swap adds the double arrow", async () => {
+  const deal = await render("DealScene", { d: { hand: [["back"], ["back"], ["back"]], handNote: "<b>Hand</b>", table: [["8", "♥"], ["10", "♣"], ["5", "♦"]], up: "up", down: "down" }, label: "Dealing" });
+  assert.match(deal, /^<div class="dealvis" role="img" aria-label="Dealing">/);
+  assert.equal(count(deal, 'class="card sm back"'), 3 + 3);
+  assert.equal(count(deal, 'class="stack"'), 3);
+  assert.equal(count(deal, 'class="dv-arrow"'), 3);
+  assert.doesNotMatch(deal, /dv-swap/);
+  const swap = await render("DealScene", { d: { hand: [["A", "♠", "gold"]], handNote: "h", swap: true, table: [["4", "♦", "gold"]], up: "up" }, label: "Swap" });
+  assert.match(swap, /class="dv-swap"/);
+  assert.equal(count(swap, "card r sm gold"), 1);
+  assert.doesNotMatch(swap, /dv-down/);
+});
+
+test("PhaseSteps: steps with arrows between them, three card layouts", async () => {
+  const html = await render("PhaseSteps", { items: [{ cards: [["5", "♥"], ["9", "♠"]], layout: "fan", h: "1", p: "a" }, { cards: [["K", "♠"]], layout: "stacks", h: "2", p: "b" }, { cards: [["back"], ["back"]], layout: "backs", h: "3", p: "c" }] });
+  assert.equal(count(html, 'class="pv-step"'), 3);
+  assert.equal(count(html, 'class="pv-arrow"'), 2);
+  assert.match(html, /pv-cards pv-fan/);
+  assert.match(html, /<div class="pv-stack"><div class="card xs back"><\/div><div class="card xs"><div class="c">K<span>♠<\/span><\/div><\/div><\/div>/);
+  assert.match(html, /pv-cards pv-backs/);
+});
+
+test("CardSquare: with piles (Cabo) or with notes above and below (Cambio)", async () => {
+  const cards = [["back"], ["back"], ["4", "♥", "gold"], ["9", "♠", "gold"]];
+  const piles = await render("CardSquare", { sq: { piles: [{ card: ["back"], h: "Stock", p: "s" }], cards, h: "Peek", p: "p" }, label: "Table" });
+  assert.match(piles, /^<div class="tablevis"/);
+  assert.equal(count(piles, 'class="tv-pile"'), 1);
+  assert.match(piles, /<p class="tv-note tv-center"><b>Peek<\/b>p<\/p>/);
+  const notes = await render("CardSquare", { sq: { cards, far: "far", near: "near" }, label: "Square" });
+  assert.match(notes, /^<div class="grid4vis".*<p class="g4-note g4-far">far<\/p><div class="g4">.*<p class="g4-note g4-near">near<\/p>/);
+  assert.equal(count(notes, 'class="card '), 4);
+});
+
+test("ScoreRows and CardSum: scoring examples", async () => {
+  const rows = await render("ScoreRows", { rows: [{ h: "Mia", p: " calls", cards: [["A", "♣"]], sum: "Sum 6", result: "0" }, { h: "Ben", cards: [["4", "♠"]], sum: "Sum 12", result: "12" }] });
+  assert.equal(count(rows, 'class="sx-row"'), 2);
+  assert.match(rows, /<p class="sx-name"><b>Ben<\/b><\/p>/);
+  assert.match(rows, /<p class="sx-sum">Sum 6 → <b>0<\/b><\/p>/);
+  const sum = await render("CardSum", { items: [{ card: ["A", "♦"], value: "1" }, { card: ["3", "♠"], value: "3" }], total: "= 4 points", label: "Sum" });
+  assert.equal(count(sum, 'class="sum-op"'), 1);
+  assert.match(sum, /<p class="sum-total">= 4 points<\/p>/);
+});
+
+test("DrawPiles and PlayExample", async () => {
+  const piles = await render("DrawPiles", { piles: [{ cards: [["back"], ["back"]], p: "Draw" }, { cards: [["9", "♠"]], p: "Open" }], label: "Table" });
+  assert.match(piles, /^<div class="piles" role="img" aria-label="Table"><div class="tb"><div class="tb-pile"><div class="card sm back"><\/div><div class="card sm back"><\/div><\/div>/);
+  const ex = await render("PlayExample", { ex: { h: "Example", alt: "alt", top: { label: "Top", card: ["9", "♠"] }, hand: { label: "Hand", cards: [["A", "♠", "gold"], ["Q", "♠"]] }, why: "Why" } });
+  assert.match(ex, /^<figure class="playex"><figcaption>Example<\/figcaption>/);
+  assert.equal(count(ex, 'class="card sm'), 3);
+});
+
+test("Check: row (default) and list", async () => {
+  const c = { q: "Fits?", top: { cards: [["9", "♠"]], p: "Top", alt: "Table" }, items: [{ ok: true, cards: [["K", "♠"]], p: "Same suit" }, { ok: false, cards: [["A", "♦"]], p: "No" }] };
+  const row = await render("Check", { c });
+  assert.match(row, /^<div class="check"><p class="ck-q">Fits\?<\/p>/);
+  assert.match(row, /<div class="ck ck-yes"><div class="ck-cards" aria-hidden="true"><div class="card xs"><div class="c">K<span>♠<\/span><\/div><\/div><\/div><p><b>✓<\/b> Same suit<\/p>/);
+  assert.equal(count(row, 'class="ck ck-no"'), 1);
+  const list = await render("Check", { c, style: "list" });
+  assert.match(list, /^<div class="beat"><div class="bt-table"><p class="bt-lbl">Top<\/p><div class="bt-cards" role="img" aria-label="Table">/);
+  assert.match(list, /<li class="ok">.*<li class="ko">/);
+});
+
+test("PointScale, HandPoints and Finesse", async () => {
+  const scale = await render("PointScale", { caption: "Points", rows: [{ pts: "12+", label: "open" }] });
+  assert.match(scale, /^<figure class="pointladder"><figcaption>Points<\/figcaption><ul class="ladder-rows"><li><b>12\+<\/b><span>open<\/span><\/li>/);
+  const hand = await render("HandPoints", { h: { h: "Hand", alt: "alt", suits: [["♠", "A K", "7"], ["♥", "Q", "2"]], breakdown: "9", bid: "1♠", why: "w" } });
+  assert.match(hand, /<span class="hx-suit">♠<\/span>.*<span class="hx-suit r">♥<\/span>/);
+  const fin = await render("Finesse", { f: { h: "Finesse", alt: "alt", seats: [{ seat: "dummy", label: "Dummy", cards: [["4", "♠"]], step: "1" }, { seat: "opp", label: "Opp", cards: [["7", "♠"]] }], why: "w" } });
+  assert.equal(count(fin, 'class="fn-pos fn-'), 2);
+  assert.equal(count(fin, 'class="fn-step"'), 1);
+});
+
+test("RankLadder: named (default) and stairs", async () => {
+  const items = [{ icon: "👑", h: "King", p: "first" }, { icon: "🍑", h: "Last", p: "last" }];
+  const named = await render("RankLadder", { items });
+  assert.match(named, /^<ol class="ladder"><li class="ld ld1"><span class="ld-icon" aria-hidden="true">👑<\/span><span class="ld-name">King<\/span><span class="ld-when">first<\/span><\/li>/);
+  assert.match(named, /class="ld ld2"/);
+  const stairs = await render("RankLadder", { items, style: "stairs" });
+  assert.match(stairs, /^<ol class="stairs"><li><span class="st-icon" aria-hidden="true">👑<\/span><p>first<\/p><\/li>/);
+});
+
+test("SwapCards: boxes (default) and rows", async () => {
+  const s = { from: ["🍑", "Asshole"], to: ["👑", "King"], give: { cards: [["A", "♠", "gold"]], p: "best" }, back: { cards: [["7", "♦"]], p: "any" } };
+  const boxes = await render("SwapCards", { s, label: "Swap" }, { spaces: true });
+  assert.equal(count(boxes, 'class="gv"'), 2);
+  assert.match(boxes, /<p class="gv-who"><span aria-hidden="true">🍑<\/span> Asshole <span class="gv-arrow" aria-hidden="true">→<\/span> <span aria-hidden="true">👑<\/span> King<\/p>/);
+  const rows = await render("SwapCards", { s, label: "Swap", style: "rows" });
+  assert.match(rows, /^<div class="swaprows" role="img" aria-label="Swap"><div class="sw-who"><span aria-hidden="true">🍑<\/span>Asshole<\/div>/);
+  assert.match(rows, /<div class="sw-row back">/);
+});
+
+test("Rolls: a roll with a target shows need, one die and the result", async () => {
+  const html = await render("Rolls", { items: [{ n: "Anna", need: "needs 3", die: 3, hit: true, res: "hit" }, { n: "Ben", need: "needs 1", die: 4, res: "miss" }, { n: "1st", dice: [2, 5] }], label: "Rolls" });
+  assert.equal(count(html, 'class="roll target hit"'), 1);
+  assert.equal(count(html, 'class="roll target"'), 1);
+  assert.match(html, /<span class="roll-need">needs 3<\/span><span class="die sm held" data-n="3">/);
+  assert.match(html, /<div class="roll"><p class="roll-n">1st<\/p><span class="dicerow">/);
+});

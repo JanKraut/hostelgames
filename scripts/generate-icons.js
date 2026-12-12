@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Generates app icons (favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png,
-// icon-maskable-512.png) from each game's src/assets/favicon.svg using Playwright Chromium.
+// icon-maskable-512.png) from each game's assets/favicon.svg using Playwright Chromium.
 //
 // Usage:
 //   node scripts/generate-icons.js              # only games with missing icons
@@ -64,16 +64,15 @@ try {
   const page = await browser.newPage();
   for (const game of targets) {
     const dir = fileURLToPath(game.dir);
-    const srcDir = join(dir, "src");
-    const assetsDir = join(srcDir, "assets");
+    const assetsDir = join(dir, "assets");
     const svgPath = join(assetsDir, "favicon.svg");
     if (!existsSync(svgPath)) {
-      console.warn(`! ${game.slug}: missing src/assets/favicon.svg, skipped`);
+      console.warn(`! ${game.slug}: missing assets/favicon.svg, skipped`);
       continue;
     }
 
     const outputs = [
-      join(srcDir, "favicon.ico"),
+      join(dir, "favicon.ico"),
       join(assetsDir, "apple-touch-icon.png"),
       join(assetsDir, "icon-192.png"),
       join(assetsDir, "icon-512.png"),
@@ -89,7 +88,7 @@ try {
     for (const size of [16, 32, 48]) {
       icoEntries.push({ size, png: await renderSvg(page, svg, size) });
     }
-    writeFileSync(join(srcDir, "favicon.ico"), packIco(icoEntries));
+    writeFileSync(join(dir, "favicon.ico"), packIco(icoEntries));
     writeFileSync(join(assetsDir, "apple-touch-icon.png"), await renderSvg(page, svg, 180, { background: BG }));
     writeFileSync(join(assetsDir, "icon-192.png"), await renderSvg(page, svg, 192));
     writeFileSync(join(assetsDir, "icon-512.png"), await renderSvg(page, svg, 512));

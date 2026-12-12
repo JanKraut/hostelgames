@@ -1,0 +1,16 @@
+---
+// Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus t.
+import { ChRows, ChSpecials, ChVals } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+const k = t.quick;
+---
+{name === "chSpecials" && (
+<ChSpecials items={[
+  { cards: [["7", "♥"]], text: k.sp7, kind: "order" }, { cards: [["8", "♠"]], text: k.sp8, kind: "order" },
+  { cards: [["J", "♣"]], text: k.spJ, kind: "any", wide: true },
+]} />
+)}
+{name === "chRows" && <ChRows items={[["1", k.mau1], ["0", k.mau2]]} round={true} />}
+{name === "sc" && <ChVals items={figures.sc()} style="tiles" />}

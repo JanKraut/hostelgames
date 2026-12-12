@@ -44,8 +44,8 @@
   font-size: clamp(2rem, 9vw, 3.2rem);
 }
 
-/* ---------- 404 page (pages/404.njk) ----------
-   The picture above the text (_includes/notfound-art.njk) is styled by the game. */
+/* ---------- 404 page (astro/target.js, route /404) ----------
+   The picture above the text (art/notfound-art.astro) is styled by the game. */
 
 .notfound {
   min-height: 100vh;

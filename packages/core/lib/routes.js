@@ -1,7 +1,6 @@
 // Every page of a site with its address, independent of the static site generator: which page
-// exists in which language, under which address, with which title and description. Eleventy uses
-// it for pagination and permalinks (eleventy.js for games, hub/lib/data.js for the hub);
-// another generator can build the same list of pages from it (e.g. getStaticPaths in Astro).
+// exists in which language, under which address, with which title and description. Astro builds its
+// pages from it (getStaticPaths in astro/page.astro, through astro/target.js; hub: hub/lib/data.js).
 //
 // A route: { page | key, lang, subpath, path, title, description, … }
 //   lang     the language object (lib/languages.js) with its texts lang.t
@@ -14,7 +13,7 @@ export const SUBPATHS = { rules: "", strategy: "strategy/", quickstart: "quickst
 /** Pages with the big header (hero), sections and share box; the tools (scoresheet, play) have their own frame. */
 export const CONTENT_PAGES = ["rules", "strategy", "quickstart"];
 
-/** What the header of each page shows below the header row (includes/head-<kind>.njk):
+/** What the header of each page shows below the header row (components/Head<Kind>.astro):
  *  hero = title, intro, picture, goal (and the fact sheet on the rules page); sheet / play = small header of the tool. */
 export const HEADS = { rules: "hero", strategy: "hero", quickstart: "hero", scoresheet: "sheet", play: "play" };
 

@@ -1,0 +1,12 @@
+---
+// Special cards in the cheat sheet: items [{ cards: [["2", "♣"]], text, kind?: "any"|"order", wide? }, …];
+// four cards = fan of four (.ch-four). Text may contain HTML.
+import ChCard from "./ChCard.astro";
+import { specialClass } from "../lib/view.js";
+const { items = [] } = Astro.props;
+---
+<ul class="ch-specials" role="list">
+          {items.map((item) => (
+          <li class={specialClass(item) || undefined}>{item.cards.length > 1 ? <span class="ch-four" aria-hidden="true">{item.cards.map((c) => <ChCard rank={c[0]} suit={c[1]} extra={c[2]} />)}</span> : <ChCard rank={item.cards[0][0]} suit={item.cards[0][1]} extra={item.cards[0][2]} hidden={true} />}<span><Fragment set:html={item.text} /></span></li>
+          ))}
+        </ul>

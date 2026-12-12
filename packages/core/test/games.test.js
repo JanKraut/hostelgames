@@ -21,12 +21,14 @@ const BASE = {
 /** Sections with content from a list of anchors (standard ones stay plain). */
 const sec = (ids) => ids.map((id) => (["variants", "faq", "practice"].includes(id) ? id : { id, h: "h", content: [] }));
 
-/** Writes a game folder with game.json and the given templates in src/, returns the game.json path. */
-function gameDir(json, templates = ["rules.njk"], texts = {}) {
+/** Writes a game folder with game.json and the given page files (figures/rules.astro, pages/play.astro …),
+ *  returns the game.json path. */
+function gameDir(json, templates = [], texts = {}) {
   const dir = mkdtempSync(join(tmpdir(), "game-"));
-  mkdirSync(join(dir, "src"), { recursive: true });
+  mkdirSync(join(dir, "figures"), { recursive: true });
+  mkdirSync(join(dir, "pages"), { recursive: true });
   mkdirSync(join(dir, "i18n"), { recursive: true });
-  for (const file of templates) writeFileSync(join(dir, "src", file), "");
+  for (const file of templates) writeFileSync(join(dir, file), "");
   for (const [code, content] of Object.entries(texts)) writeFileSync(join(dir, `i18n/${code}.json`), JSON.stringify(content));
   writeFileSync(join(dir, "game.json"), JSON.stringify(json));
   return join(dir, "game.json");
@@ -68,11 +70,12 @@ for (const [what, change, message] of [
   });
 }
 
-test("pages and templates must agree, both ways", () => {
-  assert.throws(() => readGame(gameDir({ ...BASE, pages: ["rules", "play"] })), /src\/play\.njk is missing/);
-  assert.throws(() => readGame(gameDir(BASE, ["rules.njk", "play.njk"])), /"pages" must contain "play"/);
-  assert.ok(readGame(gameDir({ ...BASE, pages: ["rules", "play"] }, ["rules.njk", "play.njk"])));
-  assert.ok(readGame(gameDir({ ...BASE, pages: ["rules", "scoresheet"] }, ["rules.njk", "scoresheet.njk"])));
+test("pages and page files must agree, both ways", () => {
+  assert.throws(() => readGame(gameDir({ ...BASE, pages: ["rules", "play"] })), /pages\/play\.astro is missing/);
+  assert.throws(() => readGame(gameDir(BASE, ["figures/rules.astro", "pages/play.astro"])), /"pages" must contain "play"/);
+  assert.throws(() => readGame(gameDir(BASE, ["figures/strategy.astro"])), /"pages" must contain "strategy"/);
+  assert.ok(readGame(gameDir({ ...BASE, pages: ["rules", "play"] }, ["figures/rules.astro", "pages/play.astro"])));
+  assert.ok(readGame(gameDir({ ...BASE, pages: ["rules", "scoresheet"] }, ["pages/scoresheet.astro"])));
 });
 
 test("factsheet: scales with two info texts and 0–100, two groups of 1–3 people", () => {
@@ -85,7 +88,7 @@ test("factsheet: scales with two info texts and 0–100, two groups of 1–3 peo
 });
 
 test("languages: codes from game.json, menu order and flags from the core, texts with fallback", () => {
-  const file = gameDir({ ...BASE, languages: ["de", "en", "es-419"] }, ["rules.njk"], {
+  const file = gameDir({ ...BASE, languages: ["de", "en", "es-419"] }, [], {
     en: { title: "Rules", more: "More" },
     de: { title: "Regeln" },
     "es-419": { title: "Reglas" },
@@ -110,7 +113,7 @@ test("the games in this repo are valid, drafts are hidden live", () => {
 });
 
 test("gameTitle: name or h1 and tagline of a language, then its fallback and English, then game.json", () => {
-  const file = gameDir({ ...BASE, languages: ["en", "de", "es", "es-419"] }, ["rules.njk"], {
+  const file = gameDir({ ...BASE, languages: ["en", "de", "es", "es-419"] }, [], {
     en: { h1: "Yatzy", tagline: "Five dice" },
     de: { h1: "Kniffel", tagline: "Fünf Würfel" },
     es: { h1: "Generala" },
@@ -123,7 +126,7 @@ test("gameTitle: name or h1 and tagline of a language, then its fallback and Eng
   assert.deepEqual(gameTitle(game, "fr"), { name: "Yatzy", tagline: "Five dice" });
 
   // "name" wins over "h1" (when the heading is more than the name), in every language.
-  const named = gameDir(BASE, ["rules.njk"], { en: { h1: "Kniffel in 3 minutes", name: "Kniffel" }, de: { h1: "Kniffel in 3 Minuten" } });
+  const named = gameDir(BASE, [], { en: { h1: "Kniffel in 3 minutes", name: "Kniffel" }, de: { h1: "Kniffel in 3 Minuten" } });
   assert.equal(gameTitle({ ...readGame(named), dir: pathToFileURL(named.replace("game.json", "")) }, "de").name, "Kniffel");
 
   // Without texts: the name from game.json, no tagline.
@@ -154,7 +157,7 @@ test("filter tags come from game.json", async () => {
   assert.equal(readGame(gameDir({ ...BASE, tags: ["nogear"] })).tags[0], "nogear");
 });
 
-test("games replace core blocks only in the fixed slots (lib/slots.js)", async () => {
+test("files in art/ of every game are slots or its own parts (lib/slots.js)", async () => {
   const { slotProblems } = await import("../lib/slots.js");
-  for (const game of games()) assert.deepEqual(slotProblems(new URL("src/_includes/", game.dir).pathname), [], game.slug);
+  for (const game of games()) assert.deepEqual(slotProblems(new URL(".", game.dir).pathname), [], game.slug);
 });

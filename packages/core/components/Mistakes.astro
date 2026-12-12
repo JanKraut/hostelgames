@@ -1,0 +1,12 @@
+---
+// Section "Common mistakes": texts.mistakesH and texts.mistakes (array of HTML strings).
+const { texts, id = "mistakes" } = Astro.props;
+---
+<section id={id}>
+  <h2>{texts.mistakesH}</h2>
+  <ul class="variants">
+    {(texts.mistakes ?? []).map((item) => (
+    <li><Fragment set:html={item} /></li>
+    ))}
+  </ul>
+</section>

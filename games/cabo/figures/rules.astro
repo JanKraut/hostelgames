@@ -1,0 +1,46 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+import { Card, CardPoints, CardSquare, Decide, ScoreRows, SheetCta, Specials } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, lang, figures } = Astro.locals.hg;
+const r = t.rules;
+---
+{/* Auslage: Stapel in der Mitte, darunter die eigenen vier Karten im Quadrat. Die beiden vorderen (näher am Spieler) sind einmal angesehen. */}
+{name === "setup" && (
+<CardSquare sq={{
+  piles: [{ card: ["back"], h: r.lgStock, p: r.lgStockS }, { card: ["6", "♣"], h: r.lgDiscard, p: r.lgDiscardS }],
+  cards: [["back"], ["back"], ["4", "♥", "gold"], ["9", "♠", "gold"]], h: r.lgPeek, p: r.lgPeekS,
+}} label={r.setupAlt} />
+)}
+{name === "values" && <CardPoints items={figures.values()} style="felt" />}
+{name === "decide" && (
+<Decide d={{ q: r.dq, next: r.dnext, branches: [
+  { h: r.bStockH, p: r.bStockP, steps: [r.bStock1, r.bStock2] },
+  { h: r.bDiscH, p: r.bDiscP },
+] }} />
+)}
+{name === "row" && (
+<div class="row multi" role="img" aria-label={r.multiAlt}>
+  <Card rank="2" suit="♦" size="sm" />
+  <span class="arrow" aria-hidden="true">→</span>
+  <Card rank="5" suit="♠" size="sm" extra="gold" /><Card rank="5" suit="♥" size="sm" extra="gold" />
+</div>
+)}
+{name === "specials" && (<>
+<Specials items={[
+  { cards: [["7", "♣"], ["8", "♦"]], h: r.pow7h, p: r.pow7p },
+  { cards: [["9", "♥"], ["10", "♠"]], h: r.pow9h, p: r.pow9p },
+  { cards: [["J", "♠"], ["Q", "♥"]], h: r.powJh, p: r.powJp },
+  { cards: [["K", "♣"]], h: r.powKh, p: r.powKp },
+]} group="tilt" />
+<p class="rhyme"><Fragment set:html={r.powRhyme} /></p>
+</>)}
+{name === "scoreRows" && (
+<ScoreRows rows={[
+  { h: r.exMia, p: r.exCaller, cards: [["A", "♣"], ["3", "♥"], ["K", "♦"], ["2", "♠"]], sum: r.exSum + " 6", result: "0" },
+  { h: r.exBen, cards: [["4", "♠"], ["5", "♦"], ["A", "♥"], ["2", "♣"]], sum: r.exSum + " 12", result: "12" },
+]} />
+)}
+{/* Hinweis auf den Online-Block (scoresheet/) */}
+{name === "sheetCta" && <SheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />}

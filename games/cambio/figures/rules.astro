@@ -1,0 +1,65 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+import { Card, CardPoints, CardSquare, CardSum, Decide, SheetCta, Specials } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, lang } = Astro.locals.hg;
+const r = t.rules;
+---
+{/* Dealing: four cards face down in a square. Only the two near you are peeked at once (shown face up and outlined). */}
+{name === "setup" && (
+<CardSquare sq={{ cards: [["back"], ["back"], ["8", "♠", "gold"], ["3", "♦", "gold"]], far: r.setupFar, near: r.setupNear }} label={r.setupAlt} />
+)}
+{name === "cardPoints" && (
+<CardPoints items={[
+  { cards: [["★", "", "joker"]], value: "0", label: r.valuesJoker },
+  { cards: [["K", "♥"]], value: "−1", label: r.valuesRedKing },
+  { cards: [["A", "♠"]], value: "1", label: r.valuesAce },
+  { cards: [["2", "♣"], ["10", "♦"]], value: "2–10", label: r.valuesNumber },
+  { cards: [["J", "♣"], ["Q", "♥"]], value: "10", label: r.valuesFace },
+  { cards: [["K", "♠"]], value: "10", label: r.valuesBlackKing },
+]} style="boxes" />
+)}
+{name === "decide" && (
+<Decide d={{ q: r.turnDq, sub: r.turnDqs, next: r.turnNext, branches: [
+  { h: r.turnKeepH, p: r.turnKeepP },
+  { h: r.turnDropH, p: r.turnDropP },
+] }} />
+)}
+{name === "specials" && (<>
+<Specials items={[
+  { cards: [["7", "♥"], ["8", "♣"]], h: r.powersPeekH, p: r.powersPeekP },
+  { cards: [["9", "♠"], ["10", "♦"]], h: r.powersSpyH, p: r.powersSpyP },
+  { cards: [["J", "♦"], ["Q", "♠"]], h: r.powersBlindH, p: r.powersBlindP },
+  { cards: [["K", "♣"], ["K", "♠"]], h: r.powersLookH, p: r.powersLookP },
+]} group="overlap" />
+<p class="sp-extra"><Fragment set:html={r.powersNote} /></p>
+</>)}
+{/* A 6 lies on the discard pile; a known 6 from a hand goes on top. */}
+{name === "stackvis" && (<>
+<div class="stackvis" role="img" aria-label={r.stackingAlt}>
+  <div class="sv-pile">
+    <Card rank="6" suit="♣" size="sm" />
+    <p class="dv-note"><Fragment set:html={r.stackingPile} /></p>
+  </div>
+  <svg class="sv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M60 30 C 44 6, 24 4, 8 16"/><path d="M17 10 L7 17 L19 21"/></svg>
+  <div class="sv-pile">
+    <Card rank="6" suit="♥" size="sm" extra="gold" />
+    <p class="dv-note"><Fragment set:html={r.stackingMine} /></p>
+  </div>
+</div>
+<ul class="variants">
+  <li><Fragment set:html={r.stackingOwn} /></li>
+  <li><Fragment set:html={r.stackingOther} /></li>
+  <li><Fragment set:html={r.stackingWrong} /></li>
+</ul>
+</>)}
+{/* Example hand: A + 3 + red king + 7 = 10 points. */}
+{name === "cardSum" && (
+<CardSum items={[
+  { card: ["A", "♦"], value: "1" }, { card: ["3", "♠"], value: "3" },
+  { card: ["K", "♥"], value: "−1" }, { card: ["7", "♣"], value: "7" },
+]} total={"= 10 " + r.scoringPoints} label={r.scoringAlt} />
+)}
+{/* Hinweis auf den Online-Block (scoresheet/) */}
+{name === "sheetCta" && <SheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />}

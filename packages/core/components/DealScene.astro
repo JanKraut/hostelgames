@@ -1,0 +1,37 @@
+---
+// Dealing on felt (Shithead): the hand fanned on top with a note and a curved arrow, stacks on the table
+// below (face-up on face-down), notes with curved arrows under them (styles in 12-figures.css).
+// d: { hand: [cards], handNote, table: [cards], up, down?, swap? } – swap: a curved double arrow between
+// hand and table (e.g. swapping a hand card with a table card, both outlined "gold").
+import AnyCard from "./AnyCard.astro";
+import Stack from "./Stack.astro";
+const { d, label } = Astro.props;
+---
+<div class="dealvis" role="img" aria-label={label}>
+  <div class="dv-hand">
+    <p class="dv-note dv-note-hand"><Fragment set:html={d.handNote} /></p>
+    <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 30 C 20 6, 40 4, 56 16"/><path d="M47 10 L57 17 L45 21"/></svg>
+    <div class="dv-fan">{d.hand.map((c) => <AnyCard c={c} size="sm" />)}</div>
+  </div>
+  {d.swap && (
+  <svg class="dv-swap" viewBox="0 0 120 56" aria-hidden="true">
+    <path d="M84 6 C 60 6, 40 14, 34 44"/><path d="M26 36 L34 47 L42 36"/>
+    <path d="M46 50 C 70 50, 90 42, 96 12"/><path d="M88 20 L96 9 L104 20"/>
+  </svg>
+  )}
+  <div class="dv-table">
+    {d.table.map((c) => <Stack rank={c[0]} suit={c[1]} extra={c[2]} />)}
+  </div>
+  <div class="dv-notes">
+    <div class="dv-up">
+      <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M10 36 C 6 20, 14 8, 30 4"/><path d="M20 1 L31 4 L23 12"/></svg>
+      <p class="dv-note"><Fragment set:html={d.up} /></p>
+    </div>
+    {d.down && (
+    <div class="dv-down">
+      <svg class="dv-arrow" viewBox="0 0 64 40" aria-hidden="true"><path d="M54 36 C 58 20, 50 10, 36 6"/><path d="M44 1 L34 6 L42 13"/></svg>
+      <p class="dv-note"><Fragment set:html={d.down} /></p>
+    </div>
+    )}
+  </div>
+</div>

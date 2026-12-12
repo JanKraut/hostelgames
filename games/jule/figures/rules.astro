@@ -1,0 +1,40 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+import { Rolls } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const r = t.rules;
+---
+{name === "rolls" && (
+<Rolls items={[
+  { n: r.pA, need: r.exNeed + " 3", die: 3, hit: true, res: r.exHit },
+  { n: r.pB, need: r.exNeed + " 1", die: 4, res: r.exMiss },
+  { n: r.pC, need: r.exNeed + " 5", die: 5, hit: true, res: r.exHit },
+  { n: r.pA, need: r.exNeed + " 4", die: 2, res: r.exMiss },
+]} label={r.exAlt} />
+)}
+{name === "jsheet" && (
+<figure class="jsheet" role="img" aria-label={r.sheetAlt}>
+  <p class="js-name">{r.pA}</p>
+  <div class="js-row">
+    <span class="js-label">{r.sheetUp} →</span>
+    <ol class="js-nums">{[1, 2, 3, 4, 5, 6].map((n) => <li class="done">{n}</li>)}</ol>
+  </div>
+  <div class="js-row">
+    <span class="js-label">← {r.sheetDown}</span>
+    <ol class="js-nums">{[6, 5, 4, 3, 2, 1].map((n) => <li class={n > 4 ? "struck" : n === 4 ? "next" : ""}>{n}</li>)}</ol>
+  </div>
+  <figcaption>{r.sheetNote}</figcaption>
+</figure>
+)}
+{name === "silent" && (
+<div class="silent">
+  <div class="silent-icon" aria-hidden="true">🤫</div>
+  <ul class="rules">
+    <li><Fragment set:html={r.silent1} /></li>
+    <li><Fragment set:html={r.silent2} /></li>
+    <li><Fragment set:html={r.silent3} /></li>
+  </ul>
+</div>
+)}

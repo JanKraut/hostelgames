@@ -3,7 +3,7 @@
 // Run: npm run build -- hub && npm test -- hub
 import { test, expect, open } from "@hostelgames/core/testing";
 import { hubData } from "../lib/data.js";
-import site from "../src/_data/site.js";
+import site from "../lib/site.js";
 
 const data = hubData(site);
 const { languages, routes } = data;
@@ -181,8 +181,8 @@ test.describe("menu", () => {
 test.describe("all games A–Z", () => {
   test("a category and a tag narrow the list, the choice stays in the address", async ({ page }, info) => {
     test.skip(info.project.name !== "desktop", "same script on the phone");
-    const az = routes.page.az.find((r) => r.lang.code === de.code);
-    await openRoute(page, az);
+    const allGames = routes.page.allGames.find((r) => r.lang.code === de.code);
+    await openRoute(page, allGames);
     const all = await page.locator("#games .games > li").count();
     await page.locator('.fbtn[data-cat="dice"]').click();
     await expect(page).toHaveURL(/[?&]c=dice/);

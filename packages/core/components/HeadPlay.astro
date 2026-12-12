@@ -1,0 +1,9 @@
+---
+// Small header of the game against bots (page play/), below the header row; frame and header row come
+// from the layout (layouts/Game.astro). Texts: `game` of the game.
+const { lang, t } = Astro.locals.hg;
+const g = t.game;
+---
+    <p class="backlink"><a href={lang.path}>← {g.back}</a></p>
+    <h1>{g.h1}</h1>
+    <p>{g.sub}</p>

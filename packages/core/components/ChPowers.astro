@@ -1,0 +1,10 @@
+---
+// Powers in the cheat sheet: items [{ cards: [["7", "♣"], ["8", "♦"]], text }, …] – one or two cards per row.
+import ChCard from "./ChCard.astro";
+const { items = [] } = Astro.props;
+---
+<ul class="ch-powers" role="list">
+          {items.map((item) => (
+          <li><span class="ch-pair" aria-hidden="true">{item.cards.map((c) => <ChCard rank={c[0]} suit={c[1]} extra={c[2]} />)}</span><span><Fragment set:html={item.text} /></span></li>
+          ))}
+        </ul>

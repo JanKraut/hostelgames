@@ -7,40 +7,51 @@
 //   2. its texts in their own file per language: hub/i18n/<code>/<key>.json (slug, seoT, seoD, h1, sub, …)
 //   3. if it belongs in a menu: its key in FIND_MENU or MORE_MENU (label in menu.json: findItems.<key> /
 //      moreItems.<label>), in the footer: FOOTER
-// No template: each type has one (hub/src/<type>.njk), a text page is built from its sections here.
+// No template: each type has one (hub/pages/<type>.astro), an info page is built from its sections here.
 //
 // Each page has a folder below every language folder, translated per language: <key>.slug in the
 // texts, e.g. hostelgames.com/who-goes-first/ and hostelgames.com/de/wer-faengt-an/.
 
 /**
- * Types of page, each with one template in hub/src/:
- *   text      text page from its sections (text.njk): sections, optional next (box at the end) and
- *             script (/assets/<script>, e.g. a tool on the page)
- *   filter    every game with one tag (filter.njk): tag, optional soon (games without a folder yet)
- *   category  a main category (category.njk): tag = category; games coming soon from the menu (MENU in data.js)
- *   az        all games A–Z with filter buttons (allgames.njk)
- *   players   games by number of players (byplayers.njk)
- *   languages games by language (bylanguage.njk)
- *   sheets    online score sheets by category (sheets.njk)
- *   guide     overview of the Guide (guide.njk); its articles are files in hub/guide/ (hub/lib/guide.js, article.njk)
+ * Types of page, each with one page component of the same name in hub/pages/ (<type>.astro):
+ *   info-page              info page from its sections: sections, optional next (box at the end) and
+ *                          script (/assets/<script>, e.g. a tool on the page)
+ *   games-with-tag         every game with one tag: tag, optional soon (games without a folder yet)
+ *   games-in-category      a main category: tag = category; games coming soon from the menu (MENU in data.js)
+ *   games-a-z              all games A–Z with filter buttons
+ *   games-by-players       all games by number of players
+ *   games-by-language      all games by language
+ *   games-with-scoresheet  online score sheets by category
+ *   guide-overview         overview of the Guide; its articles are files in hub/guide/ (hub/lib/guide.js,
+ *                          page guide-article.astro)
+ * Outside the register: the start page (hub-home.astro) and the Guide's articles (guide-article.astro).
  *
  * draft: true – the page is only built in the preview (GitHub Pages), not on hostelgames.com; there the
  * menus show it with "soon" and without a link. Remove it to put the page live.
  */
-export const TYPES = ["text", "filter", "category", "az", "players", "languages", "sheets", "guide"];
+export const TYPES = [
+  "info-page",
+  "games-with-tag",
+  "games-in-category",
+  "games-a-z",
+  "games-by-players",
+  "games-by-language",
+  "games-with-scoresheet",
+  "guide-overview",
+];
 
 /**
- * Sections of a text page, in order. Keys are texts of the page (lang.t.<page key>.<key>):
+ * Sections of an info page, in order. Keys are texts of the page (lang.t.<page key>.<key>):
  *   { id, h, nav?, lead?, content: [block …] }   a section; nav = label in the section bar (none: not in the bar)
- *   { id, nav?, figure }                           a whole section from a macro in hub/src/_includes/hubfigures.njk
+ *   { id, nav?, figure }                           a whole section from hub/components/HubFigures.astro
  *   "faq"                                          the FAQ (faqH, faq: [{ q, a }], label faqNav)
  * Blocks: { p }, { lead }, { note } (small note), { list } (list of texts), { steps } (list of { h, p }),
- *         { figure } (macro in hubfigures.njk).
+ *         { figure } (part of hub/components/HubFigures.astro).
  */
 export const PAGES = [
   {
     key: "offline",
-    type: "text",
+    type: "info-page",
     sections: [
       { id: "how", nav: "howNav", h: "howH", content: [{ steps: "how" }] },
       { id: "works", nav: "canNav", h: "canH", content: [{ list: "can" }, { note: "canNote" }] },
@@ -53,7 +64,7 @@ export const PAGES = [
   },
   {
     key: "whoStarts",
-    type: "text",
+    type: "info-page",
     script: "whostarts.js",
     sections: [
       { id: "tool", nav: "toolNav", figure: "whoStartsTool" },
@@ -61,27 +72,27 @@ export const PAGES = [
       "faq",
     ],
   },
-  { key: "az", type: "az" },
-  { key: "quick", type: "filter", tag: "quick" },
-  { key: "two", type: "filter", tag: "two" },
-  { key: "groups", type: "filter", tag: "groups" },
-  { key: "language", type: "languages" },
-  { key: "players", type: "players" },
-  { key: "online", type: "filter", tag: "online" },
+  { key: "allGames", type: "games-a-z" },
+  { key: "quick", type: "games-with-tag", tag: "quick" },
+  { key: "two", type: "games-with-tag", tag: "two" },
+  { key: "groups", type: "games-with-tag", tag: "groups" },
+  { key: "language", type: "games-by-language" },
+  { key: "players", type: "games-by-players" },
+  { key: "online", type: "games-with-tag", tag: "online" },
   // Games without a folder yet, shown as "coming soon" (names: menu.soon.<key>)
-  { key: "nogear", type: "filter", tag: "nogear", soon: ["neverhaveiever", "mostlikely", "paranoia"] },
-  { key: "sheets", type: "sheets" },
-  { key: "cards", type: "category", tag: "cards" },
-  { key: "dice", type: "category", tag: "dice" },
-  { key: "drinking", type: "category", tag: "drinking" },
+  { key: "nogear", type: "games-with-tag", tag: "nogear", soon: ["neverhaveiever", "mostlikely", "paranoia"] },
+  { key: "sheets", type: "games-with-scoresheet" },
+  { key: "cards", type: "games-in-category", tag: "cards" },
+  { key: "dice", type: "games-in-category", tag: "dice" },
+  { key: "drinking", type: "games-in-category", tag: "drinking" },
   // Best-of lists, comparisons, advice: one file per article in hub/guide/
-  { key: "guide", type: "guide", draft: true },
+  { key: "guide", type: "guide-overview", draft: true },
 ];
 
 /** Menu "Find" (and the box "Find more games" on the filter pages, and the quick filters on the start
  *  page): page keys in this order, in three columns of three. A key without a page (finder) shows "soon".
  *  Labels: menu.json findItems.<key> { label, sub? }. */
-export const FIND_MENU = ["az", "finder", "quick", "players", "two", "groups", "online", "nogear", "language"];
+export const FIND_MENU = ["allGames", "finder", "quick", "players", "two", "groups", "online", "nogear", "language"];
 
 /** Quick filters on the start page (next to "Popular in hostels"): page keys, labels from findItems. */
 export const START_FILTERS = ["two", "groups", "quick", "players", "language"];
@@ -140,8 +151,8 @@ export function pageProblems(pages = PAGES) {
     if (keys.has(page.key)) problems.push(`${page.key}: twice in PAGES`);
     keys.add(page.key);
     if (!TYPES.includes(page.type)) problems.push(`${page.key}: unknown type "${page.type}" (${TYPES.join(", ")})`);
-    if (["filter", "category"].includes(page.type) && !page.tag) problems.push(`${page.key}: type ${page.type} needs a tag`);
-    if (page.type === "text" && !page.sections?.length) problems.push(`${page.key}: a text page needs sections`);
+    if (["games-with-tag", "games-in-category"].includes(page.type) && !page.tag) problems.push(`${page.key}: type ${page.type} needs a tag`);
+    if (page.type === "info-page" && !page.sections?.length) problems.push(`${page.key}: an info page needs sections`);
   }
   for (const item of [...MORE_MENU.flatMap((g) => g.items), ...FOOTER.helpers]) {
     if (item.page && !keys.has(item.page)) problems.push(`menu/footer: no page "${item.page}"`);

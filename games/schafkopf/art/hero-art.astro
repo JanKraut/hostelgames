@@ -1,0 +1,12 @@
+---
+// Picture in the big header (core components/HeadHero.astro), between the intro and the goal.
+// Die vier Ober, die höchsten Trümpfe.
+import { Card } from "@hostelgames/core/components";
+const O = Astro.locals.hg.t.rules.rO;
+---
+<div class="fan" aria-hidden="true">
+  <Card rank={O} suit="♦" />
+  <Card rank={O} suit="♥" />
+  <Card rank={O} suit="♠" />
+  <Card rank={O} suit="♣" />
+</div>

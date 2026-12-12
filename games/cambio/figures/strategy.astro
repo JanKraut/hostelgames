@@ -1,0 +1,39 @@
+---
+// Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
+import { Card, Specials } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const s = t.strategy;
+---
+{name === "specials" && (
+<Specials items={[
+  { cards: [["7", "♥"], ["8", "♣"]], h: s.pow7h, p: s.pow7p },
+  { cards: [["9", "♠"], ["10", "♦"]], h: s.pow9h, p: s.pow9p },
+  { cards: [["J", "♦"], ["Q", "♠"]], h: s.powJh, p: s.powJp },
+  { cards: [["K", "♣"], ["K", "♠"]], h: s.powKh, p: s.powKp },
+]} group="overlap" />
+)}
+{/* Beispiel für fremdes Abwerfen: fremde 6 auf die offene 6 legen, eigene Dame (10) rübergeben. */}
+{name === "crossvis" && (
+<figure class="crossvis">
+  <figcaption>{s.crossH}</figcaption>
+  <div class="cv-steps" role="img" aria-label={s.crossAlt}>
+    <div class="cv-step">
+      <Card rank="6" suit="♣" size="xs" />
+      <p><Fragment set:html={s.cross1} /></p>
+    </div>
+    <span class="cv-arrow" aria-hidden="true">→</span>
+    <div class="cv-step">
+      <Card rank="6" suit="♥" size="xs" extra="gold" />
+      <p><Fragment set:html={s.cross2} /></p>
+    </div>
+    <span class="cv-arrow" aria-hidden="true">→</span>
+    <div class="cv-step">
+      <Card rank="Q" suit="♠" size="xs" />
+      <p><Fragment set:html={s.cross3} /></p>
+    </div>
+  </div>
+  <p><Fragment set:html={s.crossWhy} /></p>
+</figure>
+)}

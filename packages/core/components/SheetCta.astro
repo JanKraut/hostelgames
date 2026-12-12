@@ -1,0 +1,8 @@
+---
+// Compact inline CTA box linking to the online score sheet (rules pages).
+const { href, text, btn } = Astro.props;
+---
+<div class="cta sheet-cta">
+  <p>{text}</p>
+  <a class="ctabtn" href={href}>{btn}</a>
+</div>

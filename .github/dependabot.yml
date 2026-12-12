@@ -1,0 +1,25 @@
+# Updates as pull requests (README, „Updates“): Versionen bleiben im package.json fest (z. B. astro 7.5.1),
+# neue Versionen kommen einmal pro Woche als PR und laufen durch Build und alle Tests der CI, bevor sie jemand merged.
+# Sicherheitsupdates zusätzlich sofort, wenn sie in den Repo-Einstellungen aktiv sind (Dependabot security updates).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "Update"
+    groups:
+      # Astro und seine Pakete zusammen (der Compiler ist auch eine Abhängigkeit des Core).
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+      tools:
+        dependency-type: development
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "Update"

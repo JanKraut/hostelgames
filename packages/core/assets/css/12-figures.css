@@ -1,4 +1,4 @@
-/* Picture blocks with their own look (figures.njk): dealScene, phaseSteps, cardSquare, scoreRows,
+/* Picture blocks with their own look (components/): DealScene, PhaseSteps, CardSquare, ScoreRows,
    cardSum, drawPiles, playExample, check style "list", pointScale, handPoints, finesse, rankLadder,
    swapCards and rolls with a target. Each keeps the look of the game it was made for. */
 

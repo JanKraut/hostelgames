@@ -1,5 +1,5 @@
 // Ready-made kinds of quiz questions for several games (published as /assets/core/quiz-types.js).
-// The game's own src/assets/quiz.js only says which cards and rules it has:
+// The game's own assets/quiz.js only says which cards and rules it has:
 //
 //   import { beatQuiz } from "./core/quiz-types.js";
 //   beatQuiz({ ranks: ["7", "8", "9", "10", "J", "Q", "K", "A"] });

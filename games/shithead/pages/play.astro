@@ -1,0 +1,46 @@
+---
+// Game against bots in the core frame (Play.astro: header, settings, top bar, game over, statistics).
+// Here only the table of Shithead; texts under `game`.
+import { Play } from "@hostelgames/core/components";
+import Game from "@hostelgames/core/layouts/Game.astro";
+const g = Astro.locals.hg.t.game;
+---
+<Game styles={["/assets/game/game.css"]} scripts={["/assets/game/ui.js"]}>
+<Play>
+    <div id="opponents" class="opponents"></div>
+
+    <div class="center">
+      <div class="pilebox">
+        <div id="deck" class="pileslot"></div>
+        <small>{g.deck}</small>
+      </div>
+      <div class="pilebox">
+        <div id="pile" class="pileslot pile"></div>
+        <small>{g.pile}</small>
+      </div>
+      <div class="pileinfo">
+        <span id="burned"></span>
+        <small id="invisible"></small>
+      </div>
+    </div>
+
+    <div class="status" aria-live="polite">
+      <p id="status"></p>
+      <ol id="log" class="log"></ol>
+    </div>
+
+    <div class="me" id="me">
+      <div id="my-table" class="mytable" role="group" aria-label={g.yourTable}></div>
+      <div id="my-hand" class="myhand" role="group" aria-label={g.yourHand}></div>
+    </div>
+
+    <Fragment set:html="<!-- Flying cards during animations (see fx.js) -->" />
+    <div id="fx" class="fx" aria-hidden="true"></div>
+
+    <div class="controls">
+      <button type="button" id="btn-play" class="bigbtn">{g.play}</button>
+      <button type="button" id="btn-pickup" class="bigbtn secondary">{g.pickUp}</button>
+      <button type="button" id="btn-ready" class="bigbtn ready">{g.ready}</button>
+    </div>
+</Play>
+</Game>

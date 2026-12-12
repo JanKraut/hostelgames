@@ -1,0 +1,23 @@
+---
+// Ranks from top to bottom: items: [{ icon, h?, p }, …].
+// style "named" (default, Arschloch): icon, rank (h) and when you get it (p); first on felt, last with a red
+// edge. style "stairs" (President): icon and text, each rank a little further in.
+const { items = [], style = "named" } = Astro.props;
+---
+{style === "stairs" ? (
+<ol class="stairs">
+  {items.map((item) => (
+  <li><span class="st-icon" aria-hidden="true">{item.icon}</span><p><Fragment set:html={item.p} /></p></li>
+  ))}
+</ol>
+) : (
+<ol class="ladder">
+  {items.map((item, i) => (
+  <li class={`ld ld${i + 1}`}>
+    <span class="ld-icon" aria-hidden="true">{item.icon}</span>
+    <span class="ld-name">{item.h}</span>
+    <span class="ld-when"><Fragment set:html={item.p} /></span>
+  </li>
+  ))}
+</ol>
+)}

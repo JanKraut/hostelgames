@@ -1,0 +1,57 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+import { Card, CardPoints, CardRow, RuleCards, SheetCta, Tariff, TrumpRows } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, lang, figures } = Astro.locals.hg;
+const r = t.rules;
+const O = r.rO;
+const U = r.rU;
+const K = r.rK;
+const A = r.rA;
+const moves = [[r.pA, K, "♠", r.trick1], [r.pB, "9", "♠", r.trick2], [r.pC, "7", "♥", r.trick3], [r.pD, U, "♦", r.trick4]];
+---
+{/* Bayerische Farben und ihre französischen Gegenstücke, von hoch nach niedrig. */}
+{name === "suits" && (
+<ul class="suits">
+  {figures.suits(t).map((s) => (
+  <li>
+    <span class={s.red ? "suit r" : "suit"} aria-hidden="true">{s.symbol}</span>
+    <b>{s.name}</b>
+    <span>{s.french}</span>
+  </li>
+  ))}
+</ul>
+)}
+{/* Die 14 Trümpfe im Sauspiel, von oben nach unten. */}
+{name === "trumpRows" && (<>
+<TrumpRows rows={[
+  { label: r.trOber, cards: [[O, "♣"], [O, "♠"], [O, "♥"], [O, "♦"]] },
+  { label: r.trUnter, cards: [[U, "♣"], [U, "♠"], [U, "♥"], [U, "♦"]] },
+  { label: r.trHerz, cards: [[A, "♥"], ["10", "♥"], [K, "♥"], ["9", "♥"], ["8", "♥"], ["7", "♥"]] },
+]} label={r.trAlt} />
+<div class="rankscale" aria-hidden="true"><span>{r.trHigh}</span><span>{r.trLow}</span></div>
+</>)}
+{name === "ranks" && (<>
+<div class="ranks" role="img" aria-label={r.suitAlt}>
+  <CardRow cards={[[A, "♠"], ["10", "♠"], [K, "♠"], ["9", "♠"], ["8", "♠"], ["7", "♠"]]} />
+</div>
+<div class="rankscale" aria-hidden="true"><span>{r.trHigh}</span><span>{r.trLow}</span></div>
+</>)}
+{name === "points" && <CardPoints items={figures.points(t)} size="xs" pip={false} />}
+{name === "games" && <RuleCards items={figures.games(t)} two={false} />}
+{name === "trick" && (<>
+<ol class="trick" aria-label={r.trickAlt}>
+  {moves.map((m, i) => (
+  <li class={i === moves.length - 1 ? "tr-win" : ""}>
+    <span class="tr-who">{m[0]}</span>
+    <span class="tr-cards" aria-hidden="true"><Card rank={m[1]} suit={m[2]} size="xs" pip={false} /></span>
+    <span class="tr-say">{m[3]}</span>
+  </li>
+  ))}
+</ol>
+<p class="tr-note"><Fragment set:html={r.trickNote} /></p>
+</>)}
+{name === "scoring" && <Tariff {...figures.scoring(t)} />}
+{/* Hinweis auf den Online-Block (scoresheet/) */}
+{name === "sheetCta" && <SheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />}

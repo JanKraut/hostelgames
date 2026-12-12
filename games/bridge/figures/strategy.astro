@@ -1,0 +1,26 @@
+---
+// Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
+import { CardPoints, Finesse, HandPoints, PointScale } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+const s = t.strategy;
+---
+{/* Figurenpunkte (HCP): Ass 4, König 3, Dame 2, Bube 1 = 10 pro Farbe, 40 im ganzen Deck. */}
+{name === "handEval" && <CardPoints items={figures.handEval()} size="sm" />}
+{/* Punkteskala für gemeinsame Hände: Eröffnung bis Großschlemm. */}
+{name === "pointScale" && <PointScale caption={s.ladderH} rows={s.ladder} />}
+{/* Beispielhand: ♠ A K 10 8 4 (7), ♥ Q 6 3 (2), ♦ K J 2 (4), ♣ 7 5 (0) = 13 FP + 5er-Pik → 1♠. */}
+{name === "handPoints" && (
+<HandPoints h={{ h: s.exH, alt: s.exAlt, suits: [
+  ["♠", "A K 10 8 4", "7"], ["♥", "Q 6 3", "2"], ["♦", "K J 2", "4"], ["♣", "7 5", "0"],
+], breakdown: s.exBreakdown, bid: s.exBid, why: s.exWhy }} />
+)}
+{/* Schnitt-Beispiel (Finesse): Dummy spielt 4♠ an, Ost legt 7♠, Alleinspieler schneidet mit Q♠. */}
+{name === "finesse" && (
+<Finesse f={{ h: s.finH, alt: s.finAlt, seats: [
+  { seat: "dummy", label: s.finDummy, cards: [["4", "♠", "gold"], ["2", "♠"]], step: s.finStep1 },
+  { seat: "opp", label: s.finOpp, cards: [["7", "♠"]] },
+  { seat: "you", label: s.finYou, cards: [["A", "♠"], ["Q", "♠", "gold"]], step: s.finStep2 },
+], why: s.finWhy }} />
+)}

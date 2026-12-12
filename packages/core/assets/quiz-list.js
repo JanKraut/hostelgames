@@ -1,5 +1,5 @@
 // Practice quiz from a list of questions in the texts (published as /assets/core/quiz-list.js).
-// A game without its own src/assets/quiz.js only writes the questions into quiz.json – no JavaScript:
+// A game without its own assets/quiz.js only writes the questions into quiz.json – no JavaScript:
 //
 //   "questions": [
 //     { "q": "May you play the 8♥ on the 7♥?", "a": true, "why": "Same suit.", "cards": ["7♥", "8♥"] },

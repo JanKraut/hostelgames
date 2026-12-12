@@ -1,0 +1,9 @@
+---
+// Header of every other hub page below the header row (frame and header row: layouts/Hub.astro): heading
+// <textKey>.h1, intro <textKey>.sub (empty = none); an article of the Guide its title and description
+// (hub/lib/view.js pageHead).
+const { views, route, lang } = Astro.locals.hg;
+const p = views.pageHead(route, lang);
+---
+    <h1><Fragment set:html={p.h1} /></h1>
+    {p.sub && <p><Fragment set:html={p.sub} /></p>}

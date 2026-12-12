@@ -1,0 +1,6 @@
+---
+// Picture in the fact sheet box "What you need" (core components/FactsheetGear.astro).
+import { Card } from "@hostelgames/core/components";
+const r = Astro.locals.hg.t.rules;
+---
+<span class="fs-cards"><Card rank={r.rO} suit="♣" size="xs" /><Card rank={r.rU} suit="♠" size="xs" /></span>

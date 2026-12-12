@@ -1,0 +1,30 @@
+---
+// Own four cards in a square on felt (Cabo, Cambio). sq: { cards: [4 cards], … } with either piles:
+// [{ card, h, p }] above the square and h + p under it (Cabo), or far + near: a note above and below the
+// square (Cambio, the near side is the player's).
+import AnyCard from "./AnyCard.astro";
+const { sq, label } = Astro.props;
+---
+{sq.piles ? (
+<div class="tablevis" role="img" aria-label={label}>
+  <div class="tv-piles">
+    {sq.piles.map((pile) => (
+    <div class="tv-pile"><AnyCard c={pile.card} size="sm" /><p class="tv-note"><b>{pile.h}</b><Fragment set:html={pile.p} /></p></div>
+    ))}
+  </div>
+  <div class="tv-grid">
+    <AnyCard c={sq.cards[0]} size="sm" /><AnyCard c={sq.cards[1]} size="sm" />
+    <AnyCard c={sq.cards[2]} size="sm" /><AnyCard c={sq.cards[3]} size="sm" />
+  </div>
+  <p class="tv-note tv-center"><b>{sq.h}</b><Fragment set:html={sq.p} /></p>
+</div>
+) : (
+<div class="grid4vis" role="img" aria-label={label}>
+  <p class="g4-note g4-far"><Fragment set:html={sq.far} /></p>
+  <div class="g4">
+    <AnyCard c={sq.cards[0]} size="sm" /><AnyCard c={sq.cards[1]} size="sm" />
+    <AnyCard c={sq.cards[2]} size="sm" /><AnyCard c={sq.cards[3]} size="sm" />
+  </div>
+  <p class="g4-note g4-near"><Fragment set:html={sq.near} /></p>
+</div>
+)}

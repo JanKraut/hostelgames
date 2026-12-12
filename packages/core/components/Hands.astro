@@ -1,0 +1,14 @@
+---
+// Example hands (strategy pages): items: [{ h, cards: [[…], …], p }, …]; label for the group.
+import CardRow from "./CardRow.astro";
+const { items = [], label } = Astro.props;
+---
+<div class="hands" role="group" aria-label={label}>
+  {items.map((item) => (
+  <div class="hand">
+    <h3>{item.h}</h3>
+    <div class="hand-cards" aria-hidden="true"><CardRow cards={item.cards} size="xs" /></div>
+    <p><Fragment set:html={item.p} /></p>
+  </div>
+  ))}
+</div>

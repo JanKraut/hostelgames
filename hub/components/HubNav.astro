@@ -1,0 +1,103 @@
+---
+// Menu of hostelgames.com on wide screens, in the top row between the logo and the tools (slot "nav" of the
+// core Sitehead.astro). Phones get HubMenu.astro (burger) instead.
+// Entries: Find | card, dice, drinking games (bigger) | More, then "Play online". Each entry is a <details>
+// (works without JavaScript; core.js keeps one open at a time). The panels are cards below the row (styles
+// .hn-* in hub.css). What the game categories show: MENU in hub/lib/data.js. Texts: menu.json in the hub's
+// i18n. Entries whose page doesn't exist yet have no link. Links, names and pictures: hub/lib/view.js menu.
+import Art from "./Art.astro";
+import Icon from "./Icon.astro";
+import Item from "./Item.astro";
+const { views, lang } = Astro.locals.hg;
+const m = lang.t.menu;
+const v = views.menu(lang);
+const dice = m.featured.dice;
+---
+<nav class="hubnav" aria-label={m.label}>
+
+  <details class="hn">
+    <summary class="hn-btn hn-sm">{m.find}<Icon name="chev" size={12} /></summary>
+    <div class="hn-panel">
+      <div class="hn-row">
+        <div class="hn-cols">
+          {v.find.map((col) => (
+          <div class="hn-col">{col.map((f) => <Item {...f} m={m} />)}</div>
+          ))}
+        </div>
+        <div class="hn-catch">
+          <span class="hn-k">{m.randomK}</span>
+          <span class="hn-h">{m.randomH}</span>
+          <a class="hn-cta js-random" href={lang.path} data-games={JSON.stringify(v.random)}><Icon name="shuffle" size={16} />{m.randomBtn}</a>
+          <Art items={views.artItems([5])} />
+        </div>
+      </div>
+    </div>
+  </details>
+  <span class="hn-sep" aria-hidden="true"></span>
+
+  {v.categories.map((cat) => (
+  <details class="hn">
+    <summary class="hn-btn">{cat.label}<Icon name="chev" size={12} /></summary>
+    <div class="hn-panel">
+      <div class="hn-row">
+        <div class="hn-cols">
+          <div class="hn-col">
+            <span class="hn-cap">{m.popular}</span>
+            {cat.popular.map((g) => (
+            <a class="hn-game" href={g.href}><Art items={g.art} /><span class="hn-tx">{g.name}<small>{g.players}</small></span>{g.sheet && <span class="hn-badge">{m.sheetBadge}</span>}</a>
+            ))}
+            {cat.popularSoon.map((s) => (
+            <a class="hn-game"><span class="hn-art hn-art-ic" aria-hidden="true"><Icon name={s.icon} size={22} /></span><span class="hn-tx">{s.name}<small>{s.sub}</small></span><span class="hn-soon">{m.soonBadge}</span></a>
+            ))}
+            {cat.dice && <p class="hn-note"><span class="hn-ic"><Icon name="nopen" /></span><span><b>{m.noPenH}</b> {m.noPenP}</span></p>}
+          </div>
+          <div class="hn-col">
+            <span class="hn-cap">{m.moreH[cat.key]}</span>
+            <div class="hn-list">
+              {cat.more.map((e) => (!e.soon ? <a class="hn-name" href={e.href}>{e.name}</a> : <a class="hn-name is-soon">{e.name}<span class="hn-soon">{m.soonBadge}</span></a>))}
+            </div>
+            {cat.sheets && <a class="hn-item hn-line" href={cat.sheets.href}><span class="hn-ic"><Icon name="sheet" /></span><span class="hn-tx">{cat.sheets.label}</span><span class="hn-arr" aria-hidden="true">→</span></a>}
+            {cat.dice && <Item icon="print" label={m.printSheets} url="" sub={m.printSheetsSub} soon={true} m={m} />}
+          </div>
+        </div>
+        {cat.featured ? (
+        <div class="hn-catch">
+          <span class="hn-k">{cat.featured.k}</span>
+          <span class="hn-h hn-h-big">{cat.featured.name}</span>
+          <span class="hn-s">{cat.featured.players}</span>
+          <p>{cat.featured.p}</p>
+          {cat.featured.play ? <a class="hn-cta" href={cat.featured.href}><Icon name="play" size={14} />{cat.featured.btn}</a> : <a class="hn-cta" href={cat.featured.href}>{cat.featured.btn}</a>}
+          <Art items={cat.featured.art} />
+        </div>
+        ) : cat.dice && (
+        <div class="hn-catch">
+          <span class="hn-k">{dice.k}</span>
+          <span class="hn-h hn-h-big">{dice.h}</span>
+          <span class="hn-s">{dice.sub}</span>
+          <p>{dice.p}</p>
+          <a class="hn-cta">{dice.btn}</a>
+          <Art items={views.artItems([5, 3, 6])} />
+        </div>
+        )}
+      </div>
+      <div class="hn-bar"><a class="ctabtn go hn-all" href={cat.all.href}>{cat.all.label}<span class="go-ic" aria-hidden="true"></span></a></div>
+    </div>
+  </details>
+  ))}
+  <span class="hn-sep" aria-hidden="true"></span>
+
+  <details class="hn hn-end">
+    <summary class="hn-btn hn-sm">{m.more}<Icon name="chev" size={12} /></summary>
+    <div class="hn-panel hn-panel-small">
+      <div class="hn-cols">
+        {v.more.map((group) => (
+        <div class="hn-col">
+          <span class="hn-cap">{group.h}</span>
+          {group.items.map((e) => <Item {...e} m={m} />)}
+        </div>
+        ))}
+      </div>
+    </div>
+  </details>
+  <a class="hn-play" href={v.online}><Icon name="play" size={14} />{m.play}</a>
+</nav>

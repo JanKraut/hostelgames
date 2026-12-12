@@ -1,5 +1,5 @@
 // Daten der Sonderfälle von Schafkopf: welche Karten, Werte und Texte eine Grafik zeigt. Das Markup steht in den
-// Seitendateien (src/rules.njk, src/strategy.njk, src/quickstart.njk), dort aufgerufen als figures.<name>(lang.t).
+// Seitendateien (figures/rules.astro, figures/strategy.astro, figures/quickstart.astro), dort aufgerufen als figures.<name>(t).
 // Die Ränge Ober, Unter, König und Ass heißen je Sprache anders (rules.rO, rU, rK, rA).
 import { isRed } from "@hostelgames/core/view";
 import { cardValues, numberedRows } from "@hostelgames/core/figures";

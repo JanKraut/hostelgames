@@ -1,0 +1,22 @@
+---
+// Section navigation below the header. items: [["setup", label], ["faq", label], …] (rules and strategy
+// pages get it from the layout, see SectionNav; the hub uses it directly). Targets starting with "/" or "#"
+// are used as href directly (e.g. a link to another page); otherwise "#" is prepended. An optional third
+// element sets a CSS class on the <li>. more: label of the menu (t.navMore). Links that don't fit in one
+// line move into it (core.js, "Section bar"); without JavaScript the bar scrolls sideways and the menu stays hidden.
+import { secnavLinks } from "../lib/view.js";
+const { label, more, items } = Astro.props;
+---
+<nav class="secnav" aria-label={label}>
+  <div class="secnav-in">
+  <ul class="secnav-bar">
+    {secnavLinks(items).map((link) => (
+    <li class={link.cls || undefined}><a href={link.href}>{link.label}</a></li>
+    ))}
+  </ul>
+  <details class="secnav-more" hidden>
+    <summary>{more}<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <ul></ul>
+  </details>
+  </div>
+</nav>

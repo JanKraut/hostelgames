@@ -1,4 +1,4 @@
-// Tests for what the templates show (lib/view.js), without a template engine.
+// Tests for what the components show (lib/view.js), without rendering.
 // Run: npm test -w @hostelgames/core
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -16,6 +16,7 @@ import {
   playSettings,
   quizOf,
   redirectTargets,
+  scriptJson,
   secnavLinks,
   sectionNavItems,
   specialClass,
@@ -166,4 +167,11 @@ test("quiz block", () => {
 test("settings of the game against bots", () => {
   assert.deepEqual(playSettings(), { bots: [1, 2, 3, 4], botsDefault: 2, levels: ["easy", "normal"], levelDefault: "normal" });
   assert.deepEqual(playSettings({ bots: [1, 2], levels: ["normal"] }).levels, ["normal"]);
+});
+
+test("scriptJson: JSON for a script element that no text can end early, read back unchanged", () => {
+  const data = { q: "Is </script><b>x</b> & y allowed?", list: [1, "a<b"] };
+  const json = scriptJson(data);
+  assert.ok(!json.includes("<") && !json.includes(">") && !json.includes("&"));
+  assert.deepEqual(JSON.parse(json), data);
 });

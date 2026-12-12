@@ -1,13 +1,14 @@
 // What a built site contains besides its pages, independent of the static site generator:
-// the generator (today the Eleventy plugin, eleventy.js) only has to copy copiedFiles() and,
-// once all pages are written, call finishBuild() on the output folder.
+// the generator (Astro, astro/assets.js) only has to copy copiedFiles() and, once all pages are
+// written, call finishBuild() on the output folder of the site.
 //
+//   siteFiles     which optional files a site has (favicon.ico, icons, og:image, quiz.js)
 //   copiedFiles   files published as they are: core assets (core.js, share.js, quiz …), fonts,
-//                 the QR library, the site's own src/assets/ and optional root files
+//                 the QR library, the site's own assets/ and optional root files
 //                 (favicon.ico, .htaccess on the own domain; for games manifest.webmanifest)
 //   writtenFiles  text files made from data: core.css, fonts.css, sitemap.xml and robots.txt
 //                 (lib/sitemap.js), manifest.webmanifest of a game (lib/manifest.js)
-//   finishBuild   writes writtenFiles into the output folder, then the service worker (assets/sw.js)
+//   finishBuild   writes writtenFiles into the output folder, then the service worker (template assets/service-worker-template.js)
 //                 with the list and a hash of all files – so it has to run last
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -25,14 +26,29 @@ export const CORE = fileURLToPath(new URL("..", import.meta.url));
 export const CORE_ASSETS = join(CORE, "assets");
 const CSS_DIR = join(CORE_ASSETS, "css");
 
-// Files of assets/ that are published as they are (to assets/core/<name>); sw.js is a template.
+// Files of assets/ that are published as they are (to assets/core/<name>); service-worker-template.js is a template (→ sw.js).
 // sheet.css only for games with a score sheet, play.js / play.css only for games with a game against bots.
 const PUBLISHED = ["core.js", "share.js", "quiz.js", "quiz-list.js", "quiz-types.js", "scoresheet.js", "scoresheet-rounds.js", "css/sheet.css", "play.js", "css/play.css"];
 const ONLY_WITH = { "css/sheet.css": "scoresheet", "css/play.css": "play", "play.js": "play" };
 
-/** Folders of a site: src/ and its assets/ (default: the current folder is the site's folder). */
-export function siteDirs({ srcDir = "src", assets = join(srcDir, "assets") } = {}) {
+/** Folders of a site: its own folder (srcDir: root files like favicon.ico) and its assets/
+ *  (default: the current folder is the site's folder). */
+export function siteDirs({ srcDir = ".", assets = join(srcDir, "assets") } = {}) {
   return { srcDir, assets };
+}
+
+/** Optional files of a site, for the head of its pages: favicon.ico in its folder, assets/apple-touch-icon.png,
+ *  a web manifest (every game, or the site's own manifest.webmanifest), assets/og-image.png and the game's
+ *  own assets/quiz.js (generated quiz questions, components/Quiz.astro). */
+export function siteFilesOf(site, dirs = siteDirs()) {
+  const { srcDir, assets } = dirs;
+  return {
+    faviconIco: existsSync(join(srcDir, "favicon.ico")),
+    appleTouchIcon: existsSync(join(assets, "apple-touch-icon.png")),
+    manifest: Boolean(site.game) || hasOwnManifest(dirs),
+    ogImage: existsSync(join(assets, "og-image.png")) ? "assets/og-image.png" : null,
+    quiz: existsSync(join(assets, "quiz.js")),
+  };
 }
 
 /** core.css: all assets/css/NN-*.css files in name order, one blank line between them. */
@@ -106,7 +122,7 @@ export function serviceWorker(output, cacheName) {
   for (const file of files) hash.update(file).update(readFileSync(join(output, file)));
   // Pages are cached under their folder URL ("de/"), not ".../index.html".
   const urls = files.map((file) => file.replace(/(^|\/)index\.html$/, "$1") || "./");
-  return readFileSync(join(CORE_ASSETS, "sw.js"), "utf8")
+  return readFileSync(join(CORE_ASSETS, "service-worker-template.js"), "utf8")
     .replace("__NAME__", cacheName)
     .replace("__VERSION__", hash.digest("hex").slice(0, 12))
     .replace("__FILES__", JSON.stringify(urls, null, 2));

@@ -1,0 +1,51 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+import { CardRow, DealScene, Decide, PhaseSteps, Specials } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const r = t.rules;
+const k = t.quick;
+const any = { text: k.tagAny, kind: "any" };
+const order = { text: k.tagOrder, kind: "order" };
+---
+{name === "ranks" && (<>
+<div class="ranks" role="img" aria-label={r.rankAlt}>
+  <CardRow cards={[["2", "♠"], ["3", "♥"], ["4", "♣"], ["5", "♦"], ["6", "♠"], ["7", "♥"], ["8", "♣"], ["9", "♦"], ["10", "♠"], ["J", "♥"], ["Q", "♣"], ["K", "♦"], ["A", "♠"]]} />
+</div>
+<div class="rankscale" aria-hidden="true"><span>{r.rankLow}</span><span>{r.rankHigh}</span></div>
+</>)}
+{/* Dealing: hand cards fanned on top, below three face-up cards on three face-down ones. Labels point at each layer with curved arrows. */}
+{name === "setup" && (
+<DealScene d={{ hand: [["back"], ["back"], ["back"]], handNote: r.lgHand,
+  table: [["8", "♥"], ["10", "♣"], ["5", "♦"]], up: r.lgUp, down: r.lgDown }} label={r.setupAlt} />
+)}
+{/* Swapping: same style as the dealing graphic. The ace from the hand and the 4 on the table (outlined) change places. */}
+{name === "swap" && (
+<DealScene d={{ hand: [["6", "♥"], ["A", "♠", "gold"], ["J", "♦"]], handNote: r.swHand, swap: true,
+  table: [["4", "♦", "gold"], ["9", "♣"], ["K", "♥"]], up: r.swUp }} label={r.swAlt} />
+)}
+{name === "decide" && (
+<Decide d={{ q: r.dq, sub: r.dqs, next: r.dnext, branches: [
+  { h: r.byH, kind: "yes", steps: [r.by1, r.by2] },
+  { h: r.bnH, kind: "no", p: r.bn1, note: r.bnFree },
+] }} />
+)}
+{name === "specials" && (
+<Specials items={[
+  { cards: [["2", "♣"]], h: r.sp2h, p: r.sp2p, tag: any, note: k.default + ": 2" },
+  { cards: [["3", "♥"]], h: r.sp3h, p: r.sp3p, tag: any, note: k.default + ": 3" },
+  { cards: [["7", "♠"]], h: r.sp7h, p: r.sp7p, tag: order, note: k.default + ": 7" },
+  { cards: [["8", "♥"]], h: r.sp8h, p: r.sp8p, tag: order, note: k.default + ": 8" },
+  { cards: [["10", "♦"]], h: r.sp10h, p: r.sp10p, tag: any, note: k.default + ": 10" },
+  { cards: [["9", "♠"], ["9", "♥"], ["9", "♣"], ["9", "♦"]], h: r.sp4h, p: r.sp4p },
+]} extra={k.sp4extra} />
+)}
+{/* Order once the hand is empty: hand, then face-up, then face-down cards. Same style as the dealing graphic. */}
+{name === "scoring" && (
+<PhaseSteps items={[
+  { cards: [["5", "♥"], ["9", "♠"]], layout: "fan", h: r.ph1b, p: r.ph1s },
+  { cards: [["K", "♠"], ["A", "♦"]], layout: "stacks", h: r.ph2b, p: r.ph2s },
+  { cards: [["back"], ["back"]], layout: "backs", h: r.ph3b, p: r.ph3s },
+]} />
+)}

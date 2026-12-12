@@ -1,0 +1,11 @@
+---
+// Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
+import { Hands, RuleCards } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+const s = t.strategy;
+---
+{/* Drei Beispielhände mit je acht Karten: Trümpfe links, dann die Farben. */}
+{name === "hand" && <Hands items={figures.hand(t)} label={s.handAlt} />}
+{name === "wenzSolo" && <RuleCards items={figures.wenzSolo(t)} />}

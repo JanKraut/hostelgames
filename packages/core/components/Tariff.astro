@@ -1,0 +1,15 @@
+---
+// Table for scores, tariffs, announcements (Schafkopf, Doppelkopf, Bridge …).
+// head: ["What", "Points"]; rows: [["Sauspiel", "20"], …] – the first cell of a row is its heading.
+const { head = [], rows = [] } = Astro.props;
+---
+<table class="tariff">
+  <thead>
+    <tr>{head.map((h) => <th scope="col"><Fragment set:html={h} /></th>)}</tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+    <tr>{row.map((cell, i) => (i === 0 ? <th scope="row"><Fragment set:html={cell} /></th> : <td><Fragment set:html={cell} /></td>))}</tr>
+    ))}
+  </tbody>
+</table>

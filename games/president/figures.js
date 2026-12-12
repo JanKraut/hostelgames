@@ -1,5 +1,5 @@
 // Daten der Sonderfälle von President: welche Karten und Texte eine Grafik zeigt. Das Markup steht in den
-// Seitendateien (src/rules.njk, src/strategy.njk, src/quickstart.njk), dort aufgerufen als figures.<name>(lang.t).
+// Seitendateien (figures/rules.astro, figures/strategy.astro, figures/quickstart.astro), dort aufgerufen als figures.<name>(t).
 
 /** Karten je Art der Schlüsselkarten (strategy.cards[].kind). */
 const KINDS = {

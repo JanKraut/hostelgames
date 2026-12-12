@@ -1,0 +1,60 @@
+---
+// Fact sheet in the header of the rules page (HeadHero.astro): luck/skill scales, players, playing time,
+// similar games, what you need, introduction. Shown when game.json has "factsheet":
+//   "factsheet": { "scales": [["luck", "skill", 35], ["easy", "complex", 20], ["kids", "adults", 15]], "people": [1, 2] }
+// scales: two `info` text keys and a value 0–100; people: people in the icon of the two player groups (1–3);
+// id: anchor of the section (default "factsheet").
+// Texts: `info` in the game's i18n (labels from the core's standard texts); picked by lib/view.js factsheetOf.
+// Parts a game can replace with a file of the same name in its art/:
+//   factsheet-players.astro  the two player groups (default: FactsheetPlayers.astro)
+//   factsheet-gear.astro     the box "What you need" (default: FactsheetGear.astro)
+//   factsheet-art.astro      only the picture in that box (dice, cards …)
+import FactsheetGear from "./FactsheetGear.astro";
+import FactsheetPlayers from "./FactsheetPlayers.astro";
+import { factsheetOf } from "../lib/view.js";
+const { site, lang, nav, art } = Astro.locals.hg;
+const i = lang.t.info;
+const fs = factsheetOf(i, site.game.factsheet);
+const Players = art["factsheet-players"] ?? FactsheetPlayers;
+const Gear = art["factsheet-gear"] ?? FactsheetGear;
+---
+<section id={fs.id} class="factsheet" aria-label={i.label}>
+  <div class="fs-grid">
+    <div class="fs-box fs-scales">
+      {fs.scales.map((s) => (
+      <div class="fs-scale" role="img" aria-label={`${s.from} – ${s.to}`}>
+        <span>{s.from}</span><span class="fs-bar" style={`--v: ${s.value}%`} aria-hidden="true"></span><span>{s.to}</span>
+      </div>
+      ))}
+    </div>
+
+    <div class="fs-box">
+      <h2>{i.playersH}</h2>
+      <div class="fs-players">
+        <Players />
+      </div>
+    </div>
+
+    <div class="fs-box fs-pair">
+      <div>
+        <h2>{i.timeH}</h2>
+        <div class="fs-clock"><b>{i.timeN}</b><small>{i.timeU}</small></div>
+      </div>
+      <div>
+        <h2>{i.similarH}</h2>
+        <ul class="fs-similar">
+          {nav.similar(lang.code, i.similar).map((item) => (
+          <li>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <Gear />
+  </div>
+
+  <div class="fs-intro">
+    <h2>{i.introH}</h2>
+    <p><Fragment set:html={i.intro} /></p>
+  </div>
+</section>

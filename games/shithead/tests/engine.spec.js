@@ -1,7 +1,7 @@
 // Rules of the game engine, tested without a browser.
 import { test, expect } from "@playwright/test";
-import * as E from "../src/assets/game/engine.js";
-import { chooseMove, chooseSwaps } from "../src/assets/game/bots.js";
+import * as E from "../assets/game/engine.js";
+import { chooseMove, chooseSwaps } from "../assets/game/bots.js";
 
 const RANK = { J: 11, Q: 12, K: 13, A: 14 };
 /** "7♠" → card object */

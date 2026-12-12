@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Runs a script for one game (or the hub). Neither has a package.json; the command lines and
-// configs come from scripts/lib/sites.js (games: packages/core/config/, hub: hub/eleventy.config.js).
+// Runs a script for one game (or the hub). Neither has a package.json; the command lines come from
+// scripts/lib/sites.js (one Astro project for all: astro.config.mjs, run by scripts/astro.js).
 //
 //   npm start -- cabo        dev server of games/cabo (npm start -- hub: start page)
 //   npm run build -- cabo    check + build of games/cabo only (npm run build without a name: everything)

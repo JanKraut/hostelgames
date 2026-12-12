@@ -1,5 +1,7 @@
 // Screenshots for the comparison (scripts/compare/index.js): the same pages of both builds,
 // desktop and phone, full page. Differing pairs are saved to .compare/shots/ (…-base.png, …-head.png).
+// The visible text of each page (title and what the browser shows, innerText) is compared too:
+// differing texts go to .compare/shots/…-base.txt, …-head.txt.
 //
 // Key pages: start page of the hub and of each game (English at the root, German under de/).
 // With --shots=all: every HTML page except 404.html.
@@ -60,8 +62,9 @@ async function shoot(context, url) {
   await page.goto(url, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   const png = await page.screenshot({ fullPage: true, animations: "disabled", caret: "hide" });
+  const text = await page.evaluate(() => `${document.title}\n${document.body.innerText}`);
   await page.close();
-  return png;
+  return { png, text };
 }
 
 export async function screenshots({ baseSite, headSite, out, all, files }) {
@@ -70,17 +73,24 @@ export async function screenshots({ baseSite, headSite, out, all, files }) {
   const [base, head] = await Promise.all([serve(baseSite), serve(headSite)]);
   const browser = await chromium.launch();
   const differing = [];
+  const texts = [];
   try {
     for (const [view, device] of Object.entries(VIEWS)) {
       const context = await browser.newContext({ ...device, serviceWorkers: "block", reducedMotion: "reduce" });
       await context.addInitScript(STEADY);
       for (const page of pages) {
         const [a, b] = [await shoot(context, base.origin + page), await shoot(context, head.origin + page)];
-        if (a.equals(b)) continue;
         const name = `${(page || "hub/").replace(/\/$/, "").split("/").join("-") || "hub"}-${view}`;
+        if (a.text !== b.text) {
+          mkdirSync(out, { recursive: true });
+          writeFileSync(join(out, `${name}-base.txt`), a.text);
+          writeFileSync(join(out, `${name}-head.txt`), b.text);
+          texts.push(`${page || "/"} (${view})`);
+        }
+        if (a.png.equals(b.png)) continue;
         mkdirSync(out, { recursive: true });
-        writeFileSync(join(out, `${name}-base.png`), a);
-        writeFileSync(join(out, `${name}-head.png`), b);
+        writeFileSync(join(out, `${name}-base.png`), a.png);
+        writeFileSync(join(out, `${name}-head.png`), b.png);
         differing.push(`${page || "/"} (${view})`);
       }
       await context.close();
@@ -90,5 +100,5 @@ export async function screenshots({ baseSite, headSite, out, all, files }) {
     base.server.close();
     head.server.close();
   }
-  return { pages: pages.length * Object.keys(VIEWS).length, differing };
+  return { pages: pages.length * Object.keys(VIEWS).length, differing, texts };
 }

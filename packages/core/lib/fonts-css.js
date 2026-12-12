@@ -1,6 +1,6 @@
 // Builds assets/core/fonts.css from the @font-face rules shipped with @fontsource,
 // keeping only the weights and subsets listed in data/fonts.js. The font files
-// themselves are copied to assets/core/fonts/ by the core eleventy plugin.
+// themselves are copied to assets/core/fonts/ after the build (lib/output.js).
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 

@@ -1,0 +1,7 @@
+---
+// A face-down card with a face-up card on top.
+import Back from "./Back.astro";
+import Card from "./Card.astro";
+const { rank, suit, extra = "" } = Astro.props;
+---
+<div class="stack"><Back /><Card rank={rank} suit={suit} size="sm" extra={extra} /></div>

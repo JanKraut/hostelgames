@@ -1,0 +1,15 @@
+---
+// Compact version for long pages (by language, by number of players): names only, as small links.
+// langCode: link to that language version (default: the page's language).
+const { list = [], langCode = "" } = Astro.props;
+const { views, lang } = Astro.locals.hg;
+const t = lang.t;
+---
+<ul class="glinks">
+  {list.map((game) => {
+    const g = views.link(game, lang, langCode);
+    return (
+  <li>{g.soon ? <span class="glink glink-soon">{g.name} <small>{t.menu.soonBadge}</small></span> : <a class="glink" href={g.href} hreflang={g.hreflang || undefined}>{g.name}</a>}</li>
+    );
+  })}
+</ul>

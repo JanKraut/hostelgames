@@ -1,0 +1,14 @@
+---
+// Trump order on felt, one row per group (Doppelkopf, Schafkopf …).
+// rows: [{ label, cards: [["Q", "♣"], …] }, …]; label: text for screen readers (whole picture).
+import CardRow from "./CardRow.astro";
+const { rows = [], label, size = "sm" } = Astro.props;
+---
+<div class="trumps" role="img" aria-label={label}>
+  {rows.map((row) => (
+  <div class="tp-row">
+    <p class="tp-label">{row.label}</p>
+    <div class="tp-cards"><CardRow cards={row.cards} size={size} /></div>
+  </div>
+  ))}
+</div>

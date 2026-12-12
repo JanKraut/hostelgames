@@ -10,7 +10,7 @@
 // Games with rounds (Cabo, Cambio, Schafkopf …) build their rules with roundsRules() from
 // ./core/scoresheet-rounds.js instead of writing all of it themselves.
 //
-// The page is includes/sheet.njk. Its texts come from <script id="sheet-texts">: `t` = the game's
+// The page is components/Sheet.astro. Its texts come from <script id="sheet-texts">: `t` = the game's
 // `sheet` texts (core standard texts underneath), `extra` = whatever the page adds (e.g. field names).
 //
 // Rules: startSheet() calls the function with a context and gets back an object with

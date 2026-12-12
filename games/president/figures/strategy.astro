@@ -1,0 +1,47 @@
+---
+// Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
+import { Card, CardRow, Specials } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+const s = t.strategy;
+---
+{/* Tausch-Beispiel: der Präsident behält das 4er-Paar und gibt die zwei einzelnen Karten 5 und 7 (umrandet) an den Bettler zurück. */}
+{name === "swap" && (
+<figure class="swapex">
+  <figcaption>{s.exH}</figcaption>
+  <div class="sx-pair" role="img" aria-label={s.exAlt}>
+    <div class="sx-panel">
+      <p class="sx-title">{s.exBefore}</p>
+      <p class="sx-label">{s.exHand}</p>
+      <div class="sx-hand">
+        <div class="sx-hand-row">
+          <div class="sx-set"><CardRow cards={[["4", "♣"], ["4", "♦"]]} size="xs" /></div>
+          <Card rank="5" suit="♥" size="xs" extra="gold" />
+        </div>
+        <div class="sx-hand-row">
+          <Card rank="7" suit="♣" size="xs" extra="gold" />
+          <div class="sx-set"><CardRow cards={[["A", "♥"], ["2", "♠"]]} size="xs" /></div>
+        </div>
+      </div>
+    </div>
+    <svg class="sx-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 H38"/><path d="M28 13 L40 24 L28 35"/></svg>
+    <div class="sx-panel">
+      <p class="sx-title">{s.exAfter}</p>
+      <p class="sx-label">{s.exKeep}</p>
+      <div class="sx-groups">
+        <div class="sx-set"><CardRow cards={[["4", "♣"], ["4", "♦"]]} size="xs" /></div>
+        <div class="sx-set"><CardRow cards={[["A", "♥"], ["2", "♠"]]} size="xs" /></div>
+      </div>
+      <p class="sx-label">{s.exGive}</p>
+      <div class="sx-give"><Card rank="5" suit="♥" size="xs" extra="gold" /><Card rank="7" suit="♣" size="xs" extra="gold" /></div>
+    </div>
+  </div>
+  <p><Fragment set:html={s.exWhy} /></p>
+  <div class="sx-variant">
+    <div class="sx-mini" role="img" aria-label={s.exVariantAlt}><Card rank="4" suit="♣" size="xs" /><Card rank="4" suit="♦" size="xs" /><Card rank="5" suit="♥" size="xs" extra="gold" /></div>
+    <p><Fragment set:html={s.exVariant} /></p>
+  </div>
+</figure>
+)}
+{name === "keyCards" && <Specials items={figures.keyCards(t)} />}

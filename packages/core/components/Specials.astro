@@ -1,0 +1,28 @@
+---
+// Special cards / powers (Shithead, Mau-Mau, Cabo, Cambio …): one box per card or group of cards.
+// items: [{ cards: [["2", "♣"]], h, p, tag?: { text, kind }, note?, list?: [HTML …] }, …]
+//   cards  1 card = normal size, 2–3 overlap (.sp-cards, 3: .sp-triple), 4 = fan of four (.four)
+//   tag    small label after the heading, kind "any" (green) or "order" (gold)
+//   note   small line under the text (e.g. "Default: 2"), list = bullet points under the text
+// extra: a line under all boxes (HTML, optional).
+// group: all cards small and side by side, also a single one – "tilt" (second card tilted, Cabo) or
+// "overlap" (overlapping more, Cambio).
+import Card from "./Card.astro";
+import CardRow from "./CardRow.astro";
+const { items = [], extra = "", group = "" } = Astro.props;
+const wrap = (n) => (n === 4 ? "four" : n === 3 ? "sp-cards sp-triple" : "sp-cards");
+---
+<div class="specials">
+  {items.map((item) => (
+  <div class="sp">
+    {group ? <div class={`sp-group ${group}`}>{item.cards.map((c) => <Card rank={c[0]} suit={c[1]} size="xs" extra={c[2]} />)}</div> : item.cards.length === 1 ? <Card rank={item.cards[0][0]} suit={item.cards[0][1]} size="sm" extra={item.cards[0][2]} /> : <div class={wrap(item.cards.length)}><CardRow cards={item.cards} size="xs" /></div>}
+    <div>
+      <h3>{item.h}{item.tag && <> <span class={`sp-tag ${item.tag.kind}`}>{item.tag.text}</span></>}</h3>
+      {item.p && <p><Fragment set:html={item.p} /></p>}
+      {item.list && <ul class="sp-list">{item.list.map((li) => <li><Fragment set:html={li} /></li>)}</ul>}
+      {item.note && <p class="sp-default"><Fragment set:html={item.note} /></p>}
+    </div>
+  </div>
+  ))}
+  {extra && <p class="sp-extra"><Fragment set:html={extra} /></p>}
+</div>

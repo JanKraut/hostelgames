@@ -1,0 +1,8 @@
+---
+// Mini playing card for quick start cheat sheets (.ch-card in 10-quickstart.css). suit is optional
+// (e.g. "♠" or "♥♦"); extra adds classes (e.g. "top"); hidden adds aria-hidden="true".
+import { isRed } from "../lib/view.js";
+const { rank, suit = "", extra = "", hidden = false } = Astro.props;
+const cls = ["ch-card", isRed(suit) && "r", extra].filter(Boolean).join(" ");
+---
+<span class={cls} aria-hidden={hidden ? "true" : undefined}>{rank}{suit && <small>{suit}</small>}</span>

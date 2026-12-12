@@ -13,7 +13,7 @@
   display: none;
 }
 
-/* ---------- Share box (includes/share.njk) ---------- */
+/* ---------- Share box (components/Share.astro) ---------- */
 
 .sharebox {
   padding: 1.5rem 1.2rem;

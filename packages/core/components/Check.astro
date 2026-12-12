@@ -1,0 +1,41 @@
+---
+// "What may go on top?" c: { q?, top: { cards, p, alt? }, items: [{ ok: true | false, cards, p }, …] }.
+// style "row" (default, Mau-Mau, Arschloch): question, then the top card and every option side by side,
+// ✓ or ✗ before the text. style "list" (President): top cards with p as label (alt for the picture), the
+// options as a list below.
+import Card from "./Card.astro";
+import CardRow from "./CardRow.astro";
+const { c, style = "row" } = Astro.props;
+---
+{style === "list" ? (
+<div class="beat">
+  <div class="bt-table">
+    <p class="bt-lbl"><Fragment set:html={c.top.p} /></p>
+    <div class="bt-cards" role="img" aria-label={c.top.alt}><CardRow cards={c.top.cards} size="sm" /></div>
+  </div>
+  <ul class="bt-opts">
+    {c.items.map((item) => (
+    <li class={item.ok ? "ok" : "ko"}>
+      <div class="bt-cards" aria-hidden="true"><CardRow cards={item.cards} size="xs" /></div>
+      <p><b>{item.ok ? "✓" : "✗"}</b> <Fragment set:html={item.p} /></p>
+    </li>
+    ))}
+  </ul>
+</div>
+) : (
+<div class="check">
+  {c.q && <p class="ck-q"><Fragment set:html={c.q} /></p>}
+  <div class="ck-row">
+    <div class="ck ck-top">
+      <div class="ck-cards" aria-hidden="true">{c.top.cards.map((x) => <Card rank={x[0]} suit={x[1]} size="xs" extra={x[2]} pip={false} />)}</div>
+      <p><Fragment set:html={c.top.p} /></p>
+    </div>
+    {c.items.map((item) => (
+    <div class={item.ok ? "ck ck-yes" : "ck ck-no"}>
+      <div class="ck-cards" aria-hidden="true">{item.cards.map((x) => <Card rank={x[0]} suit={x[1]} size="xs" extra={x[2]} pip={false} />)}</div>
+      <p><b>{item.ok ? "✓" : "✗"}</b> <Fragment set:html={item.p} /></p>
+    </div>
+    ))}
+  </div>
+</div>
+)}

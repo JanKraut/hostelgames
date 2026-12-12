@@ -1,0 +1,13 @@
+---
+// Games of the menu that don't exist yet, as small entries with "soon" (names already looked up).
+const { names = [] } = Astro.props;
+const t = Astro.locals.hg.t;
+---
+{names.length > 0 && (<>
+    <h3 class="refine-h">{t.filter.comingH}</h3>
+    <ul class="glinks">
+      {names.map((name) => (
+      <li><span class="glink glink-soon">{name} <small>{t.menu.soonBadge}</small></span></li>
+      ))}
+    </ul>
+</>)}

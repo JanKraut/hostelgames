@@ -1,5 +1,5 @@
 // Daten der Sonderfälle von Kniffel: welche Würfel, Punkte und Texte eine Grafik zeigt. Das Markup steht in den
-// Seitendateien (src/rules.njk, src/strategy.njk, src/quickstart.njk), dort aufgerufen als figures.<name>(lang.t).
+// Seitendateien (figures/rules.astro, figures/strategy.astro, figures/quickstart.astro), dort aufgerufen als figures.<name>(t).
 import { oddsItems } from "@hostelgames/core/figures";
 
 /** Untere Felder: Name (lb_<id>H / …P), Beispielwurf (gold = zählt), Punkte ("t" = Summe aller Augen). */

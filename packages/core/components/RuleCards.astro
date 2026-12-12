@@ -1,0 +1,17 @@
+---
+// Rule cards: one box per card with heading and text, two columns on wider screens (Mau-Mau, King's Cup).
+// items: [{ card: ["7", "♥"], id?, h, p, wide? }, …]; id → id="card-<id>" (link target), wide = the box takes the whole row.
+import Card from "./Card.astro";
+const { items = [], two = true } = Astro.props;
+---
+<div class={two ? "rulecards two" : "rulecards"}>
+  {items.map((item) => (
+  <div class={item.wide ? "rulecard wide" : "rulecard"} id={item.id ? `card-${item.id}` : undefined}>
+    <Card rank={item.card[0]} suit={item.card[1]} size="sm" extra={item.card[2]} />
+    <div>
+      <h3>{item.h}</h3>
+      <p><Fragment set:html={item.p} /></p>
+    </div>
+  </div>
+  ))}
+</div>
