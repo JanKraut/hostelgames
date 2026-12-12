@@ -117,13 +117,15 @@ async function makeTarget(env) {
     const sites = [hubSite({ origin, pathPrefix: prefix }, ""), ...(await Promise.all(games.map((game) => gameSite(game, { origin, pathPrefix: `${prefix}${game.path}/` }, `${game.path}/`))))];
     return { name, base: prefix, outDir: join(ROOT, "_site"), sites };
   }
+  // One site: on its own domain (SITE_PATH_PREFIX=/) or in the preview below /hostelgames/<path>/.
+  const origin = env.SITE_ORIGIN ?? PAGES_ORIGIN;
   if (name === "hub") {
-    const hub = hubSite({}, "");
+    const hub = hubSite({ origin, pathPrefix: folderPrefix(env.SITE_PATH_PREFIX ?? PAGES_PREFIX) }, "");
     return { name, base: hub.site.pathPrefix, outDir: join(ROOT, "hub/_site"), sites: [hub] };
   }
   const game = allGames().find((g) => g.slug === name);
   if (!game) throw new Error(`HG_SITES: there is no games/${name}/game.json`);
-  const site = await gameSite(game, {}, "");
+  const site = await gameSite(game, { origin, pathPrefix: folderPrefix(env.SITE_PATH_PREFIX ?? `${PAGES_PREFIX}${game.path}/`) }, "");
   return { name, base: site.site.pathPrefix, outDir: join(site.dir, "_site"), sites: [site] };
 }
 
@@ -137,8 +139,8 @@ export function target(env = process.env) {
 }
 
 /** Routes of every site for getStaticPaths in astro/page.astro: params.path below the build's base. */
-export async function staticPaths() {
-  const { sites } = await target();
+export async function staticPaths(env = process.env) {
+  const { sites } = await target(env);
   return sites.flatMap((s) =>
     s.paths.map(({ path, ...props }) => {
       const below = (s.folder + path.replace(/^\//, "")).replace(/\/$/, "");

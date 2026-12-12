@@ -16,7 +16,8 @@ import { staticPaths } from "./target.js";
 // The .astro parts of the sites in this build only (astro/config.js): a broken draft never stops a live build.
 import { ART, HUB, SPECIAL, TOOLS } from "virtual:hostelgames/parts";
 
-export const getStaticPaths = staticPaths;
+// Not staticPaths itself: Astro passes its own argument ({ paginate, … }), staticPaths takes the environment.
+export const getStaticPaths = () => staticPaths();
 
 const { s, route, type } = Astro.props;
 const lang = route.lang;

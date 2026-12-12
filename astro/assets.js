@@ -6,6 +6,15 @@ import { copiedFiles, finishBuild, writtenFiles } from "../packages/core/lib/out
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8" };
 
+/** A game below another site (hostelgames.com/<path>/) gets <path>/404/index.html from Astro (only a 404 page
+ *  at the root of the build becomes 404.html): moved to <path>/404.html, where the server looks for it. */
+export function moveNotFound(out) {
+  const page = join(out, "404/index.html");
+  if (!existsSync(page)) return;
+  renameSync(page, join(out, "404.html"));
+  rmSync(join(out, "404"), { recursive: true });
+}
+
 /** After the build: files of every site into its folder, its 404 page as 404.html, then sitemap, manifest and
  *  service worker (finishBuild has to run last: the service worker lists every file of the site). */
 export function finishSites(outDir, sites) {
@@ -15,12 +24,7 @@ export function finishSites(outDir, sites) {
       mkdirSync(dirname(join(out, target)), { recursive: true });
       cpSync(source, join(out, target), { recursive: true });
     }
-    // A game below another site (hostelgames.com/<path>/) gets <path>/404/index.html from Astro.
-    const page404 = join(out, "404/index.html");
-    if (s.kind === "game" && existsSync(page404)) {
-      renameSync(page404, join(out, "404.html"));
-      rmSync(join(out, "404"), { recursive: true });
-    }
+    if (s.kind === "game") moveNotFound(out);
   }
   for (const s of sites) {
     finishBuild(join(outDir, s.folder), s.site, s.languages ?? s.sitemap?.languages, { dirs: s.dirs, sitemap: s.sitemap, sw: s.serviceWorker, cacheName: s.cacheName });

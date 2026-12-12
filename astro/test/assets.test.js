@@ -1,10 +1,11 @@
 // Tests for the files next to the pages (astro/assets.js): what the dev server sends, without a browser.
 // Run: npm test -w @hostelgames/core
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { devFile } from "../assets.js";
+import { devFile, moveNotFound } from "../assets.js";
 import { ROOT, target } from "../target.js";
 
 const jule = await target({ HG_SITES: "jule" });
@@ -32,4 +33,20 @@ test("dev server: other addresses go on to Astro", () => {
   assert.equal(devFile(jule, "/hostelgames/jule/de/strategy/"), null);
   assert.equal(devFile(jule, "/somewhere/else.css"), null);
   assert.equal(devFile(jule, "/hostelgames/jule/assets/missing.css"), null);
+});
+
+test("404 page of a game below another site: <path>/404/index.html becomes <path>/404.html", () => {
+  const out = mkdtempSync(join(tmpdir(), "hg-404-"));
+  try {
+    mkdirSync(join(out, "404"));
+    writeFileSync(join(out, "404/index.html"), "<p>not found</p>");
+    moveNotFound(out);
+    assert.equal(readFileSync(join(out, "404.html"), "utf8"), "<p>not found</p>");
+    assert.equal(existsSync(join(out, "404")), false);
+    // Nothing to move (a game at the root of its build already has 404.html): no change, no error.
+    moveNotFound(out);
+    assert.ok(existsSync(join(out, "404.html")));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
 });

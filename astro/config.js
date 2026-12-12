@@ -32,7 +32,7 @@ const external = {
 //   TOOLS    games/<slug>/pages/<page>.astro   HUB      hub/pages/<type>.astro
 const PARTS = "virtual:hostelgames/parts";
 
-function partsModule(sites) {
+export function partsModule(sites) {
   const files = { ART: [], SPECIAL: [], TOOLS: [], HUB: [] };
   const add = (key, folder) => {
     const dir = join(ROOT, folder);

@@ -105,7 +105,8 @@ function prefixTag(tag, body, prefix) {
     out += rest.slice(last, start) + `${match[1]}${match[2]}${quote}${next}${quote}`;
     last = start + match[0].length;
   }
-  return tag + out + rest.slice(last);
+  // The tag name as written (tag is lower case).
+  return body.slice(0, tag.length) + out + rest.slice(last);
 }
 
 /** The whole page with the path prefix in every address attribute (see top). */
