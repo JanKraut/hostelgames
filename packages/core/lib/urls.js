@@ -6,7 +6,7 @@
 // Only attributes that hold an address are changed (the list of posthtml-urls, as used by the
 // former base plugin), never the content of <script>, <style>, <textarea> or comments. Full addresses
 // (https://…, mailto:…) and protocol-relative ones (//…) stay as they are; other relative ones are
-// only tidied (./a/../b → b). Nothing changes for a site at the root (prefix "/").
+// only tidied (./a/../b → b), query and fragment never. Nothing changes for a site at the root (prefix "/").
 import { posix } from "node:path";
 
 /** Attributes with an address, per element. meta: only content of <meta http-equiv="refresh">. */
@@ -48,15 +48,20 @@ const isFullUrl = (url) => {
 
 const normalizePath = (...parts) => posix.join(...parts).replace(/\/+$/, "/");
 
-/** One address with the path prefix (see top). */
+/** One address with the path prefix (see top). Only its path is tidied: query and fragment stay as written (they
+ *  may hold "//", e.g. ?u=https://…), and an empty address (this page) stays empty. */
 export function prefixUrl(raw, prefix) {
   const url = raw.trim();
-  if (isFullUrl(url) || (url.startsWith("//") && url !== "//")) return url;
+  if (url === "" || isFullUrl(url) || (url.startsWith("//") && url !== "//")) return url;
+  const cut = url.search(/[?#]/);
+  const path = cut < 0 ? url : url.slice(0, cut);
+  const rest = cut < 0 ? "" : url.slice(cut);
+  if (path === "") return url;
   const root = normalizePath("/", prefix);
-  const norm = normalizePath(url);
-  if (norm === "/" || norm === root) return root.endsWith("/") ? root : `${root}/`;
-  if (norm.startsWith("/")) return normalizePath("/", prefix, url);
-  return norm;
+  const norm = normalizePath(path);
+  if (norm === "/" || norm === root) return (root.endsWith("/") ? root : `${root}/`) + rest;
+  if (norm.startsWith("/")) return normalizePath("/", prefix, path) + rest;
+  return norm + rest;
 }
 
 /** The value of one attribute with the path prefix (lists for ping, srcset and meta refresh). */
@@ -145,7 +150,10 @@ export function prefixUrls(html, prefix) {
     out += `<${prefixTag(tag, html.slice(open + 1, j), prefix)}>`;
     i = j + 1;
     if (RAW_TEXT.has(tag)) {
-      const close = html.toLowerCase().indexOf(`</${tag}`, i);
+      // End tag in any case, searched in the page itself (lower-casing the page could shift positions: "İ").
+      const end = new RegExp(`</${tag}`, "ig");
+      end.lastIndex = i;
+      const close = end.exec(html)?.index ?? -1;
       const stop = close < 0 ? html.length : close;
       out += html.slice(i, stop);
       i = stop;

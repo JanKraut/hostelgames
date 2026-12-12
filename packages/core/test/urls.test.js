@@ -40,3 +40,17 @@ test("a site at the root changes nothing", () => {
   assert.equal(prefixUrls(html, "/"), html);
   assert.equal(prefixUrls(html, undefined), html);
 });
+
+test("query and fragment stay as written, an empty address stays empty", () => {
+  assert.equal(prefixUrl("/share/?u=https://hostelgames.com/de/", P), "/hostelgames/jule/share/?u=https://hostelgames.com/de/");
+  assert.equal(prefixUrl("/de/#a//b", P), "/hostelgames/jule/de/#a//b");
+  assert.equal(prefixUrl("/?x=1", P), "/hostelgames/jule/?x=1");
+  assert.equal(prefixUrl("./a/../b?x=//y", P), "b?x=//y");
+  assert.equal(prefixUrl("", P), "");
+  assert.equal(prefixUrls('<a href="">self</a>', P), '<a href="">self</a>');
+});
+
+test("text that changes length in lower case does not move the end of a script", () => {
+  const html = `<p>${"İ".repeat(40)}</p><script>"/x"</script><a href="/y">`;
+  assert.equal(prefixUrls(html, P), `<p>${"İ".repeat(40)}</p><script>"/x"</script><a href="/hostelgames/jule/y">`);
+});
