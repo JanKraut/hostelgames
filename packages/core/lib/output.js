@@ -4,7 +4,7 @@
 //
 //   copiedFiles   files published as they are: core assets (core.js, share.js, quiz …), fonts,
 //                 the QR library, the site's own src/assets/ and optional root files
-//                 (favicon.ico; for games manifest.webmanifest and .htaccess)
+//                 (favicon.ico, .htaccess on the own domain; for games manifest.webmanifest)
 //   writtenFiles  text files made from data: core.css, fonts.css, sitemap.xml and robots.txt
 //                 (lib/sitemap.js), manifest.webmanifest of a game (lib/manifest.js)
 //   finishBuild   writes writtenFiles into the output folder, then the service worker (assets/sw.js)
@@ -58,11 +58,11 @@ export function copiedFiles(site, dirs = siteDirs()) {
   if (existsSync(assets)) files.push([assets, "assets"]);
   // Classic favicon at the site root (16, 32, 48 px), which search engines look for.
   if (existsSync(join(srcDir, "favicon.ico"))) files.push([join(srcDir, "favicon.ico"), "favicon.ico"]);
-  if (site.game) {
-    // A game's own web manifest, and Apache config only on its own domain (never below hostelgames.com/<slug>/).
-    if (hasOwnManifest(dirs)) files.push([join(srcDir, "manifest.webmanifest"), "manifest.webmanifest"]);
-    if (site.ownDomain && existsSync(join(srcDir, ".htaccess"))) files.push([join(srcDir, ".htaccess"), ".htaccess"]);
-  }
+  // A game's own web manifest.
+  if (site.game && hasOwnManifest(dirs)) files.push([join(srcDir, "manifest.webmanifest"), "manifest.webmanifest"]);
+  // Apache config only on the site's own domain: a game's domain or hostelgames.com
+  // (never for a game below hostelgames.com/<slug>/, never on GitHub Pages).
+  if (site.ownDomain && existsSync(join(srcDir, ".htaccess"))) files.push([join(srcDir, ".htaccess"), ".htaccess"]);
   return files;
 }
 
