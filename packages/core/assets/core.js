@@ -115,7 +115,7 @@ for (const link of document.querySelectorAll(".js-random")) {
 // accepts or declines; the choice is kept for data-days days in localStorage "consent".
 // "Accept" loads the tracking (window.hgTracking from TrackingHead.astro). Escape only
 // closes the banner for this page, like on mut-im-rucksack.de. A button with
-// data-consent-open (cookie settings in the hub's footer) shows the banner again.
+// data-consent-open (components/CookieSettings.astro in the footer) shows the banner again.
 
 const consent = document.querySelector(".consent");
 

@@ -149,7 +149,7 @@ Müssen im Spiel **nicht** angelegt werden (nur bei Abweichung überschreiben):
 - **`quiz.*`:** `yesBtn`, `noBtn`, `right`, `wrong`, `yes`, `no`, `score`, `next`. Nicht im Core: `top`, `mine`, `card` – sie bestimmen das Bild der Frage (siehe Übungsquiz).
 - **`game.*` (Spiel gegen Bots):** `h1`, `back`, `setupH`, `yourName`, `you`, `bots`, `level`, `easy`, `normal`, `start`, `overH`, `again`, `settings`, `ctaBtn`, `botNames` (typische Vornamen der Sprache, `Name/Ersatzname`), `statsH`, `statsGames`, `statsWins`, `statsTotal`, `statsReset`, `statsConfirm`, `statsNote`.
 - **`sheet.*`:** `h1`, `noJs`, `newH`, `playersH`, `playerLabel`, `playerDefault`, `add`, `remove`, `start`, `recentH`, `finished`, `resume`, `view`, `delete`, `deleteConfirm`, `storageNote`, `saved`, `allDone`, `turn`, `undo`, `finish`, `newGame`, `enter`, `cancel`, `resultH`, `winner`, `tie`, `points`, `again`, `back`, `allGames`, `playersFixedH`, `running`, `round`, `roundRow`, `total`, `addRound`, `noRounds`, `saveRound`, `deleteRound`, `roundsDone`, `valueInvalid`, `nobody`, `optLimit`, `optPenalty`, `optReset`, `over`, `who`, `calledBy` (mit `{game}` = Name des Spiels), `finishOpen`.
-- **`legal.*` (Footer, Einwilligungsbanner):** `imprint`, `privacy`, `consent`, `consentLabel`, `accept`, `decline`.
+- **`legal.*` (Footer, Einwilligungsbanner, `CookieSettings`):** `imprint`, `privacy`, `consent`, `consentLabel`, `accept`, `decline`, `cookies`.
 
 ## Übungsquiz (`i18n/<code>/quiz.json`, optional `assets/quiz.js`)
 

@@ -24,6 +24,7 @@ export { default as ChVals } from "./ChVals.astro";
 export { default as CheatSheet } from "./CheatSheet.astro";
 export { default as Check } from "./Check.astro";
 export { default as ContentPage } from "./ContentPage.astro";
+export { default as CookieSettings } from "./CookieSettings.astro";
 export { default as Cup } from "./Cup.astro";
 export { default as DealScene } from "./DealScene.astro";
 export { default as Decide } from "./Decide.astro";

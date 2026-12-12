@@ -301,7 +301,9 @@ Für Hetzner trägt man sie unter *Settings → Environments → `hetzner-webhos
 ein (Variablen, keine Secrets – die IDs stehen ohnehin in jeder Seite). Eine falsche ID bricht den Build ab.
 Ist Tracking an, zeigt jede Seite unten links den Einwilligungsbanner von mut-im-rucksack.de
 („Akzeptieren“ / „Ablehnen“, Texte unter `legal` in `packages/core/i18n/standard/`, Links in `packages/core/data/legal.js`). Das Tracking lädt erst
-nach „Akzeptieren“; die Wahl gilt 31 Tage (localStorage `consent`). Ohne Tracking gibt es keinen Banner.
+nach „Akzeptieren“; die Wahl gilt 31 Tage (localStorage `consent`). Über den Knopf „Cookie-Einstellungen“ im
+Footer (`packages/core/components/CookieSettings.astro`; bisher nur auf hostelgames.com) lässt sich die Wahl jederzeit
+ändern. Ohne Tracking gibt es weder Banner noch Knopf.
 
 ### Impressum und Datenschutz
 
