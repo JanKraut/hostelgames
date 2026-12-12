@@ -2,10 +2,10 @@
 // The rule that matters most: drafts are only in the preview, never in a live build.
 // Run: npm test -w @hostelgames/core
 import assert from "node:assert/strict";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { test } from "node:test";
 import allGames from "../../packages/core/lib/games.js";
-import { partsModule } from "../config.js";
+import { isExternal, partsModule } from "../config.js";
 import { ROOT, staticPaths, target } from "../target.js";
 
 const PREVIEW = {};
@@ -83,4 +83,15 @@ test("parts: a live build compiles no file of a draft (a broken draft cannot sto
   assert.ok(main.includes("/hub/pages/start.astro"));
   const preview = partsModule((await target(PREVIEW)).sites);
   for (const g of games) assert.ok(preview.includes(`/games/${g.slug}/art/hero-art.astro`), `${g.slug}: hero in the preview`);
+});
+
+test("build: plain JavaScript of the repo is imported by Node, components and packages are bundled", () => {
+  const id = (path) => `${ROOT.split(sep).join("/")}${path}`;
+  for (const path of ["packages/core/lib/view.js", "packages/core/data/fonts.js", "hub/lib/data.js", "games/jule/figures.js", "astro/target.js", "games/jule/helpers/new.mjs"]) {
+    assert.equal(isExternal(id(path)), true, path);
+  }
+  for (const path of ["packages/core/components/index.js", "hub/components/index.js", "games/jule/art/hero-art.astro", "node_modules/astro/dist/index.js", "packages/core/lib/view.js?raw"]) {
+    assert.equal(isExternal(id(path)), false, path);
+  }
+  assert.equal(isExternal("/somewhere/else/lib/x.js"), false);
 });

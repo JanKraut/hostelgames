@@ -12,9 +12,10 @@
 import ContentPage from "../packages/core/components/ContentPage.astro";
 import Game from "../packages/core/layouts/Game.astro";
 import { CONTENT_PAGES } from "../packages/core/lib/routes.js";
-import { staticPaths } from "./target.js";
+import { relative } from "node:path";
+import { ROOT, staticPaths } from "./target.js";
 // The .astro parts of the sites in this build only (astro/config.js): a broken draft never stops a live build.
-import { ART, HUB, SPECIAL, TOOLS } from "virtual:hostelgames/parts";
+import { GAMES, HUB } from "virtual:hostelgames/parts";
 
 // Not staticPaths itself: Astro passes its own argument ({ paginate, … }), staticPaths takes the environment.
 export const getStaticPaths = () => staticPaths();
@@ -26,9 +27,8 @@ Astro.locals.prefix = s.site.pathPrefix;
 
 let Page;
 if (s.kind === "game") {
-  const slug = s.site.game.slug;
-  const folder = `/games/${slug}/art/`;
-  const art = Object.fromEntries(Object.entries(ART).filter(([file]) => file.startsWith(folder)).map(([file, mod]) => [file.slice(folder.length, -".astro".length), mod.default]));
+  const parts = GAMES[s.name];
+  const art = Object.fromEntries(Object.entries(parts.art).map(([slot, mod]) => [slot, mod.default]));
   Astro.locals.hg = {
     ...base,
     game: s.site.game,
@@ -39,18 +39,18 @@ if (s.kind === "game") {
     // Share box and "Weiter"-Kästen: on every page of the game (rules, strategy, quick start, score sheet, play)
     share: !route.notFound,
     art,
-    special: SPECIAL[`/games/${slug}/figures/${route.page}.astro`]?.default,
+    special: parts.special[route.page]?.default,
   };
   if (!route.notFound && !CONTENT_PAGES.includes(route.page)) {
-    Page = TOOLS[`/games/${slug}/pages/${route.page}.astro`]?.default;
-    if (!Page) throw new Error(`games/${slug}/pages/${route.page}.astro is missing ("${route.page}" in pages of game.json)`);
+    Page = parts.tools[route.page]?.default;
+    if (!Page) throw new Error(`${relative(ROOT, s.dir)}/pages/${route.page}.astro is missing ("${route.page}" in pages of game.json)`);
   }
 } else {
   // Addresses of the page and its folder in every language (subpaths: language menu and redirect), worked out
   // here before anything renders, so every component reads the same context (hub/lib/view.js head).
   const hubHead = s.data.views.head(lang, route.key, base.subpath, route);
   Astro.locals.hg = { ...base, views: s.data.views, route, textKey: route.key, type, hubHead, subpaths: hubHead.subpaths };
-  Page = HUB[`/hub/pages/${type}.astro`]?.default;
+  Page = HUB[type]?.default;
   if (!Page) throw new Error(`hub/pages/${type}.astro is missing`);
 }
 // Read-only for the components: the context is complete before anything renders (no hand-over during rendering).

@@ -6,13 +6,21 @@
 // JavaScript are the files in packages/core/assets/ and each site's assets/, copied as they are (not bundled
 // by Astro), so every site works on its own domain and offline (service worker).
 import { existsSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { devAssets, finishSites } from "./assets.js";
 import { ROOT, target } from "./target.js";
 
-// Plain JavaScript of the repo that reads files next to itself (import.meta.url): in the build it is imported
-// by Node from where it lies instead of being bundled into Astro's temporary files.
-const EXTERNAL = /\/(packages\/core\/(lib|data)\/[^/]+|hub\/lib\/[^/]+|astro\/(target|assets)|games\/[^/]+\/figures)\.js$/;
+// Plain JavaScript of the repo (lib/, data/, figures.js, astro/*.js …) is imported by Node from where it lies instead of
+// being bundled into Astro's temporary files: it reads files next to itself (import.meta.url). Not the components'
+// index.js (components/), which re-exports .astro files. Paths compared with "/" (Vite's ids), so it works on Windows.
+const ROOT_ID = ROOT.split(sep).join("/");
+
+/** Whether Vite leaves a resolved module to Node in the build (see above). */
+export function isExternal(id) {
+  if (!id.startsWith(ROOT_ID) || id.includes("?")) return false;
+  const path = id.slice(ROOT_ID.length);
+  return /\.m?js$/.test(path) && !path.split("/").includes("node_modules") && !/(^|\/)components\//.test(path);
+}
 
 const external = {
   name: "hostelgames:external",
@@ -21,32 +29,34 @@ const external = {
   async resolveId(source, importer, options) {
     if (!importer || source.startsWith("\0") || source.startsWith("astro:")) return null;
     const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
-    if (resolved && !resolved.external && resolved.id.startsWith(ROOT) && EXTERNAL.test(resolved.id)) return { id: resolved.id, external: "absolute" };
+    if (resolved && !resolved.external && isExternal(resolved.id)) return { id: resolved.id, external: "absolute" };
     return null;
   },
 };
 
 // The .astro parts of the sites in this build, for astro/page.astro (virtual module): only these are compiled,
-// so a broken draft never stops the build of a live game (hostelgames.com, a game's own domain).
-//   ART      games/<slug>/art/<slot>.astro     SPECIAL  games/<slug>/figures/<page>.astro
-//   TOOLS    games/<slug>/pages/<page>.astro   HUB      hub/pages/<type>.astro
+// so a broken draft never stops the build of a live game (hostelgames.com, a game's own domain). Found in each
+// site's folder (not by slug):
+//   GAMES[name].art      art/<slot>.astro       GAMES[name].special  figures/<page>.astro
+//   GAMES[name].tools    pages/<page>.astro     HUB[type]            hub/pages/<type>.astro
 const PARTS = "virtual:hostelgames/parts";
 
 export function partsModule(sites) {
-  const files = { ART: [], SPECIAL: [], TOOLS: [], HUB: [] };
-  const add = (key, folder) => {
-    const dir = join(ROOT, folder);
-    if (existsSync(dir)) for (const file of readdirSync(dir).filter((f) => f.endsWith(".astro")).sort()) files[key].push(`/${folder}/${file}`);
+  const imports = [];
+  const group = (dir) => {
+    const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".astro")).sort() : [];
+    const entries = files.map((file) => {
+      imports.push(`import * as m${imports.length} from ${JSON.stringify(join(dir, file).split(sep).join("/"))};`);
+      return `${JSON.stringify(file.slice(0, -".astro".length))}: m${imports.length - 1}`;
+    });
+    return `{ ${entries.join(", ")} }`;
   };
-  for (const s of sites) {
-    if (s.kind === "hub") add("HUB", "hub/pages");
-    else for (const [key, folder] of [["ART", "art"], ["SPECIAL", "figures"], ["TOOLS", "pages"]]) add(key, `games/${s.name}/${folder}`);
-  }
-  const all = Object.values(files).flat();
-  return [
-    ...all.map((file, i) => `import * as m${i} from ${JSON.stringify(join(ROOT, file))};`),
-    ...Object.entries(files).map(([key, list]) => `export const ${key} = { ${list.map((file) => `${JSON.stringify(file)}: m${all.indexOf(file)}`).join(", ")} };`),
-  ].join("\n");
+  const games = sites
+    .filter((s) => s.kind === "game")
+    .map((s) => `${JSON.stringify(s.name)}: { art: ${group(join(s.dir, "art"))}, special: ${group(join(s.dir, "figures"))}, tools: ${group(join(s.dir, "pages"))} }`);
+  const hub = sites.find((s) => s.kind === "hub");
+  const hubPages = hub ? group(join(hub.dir, "pages")) : "{}";
+  return [...imports, `export const GAMES = { ${games.join(", ")} };`, `export const HUB = ${hubPages};`].join("\n");
 }
 
 const parts = (build) => ({
