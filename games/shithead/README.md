@@ -14,7 +14,7 @@ SITE_ORIGIN=https://shitheadgame.de SITE_PATH_PREFIX=/ npm run build -- shithead
 | --- | --- |
 | `pages/play.astro`, `assets/game/` | Spiel gegen Bots im Core-Rahmen (`Play.astro`, `play.js`, `play.css` aus dem Core): hier nur der Tisch (Inhalt von `<Play>`), `engine.js`, `bots.js`, `ui.js`, `fx.js`, `game.css` |
 | `assets/quiz.js` | Shithead-Regel (`deal`, `judge`) für das Übungsquiz aus dem Core |
-| `art/factsheet-players.astro`, `factsheet-gear.astro` | Shithead-Steckbrief-Overrides (Decks statt Text, Karten mit Joker) |
+| `art/factsheet-players.astro` | Steckbrief: Spielergruppen mit Decks statt Text (Bild im Kasten „Was ihr braucht“ wie bei allen Spielen in `factsheet-art.astro`) |
 | `art/notfound-art.astro` | 404-Grafik mit der Shithead-Karte (`ShitheadCard` aus dem Core, Haufen statt Wert/Farbe) |
 | `favicon.ico`, `.htaccess` | Root-Dateien (klassisches Favicon, Apache-Konfiguration nur für eigene Domain) |
 | `assets/apple-touch-icon.png`, `icon-*.png`, `og-image.png` | PWA-Icons und Social-Vorschaubild |
