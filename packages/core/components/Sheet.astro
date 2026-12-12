@@ -10,7 +10,6 @@ const { extra } = Astro.props;
 const { site, lang, t } = Astro.locals.hg;
 const s = t.sheet;
 ---
-<main class="wrap sheet" id="sheet">
   <noscript><p class="sheet-note">{s.noJs}</p></noscript>
 
   <section id="sheet-setup" class="js-only" aria-labelledby="sheet-setup-h">
@@ -74,6 +73,5 @@ const s = t.sheet;
       <button type="button" class="sheet-link" id="sheet-dialog-cancel">{s.cancel}</button>
     </form>
   </dialog>
-</main>
 
 <script type="application/json" id="sheet-texts" is:inline set:html={JSON.stringify(sheetData(lang, site.game, s, extra))}></script>

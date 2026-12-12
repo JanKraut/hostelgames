@@ -24,6 +24,15 @@ export function diePips(n) {
 // ---------- Head of a page ----------
 
 /** The two font files every page needs first (body text and headings), preloaded in <head>. */
+/** Attributes of <main> on a page of a game: the layout writes it around the page's content (Game.astro),
+ *  followed by the "Weiter"-Kästen and the share box. */
+export function mainAttributes(page) {
+  if (page === "scoresheet") return { class: "wrap sheet", id: "sheet" };
+  if (page === "play") return { class: "wrap game" };
+  if (page === "quickstart") return { class: "wrap quick" };
+  return { class: "wrap" };
+}
+
 export const CORE_FONTS = ["manrope-latin-400-normal.woff2", "manrope-latin-800-normal.woff2"];
 
 /** <link rel="alternate"> of a page in every language: [{ hreflang, href }], x-default last.

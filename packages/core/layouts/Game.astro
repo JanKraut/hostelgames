@@ -3,8 +3,10 @@
 // languages, subpath ("" or "strategy/" …), pageTitle, pageDescription (seo.<page>T / D), the kind of header
 // (head: Head<Kind>.astro below the header row, lib/routes.js HEADS), share (the "Weiter"-Kästen and the share
 // box at the end of <main>, qrcode.js loaded right away) and notFound (404 page). Every page gets the footer.
-// A tool page of a game (pages/scoresheet.astro, pages/play.astro) puts its content in here and may pass
-// styles, classicScripts and scripts (ES modules) as lists of /assets/… paths.
+// The layout writes <main> around the page's content (attributes per page: lib/view.js mainAttributes), then the
+// "Weiter"-Kästen and the share box – content pages, Sheet.astro and Play.astro only fill it; a page without
+// content (404) has no <main>. A tool page of a game (pages/scoresheet.astro, pages/play.astro) puts its content
+// in here and may pass styles, classicScripts and scripts (ES modules) as lists of /assets/… paths.
 // The game's own /assets/styles.css is always loaded after core.css (and sheet.css on the page scoresheet/,
 // play.css on play/). Name, languages, pages and optional alternateName come from game.json (site.game);
 // its "sections" make the section bar of the rules page (SectionNav.astro). Optional files of the game
@@ -21,18 +23,16 @@ import Share from "../components/Share.astro";
 import Sitehead from "../components/Sitehead.astro";
 import TrackingBody from "../components/TrackingBody.astro";
 import TrackingHead from "../components/TrackingHead.astro";
-import { CORE_FONTS, gameHead, headerClass } from "../lib/view.js";
+import { CORE_FONTS, gameHead, headerClass, mainAttributes } from "../lib/view.js";
 import { nextStepItems } from "../lib/next.js";
 const { styles, scripts = [], classicScripts = [], ogImage } = Astro.props;
-const { site, lang, languages, subpath, notFound, pageTitle, pageDescription, siteFiles, assetVersion, head, share } = Astro.locals.hg;
+const { site, lang, languages, subpath, notFound, pageTitle, pageDescription, siteFiles, assetVersion, head, share, page } = Astro.locals.hg;
 const sub = subpath || "";
 const game = site.game;
 // What depends on the page (noindex, addresses, og:image, JSON-LD, stylesheets, section bar): lib/view.js gameHead.
 const h = gameHead({ site, lang, languages, subpath: sub, notFound, pageDescription, ogImage, siteFiles, styles });
 const Head = { hero: HeadHero, sheet: HeadSheet, play: HeadPlay, notfound: HeadNotfound }[head];
-// End of <main> on every page of the game: the two "Weiter"-Kästen (always from the core, lib/next.js) and the share box.
-const content = await Astro.slots.render("default");
-const end = share ? content.indexOf("</main>") : -1;
+const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 ---
 <!DOCTYPE html>
 <html lang={lang.htmlLang}>
@@ -87,12 +87,15 @@ const end = share ? content.indexOf("</main>") : -1;
 </header>
 )}
 {h.sectionNav && <SectionNav t={lang.t} game={game} page={h.sectionNav} />}
-{end >= 0 ? (<>
-<Fragment set:html={content.slice(0, end)} />
+{main && (
+<main {...main}>
+  <slot />
+  {share && (<>
   <NextSteps items={nextStepItems(lang.t, lang.path, sub, game.pages)} />
-<Share />
-<Fragment set:html={content.slice(end)} />
-</>) : <Fragment set:html={content} />}
+  <Share />
+  </>)}
+</main>
+)}
 <Footer />
 </body>
 </html>

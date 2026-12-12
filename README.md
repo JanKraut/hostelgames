@@ -183,9 +183,9 @@ Danach nur noch Inhalt:
 Regeln, Strategie und Kurzanleitung baut der Core aus der `game.json` (`packages/core/components/ContentPage.astro`);
 Werkzeug-Seiten (`pages/scoresheet.astro`, `pages/play.astro`) setzen nur ihren Inhalt ins Core-Layout und binden Kopf,
 Teilen-Box und Footer nicht selbst ein: `astro/page.astro` macht jede Seite aus `pages` einmal pro Sprache, mit Adresse,
-Titel/Beschreibung aus `seo.<seite>T`/`D` und dem Layout, das Kopf (`HeadHero.astro`), die Weiter-Kästen (immer aus dem Core,
-`packages/core/lib/next.js`, auf jeder Seite – auch Online-Block und Spielen), die Teilen-Box am Ende
-von `<main>` und den Footer ergänzt. Das Quiz
+Titel/Beschreibung aus `seo.<seite>T`/`D` und dem Layout, das Kopf (`HeadHero.astro`), `<main>` um den Inhalt, darin am Ende
+die Weiter-Kästen (immer aus dem Core, `packages/core/lib/next.js`, auf jeder Seite – auch Online-Block und Spielen) und
+die Teilen-Box sowie den Footer ergänzt. Das Quiz
 (`"practice"` in `sections`, nach der FAQ; auf der Kurzanleitung immer am Ende) erscheint, sobald
 `quiz.json` Fragen hat (`questions`, ohne JavaScript; Format oben in `packages/core/assets/quiz-list.js`)
 oder es `assets/quiz.js` gibt (Fragen, die das Spiel selbst erzeugt).

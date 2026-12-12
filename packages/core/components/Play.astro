@@ -13,7 +13,6 @@ const { lang, t } = Astro.locals.hg;
 const g = t.game;
 const o = playSettings(options);
 ---
-<main class="wrap game">
   <!-- 1. Settings -->
   <section id="setup" class="js-only gamebox">
     <h2>{g.setupH}</h2>
@@ -72,4 +71,3 @@ const o = playSettings(options);
 
   <script type="application/json" id="game-text" is:inline set:html={JSON.stringify(g)}></script>
   <script type="application/json" id="play-levels" is:inline set:html={JSON.stringify(o.levels)}></script>
-</main>
