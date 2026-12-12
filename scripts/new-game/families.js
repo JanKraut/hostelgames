@@ -4,8 +4,9 @@
 // game.json. A family is only a start: the new game's files are its own afterwards.
 //
 //   SECTIONS  one building block each: anchor (id) of the section, the section as it goes into "sections"
-//             of game.json (packages/core/lib/content.js: h, lead, content), its special parts (figures:
-//             macro body with the core macro it imports, written to src/rules.njk) and its texts in en and de.
+//             of game.json (packages/core/lib/content.js: h, lead, content), its special parts (figures: the
+//             markup of the part with the core components it uses, written to figures/rules.astro as
+//             {name === "<name>" && …}; its data in figures.js) and its texts in en and de.
 //             Several blocks can share an anchor (setup and setup-ranks are both #setup).
 //   FAMILIES  per family: category, sections (blocks, in the order of the page), game.json facts,
 //             header picture, quiz questions and extra files (scripts/new-game/families/<family>/, copied
@@ -42,11 +43,12 @@ export const SECTIONS = {
     id: "setup",
     section: { id: "setup", h: "setupH", lead: "setupLead", content: [{ figure: "ranks" }, { sub: "dealH" }, { list: "setupList" }] },
     figures: {
-      ranks: { from: ["card.njk", "cardRow"], njk: `{#- Card order, lowest left. Adjust to the pack of the game (e.g. 32 cards: 7 to ace). -#}
-<div class="ranks" role="img" aria-label="{{ r.rankAlt }}">
-  {{ cardRow([["2","♠"],["3","♥"],["4","♣"],["5","♦"],["6","♠"],["7","♥"],["8","♣"],["9","♦"],["10","♠"],["J","♥"],["Q","♣"],["K","♦"],["A","♠"]]) }}
+      ranks: { note: "Card order, lowest left. Adjust to the pack of the game (e.g. 32 cards: 7 to ace).", use: ["CardRow"], astro: `<>
+<div class="ranks" role="img" aria-label={r.rankAlt}>
+  <CardRow cards={[["2", "♠"], ["3", "♥"], ["4", "♣"], ["5", "♦"], ["6", "♠"], ["7", "♥"], ["8", "♣"], ["9", "♦"], ["10", "♠"], ["J", "♥"], ["Q", "♣"], ["K", "♦"], ["A", "♠"]]} />
 </div>
-<div class="rankscale" aria-hidden="true"><span>{{ r.rankLow }}</span><span>{{ r.rankHigh }}</span></div>` },
+<div class="rankscale" aria-hidden="true"><span>{r.rankLow}</span><span>{r.rankHigh}</span></div>
+</>` },
     },
     texts: texts({
       setupLead: todo("which pack, how many players.", "welches Blatt, wie viele Spieler."),
@@ -72,17 +74,18 @@ export const SECTIONS = {
     id: "how-to-play",
     section: { id: "how-to-play", h: "playH", lead: "playLead", content: [{ steps: "playS" }, { sub: "trickH" }, { figure: "trick" }] },
     figures: {
-      trick: { from: ["card.njk", "card"], njk: `{#- Example trick: four players, the last card wins (class tr-win). Cards: adjust to the game. -#}
-<ol class="trick" aria-label="{{ r.trickAlt }}">
-  {%- for c in [["9", "♥"], ["K", "♥"], ["7", "♥"], ["2", "♦"]] %}
-  <li class="{{ 'tr-win' if loop.last }}">
-    <span class="tr-who">{{ r.trick[loop.index0].who }}</span>
-    <span class="tr-cards" aria-hidden="true">{{ card(c[0], c[1], "xs", pip=false) }}</span>
-    <span class="tr-say">{{ r.trick[loop.index0].say }}</span>
+      trick: { note: "Example trick: four players, the last card wins (class tr-win). Cards: adjust to the game.", use: ["Card"], astro: `<>
+<ol class="trick" aria-label={r.trickAlt}>
+  {[["9", "♥"], ["K", "♥"], ["7", "♥"], ["2", "♦"]].map((c, i, all) => (
+  <li class={i === all.length - 1 ? "tr-win" : ""}>
+    <span class="tr-who">{r.trick[i].who}</span>
+    <span class="tr-cards" aria-hidden="true"><Card rank={c[0]} suit={c[1]} size="xs" pip={false} /></span>
+    <span class="tr-say">{r.trick[i].say}</span>
   </li>
-  {%- endfor %}
+  ))}
 </ol>
-<p class="tr-note">{{ r.trickNote | safe }}</p>` },
+<p class="tr-note"><Fragment set:html={r.trickNote} /></p>
+</>` },
     },
     texts: texts({
       nav: { "how-to-play": { en: "How to play", de: "Spielablauf" } },
@@ -109,8 +112,7 @@ export const SECTIONS = {
     id: "how-to-play",
     section: { id: "how-to-play", h: "playH", lead: "playLead", content: [{ steps: "playS" }, { figure: "throw" }, { p: "throwP" }] },
     figures: {
-      throw: { from: ["dice.njk", "die"], njk: `{#- Example throw: adjust the dice to the example in the texts. -#}
-<div class="throw" role="img" aria-label="{{ r.throwAlt }}">{% for n in [2, 5, 5, 3, 6] %}{{ die(n) }}{% endfor %}</div>` },
+      throw: { note: "Example throw: adjust the dice to the example in the texts.", use: ["Die"], astro: `<div class="throw" role="img" aria-label={r.throwAlt}>{[2, 5, 5, 3, 6].map((n) => <Die n={n} />)}</div>` },
     },
     texts: texts({
       nav: { "how-to-play": { en: "How to play", de: "Spielablauf" } },
@@ -130,9 +132,8 @@ export const SECTIONS = {
     id: "trumps",
     section: { id: "trumps", h: "trumpsH", lead: "trumpsLead", content: [{ figure: "trumps" }, { p: "trumpsP" }] },
     figures: {
-      trumps: { from: ["card.njk", "cardRow"], njk: `{#- Trumps, highest first. Adjust to the game. -#}
-<div class="ranks" role="img" aria-label="{{ r.trumpsAlt }}">
-  {{ cardRow([["A","♦"],["K","♦"],["Q","♦"],["J","♦"],["10","♦"],["9","♦"]]) }}
+      trumps: { note: "Trumps, highest first. Adjust to the game.", use: ["CardRow"], astro: `<div class="ranks" role="img" aria-label={r.trumpsAlt}>
+  <CardRow cards={[["A", "♦"], ["K", "♦"], ["Q", "♦"], ["J", "♦"], ["10", "♦"], ["9", "♦"]]} />
 </div>` },
     },
     texts: texts({
@@ -149,8 +150,8 @@ export const SECTIONS = {
     section: { id: "special-cards", h: "specialH", lead: "specialLead", content: [{ figure: "specials" }] },
     figures: {
       specials: {
-        from: ["figures.njk", "specials"],
-        njk: `{{ specials(figures.specials(t)) }}`,
+        use: ["Specials"],
+        astro: `<Specials items={figures.specials(t)} />`,
         js: `/** Special cards: one card per special card, texts in rules.specials (same order). Adjust to the game. */
 export const specials = (t) => [["2", "♣"], ["8", "♥"], ["J", "♠"]].map((card, i) => ({ cards: [card], h: t.rules.specials[i].h, p: t.rules.specials[i].p }));`,
       },
@@ -182,8 +183,8 @@ export const specials = (t) => [["2", "♣"], ["8", "♥"], ["J", "♠"]].map((c
     section: { id: "values", h: "valuesH", lead: "valuesLead", content: [{ figure: "values" }, { p: "valuesP" }] },
     figures: {
       values: {
-        from: ["figures.njk", "cardPoints"],
-        njk: `{{ cardPoints(figures.values(), "xs", false) }}`,
+        use: ["CardPoints"],
+        astro: `<CardPoints items={figures.values()} size="xs" pip={false} />`,
         uses: ["cardValues"],
         js: `/** Card values: points of each card, the best one (0) highlighted. Adjust to the game. */
 export const values = () => cardValues([["A", "♠", "1"], ["2", "♥", "2"], ["10", "♣", "10"], ["J", "♦", "11"], ["Q", "♠", "12"], ["K", "♥", "0"]], { best: "0" });`,
@@ -202,8 +203,8 @@ export const values = () => cardValues([["A", "♠", "1"], ["2", "♥", "2"], ["
     section: { id: "powers", h: "powersH", lead: "powersLead", content: [{ figure: "powers" }] },
     figures: {
       powers: {
-        from: ["figures.njk", "specials"],
-        njk: `{{ specials(figures.powers(t)) }}`,
+        use: ["Specials"],
+        astro: `<Specials items={figures.powers(t)} />`,
         js: `/** Powers: one card per power, texts in rules.powers (same order). Adjust to the game. */
 export const powers = (t) => [["7", "♥"], ["9", "♠"], ["J", "♦"]].map((card, i) => ({ cards: [card], h: t.rules.powers[i].h, p: t.rules.powers[i].p }));`,
       },
@@ -240,8 +241,8 @@ export const powers = (t) => [["7", "♥"], ["9", "♠"], ["J", "♦"]].map((car
     section: { id: "cards", h: "cardsH", lead: "cardsLead", content: [{ figure: "cards" }] },
     figures: {
       cards: {
-        from: ["figures.njk", "ruleCards"],
-        njk: `{{ ruleCards(figures.cards(t)) }}`,
+        use: ["RuleCards"],
+        astro: `<RuleCards items={figures.cards(t)} />`,
         js: `/** The cards: one card per rule, texts in rules.cards (same order). Adjust to the game. */
 export const cards = (t) => [["A", "♠"], ["2", "♥"], ["3", "♣"], ["K", "♦"]].map((card, i) => ({ card, h: t.rules.cards[i].h, p: t.rules.cards[i].p }));`,
       },
@@ -258,10 +259,10 @@ export const cards = (t) => [["A", "♠"], ["2", "♥"], ["3", "♣"], ["K", "�
     id: "safe",
     section: { id: "safe", h: "safeH", lead: "safeLead", content: [{ figure: "safe" }] },
     figures: {
-      safe: { njk: `<ul class="rules safe">
-  {%- for item in r.safe %}
-  <li>{{ item | safe }}</li>
-  {%- endfor %}
+      safe: { astro: `<ul class="rules safe">
+  {r.safe.map((item) => (
+  <li><Fragment set:html={item} /></li>
+  ))}
 </ul>` },
     },
     texts: texts({
@@ -292,7 +293,7 @@ export const cards = (t) => [["A", "♠"], ["2", "♥"], ["3", "♣"], ["K", "�
     id: "scoring",
     section: { id: "scoring", h: "scoringH", lead: "scoringLead", content: [{ p: "scoringP" }, { figure: "sheetCta" }] },
     figures: {
-      sheetCta: { from: ["blocks.njk", "sheetCta"], njk: `{{ sheetCta(lang.path + "scoresheet/", r.sheetCta, r.sheetCtaBtn) }}` },
+      sheetCta: { note: "Hinweis auf den Online-Block (scoresheet/)", use: ["SheetCta"], astro: `<SheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />` },
     },
     texts: texts({
       nav: { scoring: { en: "Scoring", de: "Wertung" } },
@@ -304,7 +305,7 @@ export const cards = (t) => [["A", "♠"], ["2", "♥"], ["3", "♣"], ["K", "�
   },
 };
 
-// Example quiz questions (quiz.questions, includes/quiz.njk): marked TODO until they are checked
+// Example quiz questions (quiz.questions, components/Quiz.astro): marked TODO until they are checked
 // against the rules of the game. a = answer (true = yes); cards / dice = the picture.
 const q = (en, de, a, picture = {}) => ({ q: { en: `TODO: ${en[0]}`, de: `TODO: ${de[0]}` }, a, why: { en: en[1], de: de[1] }, ...picture });
 
@@ -344,26 +345,34 @@ const QUIZ = {
   ],
 };
 
-const fan = `{#- Picture in the big header (core includes/head-hero.njk), between the intro and the goal. -#}
-{%- from "card.njk" import card -%}
+const fan = `---
+// Picture in the big header (core components/HeadHero.astro), between the intro and the goal.
+import { Card } from "@hostelgames/core/components";
+---
 <div class="fan" aria-hidden="true">
-  {{ card("A", "♠") }}
-  {{ card("K", "♥") }}
-  {{ card("Q", "♣") }}
-  {{ card("J", "♦") }}
+  <Card rank="A" suit="♠" />
+  <Card rank="K" suit="♥" />
+  <Card rank="Q" suit="♣" />
+  <Card rank="J" suit="♦" />
 </div>
 `;
-const throwArt = `{#- Picture in the big header (core includes/head-hero.njk), between the intro and the goal. -#}
-{%- from "dice.njk" import die -%}
-<div class="throw" aria-hidden="true">{% for n in [3, 5, 1, 6, 4] %}{{ die(n) }}{% endfor %}</div>
+const throwArt = `---
+// Picture in the big header (core components/HeadHero.astro), between the intro and the goal.
+import { Die } from "@hostelgames/core/components";
+---
+<div class="throw" aria-hidden="true">{[3, 5, 1, 6, 4].map((n) => <Die n={n} />)}</div>
 `;
-const cardsGear = `{#- Picture in the fact sheet box "What you need" (core includes/factsheet-gear.njk). -#}
-{%- from "card.njk" import card -%}
-<span class="fs-cards">{{ card("A", "♠", "xs") }}{{ card("K", "♥", "xs") }}</span>
+const cardsGear = `---
+// Picture in the fact sheet box "What you need" (core components/FactsheetGear.astro).
+import { Card } from "@hostelgames/core/components";
+---
+<span class="fs-cards"><Card rank="A" suit="♠" size="xs" /><Card rank="K" suit="♥" size="xs" /></span>
 `;
-const diceGear = `{#- Picture in the fact sheet box "What you need" (core includes/factsheet-gear.njk). -#}
-{%- from "dice.njk" import die -%}
-<span class="fs-dice">{{ die(5, "fs") }}</span>
+const diceGear = `---
+// Picture in the fact sheet box "What you need" (core components/FactsheetGear.astro).
+import { Die } from "@hostelgames/core/components";
+---
+<span class="fs-dice"><Die n={5} size="fs" /></span>
 `;
 
 const base = (category) => ({

@@ -123,7 +123,7 @@ if (changed.length && existsSync(NORM)) {
 }
 
 // ---------- Screenshots ----------
-let shotResult = { pages: 0, differing: [] };
+let shotResult = { pages: 0, differing: [], texts: [] };
 if (shots !== "none") {
   console.log(`▶ Screenshots (${shots === "all" ? "every page" : "key pages"})`);
   shotResult = await screenshots({ baseSite, headSite, out: join(WORK, "shots"), all: shots === "all", files: [...headFiles].filter((f) => baseFiles.has(f)) });
@@ -140,17 +140,19 @@ section("Neu", added);
 section("Entfernt", removed);
 section("Geändert (nach Bereinigung)", changed);
 if (shots !== "none") section(`Screenshots mit Unterschied (von ${shotResult.pages})`, shotResult.differing);
+if (shots !== "none") section(`Sichtbarer Text mit Unterschied (von ${shotResult.pages})`, shotResult.texts);
 if (diff) lines.push("## Unterschiede", "", "```diff", diff.trimEnd(), "```", "");
 writeFileSync(join(WORK, "report.md"), lines.join("\n"));
 
-const same = !added.length && !removed.length && !changed.length && !shotResult.differing.length;
+const same = !added.length && !removed.length && !changed.length && !shotResult.differing.length && !shotResult.texts.length;
 console.log("");
-console.log(`  neu ${added.length} · entfernt ${removed.length} · geändert ${changed.length}` + (shots !== "none" ? ` · Screenshots anders ${shotResult.differing.length}/${shotResult.pages}` : ""));
+console.log(`  neu ${added.length} · entfernt ${removed.length} · geändert ${changed.length}` + (shots !== "none" ? ` · Screenshots anders ${shotResult.differing.length}/${shotResult.pages} · Text anders ${shotResult.texts.length}/${shotResult.pages}` : ""));
 if (same) {
   console.log(`✓ Kein Unterschied zu ${ref} (${headFiles.size} Dateien)`);
 } else {
   for (const file of [...added.map((f) => `+ ${f}`), ...removed.map((f) => `- ${f}`), ...changed.map((f) => `~ ${f}`)].slice(0, 40)) console.log(`  ${file}`);
   for (const shot of shotResult.differing.slice(0, 20)) console.log(`  ◐ ${shot}`);
+  for (const text of shotResult.texts.slice(0, 20)) console.log(`  ✎ ${text}`);
   console.log(`✗ Unterschiede zu ${ref} – Bericht: .compare/report.md` + (shotResult.differing.length ? ", Bilder: .compare/shots/" : ""));
 }
 process.exit(same ? 0 : 1);
