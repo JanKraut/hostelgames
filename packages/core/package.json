@@ -34,6 +34,6 @@
     "qrcode-generator": "1.4.4"
   },
   "scripts": {
-    "test": "node --test test/*.test.js ../../hub/test/*.test.js"
+    "test": "node --test test/*.test.js ../../hub/test/*.test.js ../../astro/test/*.test.js"
   }
 }
