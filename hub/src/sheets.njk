@@ -1,24 +1,21 @@
 ---
 pagination:
-  data: routes.page.sheets
+  data: hubpages.byType.sheets
   size: 1
   alias: route
 layout: layouts/hub.njk
 ---
-{%- from "blocks.njk" import secnav, faq -%}
+{#- Online score sheets (type "sheets" in hub/lib/pages.js): every game with "scoresheet" in its pages
+    (tag scoresheet), one section per category (ids cards, dice, drinking – the menu links to them).
+    Tiles open the score sheet itself. Categories without a score sheet are left out. Texts under `sheets`.
+    Categories and games: hub/lib/view.js sheets; frame: listpage.njk. -#}
+{%- from "listpage.njk" import listPage -%}
 {%- from "gametiles.njk" import gameTiles -%}
-{#- Online score sheets: every game with "scoresheet" in its pages (tag scoresheet), one section
-    per category (ids cards, dice, drinking – the menu links to them). Tiles open the score sheet
-    itself. Categories without a score sheet are left out. Texts under `sheets`. -#}
 {%- set t = lang.t -%}
 {%- set p = t.sheets -%}
 {%- set f = t.filter -%}
-{#- Categories with score sheets and their games: hub/lib/view.js sheets. -#}
 {%- set v = views.sheets(lang) -%}
-
-{{ secnav(t.navLabel, t.navMore, v.nav) }}
-
-<main class="wrap">
+{% call listPage(lang, textKey, v.nav, p, v.about) %}
   <p class="lead">{{ p.lead | safe }}</p>
   {%- for c in v.cats %}
   <section id="{{ c.key }}">
@@ -29,15 +26,4 @@ layout: layouts/hub.njk
   {%- if v.soonNote %}
   <p class="hubnote">{{ f.soonNote }}</p>
   {%- endif %}
-
-  <section id="about">
-    <h2>{{ p.aboutH }}</h2>
-    {%- for para in p.about %}
-    <p>{{ para | safe }}</p>
-    {%- endfor %}
-  </section>
-
-  {{ faq(p) }}
-
-  {% include "filterlinks.njk" %}
-</main>
+{% endcall %}

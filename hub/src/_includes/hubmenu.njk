@@ -80,12 +80,10 @@
     <details class="hm-sec nested" name="hubacc">
       <summary class="hm-sum hn-sm">{{ m.more }}{{ icon("chev", 14) }}</summary>
       <div class="hm-body">
-        <span class="hn-cap">{{ m.helpersH }}</span>
-        <div class="hm-grp">{{ item("hand", m.moreItems.whoStarts, v.whoStarts) }}{{ item("sheet", m.moreItems.sheetsOnline, v.sheets) }}{{ item("die", m.moreItems.diceOnline, "", "", true, m) }}</div>
-        <span class="hn-cap">{{ m.learnH }}</span>
-        <div class="hm-grp">{{ item("print", m.moreItems.print, "", m.moreItems.printSub, true, m) }}{{ item("quiz", m.moreItems.quiz, "", m.moreItems.quizSub, true, m) }}</div>
-        <span class="hn-cap">{{ m.hostelgamesH }}</span>
-        <div class="hm-grp">{{ item("offline", m.moreItems.offline, v.offline, m.moreItems.offlineSub) }}</div>
+        {%- for group in v.more %}
+        <span class="hn-cap">{{ group.h }}</span>
+        <div class="hm-grp">{% for e in group.items %}{{ entry(e, m) }}{% endfor %}</div>
+        {%- endfor %}
       </div>
     </details>
 

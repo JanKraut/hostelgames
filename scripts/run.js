@@ -4,7 +4,7 @@
 //
 //   npm start -- cabo        dev server of games/cabo (npm start -- hub: start page)
 //   npm run build -- cabo    check + build of games/cabo only (npm run build without a name: everything)
-//   npm test -- cabo         tests of games/cabo (without a name: core unit tests + every game)
+//   npm test -- cabo         tests of games/cabo (without a name: core unit tests, the hub and every game)
 //   npm run check -- cabo    translations of games/cabo (without a name: hub + every game)
 //
 // Extra arguments after the name go to the tool, e.g. npm test -- cabo --grep "rules page".
@@ -37,6 +37,8 @@ function runSite(slug, args) {
 if (!name) {
   if (script === "test") {
     run(["npm", "test", "--workspace=@hostelgames/core"], ROOT);
+    console.log("\n▶ hub: test");
+    runSite("hub", []);
   } else if (script === "check") {
     runSite("hub", []);
   } else {

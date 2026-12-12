@@ -10,6 +10,8 @@ import { readFileSync } from "node:fs";
 import allGames, { CATEGORIES, GROUP_MIN, QUICK_MAX, gameTags, gameTitle, minutesOf, visibleGames } from "@hostelgames/core/games";
 import { LANGUAGES, LANGUAGE_CODES, createLanguages } from "@hostelgames/core/languages";
 import { hubRoutes, translatedSubpaths } from "@hostelgames/core/routes";
+import { GUIDE_DIR, guideArticles, guideRoutes } from "./guide.js";
+import { PAGES, PAGE_KEYS, TYPES, pageProblems, shownPages } from "./pages.js";
 import { hubView } from "./view.js";
 
 const HUB_JSON = new URL("../hub.json", import.meta.url);
@@ -37,23 +39,14 @@ export function hubLanguages(site, games = allGames()) {
 
 // ---------- The hub's own pages ----------
 
-/**
- * The hub's own pages besides the start page (text pages and tools). Each page has a folder below
- * every language folder, translated per language: <key>.slug in the hub's i18n, e.g.
- * hostelgames.com/who-goes-first/ and hostelgames.com/de/wer-faengt-an/.
- * Texts of a page: <key> in the hub's i18n (slug, seoT, seoD, h1, sub, …).
- *
- * New page: add its key here, create hub/src/<name>.njk (front matter: pagination over routes.page.<key>
- * with alias route, layout: layouts/hub.njk – address and title come from the routes) and its texts in
- * their own file per language: i18n/en/<key>.json, i18n/de/<key>.json (file name = key).
- *
- * Filter pages ("Find" menu): az, quick, two, groups, language, players, online, nogear; online score
- * sheets: sheets; category pages: cards, dice, drinking – see hubFilters.
- */
-export const HUB_PAGES = ["offline", "whoStarts", "az", "quick", "two", "groups", "language", "players", "online", "nogear", "sheets", "cards", "dice", "drinking"];
+/** Keys of the hub's own pages besides the start page, in the order of the register (hub/lib/pages.js);
+ *  a site builds those of shownPages (no drafts on hostelgames.com). */
+export const HUB_PAGES = PAGE_KEYS;
 
 /**
- * { list: [{ key }], subpaths(key), url(key, lang) } for the templates.
+ * { list: [page …], byType, subpaths(key), url(key, lang) } for the templates.
+ *   list            the pages of the register (hub/lib/pages.js) with key, type and what the type needs
+ *   byType.<type>   one route per page of that type and language, with its page (pagination of hub/src/<type>.njk)
  *   subpaths(key)   folder of a page in every language: { en: "who-goes-first/", de: "wer-faengt-an/" }
  *   url(key, lang)  address of a page in a language (e.g. "/de/schnelle-spiele/"), "" if there is no
  *                   such page (menu entries without a page)
@@ -61,19 +54,30 @@ export const HUB_PAGES = ["offline", "whoStarts", "az", "quick", "two", "groups"
  * Games without a domain of their own sit in the same place (hostelgames.com/kniffel/). A clash is
  * unlikely, but this throws if a folder is a game's path or a language code.
  */
-export function hubPages(languages, games = allGames()) {
-  const list = HUB_PAGES.map((key) => ({ key }));
+export function hubPages(languages, games = allGames(), { pages = PAGES } = {}) {
+  const problems = pageProblems(PAGES);
+  if (problems.length) throw new Error(`hub/lib/pages.js:\n  ${problems.join("\n  ")}`);
+  const list = pages;
+  const keys = pages.map((page) => page.key);
+  const routes = hubRoutes(languages, keys);
   const subpaths = (key) => translatedSubpaths(languages, key);
   const taken = new Map(games.map((game) => [game.path, game.slug]));
-  for (const key of HUB_PAGES) {
+  for (const key of keys) {
     for (const [code, folder] of Object.entries(subpaths(key))) {
       const slug = folder.slice(0, -1);
       if (taken.has(slug)) throw new Error(`hub: ${key}.slug (${code}) "${slug}" is the path of game ${taken.get(slug)}`);
       if (LANGUAGE_CODES.includes(slug)) throw new Error(`hub: ${key}.slug (${code}) "${slug}" is a language code`);
     }
   }
-  const url = (key, lang) => (HUB_PAGES.includes(key) ? lang.path + subpaths(key)[lang.code] : "");
-  return { list, subpaths, url };
+  const url = (key, lang) => (keys.includes(key) ? lang.path + subpaths(key)[lang.code] : "");
+  const byType = Object.fromEntries(
+    // Every type, also without a page on this site (a draft on hostelgames.com): its template builds nothing then.
+    TYPES.map((type) => [
+      type,
+      pages.filter((page) => page.type === type).flatMap((page) => routes.page[page.key].map((route) => ({ ...route, page, tag: page.tag }))),
+    ]),
+  );
+  return { list, byType, routes, subpaths, url };
 }
 
 // ---------- Start page ----------
@@ -84,13 +88,6 @@ export const hubCategories = (games) => CATEGORIES.map((key) => ({ key, games: g
 
 // ---------- Filter pages ----------
 
-// Page key (texts: <key> in the hub's i18n, slug in HUB_PAGES) → tag it lists
-const TAG_PAGES = { quick: "quick", two: "two", groups: "groups", online: "online", nogear: "nogear" };
-
-// Games without a folder yet, shown as "coming soon" on a tag page (names: menu.soon.<key>).
-// Category pages take theirs from the menu (MENU).
-const TAG_SOON = { nogear: ["neverhaveiever", "mostlikely", "paranoia"] };
-
 // "By number of players": one section per number from 1 to PLAYERS_MAX, then one for more.
 const PLAYERS_MAX = 10;
 
@@ -98,21 +95,18 @@ const PLAYERS_MAX = 10;
 const liveFirst = (list) => [...list.filter((game) => !game.soon), ...list.filter((game) => game.soon)];
 
 /**
- * Filter pages of the hub ("Find" menu): every game with its filter tags (gameTags, derived from
+ * Games for the list pages of the hub (filter, category, A–Z …; which pages: hub/lib/pages.js): every game with its filter tags (gameTags, derived from
  * game.json), so pages fill themselves – a new game appears on every page it fits.
  *
- *   tagPages, entries   pages that list the games with one tag (filter.njk, one per page and language)
- *   categoryEntries     main category pages (category.njk): card, dice and drinking games
  *   chips               the filter buttons on "All games A–Z" (allgames.njk), in this order
  *   byLang              per language code: all games sorted by their name in that language
- *   tagSoon             per tag page: games that don't exist yet, shown with "soon" (a page may be empty)
  *   players(code)       the games for each number of players (page "By number of players")
  *
  * Games that are not live yet: in the preview linked as usual (marked as draft); on hostelgames.com
  * shown with "soon" and without a link, so the pages don't look empty.
- * games: all games (also drafts), routes: hubRoutes(languages, HUB_PAGES).
+ * games: all games (also drafts).
  */
-export function hubFilters({ site, languages, routes, games = allGames() }) {
+export function hubFilters({ site, languages, games = allGames() }) {
   const tagged = games.map(({ dir, ...game }) => ({
     ...game,
     tags: gameTags(game),
@@ -134,10 +128,6 @@ export function hubFilters({ site, languages, routes, games = allGames() }) {
   const withTags = (code, tags) => liveFirst(byLang[code].filter((game) => tags.every((tag) => game.tags.includes(tag))));
 
   return {
-    tagPages: Object.keys(TAG_PAGES),
-    // One route per tag page and language (with its tag), for the pagination in filter.njk
-    entries: Object.entries(TAG_PAGES).flatMap(([key, tag]) => routes.page[key].map((route) => ({ ...route, tag }))),
-    tagSoon: TAG_SOON,
     /** Sections of "By number of players": { n: 1 … PLAYERS_MAX, or "more" for larger groups, games }. */
     players(code) {
       const known = byLang[code].filter((game) => game.players);
@@ -149,9 +139,6 @@ export function hubFilters({ site, languages, routes, games = allGames() }) {
       return sections;
     },
     playersMax: PLAYERS_MAX,
-    // One route per category page and language, for the pagination in category.njk.
-    // Page key = category key (texts: cards, dice, drinking in the hub's i18n).
-    categoryEntries: CATEGORIES.flatMap((key) => routes.page[key].map((route) => ({ ...route, tag: key }))),
     // Tags offered on a category page as "narrow it down" links (to the A–Z list with ?c=…&f=…)
     refine: ["two", "groups", "quick", "scoresheet"],
     /** Games of a language with all the given tags (e.g. ["dice", "scoresheet"]); live ones first. */
@@ -263,18 +250,24 @@ export function hubData(site) {
     const all = allGames();
     const languages = hubLanguages(site, all);
     const games = visibleGames(site).map(({ dir, ...game }) => game);
-    const hubpages = hubPages(languages, all);
-    const routes = hubRoutes(languages, HUB_PAGES);
+    const hubpages = hubPages(languages, all, { pages: shownPages(site) });
+    const routes = hubpages.routes;
+    // Guide: articles from hub/guide/ below the folder of the page "guide" (only if the site builds it)
+    const articles = hubpages.list.some((page) => page.key === "guide")
+      ? guideArticles(languages, { dir: GUIDE_DIR, indexable: site.indexable, gameSlugs: all.map((game) => game.slug) })
+      : [];
+    const guide = { articles, routes: articles.length ? guideRoutes(languages, articles, hubpages.subpaths("guide")) : [] };
     const data = {
       site,
       languages,
       games,
       categories: hubCategories(games),
-      filters: hubFilters({ site, languages, routes, games: all }),
+      filters: hubFilters({ site, languages, games: all }),
       filterLimits: FILTER_LIMITS,
       hubpages,
       menu: hubMenu(games),
       routes,
+      guide,
     };
     cache.set(site, { ...data, views: hubView(data) });
   }

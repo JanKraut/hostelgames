@@ -10,6 +10,13 @@ test("plan: only the changed game is tested", () => {
   assert.equal(plan({ files: ["packages/core/assets/css/01-tokens.css"] }).games.length > 1, true);
 });
 
+test("plan: the hub is tested whenever it changes, games in their own folder", () => {
+  const onlyHub = plan({ files: ["hub/src/index.njk"] });
+  assert.deepEqual(onlyHub.games, []);
+  assert.deepEqual(onlyHub.tests, [{ slug: "hub", dir: "hub", shard: "1/1" }]);
+  assert.deepEqual(plan({ files: ["games/cabo/src/rules.njk"] }).tests.map((t) => t.dir), ["games/cabo", "hub"]);
+});
+
 test("plan: a new game only counts for itself and the hub", () => {
   const result = plan({ files: ["games/cabo/game.json", "README.md"] });
   assert.deepEqual(result.games, ["cabo"]);

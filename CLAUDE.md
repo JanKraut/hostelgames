@@ -8,7 +8,7 @@ Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.m
   Hero, Steckbrief, Karten (`card.njk`), Würfel (`dice.njk`), Bausteine (`blocks.njk`), Quiz
   (`quiz.njk`), 404-Seite, Teilen-Box, Sprachmenü, Footer, Tracking, `check-i18n` und `siteTests`.
   Gemeinsames gehört hierher, nicht ins Spiel.
-- `hub/` hostelgames.com, listet `games/*/game.json`.
+- `hub/` hostelgames.com, listet `games/*/game.json`. **Neue Hub-Seite:** Eintrag im Seitenregister `hub/lib/pages.js` (Typ, Abschnitte, Menü/Footer) und Texte `hub/i18n/<code>/<key>.json` – keine eigene Vorlage. **Artikel im Guide:** `hub/guide/<id>/<code>.md`, Aufbau in `docs/vorlage-guide-artikel.md`.
 - `games/<slug>/` ein Spiel mit eigener `CLAUDE.md` (nur Spielregeln, feste Begriffe und
   Regeln für Besonderheiten). Welche Dateien besonders sind, steht nur im `README.md` des Spiels.
   `game.json` ist die einzige Quelle für `category`, `domain`, `status`, `languages`, `pages` und
@@ -22,7 +22,7 @@ Neues Spiel: `npm run new-game -- <slug> --name "Name" [--family trick|shedding|
 `TODO`-Texte (de + en, `npm run check -- <slug>` listet sie), `CLAUDE.md` und Bilder füllen. Kein anderes Spiel als Vorlage lesen.
 Verfügbare Core-Makros, CSS-Klassen, Tokens, Standard-Keys und Quiz-/Block-Helfer: `docs/core-components.md` (statt `packages/core/` einzeln zu lesen).
 
-Vor jedem Commit: `npm run check -- <slug>`, `npm run build -- <slug>`, `npm test -- <slug>`.
+Vor jedem Commit: `npm run check -- <slug>`, `npm run build -- <slug>`, `npm test -- <slug>` (am Hub: `hub` statt `<slug>`).
 
 Lesesperre (`.claude/settings.json`): `package-lock.json`, `_site/`, Bilder (`*.png`, `*.ico`) und die
 erzeugten `logomark*.njk` nicht lesen (Logo neu: `packages/core/scripts/build-logo.py`).

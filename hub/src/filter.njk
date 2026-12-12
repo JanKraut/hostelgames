@@ -1,62 +1,36 @@
 ---
 pagination:
-  data: filters.entries
+  data: hubpages.byType.filter
   size: 1
   alias: route
 layout: layouts/hub.njk
 ---
-{%- from "blocks.njk" import secnav, faq -%}
-{%- from "gametiles.njk" import gameTiles -%}
-{#- Filter page listing every game with one tag (_data/filters.js, tags from game.json via
+{#- Filter page (type "filter" in hub/lib/pages.js) listing every game with one tag (tags from game.json via
     gameTags in @hostelgames/core/games): "Quick games", "For 2 players", "For large groups",
     "Play online", "Without cards or dice". A page may be empty (text filter.empty) and may list
-    games that don't exist yet (filters.tagSoon).
+    games that don't exist yet (soon in the register).
     Same template for every such page; texts under <key> in the hub's i18n plus the shared
-    texts under `filter`. Thresholds ({max}, {min}) come from core (QUICK_MAX, GROUP_MIN). -#}
+    texts under `filter`. Thresholds ({max}, {min}) come from core (QUICK_MAX, GROUP_MIN).
+    Games, heading, about text: hub/lib/view.js filter; frame: listpage.njk. -#}
+{%- from "listpage.njk" import listPage, comingSoon -%}
+{%- from "gametiles.njk" import gameTiles -%}
 {%- set t = lang.t -%}
 {%- set p = t[route.key] -%}
 {%- set f = t.filter -%}
-{#- Games, heading, games coming soon and the about text with the thresholds: hub/lib/view.js filter. -#}
 {%- set v = views.filter(route, lang) -%}
-{%- set list = v.list -%}
-
-{{ secnav(t.navLabel, t.navMore, [
-  ["games", f.gamesNav],
-  ["about", p.aboutNav],
-  ["faq", f.faqNav]
-]) }}
-
-<main class="wrap">
+{% call listPage(lang, textKey, v.nav, p, v.about) %}
   <section id="games">
     <h2>{{ v.heading }}</h2>
     <p class="lead">{{ p.lead | safe }}</p>
-    {%- if list.length %}
+    {%- if v.list.length %}
     {#- "Play online": the tiles open the game itself (page play/), not its rules -#}
-    {{ gameTiles(list, lang, t, site, "", v.sub) }}
+    {{ gameTiles(v.list, lang, t, site, "", v.sub) }}
     {%- else %}
     <p class="fempty">{{ f.empty }}</p>
     {%- endif %}
     {%- if v.soonNote %}
     <p class="hubnote">{{ f.soonNote }}</p>
     {%- endif %}
-    {%- if v.coming.length %}
-    <h3 class="refine-h">{{ f.comingH }}</h3>
-    <ul class="glinks">
-      {%- for name in v.coming %}
-      <li><span class="glink glink-soon">{{ name }} <small>{{ t.menu.soonBadge }}</small></span></li>
-      {%- endfor %}
-    </ul>
-    {%- endif %}
+    {{ comingSoon(v.coming, t) }}
   </section>
-
-  <section id="about">
-    <h2>{{ p.aboutH }}</h2>
-    {%- for para in v.about %}
-    <p>{{ para | safe }}</p>
-    {%- endfor %}
-  </section>
-
-  {{ faq(p) }}
-
-  {% include "filterlinks.njk" %}
-</main>
+{% endcall %}

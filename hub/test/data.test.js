@@ -84,8 +84,25 @@ test("all data of the hub from the repo", () => {
     assert.ok(v.footer(lang).games.length);
     assert.ok(v.az(lang).groups.length);
     assert.ok(v.start(lang).categories.length);
-    assert.equal(v.players(lang).at(-1).id, "players-more");
+    assert.equal(v.players(lang).sections.at(-1).id, "players-more");
   }
-  // Each filter page per language, each with its tag
-  assert.ok(data.filters.entries.every((route) => route.tag));
+  // One route per page of each type and language, each with its page from the register
+  for (const [type, list] of Object.entries(data.hubpages.byType)) {
+    assert.ok(list.length >= data.languages.length, type);
+    for (const route of list) assert.equal(route.page.type, type);
+  }
+  assert.ok(data.hubpages.byType.filter.every((route) => route.tag));
+});
+
+test("structured data: website on the start page, FAQ and lists on the other pages", () => {
+  const data = hubData(createSite(null));
+  const de = data.languages.find((l) => l.code === "de");
+  const start = data.routes.start.find((r) => r.lang.code === "de");
+  assert.deepEqual(data.views.structuredData(start, de).map((b) => b["@type"]), ["WebSite"]);
+  const quick = data.hubpages.byType.filter.find((r) => r.key === "quick" && r.lang.code === "de");
+  const blocks = data.views.structuredData(quick, de);
+  assert.deepEqual(blocks.map((b) => b["@type"]), ["ItemList", "FAQPage"]);
+  assert.equal(blocks[1].mainEntity.length, de.t.quick.faq.length);
+  assert.doesNotMatch(JSON.stringify(blocks[1]), /<[a-z]/, "answers without HTML");
+  for (const item of blocks[0].itemListElement) assert.match(item.url, /^https:\/\//);
 });

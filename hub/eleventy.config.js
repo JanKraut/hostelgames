@@ -3,7 +3,7 @@ import { visibleGames } from "@hostelgames/core/games";
 import site from "./src/_data/site.js";
 import { hubData } from "./lib/data.js";
 
-const { languages, hubpages: hubPages, views } = hubData(site);
+const { languages, hubpages: hubPages, views, guide } = hubData(site);
 
 export default function (eleventyConfig) {
   // No service worker on the hub: each game has its own one below /<game>/.
@@ -17,7 +17,7 @@ export default function (eleventyConfig) {
     sitemap: {
       languages,
       games: visibleGames(site).filter((game) => !game.domain),
-      paths: hubPages.list.map((page) => hubPages.subpaths(page.key)),
+      paths: [...hubPages.list.map((page) => hubPages.subpaths(page.key)), ...guide.routes.filter((r) => r.lang.code === "en").map((r) => r.subpaths)],
     },
   });
   // What each template shows (hub/lib/view.js): a global, so imported macros (gametiles.njk …) see it too.

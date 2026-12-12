@@ -1,4 +1,5 @@
 {
   "domain": "https://hostelgames.com",
-  "languages": ["en", "de", "es"]
+  "languages": ["en", "de", "es"],
+  "strict": ["en", "de"]
 }

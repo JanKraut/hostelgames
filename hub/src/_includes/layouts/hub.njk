@@ -17,11 +17,15 @@
 {%- endif %}
 {#- Addresses of the page and the folder of the page in every language (subpaths: language menu and
     redirect): hub/lib/view.js head. #}
-{%- set h = views.head(lang, textKey, subpath) %}
+{%- set h = views.head(lang, textKey, subpath, route) %}
 {%- set subpaths = h.subpaths %}
 <link rel="canonical" href="{{ h.canonical }}">
 {%- for a in h.alternates %}
 <link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ a.href }}">
+{%- endfor %}
+{#- Structured data (schema.org): website, FAQ, lists of games or articles, article – hub/lib/view.js structuredData. #}
+{%- for data in views.structuredData(route, lang) %}
+<script type="application/ld+json">{{ data | dump | safe }}</script>
 {%- endfor %}
 <script>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 {%- if lang.path == "/" %}

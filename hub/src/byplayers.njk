@@ -1,38 +1,32 @@
 ---
 pagination:
-  data: routes.page.players
+  data: hubpages.byType.players
   size: 1
   alias: route
 layout: layouts/hub.njk
 ---
-{%- from "blocks.njk" import secnav, faq -%}
+{#- Games by number of players (type "players" in hub/lib/pages.js): one section per number from 1 to
+    the maximum and one for larger groups, from "players" in game.json. A number without
+    games still shows (text players.noGame). Texts under `players`.
+    Sections: hub/lib/view.js players; frame: listpage.njk. -#}
+{%- from "listpage.njk" import listPage -%}
 {%- from "gametiles.njk" import gameLinks -%}
-{#- Games by number of players (_data/filters.js → players): one section per number from 1 to
-    filters.playersMax and one for larger groups, from "players" in game.json. A number without
-    games still shows (text players.noGame). Texts under `players`. -#}
 {%- set t = lang.t -%}
 {%- set p = t.players -%}
 {%- set f = t.filter -%}
-{#- Sections with heading, jump label and count: hub/lib/view.js players. -#}
-{%- set sections = views.players(lang) -%}
-
-{{ secnav(t.navLabel, t.navMore, [
-  ["numbers", p.listNav],
-  ["faq", f.faqNav]
-]) }}
-
-<main class="wrap">
+{%- set v = views.players(lang) -%}
+{% call listPage(lang, textKey, v.nav, p) %}
   <section id="numbers">
     <h2>{{ p.listH }}</h2>
     <p class="lead">{{ p.lead | safe }}</p>
     <ul class="numjump">
-      {%- for sec in sections %}
+      {%- for sec in v.sections %}
       <li><a href="#{{ sec.id }}">{{ sec.jump }}</a></li>
       {%- endfor %}
     </ul>
   </section>
 
-  {%- for sec in sections %}
+  {%- for sec in v.sections %}
   <section id="{{ sec.id }}" class="langsec">
     <h2>{{ sec.heading }}</h2>
     {%- if sec.games.length %}
@@ -43,8 +37,4 @@ layout: layouts/hub.njk
     {%- endif %}
   </section>
   {%- endfor %}
-
-  {{ faq(p) }}
-
-  {% include "filterlinks.njk" %}
-</main>
+{% endcall %}

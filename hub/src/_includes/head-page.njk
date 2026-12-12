@@ -1,6 +1,7 @@
 {#- Header of every other hub page below the header row (frame and header row: layouts/hub.njk):
-    heading <textKey>.h1, intro <textKey>.sub (empty = none). -#}
-{%- set p = lang.t[textKey] -%}
+    heading <textKey>.h1, intro <textKey>.sub (empty = none); an article of the Guide its title and description
+    (hub/lib/view.js pageHead). -#}
+{%- set p = views.pageHead(route, lang) -%}
     <h1>{{ p.h1 | safe }}</h1>
     {%- if p.sub %}
     <p>{{ p.sub | safe }}</p>

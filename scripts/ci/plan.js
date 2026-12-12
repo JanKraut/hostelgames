@@ -81,9 +81,11 @@ export function plan({ files, all = false }) {
   }
   const deploy = sites.filter((site) => (site.slug === "hub" ? hubChanged : changed.some((game) => game.slug === site.slug)));
 
-  const tests = changed.flatMap((game) => {
-    const total = Math.max(1, Number(game.testShards ?? 1));
-    return Array.from({ length: total }, (_, i) => ({ slug: game.slug, shard: `${i + 1}/${total}` }));
+  // Browser tests of each changed site (the hub too), split into shards (testShards in game.json / hub.json).
+  const tested = [...changed.map((game) => ({ ...game, dir: `games/${game.slug}` })), ...(hubChanged ? [{ ...hub, dir: "hub" }] : [])];
+  const tests = tested.flatMap((site) => {
+    const total = Math.max(1, Number(site.testShards ?? 1));
+    return Array.from({ length: total }, (_, i) => ({ slug: site.slug, dir: site.dir, shard: `${i + 1}/${total}` }));
   });
 
   return {

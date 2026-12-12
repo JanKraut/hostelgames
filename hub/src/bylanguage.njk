@@ -1,28 +1,22 @@
 ---
 pagination:
-  data: routes.page.language
+  data: hubpages.byType.languages
   size: 1
   alias: route
 layout: layouts/hub.njk
 ---
-{%- from "blocks.njk" import secnav, faq -%}
-{%- from "gametiles.njk" import gameLinks -%}
-{#- Games by language (_data/filters.js → languages): every language some game offers
+{#- Games by language (type "languages" in hub/lib/pages.js): every language some game offers
     ("languages" in game.json; names and flags from @hostelgames/core/languages), with its games.
-    The tiles link straight to that language version of the game. Texts under `language`. -#}
+    The tiles link straight to that language version of the game. Texts under `language`.
+    Languages and counts: hub/lib/view.js languages; frame: listpage.njk. -#}
+{%- from "listpage.njk" import listPage -%}
+{%- from "gametiles.njk" import gameLinks -%}
 {%- set t = lang.t -%}
 {%- set p = t.language -%}
 {%- set f = t.filter -%}
-{#- Languages with their games and counts: hub/lib/view.js languages. -#}
 {%- set v = views.languages(lang) -%}
 {%- set langs = v.langs -%}
-
-{{ secnav(t.navLabel, t.navMore, [
-  ["languages", p.listNav],
-  ["faq", f.faqNav]
-]) }}
-
-<main class="wrap">
+{% call listPage(lang, textKey, v.nav, p) %}
   <section id="languages">
     <h2>{{ v.heading }}</h2>
     <p class="lead">{{ p.lead | safe }}</p>
@@ -40,8 +34,4 @@ layout: layouts/hub.njk
     {{ gameLinks(l.games, lang, t, site, l.code) }}
   </section>
   {%- endfor %}
-
-  {{ faq(p) }}
-
-  {% include "filterlinks.njk" %}
-</main>
+{% endcall %}
