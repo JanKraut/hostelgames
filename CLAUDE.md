@@ -40,7 +40,7 @@ erzeugten `Logomark*.astro` nicht lesen (Logo neu: `packages/core/scripts/build-
 - **Weiter-Kästen und Teilen-Box** setzt der Core auf jeder Seite (`packages/core/lib/next.js`) – nie selbst bauen.
 - **Live gehen:** Neue Spiele bleiben `draft`, bis Jan sie freigibt (`status` in `game.json` nur auf Wunsch von Jan ändern).
 - **Kein Spiel gegen Bots (`play`, Engine, Bots), solange Jan es nicht ausdrücklich für dieses Spiel sagt** – auch nicht als Entwurf oder Vorbereitung.
-- **Eigene Grafik oder Funktion eines Spiels** (z. B. Becher bei King’s Cup, Block bei Kniffel) bleibt
+- **Eigene Grafik oder Funktion eines Spiels** (z. B. der Kartenring bei King’s Cup) bleibt
   im Spiel. Braucht ein zweites Spiel dasselbe, Jan vorschlagen, es in den Core zu verschieben
   (offene Punkte: `packages/core/README.md`).
 

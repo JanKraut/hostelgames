@@ -105,7 +105,7 @@ Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML g
 ## Core-CSS-Klassen (ohne eigenes CSS nutzbar)
 
 - **Basis (`02-base`):** `.wrap`, `.lead`, `h3.sub`, `h3.sub.first`, `.js-only`.
-- **Karten & Würfel (`03-cards-dice`):** `.card` (`--w: 96px`, `.sm` 58px, `.xs` 44px, `.r`, `.gold`, `.back`), `.row`, `.stack`, `.wood`, `.die` (`--d: 52px`, `.sm` 40px, `.xs` 30px, `.fs` 24px, `.held`, `.open`), `.dicerow`, `.throw` (bis 6 Würfel im Hero), `.fs-cards`, `.fs-dice`, `.fs-sheet` (SVG-Stil).
+- **Spielmaterial (`03-game-pieces`):** `.card` (`--w: 96px`, `.sm` 58px, `.xs` 44px, `.r`, `.gold`, `.back`, `.sh` Shithead-Karte), `.row`, `.stack`, `.wood`, `.cup` (Becher, SVG-Stil), `.die` (`--d: 52px`, `.sm` 40px, `.xs` 30px, `.fs` 24px, `.held`, `.open`), `.dicerow`, `.throw` (bis 6 Würfel im Hero), `.fs-cards`, `.fs-dice`, `.fs-sheet` (SVG-Stil).
 - **Regel- & Strategieblöcke (`09-blocks`):**
   - `.fan` (4 Karten im Hero), `.ranks` + `.rankscale` (`--ranks-n: 13`, `--ranks-gap: -16px`)
   - `.rulecards` (`.two` = 2 Spalten ab 34rem) > `.rulecard` (`.wide` = volle Breite), `.note` (gedämpfter Hinweis), `.rules strong`
