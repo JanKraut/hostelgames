@@ -17,7 +17,7 @@ import { rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import games from "../packages/core/lib/games.js";
-import { PAGES_ORIGIN, PAGES_PREFIX } from "../packages/core/lib/site.js";
+import { PAGES_ORIGIN, PAGES_PREFIX, gamesInBuild } from "../packages/core/lib/site.js";
 import { ROOT, commands, site } from "./lib/sites.js";
 
 // npm run build -- <slug>: only that game (or the hub), as for its own domain.
@@ -35,8 +35,7 @@ function run(label, cwd, args) {
   }
 }
 
-const indexable = !(process.env.SITE_ORIGIN ?? PAGES_ORIGIN).includes("github.io");
-const built = games().filter((game) => !indexable || (game.status === "live" && !game.domain));
+const built = gamesInBuild(games(), process.env.SITE_ORIGIN ?? PAGES_ORIGIN);
 
 // Translation check of every site, then one build of all of them.
 for (const name of ["hub", ...built.map((game) => game.slug)]) {

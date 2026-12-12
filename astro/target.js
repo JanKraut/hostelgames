@@ -21,7 +21,7 @@ import { createLanguages } from "../packages/core/lib/languages.js";
 import { createNav } from "../packages/core/lib/nav.js";
 import { assetVersion, siteFilesOf } from "../packages/core/lib/output.js";
 import { gameRoutes } from "../packages/core/lib/routes.js";
-import { PAGES_ORIGIN, PAGES_PREFIX, createSite } from "../packages/core/lib/site.js";
+import { PAGES_ORIGIN, PAGES_PREFIX, createSite, gamesInBuild } from "../packages/core/lib/site.js";
 import { hubData } from "../hub/lib/data.js";
 
 export const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -107,8 +107,7 @@ async function makeTarget(env) {
   if (name === "all") {
     const origin = env.SITE_ORIGIN ?? PAGES_ORIGIN;
     const prefix = folderPrefix(env.SITE_PATH_PREFIX ?? PAGES_PREFIX);
-    const indexable = !origin.includes("github.io");
-    const games = allGames().filter((game) => !indexable || (game.status === "live" && !game.domain));
+    const games = gamesInBuild(allGames(), origin);
     const sites = [hubSite({ origin, pathPrefix: prefix }, ""), ...games.map((game) => gameSite(game, { origin, pathPrefix: `${prefix}${game.path}/` }, `${game.path}/`))];
     return { name, base: prefix, outDir: join(ROOT, "_site"), sites };
   }

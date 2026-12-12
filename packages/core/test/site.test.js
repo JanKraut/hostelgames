@@ -2,7 +2,7 @@
 // Run: npm test -w @hostelgames/core
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createSite } from "../lib/site.js";
+import { createSite, gamesInBuild, isIndexable } from "../lib/site.js";
 
 const GAME = new URL("../../../games/shithead/game.json", import.meta.url);
 
@@ -39,4 +39,17 @@ test("own domain (gets the .htaccess): a game on its domain, the hub on hostelga
   assert.equal(own({ ...main, SITE_PATH_PREFIX: "/shitheadgame/" }, GAME), false);
   assert.equal(own({ SITE_ORIGIN: undefined, SITE_PATH_PREFIX: undefined }, null), false);
   assert.equal(own({ SITE_ORIGIN: undefined, SITE_PATH_PREFIX: undefined }, GAME), false);
+});
+
+test("preview or for visitors: one rule (isIndexable), and which games a build of all sites has", () => {
+  assert.equal(isIndexable("https://jankraut.github.io"), false);
+  assert.equal(isIndexable("https://hostelgames.com"), true);
+  assert.equal(isIndexable("https://shitheadgame.de"), true);
+  const games = [
+    { slug: "a", status: "live" },
+    { slug: "b", status: "draft" },
+    { slug: "c", status: "live", domain: "https://c.de" },
+  ];
+  assert.deepEqual(gamesInBuild(games, "https://jankraut.github.io").map((g) => g.slug), ["a", "b", "c"]);
+  assert.deepEqual(gamesInBuild(games, "https://hostelgames.com").map((g) => g.slug), ["a"]);
 });
