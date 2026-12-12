@@ -35,7 +35,8 @@ export function createSite(gameFile) {
     indexable,
     /** Hub start page in this language if the hub has it, otherwise in English. */
     hubUrl: (code) => (code && code !== "en" && HUB.languages.includes(code) ? `${hubBase}${code}/` : hubBase),
-    // Built for the game's own domain (then e.g. .htaccess with its redirects is added).
-    ownDomain: Boolean(game?.domain) && origin === game.domain.replace(/\/$/, "") && pathPrefix === "/",
+    // Built for its own domain: a game for its domain, the hub for hostelgames.com
+    // (then e.g. .htaccess with its redirects is added).
+    ownDomain: (game ? Boolean(game.domain) && origin === game.domain.replace(/\/$/, "") : origin === HUB.domain.replace(/\/$/, "")) && pathPrefix === "/",
   };
 }

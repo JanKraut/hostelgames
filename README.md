@@ -125,7 +125,8 @@ Jede Seite bekommt Adresse und Pfad-Präfix beim Build über Umgebungsvariablen
 
 `npm run build` legt die Startseite nach `_site/` und jedes Spiel nach `_site/<path>/`, mit passendem
 Präfix. Eine Spiel-Domain baut nur dieses Spiel (Ausgabe in `games/<slug>/_site/`); stimmt die Adresse
-mit `domain` aus seiner `game.json` überein, kommt seine `.htaccess` dazu.
+mit `domain` aus seiner `game.json` überein, kommt seine `.htaccess` dazu. Ebenso bekommt der Hub
+seine `hub/src/.htaccess` nur beim Build für `https://hostelgames.com`.
 Alles auf `github.io` bekommt `noindex` und keine Sitemap.
 
 ## Neues Spiel anlegen

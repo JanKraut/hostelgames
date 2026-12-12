@@ -1,0 +1,24 @@
+# Hetzner webspace (Apache). Only copied into the build for hostelgames.com (same rules as Shithead).
+# Applies to the whole folder, so also to the live games below hostelgames.com/<slug>/.
+
+# Always use HTTPS and the domain without www.
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://hostelgames.com%{REQUEST_URI} [R=301,L]
+
+AddType application/manifest+json .webmanifest
+
+# No "ErrorDocument 404" yet: the hub has no 404 page of its own (only the games below /<slug>/ have one).
+
+<IfModule mod_headers.c>
+  # Fonts and images may be cached for a week …
+  <FilesMatch "\.(woff2|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # … but pages, CSS, scripts, the manifest and the service worker are always
+  # revalidated (cheap thanks to ETags), so every deploy reaches visitors.
+  <FilesMatch "\.(html|css|js|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

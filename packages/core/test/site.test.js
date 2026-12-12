@@ -29,3 +29,14 @@ test("GitHub Pages preview links to the hub preview", () => {
   assert.equal(site.hubUrl("en"), "https://jankraut.github.io/hostelgames/");
   assert.equal(site.hubUrl("de"), "https://jankraut.github.io/hostelgames/de/");
 });
+
+test("own domain (gets the .htaccess): a game on its domain, the hub on hostelgames.com", () => {
+  const own = (env, file) => withEnv(env, () => createSite(file)).ownDomain;
+  const main = { SITE_ORIGIN: "https://hostelgames.com", SITE_PATH_PREFIX: "/" };
+  assert.equal(own({ SITE_ORIGIN: "https://shitheadgame.de", SITE_PATH_PREFIX: "/" }, GAME), true);
+  assert.equal(own(main, null), true);
+  // A game below hostelgames.com/<slug>/ and every GitHub Pages preview: no .htaccess.
+  assert.equal(own({ ...main, SITE_PATH_PREFIX: "/shitheadgame/" }, GAME), false);
+  assert.equal(own({ SITE_ORIGIN: undefined, SITE_PATH_PREFIX: undefined }, null), false);
+  assert.equal(own({ SITE_ORIGIN: undefined, SITE_PATH_PREFIX: undefined }, GAME), false);
+});
