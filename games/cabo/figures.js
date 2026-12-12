@@ -1,5 +1,5 @@
 // Daten der Sonderfälle von Cabo: welche Karten und Werte eine Grafik zeigt. Das Markup steht in den
-// Seitendateien (src/rules.njk, src/strategy.njk, src/quickstart.njk), dort aufgerufen als figures.<name>(lang.t).
+// Seitendateien (figures/rules.astro, figures/strategy.astro, figures/quickstart.astro), dort aufgerufen als figures.<name>(t).
 import { cardValues } from "@hostelgames/core/figures";
 
 /** Regeln: Kartenwerte A = 1 … K = 13, der rote König 0 (beste Karte, hervorgehoben). */

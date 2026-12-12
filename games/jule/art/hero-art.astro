@@ -1,0 +1,6 @@
+---
+// Picture in the big header (core components/HeadHero.astro), between the intro and the goal.
+// Die sechs Zahlen des Hinwegs, eine nach der anderen.
+import { Die } from "@hostelgames/core/components";
+---
+<div class="throw" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((n) => <Die n={n} />)}</div>

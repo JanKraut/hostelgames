@@ -1,5 +1,5 @@
 // Daten der Sonderfälle von King’s Cup: welche Karten und Texte eine Grafik zeigt. Das Markup steht in den
-// Seitendateien (src/rules.njk, src/strategy.njk, src/quickstart.njk), dort aufgerufen als figures.<name>(lang.t).
+// Seitendateien (figures/rules.astro, figures/strategy.astro, figures/quickstart.astro), dort aufgerufen als figures.<name>(t).
 import { escapeHtml, textCards } from "@hostelgames/core/figures";
 
 /** Die 13 Ränge: [Rang, id der Texte (c_<id>H / c_<id>P), Farbe]. */

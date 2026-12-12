@@ -1,0 +1,33 @@
+---
+// Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
+import { Die, Odds } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+const s = t.strategy;
+---
+{/* Plus-Minus-Rechnung: Soll ist dreimal jede Zahl. Beispiel-Block mit Ergebnis je Feld. */}
+{name === "par" && (
+<figure class="par">
+  <figcaption>{s.parH}</figcaption>
+  <ol class="par-rows" role="list">
+    {figures.par(t).map((row) => (
+    <li>
+      <Die n={row.n} size="xs" />
+      <b>{row.name}</b>
+      <span class="par-got">{row.got} × {row.n} = {row.total}</span>
+      <span class={row.kind ? `par-diff ${row.kind}` : "par-diff"}>{row.diff}</span>
+    </li>
+    ))}
+  </ol>
+  <p class="par-sum"><span>{s.parSum}</span><b>69 · +6</b></p>
+</figure>
+)}
+{name === "keep" && <Odds items={figures.keep(t)} />}
+{name === "strikeOrder" && (
+<ol class="strike-order">
+  {s.strike.map((item) => (
+  <li><Fragment set:html={item} /></li>
+  ))}
+</ol>
+)}

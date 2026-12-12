@@ -1,4 +1,0 @@
-{#- Picture in the fact sheet box "What you need" (core includes/factsheet-gear.njk). -#}
-{%- from "dice.njk" import die, sheetIcon -%}
-<span class="fs-dice">{% for n in [1, 3, 5, 2, 6] %}{{ die(n, "fs") }}{% endfor %}</span>
-{{ sheetIcon() }}

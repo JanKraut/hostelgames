@@ -4,20 +4,20 @@ Webseite zum Kartenspiel Shithead (**Shithead in 3 minutes**), erstes Spiel im M
 [hostelgames](../../README.md).
 
 ```sh
-# Build für die eigene Domain (inkl. src/.htaccess):
-SITE_ORIGIN=https://shitheadgame.de SITE_PATH_PREFIX=/ npm run build:shithead
+# Build für die eigene Domain (inkl. .htaccess):
+SITE_ORIGIN=https://shitheadgame.de SITE_PATH_PREFIX=/ npm run build -- shithead
 ```
 
 ## Besonderheiten
 
 | Pfad | Inhalt |
 | --- | --- |
-| `src/play.njk`, `src/assets/game/` | Spiel gegen Bots im Core-Rahmen (`play.njk`, `play.js`, `play.css` aus dem Core): hier nur der Tisch (`playTable`), `engine.js`, `bots.js`, `ui.js`, `fx.js`, `game.css` |
-| `src/assets/quiz.js` | Shithead-Regel (`deal`, `judge`) für das Übungsquiz aus dem Core |
-| `src/_includes/factsheet-players.njk`, `factsheet-gear.njk` | Shithead-Steckbrief-Overrides (Decks statt Text, Karten mit Joker) |
-| `src/_includes/notfound-art.njk`, `shithead-card.njk` | 404-Grafik, Shithead-Karte (Haufen statt Wert/Farbe) |
-| `src/favicon.ico`, `src/.htaccess` | Root-Dateien (klassisches Favicon, Apache-Konfiguration nur für eigene Domain) |
-| `src/assets/apple-touch-icon.png`, `icon-*.png`, `og-image.png` | PWA-Icons und Social-Vorschaubild |
+| `pages/play.astro`, `assets/game/` | Spiel gegen Bots im Core-Rahmen (`Play.astro`, `play.js`, `play.css` aus dem Core): hier nur der Tisch (Inhalt von `<Play>`), `engine.js`, `bots.js`, `ui.js`, `fx.js`, `game.css` |
+| `assets/quiz.js` | Shithead-Regel (`deal`, `judge`) für das Übungsquiz aus dem Core |
+| `art/factsheet-players.astro`, `factsheet-gear.astro` | Shithead-Steckbrief-Overrides (Decks statt Text, Karten mit Joker) |
+| `art/notfound-art.astro` | 404-Grafik mit der Shithead-Karte (`ShitheadCard` aus dem Core, Haufen statt Wert/Farbe) |
+| `favicon.ico`, `.htaccess` | Root-Dateien (klassisches Favicon, Apache-Konfiguration nur für eigene Domain) |
+| `assets/apple-touch-icon.png`, `icon-*.png`, `og-image.png` | PWA-Icons und Social-Vorschaubild |
 | `tests/play.spec.js`, `tests/engine.spec.js` | Bot-Spiel-UI-Tests und Engine-/Bot-Simulationen |
 
 ## Gegen Bots spielen

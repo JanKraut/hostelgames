@@ -1,0 +1,47 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+import { Back, Card, CardPoints, Check, DrawPiles, RuleCards } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+const r = t.rules;
+---
+{name === "decks" && (
+<ul class="decks">
+  <li><b>{r.deck1n}</b><span><Fragment set:html={r.deck1} /></span></li>
+  <li><b>{r.deck2n}</b><span><Fragment set:html={r.deck2} /></span></li>
+</ul>
+)}
+{/* Ziehstapel verdeckt, daneben die erste offene Karte. */}
+{name === "drawPiles" && (
+<DrawPiles piles={[
+  { cards: [["back"], ["back"], ["back"]], p: r.tableDraw },
+  { cards: [["9", "♠"]], p: r.tableOpen },
+]} label={r.tableAlt} />
+)}
+{/* Was darf auf die Pik 9? Gleiche Farbe, gleicher Wert, ein Bube – aber nicht das Karo-Ass. */}
+{name === "check" && (
+<Check c={{ q: r.ckQ, top: { cards: [["9", "♠"]], p: r.ckTop }, items: [
+  { ok: true, cards: [["K", "♠"]], p: r.ckYes1 },
+  { ok: true, cards: [["9", "♥"]], p: r.ckYes2 },
+  { ok: true, cards: [["J", "♦"]], p: r.ckYes3 },
+  { ok: false, cards: [["A", "♦"]], p: r.ckNo },
+] }} />
+)}
+{name === "special" && <RuleCards items={figures.special(t)} />}
+{/* Zwei Karten → „Mau“, letzte Karte → „Mau-Mau“. */}
+{name === "calls" && (
+<div class="calls" role="img" aria-label={r.mauAlt}>
+  <div class="call">
+    <div class="call-cards"><Back /></div>
+    <p class="call-word">{r.mauWord1}</p>
+    <p>{r.mauWhen1}</p>
+  </div>
+  <div class="call">
+    <div class="call-cards"><Card rank="Q" suit="♥" size="sm" /></div>
+    <p class="call-word">{r.mauWord2}</p>
+    <p>{r.mauWhen2}</p>
+  </div>
+</div>
+)}
+{name === "scoring" && <CardPoints items={figures.scoring()} size="xs" pip={false} />}

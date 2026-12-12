@@ -1,0 +1,29 @@
+---
+// Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus t.
+import { ChRows, ChTrumps, ChVals } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const r = t.rules;
+const k = t.quick;
+const O = r.rO;
+const U = r.rU;
+const K = r.rK;
+const A = r.rA;
+---
+{/* Die 14 Trümpfe von hoch nach niedrig, in drei Reihen. */}
+{name === "chTrumps" && (
+<ChTrumps rows={[
+  { label: r.trOber, cards: [[O, "♣"], [O, "♠"], [O, "♥"], [O, "♦"]] },
+  { label: r.trUnter, cards: [[U, "♣"], [U, "♠"], [U, "♥"], [U, "♦"]] },
+  { label: r.trHerz, cards: [[A, "♥"], ["10", "♥"], [K, "♥"], ["9", "♥"], ["8", "♥"], ["7", "♥"]] },
+]} label={r.trAlt} />
+)}
+{name === "chVals" && (
+<ChVals items={[
+  { card: [A, "♣"], value: "11", best: true }, { card: ["10", "♠"], value: "10", best: true }, { card: [K, "♥"], value: "4" },
+  { card: [O, "♦"], value: "3" }, { card: [U, "♣"], value: "2" }, { card: ["9–7"], value: "0" },
+]} />
+)}
+{name === "chRows" && <ChRows items={[["1", k.gmSau], ["5", k.gmWenz], ["5", k.gmSolo]]} />}
+{name === "chRows2" && <ChRows items={[["+1", k.scSchneider], ["+2", k.scSchwarz], ["+1", k.scLauf]]} />}

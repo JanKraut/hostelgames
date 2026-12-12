@@ -3,7 +3,7 @@
 Gehört inhaltlich zu mut-im-rucksack.de: beim Design hat Mut im Rucksack das letzte Wort.
 
 ## Besonderheiten
-- `src/quickstart.njk`: Spickzettel muss auf einen Handybildschirm passen, Kopfbereich wie bei den
+- Kurzanleitung (`quickstart` in `game.json`, Sonderfälle in `figures/quickstart.astro`): Spickzettel muss auf einen Handybildschirm passen, Kopfbereich wie bei den
   Regeln.
 - Spiel gegen Bots (Dateien siehe `README.md`): Rahmen (Einstellungen, Spielende, Statistik) kommt aus
   dem Core, im Spiel nur Tisch, Engine, Bots und `ui.js`. Nach Änderungen daran immer die Bot-Tests

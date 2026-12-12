@@ -1,0 +1,42 @@
+---
+// Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
+import { Back, Card, Specials } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const s = t.strategy;
+---
+{/* Merkhilfe: das 2×2-Quadrat immer in fester Reihenfolge als vierstelligen Code lesen. */}
+{name === "memvis" && (
+<figure class="memvis">
+  <figcaption>{s.memExH}</figcaption>
+  <div class="mv-pair" role="img" aria-label={s.memExAlt}>
+    <div class="mv-panel">
+      <p class="mv-title">{s.memBefore}</p>
+      <div class="mv-grid">
+        <Back size="xs" /><Back size="xs" />
+        <Card rank="4" suit="♥" size="xs" /><Card rank="9" suit="♠" size="xs" />
+      </div>
+      <p class="mv-code">? · ? · 4 · 9</p>
+    </div>
+    <svg class="mv-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24 H38"/><path d="M28 13 L40 24 L28 35"/></svg>
+    <div class="mv-panel">
+      <p class="mv-title">{s.memAfter}</p>
+      <div class="mv-grid">
+        <Card rank="2" suit="♦" size="xs" extra="gold" /><Back size="xs" />
+        <Card rank="4" suit="♥" size="xs" /><Card rank="9" suit="♠" size="xs" />
+      </div>
+      <p class="mv-code"><b>2</b> · ? · 4 · 9</p>
+    </div>
+  </div>
+  <p><Fragment set:html={s.memExWhy} /></p>
+</figure>
+)}
+{name === "specials" && (
+<Specials items={[
+  { cards: [["7", "♣"], ["8", "♦"]], h: s.pow7h, p: s.pow7p },
+  { cards: [["9", "♥"], ["10", "♠"]], h: s.pow9h, p: s.pow9p },
+  { cards: [["J", "♠"], ["Q", "♥"]], h: s.powJh, p: s.powJp },
+  { cards: [["K", "♥", "gold"], ["K", "♠"]], h: s.powKh, p: s.powKp },
+]} group="tilt" />
+)}
