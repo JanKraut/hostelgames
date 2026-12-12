@@ -6,12 +6,13 @@
 import legal from "../data/legal.js";
 import tracking from "../data/tracking.js";
 const lt = Astro.locals.hg.t.legal;
+const { withPrefix } = Astro.locals.hg;
 ---
 {tracking.provider && (
 <div class="consent" role="dialog" aria-label={lt.consentLabel} data-days={legal.consentDays} hidden>
   <div class="consent-box">
     <p class="consent-text">{lt.consent}</p>
-    <p class="consent-links"><a href={legal.privacyUrl} target="_blank" rel="noopener">{lt.privacy}</a> · <a href={legal.imprintUrl} target="_blank" rel="noopener">{lt.imprint}</a></p>
+    <p class="consent-links"><a href={withPrefix(legal.privacyUrl)} target="_blank" rel="noopener">{lt.privacy}</a> · <a href={withPrefix(legal.imprintUrl)} target="_blank" rel="noopener">{lt.imprint}</a></p>
     <div class="consent-buttons">
       <button type="button" class="consent-accept" data-consent="yes">{lt.accept}</button>
       <button type="button" class="consent-decline" data-consent="no">{lt.decline}</button>

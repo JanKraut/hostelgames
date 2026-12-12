@@ -38,8 +38,9 @@ Sonderfälle: `docs/sonderfaelle.md`.
   {name === "specials" && <Specials items={figures.specials(t)} />}
   ```
 
-  Texte mit HTML mit `<Fragment set:html={r.text} />`, ohne HTML einfach `{r.text}`. Adressen immer ab der Wurzel der Seite
-  (`lang.path + "scoresheet/"`, `/assets/…`); den Pfad-Präfix setzt der Build. Ein neuer Baustein kommt nur in den Core, wenn ihn
+  Texte mit HTML mit `<Fragment set:html={r.text} />`, ohne HTML einfach `{r.text}`. Adressen ab der Wurzel der Seite
+  schreiben und im Attribut eines HTML-Elements immer über `withPrefix()` (aus `Astro.locals.hg`):
+  `href={withPrefix(lang.path + "scoresheet/")}`, `src={withPrefix("/assets/…")}`; an Core-Komponenten ohne (`<SheetCta href={…} />`). Ein neuer Baustein kommt nur in den Core, wenn ihn
   mehrere Spiele brauchen.
 - Daten eines Sonderfalls, die erst zusammengesetzt werden (Liste aus Karten und Text-Keys, nummerierte Texte, Rechnungen), stehen in `games/<slug>/figures.js` als Funktion `export const name = (t) => …`; die Seitendatei ruft `figures.name(t)` und gibt nur aus. Helfer: `@hostelgames/core/figures` – `cardValues([[rang, farbe, wert]], { best })` (für `CardPoints`), `numberedRows(texte, "sc", 5)` (Zeilen für `Tariff`), `textCards(texte, "c_", [[id, rang, farbe]], { withId })` (für `RuleCards`), `oddsItems(ziele, [[würfel, prozent]])` (für `Odds`), `escapeHtml(text)`.
 

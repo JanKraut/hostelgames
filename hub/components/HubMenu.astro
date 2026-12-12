@@ -8,7 +8,7 @@ import { Themeswitch } from "@hostelgames/core/components";
 import Art from "./Art.astro";
 import Icon from "./Icon.astro";
 import Item from "./Item.astro";
-const { views, lang } = Astro.locals.hg;
+const { views, lang, withPrefix } = Astro.locals.hg;
 const m = lang.t.menu;
 const v = views.menu(lang);
 const dice = m.featured.dice;
@@ -25,7 +25,7 @@ const dice = m.featured.dice;
         {v.find.map((grp) => (
         <div class="hm-grp">{grp.map((f) => <Item {...f} m={m} />)}</div>
         ))}
-        <a class="hn-item hm-random js-random" href={lang.path} data-games={JSON.stringify(v.random)}><span class="hn-ic"><Icon name="shuffle" /></span><span class="hn-tx">{m.randomK}<small>{m.randomH}</small></span><span class="hn-arr" aria-hidden="true">→</span></a>
+        <a class="hn-item hm-random js-random" href={withPrefix(lang.path)} data-games={JSON.stringify(v.random)}><span class="hn-ic"><Icon name="shuffle" /></span><span class="hn-tx">{m.randomK}<small>{m.randomH}</small></span><span class="hn-arr" aria-hidden="true">→</span></a>
       </div>
     </details>
 
@@ -36,7 +36,7 @@ const dice = m.featured.dice;
         {cat.featured ? (
         <div class="hm-catch">
           <span class="hm-ct"><span class="hn-k">{cat.featured.k}</span><span class="hn-h">{cat.featured.name}</span><span class="hn-s">{cat.featured.players}{cat.featured.sub && <> · {cat.featured.sub}</>}</span></span>
-          {cat.featured.play ? <a class="hn-cta" href={cat.featured.href}><Icon name="play" size={14} />{m.play}</a> : <a class="hn-cta" href={cat.featured.href}>{cat.featured.btn}</a>}
+          {cat.featured.play ? <a class="hn-cta" href={withPrefix(cat.featured.href)}><Icon name="play" size={14} />{m.play}</a> : <a class="hn-cta" href={withPrefix(cat.featured.href)}>{cat.featured.btn}</a>}
         </div>
         ) : cat.dice && (
         <div class="hm-catch">
@@ -48,7 +48,7 @@ const dice = m.featured.dice;
         <span class="hn-cap">{m.popular}</span>
         <div class="hm-grp">
           {cat.popular.map((g) => (
-          <a class="hn-game" href={g.href}><Art items={g.art} /><span class="hn-tx">{g.name}<small>{g.players}</small></span>{g.sheet && <span class="hn-badge">{m.sheetBadge}</span>}</a>
+          <a class="hn-game" href={withPrefix(g.href)}><Art items={g.art} /><span class="hn-tx">{g.name}<small>{g.players}</small></span>{g.sheet && <span class="hn-badge">{m.sheetBadge}</span>}</a>
           ))}
           {cat.popularSoon.map((s) => (
           <a class="hn-game"><span class="hn-art hn-art-ic" aria-hidden="true"><Icon name={s.icon} size={22} /></span><span class="hn-tx">{s.name}<small>{s.sub}</small></span><span class="hn-soon">{m.soonBadge}</span></a>
@@ -59,12 +59,12 @@ const dice = m.featured.dice;
         <span class="hn-cap">{m.moreH[cat.key]}</span>
         <div class="hm-grp">
           <div class="hm-chips">
-            {cat.more.map((e) => (!e.soon ? <a class="hm-chip" href={e.href}>{e.name}</a> : <a class="hm-chip is-soon">{e.name}<span class="hn-soon">{m.soonBadge}</span></a>))}
+            {cat.more.map((e) => (!e.soon ? <a class="hm-chip" href={withPrefix(e.href)}>{e.name}</a> : <a class="hm-chip is-soon">{e.name}<span class="hn-soon">{m.soonBadge}</span></a>))}
           </div>
-          {cat.sheets && <a class="hn-item" href={cat.sheets.href}><span class="hn-ic"><Icon name="sheet" /></span><span class="hn-tx">{cat.sheets.label}</span><span class="hn-arr" aria-hidden="true">→</span></a>}
+          {cat.sheets && <a class="hn-item" href={withPrefix(cat.sheets.href)}><span class="hn-ic"><Icon name="sheet" /></span><span class="hn-tx">{cat.sheets.label}</span><span class="hn-arr" aria-hidden="true">→</span></a>}
           {cat.dice && <Item icon="print" label={m.printSheets} url="" sub={m.printSheetsSub} soon={true} m={m} />}
         </div>
-        <a class="ctabtn go hn-all hm-all" href={cat.all.href}>{cat.all.label}<span class="go-ic" aria-hidden="true"></span></a>
+        <a class="ctabtn go hn-all hm-all" href={withPrefix(cat.all.href)}>{cat.all.label}<span class="go-ic" aria-hidden="true"></span></a>
       </div>
     </details>
     ))}
@@ -80,7 +80,7 @@ const dice = m.featured.dice;
     </details>
 
     <div class="hm-foot">
-      <a class="hn-play" href={v.online}><Icon name="play" size={14} />{m.play}</a>
+      <a class="hn-play" href={withPrefix(v.online)}><Icon name="play" size={14} />{m.play}</a>
       <span class="hm-theme"><Themeswitch /></span>
     </div>
   </nav>

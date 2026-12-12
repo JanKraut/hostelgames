@@ -77,9 +77,8 @@ function hostelgames(build) {
   return {
     name: "hostelgames",
     hooks: {
-      "astro:config:setup": ({ injectRoute, addMiddleware }) => {
+      "astro:config:setup": ({ injectRoute }) => {
         injectRoute({ pattern: "/[...path]", entrypoint: join(ROOT, "astro/page.astro"), prerender: true });
-        addMiddleware({ entrypoint: join(ROOT, "astro/middleware.js"), order: "pre" });
       },
       "astro:server:setup": ({ server }) => {
         const assets = devAssets(() => target());

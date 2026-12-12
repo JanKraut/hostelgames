@@ -4,7 +4,7 @@
 import GameTile from "../components/GameTile.astro";
 import HubShare from "../components/HubShare.astro";
 import Hub from "../layouts/Hub.astro";
-const { views, lang } = Astro.locals.hg;
+const { views, lang, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const v = views.start(lang);
 ---
@@ -19,10 +19,10 @@ const v = views.start(lang);
       <div class="pop-links">
         <nav class="pop-filters" aria-label={t.popular.filters}>
           {v.filters.map((link) => (
-          <a href={link.href}>{link.label}</a>
+          <a href={withPrefix(link.href)}>{link.label}</a>
           ))}
         </nav>
-        <a class="ctabtn go" href={v.all}>{t.popular.all}<span class="go-ic" aria-hidden="true"></span></a>
+        <a class="ctabtn go" href={withPrefix(v.all)}>{t.popular.all}<span class="go-ic" aria-hidden="true"></span></a>
       </div>
     </div>
     <ul class="games">
@@ -41,7 +41,7 @@ const v = views.start(lang);
   <ul class="games">
     {cat.games.map((game) => (
     <li>
-      <a class="game" href={game.href}>
+      <a class="game" href={withPrefix(game.href)}>
         <span class="game-name">{game.name}</span>
         {game.tagline && <span class="game-tagline">{game.tagline}</span>}
         <span class="game-meta">{game.meta}
@@ -49,12 +49,12 @@ const v = views.start(lang);
         {game.sheet && <span class="game-sheet">{t.mSheet}</span>}
         {game.draft && <span class="game-draft">{t.draft}</span>}
       </a>
-      {game.sheet && <a class="game-extra" href={game.sheet}>{t.sheetOpen}</a>}
+      {game.sheet && <a class="game-extra" href={withPrefix(game.sheet)}>{t.sheetOpen}</a>}
     </li>
     ))}
   </ul>
   )}
-  <a class="cat-all" href={cat.all.href}>{cat.all.label} <span aria-hidden="true">→</span></a>
+  <a class="cat-all" href={withPrefix(cat.all.href)}>{cat.all.label} <span aria-hidden="true">→</span></a>
   </section>
   ))}
   <HubShare />

@@ -15,7 +15,7 @@ import Langmenu from "./Langmenu.astro";
 import Sharebox from "./Sharebox.astro";
 import Themeswitch from "./Themeswitch.astro";
 import { menuCategories, pageTabs } from "../lib/view.js";
-const { site, lang, nav, subpath } = Astro.locals.hg;
+const { site, lang, nav, subpath, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const nt = nav.t(lang.code);
 const game = site.game;
@@ -27,18 +27,18 @@ const chevron = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fi
 <div class={game ? "sitehead sitehead-game" : "sitehead"}>
   {game && (<>
   <Gamelogo />
-  <a class="gamename" href={lang.path}>{game.name}</a>
+  <a class="gamename" href={withPrefix(lang.path)}>{game.name}</a>
   {tabs.length > 0 && (
   <nav class="pagetabs" aria-label={t.pgLabel}>
     <ul>
       {tabs.map((p) => (
-      <li><a href={p.href} aria-current={p.current ? "page" : undefined} class={p.play ? "tab-play" : undefined}>{p.play && <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>}{p.label}</a></li>
+      <li><a href={withPrefix(p.href)} aria-current={p.current ? "page" : undefined} class={p.play ? "tab-play" : undefined}>{p.play && <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>}{p.label}</a></li>
       ))}
     </ul>
   </nav>
   )}
   </>)}
-  {Astro.slots.has("logo") && <a class="sitelogo" href={lang.path}><slot name="logo" /></a>}
+  {Astro.slots.has("logo") && <a class="sitelogo" href={withPrefix(lang.path)}><slot name="logo" /></a>}
   <slot name="nav" />
   <div class="sitetools">
     {game && (<>
@@ -48,7 +48,7 @@ const chevron = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fi
         <svg class="burger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="b-open" d="M4 6h16M4 12h16M4 18h16"/><path class="b-close" d="M6 6l12 12M18 6 6 18"/></svg>
       </summary>
       <div class="navpanel">
-        <form class="navsearch" role="search" action={links.hub} hidden={!nav.search}>
+        <form class="navsearch" role="search" action={withPrefix(links.hub)} hidden={!nav.search}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input type="search" name="q" placeholder={nt.navSearchPh} aria-label={nt.navSearch} autocomplete="off">
         </form>
@@ -56,27 +56,27 @@ const chevron = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fi
           <div class="navcol">
             <div class="navcap">{nt.navGames}</div>
             <ul>
-              <li><a href={links.az}>{nt.navAZ}</a></li>
-              <li><a href={links.find}>{nt.navFind}</a></li>
-              <li><a href={links.players}>{nt.navPlayers}</a></li>
-              <li><a href={links.hub} class="js-random" data-games={JSON.stringify(links.random)}>{nt.navRandom}</a></li>
+              <li><a href={withPrefix(links.az)}>{nt.navAZ}</a></li>
+              <li><a href={withPrefix(links.find)}>{nt.navFind}</a></li>
+              <li><a href={withPrefix(links.players)}>{nt.navPlayers}</a></li>
+              <li><a href={withPrefix(links.hub)} class="js-random" data-games={JSON.stringify(links.random)}>{nt.navRandom}</a></li>
             </ul>
           </div>
           <div class="navcol">
             <div class="navcap">{nt.navCats}</div>
             <ul>
               {menuCategories(links.categories, nt).map((cat) => (
-              <li><a href={cat.href}><span class="navemoji" aria-hidden="true">{cat.emoji}</span>{cat.label}</a></li>
+              <li><a href={withPrefix(cat.href)}><span class="navemoji" aria-hidden="true">{cat.emoji}</span>{cat.label}</a></li>
               ))}
               <li class="navsep" aria-hidden="true"></li>
-              <li><a href={links.noGear}>{nt.navNoGear}</a></li>
+              <li><a href={withPrefix(links.noGear)}>{nt.navNoGear}</a></li>
             </ul>
           </div>
           <div class="navcol">
             <div class="navcap">{nt.navExtras}</div>
             <ul>
-              <li><a href={links.play}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>{nt.navPlay}</a></li>
-              <li><a href={links.sheets}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>{nt.navSheets}</a></li>
+              <li><a href={withPrefix(links.play)}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg>{nt.navPlay}</a></li>
+              <li><a href={withPrefix(links.sheets)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>{nt.navSheets}</a></li>
             </ul>
           </div>
           {links.popular.length > 0 && (
@@ -84,14 +84,14 @@ const chevron = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fi
             <div class="navcap">{nt.navPopular}</div>
             <ul>
               {links.popular.map((g) => (
-              <li><a href={g.href} aria-current={g.current ? "true" : undefined}>{g.name}</a></li>
+              <li><a href={withPrefix(g.href)} aria-current={g.current ? "true" : undefined}>{g.name}</a></li>
               ))}
             </ul>
           </div>
           )}
         </div>
         <div class="navfoot">
-          <a class="navhub" href={links.hub}>{nt.navHub} →</a>
+          <a class="navhub" href={withPrefix(links.hub)}>{nt.navHub} →</a>
           <span class="navtheme"><Themeswitch /></span>
         </div>
       </div>

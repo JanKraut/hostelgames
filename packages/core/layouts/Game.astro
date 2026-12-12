@@ -26,7 +26,7 @@ import TrackingHead from "../components/TrackingHead.astro";
 import { CORE_FONTS, gameHead, headerClass, mainAttributes, scriptJson } from "../lib/view.js";
 import { nextStepItems } from "../lib/next.js";
 const { styles, scripts = [], classicScripts = [], ogImage } = Astro.props;
-const { site, lang, languages, subpath, notFound, pageTitle, pageDescription, siteFiles, assetVersion, head, share, page } = Astro.locals.hg;
+const { site, lang, languages, subpath, notFound, pageTitle, pageDescription, siteFiles, assetVersion, head, share, page, withPrefix } = Astro.locals.hg;
 const sub = subpath || "";
 const game = site.game;
 // What depends on the page (noindex, addresses, og:image, JSON-LD, stylesheets, section bar): lib/view.js gameHead.
@@ -43,8 +43,8 @@ const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 <meta name="description" content={pageDescription}>
 {h.noindex && <meta name="robots" content="noindex">}
 {h.canonical && (<>
-<link rel="canonical" href={h.canonical}>
-{h.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href}>)}
+<link rel="canonical" href={withPrefix(h.canonical)}>
+{h.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={withPrefix(a.href)}>)}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content={game.name}>
 <meta property="og:title" content={pageTitle}>
@@ -64,17 +64,17 @@ const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 <TrackingHead />
 <meta name="theme-color" content="#f4cf71" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
-{siteFiles?.faviconIco && <link rel="icon" href="/favicon.ico" sizes="48x48">}
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-{siteFiles?.appleTouchIcon && <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">}
-{siteFiles?.manifest && <link rel="manifest" href="/manifest.webmanifest">}
-{CORE_FONTS.map((file) => <link rel="preload" href={`/assets/core/fonts/${file}`} as="font" type="font/woff2" crossorigin>)}
-{h.stylesheets.map((href) => <link rel="stylesheet" href={`${href}?v=${assetVersion}`}>)}
-{share && <script is:inline src={`/assets/core/qrcode.js?v=${assetVersion}`} defer></script>}
-{classicScripts.map((src) => <script is:inline src={`${src}?v=${assetVersion}`} defer></script>)}
-<script type="module" is:inline src={`/assets/core/core.js?v=${assetVersion}`}></script>
-<script type="module" is:inline src={`/assets/core/share.js?v=${assetVersion}`}></script>
-{scripts.map((src) => <script type="module" is:inline src={`${src}?v=${assetVersion}`}></script>)}
+{siteFiles?.faviconIco && <link rel="icon" href={withPrefix("/favicon.ico")} sizes="48x48">}
+<link rel="icon" href={withPrefix("/assets/favicon.svg")} type="image/svg+xml">
+{siteFiles?.appleTouchIcon && <link rel="apple-touch-icon" href={withPrefix("/assets/apple-touch-icon.png")}>}
+{siteFiles?.manifest && <link rel="manifest" href={withPrefix("/manifest.webmanifest")}>}
+{CORE_FONTS.map((file) => <link rel="preload" href={withPrefix(`/assets/core/fonts/${file}`)} as="font" type="font/woff2" crossorigin>)}
+{h.stylesheets.map((href) => <link rel="stylesheet" href={withPrefix(`${href}?v=${assetVersion}`)}>)}
+{share && <script is:inline src={withPrefix(`/assets/core/qrcode.js?v=${assetVersion}`)} defer></script>}
+{classicScripts.map((src) => <script is:inline src={withPrefix(`${src}?v=${assetVersion}`)} defer></script>)}
+<script type="module" is:inline src={withPrefix(`/assets/core/core.js?v=${assetVersion}`)}></script>
+<script type="module" is:inline src={withPrefix(`/assets/core/share.js?v=${assetVersion}`)}></script>
+{scripts.map((src) => <script type="module" is:inline src={withPrefix(`${src}?v=${assetVersion}`)}></script>)}
 </head>
 <body>
 <TrackingBody />

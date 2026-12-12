@@ -121,7 +121,7 @@ test("TrumpRows, Hands, Rolls, Odds", async () => {
 });
 
 test("Play frame: settings from options, the game's table, game over, texts for the script", async () => {
-  const locals = { hg: { lang: { path: "/" }, t: { game: { back: "Rules", h1: "Play", sub: "x", easy: "Easy", normal: "Normal", hard: "Hard", you: "You" } } } };
+  const locals = { hg: { lang: { path: "/" }, withPrefix: (address) => address, t: { game: { back: "Rules", h1: "Play", sub: "x", easy: "Easy", normal: "Normal", hard: "Hard", you: "You" } } } };
   const page = (options) => render("Play", { options }, { locals, slots: { default: '<div id="board"></div>' } });
   const standard = await page();
   assert.equal(count(standard, 'name="bots"'), 4);

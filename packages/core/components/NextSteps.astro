@@ -3,13 +3,14 @@
 // the layout uses it (targets and texts: lib/next.js); the hub uses it for its own pages. Two or more cards get
 // the two-column .ctas grid; a single card renders without it.
 const { items = [], id = "next-steps" } = Astro.props;
+const { withPrefix } = Astro.locals.hg;
 ---
 <section id={id} class={items.length > 1 ? "ctas" : undefined}>
   {items.map((item) => (
   <div class="cta">
     <h2>{item[0]}</h2>
     <p>{item[1]}</p>
-    <a class="ctabtn go" href={item[2]}>{item[3]}<span class="go-ic" aria-hidden="true"></span></a>
+    <a class="ctabtn go" href={withPrefix(item[2])}>{item[3]}<span class="go-ic" aria-hidden="true"></span></a>
   </div>
   ))}
 </section>

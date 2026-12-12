@@ -14,7 +14,7 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | Pfad | Inhalt |
 | --- | --- |
 | `packages/core/` | **`@hostelgames/core`**: gemeinsamer Kern aller Seiten, siehe [README](packages/core/README.md) |
-| `astro/`, `astro.config.mjs` | **Ein Astro-Projekt** für Hub und alle Spiele: `target.js` (welche Seiten ein Build enthält: alles, nur der Hub oder ein Spiel), `page.astro` (die eine Route für alle Seiten), `middleware.js` (Pfad-Präfix in allen Adressen), `assets.js` (Dateien neben den Seiten: Core-Assets, `core.css`, Sitemap, Manifest, Service Worker), `config.js` |
+| `astro/`, `astro.config.mjs` | **Ein Astro-Projekt** für Hub und alle Spiele: `target.js` (welche Seiten ein Build enthält: alles, nur der Hub oder ein Spiel), `page.astro` (die eine Route für alle Seiten, setzt den Kontext `Astro.locals.hg` mit `withPrefix`), `assets.js` (Dateien neben den Seiten: Core-Assets, `core.css`, Sitemap, Manifest, Service Worker), `config.js` |
 | `games/<slug>/` | Ein Spiel mit `game.json`, Texten, Sonderfällen, Bildern und Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
 | `hub/lib/pages.js` | **Seitenregister** von hostelgames.com: jede Hub-Seite einmal mit ihrem Typ (`text`, `filter`, `category`, `az`, `players`, `languages`, `sheets`, `guide`), optional `draft: true` (nur in der Vorschau) und was der Typ braucht (Tag, Abschnitte einer Textseite …); dazu die Menüs „Finden“ (`FIND_MENU`) und „Mehr“ (`MORE_MENU`), Footer (`FOOTER`) und Schnellfilter der Startseite. Menü, Footer, „Weitere Spiele finden“, Sitemap, Adressen und Tests ergeben sich daraus. **Neue Hub-Seite:** Eintrag hier + Texte `hub/i18n/<code>/<key>.json`, keine neue Seitendatei |
@@ -135,8 +135,10 @@ mit passendem Präfix (Entwürfe nur in der Vorschau). Eine Spiel-Domain baut nu
 `games/<slug>/_site/`); stimmt die Adresse mit `domain` aus seiner `game.json` überein, kommt seine `.htaccess`
 dazu. Ebenso bekommt der Hub seine `hub/.htaccess` nur beim Build für `https://hostelgames.com`. Ein Build
 übersetzt nur die Astro-Dateien seiner Seiten: Ein kaputter Entwurf hält den Build eines Live-Spiels nicht auf.
-Seiten und Adressen schreiben Adressen immer so, als läge die Seite an der Wurzel ihrer Domain (`/de/`,
-`/assets/…`); den Präfix setzt `astro/middleware.js` (`packages/core/lib/urls.js`).
+Komponenten und `lib/` arbeiten mit Adressen, als läge die Seite an der Wurzel ihrer Domain (`/de/`, `/assets/…`);
+wo eine Komponente eine Adresse in ein Attribut schreibt, setzt `withPrefix()` den Präfix davor (`packages/core/lib/site.js`,
+`lib/urls.js`) – einmal, nichts schreibt das fertige HTML um. `npm run check` meldet Adressen ohne `withPrefix` und
+Links ab `/` in Texten; Links in Guide-Artikeln (Markdown) bekommen den Präfix beim Umwandeln.
 Alles auf `github.io` bekommt `noindex` und keine Sitemap.
 
 ## Neues Spiel anlegen

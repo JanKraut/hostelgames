@@ -5,7 +5,7 @@
 // Content: hub/lib/view.js article.
 import GameTiles from "../components/GameTiles.astro";
 import Hub from "../layouts/Hub.astro";
-const { views, lang, route } = Astro.locals.hg;
+const { views, lang, route, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const g = t.guide;
 const v = views.article(route, lang);
@@ -23,6 +23,6 @@ const v = views.article(route, lang);
   </section>
   )}
 
-  <p class="guide-back"><a class="ctabtn go" href={v.back}>{g.back}<span class="go-ic" aria-hidden="true"></span></a></p>
+  <p class="guide-back"><a class="ctabtn go" href={withPrefix(v.back)}>{g.back}<span class="go-ic" aria-hidden="true"></span></a></p>
 </main>
 </Hub>

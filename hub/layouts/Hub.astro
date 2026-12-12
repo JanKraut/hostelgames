@@ -17,7 +17,7 @@ import HubNav from "../components/HubNav.astro";
 import Logo from "../components/Logo.astro";
 const { share = false } = Astro.props;
 // hubHead: canonical and alternate addresses of the page (astro/page.astro, hub/lib/view.js head).
-const { site, lang, views, route, textKey, pageTitle, pageDescription, assetVersion, hubHead: h } = Astro.locals.hg;
+const { site, lang, views, route, textKey, pageTitle, pageDescription, assetVersion, hubHead: h, withPrefix } = Astro.locals.hg;
 const script = route.page?.script ?? Astro.props.script;
 ---
 <!DOCTYPE html>
@@ -28,25 +28,25 @@ const script = route.page?.script ?? Astro.props.script;
 <title>{pageTitle}</title>
 <meta name="description" content={pageDescription}>
 {!site.indexable && <meta name="robots" content="noindex">}
-<link rel="canonical" href={h.canonical}>
-{h.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href}>)}
+<link rel="canonical" href={withPrefix(h.canonical)}>
+{h.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={withPrefix(a.href)}>)}
 {views.structuredData(route, lang).map((data) => <script type="application/ld+json" is:inline set:html={scriptJson(data)}></script>)}
 <script is:inline>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 {lang.path === "/" && <Redirect />}
 <TrackingHead />
 <meta name="theme-color" content="#f4cf71" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-{CORE_FONTS.map((file) => <link rel="preload" href={`/assets/core/fonts/${file}`} as="font" type="font/woff2" crossorigin>)}
-<link rel="stylesheet" href={`/assets/core/fonts.css?v=${assetVersion}`}>
-<link rel="stylesheet" href={`/assets/core/core.css?v=${assetVersion}`}>
-<link rel="stylesheet" href={`/assets/hub.css?v=${assetVersion}`}>
-{script && <script type="module" is:inline src={`/assets/${script}?v=${assetVersion}`}></script>}
-{share && <script is:inline src={`/assets/core/qrcode.js?v=${assetVersion}`} defer></script>}
-<script type="module" is:inline src={`/assets/core/core.js?v=${assetVersion}`}></script>
-<script type="module" is:inline src={`/assets/core/share.js?v=${assetVersion}`}></script>
+<link rel="icon" href={withPrefix("/favicon.ico")} sizes="48x48">
+<link rel="icon" href={withPrefix("/assets/favicon.svg")} type="image/svg+xml">
+<link rel="apple-touch-icon" href={withPrefix("/assets/apple-touch-icon.png")}>
+{CORE_FONTS.map((file) => <link rel="preload" href={withPrefix(`/assets/core/fonts/${file}`)} as="font" type="font/woff2" crossorigin>)}
+<link rel="stylesheet" href={withPrefix(`/assets/core/fonts.css?v=${assetVersion}`)}>
+<link rel="stylesheet" href={withPrefix(`/assets/core/core.css?v=${assetVersion}`)}>
+<link rel="stylesheet" href={withPrefix(`/assets/hub.css?v=${assetVersion}`)}>
+{script && <script type="module" is:inline src={withPrefix(`/assets/${script}?v=${assetVersion}`)}></script>}
+{share && <script is:inline src={withPrefix(`/assets/core/qrcode.js?v=${assetVersion}`)} defer></script>}
+<script type="module" is:inline src={withPrefix(`/assets/core/core.js?v=${assetVersion}`)}></script>
+<script type="module" is:inline src={withPrefix(`/assets/core/share.js?v=${assetVersion}`)}></script>
 </head>
 <body>
 <TrackingBody />

@@ -8,7 +8,7 @@
 import Art from "./Art.astro";
 import Icon from "./Icon.astro";
 import Item from "./Item.astro";
-const { views, lang } = Astro.locals.hg;
+const { views, lang, withPrefix } = Astro.locals.hg;
 const m = lang.t.menu;
 const v = views.menu(lang);
 const dice = m.featured.dice;
@@ -27,7 +27,7 @@ const dice = m.featured.dice;
         <div class="hn-catch">
           <span class="hn-k">{m.randomK}</span>
           <span class="hn-h">{m.randomH}</span>
-          <a class="hn-cta js-random" href={lang.path} data-games={JSON.stringify(v.random)}><Icon name="shuffle" size={16} />{m.randomBtn}</a>
+          <a class="hn-cta js-random" href={withPrefix(lang.path)} data-games={JSON.stringify(v.random)}><Icon name="shuffle" size={16} />{m.randomBtn}</a>
           <Art items={views.artItems([5])} />
         </div>
       </div>
@@ -44,7 +44,7 @@ const dice = m.featured.dice;
           <div class="hn-col">
             <span class="hn-cap">{m.popular}</span>
             {cat.popular.map((g) => (
-            <a class="hn-game" href={g.href}><Art items={g.art} /><span class="hn-tx">{g.name}<small>{g.players}</small></span>{g.sheet && <span class="hn-badge">{m.sheetBadge}</span>}</a>
+            <a class="hn-game" href={withPrefix(g.href)}><Art items={g.art} /><span class="hn-tx">{g.name}<small>{g.players}</small></span>{g.sheet && <span class="hn-badge">{m.sheetBadge}</span>}</a>
             ))}
             {cat.popularSoon.map((s) => (
             <a class="hn-game"><span class="hn-art hn-art-ic" aria-hidden="true"><Icon name={s.icon} size={22} /></span><span class="hn-tx">{s.name}<small>{s.sub}</small></span><span class="hn-soon">{m.soonBadge}</span></a>
@@ -54,9 +54,9 @@ const dice = m.featured.dice;
           <div class="hn-col">
             <span class="hn-cap">{m.moreH[cat.key]}</span>
             <div class="hn-list">
-              {cat.more.map((e) => (!e.soon ? <a class="hn-name" href={e.href}>{e.name}</a> : <a class="hn-name is-soon">{e.name}<span class="hn-soon">{m.soonBadge}</span></a>))}
+              {cat.more.map((e) => (!e.soon ? <a class="hn-name" href={withPrefix(e.href)}>{e.name}</a> : <a class="hn-name is-soon">{e.name}<span class="hn-soon">{m.soonBadge}</span></a>))}
             </div>
-            {cat.sheets && <a class="hn-item hn-line" href={cat.sheets.href}><span class="hn-ic"><Icon name="sheet" /></span><span class="hn-tx">{cat.sheets.label}</span><span class="hn-arr" aria-hidden="true">→</span></a>}
+            {cat.sheets && <a class="hn-item hn-line" href={withPrefix(cat.sheets.href)}><span class="hn-ic"><Icon name="sheet" /></span><span class="hn-tx">{cat.sheets.label}</span><span class="hn-arr" aria-hidden="true">→</span></a>}
             {cat.dice && <Item icon="print" label={m.printSheets} url="" sub={m.printSheetsSub} soon={true} m={m} />}
           </div>
         </div>
@@ -66,7 +66,7 @@ const dice = m.featured.dice;
           <span class="hn-h hn-h-big">{cat.featured.name}</span>
           <span class="hn-s">{cat.featured.players}</span>
           <p>{cat.featured.p}</p>
-          {cat.featured.play ? <a class="hn-cta" href={cat.featured.href}><Icon name="play" size={14} />{cat.featured.btn}</a> : <a class="hn-cta" href={cat.featured.href}>{cat.featured.btn}</a>}
+          {cat.featured.play ? <a class="hn-cta" href={withPrefix(cat.featured.href)}><Icon name="play" size={14} />{cat.featured.btn}</a> : <a class="hn-cta" href={withPrefix(cat.featured.href)}>{cat.featured.btn}</a>}
           <Art items={cat.featured.art} />
         </div>
         ) : cat.dice && (
@@ -80,7 +80,7 @@ const dice = m.featured.dice;
         </div>
         )}
       </div>
-      <div class="hn-bar"><a class="ctabtn go hn-all" href={cat.all.href}>{cat.all.label}<span class="go-ic" aria-hidden="true"></span></a></div>
+      <div class="hn-bar"><a class="ctabtn go hn-all" href={withPrefix(cat.all.href)}>{cat.all.label}<span class="go-ic" aria-hidden="true"></span></a></div>
     </div>
   </details>
   ))}
@@ -99,5 +99,5 @@ const dice = m.featured.dice;
       </div>
     </div>
   </details>
-  <a class="hn-play" href={v.online}><Icon name="play" size={14} />{m.play}</a>
+  <a class="hn-play" href={withPrefix(v.online)}><Icon name="play" size={14} />{m.play}</a>
 </nav>

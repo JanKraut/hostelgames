@@ -5,7 +5,7 @@
 import GameLinks from "../components/GameLinks.astro";
 import ListPage from "../components/ListPage.astro";
 import Hub from "../layouts/Hub.astro";
-const { views, lang } = Astro.locals.hg;
+const { views, lang, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const p = t.players;
 const v = views.players(lang);
@@ -17,7 +17,7 @@ const v = views.players(lang);
     <p class="lead"><Fragment set:html={p.lead} /></p>
     <ul class="numjump">
       {v.sections.map((sec) => (
-      <li><a href={`#${sec.id}`}>{sec.jump}</a></li>
+      <li><a href={withPrefix(`#${sec.id}`)}>{sec.jump}</a></li>
       ))}
     </ul>
   </section>

@@ -6,12 +6,13 @@
 // line move into it (core.js, "Section bar"); without JavaScript the bar scrolls sideways and the menu stays hidden.
 import { secnavLinks } from "../lib/view.js";
 const { label, more, items } = Astro.props;
+const { withPrefix } = Astro.locals.hg;
 ---
 <nav class="secnav" aria-label={label}>
   <div class="secnav-in">
   <ul class="secnav-bar">
     {secnavLinks(items).map((link) => (
-    <li class={link.cls || undefined}><a href={link.href}>{link.label}</a></li>
+    <li class={link.cls || undefined}><a href={withPrefix(link.href)}>{link.label}</a></li>
     ))}
   </ul>
   <details class="secnav-more" hidden>

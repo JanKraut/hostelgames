@@ -6,7 +6,7 @@
 import GameLinks from "../components/GameLinks.astro";
 import ListPage from "../components/ListPage.astro";
 import Hub from "../layouts/Hub.astro";
-const { views, lang } = Astro.locals.hg;
+const { views, lang, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const p = t.language;
 const v = views.languages(lang);
@@ -18,7 +18,7 @@ const v = views.languages(lang);
     <p class="lead"><Fragment set:html={p.lead} /></p>
     <ul class="langjump">
       {v.langs.map((l) => (
-      <li><a href={`#lang-${l.code}`}><span class="langjump-flag" aria-hidden="true">{l.flag}</span><span class="langjump-name" lang={l.code}>{l.name}</span><small>{l.count}</small></a></li>
+      <li><a href={withPrefix(`#lang-${l.code}`)}><span class="langjump-flag" aria-hidden="true">{l.flag}</span><span class="langjump-name" lang={l.code}>{l.name}</span><small>{l.count}</small></a></li>
       ))}
     </ul>
   </section>

@@ -8,6 +8,7 @@
 // every github.io build gets noindex and no sitemap.
 import { readFileSync } from "node:fs";
 import { readGame, ROOT } from "./games.js";
+import { prefixUrl } from "./urls.js";
 
 export const PAGES_ORIGIN = "https://jankraut.github.io";
 export const PAGES_PREFIX = "/hostelgames/";
@@ -48,6 +49,9 @@ export function createSite(gameFile, where = {}) {
     pathPrefix,
     game,
     indexable,
+    /** An address of this site as written into a page (href, src …): /de/ → /hostelgames/kniffel/de/ in the
+     *  preview; full and relative addresses stay (lib/urls.js). undefined stays undefined (no attribute). */
+    withPrefix: (address) => (typeof address === "string" ? prefixUrl(address, pathPrefix) : address),
     /** Hub start page in this language if the hub has it, otherwise in English. */
     hubUrl: (code) => (code && code !== "en" && HUB.languages.includes(code) ? `${hubBase}${code}/` : hubBase),
     // Built for its own domain: a game for its domain, the hub for hostelgames.com
