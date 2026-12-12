@@ -8,7 +8,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join, sep } from "node:path";
 import { devAssets, finishSites } from "./assets.js";
-import { ROOT, target } from "./target.js";
+import { ROOT, forgetTargets, target } from "./target.js";
 
 // Plain JavaScript of the repo (lib/, data/, figures.js, astro/*.js …) is imported by Node from where it lies instead of
 // being bundled into Astro's temporary files: it reads files next to itself (import.meta.url). Not the components'
@@ -82,16 +82,21 @@ function hostelgames(build) {
         addMiddleware({ entrypoint: join(ROOT, "astro/middleware.js"), order: "pre" });
       },
       "astro:server:setup": ({ server }) => {
-        server.middlewares.use(devAssets(() => target()));
+        const assets = devAssets(() => target());
+        server.middlewares.use(assets);
         server.watcher.add([join(ROOT, "games"), join(ROOT, "hub"), join(ROOT, "packages/core")]);
         const reload = () => {
+          forgetTargets();
           for (const environment of Object.values(server.environments ?? {})) environment.moduleGraph?.invalidateAll();
           server.ws.send({ type: "full-reload" });
         };
-        server.watcher.on("change", (file) => WATCHED.test(file) && reload());
-        // A new or removed .astro part of a game or the hub: the virtual module lists it.
-        server.watcher.on("add", (file) => file.endsWith(".astro") && reload());
-        server.watcher.on("unlink", (file) => file.endsWith(".astro") && reload());
+        // Any change (a CSS file of core.css, a text of the manifest …): files made from data again.
+        server.watcher.on("all", () => assets.forget());
+        server.watcher.on("change", (file) => WATCHED.test(file.split(sep).join("/")) && reload());
+        // A new or removed part of a game or the hub (.astro, figures.js): the virtual module lists it.
+        const part = (file) => file.endsWith(".astro") || file.endsWith(`${sep}figures.js`);
+        server.watcher.on("add", (file) => part(file) && reload());
+        server.watcher.on("unlink", (file) => part(file) && reload());
       },
       "astro:build:done": () => finishSites(build.outDir, build.sites),
     },

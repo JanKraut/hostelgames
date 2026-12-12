@@ -70,3 +70,14 @@ test("404 page of a game below another site: <path>/404/index.html becomes <path
     rmSync(out, { recursive: true, force: true });
   }
 });
+
+test("dev server: files made from data are worked out once, until forgotten", () => {
+  const written = new Map();
+  const first = devFile(jule, "/hostelgames/jule/assets/core/core.css", written);
+  assert.equal(written.size, 1);
+  // The second request uses what is kept (here: changed on purpose), not a new core.css.
+  written.set([...written.keys()][0], { "assets/core/core.css": "kept" });
+  assert.equal(devFile(jule, "/hostelgames/jule/assets/core/core.css", written).text, "kept");
+  written.clear();
+  assert.equal(devFile(jule, "/hostelgames/jule/assets/core/core.css", written).text, first.text);
+});

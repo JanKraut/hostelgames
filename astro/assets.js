@@ -34,15 +34,18 @@ export function finishSites(outDir, sites) {
 /** The file the dev server sends for an address of the build (decoded path, e.g. "/hostelgames/jule/assets/styles.css"),
  *  or null: { type, text } for files made from data (core.css, manifest …), { type, file } for files copied from
  *  the sources. Never a file outside the copied files and folders ("assets/..%2F..%2Fpackage.json" → null). */
-export function devFile({ base, sites }, path) {
+export function devFile({ base, sites }, path, written = new Map()) {
   if (!path.startsWith(base)) return null;
   const rest = path.slice(base.length);
   const s = sites.filter((x) => rest.startsWith(x.folder)).sort((a, b) => b.folder.length - a.folder.length)[0];
   if (!s) return null;
   const inner = rest.slice(s.folder.length);
   const type = TYPES[extname(inner)] ?? "application/octet-stream";
-  const written = writtenFiles(s.site, s.languages ?? s.sitemap?.languages, { dirs: s.dirs, sitemap: s.sitemap })[inner];
-  if (written !== undefined) return { type, text: written };
+  // Files made from data (core.css, manifest, sitemap …): worked out once per site, kept in `written` until a file
+  // changes (devAssets), not for every request of a font or picture.
+  if (!written.has(s)) written.set(s, writtenFiles(s.site, s.languages ?? s.sitemap?.languages, { dirs: s.dirs, sitemap: s.sitemap }));
+  const text = written.get(s)[inner];
+  if (text !== undefined) return { type, text };
   for (const [source, target] of copiedFiles(s.site, s.dirs)) {
     let file = null;
     if (inner === target) file = source;
@@ -56,10 +59,11 @@ export function devFile({ base, sites }, path) {
   return null;
 }
 
-/** Dev server: the files of each site (core assets, fonts, the site's assets/, core.css …) from their sources,
- *  so a change shows on the next reload (devFile). */
+/** Dev server: the files of each site (core assets, fonts, the site's assets/, core.css …) from their sources
+ *  (devFile). forget() after a file changed: the files made from data are worked out again on the next request. */
 export function devAssets(getTarget) {
-  return async (req, res, next) => {
+  const written = new Map();
+  const middleware = async (req, res, next) => {
     try {
       // Vite strips the base from req.url before this runs; originalUrl keeps the full address.
       let path;
@@ -68,7 +72,7 @@ export function devAssets(getTarget) {
       } catch {
         return next();
       }
-      const found = devFile(await getTarget(), path);
+      const found = devFile(await getTarget(), path, written);
       if (!found) return next();
       if (found.text !== undefined) return res.writeHead(200, { "Content-Type": found.type }).end(found.text);
       res.writeHead(200, { "Content-Type": found.type, "Cache-Control": "no-store" });
@@ -77,4 +81,6 @@ export function devAssets(getTarget) {
       return next(error);
     }
   };
+  middleware.forget = () => written.clear();
+  return middleware;
 }

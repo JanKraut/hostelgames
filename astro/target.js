@@ -125,6 +125,11 @@ async function makeTarget(env) {
 
 const cache = new Map();
 
+/** Dev server: texts or game data changed, the next target() reads everything again. */
+export function forgetTargets() {
+  cache.clear();
+}
+
 /** The build described by the environment (worked out once per environment). */
 export function target(env = process.env) {
   const key = JSON.stringify([env.HG_SITES, env.SITE_ORIGIN, env.SITE_PATH_PREFIX]);
