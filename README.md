@@ -111,9 +111,12 @@ SITE_ORIGIN=https://hostelgames.com SITE_PATH_PREFIX=/ npm run compare   # wie a
 
 Die Referenz wird in einem eigenen Git-Worktree gebaut (`.compare/base`, nicht im Repo) und wiederverwendet,
 solange der Ref auf denselben Commit zeigt. Verglichen werden alle Dateien des Builds: neue, entfernte und
-geänderte, HTML bereinigt (neu eingelesen und ausgegeben mit parse5, ohne Asset-Version, Service-Worker-Version
-und Leerraum zwischen Tags – Schreibweise und Reihenfolge von Attributen zählen nicht), dazu Screenshots und der
-sichtbare Text (Titel und `innerText`) von Desktop und Handy. Ergebnis: `.compare/report.md` (mit Diff) und abweichende Bilder in
+geänderte, HTML bereinigt (neu eingelesen und ausgegeben mit parse5, ohne Asset-Version und Service-Worker-Version;
+Schreibweise und Reihenfolge von Attributen zählen nicht, Leerraum nur, wo ein Browser ihn zeigt: neben Block-Elementen
+nicht, zwischen Inline-Elementen und Text als ein Leerzeichen). Seiten, die sich nur im Leerraum zwischen Inline-Elementen
+unterscheiden, stehen in einer eigenen Liste – ob man das sieht, hängt am CSS (z. B. nicht in einer Flex-Zeile), das
+entscheiden die Screenshots (bei vielen solchen Seiten mit `--shots=all`). Dazu Screenshots und der sichtbare Text
+(Titel und `innerText`) von Desktop und Handy. Ergebnis: `.compare/report.md` (mit Diff) und abweichende Bilder in
 `.compare/shots/`. Exit-Code 1 bei Unterschieden. Der Vergleich sagt, *was* sich ändert, nicht ob es richtig ist.
 
 ## Adressen und Builds

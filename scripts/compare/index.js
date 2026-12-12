@@ -21,7 +21,8 @@
 // Exit code 1 if anything differs, so it can also run in CI.
 //
 // Normalised before comparing, because these change with every build without visitors noticing:
-// the asset version (?v=…), the service worker version, and whitespace between HTML tags.
+// the asset version (?v=…), the service worker version, and whitespace a browser does not show (next to
+// block elements). Files that differ only in whitespace between inline elements get their own list.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -92,9 +93,14 @@ const headFiles = new Set(listFiles(headSite));
 const added = [...headFiles].filter((file) => !baseFiles.has(file));
 const removed = [...baseFiles].filter((file) => !headFiles.has(file));
 const changed = [];
+// HTML that differs only in whitespace between inline elements (<a>x</a> <a>y</a> vs <a>x</a><a>y</a>): visible
+// or not depending on CSS (not in a flex row), so listed on its own – the screenshots decide.
+const spacing = [];
 
 const NORM = join(WORK, "norm");
+const NORM_SPACING = join(WORK, "norm-spacing");
 rmSync(NORM, { recursive: true, force: true });
+rmSync(NORM_SPACING, { recursive: true, force: true });
 const hash = (buffer) => createHash("sha256").update(buffer).digest("hex");
 
 for (const file of [...headFiles].filter((f) => baseFiles.has(f))) {
@@ -104,10 +110,11 @@ for (const file of [...headFiles].filter((f) => baseFiles.has(f))) {
   const na = normalize(file, a);
   const nb = normalize(file, b);
   if (na === null || nb === null || na !== nb) {
-    changed.push(file);
+    const onlySpacing = na !== null && nb !== null && normalize(file, a, { loose: true }) === normalize(file, b, { loose: true });
+    (onlySpacing ? spacing : changed).push(file);
     if (na !== null && nb !== null) {
       for (const [side, text] of [["base", na], ["head", nb]]) {
-        const target = join(NORM, side, file);
+        const target = join(onlySpacing ? NORM_SPACING : NORM, side, file);
         mkdirSync(dirname(target), { recursive: true });
         writeFileSync(target, text);
       }
@@ -139,20 +146,22 @@ const section = (title, list) => {
 section("Neu", added);
 section("Entfernt", removed);
 section("Geändert (nach Bereinigung)", changed);
+section("Nur Leerraum zwischen Inline-Elementen geändert (sichtbar je nach CSS; Dateien in .compare/norm-spacing/)", spacing);
 if (shots !== "none") section(`Screenshots mit Unterschied (von ${shotResult.pages})`, shotResult.differing);
 if (shots !== "none") section(`Sichtbarer Text mit Unterschied (von ${shotResult.pages})`, shotResult.texts);
 if (diff) lines.push("## Unterschiede", "", "```diff", diff.trimEnd(), "```", "");
 writeFileSync(join(WORK, "report.md"), lines.join("\n"));
 
-const same = !added.length && !removed.length && !changed.length && !shotResult.differing.length && !shotResult.texts.length;
+const same = !added.length && !removed.length && !changed.length && !spacing.length && !shotResult.differing.length && !shotResult.texts.length;
 console.log("");
-console.log(`  neu ${added.length} · entfernt ${removed.length} · geändert ${changed.length}` + (shots !== "none" ? ` · Screenshots anders ${shotResult.differing.length}/${shotResult.pages} · Text anders ${shotResult.texts.length}/${shotResult.pages}` : ""));
+console.log(`  neu ${added.length} · entfernt ${removed.length} · geändert ${changed.length} · nur Leerraum ${spacing.length}` + (shots !== "none" ? ` · Screenshots anders ${shotResult.differing.length}/${shotResult.pages} · Text anders ${shotResult.texts.length}/${shotResult.pages}` : ""));
 if (same) {
   console.log(`✓ Kein Unterschied zu ${ref} (${headFiles.size} Dateien)`);
 } else {
   for (const file of [...added.map((f) => `+ ${f}`), ...removed.map((f) => `- ${f}`), ...changed.map((f) => `~ ${f}`)].slice(0, 40)) console.log(`  ${file}`);
   for (const shot of shotResult.differing.slice(0, 20)) console.log(`  ◐ ${shot}`);
   for (const text of shotResult.texts.slice(0, 20)) console.log(`  ✎ ${text}`);
+  if (spacing.length && shots !== "all") console.log(`  ${spacing.length} Seite(n) nur mit anderem Leerraum zwischen Inline-Elementen: mit --shots=all prüfen, ob man es sieht`);
   console.log(`✗ Unterschiede zu ${ref} – Bericht: .compare/report.md` + (shotResult.differing.length ? ", Bilder: .compare/shots/" : ""));
 }
 process.exit(same ? 0 : 1);
