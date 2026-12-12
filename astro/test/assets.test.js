@@ -35,6 +35,26 @@ test("dev server: other addresses go on to Astro", () => {
   assert.equal(devFile(jule, "/hostelgames/jule/assets/missing.css"), null);
 });
 
+test("dev server, all sites (npm start): each address goes to the site whose folder it is in", async () => {
+  // The hub's folder "" matches every address: a game's folder has to win over it.
+  const all = await target({});
+  const file = (path) => devFile(all, path)?.file;
+  assert.equal(file("/hostelgames/jule/assets/styles.css"), join(ROOT, "games/jule/assets/styles.css"));
+  assert.equal(file("/hostelgames/jule/assets/favicon.svg"), join(ROOT, "games/jule/assets/favicon.svg"));
+  assert.equal(file("/hostelgames/assets/favicon.svg"), join(ROOT, "hub/assets/favicon.svg"));
+  assert.equal(file("/hostelgames/jule/favicon.ico"), join(ROOT, "games/jule/favicon.ico"));
+  assert.equal(file("/hostelgames/favicon.ico"), join(ROOT, "hub/favicon.ico"));
+  // Files made from data belong to their site too: the game's manifest, none for the hub.
+  assert.equal(JSON.parse(devFile(all, "/hostelgames/jule/manifest.webmanifest").text).name, "Jule");
+  assert.equal(devFile(all, "/hostelgames/manifest.webmanifest"), null);
+  // A game with a domain is in the folder of its domain, not of its slug.
+  assert.equal(file("/hostelgames/shitheadgame/favicon.ico"), join(ROOT, "games/shithead/favicon.ico"));
+  assert.equal(devFile(all, "/hostelgames/shithead/favicon.ico"), null);
+  // No way out of a site's folder, neither from the hub nor into another game.
+  assert.equal(devFile(all, "/hostelgames/assets/../../games/jule/game.json"), null);
+  assert.equal(devFile(all, "/hostelgames/jule/assets/../../kniffel/assets/styles.css"), null);
+});
+
 test("404 page of a game below another site: <path>/404/index.html becomes <path>/404.html", () => {
   const out = mkdtempSync(join(tmpdir(), "hg-404-"));
   try {
