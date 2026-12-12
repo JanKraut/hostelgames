@@ -50,6 +50,7 @@ import { parseArgs } from "node:util";
 import { standardTexts } from "../lib/languages.js";
 import { COMMON, readTexts, textFiles, textLanguages } from "../lib/texts.js";
 import { slotProblems } from "../lib/slots.js";
+import { elements, readAstro, sectionIds as idsOf, specialParts } from "../lib/astro-source.js";
 import { NAMESPACES, contentKeys, figuresOf } from "../lib/content.js";
 import { PAGES } from "../lib/games.js";
 
@@ -139,14 +140,8 @@ function unbalanced(text) {
 
 // Sections: <section id="…"> and the section components of the core with a fixed id:
 // <Section id="id" …>, <Faq texts={…} /> (#faq, or id="…"), <Variants …>, <Mistakes …>, <NextSteps …> (#next-steps).
-const idsIn = (text) => [
-  ...[...text.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]),
-  ...[...text.matchAll(/<Section\s+id="([^"]+)"/g)].map((m) => m[1]),
-  ...[...text.matchAll(/<(Faq|Variants|Mistakes|NextSteps)\b([^>]*)>/g)].map((m) => m[2].match(/\bid="([^"]+)"/)?.[1] ?? { Faq: "faq", Variants: "variants", Mistakes: "mistakes", NextSteps: "next-steps" }[m[1]]),
-  // The quiz block (components/Quiz.astro) is the section #practice.
-  ...(/<Quiz\b/.test(text) ? ["practice"] : []),
-];
-const sectionIds = new Set(TEMPLATES.flatMap((file) => idsIn(readFileSync(file, "utf8"))));
+// The quiz block (components/Quiz.astro) is the section #practice. Read with Astro's parser (lib/astro-source.js).
+const sectionIds = new Set(TEMPLATES.flatMap((file) => idsOf(readAstro(file))));
 // Pages built from data (lib/content.js): their sections are those in game.json.
 for (const id of [...(GAME?.sections ?? []), ...(GAME?.strategySections ?? [])]) sectionIds.add(id);
 
@@ -278,9 +273,9 @@ if (GAME) {
 if (GAME) {
   for (const page of ["rules", "strategy", "quickstart"].filter((p) => GAME.pages.includes(p))) {
     const file = PAGES[page];
-    const special = existsSync(resolve(file)) ? readFileSync(resolve(file), "utf8") : "";
+    const special = existsSync(resolve(file));
     // Each part of the page file: {name === "<name>" && …} (or a test like ["a", "b"].includes(name)).
-    const defined = [...new Set([...special.matchAll(/\bname === "(\w+)"/g)].map((m) => m[1]).concat([...special.matchAll(/\[((?:"\w+",?\s*)+)\]\.includes\(name\)/g)].flatMap((m) => [...m[1].matchAll(/"(\w+)"/g)].map((x) => x[1]))))];
+    const defined = special ? [...new Set(specialParts(readAstro(resolve(file))).flatMap((part) => part.names))] : [];
     const called = figuresOf(GAME, page).map((figure) => figure.name);
     for (const name of called) if (!defined.includes(name)) report(file, null, `{ "figure": "${name}" } in game.json, but there is no part {name === "${name}" && …} here`);
     for (const name of defined) if (!called.includes(name)) report(file, null, `the part "${name}" is not used – call it from game.json ({ "figure": "${name}" }) or remove it`);
@@ -297,8 +292,7 @@ if (GAME) {
 
 if (GAME) {
   for (const file of astroFiles(resolve("."))) {
-    const text = readFileSync(file, "utf8");
-    if (/<NextSteps\b|id="(?:next-steps|play-bots)"/.test(text)) {
+    if (elements(readAstro(file)).some((e) => e.name === "NextSteps" || ["next-steps", "play-bots"].includes(e.attributes.id))) {
       report(relative(process.cwd(), file), null, `remove the own "Weiter"-Kästen (NextSteps): the layout adds them on every page (packages/core/lib/next.js)`);
     }
   }

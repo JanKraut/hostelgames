@@ -6,46 +6,22 @@
 //   node scripts/special-parts.js           update docs/sonderfaelle.md (also run by npm run readme)
 //   node scripts/special-parts.js --check   only check (part of npm run check): exit 1 if outdated
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { readAstro, specialParts } from "../packages/core/lib/astro-source.js";
 import games, { PAGES, ROOT } from "../packages/core/lib/games.js";
 import { figuresOf } from "../packages/core/lib/content.js";
 
 const FILE = new URL("docs/sonderfaelle.md", ROOT);
 
-/** Bodies of the parts in a page file: { name: markup } for each {name === "<name>" && …}. */
-function parts(file) {
+/** Kind of each special part of a page file, by name: a single core component filled with the game's data, or HTML
+ *  of its own (read with Astro's parser, packages/core/lib/astro-source.js). */
+function kinds(file) {
   if (!existsSync(file)) return {};
-  const text = readFileSync(file, "utf8");
   const found = {};
-  for (const match of text.matchAll(/\{name === "(\w+)" &&/g)) {
-    // The part ends where its { … } closes (strings and template literals are skipped).
-    let depth = 1;
-    let i = match.index + 1;
-    let quote = null;
-    for (; i < text.length && depth; i++) {
-      const c = text[i];
-      if (quote) {
-        if (c === "\\") i++;
-        else if (c === quote) quote = null;
-      } else if (c === '"' || c === "'" || c === "`") quote = c;
-      else if (c === "{") depth++;
-      else if (c === "}") depth--;
-    }
-    found[match[1]] = text.slice(match.index + match[0].length, i - 1);
+  for (const { names, component } of specialParts(readAstro(fileURLToPath(file)))) {
+    for (const name of names) found[name] = component ? `Core-Baustein \`${component}\` mit Daten des Spiels` : "eigenes HTML";
   }
   return found;
-}
-
-/** Components a page file imports from the core (@hostelgames/core/components). */
-const coreComponents = (file) => {
-  const text = existsSync(file) ? readFileSync(file, "utf8") : "";
-  return [...text.matchAll(/import\s*\{([^}]+)\}\s*from\s*"@hostelgames\/core\/components"/g)].flatMap((m) => m[1].split(",").map((name) => name.trim()));
-};
-
-/** Kind of a special part: a single core component filled with the game's data, or HTML of its own. */
-function kindOf(body = "", core = []) {
-  const code = body.trim().replace(/^\(([\s\S]*)\)$/, "$1").trim();
-  const single = code.match(/^<([A-Z]\w*)\b[\s\S]*\/>$/);
-  return single && core.includes(single[1]) && !/\/>[\s\S]*</.test(code) ? `Core-Baustein \`${single[1]}\` mit Daten des Spiels` : "eigenes HTML";
 }
 const CONTENT_PAGES = ["rules", "strategy", "quickstart"];
 const PAGE_NAMES = { rules: "Regeln", strategy: "Strategie", quickstart: "Kurzanleitung" };
@@ -56,10 +32,9 @@ export function overview(list = games()) {
   for (const game of list) {
     for (const page of CONTENT_PAGES.filter((p) => game.pages.includes(p))) {
       const file = new URL(PAGES[page], game.dir);
-      const bodies = parts(file);
-      const core = coreComponents(file);
+      const kindOf = kinds(file);
       for (const { name, section } of figuresOf(game, page)) {
-        const kind = kindOf(bodies[name], core);
+        const kind = kindOf[name] ?? "eigenes HTML";
         rows.push(`| ${game.name} | ${PAGE_NAMES[page]} | ${section ? `\`#${section}\`` : "–"} | \`${name}\` | ${kind} | [${PAGES[page]}](../games/${game.slug}/${PAGES[page]}) |`);
         if (kind === "eigenes HTML") byName.set(name, [...(byName.get(name) ?? []), game.name]);
       }
