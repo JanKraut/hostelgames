@@ -2,6 +2,7 @@
 // The rule that matters most: drafts are only in the preview, never in a live build.
 // Run: npm test -w @hostelgames/core
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { join, sep } from "node:path";
 import { test } from "node:test";
 import allGames from "../../packages/core/lib/games.js";
@@ -82,7 +83,11 @@ test("parts: a live build compiles no file of a draft (a broken draft cannot sto
   }
   assert.ok(main.includes("/hub/pages/start.astro"));
   const preview = partsModule((await target(PREVIEW)).sites);
-  for (const g of games) assert.ok(preview.includes(`/games/${g.slug}/art/hero-art.astro`), `${g.slug}: hero in the preview`);
+  for (const g of games) {
+    assert.ok(preview.includes(`/games/${g.slug}/art/hero-art.astro`), `${g.slug}: hero in the preview`);
+    // figures.js as a fixed import (no import with a computed path that Vite cannot follow).
+    if (existsSync(new URL("figures.js", g.dir))) assert.ok(preview.includes(`/games/${g.slug}/figures.js`), `${g.slug}: figures.js`);
+  }
 });
 
 test("build: plain JavaScript of the repo is imported by Node, components and packages are bundled", () => {

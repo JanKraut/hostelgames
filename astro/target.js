@@ -14,7 +14,6 @@
 // Each site: { name, kind ("game" | "hub"), folder (below the build's base, "" or "<path>/"), dir, site,
 // languages, nav, dirs, siteFiles, assetVersion, paths (its pages for astro/page.astro), and for the
 // output (astro/assets.js) serviceWorker, cacheName, sitemap }.
-import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import allGames from "../packages/core/lib/games.js";
@@ -49,13 +48,10 @@ function hubPaths(data) {
   return [...start, ...pages, ...articles];
 }
 
-async function gameSite(game, where, folder) {
+function gameSite(game, where, folder) {
   const dir = fileURLToPath(game.dir);
   const site = createSite(pathToFileURL(join(dir, "game.json")), where);
   const languages = createLanguages(site, pathToFileURL(join(dir, "i18n/")));
-  const figuresFile = join(dir, "figures.js");
-  // Data of the game's special parts (games/<slug>/figures.js), called as figures.<name>(t).
-  const figures = existsSync(figuresFile) ? { ...(await import(pathToFileURL(figuresFile).href)) } : {};
   const dirs = { srcDir: dir, assets: join(dir, "assets") };
   return {
     name: game.slug,
@@ -64,7 +60,6 @@ async function gameSite(game, where, folder) {
     dir,
     site,
     languages,
-    figures,
     nav: createNav(site),
     dirs,
     siteFiles: siteFilesOf(site, dirs),
@@ -114,7 +109,7 @@ async function makeTarget(env) {
     const prefix = folderPrefix(env.SITE_PATH_PREFIX ?? PAGES_PREFIX);
     const indexable = !origin.includes("github.io");
     const games = allGames().filter((game) => !indexable || (game.status === "live" && !game.domain));
-    const sites = [hubSite({ origin, pathPrefix: prefix }, ""), ...(await Promise.all(games.map((game) => gameSite(game, { origin, pathPrefix: `${prefix}${game.path}/` }, `${game.path}/`))))];
+    const sites = [hubSite({ origin, pathPrefix: prefix }, ""), ...games.map((game) => gameSite(game, { origin, pathPrefix: `${prefix}${game.path}/` }, `${game.path}/`))];
     return { name, base: prefix, outDir: join(ROOT, "_site"), sites };
   }
   // One site: on its own domain (SITE_PATH_PREFIX=/) or in the preview below /hostelgames/<path>/.
@@ -125,7 +120,7 @@ async function makeTarget(env) {
   }
   const game = allGames().find((g) => g.slug === name);
   if (!game) throw new Error(`HG_SITES: there is no games/${name}/game.json`);
-  const site = await gameSite(game, { origin, pathPrefix: folderPrefix(env.SITE_PATH_PREFIX ?? `${PAGES_PREFIX}${game.path}/`) }, "");
+  const site = gameSite(game, { origin, pathPrefix: folderPrefix(env.SITE_PATH_PREFIX ?? `${PAGES_PREFIX}${game.path}/`) }, "");
   return { name, base: site.site.pathPrefix, outDir: join(site.dir, "_site"), sites: [site] };
 }
 

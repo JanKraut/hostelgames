@@ -38,22 +38,26 @@ const external = {
 // so a broken draft never stops the build of a live game (hostelgames.com, a game's own domain). Found in each
 // site's folder (not by slug):
 //   GAMES[name].art      art/<slot>.astro       GAMES[name].special  figures/<page>.astro
-//   GAMES[name].tools    pages/<page>.astro     HUB[type]            hub/pages/<type>.astro
+//   GAMES[name].tools    pages/<page>.astro     GAMES[name].figures  figures.js (data of the special parts, {} without)
+//   HUB[type]            hub/pages/<type>.astro
+// Written out as fixed imports, so Vite knows every file a page depends on (reload in dev, no guessing in the build).
 const PARTS = "virtual:hostelgames/parts";
 
 export function partsModule(sites) {
   const imports = [];
+  const module = (file) => {
+    imports.push(`import * as m${imports.length} from ${JSON.stringify(file.split(sep).join("/"))};`);
+    return `m${imports.length - 1}`;
+  };
+  const figures = (dir) => (existsSync(join(dir, "figures.js")) ? module(join(dir, "figures.js")) : "{}");
   const group = (dir) => {
     const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".astro")).sort() : [];
-    const entries = files.map((file) => {
-      imports.push(`import * as m${imports.length} from ${JSON.stringify(join(dir, file).split(sep).join("/"))};`);
-      return `${JSON.stringify(file.slice(0, -".astro".length))}: m${imports.length - 1}`;
-    });
+    const entries = files.map((file) => `${JSON.stringify(file.slice(0, -".astro".length))}: ${module(join(dir, file))}`);
     return `{ ${entries.join(", ")} }`;
   };
   const games = sites
     .filter((s) => s.kind === "game")
-    .map((s) => `${JSON.stringify(s.name)}: { art: ${group(join(s.dir, "art"))}, special: ${group(join(s.dir, "figures"))}, tools: ${group(join(s.dir, "pages"))} }`);
+    .map((s) => `${JSON.stringify(s.name)}: { art: ${group(join(s.dir, "art"))}, special: ${group(join(s.dir, "figures"))}, tools: ${group(join(s.dir, "pages"))}, figures: ${figures(s.dir)} }`);
   const hub = sites.find((s) => s.kind === "hub");
   const hubPages = hub ? group(join(hub.dir, "pages")) : "{}";
   return [...imports, `export const GAMES = { ${games.join(", ")} };`, `export const HUB = ${hubPages};`].join("\n");
@@ -65,8 +69,9 @@ const parts = (build) => ({
   load: (id) => (id === `\0${PARTS}` ? partsModule(build.sites) : null),
 });
 
-/** Files whose change needs fresh data in dev (texts, game.json, figures.js, the hub's data). */
-const WATCHED = /\/(i18n\/.+\.json|game\.json|figures\.js|hub\.json|hub\/lib\/.+\.js|hub\/guide\/.+\.md|packages\/core\/(lib|data)\/.+\.js)$/;
+/** Files whose change needs fresh data in dev (texts, game.json, the hub's data) – read from disk, so Vite does not
+ *  see them as imports (figures.js and the .astro parts are imports of the parts module and reload by themselves). */
+const WATCHED = /\/(i18n\/.+\.json|game\.json|hub\.json|hub\/lib\/.+\.js|hub\/guide\/.+\.md|packages\/core\/(lib|data)\/.+\.js)$/;
 
 function hostelgames(build) {
   return {
