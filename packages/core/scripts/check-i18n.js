@@ -50,7 +50,7 @@ import { parseArgs } from "node:util";
 import { standardTexts } from "../lib/languages.js";
 import { COMMON, readTexts, textFiles, textLanguages } from "../lib/texts.js";
 import { slotProblems } from "../lib/slots.js";
-import { elements, readAstro, sectionIds as idsOf, specialParts } from "../lib/astro-source.js";
+import { addresses, elements, readAstro, sectionIds as idsOf, specialParts } from "../lib/astro-source.js";
 import { NAMESPACES, contentKeys, figuresOf } from "../lib/content.js";
 import { PAGES } from "../lib/games.js";
 
@@ -242,9 +242,21 @@ for (const [code, own] of Object.entries(texts)) {
     if (typeof text !== "string") continue;
     const tags = unbalanced(text);
     if (tags) report(code, key, tags);
+    // Texts are written as they are: an address from "/" would miss the path prefix of the preview.
+    if (/\s(href|src)=["']?\/(?!\/)/.test(text)) report(code, key, `link from "/" in a text: link relative ("strategy/") or to a section ("#faq")`);
     for (const id of anchors(text)) {
       if (!sectionIds.has(id)) report(code, key, `link to #${id}, but there is no such section`);
     }
+  }
+}
+
+// ---------- addresses in components: through withPrefix() (lib/urls.js), nothing rewrites the finished HTML ----------
+
+for (const file of [...templatePaths, ...astroFiles(new URL("../layouts", import.meta.url).pathname)]) {
+  for (const { element, attribute, literal, prefixed } of addresses(readAstro(file))) {
+    const where = `${relative(process.cwd(), file)}: <${element} ${attribute}>`;
+    if (literal !== null && literal.startsWith("/") && !literal.startsWith("//")) report(where, null, `write ${attribute}={withPrefix("${literal}")} – the path prefix of the preview is added nowhere else`);
+    else if (literal === null && !prefixed) report(where, null, `write ${attribute}={withPrefix(…)} (Astro.locals.hg) – the path prefix of the preview is added nowhere else`);
   }
 }
 
