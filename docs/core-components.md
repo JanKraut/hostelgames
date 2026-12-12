@@ -1,12 +1,13 @@
 # Core-Spickzettel (`@hostelgames/core`)
 
-Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen kann – ohne `packages/core/` einzeln lesen zu müssen. Alles andere gehört erst bei Bedarf in `src/assets/styles.css`.
+Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen kann – ohne `packages/core/` einzeln lesen zu müssen. Alles andere gehört erst bei Bedarf in `assets/styles.css`.
 
 ## Inhalt der Seiten (`game.json`, `packages/core/lib/content.js`)
 
-Regeln, Strategie und Kurzanleitung entstehen aus der `game.json`; die Core-Seite `pages/content.njk` baut sie.
-Nur was nicht aus diesen Bausteinen entsteht, ist ein **Sonderfall**: ein Makro in `src/rules.njk` / `strategy.njk` /
-`quickstart.njk`, aufgerufen mit `{ "figure": "<name>" }`. Übersicht aller Sonderfälle: `docs/sonderfaelle.md`.
+Regeln, Strategie und Kurzanleitung entstehen aus der `game.json`; die Core-Komponente `ContentPage.astro` baut sie.
+Nur was nicht aus diesen Bausteinen entsteht, ist ein **Sonderfall**: ein Teil der Seitendatei `figures/rules.astro` /
+`strategy.astro` / `quickstart.astro` (eine Datei pro Seite), aufgerufen mit `{ "figure": "<name>" }`. Übersicht aller
+Sonderfälle: `docs/sonderfaelle.md`.
 
 ```json
 "sections": [
@@ -23,67 +24,83 @@ Nur was nicht aus diesen Bausteinen entsteht, ist ein **Sonderfall**: ein Makro 
 - Kurzanleitung: `rule` (`[überschrift, text]` + `icon`), `block` (Überschrift, optional `text`, `content` mit `p`, `note`, `figure`), `figure`; `"two": false` = eine Spalte.
 - Keys gelten in den Texten der Seite (`rules`, `strategy`, `quick`), auch mit Punkten (`phases.0.h`); `/` am Anfang = ab oberster Ebene (`/rules.winH`, `/goal`).
 - Im JSON nur Text-Keys und Bausteinnamen – keine Bedingungen, Klassen oder HTML. Alles andere ist ein Sonderfall.
-- Sonderfall: `{% macro name() %}` in der Seitendatei; darin selbst importieren und `{%- set t = lang.t -%}` setzen (`lang`, `site` sind da). Ein neuer Baustein kommt nur in den Core, wenn ihn mehrere Spiele brauchen.
-- Daten eines Sonderfalls, die erst zusammengesetzt werden (Liste aus Karten und Text-Keys, nummerierte Texte, Rechnungen), stehen in `games/<slug>/figures.js` als Funktion `export const name = (t) => …`; das Makro ruft `figures.name(t)` und gibt nur aus. Helfer: `@hostelgames/core/figures` – `cardValues([[rang, farbe, wert]], { best })` (für `cardPoints`), `numberedRows(texte, "sc", 5)` (Zeilen für `tariff`), `textCards(texte, "c_", [[id, rang, farbe]], { withId })` (für `ruleCards`), `oddsItems(ziele, [[würfel, prozent]])` (für `odds`), `escapeHtml(text)`.
+- Sonderfall: ein Teil `{name === "<name>" && (…)}` in der Seitendatei. Aufbau einer Seitendatei:
 
-## Logik gehört nach `lib/`, nicht in Vorlagen
+  ```astro
+  ---
+  // Sonderfälle der Regelseite: … Aufruf in game.json ({ "figure": "<name>" } in "sections").
+  import { Decide, Specials } from "@hostelgames/core/components";
+  const { name } = Astro.props;
+  const { t, lang, figures } = Astro.locals.hg;   // auch site, game, languages
+  const r = t.rules;
+  ---
+  {name === "decide" && <Decide d={{ q: r.dq, branches: [{ h: r.yesH, kind: "yes" }, { h: r.noH, kind: "no" }] }} />}
+  {name === "specials" && <Specials items={figures.specials(t)} />}
+  ```
 
-Core-Vorlagen geben nur aus: einen Wert, ein optionales Element (`{% if text %}`), eine Schleife über
-eine fertige Liste, eine Klasse nach einem Schalter. Listen bauen (`set`/`push`), Texte über berechnete
+  Texte mit HTML mit `<Fragment set:html={r.text} />`, ohne HTML einfach `{r.text}`. Adressen immer ab der Wurzel der Seite
+  (`lang.path + "scoresheet/"`, `/assets/…`); den Pfad-Präfix setzt der Build. Ein neuer Baustein kommt nur in den Core, wenn ihn
+  mehrere Spiele brauchen.
+- Daten eines Sonderfalls, die erst zusammengesetzt werden (Liste aus Karten und Text-Keys, nummerierte Texte, Rechnungen), stehen in `games/<slug>/figures.js` als Funktion `export const name = (t) => …`; die Seitendatei ruft `figures.name(t)` und gibt nur aus. Helfer: `@hostelgames/core/figures` – `cardValues([[rang, farbe, wert]], { best })` (für `CardPoints`), `numberedRows(texte, "sc", 5)` (Zeilen für `Tariff`), `textCards(texte, "c_", [[id, rang, farbe]], { withId })` (für `RuleCards`), `oddsItems(ziele, [[würfel, prozent]])` (für `Odds`), `escapeHtml(text)`.
+
+## Logik gehört nach `lib/`, nicht in Komponenten
+
+Core-Komponenten geben nur aus: einen Wert, ein optionales Element (`{text && …}`), eine Schleife über
+eine fertige Liste (`.map`), eine Klasse nach einem Schalter. Listen bauen, Texte über berechnete
 Keys suchen und Entscheidungen über mehrere Werte stehen als Funktion in `packages/core/lib/view.js`
-(den Vorlagen als globale Funktion unter ihrem Namen verfügbar, z. B. `gameHead(…)`, `pageTabs(…)`, `isRed(suit)`).
+(importiert, z. B. `gameHead(…)`, `pageTabs(…)`, `isRed(suit)`).
 
-## Nunjucks-Makros
+## Astro-Komponenten (`@hostelgames/core/components`)
 
-```njk
-{%- from "blocks.njk" import section, steps, decide, variants, faq, strats, mistakes, sheetCta, cheatSheet, chRule, chBlock, chRows, chVals, chSpecials, chPowers, chTrumps, chLegend, chNote -%}
-{%- from "figures.njk" import specials, ruleCards, cardPoints, tariff, trumpRows, hands, rolls, odds -%}
-{%- from "card.njk" import card, back, stack, cardRow, chCard -%}
-{%- from "dice.njk" import die, dice, sheetIcon -%}
+```astro
+import { Section, Steps, Decide, Variants, Faq, Strats, Mistakes, SheetCta, CheatSheet, ChRule, ChBlock, ChRows, ChVals, ChSpecials, ChPowers, ChTrumps, ChLegend, ChNote } from "@hostelgames/core/components";
+import { Specials, RuleCards, CardPoints, Tariff, TrumpRows, Hands, Rolls, Odds } from "@hostelgames/core/components";
+import { Card, Back, Stack, CardRow, AnyCard, ChCard, Die, Dice, SheetIcon, Cup } from "@hostelgames/core/components";
 ```
 
-- Abschnittsleiste der **Regelseite**: kommt vom Layout (`sectionNav`) aus `sections` der `game.json`, Beschriftung `rules.nav.<anker-id>` – nicht selbst einbauen.
-- Abschnittsleisten setzt das Layout: Regelseite aus `sections`, Strategieseite aus `strategySections` der `game.json` (Beschriftung `rules.nav.<id>` / `strategy.nav.<id>`). `secnav(t.navLabel, t.navMore, […])` nur noch für den Hub. Was nicht in eine Zeile passt, wandert ins Menü „Mehr“ (`core.js`); das Bot-Spiel steht nicht in der Leiste, nur in den Seiten-Links im Kopf.
-- `{% call section("swap", r.swapH, r.swapLead) %}…{% endcall %}` – Abschnitt mit `h2` und optionalem `.lead`; auf Regel- und Strategieseite setzt ihn der Core aus `sections` (siehe oben).
-- `decide({ q, sub?, branches: [{ h, kind?: "yes"|"no", p?, steps?, note? }], next? })` – Entscheidung auf Filz (`.decide`, z. B. „passt die Karte?“); `note` = gestrichelter Hinweis am Ende des Zweigs.
-- `steps(r.playS)` – nummerierte Liste aus dem Array `[{ h, p }, …]`; Name **immer** `<abschnitt>S` (`setupS`, `playS` für `how-to-play`, `swapS` …).
-- `variants(r, id="variants")` – `varH`, optional `varLead`, Array `variants`.
-- `faq(r, id="faq")` – `faqH`, Array `faq: [{ q, a }]`.
-- `strats(s.tipsItems)` – Strategieliste aus Array von HTML-Strings.
-- `mistakes(s, id="mistakes")` – `mistakesH` + `mistakes`-Array.
+Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML gibt der Baustein selbst ungeprüft aus.
+
+- Abschnittsleisten setzt das Layout: Regelseite aus `sections`, Strategieseite aus `strategySections` der `game.json` (Beschriftung `rules.nav.<id>` / `strategy.nav.<id>`) – nicht selbst einbauen. `<Secnav label={t.navLabel} more={t.navMore} items={[…]} />` nur noch für den Hub. Was nicht in eine Zeile passt, wandert ins Menü „Mehr“ (`core.js`); das Bot-Spiel steht nicht in der Leiste, nur in den Seiten-Links im Kopf.
+- `<Section id="swap" heading={r.swapH} lead={r.swapLead}>…</Section>` – Abschnitt mit `h2` und optionalem `.lead`; auf Regel- und Strategieseite setzt ihn der Core aus `sections` (siehe oben).
+- `<Decide d={{ q, sub?, branches: [{ h, kind?: "yes"|"no", p?, steps?, note? }], next? }} />` – Entscheidung auf Filz (`.decide`, z. B. „passt die Karte?“); `note` = gestrichelter Hinweis am Ende des Zweigs.
+- `<Steps items={r.playS} />` – nummerierte Liste aus dem Array `[{ h, p }, …]`; Name **immer** `<abschnitt>S` (`setupS`, `playS` für `how-to-play`, `swapS` …). In der `game.json`: `{ "steps": "playS" }`.
+- `<Variants texts={r} />` – `varH`, optional `varLead`, Array `variants` (Prop `id`, Standard `variants`).
+- `<Faq texts={r} />` – `faqH`, Array `faq: [{ q, a }]` (Prop `id`, Standard `faq`).
+- `<Strats items={s.tipsItems} />` – Strategieliste aus Array von HTML-Strings.
+- `<Mistakes texts={s} />` – `mistakesH` + `mistakes`-Array.
 - **Weiter-Kästen** setzt immer das Layout, auf jeder Seite (Regeln, Strategie, Quickstart, Online-Block, Spielen) zwei Stück; ein Spiel baut nie eigene (`npm run check` bricht sonst ab, `siteTests` prüft die Links jeder Seite). Ziele (`packages/core/lib/next.js`):
   Regeln → Strategie + Online-Block (sonst Spielen, sonst Quickstart); Strategie → Regeln + Online-Block (sonst Spielen, sonst Quickstart);
   Quickstart → Regeln + Online-Block (sonst Strategie); Online-Block und Spielen → Regeln + Quickstart.
   Texte `cta<Ziel>H/P/Btn` (Ziel `Rules`, `Strat`, `Quick`, `Sheet`, `Play`): zuerst die Texte der Seite selbst (`rules`, `strategy`, `quick`, `sheet`, `game`), dann Standard `next.*`, dann die anderen Seiten – jeder Text wird also nur einmal geschrieben.
 - `<div class="bonus">Bild<p>…</p></div>` – Kasten mit Bild links und Text rechts (Kniffel-Bonus, vierter König).
-- `sheetCta(href, text, btn)` – Inline-Hinweis auf `scoresheet/`.
-- `cheatSheet(k.h, two=true)` (`{% call %}…{% endcall %}`) + `chRule(icon, heading, text, extra="")` + `chBlock(heading, text="", extra="")` (optional als `{% call %}` für Listen) + `chRows([[badge, text, klasse?], …], round=false)` (Zeilen mit Abzeichen) – Spickzettel der Kurzanleitung (Rahmen, `chRule`, `chBlock`, `chNote` setzt der Core aus `quickstart`; die anderen in Sonderfällen).
+- `<SheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />` – Inline-Hinweis auf `scoresheet/`.
+- Spickzettel der Kurzanleitung: `<CheatSheet heading two>` (Rahmen), `<ChRule icon heading text extra="" />`, `<ChBlock heading text="" extra="">…</ChBlock>`, `<ChRows items={[[badge, text, klasse?], …]} round={false} />` (Zeilen mit Abzeichen) – Rahmen, `ChRule`, `ChBlock`, `ChNote` setzt der Core aus `quickstart`; die anderen in Sonderfällen.
   Listen mit Mini-Karten im Spickzettel (Karten `[rang, farbe, klasse?]`, Rang ohne Farbe = Bereich wie `"2–10"`):
-  `chVals([{ card, value, best? }], style="vals"|"inline"|"tiles")` (Kartenwerte; `inline` = vier Kacheln mit Wert neben der Karte wie bei Bridge, `tiles` = Kacheln mit Wert unter der Karte wie bei Mau-Mau), `chSpecials([{ cards, text, kind?: "any"|"order", wide? }])` (Sonderkarten, 4 Karten = Fächer),
-  `chPowers([{ cards, text }])` (Fähigkeiten), `chTrumps([{ label, cards }], ariaLabel)` (Trumpfreihen),
-  `chLegend(text | [[text, "any"|"order"], …])` (Textzeile oder Farbkästchen), `chNote(text)`. Das Quiz am Ende der Kurzanleitung setzt der Core.
+  `<ChVals items={[{ card, value, best? }]} style="vals"|"inline"|"tiles" />` (Kartenwerte; `inline` = vier Kacheln mit Wert neben der Karte wie bei Bridge, `tiles` = Kacheln mit Wert unter der Karte wie bei Mau-Mau), `<ChSpecials items={[{ cards, text, kind?: "any"|"order", wide? }]} />` (Sonderkarten, 4 Karten = Fächer),
+  `<ChPowers items={[{ cards, text }]} />` (Fähigkeiten), `<ChTrumps rows={[{ label, cards }]} label={…} />` (Trumpfreihen),
+  `<ChLegend content={text | [[text, "any"|"order"], …]} />` (Textzeile oder Farbkästchen), `<ChNote text={…} />`. Das Quiz am Ende der Kurzanleitung setzt der Core.
 
-**Bild-Blöcke (`figures.njk`)** – Karten als `[rang, farbe, extra?]`, Würfel wie bei `dice()`:
-- `specials([{ cards, h, p, tag?: { text, kind: "any"|"order" }, note?, list? }], extra="")` – Sonderkarten/Kräfte (`.specials`): 1 Karte normal, 2–3 überlappend, 4 als Fächer. Mit `group: "tilt"` (Cabo) oder `"overlap"` (Cambio) stehen alle Karten klein nebeneinander, die zweite schräg.
-- `ruleCards([{ card, id?, h, p, wide? }], two=true)` – eine Box pro Karte (`.rulecards`), `id` → `#card-<id>`, `wide` = ganze Zeile.
-- `cardPoints([{ cards, value, label?, best? }], size="xs", pip=true, style="points")` – Kartenwerte: `"points"` Kästen auf Papier (Doppelkopf, Bridge …), `"felt"` kleine Karten mit Wert auf Filz (Cabo), `"boxes"` große Kästen mit Wert und Beschriftung (Cambio).
-- `tariff(["Spiel", "Punkte"], [["Sauspiel", "20"], …])` – Wertungs-/Ansagetabelle (`.tariff`).
-- `trumpRows([{ label, cards }], ariaLabel, size="sm")` – Trumpfreihen auf Filz (`.trumps`).
-- `hands([{ h, cards, p }], ariaLabel)` – Beispielhände (`.hands`).
-- `rolls([{ n, dice }], ariaLabel)` – Beispielwürfe (`.rolls`); ein Wurf mit Ziel (Jule) hat statt `dice` `need`, `die`, `hit?`, `res` (`.roll.target`). `odds([{ dice, goal, pct }])` – Chancen (`.odds`).
+**Bilder** – Karten als `[rang, farbe, extra?]`, Würfel wie bei `Dice`:
+- `<Specials items={[{ cards, h, p, tag?: { text, kind: "any"|"order" }, note?, list? }]} extra="" group="" />` – Sonderkarten/Kräfte (`.specials`): 1 Karte normal, 2–3 überlappend, 4 als Fächer. Mit `group="tilt"` (Cabo) oder `"overlap"` (Cambio) stehen alle Karten klein nebeneinander, die zweite schräg.
+- `<RuleCards items={[{ card, id?, h, p, wide? }]} two={true} />` – eine Box pro Karte (`.rulecards`), `id` → `#card-<id>`, `wide` = ganze Zeile.
+- `<CardPoints items={[{ cards, value, label?, best? }]} size="xs" pip={true} style="points" />` – Kartenwerte: `"points"` Kästen auf Papier (Doppelkopf, Bridge …), `"felt"` kleine Karten mit Wert auf Filz (Cabo), `"boxes"` große Kästen mit Wert und Beschriftung (Cambio).
+- `<Tariff head={["Spiel", "Punkte"]} rows={[["Sauspiel", "20"], …]} />` – Wertungs-/Ansagetabelle (`.tariff`); aus `figures.js` auch `<Tariff {...figures.scoring(t)} />`.
+- `<TrumpRows rows={[{ label, cards }]} label={…} size="sm" />` – Trumpfreihen auf Filz (`.trumps`).
+- `<Hands items={[{ h, cards, p }]} label={…} />` – Beispielhände (`.hands`).
+- `<Rolls items={[{ n, dice }]} label={…} />` – Beispielwürfe (`.rolls`); ein Wurf mit Ziel (Jule) hat statt `dice` `need`, `die`, `hit?`, `res` (`.roll.target`). `<Odds items={[{ dice, goal, pct }]} />` – Chancen (`.odds`).
 - **Grafiken mit eigenem Aussehen (`12-figures.css`)**, Karten auch als `["back"]` (verdeckt):
-  - `dealScene({ hand, handNote, table, up, down?, swap? }, alt)` – Austeilen auf Filz: Hand als Fächer oben, Stapel (offen auf verdeckt) unten, Beschriftungen mit geschwungenen Pfeilen; `swap: true` = Doppelpfeil zwischen Hand und Tisch (Shithead).
-  - `phaseSteps([{ cards, layout: "fan"|"stacks"|"backs", h, p }])` – Schritte nebeneinander mit Pfeilen, im Stil von `dealScene` (Shithead).
-  - `cardSquare({ cards, piles?: [{ card, h, p }], h?, p?, far?, near? }, alt)` – eigene vier Karten im Quadrat: mit `piles` Stapel darüber und Text darunter (Cabo), sonst `far`/`near` als Text darüber/darunter (Cambio).
-  - `scoreRows([{ h, p?, cards, sum, result }])` – Abrechnung, eine Zeile pro Spieler (Cabo). `cardSum([{ card, value }], total, alt)` – Karten mit Werten addiert (Cambio).
-  - `drawPiles([{ cards, p }], alt)` – Stapel auf dem Tisch (Mau-Mau). `playExample({ h, alt, top: { label, card }, hand: { label, cards }, why })` – Beispielzug (Mau-Mau).
-  - `check({ q?, top: { cards, p, alt? }, items: [{ ok, cards, p }] }, style="row"|"list")` – „Was darf drauf?“: `row` nebeneinander mit ✓/✗ (Mau-Mau, Arschloch, CSS `.check` in `09-blocks`), `list` Tischkarten oben, Möglichkeiten als Liste (President).
-  - `pointScale(caption, [{ pts, label }])` – Punkte-Richtwerte, `handPoints({ h, alt, suits: [[farbe, karten, punkte], …], breakdown, bid, why })` – Beispielhand nach Farben, `finesse({ h, alt, seats: [{ seat: "dummy"|"opp"|"you", label, cards, step? }], why })` – Schnitt (Bridge).
-  - `rankLadder([{ icon, h?, p }], style="named"|"stairs")` – Ränge: `named` mit Name und „wann“, erster auf Filz, letzter rot umrandet (Arschloch); `stairs` als Treppe (President).
-  - `swapCards({ from: [icon, name], to: [icon, name], give: { cards, p }, back: { cards, p } }, alt, style="boxes"|"rows")` – Kartentausch: `boxes` ein Kasten pro Richtung (Arschloch), `rows` Spieler links und rechts, Karten mit Pfeilen dazwischen (President).
-- `card(rank, suit, size="", extra="", pip=true)` – `size`: `"" | "sm" | "xs"`, `extra`: z. B. `"gold"`; rote Farben (`♥`, `♦`) automatisch `.r`.
-- `back(size="sm")`, `stack(rank, suit, extra="")`, `cardRow([[rank, suit, extra?], …], size="")`, `chCard(rank, suit="", extra="", hidden=false)` (Mini-Karte für `quickstart.njk`).
-- `die(n, size="", extra="")` – `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `dice([1, [5, "held"], 0], size="")`, `sheetIcon()` (Block-mit-Stift-SVG für `factsheet-art.njk`).
+  - `<DealScene d={{ hand, handNote, table, up, down?, swap? }} label={…} />` – Austeilen auf Filz: Hand als Fächer oben, Stapel (offen auf verdeckt) unten, Beschriftungen mit geschwungenen Pfeilen; `swap: true` = Doppelpfeil zwischen Hand und Tisch (Shithead).
+  - `<PhaseSteps items={[{ cards, layout: "fan"|"stacks"|"backs", h, p }]} />` – Schritte nebeneinander mit Pfeilen, im Stil von `DealScene` (Shithead).
+  - `<CardSquare sq={{ cards, piles?: [{ card, h, p }], h?, p?, far?, near? }} label={…} />` – eigene vier Karten im Quadrat: mit `piles` Stapel darüber und Text darunter (Cabo), sonst `far`/`near` als Text darüber/darunter (Cambio).
+  - `<ScoreRows rows={[{ h, p?, cards, sum, result }]} />` – Abrechnung, eine Zeile pro Spieler (Cabo). `<CardSum items={[{ card, value }]} total label />` – Karten mit Werten addiert (Cambio).
+  - `<DrawPiles piles={[{ cards, p }]} label />` – Stapel auf dem Tisch (Mau-Mau). `<PlayExample ex={{ h, alt, top: { label, card }, hand: { label, cards }, why }} />` – Beispielzug (Mau-Mau).
+  - `<Check c={{ q?, top: { cards, p, alt? }, items: [{ ok, cards, p }] }} style="row"|"list" />` – „Was darf drauf?“: `row` nebeneinander mit ✓/✗ (Mau-Mau, Arschloch, CSS `.check` in `09-blocks`), `list` Tischkarten oben, Möglichkeiten als Liste (President).
+  - `<PointScale caption rows={[{ pts, label }]} />` – Punkte-Richtwerte, `<HandPoints h={{ h, alt, suits: [[farbe, karten, punkte], …], breakdown, bid, why }} />` – Beispielhand nach Farben, `<Finesse f={{ h, alt, seats: [{ seat: "dummy"|"opp"|"you", label, cards, step? }], why }} />` – Schnitt (Bridge).
+  - `<RankLadder items={[{ icon, h?, p }]} style="named"|"stairs" />` – Ränge: `named` mit Name und „wann“, erster auf Filz, letzter rot umrandet (Arschloch); `stairs` als Treppe (President).
+  - `<SwapCards s={{ from: [icon, name], to: [icon, name], give: { cards, p }, back: { cards, p } }} label style="boxes"|"rows" />` – Kartentausch: `boxes` ein Kasten pro Richtung (Arschloch), `rows` Spieler links und rechts, Karten mit Pfeilen dazwischen (President).
+- `<Card rank suit size="" extra="" pip={true} />` – `size`: `"" | "sm" | "xs"`, `extra`: z. B. `"gold"`; rote Farben (`♥`, `♦`) automatisch `.r`.
+- `<Back size="sm" />`, `<Stack rank suit extra="" />`, `<CardRow cards={[[rank, suit, extra?], …]} size="" />`, `<AnyCard c={[rank, suit] | ["back"]} size pip />`, `<ChCard rank suit="" extra="" hidden={false} />` (Mini-Karte für die Kurzanleitung).
+- `<Die n size="" extra="" />` – `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `<Dice list={[1, [5, "held"], 0]} size="" />`, `<SheetIcon />` (Block-mit-Stift-SVG für `art/factsheet-art.astro`), `<Cup extra="" />` (Becher der Trinkspiele).
 
 ## Core-CSS-Klassen (ohne eigenes CSS nutzbar)
 
@@ -134,43 +151,53 @@ Müssen im Spiel **nicht** angelegt werden (nur bei Abweichung überschreiben):
 - **`sheet.*`:** `h1`, `noJs`, `newH`, `playersH`, `playerLabel`, `playerDefault`, `add`, `remove`, `start`, `recentH`, `finished`, `resume`, `view`, `delete`, `deleteConfirm`, `storageNote`, `saved`, `allDone`, `turn`, `undo`, `finish`, `newGame`, `enter`, `cancel`, `resultH`, `winner`, `tie`, `points`, `again`, `back`, `allGames`, `playersFixedH`, `running`, `round`, `roundRow`, `total`, `addRound`, `noRounds`, `saveRound`, `deleteRound`, `roundsDone`, `valueInvalid`, `nobody`, `optLimit`, `optPenalty`, `optReset`, `over`, `who`, `calledBy` (mit `{game}` = Name des Spiels), `finishOpen`.
 - **`legal.*` (Footer, Einwilligungsbanner):** `imprint`, `privacy`, `consent`, `consentLabel`, `accept`, `decline`.
 
-## Übungsquiz (`i18n/<code>/quiz.json`, optional `src/assets/quiz.js`)
+## Übungsquiz (`i18n/<code>/quiz.json`, optional `assets/quiz.js`)
 
-Erscheint automatisch am Ende der Regelseite, sobald `quiz.json` Fragen hat oder `src/assets/quiz.js` existiert.
+Erscheint automatisch am Ende der Regelseite, sobald `quiz.json` Fragen hat oder `assets/quiz.js` existiert.
 
 **Feste Fragen, ohne JavaScript** (Core-Skript `quiz-list.js`): `"questions": [{ "q": "…?", "a": true, "why": "…", "cards": ["7♥", "8♥"] }]` –
 `a` true = Ja, Bild optional: `cards` (Rang + ♠ ♥ ♦ ♣), `dice` (1–6), `claim` (Text darunter). `a`, `cards`, `dice` in allen Sprachen gleich.
 
-**Fertige Quiztypen** (`src/assets/quiz.js` mit `import { … } from "./core/quiz-types.js"`) – nur Karten und Regeln angeben:
+**Fertige Quiztypen** (`assets/quiz.js` mit `import { … } from "./core/quiz-types.js"`) – nur Karten und Regeln angeben:
 - `beatQuiz({ ranks })` – „Darfst du sie legen?“, gleich viele Karten, höherer Rang (`ranks` von niedrig nach hoch; Asshole, President). Texte: `top`, `mine`, `count`, `topHighest`, `equal`, `lower`, `higher`, `highest`.
 - `claimQuiz({ points, pointsText, power, powers })` – eine Karte, Behauptung über Punkte oder Fähigkeit (Cabo, Cambio). Texte: `card`, `claimPoints`, `claim_<power>`, `why_<power>` und die Keys aus `pointsText`.
 - `trumpQuiz({ ranks, trump, letters? })` – „Ist sie Trumpf?“ (`trump(rank, suit)` = Key der Erklärung oder `null`; Doppelkopf, Schafkopf). Texte: `card`, `plain` und die Keys aus `trump`.
 
-**Andere erzeugte Fragen** (`src/assets/quiz.js`, gewinnt über `questions`):
+**Andere erzeugte Fragen** (`assets/quiz.js`, gewinnt über `questions`):
 - **Imports:** `import { startQuiz, cardHTML, cardsHTML, dieHTML, claim, quizData, pick, fill, RANKS, SUITS } from "./core/quiz.js";`
 - **Vertrag:** `startQuiz({ deal: (text) => state, judge: (state, text) => [allowed, why] })`.
-- **Stage (`quiz-stage.njk`):**
+- **Stage (`QuizStage.astro`):**
   - `quiz.top` + `quiz.mine` vorhanden → zwei Plätze `#topCard` und `#myCard`.
   - sonst `quiz.card` → ein Platz `#quizCard` + optional `#quizClaim` via `claim(html)`.
-- **Zusatzdaten aus anderen Texten:** optional `src/_includes/quiz-data.njk` (`<script type="application/json" id="quiz-data">…</script>`), im JS über `quizData()`.
+- **Zusatzdaten aus anderen Texten:** optional `art/quiz-data.astro` (`<script type="application/json" id="quiz-data" is:inline set:html={JSON.stringify({ … })}></script>`), im JS über `quizData()`.
 
-## Online-Block (`src/scoresheet.njk` + `src/assets/scoresheet.js`)
+## Online-Block (`pages/scoresheet.astro` + `assets/scoresheet.js`)
 
-- Seite: Front Matter `scripts: ["/assets/scoresheet.js"]` und `{% include "sheet.njk" %}` (optional `{% set sheetExtra = { … } %}`).
+- Seite: den Core-Rahmen ins Layout setzen, mit dem Skript des Spiels:
+
+  ```astro
+  ---
+  import { Sheet } from "@hostelgames/core/components";
+  import Game from "@hostelgames/core/layouts/Game.astro";
+  ---
+  <Game scripts={["/assets/scoresheet.js"]}><Sheet /></Game>
+  ```
+
+  Zusatztexte für das Skript als `<Sheet extra={{ … }} />`.
 - Regeln: `startSheet(rules)` aus `./core/scoresheet.js`; für Rundenblöcke `roundsRules(config)` oder `cardRoundsRules(config)` aus `./core/scoresheet-rounds.js`.
 
-## Spiel gegen Bots (`src/play.njk` + `src/assets/game/`) – nur auf ausdrückliche Ansage von Jan
+## Spiel gegen Bots (`pages/play.astro` + `assets/game/`) – nur auf ausdrückliche Ansage von Jan
 
-- Seite: Front Matter `styles: ["/assets/game/game.css"]`, `scripts: ["/assets/game/ui.js"]`, dann `{% set playTable %}…Tisch…{% endset %}`
-  und `{% include "play.njk" %}`; optional vorher `{% set playOptions = { bots: [1, 2, 3, 4], botsDefault: 2, levels: ["easy", "normal"], levelDefault: "normal" } %}`.
-- Rahmen aus dem Core (`play.njk`, `play.css`): Kopf mit Zurück-Link, Einstellungen (Name, Bots, Schwierigkeit), Kopfzeile am Tisch, Spielende, Statistik.
+- Seite: `<Game styles={["/assets/game/game.css"]} scripts={["/assets/game/ui.js"]}><Play>…Tisch…</Play></Game>`
+  (Imports wie beim Online-Block); optional `<Play options={{ bots: [1, 2, 3, 4], botsDefault: 2, levels: ["easy", "normal"], levelDefault: "normal" }}>`.
+- Rahmen aus dem Core (`Play.astro`, `play.css`): Einstellungen (Name, Bots, Schwierigkeit), Kopfzeile am Tisch, Spielende, Statistik; den Kopf mit Zurück-Link setzt das Layout.
 - Skript: `import { startPlay, fill, textItem } from "../core/play.js";` →
   `const play = startPlay({ stats: [{ key: "wins", text: "statsWins" }], start({ bots, level, player, names }) {…}, stop() {…} })`,
   am Ende `play.over({ text, ranking: [{ name, you, note }], result: { wins: true } })`, Texte in `play.texts`.
   Einstellungen und Statistik speichert der Core (`localStorage` `game-settings`, `game-stats`).
-- Im Spiel nur den Tisch, Engine, Bots und die Spieltexte; Standardtexte unter `game.*` (siehe unten).
+- Im Spiel nur den Tisch, Engine, Bots und die Spieltexte; Standardtexte unter `game.*` (siehe oben).
 
-## Überschreibbare Includes & Tests
+## Steckplätze & Tests
 
-- **Steckplätze (`src/_includes/`, Liste in `packages/core/lib/slots.js`):** `hero-art.njk`, `factsheet-art.njk` (oder `factsheet-gear.njk` / `factsheet-players.njk`), `quiz-stage.njk`, `quiz-data.njk`, `notfound-art.njk`. Nur diese Core-Bausteine darf ein Spiel ersetzen; jede andere Datei mit dem Namen eines Core-Bausteins ist ein Fehler (`npm run check`). Eigene Dateien mit eigenem Namen (z. B. `ring.njk` bei King’s Cup) sind erlaubt.
+- **Steckplätze (`art/<steckplatz>.astro`, Liste in `packages/core/lib/slots.js`):** `hero-art`, `factsheet-art` (oder `factsheet-gear` / `factsheet-players`), `quiz-stage`, `quiz-data`, `notfound-art`. Nur diese Core-Bausteine kann ein Spiel ersetzen; jede Datei in `art/` liest die Kontextdaten wie eine Seitendatei (`Astro.locals.hg`). Eigene Teile mit eigenem Namen (z. B. `art/ring.astro` bei King’s Cup) sind erlaubt, müssen aber von einer Datei des Spiels importiert werden (`npm run check`).
 - **Tests (`tests/site.spec.js`):** `import { test, expect, pathOf, open, siteTests } from "@hostelgames/core/testing";` + `siteTests({ languages, site })` deckt Head, Menüs, Tabs, Steckbrief, Abschnittsleiste = `sections` der game.json, Überschriften, Abschnittsleiste, FAQ/Varianten/Fehler, Quiz, 320/390px-Breite, Offline, 404 und Weiterleitung automatisch ab.
