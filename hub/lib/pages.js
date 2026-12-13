@@ -127,7 +127,7 @@ export const MORE_MENU = [
 /** Footer columns besides "Popular games" (MENU in data.js): "Find a game" (page keys, labels from
  *  findItems) and "Game helpers" (entries like MORE_MENU). "Games" are the categories, A–Z and play online. */
 export const FOOTER = {
-  find: ["two", "groups", "quick", "language"],
+  find: ["two", "groups", "quick", "nogear", "language"],
   helpers: [
     { label: "whoStarts", page: "whoStarts" },
     { label: "sheetsOnline", page: "sheets" },
