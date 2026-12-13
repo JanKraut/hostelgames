@@ -1,0 +1,23 @@
+{
+  "h": "Este lançamento conta?",
+  "lead": "Teste rápido. Cinco dados e uma casa da parte inferior.",
+  "roll": "Cinco dados lançados",
+  "box": "Casa",
+  "q": "Este lançamento conta para esta casa?",
+  "next": "Próximo lançamento",
+  "threeOk": "Pelo menos três dados mostram o mesmo número – marca-se a soma dos cinco.",
+  "threeMore": "Quatro ou cinco iguais também contam – o Trio só exige pelo menos três.",
+  "threeNo": "Um Trio precisa de pelo menos três dados com o mesmo número.",
+  "fourOk": "Pelo menos quatro dados mostram o mesmo número – marca-se a soma dos cinco.",
+  "fourNo": "Uma Quadra precisa de pelo menos quatro dados com o mesmo número.",
+  "fullOk": "Três dados de um número e dois de outro – sempre 25 pontos.",
+  "fullKniffel": "Cinco iguais são um Kniffel, não um Full house nas regras básicas – são precisos dois números diferentes.",
+  "fullNo": "Um Full house precisa de três dados de um número e dois de outro.",
+  "smallOk": "O lançamento tem quatro números seguidos – 30 pontos.",
+  "smallLarge": "Cinco seguidos também contêm quatro seguidos – por isso conta como Sequência pequena (30 pontos).",
+  "smallNo": "Uma Sequência pequena precisa de quatro números seguidos, sem falhas.",
+  "largeOk": "Os cinco números estão seguidos – 40 pontos.",
+  "largeNo": "Uma Sequência grande precisa de cinco números seguidos: 1–5 ou 2–6.",
+  "kniffelOk": "Os cinco dados mostram o mesmo número – Kniffel, 50 pontos!",
+  "kniffelNo": "Um Kniffel precisa que os cinco dados mostrem o mesmo número."
+}

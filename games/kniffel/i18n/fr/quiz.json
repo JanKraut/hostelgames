@@ -1,0 +1,23 @@
+{
+  "h": "Ce lancer compte-t-il ?",
+  "lead": "Petit test. Cinq dés et une case de la partie inférieure.",
+  "roll": "Cinq dés lancés",
+  "box": "Case",
+  "q": "Ce lancer compte-t-il pour cette case ?",
+  "next": "Lancer suivant",
+  "threeOk": "Au moins trois dés montrent le même chiffre – on marque la somme des cinq.",
+  "threeMore": "Quatre ou cinq dés identiques comptent aussi – le Brelan n’en exige qu’au moins trois.",
+  "threeNo": "Un Brelan demande au moins trois dés avec le même chiffre.",
+  "fourOk": "Au moins quatre dés montrent le même chiffre – on marque la somme des cinq.",
+  "fourNo": "Un Carré demande au moins quatre dés avec le même chiffre.",
+  "fullOk": "Trois dés d’un chiffre et deux d’un autre – toujours 25 points.",
+  "fullKniffel": "Cinq dés identiques font un Kniffel, pas un Full selon les règles de base – il faut deux chiffres différents.",
+  "fullNo": "Un Full demande trois dés d’un chiffre et deux d’un autre.",
+  "smallOk": "Le lancer contient quatre chiffres qui se suivent – 30 points.",
+  "smallLarge": "Cinq chiffres qui se suivent en contiennent aussi quatre – cela compte donc comme Petite suite (30 points).",
+  "smallNo": "Une Petite suite demande quatre chiffres qui se suivent, sans trou.",
+  "largeOk": "Les cinq chiffres se suivent – 40 points.",
+  "largeNo": "Une Grande suite demande cinq chiffres qui se suivent : 1–5 ou 2–6.",
+  "kniffelOk": "Les cinq dés montrent le même chiffre – Kniffel, 50 points !",
+  "kniffelNo": "Un Kniffel demande que les cinq dés montrent le même chiffre."
+}

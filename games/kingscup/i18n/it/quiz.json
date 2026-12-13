@@ -1,0 +1,8 @@
+{
+  "h": "Che cosa significa questa carta?",
+  "lead": "Test veloce. Una carta dall’anello e il nome di una regola – appartiene a questa carta?",
+  "card": "peschi",
+  "q": "È questa la regola di questa carta?",
+  "next": "Prossima carta",
+  "why": "Questa carta significa «{name}»."
+}

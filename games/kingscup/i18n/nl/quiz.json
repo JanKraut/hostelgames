@@ -1,0 +1,8 @@
+{
+  "h": "Wat betekent deze kaart?",
+  "lead": "Korte test. Eén kaart uit de cirkel en de naam van een regel – hoort die bij deze kaart?",
+  "card": "je trekt",
+  "q": "Is dat de regel van deze kaart?",
+  "next": "Volgende kaart",
+  "why": "Deze kaart betekent ‘{name}’."
+}

@@ -1,0 +1,23 @@
+{
+  "h": "Czy ten rzut się liczy?",
+  "lead": "Krótki test. Pięć kostek i jedno pole z dolnej części.",
+  "roll": "Pięć rzuconych kostek",
+  "box": "Pole",
+  "q": "Czy ten rzut liczy się do tego pola?",
+  "next": "Następny rzut",
+  "threeOk": "Co najmniej trzy kostki pokazują tę samą liczbę – wpisujesz sumę wszystkich pięciu.",
+  "threeMore": "Cztery lub pięć jednakowych też się liczy – Trzy jednakowe wymagają tylko co najmniej trzech.",
+  "threeNo": "Trzy jednakowe wymagają co najmniej trzech kostek z tą samą liczbą.",
+  "fourOk": "Co najmniej cztery kostki pokazują tę samą liczbę – wpisujesz sumę wszystkich pięciu.",
+  "fourNo": "Cztery jednakowe wymagają co najmniej czterech kostek z tą samą liczbą.",
+  "fullOk": "Trzy kostki jednej liczby i dwie innej – zawsze 25 punktów.",
+  "fullKniffel": "Pięć jednakowych to w podstawowych zasadach Kniffel, a nie Full – Full wymaga dwóch różnych liczb.",
+  "fullNo": "Full wymaga trzech kostek jednej liczby i dwóch innej.",
+  "smallOk": "W rzucie są cztery kolejne liczby – 30 punktów.",
+  "smallLarge": "Pięć kolejnych zawiera też cztery kolejne – więc liczy się jako Mały strit (30 punktów).",
+  "smallNo": "Mały strit wymaga czterech kolejnych liczb bez przerwy.",
+  "largeOk": "Wszystkie pięć liczb idzie po kolei – 40 punktów.",
+  "largeNo": "Duży strit wymaga pięciu kolejnych liczb: 1–5 albo 2–6.",
+  "kniffelOk": "Wszystkie pięć kostek pokazuje tę samą liczbę – Kniffel, 50 punktów!",
+  "kniffelNo": "Kniffel wymaga, by wszystkie pięć kostek pokazywało tę samą liczbę."
+}

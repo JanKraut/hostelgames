@@ -1,0 +1,23 @@
+{
+  "h": "¿Cuenta esta tirada?",
+  "lead": "Prueba rápida. Cinco dados y una casilla de la parte inferior.",
+  "roll": "Cinco dados lanzados",
+  "box": "Casilla",
+  "q": "¿Cuenta esta tirada para esta casilla?",
+  "next": "Siguiente tirada",
+  "threeOk": "Al menos tres dados muestran el mismo número – se anota la suma de los cinco.",
+  "threeMore": "Cuatro o cinco iguales también cuentan – el Trío solo exige al menos tres.",
+  "threeNo": "Un Trío necesita al menos tres dados con el mismo número.",
+  "fourOk": "Al menos cuatro dados muestran el mismo número – se anota la suma de los cinco.",
+  "fourNo": "Un Póker necesita al menos cuatro dados con el mismo número.",
+  "fullOk": "Tres de un número y dos de otro – siempre 25 puntos.",
+  "fullKniffel": "Cinco iguales son un Kniffel, no un Full en las reglas básicas – hacen falta dos números distintos.",
+  "fullNo": "Un Full necesita tres dados de un número y dos de otro.",
+  "smallOk": "La tirada tiene cuatro números seguidos – 30 puntos.",
+  "smallLarge": "Cinco seguidos también contienen cuatro seguidos – así que cuenta como Escalera pequeña (30 puntos).",
+  "smallNo": "Una Escalera pequeña necesita cuatro números seguidos sin hueco.",
+  "largeOk": "Los cinco números van seguidos – 40 puntos.",
+  "largeNo": "Una Escalera grande necesita cinco números seguidos: 1–5 o 2–6.",
+  "kniffelOk": "Los cinco dados muestran el mismo número – ¡Kniffel, 50 puntos!",
+  "kniffelNo": "Un Kniffel necesita que los cinco dados muestren el mismo número."
+}

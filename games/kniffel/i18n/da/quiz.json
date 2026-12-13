@@ -1,0 +1,23 @@
+{
+  "h": "Tæller dette kast?",
+  "lead": "Hurtig test. Fem terninger og et felt fra den nederste del.",
+  "roll": "Fem kastede terninger",
+  "box": "Felt",
+  "q": "Tæller dette kast til dette felt?",
+  "next": "Næste kast",
+  "threeOk": "Mindst tre terninger viser det samme tal – du skriver summen af alle fem.",
+  "threeMore": "Fire eller fem ens tæller også – 3 ens kræver kun mindst tre.",
+  "threeNo": "3 ens kræver mindst tre terninger med det samme tal.",
+  "fourOk": "Mindst fire terninger viser det samme tal – du skriver summen af alle fem.",
+  "fourNo": "4 ens kræver mindst fire terninger med det samme tal.",
+  "fullOk": "Tre af ét tal og to af et andet – altid 25 point.",
+  "fullKniffel": "Fem ens er en Kniffel, ikke Fuldt hus i grundreglerne – det kræver to forskellige tal.",
+  "fullNo": "Fuldt hus kræver tre terninger af ét tal og to af et andet.",
+  "smallOk": "Kastet indeholder fire tal i træk – 30 point.",
+  "smallLarge": "Fem i træk indeholder også fire i træk – så det tæller som Lille straight (30 point).",
+  "smallNo": "Lille straight kræver fire tal i træk uden hul.",
+  "largeOk": "Alle fem tal er i træk – 40 point.",
+  "largeNo": "Stor straight kræver fem tal i træk: 1–5 eller 2–6.",
+  "kniffelOk": "Alle fem terninger viser det samme tal – Kniffel, 50 point!",
+  "kniffelNo": "En Kniffel kræver, at alle fem terninger viser det samme tal."
+}
