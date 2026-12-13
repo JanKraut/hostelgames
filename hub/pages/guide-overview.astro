@@ -3,7 +3,7 @@
 // the game tiles. The articles are files in hub/guide/<id>/<code>.md (hub/lib/guide.js), each with its own page
 // (guide-article.astro). Without articles a short note. Texts under `guide`. Cards: hub/lib/view.js guideOverview.
 import Hub from "../layouts/Hub.astro";
-const { views, lang } = Astro.locals.hg;
+const { views, lang, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const g = t.guide;
 const v = views.guideOverview(lang);
@@ -16,7 +16,7 @@ const v = views.guideOverview(lang);
     <ul class="games guide-list">
       {v.articles.map((a) => (
       <li>
-        <a class="game" href={a.href}>
+        <a class="game" href={withPrefix(a.href)}>
           <span class="game-name">{a.title}</span>
           <span class="game-tagline">{a.description}</span>
           <span class="game-meta">{a.date}</span>

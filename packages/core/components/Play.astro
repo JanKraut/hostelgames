@@ -9,7 +9,7 @@
 // All texts of `game` go to the script as JSON (#game-text).
 import { playSettings, scriptJson } from "../lib/view.js";
 const { options } = Astro.props;
-const { lang, t } = Astro.locals.hg;
+const { lang, t, withPrefix } = Astro.locals.hg;
 const g = t.game;
 const o = playSettings(options);
 ---
@@ -49,7 +49,7 @@ const o = playSettings(options);
   <!-- 2. The table (the game's own markup) -->
   <section id="table" class="js-only table" hidden>
     <div class="topbar">
-      <a href={lang.path}>← {g.back}</a>
+      <a href={withPrefix(lang.path)}>← {g.back}</a>
       <span>{g.h1}</span>
     </div>
 <slot />

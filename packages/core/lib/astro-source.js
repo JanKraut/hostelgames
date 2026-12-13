@@ -1,9 +1,9 @@
 // Reading .astro files the way Astro reads them (the parser of its compiler, @astrojs/compiler-rs), for the checks
-// and docs/sonderfaelle.md: special parts of a page file, section ids, elements, imports. No regular expressions
+// and docs/sonderfaelle.md: special parts of a page file, section ids, elements, imports, addresses. No regular expressions
 // over the markup, so text like "It's", a "}" in a string or an attribute written over several lines cannot
 // confuse them.
 //
-//   import { readAstro, specialParts, sectionIds, elements, importsFrom } from "../lib/astro-source.js";
+//   import { readAstro, specialParts, sectionIds, elements, importsFrom, addresses } from "../lib/astro-source.js";
 import { readFileSync } from "node:fs";
 import { parse } from "@astrojs/compiler-rs";
 
@@ -104,4 +104,25 @@ export function sectionIds(file) {
     else if (name === "Quiz") ids.push("practice");
   }
   return ids;
+}
+
+// Attributes that hold an address, on HTML elements (lower-case names; components pass addresses on as props).
+const ADDRESS_ATTRIBUTES = new Set(["href", "src", "srcset", "action", "formaction", "poster"]);
+
+/** Addresses written into HTML elements: [{ element, attribute, literal (string or null), prefixed }] – prefixed:
+ *  the value is a call of withPrefix(…), the one way a component writes an address of the site (lib/urls.js). */
+export function addresses({ ast }) {
+  const found = [];
+  for (const node of nodes(ast.body)) {
+    if (node.type !== "JSXElement") continue;
+    const element = nameOf(node.openingElement);
+    if (!element || element[0] !== element[0].toLowerCase()) continue;
+    for (const a of node.openingElement.attributes) {
+      if (a.type !== "JSXAttribute" || a.name.type !== "JSXIdentifier" || !ADDRESS_ATTRIBUTES.has(a.name.name) || !a.value) continue;
+      const expression = a.value.type === "JSXExpressionContainer" ? a.value.expression : null;
+      const prefixed = expression?.type === "CallExpression" && expression.callee.type === "Identifier" && expression.callee.name === "withPrefix";
+      found.push({ element, attribute: a.name.name, literal: text(a.value), prefixed });
+    }
+  }
+  return found;
 }

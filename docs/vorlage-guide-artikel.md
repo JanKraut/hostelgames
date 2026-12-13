@@ -47,7 +47,8 @@ Warum es in jedes Hostel gehört … [Zu den Regeln](/shitheadgame/de/)
 
 - Überschriften im Text mit `##` (und `###`), nie `#` – der Titel ist die einzige Hauptüberschrift.
 - Links auf Seiten der Site ohne Pfad-Präfix, ab `/`: `/all-games/`, `/de/alle-spiele/`, Spiele ohne eigene
-  Domain `/kniffel/de/`. Der Build setzt das Präfix der Vorschau selbst davor.
+  Domain `/kniffel/de/`. Der Build setzt das Präfix der Vorschau selbst davor – nur bei
+  Markdown-Links (`[Text](/pfad/)`), nicht bei Links in HTML.
 - Neue Artikel mit `draft: true` anlegen und erst auf Jans Freigabe entfernen.
 - Texte: de + en wie überall; andere Sprachen nur auf Ansage.
 - Vor dem Commit: `npm run build -- hub` und `npm test -- hub` (prüft u. a. jeden Link und jede Sprache).

@@ -53,3 +53,14 @@ test("preview or for visitors: one rule (isIndexable), and which games a build o
   assert.deepEqual(gamesInBuild(games, "https://jankraut.github.io").map((g) => g.slug), ["a", "b", "c"]);
   assert.deepEqual(gamesInBuild(games, "https://hostelgames.com").map((g) => g.slug), ["a"]);
 });
+
+test("withPrefix: addresses of the site with its path prefix, others unchanged", () => {
+  const preview = createSite(GAME, { origin: "https://jankraut.github.io", pathPrefix: "/hostelgames/shitheadgame/" });
+  assert.equal(preview.withPrefix("/de/"), "/hostelgames/shitheadgame/de/");
+  assert.equal(preview.withPrefix("/assets/core/core.css?v=1"), "/hostelgames/shitheadgame/assets/core/core.css?v=1");
+  assert.equal(preview.withPrefix("#faq"), "#faq");
+  assert.equal(preview.withPrefix("https://hostelgames.com/"), "https://hostelgames.com/");
+  assert.equal(preview.withPrefix(undefined), undefined);
+  const own = createSite(GAME, { origin: "https://shitheadgame.de", pathPrefix: "/" });
+  assert.equal(own.withPrefix("/de/"), "/de/");
+});

@@ -5,7 +5,7 @@
 // whose folder is translated (hub pages, e.g. "wer-faengt-an/").
 import Flag from "./Flag.astro";
 import { languageLinks } from "../lib/view.js";
-const { languages, lang, subpath, subpaths } = Astro.locals.hg;
+const { languages, lang, subpath, subpaths, withPrefix } = Astro.locals.hg;
 ---
 <details class="langmenu">
   <summary aria-label={`Language / Sprache / Idioma: ${lang.name}`}>
@@ -15,7 +15,7 @@ const { languages, lang, subpath, subpaths } = Astro.locals.hg;
   </summary>
   <ul>
     {languageLinks(languages, lang, subpath, subpaths).map((l) => (
-    <li><a href={l.href} hreflang={l.htmlLang} lang={l.htmlLang} data-lang={l.code} aria-current={l.current ? "page" : undefined}><span class="flag" aria-hidden="true"><Flag code={l.code} /></span>{l.name}</a></li>
+    <li><a href={withPrefix(l.href)} hreflang={l.htmlLang} lang={l.htmlLang} data-lang={l.code} aria-current={l.current ? "page" : undefined}><span class="flag" aria-hidden="true"><Flag code={l.code} /></span>{l.name}</a></li>
     ))}
   </ul>
 </details>

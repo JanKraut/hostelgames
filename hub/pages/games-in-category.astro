@@ -9,7 +9,7 @@ import ComingSoon from "../components/ComingSoon.astro";
 import GameTiles from "../components/GameTiles.astro";
 import ListPage from "../components/ListPage.astro";
 import Hub from "../layouts/Hub.astro";
-const { views, lang, route } = Astro.locals.hg;
+const { views, lang, route, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const p = t[route.key];
 const f = t.filter;
@@ -26,7 +26,7 @@ const v = views.gamesInCategory(route, lang);
     <h3 class="refine-h">{f.refineH}</h3>
     <ul class="glinks">
       {v.refine.map((r) => (
-      <li><a class="glink" href={r.href}>{r.label} <small>{r.n}</small></a></li>
+      <li><a class="glink" href={withPrefix(r.href)}>{r.label} <small>{r.n}</small></a></li>
       ))}
     </ul>
     </>)}

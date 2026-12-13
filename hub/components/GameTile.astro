@@ -4,12 +4,12 @@
 // the game (language page); default: the page's language. sub: a page of the game instead of its start page,
 // e.g. "scoresheet/". Name, meta line, badges and link: hub/lib/view.js tile.
 const { game, langCode = "", sub = "" } = Astro.props;
-const { views, lang } = Astro.locals.hg;
+const { views, lang, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const g = views.tile(game, lang, langCode, sub);
 const Tag = g.soon ? "div" : "a";
 ---
-<Tag class={g.soon ? "game game-soon" : "game"} href={g.soon ? undefined : g.href} hreflang={!g.soon && g.hreflang ? g.hreflang : undefined}>
+<Tag class={g.soon ? "game game-soon" : "game"} href={withPrefix(g.soon ? undefined : g.href)} hreflang={!g.soon && g.hreflang ? g.hreflang : undefined}>
   <span class="game-name">{g.name}</span>
   {g.tagline && <span class="game-tagline">{g.tagline}</span>}
   <span class="game-meta">{g.meta}

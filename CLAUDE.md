@@ -4,7 +4,7 @@ Monorepo für Spiel-Webseiten (Astro 7, ein Astro-Projekt für Hub und alle Spie
 Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.md`.
 
 - `astro/` das Astro-Projekt (`astro.config.mjs` → `astro/config.js`): welche Seiten ein Build enthält (`target.js`),
-  die eine Route für alle Seiten (`page.astro`), Pfad-Präfix (`middleware.js`), Dateien neben den Seiten (`assets.js`).
+  die eine Route für alle Seiten (`page.astro`), Dateien neben den Seiten (`assets.js`).
 - `packages/core/` Gemeinsames (`@hostelgames/core`): Design (`assets/css/`, je Bereich eine Datei, wird zu `core.css`),
   Layout (`layouts/Game.astro`), Komponenten (`components/*.astro`, Import über `@hostelgames/core/components`):
   Hero, Steckbrief, Karten (`Card.astro`), Würfel (`DiceFace.astro`), Bausteine, Bilder, Quiz (`Quiz.astro`), 404-Seite,
@@ -32,7 +32,7 @@ erzeugten `Logomark*.astro` nicht lesen (Logo neu: `packages/core/scripts/build-
 ## Feste Regeln
 - **Bei Arbeit an einem Spiel nur Dateien in `games/<slug>/` ändern.** Fehlt etwas im Core, Jan fragen.
 - **Komponenten geben nur aus:** Listen bauen, Texte über berechnete Keys suchen und Entscheidungen über mehrere Werte gehören in JavaScript – Core: `packages/core/lib/view.js`, Hub: `hub/lib/` (`data.js`, `view.js`), Sonderfälle eines Spiels: `games/<slug>/figures.js` (aufgerufen als `figures.<name>(t)`), nicht in `.astro`.
-- **Adressen immer ab der Wurzel der Seite schreiben** (`/de/`, `/assets/…`, `lang.path + "scoresheet/"`): den Pfad-Präfix (Vorschau, hostelgames.com/<ordner>/) setzt `astro/middleware.js`.
+- **Adressen ab der Wurzel der Seite schreiben, im Attribut eines HTML-Elements immer über `withPrefix()`** (aus `Astro.locals.hg`): `href={withPrefix(lang.path + "scoresheet/")}`, `src={withPrefix("/assets/…")}` – nur so kommt der Pfad-Präfix (Vorschau, hostelgames.com/<ordner>/) dazu, nichts schreibt das fertige HTML um (`npm run check` meldet Adressen ohne). An Komponenten (`<SheetCta href={lang.path + "scoresheet/"} />`) ohne `withPrefix`, in Texten nur relativ (`strategy/`) oder `#anker`.
 - **Core-Bausteine nur über die Steckplätze ersetzen** (`art/<steckplatz>.astro`, Liste in `packages/core/lib/slots.js`: `hero-art`, `factsheet-*`, `quiz-stage`, `quiz-data`, `notfound-art`); andere Dateien in `art/` sind eigene Teile und müssen vom Spiel importiert werden (`npm run check`).
 - **Eigene Styles nur in `assets/styles.css`** (Ausnahme: Bot-Spiel in `assets/game/`).
 - **Neue Seite:** in `pages` der `game.json` eintragen; Regeln, Strategie und Kurzanleitung entstehen aus `sections`, `strategySections` und `quickstart` der `game.json`, Werkzeug-Seiten brauchen ihre Datei (`pages/scoresheet.astro`, `pages/play.astro`, im Core-Layout `@hostelgames/core/layouts/Game.astro`).

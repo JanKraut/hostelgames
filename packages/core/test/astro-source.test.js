@@ -2,7 +2,7 @@
 // Run: npm test -w @hostelgames/core
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { elements, importsFrom, parseAstro, sectionIds, specialParts } from "../lib/astro-source.js";
+import { addresses, elements, importsFrom, parseAstro, sectionIds, specialParts } from "../lib/astro-source.js";
 
 const PAGE = `---
 import { Rolls, Tariff as Table } from "@hostelgames/core/components";
@@ -49,4 +49,14 @@ test("elements: name and plain attributes, others marked", () => {
 
 test("a syntax error names the file and line", () => {
   assert.throws(() => parseAstro("<p>{oops</p>", "figures/rules.astro"), /figures\/rules\.astro:1:\d+: /);
+});
+
+test("addresses: on HTML elements, with or without withPrefix(); components are left out", () => {
+  const file = parseAstro(`<a href={withPrefix(lang.path)}>a</a><a href="/de/">b</a><a href="#faq">c</a><img src={pic} alt="" /><SheetCta href={lang.path} />`);
+  assert.deepEqual(addresses(file), [
+    { element: "a", attribute: "href", literal: null, prefixed: true },
+    { element: "a", attribute: "href", literal: "/de/", prefixed: false },
+    { element: "a", attribute: "href", literal: "#faq", prefixed: false },
+    { element: "img", attribute: "src", literal: null, prefixed: false },
+  ]);
 });

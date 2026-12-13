@@ -3,8 +3,8 @@
 // ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
 import { RuleCards } from "@hostelgames/core/components";
 const { name } = Astro.props;
-const { t, lang, figures } = Astro.locals.hg;
+const { t, lang, figures, withPrefix } = Astro.locals.hg;
 const s = t.strategy;
 ---
 {name === "cards" && <RuleCards items={figures.tricky(t)} />}
-{name === "notup" && <p class="notup"><Fragment set:html={s.paceWarn} /> <a href={`${lang.path}#safe`}>{s.paceWarnLink}</a></p>}
+{name === "notup" && <p class="notup"><Fragment set:html={s.paceWarn} /> <a href={withPrefix(`${lang.path}#safe`)}>{s.paceWarnLink}</a></p>}

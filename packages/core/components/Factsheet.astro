@@ -12,7 +12,7 @@
 import FactsheetGear from "./FactsheetGear.astro";
 import FactsheetPlayers from "./FactsheetPlayers.astro";
 import { factsheetOf } from "../lib/view.js";
-const { site, lang, nav, art } = Astro.locals.hg;
+const { site, lang, nav, art, withPrefix } = Astro.locals.hg;
 const i = lang.t.info;
 const fs = factsheetOf(i, site.game.factsheet);
 const Players = art["factsheet-players"] ?? FactsheetPlayers;
@@ -44,7 +44,7 @@ const Gear = art["factsheet-gear"] ?? FactsheetGear;
         <h2>{i.similarH}</h2>
         <ul class="fs-similar">
           {nav.similar(lang.code, i.similar).map((item) => (
-          <li>{item.href ? <a href={item.href}>{item.name}</a> : item.name}</li>
+          <li>{item.href ? <a href={withPrefix(item.href)}>{item.name}</a> : item.name}</li>
           ))}
         </ul>
       </div>

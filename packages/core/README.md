@@ -41,7 +41,7 @@ alles, was unabhängig vom Generator ist (`lib/`).
 | `lib/slots.js` | Steckplätze: welche Core-Bausteine ein Spiel mit `art/<steckplatz>.astro` ersetzen darf (`SLOTS`); `slotProblems` meldet Dateien in `art/`, die weder Steckplatz sind noch vom Spiel genutzt werden (`npm run check`, Core-Test) |
 | `lib/routes.js` | Alle Seiten mit Adresse, unabhängig vom Generator: `gameRoutes` (Seiten eines Spiels je Sprache, Titel/Beschreibung aus `seo`), `hubRoutes` (Startseite und Hub-Seiten mit übersetztem Ordner aus `<key>.slug`), `SUBPATHS`, `translatedSubpaths`; daraus baut `astro/target.js` die Seiten des Builds |
 | `lib/output.js` | Was ein Build außer den Seiten enthält, unabhängig vom Generator: `siteFilesOf` (optionale Dateien einer Seite), `copiedFiles` (Core-Assets, Schriften, QR-Bibliothek, `assets/`, `favicon.ico`, Manifest/`.htaccess`), `writtenFiles` (`core.css`, `fonts.css`, Sitemap, Manifest), `finishBuild` schreibt sie nach dem Build und zuletzt den Service Worker (`astro/assets.js`) |
-| `lib/urls.js` | Pfad-Präfix in allen Adress-Attributen einer fertigen Seite (`astro/middleware.js`): Seiten schreiben Adressen ab der Wurzel ihrer Domain |
+| `lib/urls.js` | Eine Adresse mit dem Pfad-Präfix ihrer Seite (`prefixUrl`), genutzt von `withPrefix` (`lib/site.js`, in Komponenten aus `Astro.locals.hg`) |
 | `lib/fonts-css.js` | Erzeugt `fonts.css` aus den `@fontsource`-Paketen |
 | `scripts/check-i18n.js` | prüft die Übersetzungen eines Spiels oder des Hubs (`npm run check -- <slug|hub>`) |
 | `scripts/serve.js` | `node packages/core/scripts/serve.js <ordner> <präfix>`: kleiner Server für Tests und Vorschau |
