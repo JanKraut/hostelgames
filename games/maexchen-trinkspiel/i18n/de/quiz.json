@@ -1,0 +1,80 @@
+{
+  "h": "Kurzes Quiz",
+  "lead": "Wer trinkt? Ja oder nein?",
+  "next": "Nächste Frage",
+  "questions": [
+    {
+      "q": "Ist das ein Mäxchen?",
+      "a": true,
+      "why": "Eine 2 und eine 1 sind das Mäxchen, der höchste Wurf.",
+      "dice": [
+        2,
+        1
+      ]
+    },
+    {
+      "q": "Muss man Alkohol trinken?",
+      "a": false,
+      "why": "Wasser, Softdrinks und alkoholfreies Bier zählen genauso."
+    },
+    {
+      "q": "Der Becher wird aufgedeckt. Trinkt der Zweifler?",
+      "a": true,
+      "why": "Ein Einser-Pasch schlägt jeden normalen Wurf, ist also höher als 65. Die Ansage war wahr.",
+      "dice": [
+        1,
+        1
+      ],
+      "claim": "Angesagt: 65"
+    },
+    {
+      "q": "Der Becher wird aufgedeckt. Trinkt der Zweifler?",
+      "a": true,
+      "why": "Der Wurf ist genau so hoch wie die Ansage. Gleich zählt als wahr.",
+      "dice": [
+        4,
+        3
+      ],
+      "claim": "Angesagt: 43"
+    },
+    {
+      "q": "Der Becher wird aufgedeckt. Trinkt der Zweifler?",
+      "a": false,
+      "why": "Jeder Pasch ist höher als 65. Der Ansager hat gelogen und trinkt.",
+      "dice": [
+        6,
+        5
+      ],
+      "claim": "Angesagt: 11"
+    },
+    {
+      "q": "Der Becher wird aufgedeckt. Nimmt der Zweifler zwei Schlucke?",
+      "a": true,
+      "why": "Es ist wirklich ein Mäxchen. Wer ein echtes Mäxchen anzweifelt, trinkt doppelt.",
+      "dice": [
+        1,
+        2
+      ],
+      "claim": "Angesagt: Mäxchen"
+    },
+    {
+      "q": "Der Becher wird aufgedeckt. Trinkt der Ansager?",
+      "a": true,
+      "why": "Ein Sechser-Pasch ist hoch, aber das Mäxchen ist höher. Der Ansager hat gelogen.",
+      "dice": [
+        6,
+        6
+      ],
+      "claim": "Angesagt: Mäxchen"
+    },
+    {
+      "q": "Wird dieser Wurf als 35 angesagt?",
+      "a": false,
+      "why": "Der höhere Würfel kommt immer zuerst: Das ist eine 53.",
+      "dice": [
+        3,
+        5
+      ]
+    }
+  ]
+}

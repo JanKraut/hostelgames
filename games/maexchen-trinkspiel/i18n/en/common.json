@@ -1,0 +1,25 @@
+{
+  "h1": "Mäxchen Drinking Game",
+  "tagline": "Roll, bluff, drink – the classic dice drinking game",
+  "sub": "The bluffing dice game as a drinking game: roll in secret, announce a number – true or not – and pass the cup on. Whoever gets caught lying, or doubts the truth, takes a sip.",
+  "goal": "<strong>The goal:</strong> drink as little as possible – bluff well and spot the lies of the others.",
+  "seo": {
+    "rulesT": "Mäxchen Drinking Game – Rules and House Rules",
+    "rulesD": "How to play Mäxchen as a drinking game: order of the throws, who drinks, popular house rules, FAQ and tips for playing responsibly.",
+    "strategyT": "Mäxchen Drinking Game Strategy – Drink Less",
+    "strategyD": "Mäxchen drinking game strategy: the odds of every announcement, when to lie and when to lift the cup.",
+    "quickT": "Mäxchen Drinking Game Quick Start – Cheat Sheet",
+    "quickD": "The Mäxchen drinking game at a glance: order of the throws, a turn and who drinks."
+  },
+  "info": {
+    "players1": "3–4",
+    "mode1": "quick, head to head",
+    "players2": "5–10",
+    "mode2": "loud party round",
+    "timeN": "20",
+    "similar": "Mäxchen, King’s Cup, Liar’s Dice",
+    "gearN": "2",
+    "gearAlt": "Two dice, a cup and drinks",
+    "intro": "Mäxchen (also Meiern or Mäxle) is one of the best-known drinking games in German bars and kitchens. The rules are those of the dice game – only instead of losing lives, you take a sip. You need two dice, a cup and something to drink."
+  }
+}

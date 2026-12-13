@@ -1,0 +1,25 @@
+{
+  "h1": "Mäxchen Trinkspiel",
+  "tagline": "Würfeln, bluffen, trinken – der Klassiker unter den Würfel-Trinkspielen",
+  "sub": "Das Würfel-Bluffspiel als Trinkspiel: heimlich würfeln, eine Zahl ansagen – ob sie stimmt oder nicht – und den Becher weitergeben. Wer beim Lügen erwischt wird oder die Wahrheit anzweifelt, nimmt einen Schluck.",
+  "goal": "<strong>Ziel:</strong> so wenig wie möglich trinken – gut bluffen und die Lügen der anderen durchschauen.",
+  "seo": {
+    "rulesT": "Mäxchen Trinkspiel – Regeln und Hausregeln",
+    "rulesD": "Mäxchen als Trinkspiel erklärt: Rangfolge der Würfe, wer trinkt, beliebte Hausregeln, FAQ und Tipps für verantwortungsvolles Spielen.",
+    "strategyT": "Mäxchen Trinkspiel Strategie – weniger trinken",
+    "strategyD": "Strategie fürs Mäxchen Trinkspiel: die Chancen jeder Ansage, wann du lügen und wann du aufdecken solltest.",
+    "quickT": "Mäxchen Trinkspiel Kurzanleitung – Spickzettel",
+    "quickD": "Das Mäxchen Trinkspiel auf einen Blick: Rangfolge der Würfe, Spielzug und wer trinkt."
+  },
+  "info": {
+    "players1": "3–4",
+    "mode1": "schnell, Mann gegen Mann",
+    "players2": "5–10",
+    "mode2": "laute Partyrunde",
+    "timeN": "20",
+    "similar": "Mäxchen, King’s Cup, Liar’s Dice",
+    "gearN": "2",
+    "gearAlt": "Zwei Würfel, ein Becher und Getränke",
+    "intro": "Mäxchen (auch Meiern oder Mäxle) ist eines der bekanntesten Trinkspiele aus Kneipe und WG-Küche. Es gelten die Regeln des Würfelspiels – nur dass du statt eines Lebens einen Schluck trinkst. Du brauchst zwei Würfel, einen Becher und etwas zu trinken."
+  }
+}

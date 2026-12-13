@@ -1,0 +1,8 @@
+---
+// Sonderfälle der Kurzanleitung: Rangfolge der Würfe in einer Zeile. Aufruf in game.json
+// ({ "figure": "order" } in "quickstart"); Daten in figures.js.
+import { Rolls } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+---
+{name === "order" && <div class="mx-order"><Rolls items={figures.order(t)} label={t.quick.orderAlt} /></div>}

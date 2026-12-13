@@ -6,7 +6,7 @@
 - Zug: heimlich würfeln, höher als die letzte Ansage ansagen (Lügen erlaubt), geschlossenen Becher nach links geben.
 - Der Nächste glaubt (neu würfeln, höher ansagen) oder deckt auf: Wurf mindestens so hoch wie die Ansage → Aufdecker verliert 1 Leben, sonst der Ansager. Echtes Mäxchen angezweifelt → 2 Leben.
 - Wer ein Leben verliert, beginnt die nächste Runde frei. Ohne Leben ist man raus, der Letzte gewinnt.
-- Nur Varianten: Trinkspiel, Mäxchen blind weitergeben (1 Leben ohne Aufdecken), Weitergeben ohne Würfeln, gleiche Zahl erlaubt, offen nachwürfeln, 31 als „kleines Mäxchen“ (dänisches Mia), andere Anzahl Leben.
+- Nur Varianten: Trinkspiel (eigenes Spiel `games/maexchen-trinkspiel`, Regeln dort nachziehen), Mäxchen blind weitergeben (1 Leben ohne Aufdecken), Weitergeben ohne Würfeln, gleiche Zahl erlaubt, offen nachwürfeln, 31 als „kleines Mäxchen“ (dänisches Mia), andere Anzahl Leben.
 
 ## Besonderheiten
 - Rangfolge und Chancen stehen einmal in `figures.js`; Prozentwerte in den Strategie-Texten (50 % ab 61, 6 % nach 66, 1 von 18 für das Mäxchen) bei Regeländerungen neu rechnen.

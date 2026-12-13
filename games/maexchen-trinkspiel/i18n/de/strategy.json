@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "odds": "Chancen",
+    "tips": "Tipps"
+  },
+  "h1": "Mäxchen Trinkspiel Strategie",
+  "h1sub": "",
+  "sub": "Wer am besten blufft, trinkt am wenigsten. Mit den Chancen im Kopf und etwas Pokerface geht der Becher öfter an dir vorbei.",
+  "principle": "Jede Ansage macht den nächsten Zug schwerer. Gib eine glaubwürdige Ansage weiter – und deck im richtigen Moment auf.",
+  "principleItems": [
+    "<strong>Kenne die Chancen:</strong> Die Hälfte aller Würfe ist 61 oder höher. Über 65 wird Lügen schnell riskant.",
+    "<strong>Nicht höher als nötig:</strong> Ein kleiner Schritt macht es deinem Nachbarn leichter – und dir, wenn der Becher zurückkommt.",
+    "<strong>Beobachte deinen Nachbarn:</strong> Nach ein paar Runden verrät sich fast jeder – ein Grinsen, eine Pause, eine lautere Stimme."
+  ],
+  "oddsH": "Die Chancen",
+  "oddsLead": "Es gibt 36 mögliche Würfe. Jeder Pasch fällt in 1 von 36 Würfen, jede andere Zahl in 2 von 36.",
+  "oddsGoal": "höher als {value} würfeln",
+  "oddsP": "Glaubst du eine Ansage, brauchst du einen neuen Wurf, der <strong>höher</strong> ist. Nach einer 54 klappt das genau in der Hälfte der Fälle, nach einer 66 nur in 6 % der Würfe.",
+  "tipsH": "Tipps",
+  "tipsLead": "So bleibt dein Glas voll.",
+  "tipsItems": [
+    "<strong>Weniger sagen, als du hast:</strong> Eine wahre Ansage kann dich keinen Schluck kosten, und eine niedrige macht den nächsten Zug leicht.",
+    "<strong>Klein lügen:</strong> Musst du lügen, geh nur einen Schritt höher. Große Sprünge werden aufgedeckt.",
+    "<strong>Hohe Ansagen aufdecken:</strong> Nach einer 66 hast du selbst nur 6 % Chance. Aufdecken ist fast immer besser.",
+    "<strong>Niedrige Ansagen glauben:</strong> Bis 53 überbietest du die Zahl mit einem neuen Wurf öfter, als du scheiterst.",
+    "<strong>Denk ans Mäxchen:</strong> Ein echtes fällt nur in 1 von 18 Würfen, aber wer eines anzweifelt, trinkt doppelt. Deck auf, wenn der Spieler keinen Grund hatte, ehrlich zu sein."
+  ],
+  "mistakes": [
+    "Immer genau das ansagen, was man gewürfelt hat.",
+    "Eine 65 oder einen Pasch glauben und dann selbst lügen müssen.",
+    "Vergessen, dass 21 der höchste und 31 der niedrigste Wurf ist.",
+    "Unter den Becher schauen, bevor man entschieden hat – das kostet in vielen Runden einen Schluck.",
+    "Mit Shots statt kleinen Schlucken spielen."
+  ],
+  "ctaQuickP": "Rangfolge der Würfe und wer trinkt auf einem Bildschirm.",
+  "ctaRulesP": "Rangfolge der Würfe, wer trinkt und Hausregeln."
+}

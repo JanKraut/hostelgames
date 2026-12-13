@@ -1,0 +1,118 @@
+{
+  "h1": "Mäxchen Drinking Game",
+  "h1sub": "Rules",
+  "nav": {
+    "values": "Throws",
+    "how-to-play": "How to play",
+    "doubt": "Doubting",
+    "drinks": "Who drinks",
+    "safe": "Play safe"
+  },
+  "setupLead": "You need two dice, a cup and a drink for everyone.",
+  "setupList": [
+    "<strong>Two dice and a cup.</strong> The cup must hide the dice completely. A coaster or a beer mat on top works as a lid.",
+    "<strong>A drink for everyone</strong> – with or without alcohol – and water on the table.",
+    "<strong>Who starts:</strong> everyone rolls once in the open, the lowest throw starts. Play goes clockwise."
+  ],
+  "valuesH": "The order of the throws",
+  "valuesLead": "You always read the higher die first: a 5 and a 2 is 52, never 25. From low to high there are three groups.",
+  "normalH": "Normal throws",
+  "normalP": "The lowest throw is 31, the highest normal throw is 65.",
+  "normalAlt": "Normal throws from low to high: 31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65",
+  "doublesH": "Doubles",
+  "doublesP": "Every double beats every normal throw, even a double 1 beats 65. Among the doubles, the higher one wins.",
+  "doublesAlt": "Doubles from low to high: 11, 22, 33, 44, 55, 66",
+  "maexchenH": "The Mäxchen",
+  "maexchenP": "A 2 and a 1 is the <strong>Mäxchen</strong>, the highest throw of all. It beats even a double 6 and can’t be beaten.",
+  "maexchenName": "Mäxchen",
+  "maexchenAlt": "The Mäxchen: a 2 and a 1, the highest throw",
+  "playH": "How to play",
+  "playLead": "You roll in secret, announce a number and pass the cup on. Every announcement must be higher than the one before.",
+  "playS": [
+    {
+      "h": "Roll in secret",
+      "p": "Shake the cup, put it upside down on the table and peek under it so that nobody else can see the dice."
+    },
+    {
+      "h": "Announce",
+      "p": "Say a number out loud, e.g. “52”. It must be <strong>higher</strong> than the last announcement. You may tell the truth or lie. If your throw is too low, you have to lie."
+    },
+    {
+      "h": "Pass the cup",
+      "p": "Pass the closed cup to the player on your left. That player must not look under it yet."
+    },
+    {
+      "h": "Believe or lift",
+      "p": "The next player decides: believe the announcement and keep playing, or doubt it and lift the cup (see <a href=\"#doubt\">Doubting</a>)."
+    }
+  ],
+  "throwAlt": "Example throw: a 5 and a 2",
+  "throwP": "This throw is a <strong>52</strong>. If the last announcement was 51 or lower, you can say “52” truthfully. If it was 53 or higher, you have to lie, e.g. “54”.",
+  "doubtH": "Believe or lift the cup",
+  "doubtLead": "When the cup reaches you, you decide before you look under it.",
+  "dq": "Do you believe the announcement?",
+  "believeH": "Believe",
+  "believeSteps": [
+    "Take the cup and roll again in secret.",
+    "Announce something higher than your neighbour did.",
+    "Pass the cup on."
+  ],
+  "liftH": "Lift the cup",
+  "liftSteps": [
+    "Lift the cup so that everyone can see the dice.",
+    "Is the throw <strong>at least as high</strong> as the announcement? Then you drink.",
+    "Is it <strong>lower</strong>? Then the player who announced it drinks."
+  ],
+  "doubtP": "After the cup has been lifted, the round is over. The player who drank starts the next round with a fresh throw and can announce any number.",
+  "drinksH": "Who drinks",
+  "drinksLead": "Every round ends with exactly one player taking a drink.",
+  "drinksList": [
+    "Caught lying: the announcer takes <strong>1 sip</strong>.",
+    "Wrongly doubted: the player who lifted the cup takes <strong>1 sip</strong>.",
+    "Doubted a real Mäxchen: <strong>2 sips</strong>."
+  ],
+  "drinksP": "Nobody is out. You play as long as you like – and stop when it stops being fun.",
+  "safeH": "Play responsibly",
+  "safeLead": "The game should be fun for everyone – including the next morning.",
+  "safe": [
+    "<strong>Only for adults</strong> of legal drinking age in your country.",
+    "<strong>Always sips, never shots.</strong> Agree on small sips before you start.",
+    "<strong>No one has to drink alcohol.</strong> Water, soft drinks and alcohol-free beer count just as much.",
+    "<strong>Have water on the table</strong>, take breaks, and never drive after playing. If someone has had enough, they’re out – no discussion."
+  ],
+  "varLead": "Every table has its own house rules. Agree on them before you start – and keep them in sips.",
+  "variants": [
+    "<strong>Mäxchen, everyone drinks:</strong> if a real Mäxchen is shown, everyone takes a sip except the player who rolled it.",
+    "<strong>Mäxchen rule:</strong> whoever shows a real Mäxchen makes up a rule for the rest of the game, e.g. drink only with your left hand. Whoever breaks it takes a sip.",
+    "<strong>Change direction:</strong> after every Mäxchen the cup goes the other way round. So you can pay back the player who lied to you.",
+    "<strong>Pass a Mäxchen on blindly:</strong> if you believe a Mäxchen, you take a sip without lifting the cup, and the next round starts.",
+    "<strong>Clumsy:</strong> whoever drops a die off the table or looks under the cup too early takes a sip.",
+    "<strong>Without alcohol:</strong> play with water, juice or alcohol-free beer, or count strokes on a coaster instead of drinking. The rules stay the same."
+  ],
+  "faq": [
+    {
+      "q": "Do you have to drink alcohol?",
+      "a": "No. Water, soft drinks and alcohol-free beer count just as much. The bluffing is the fun part, not the alcohol."
+    },
+    {
+      "q": "How much is a sip?",
+      "a": "A small one. Agree on it before you start. Never play with shots – a long round of Mäxchen means many sips."
+    },
+    {
+      "q": "Why do you drink twice for a Mäxchen?",
+      "a": "The Mäxchen is the highest throw and can’t be beaten. Whoever doubts a real one pays double – that’s why a Mäxchen is so often a bluff."
+    },
+    {
+      "q": "When is the game over?",
+      "a": "Whenever you like. There are no lives and nobody is out. Agree on a number of rounds or a time, or simply stop."
+    },
+    {
+      "q": "What is the difference to Mäxchen as a dice game?",
+      "a": "The rules are the same. In the dice game you lose lives and the last player with lives wins. In the drinking game you drink a sip instead, and nobody is out."
+    },
+    {
+      "q": "How many players do you need?",
+      "a": "From 3 players. It’s most fun with 4 to 8."
+    }
+  ]
+}

@@ -35,7 +35,7 @@
       { "block": "endH", "text": "end" }
     ]
   },
-  "related": [],
+  "related": ["maexchen-trinkspiel"],
   "players": { "min": 2, "max": 10 },
   "duration": "10–20 min",
   "factsheet": { "scales": [["luck", "skill", 45], ["easy", "complex", 15], ["chill", "party", 80]], "people": [2, 3] }

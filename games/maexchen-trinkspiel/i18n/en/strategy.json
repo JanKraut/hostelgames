@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "odds": "Odds",
+    "tips": "Tips"
+  },
+  "h1": "Mäxchen drinking game strategy",
+  "h1sub": "",
+  "sub": "Whoever bluffs best drinks least. With the odds and a little poker face, the cup passes you by more often.",
+  "principle": "Every announcement makes the next turn harder. Pass on an announcement that is believable – and lift the cup at the right moment.",
+  "principleItems": [
+    "<strong>Know the odds:</strong> half of all throws are 61 or higher. Above 65, lying gets risky fast.",
+    "<strong>Don’t go higher than you need:</strong> a small step makes it easier for your neighbour – and for you when the cup comes back.",
+    "<strong>Watch your neighbour:</strong> after a few drinks, almost everyone gives themselves away – a grin, a pause, a louder voice."
+  ],
+  "oddsH": "The odds",
+  "oddsLead": "There are 36 possible throws. Every double comes up in 1 of 36 throws, every other number in 2 of 36.",
+  "oddsGoal": "roll higher than {value}",
+  "oddsP": "When you believe an announcement, you need a new throw that is <strong>higher</strong>. After a 54 that works exactly half the time, after a 66 only in 6 % of throws.",
+  "tipsH": "Tips",
+  "tipsLead": "How to keep your glass full.",
+  "tipsItems": [
+    "<strong>Say less than you rolled:</strong> a true announcement can’t make you drink, and a low one keeps the next turn easy.",
+    "<strong>Lie small:</strong> if you have to lie, go just one step higher. Big jumps get lifted.",
+    "<strong>Lift high announcements:</strong> after a 66 your own chance is only 6 %. Lifting is almost always better.",
+    "<strong>Believe low announcements:</strong> up to 53 you will beat the number with a new throw more often than not.",
+    "<strong>Think about the Mäxchen:</strong> a real one comes up in only 1 of 18 throws, but doubting one costs two sips. Lift when the player had no reason to be honest."
+  ],
+  "mistakes": [
+    "Always announcing exactly what you rolled.",
+    "Believing a 65 or a double and then having to lie yourself.",
+    "Forgetting that 21 is the highest throw and 31 the lowest.",
+    "Looking under the cup before deciding – that costs a sip in many groups.",
+    "Playing with shots instead of small sips."
+  ],
+  "ctaQuickP": "The order of the throws and who drinks on one screen.",
+  "ctaRulesP": "Order of the throws, who drinks and house rules."
+}
