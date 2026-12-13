@@ -35,10 +35,10 @@ export function cardHTML(rank, suit) {
 /** Several overlapping cards, e.g. a pair: cardsHTML([["8", "♠"], ["8", "♥"]]). */
 export const cardsHTML = (cards) => `<div class="quiz-hand">${cards.map(([rank, suit]) => cardHTML(rank, suit)).join("")}</div>`;
 
-// Pip positions 1–9 in the 3 × 3 grid, matching components/Die.astro.
+// Pip positions 1–9 in the 3 × 3 grid, matching components/DiceFace.astro.
 const PIPS = [[], [5], [3, 7], [3, 5, 7], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
 
-/** A die showing n, same markup as components/Die.astro. */
+/** A die showing n, same markup as components/DiceFace.astro. */
 export function dieHTML(n) {
   let cells = "";
   for (let i = 1; i <= 9; i++) cells += PIPS[n].includes(i) ? '<i class="p"></i>' : "<i></i>";

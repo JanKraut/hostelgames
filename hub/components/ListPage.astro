@@ -3,7 +3,7 @@
 // bar, then the page's own part (content), then – if the page has one – the section "about" (texts.aboutH,
 // about: paragraphs, already filled in), the FAQ (texts.faqH, faq) and the box "Find more games" (the other
 // entries of the "Find" menu, hub/lib/view.js filterLinks).
-// nav: [[id, label], …] of the section bar (views.<type>(…).nav).
+// nav: [[id, label], …] of the section bar (views.<name>(…).nav, e.g. views.gamesByPlayers).
 import { Faq, Secnav } from "@hostelgames/core/components";
 import Item from "./Item.astro";
 const { nav, texts, about = null } = Astro.props;

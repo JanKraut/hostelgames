@@ -81,7 +81,7 @@ test("parts: a live build compiles no file of a draft (a broken draft cannot sto
     if (onMain(g)) continue;
     assert.ok(!main.includes(folder), `${g.slug} is compiled on hostelgames.com`);
   }
-  assert.ok(main.includes("/hub/pages/start.astro"));
+  assert.ok(main.includes("/hub/pages/hub-home.astro"));
   const preview = partsModule((await target(PREVIEW)).sites);
   for (const g of games) {
     assert.ok(preview.includes(`/games/${g.slug}/art/hero-art.astro`), `${g.slug}: hero in the preview`);

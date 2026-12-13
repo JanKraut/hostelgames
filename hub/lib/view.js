@@ -173,11 +173,11 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         return out;
       }
       const type = route.page?.type;
-      if (type === "filter") out.push(list(gameItems(filters.withTag(lang.code, route.tag), route.tag === "online" ? "play/" : "")));
-      if (type === "category") out.push(list(gameItems(filters.withTag(lang.code, route.tag))));
-      if (type === "az") out.push(list(gameItems(filters.byLang[lang.code])));
-      if (type === "sheets") out.push(list(gameItems(filters.withTag(lang.code, "scoresheet"), "scoresheet/")));
-      if (type === "guide") out.push(list(guide.articles.map((article) => ({ url: `${url("guide", lang)}${article.langs[lang.code].slug}/`, name: article.langs[lang.code].title }))));
+      if (type === "games-with-tag") out.push(list(gameItems(filters.withTag(lang.code, route.tag), route.tag === "online" ? "play/" : "")));
+      if (type === "games-in-category") out.push(list(gameItems(filters.withTag(lang.code, route.tag))));
+      if (type === "games-a-z") out.push(list(gameItems(filters.byLang[lang.code])));
+      if (type === "games-with-scoresheet") out.push(list(gameItems(filters.withTag(lang.code, "scoresheet"), "scoresheet/")));
+      if (type === "guide-overview") out.push(list(guide.articles.map((article) => ({ url: `${url("guide", lang)}${article.langs[lang.code].slug}/`, name: article.langs[lang.code].title }))));
       out.splice(0, out.length, ...out.filter(Boolean));
       const faq = lang.t[route.key]?.faq;
       if (Array.isArray(faq) && faq.length) {
@@ -191,8 +191,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return out;
     },
 
-    /** Overview of the Guide (pages/guide.astro): one card per article, newest first. */
-    guide(lang) {
+    /** Overview of the Guide (pages/guide-overview.astro): one card per article, newest first. */
+    guideOverview(lang) {
       const date = new Intl.DateTimeFormat(lang.htmlLang, { dateStyle: "long", timeZone: "UTC" });
       const base = url("guide", lang);
       return {
@@ -203,8 +203,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** An article of the Guide (pages/article.astro): text, date, its games as tiles, back to the overview. */
-    article(route, lang) {
+    /** An article of the Guide (pages/guide-article.astro): text, date, its games as tiles, back to the overview. */
+    guideArticle(route, lang) {
       const article = route.article;
       const a = article.langs[lang.code];
       const date = new Intl.DateTimeFormat(lang.htmlLang, { dateStyle: "long", timeZone: "UTC" });
@@ -272,7 +272,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         popular: menu.footerPopular.map((e) => (e.game ? link(gameName(e.game, t), gameHref(e.game, lang, site)) : link(m.soon[e.soon], "", true))),
         games: [
           ...menu.categories.map((cat) => link(m[cat.key], url(cat.key, lang))),
-          link(findLabel(m, "az"), url("az", lang)),
+          link(findLabel(m, "allGames"), url("allGames", lang)),
           link(m.play, url("online", lang)),
         ],
         find: FOOTER.find.map((key) => link(findLabel(m, key), url(key, lang))),
@@ -295,8 +295,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return { href, label: href.replace("https://h", "H").replace(/\/$/, "") };
     },
 
-    /** Start page (pages/start.astro): the big game, quick filters, popular games, the categories with their games. */
-    start(lang) {
+    /** Start page (pages/hub-home.astro): the big game, quick filters, popular games, the categories with their games. */
+    hubHome(lang) {
       const t = lang.t;
       const hero = menu.hero;
       return {
@@ -306,7 +306,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
           play: hero.pages.includes("play") ? gameHref(hero, lang, site, "play/") : null,
         },
         filters: START_FILTERS.filter((key) => url(key, lang) && t.menu.findItems[key]).map((key) => ({ href: url(key, lang), label: findLabel(t.menu, key) })),
-        all: url("az", lang),
+        all: url("allGames", lang),
         popular: menu.footerPopular.filter((e) => e.game).map((e) => e.game),
         categories: categories.map((cat) => ({
           key: cat.key,
@@ -334,9 +334,9 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** Text page (pages/text.astro, type "text" in the register): its sections with their texts (lang.t.<key>),
+    /** Info page (pages/info-page.astro, type "info-page" in the register): its sections with their texts (lang.t.<key>),
      *  the section bar and the box at the end. */
-    textPage(route, lang) {
+    infoPage(route, lang) {
       const page = route.page;
       const texts = lang.t[page.key] ?? {};
       const sections = page.sections.map((s) => {
@@ -368,14 +368,14 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return ["ios", "android"].map((sys) => ({ h: o[`${sys}H`], steps: o[sys] }));
     },
 
-    /** Category page (pages/category.astro): its games, links that narrow it down, games coming soon. */
-    category(route, lang) {
+    /** Category page (pages/games-in-category.astro): its games, links that narrow it down, games coming soon. */
+    gamesInCategory(route, lang) {
       const t = lang.t;
       const f = t.filter;
       const list = filters.withTag(lang.code, route.tag);
       const menuCat = menu.categories.find((c) => c.key === route.key);
       const coming = menuCat ? [...menuCat.popularSoon, ...menuCat.more.filter((e) => e.soon).map((e) => e.soon)] : [];
-      const azUrl = url("az", lang);
+      const allUrl = url("allGames", lang);
       const p = t[route.key];
       return {
         nav: [["games", f.gamesNav], ["about", p.aboutNav], ["faq", f.faqNav]],
@@ -386,13 +386,13 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         refine: filters.refine
           .map((tag) => ({ tag, n: filters.countTags(lang.code, [route.tag, tag]) }))
           .filter((r) => r.n)
-          .map((r) => ({ href: `${azUrl}?c=${route.key}&f=${r.tag}`, label: f.tags[r.tag], n: r.n })),
+          .map((r) => ({ href: `${allUrl}?c=${route.key}&f=${r.tag}`, label: f.tags[r.tag], n: r.n })),
         coming: comingNames(t, coming),
       };
     },
 
-    /** Filter page (pages/filter.astro): its games, heading, games coming soon, about text with the thresholds. */
-    filter(route, lang) {
+    /** Games with one tag (pages/games-with-tag.astro): its games, heading, games coming soon, about text with the thresholds. */
+    gamesWithTag(route, lang) {
       const t = lang.t;
       const f = t.filter;
       const p = t[route.key];
@@ -409,8 +409,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** All games A–Z (pages/az.astro): letters with their games, filter buttons, count. */
-    az(lang) {
+    /** All games A–Z (pages/games-a-z.astro): letters with their games, filter buttons, count. */
+    gamesAZ(lang) {
       const t = lang.t;
       const all = filters.byLang[lang.code];
       const groups = [];
@@ -428,8 +428,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** Games by number of players (pages/players.astro): section bar and one section per number. */
-    players(lang) {
+    /** Games by number of players (pages/games-by-players.astro): section bar and one section per number. */
+    gamesByPlayers(lang) {
       const t = lang.t;
       const p = t.players;
       const max = filters.playersMax;
@@ -443,8 +443,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return { nav: [["numbers", p.listNav], ["faq", t.filter.faqNav]], sections };
     },
 
-    /** Games by language (pages/languages.astro). */
-    languages(lang) {
+    /** Games by language (pages/games-by-language.astro). */
+    gamesByLanguage(lang) {
       const t = lang.t;
       const langs = filters.languages(lang.code).map((l) => ({
         ...l,
@@ -454,8 +454,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return { nav: [["languages", t.language.listNav], ["faq", t.filter.faqNav]], langs, heading: fill(t.language.listH, { n: langs.length }) };
     },
 
-    /** Online score sheets (pages/sheets.astro): one section per category that has one. */
-    sheets(lang) {
+    /** Online score sheets (pages/games-with-scoresheet.astro): one section per category that has one. */
+    gamesWithScoresheet(lang) {
       const t = lang.t;
       const cats = ["cards", "dice", "drinking"]
         .filter((c) => filters.countTags(lang.code, [c, "scoresheet"]))

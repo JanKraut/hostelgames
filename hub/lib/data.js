@@ -99,7 +99,7 @@ const liveFirst = (list) => [...list.filter((game) => !game.soon), ...list.filte
  * Games for the list pages of the hub (filter, category, A–Z …; which pages: hub/lib/pages.js): every game with its filter tags (gameTags, derived from
  * game.json), so pages fill themselves – a new game appears on every page it fits.
  *
- *   chips               the filter buttons on "All games A–Z" (pages/az.astro), in this order
+ *   chips               the filter buttons on "All games A–Z" (pages/games-a-z.astro), in this order
  *   byLang              per language code: all games sorted by their name in that language
  *   players(code)       the games for each number of players (page "By number of players")
  *
@@ -203,7 +203,7 @@ export const MENU_ART = {
 // yet (name: menu.soon.<key>, shown with "soon"). A game the site doesn't show is skipped.
 const FOOTER_POPULAR = ["shithead", "cambio", "president", "cabo", { soon: "bullshit" }, "kingscup"];
 
-// Start page: the game in the big header box (hostelgames.com/, pages/start.astro); null = no box.
+// Start page: the game in the big header box (hostelgames.com/, pages/hub-home.astro); null = no box.
 const HERO = "shithead";
 
 /**

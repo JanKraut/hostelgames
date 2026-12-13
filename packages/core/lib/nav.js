@@ -33,11 +33,11 @@ const load = (code) => {
 const english = load(DEFAULT_LANGUAGE);
 
 // Overview pages of the hub used by the menu: menu entry → key of the hub page.
-export const HUB_PAGES = { az: "az", players: "players", noGear: "nogear", play: "online", sheets: "sheets" };
+export const HUB_PAGES = { allGames: "allGames", players: "players", noGear: "nogear", play: "online", sheets: "sheets" };
 const HUB_I18N = new URL("hub/i18n/", ROOT);
 const hubSlugs = new Map();
 
-/** Folder of a hub page in a hub language, e.g. hubSlug("az", "de") → "alle-spiele/". */
+/** Folder of a hub page in a hub language, e.g. hubSlug("allGames", "de") → "alle-spiele/". */
 export function hubSlug(key, code) {
   const id = `${code}/${key}`;
   if (!hubSlugs.has(id)) {

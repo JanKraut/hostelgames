@@ -1,12 +1,12 @@
 ---
-// Overview of the Guide (type "guide" in hub/lib/pages.js): one card per article, newest first, in the look of
+// Overview of the Guide (type "guide-overview" in hub/lib/pages.js): one card per article, newest first, in the look of
 // the game tiles. The articles are files in hub/guide/<id>/<code>.md (hub/lib/guide.js), each with its own page
-// (article.astro). Without articles a short note. Texts under `guide`. Cards: hub/lib/view.js guide.
+// (guide-article.astro). Without articles a short note. Texts under `guide`. Cards: hub/lib/view.js guideOverview.
 import Hub from "../layouts/Hub.astro";
 const { views, lang, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const g = t.guide;
-const v = views.guide(lang);
+const v = views.guideOverview(lang);
 ---
 <Hub>
 <main class="wrap">

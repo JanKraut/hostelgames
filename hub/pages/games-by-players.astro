@@ -1,14 +1,14 @@
 ---
-// Games by number of players (type "players" in hub/lib/pages.js): one section per number from 1 to the maximum
+// Games by number of players (type "games-by-players" in hub/lib/pages.js): one section per number from 1 to the maximum
 // and one for larger groups, from "players" in game.json. A number without games still shows (text
-// players.noGame). Texts under `players`. Sections: hub/lib/view.js players; frame: ListPage.astro.
+// players.noGame). Texts under `players`. Sections: hub/lib/view.js gamesByPlayers; frame: ListPage.astro.
 import GameLinks from "../components/GameLinks.astro";
 import ListPage from "../components/ListPage.astro";
 import Hub from "../layouts/Hub.astro";
 const { views, lang, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const p = t.players;
-const v = views.players(lang);
+const v = views.gamesByPlayers(lang);
 ---
 <Hub>
 <ListPage nav={v.nav} texts={p}>

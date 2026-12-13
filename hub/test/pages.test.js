@@ -1,4 +1,4 @@
-// Tests for the register of the hub's pages (hub/lib/pages.js) and the text pages built from it.
+// Tests for the register of the hub's pages (hub/lib/pages.js) and the info pages built from it.
 // Run with the core tests: npm test -w @hostelgames/core
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -12,9 +12,9 @@ const data = hubData(createSite(null));
 test("the register has no problems; problems are found", () => {
   assert.deepEqual(pageProblems(), []);
   assert.match(pageProblems([{ key: "x", type: "nope" }]).join(), /unknown type/);
-  assert.match(pageProblems([{ key: "x", type: "filter" }]).join(), /needs a tag/);
-  assert.match(pageProblems([{ key: "x", type: "text" }]).join(), /needs sections/);
-  assert.match(pageProblems([{ key: "x", type: "az" }, { key: "x", type: "az" }]).join(), /twice/);
+  assert.match(pageProblems([{ key: "x", type: "games-with-tag" }]).join(), /needs a tag/);
+  assert.match(pageProblems([{ key: "x", type: "info-page" }]).join(), /needs sections/);
+  assert.match(pageProblems([{ key: "x", type: "games-a-z" }, { key: "x", type: "games-a-z" }]).join(), /twice/);
 });
 
 test("every type of page has a template, every page of a type is built", () => {
@@ -42,9 +42,9 @@ test("menus and footer: every label exists in every language, every page key is 
   for (const key of Object.values(HUB_PAGES)) assert.ok(PAGE_KEYS.includes(key), `nav.js: ${key}`);
 });
 
-test("text pages: every section and block finds its texts in every language", () => {
-  for (const route of data.hubpages.byType.text) {
-    const v = data.views.textPage(route, route.lang);
+test("info pages: every section and block finds its texts in every language", () => {
+  for (const route of data.hubpages.byType["info-page"]) {
+    const v = data.views.infoPage(route, route.lang);
     const where = `${route.lang.code} ${route.key}`;
     assert.ok(v.nav.length, where);
     for (const [id, label] of v.nav) assert.ok(label, `${where}: label of #${id}`);

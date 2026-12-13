@@ -42,9 +42,9 @@ function gamePaths(languages, game) {
 
 /** Pages of the hub: start page, the pages of the register by type (hub/lib/pages.js) and the Guide's articles. */
 function hubPaths(data) {
-  const start = data.routes.start.map((route) => ({ path: route.path, route, type: "start" }));
+  const start = data.routes.start.map((route) => ({ path: route.path, route, type: "hub-home" }));
   const pages = Object.entries(data.hubpages.byType).flatMap(([type, routes]) => routes.map((route) => ({ path: route.path, route, type })));
-  const articles = data.guide.routes.map((route) => ({ path: route.path, route, type: "article" }));
+  const articles = data.guide.routes.map((route) => ({ path: route.path, route, type: "guide-article" }));
   return [...start, ...pages, ...articles];
 }
 

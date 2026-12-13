@@ -7,7 +7,7 @@ Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.m
   die eine Route für alle Seiten (`page.astro`), Dateien neben den Seiten (`assets.js`).
 - `packages/core/` Gemeinsames (`@hostelgames/core`): Design (`assets/css/`, je Bereich eine Datei, wird zu `core.css`),
   Layout (`layouts/Game.astro`), Komponenten (`components/*.astro`, Import über `@hostelgames/core/components`):
-  Hero, Steckbrief, Karten (`Card.astro`), Würfel (`Die.astro`), Bausteine, Bilder, Quiz (`Quiz.astro`), 404-Seite,
+  Hero, Steckbrief, Karten (`Card.astro`), Würfel (`DiceFace.astro`), Bausteine, Bilder, Quiz (`Quiz.astro`), 404-Seite,
   Teilen-Box, Sprachmenü, Footer, Tracking; dazu `site`/`languages`/Sitemap, Playwright-Konfiguration für alle Spiele
   (`config/playwright.js`), `check-i18n` und `siteTests`. Gemeinsames gehört hierher, nicht ins Spiel.
 - `hub/` hostelgames.com, listet `games/*/game.json`. **Neue Hub-Seite:** Eintrag im Seitenregister `hub/lib/pages.js` (Typ, Abschnitte, Menü/Footer) und Texte `hub/i18n/<code>/<key>.json` – keine eigene Seitendatei (eine pro Typ in `hub/pages/`). **Artikel im Guide:** `hub/guide/<id>/<code>.md`, Aufbau in `docs/vorlage-guide-artikel.md`.
@@ -40,7 +40,7 @@ erzeugten `Logomark*.astro` nicht lesen (Logo neu: `packages/core/scripts/build-
 - **Weiter-Kästen und Teilen-Box** setzt der Core auf jeder Seite (`packages/core/lib/next.js`) – nie selbst bauen.
 - **Live gehen:** Neue Spiele bleiben `draft`, bis Jan sie freigibt (`status` in `game.json` nur auf Wunsch von Jan ändern).
 - **Kein Spiel gegen Bots (`play`, Engine, Bots), solange Jan es nicht ausdrücklich für dieses Spiel sagt** – auch nicht als Entwurf oder Vorbereitung.
-- **Eigene Grafik oder Funktion eines Spiels** (z. B. Becher bei King’s Cup, Block bei Kniffel) bleibt
+- **Eigene Grafik oder Funktion eines Spiels** (z. B. der Kartenring bei King’s Cup) bleibt
   im Spiel. Braucht ein zweites Spiel dasselbe, Jan vorschlagen, es in den Core zu verschieben
   (offene Punkte: `packages/core/README.md`).
 

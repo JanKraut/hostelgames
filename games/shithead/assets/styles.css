@@ -34,12 +34,9 @@
   background: var(--felt);
 }
 
-/* Cards needed: A → K, no joker */
-.fs-cards {
-  display: flex;
-  flex-wrap: wrap;
+/* What you need (art/factsheet-art.astro): A → K, joker crossed out; only what differs from the core */
+.fs-gear {
   gap: 0.45rem;
-  align-items: center;
 }
 
 .fs-mini {
@@ -80,8 +77,6 @@
 
 .fs-count {
   margin-inline-start: 0.4rem;
-  font-size: 0.9rem;
-  font-weight: 700;
 }
 
 /* ---------- Strategy guide ---------- */

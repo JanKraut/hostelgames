@@ -56,7 +56,7 @@ Keys suchen und Entscheidungen über mehrere Werte stehen als Funktion in `packa
 ```astro
 import { Section, Steps, Decide, Variants, Faq, Strats, Mistakes, SheetCta, CheatSheet, ChRule, ChBlock, ChRows, ChVals, ChSpecials, ChPowers, ChTrumps, ChLegend, ChNote } from "@hostelgames/core/components";
 import { Specials, RuleCards, CardPoints, Tariff, TrumpRows, Hands, Rolls, Odds } from "@hostelgames/core/components";
-import { Card, Back, Stack, CardRow, AnyCard, ChCard, Die, Dice, SheetIcon, Cup } from "@hostelgames/core/components";
+import { Card, Back, Stack, CardRow, AnyCard, ChCard, DiceFace, Dice, SheetIcon, Cup } from "@hostelgames/core/components";
 ```
 
 Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML gibt der Baustein selbst ungeprüft aus.
@@ -101,12 +101,12 @@ Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML g
   - `<SwapCards s={{ from: [icon, name], to: [icon, name], give: { cards, p }, back: { cards, p } }} label style="boxes"|"rows" />` – Kartentausch: `boxes` ein Kasten pro Richtung (Arschloch), `rows` Spieler links und rechts, Karten mit Pfeilen dazwischen (President).
 - `<Card rank suit size="" extra="" pip={true} />` – `size`: `"" | "sm" | "xs"`, `extra`: z. B. `"gold"`; rote Farben (`♥`, `♦`) automatisch `.r`.
 - `<Back size="sm" />`, `<Stack rank suit extra="" />`, `<CardRow cards={[[rank, suit, extra?], …]} size="" />`, `<AnyCard c={[rank, suit] | ["back"]} size pip />`, `<ChCard rank suit="" extra="" hidden={false} />` (Mini-Karte für die Kurzanleitung).
-- `<Die n size="" extra="" />` – `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `<Dice list={[1, [5, "held"], 0]} size="" />`, `<SheetIcon />` (Block-mit-Stift-SVG für `art/factsheet-art.astro`), `<Cup extra="" />` (Becher der Trinkspiele).
+- `<DiceFace n size="" extra="" />` – ein Würfel, `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `<Dice list={[1, [5, "held"], 0]} size="" />`, `<SheetIcon />` (Block-mit-Stift-SVG für `art/factsheet-art.astro`), `<Cup extra="" />` (Becher der Trinkspiele).
 
 ## Core-CSS-Klassen (ohne eigenes CSS nutzbar)
 
 - **Basis (`02-base`):** `.wrap`, `.lead`, `h3.sub`, `h3.sub.first`, `.js-only`.
-- **Karten & Würfel (`03-cards-dice`):** `.card` (`--w: 96px`, `.sm` 58px, `.xs` 44px, `.r`, `.gold`, `.back`), `.row`, `.stack`, `.wood`, `.die` (`--d: 52px`, `.sm` 40px, `.xs` 30px, `.fs` 24px, `.held`, `.open`), `.dicerow`, `.throw` (bis 6 Würfel im Hero), `.fs-cards`, `.fs-dice`, `.fs-sheet` (SVG-Stil).
+- **Spielmaterial (`03-game-pieces`):** `.card` (`--w: 96px`, `.sm` 58px, `.xs` 44px, `.r`, `.gold`, `.back`, `.sh` Shithead-Karte), `.row`, `.stack`, `.wood`, `.cup` (Becher, SVG-Stil), `.die` (`--d: 52px`, `.sm` 40px, `.xs` 30px, `.fs` 24px, `.held`, `.open`), `.dicerow`, `.throw` (bis 6 Würfel im Hero), `.fs-cards`, `.fs-dice`, `.fs-sheet` (SVG-Stil).
 - **Regel- & Strategieblöcke (`09-blocks`):**
   - `.fan` (4 Karten im Hero), `.ranks` + `.rankscale` (`--ranks-n: 13`, `--ranks-gap: -16px`)
   - `.rulecards` (`.two` = 2 Spalten ab 34rem) > `.rulecard` (`.wide` = volle Breite), `.note` (gedämpfter Hinweis), `.rules strong`

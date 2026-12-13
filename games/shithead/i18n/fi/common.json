@@ -53,10 +53,10 @@
     "decks2": "2 pakkaa",
     "timeN": "10",
     "similar": "Shed, Karma, Palace",
-    "cardsH": "Tarvittavat kortit",
-    "cardsN": "52 korttia",
+    "gearH": "Tarvittavat kortit",
+    "gearN": "52 korttia",
     "joker": "Jokeri",
-    "cardsAlt": "52 korttia ässästä kuninkaaseen, ilman jokereita",
+    "gearAlt": "52 korttia ässästä kuninkaaseen, ilman jokereita",
     "intro": "Shithead on helppo oppia ja hauska kaikenikäisille. Se vaatii hieman taitoa, mutta voittaaksesi tarvitset myös vähän tuuria. Näillä yksinkertaisilla säännöillä opit Shitheadin muutamassa minuutissa."
   },
   "seo": {

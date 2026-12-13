@@ -1,10 +1,10 @@
 ---
-// Main category page (type "category" in hub/lib/pages.js): card, dice or drinking games (the games come from
+// Main category page (type "games-in-category" in hub/lib/pages.js): card, dice or drinking games (the games come from
 // "category" in their game.json). Below the tiles: links that narrow the category down (the A–Z list with
 // ?c=<category>&f=<tag>, only tags that at least one game of the category has) and the games of the menu that
 // don't exist yet (MENU in hub/lib/data.js: soon, popularSoon; names menu.soon). Texts under <key> (cards,
 // dice, drinking) plus the shared texts under `filter`. Games, heading, refine links: hub/lib/view.js
-// category; frame: ListPage.astro.
+// gamesInCategory; frame: ListPage.astro.
 import ComingSoon from "../components/ComingSoon.astro";
 import GameTiles from "../components/GameTiles.astro";
 import ListPage from "../components/ListPage.astro";
@@ -13,7 +13,7 @@ const { views, lang, route, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const p = t[route.key];
 const f = t.filter;
-const v = views.category(route, lang);
+const v = views.gamesInCategory(route, lang);
 ---
 <Hub>
 <ListPage nav={v.nav} texts={p} about={v.about}>

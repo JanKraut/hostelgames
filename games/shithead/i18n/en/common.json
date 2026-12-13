@@ -62,10 +62,10 @@
     "decks2": "2 decks",
     "timeN": "10",
     "similar": "Shed, Karma, Palace",
-    "cardsH": "Cards needed",
-    "cardsN": "52 cards",
+    "gearH": "Cards needed",
+    "gearN": "52 cards",
     "joker": "Joker",
-    "cardsAlt": "52 cards from ace to king, without jokers",
+    "gearAlt": "52 cards from ace to king, without jokers",
     "intro": "Shithead is easy to learn and fun at any age. It takes a bit of skill, but to win you also need some luck. With these simple rules you’ll learn Shithead in a few minutes."
   },
   "seo": {

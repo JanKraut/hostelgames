@@ -328,7 +328,7 @@
   opacity: 0.8;
 }
 
-/* ---------- Text pages and tools (layouts/Hub.astro, HeadPage.astro) ---------- */
+/* ---------- Info pages and tools (pages/info-page.astro, layouts/Hub.astro, HeadPage.astro) ---------- */
 
 /* Header: exactly as on the start page (same classes, no rules of its own here) */
 
@@ -1323,7 +1323,7 @@ a.hm-chip:not([href]) {
   }
 }
 
-/* ---------- Filter pages (pages/az.astro, pages/filter.astro, pages/languages.astro; data: lib/data.js) ---------- */
+/* ---------- Filter pages (pages/games-a-z.astro, pages/games-with-tag.astro, pages/games-by-language.astro; data: lib/data.js) ---------- */
 
 /* Game coming soon (not live on hostelgames.com): tile without link */
 .game-soon {
@@ -1794,7 +1794,7 @@ a.glink:hover {
   }
 }
 
-/* Category pages and empty filter pages (pages/category.astro, pages/filter.astro) */
+/* Category pages and empty filter pages (pages/games-in-category.astro, pages/games-with-tag.astro) */
 .refine-h {
   margin: 1.5rem 0 0;
 }
@@ -1986,7 +1986,7 @@ html:not(.js) .sharebox.hubshare {
   }
 }
 
-/* ---------- Guide (pages/guide.astro, pages/article.astro) ---------- */
+/* ---------- Guide (pages/guide-overview.astro, pages/guide-article.astro) ---------- */
 .guide-text {
   max-width: 44rem;
 }
