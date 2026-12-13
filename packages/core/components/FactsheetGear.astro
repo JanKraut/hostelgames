@@ -1,13 +1,16 @@
 ---
-// Fact sheet (Factsheet.astro): the box "What you need" with the game's picture (art/factsheet-art.astro).
-const { lang, art } = Astro.locals.hg;
+// Fact sheet (Factsheet.astro): the box "What you need" with the game's picture (art/factsheet-art.astro)
+// and the text info.gearN. Parts written as [text](dice) / [text](sheet) become links (lib/view.js gearParts).
+import { gearParts } from "../lib/view.js";
+const { site, lang, art, nav, withPrefix } = Astro.locals.hg;
 const i = lang.t.info;
 const GearArt = art["factsheet-art"];
+const parts = gearParts(i.gearN, { game: site.game, home: nav.gameUrl(site.game, lang.code), hub: nav.links(lang.code) });
 ---
     <div class="fs-box">
       <h2>{i.gearH}</h2>
-      <div class="fs-gear" role="img" aria-label={i.gearAlt}>
-        {GearArt && <GearArt />}
-        <span class="fs-count">{i.gearN}</span>
+      <div class="fs-gear">
+        {GearArt && <span class="fs-art" role="img" aria-label={i.gearAlt}><GearArt /></span>}
+        <span class="fs-count">{parts.map((p) => p.href ? <a href={withPrefix(p.href)}>{p.text}</a> : p.text)}</span>
       </div>
     </div>

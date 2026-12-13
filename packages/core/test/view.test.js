@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  gearParts,
   alternateLinks,
   diePips,
   factsheetOf,
@@ -174,4 +175,20 @@ test("scriptJson: JSON for a script element that no text can end early, read bac
   const json = scriptJson(data);
   assert.ok(!json.includes("<") && !json.includes(">") && !json.includes("&"));
   assert.deepEqual(JSON.parse(json), data);
+});
+
+test("gearParts: [text](dice) to the hub, [text](sheet) to the own score sheet or the hub", () => {
+  const hub = { dice: "https://hostelgames.com/de/wuerfel-online/", sheets: "https://hostelgames.com/de/online-spielbloecke/" };
+  const home = "https://hostelgames.com/kniffel/de/";
+  assert.deepEqual(gearParts("[5 Würfel](dice), [Block & Stift](sheet)", { game: { pages: ["rules", "scoresheet"] }, home, hub }), [
+    { text: "5 Würfel", href: hub.dice },
+    { text: ", ", href: null },
+    { text: "Block & Stift", href: `${home}scoresheet/` },
+  ]);
+  assert.deepEqual(gearParts("1 die, [paper & pen](sheet)", { game: { pages: ["rules"] }, home, hub }), [
+    { text: "1 die, ", href: null },
+    { text: "paper & pen", href: hub.sheets },
+  ]);
+  assert.deepEqual(gearParts("52 cards", { game: { pages: ["rules"] }, home, hub }), [{ text: "52 cards", href: null }]);
+  assert.throws(() => gearParts("[cup](drinks)", { game: {}, home, hub }), /unknown link/);
 });

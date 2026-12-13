@@ -33,7 +33,7 @@ const load = (code) => {
 const english = load(DEFAULT_LANGUAGE);
 
 // Overview pages of the hub used by the menu: menu entry → key of the hub page.
-export const HUB_PAGES = { allGames: "allGames", players: "players", noGear: "nogear", play: "online", sheets: "sheets" };
+export const HUB_PAGES = { allGames: "allGames", players: "players", noGear: "nogear", play: "online", sheets: "sheets", dice: "diceOnline" };
 const HUB_I18N = new URL("hub/i18n/", ROOT);
 const hubSlugs = new Map();
 

@@ -177,9 +177,24 @@
   display: flex;
 }
 
+/* The picture: laid out like the box itself (games set the gap on .fs-gear) */
+.fs-art {
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
+  align-items: center;
+}
+
 .fs-count {
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+.fs-count a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
 }
 
 .fs-cards .card.xs {

@@ -98,6 +98,17 @@ export const PAGES = [
   // Games without a folder yet, shown as "coming soon" (names: menu.soon.<key>)
   { key: "nogear", type: "games-with-tag", tag: "nogear", soon: ["neverhaveiever", "mostlikely", "paranoia"] },
   { key: "sheets", type: "games-with-scoresheet" },
+  // Placeholder until the online dice works: the fact sheets of the games already link here
+  // (link "dice" in info.gearN). The menu "More" keeps showing it with "soon".
+  {
+    key: "diceOnline",
+    type: "info-page",
+    sections: [
+      { id: "soon", nav: "soonNav", h: "soonH", content: [{ p: "soon" }, { note: "soonNote" }] },
+      { id: "meanwhile", nav: "meanNav", h: "meanH", lead: "meanLead", content: [{ list: "mean" }] },
+    ],
+    next: { h: "nextH", p: "nextP", btn: "nextBtn" },
+  },
   { key: "cards", type: "games-in-category", tag: "cards" },
   { key: "dice", type: "games-in-category", tag: "dice" },
   { key: "drinking", type: "games-in-category", tag: "drinking" },
