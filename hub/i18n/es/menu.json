@@ -116,6 +116,8 @@
     "quiz": "Quiz",
     "quizSub": "Pon a prueba lo que sabes de las reglas",
     "offline": "Jugar sin conexión",
-    "offlineSub": "Reglas sin wifi"
+    "offlineSub": "Reglas sin wifi",
+    "guide": "Guía",
+    "guideSub": "Listas, comparativas, consejos"
   }
 }

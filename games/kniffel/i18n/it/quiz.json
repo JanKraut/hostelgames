@@ -1,0 +1,23 @@
+{
+  "h": "Questo lancio vale?",
+  "lead": "Test veloce. Cinque dadi e una casella della parte inferiore.",
+  "roll": "Cinque dadi lanciati",
+  "box": "Casella",
+  "q": "Questo lancio vale per questa casella?",
+  "next": "Prossimo lancio",
+  "threeOk": "Almeno tre dadi mostrano lo stesso numero – si segna la somma di tutti e cinque.",
+  "threeMore": "Valgono anche quattro o cinque uguali – il Tris ne richiede solo almeno tre.",
+  "threeNo": "Un Tris richiede almeno tre dadi con lo stesso numero.",
+  "fourOk": "Almeno quattro dadi mostrano lo stesso numero – si segna la somma di tutti e cinque.",
+  "fourNo": "Un Poker richiede almeno quattro dadi con lo stesso numero.",
+  "fullOk": "Tre dadi di un numero e due di un altro – sempre 25 punti.",
+  "fullKniffel": "Cinque uguali sono un Kniffel, non un Full nelle regole base – servono due numeri diversi.",
+  "fullNo": "Un Full richiede tre dadi di un numero e due di un altro.",
+  "smallOk": "Nel lancio ci sono quattro numeri di fila – 30 punti.",
+  "smallLarge": "Cinque di fila contengono anche quattro di fila – quindi vale come Scala piccola (30 punti).",
+  "smallNo": "Una Scala piccola richiede quattro numeri di fila senza buchi.",
+  "largeOk": "Tutti e cinque i numeri sono di fila – 40 punti.",
+  "largeNo": "Una Scala grande richiede cinque numeri di fila: 1–5 o 2–6.",
+  "kniffelOk": "Tutti e cinque i dadi mostrano lo stesso numero – Kniffel, 50 punti!",
+  "kniffelNo": "Un Kniffel richiede che tutti e cinque i dadi mostrino lo stesso numero."
+}

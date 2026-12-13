@@ -1,0 +1,8 @@
+{
+  "h": "Hvad betyder dette kort?",
+  "lead": "Hurtig test. Et kort fra ringen og navnet på en regel – hører den til dette kort?",
+  "card": "du trækker",
+  "q": "Er det dette korts regel?",
+  "next": "Næste kort",
+  "why": "Dette kort betyder »{name}«."
+}

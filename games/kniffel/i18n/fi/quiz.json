@@ -1,0 +1,23 @@
+{
+  "h": "Kelpaako tämä heitto?",
+  "lead": "Pikatesti. Viisi noppaa ja yksi alaosan ruutu.",
+  "roll": "Viisi heitettyä noppaa",
+  "box": "Ruutu",
+  "q": "Kelpaako heitto tähän ruutuun?",
+  "next": "Seuraava heitto",
+  "threeOk": "Vähintään kolmessa nopassa on sama silmäluku – merkitse kaikkien viiden summa.",
+  "threeMore": "Myös neljä tai viisi samaa kelpaa – Kolme samaa vaatii vain vähintään kolme.",
+  "threeNo": "Kolme samaa vaatii vähintään kolme noppaa, joissa on sama silmäluku.",
+  "fourOk": "Vähintään neljässä nopassa on sama silmäluku – merkitse kaikkien viiden summa.",
+  "fourNo": "Neljä samaa vaatii vähintään neljä noppaa, joissa on sama silmäluku.",
+  "fullOk": "Kolme noppaa yhtä lukua ja kaksi toista – aina 25 pistettä.",
+  "fullKniffel": "Viisi samaa on perussäännöissä Kniffel eikä Täyskäsi – Täyskäsi vaatii kaksi eri lukua.",
+  "fullNo": "Täyskäsi vaatii kolme noppaa yhtä lukua ja kaksi toista.",
+  "smallOk": "Heitossa on neljä peräkkäistä lukua – 30 pistettä.",
+  "smallLarge": "Viisi peräkkäistä sisältää myös neljä peräkkäistä – joten se kelpaa Pieneksi suoraksi (30 pistettä).",
+  "smallNo": "Pieni suora vaatii neljä peräkkäistä lukua ilman väliä.",
+  "largeOk": "Kaikki viisi lukua ovat peräkkäin – 40 pistettä.",
+  "largeNo": "Iso suora vaatii viisi peräkkäistä lukua: 1–5 tai 2–6.",
+  "kniffelOk": "Kaikissa viidessä nopassa on sama silmäluku – Kniffel, 50 pistettä!",
+  "kniffelNo": "Kniffel vaatii, että kaikissa viidessä nopassa on sama silmäluku."
+}

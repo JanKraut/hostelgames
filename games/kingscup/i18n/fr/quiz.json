@@ -1,0 +1,8 @@
+{
+  "h": "Que veut dire cette carte ?",
+  "lead": "Petit test. Une carte du cercle et le nom d’une règle – va-t-elle avec cette carte ?",
+  "card": "tu tires",
+  "q": "Est-ce la règle de cette carte ?",
+  "next": "Carte suivante",
+  "why": "Cette carte veut dire « {name} »."
+}

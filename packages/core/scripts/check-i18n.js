@@ -1,19 +1,17 @@
 #!/usr/bin/env node
 // Checks a game's translations before its site is built. Exits with 1 on any problem.
 //
-// Strict languages (--strict, default "en,de") must always be complete: a missing or
-// leftover text is an error. They are updated with every text change.
-// All other languages are only translated on demand; for them a missing text (the
-// page then shows the English one) or a leftover text is only a warning, so text
-// changes go through without touching 13 files. Wrong placeholders, broken HTML and
-// dead #links are errors in every language.
+// Every language of the game (or the hub) must be complete: a missing or leftover text is an
+// error, so a text change reaches every language the site already has (otherwise the page
+// silently shows the English text). New languages besides en and de only on request (CLAUDE.md).
+// Wrong placeholders, broken HTML and dead #links are errors in every language.
 // Part of @hostelgames/core; every game runs it in `npm run check` (also part of its build):
 //
 // Texts: one folder per language, one file per page (i18n/<code>/common.json, rules.json …,
 // see lib/texts.js). Messages name the key: rules.setupH lives in <code>/rules.json, h1 in <code>/common.json.
 //
 //   node packages/core/scripts/check-i18n.js [--dir i18n] [--languages <file>] [--templates a.astro,b.astro]
-//                                           [--default en] [--strict en,de]
+//                                           [--default en]
 //
 // Paths are relative to the current folder (the game's folder). Without --languages the
 // languages of the game come from its game.json (@hostelgames/core/game); without --templates
@@ -39,7 +37,7 @@
 // Values that are not text (answer and picture of a quiz question) are the same in every language;
 // quiz questions in the texts (quiz.questions, components/Quiz.astro) are checked for their fields.
 // Lists (FAQ, variants, steps, strategy tips) are arrays: a language that has a list shows its whole
-// list, so its length must match the default language (error for strict languages, else a warning).
+// list, so its length must match the default language.
 // Texts that still start with "TODO" (new games, scripts/new-game/template/) are listed as open, not an error.
 // It also checks that the languages file and the JSON files match.
 
@@ -60,7 +58,6 @@ const { values: args } = parseArgs({
     languages: { type: "string" },
     templates: { type: "string", default: "" },
     default: { type: "string", default: "en" },
-    strict: { type: "string", default: "en,de" },
   },
 });
 
@@ -77,7 +74,6 @@ const templatePaths = args.templates
   : [...astroFiles(resolve(".")), ...astroFiles(new URL("../components", import.meta.url).pathname)];
 const TEMPLATES = templatePaths.map((path) => pathToFileURL(path));
 const DEFAULT = args.default;
-const STRICT = new Set([DEFAULT, ...args.strict.split(",").map((code) => code.trim()).filter(Boolean)]);
 
 // Only code and fallback are needed from the languages file.
 let LANGUAGES;
@@ -91,11 +87,10 @@ try {
 }
 
 const problems = [];
-const warnings = [];
 const line = (code, key, message) => `${code}${key ? ` › ${key}` : ""}: ${message}`;
 const report = (code, key, message) => problems.push(line(code, key, message));
-// Incomplete translations: error for strict languages, warning for all others.
-const incomplete = (code, key, message) => (STRICT.has(code) ? problems : warnings).push(line(code, key, message));
+// Incomplete translations: an error in every language (see top).
+const incomplete = report;
 
 // One folder per language, one file per page (lib/texts.js): de/common.json, de/rules.json …
 const files = textLanguages(DIR);
@@ -352,15 +347,10 @@ const todo = Object.entries(texts).flatMap(([code, own]) =>
 );
 if (todo.length) console.warn(`⚠ ${todo.length} text(s) still TODO:\n  ${todo.join("\n  ")}`);
 
-for (const code of STRICT) if (!codes.includes(code)) report(code, null, `strict language is not listed in ${args.languages ?? "game.json"}`);
+for (const code of [DEFAULT, "en", "de"]) if (!codes.includes(code)) report(code, null, `required language is not listed in ${args.languages ?? "game.json"}`);
 
-if (warnings.length) {
-  const byLanguage = Object.groupBy(warnings, (warning) => warning.split(" ")[0].replace(":", ""));
-  const summary = Object.entries(byLanguage).map(([code, list]) => `${code} ${list.length}`).join(", ");
-  console.warn(`⚠ ${warnings.length} text(s) still to translate on demand (${summary}):\n  ${warnings.join("\n  ")}`);
-}
 if (problems.length) {
   console.error(`✗ ${problems.length} translation problem(s):\n  ${problems.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`✓ Translations OK: ${codes.length} languages, ${Object.keys(english).length} texts each; complete: ${[...STRICT].join(", ")}.`);
+console.log(`✓ Translations OK: ${codes.length} languages, ${Object.keys(english).length} texts each; all complete.`);

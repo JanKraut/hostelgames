@@ -1,0 +1,23 @@
+{
+  "h": "Telt deze worp?",
+  "lead": "Korte test. Vijf dobbelstenen en één vakje uit de onderste helft.",
+  "roll": "Vijf geworpen dobbelstenen",
+  "box": "Vakje",
+  "q": "Telt deze worp voor dit vakje?",
+  "next": "Volgende worp",
+  "threeOk": "Minstens drie dobbelstenen tonen hetzelfde getal – je noteert de som van alle vijf.",
+  "threeMore": "Vier of vijf gelijke tellen ook – voor Drie gelijke heb je er maar minstens drie nodig.",
+  "threeNo": "Voor Drie gelijke heb je minstens drie dobbelstenen met hetzelfde getal nodig.",
+  "fourOk": "Minstens vier dobbelstenen tonen hetzelfde getal – je noteert de som van alle vijf.",
+  "fourNo": "Voor Vier gelijke heb je minstens vier dobbelstenen met hetzelfde getal nodig.",
+  "fullOk": "Drie van het ene getal en twee van een ander – altijd 25 punten.",
+  "fullKniffel": "Vijf gelijke zijn in de basisregels een Kniffel, geen Full house – daarvoor heb je twee verschillende getallen nodig.",
+  "fullNo": "Voor een Full house heb je drie dobbelstenen van het ene getal en twee van een ander nodig.",
+  "smallOk": "In de worp zitten vier opeenvolgende getallen – 30 punten.",
+  "smallLarge": "Vijf op een rij bevat ook vier op een rij – dus telt het als Kleine straat (30 punten).",
+  "smallNo": "Voor een Kleine straat heb je vier opeenvolgende getallen zonder gat nodig.",
+  "largeOk": "Alle vijf getallen liggen op een rij – 40 punten.",
+  "largeNo": "Voor een Grote straat heb je vijf opeenvolgende getallen nodig: 1–5 of 2–6.",
+  "kniffelOk": "Alle vijf dobbelstenen tonen hetzelfde getal – Kniffel, 50 punten!",
+  "kniffelNo": "Voor een Kniffel moeten alle vijf dobbelstenen hetzelfde getal tonen."
+}

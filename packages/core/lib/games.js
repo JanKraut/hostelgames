@@ -73,7 +73,7 @@ export const CATEGORIES = ["cards", "dice", "drinking"];
 // Standard anchors of the rules page (CLAUDE.md "Einheitliches Spiel"): always there, and the old names.
 export const REQUIRED_SECTIONS = ["setup", "how-to-play", "variants", "faq"];
 export const OLD_SECTIONS = { turn: "how-to-play", winning: "scoring", "round-end": "scoring", endgame: "scoring" };
-// Always complete in every game (see the rules in CLAUDE.md and check-i18n --strict).
+// Every game has these; like all its languages they are always complete (CLAUDE.md, check-i18n).
 const REQUIRED_LANGUAGES = ["en", "de"];
 
 const list = (value) => Array.isArray(value) && value.every((item) => typeof item === "string");

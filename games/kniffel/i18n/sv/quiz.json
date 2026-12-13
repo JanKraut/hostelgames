@@ -1,0 +1,23 @@
+{
+  "h": "Räknas det här kastet?",
+  "lead": "Snabbtest. Fem tärningar och en ruta från nedre delen.",
+  "roll": "Fem kastade tärningar",
+  "box": "Ruta",
+  "q": "Räknas kastet för den här rutan?",
+  "next": "Nästa kast",
+  "threeOk": "Minst tre tärningar visar samma tal – du skriver summan av alla fem.",
+  "threeMore": "Fyra eller fem lika räknas också – Tretal kräver bara minst tre.",
+  "threeNo": "Tretal kräver minst tre tärningar med samma tal.",
+  "fourOk": "Minst fyra tärningar visar samma tal – du skriver summan av alla fem.",
+  "fourNo": "Fyrtal kräver minst fyra tärningar med samma tal.",
+  "fullOk": "Tre av ett tal och två av ett annat – alltid 25 poäng.",
+  "fullKniffel": "Fem lika är en Kniffel, inte en Kåk enligt grundreglerna – det krävs två olika tal.",
+  "fullNo": "Kåk kräver tre tärningar av ett tal och två av ett annat.",
+  "smallOk": "Kastet innehåller fyra tal i rad – 30 poäng.",
+  "smallLarge": "Fem i rad innehåller också fyra i rad – så det räknas som Liten stege (30 poäng).",
+  "smallNo": "Liten stege kräver fyra tal i rad utan lucka.",
+  "largeOk": "Alla fem talen ligger i rad – 40 poäng.",
+  "largeNo": "Stor stege kräver fem tal i rad: 1–5 eller 2–6.",
+  "kniffelOk": "Alla fem tärningarna visar samma tal – Kniffel, 50 poäng!",
+  "kniffelNo": "En Kniffel kräver att alla fem tärningarna visar samma tal."
+}

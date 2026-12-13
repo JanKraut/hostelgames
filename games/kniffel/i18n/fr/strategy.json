@@ -79,5 +79,6 @@
   "ctaSheetP": "La feuille de score en ligne t’indique combien il manque pour le bonus.",
   "ctaSheetBtn": "Ouvrir la feuille de score",
   "ctaRulesH": "Relire les règles",
-  "ctaRulesP": "Toutes les cases, les points et les variantes en détail."
+  "ctaRulesP": "Toutes les cases, les points et les variantes en détail.",
+  "ctaQuickP": "Partie supérieure, bonus et toutes les cases sur un seul écran de téléphone."
 }

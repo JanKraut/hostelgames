@@ -5,6 +5,17 @@
   },
   "h1": "Juegos de cartas de hostels de todo el mundo",
   "sub": "Aprende las reglas en minutos y a jugar.",
+  "feature": {
+    "text": "El juego de cartas más popular en los hostels de todo el mundo",
+    "rules": "Aprender las reglas",
+    "bots": "Jugar contra bots"
+  },
+  "popular": {
+    "h": "Populares en los hostels",
+    "lead": "Los juegos que más se aprenden de viaje.",
+    "filters": "Encontrar juegos",
+    "all": "Todos los juegos A–Z"
+  },
   "categories": {
     "cards": {
       "name": "Juegos de cartas",
@@ -27,44 +38,8 @@
   "mSheet": "con hoja de puntuación online",
   "sheetOpen": "Abrir la hoja de puntuación →",
   "draft": "Borrador – solo vista previa",
-  "games": {
-    "asshole": {
-      "tagline": "Gana y conviértete en rey; pierde y entrega tus mejores cartas"
-    },
-    "bridge": {
-      "tagline": "Cuatro jugadores, dos parejas, trece bazas: declara tu contrato y juega el muerto"
-    },
-    "cabo": {
-      "tagline": "Mira, cambia y recuerda: canta Cabo con la mano más baja"
-    },
-    "cambio": {
-      "tagline": "Cuatro cartas ocultas y buena memoria: gana la suma más baja"
-    },
-    "doppelkopf": {
-      "tagline": "El juego de bazas favorito de Alemania: 48 cartas, Re contra Kontra, 121 puntos para ganar"
-    },
-    "jule": {
-      "tagline": "Un dado, seis números seguidos… y vuelta atrás"
-    },
-    "kingscup": {
-      "tagline": "Una baraja, un vaso, trece reglas: no rompas el círculo"
-    },
-    "kniffel": {
-      "tagline": "Cinco dados, tres tiradas, trece casillas: a por el Kniffel"
-    },
-    "maumau": {
-      "tagline": "Echa el mismo palo o el mismo número, grita «Mau»: gana quien se quede sin cartas primero"
-    },
-    "president": {
-      "tagline": "Quédate sin cartas primero, conviértete en President y haz que el Scum te dé sus mejores cartas"
-    },
-    "schafkopf": {
-      "tagline": "El clásico de Baviera: cuatro jugadores, Ober y Unter como triunfos, 61 puntos para ganar"
-    },
-    "shithead": {
-      "tagline": "El juego de cartas de todos los hostels del mundo"
-    }
-  },
   "shH": "Compartir esta página",
-  "shLead": "Que los demás de la mesa escaneen el código. Así cada uno puede elegir un juego y su propio idioma."
+  "shLead": "Que los demás de la mesa escaneen el código. Así cada uno puede elegir un juego y su propio idioma.",
+  "tableH": "¿En la mesa? Comparte esta página.",
+  "tableLead": "Todos escanean el código, eligen un juego y leen las reglas en su propio idioma."
 }

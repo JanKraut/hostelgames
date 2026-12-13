@@ -5,7 +5,6 @@
 //
 //   games/<slug>/   tests with packages/core/config/playwright.js (the same for every game)
 //   hub/            tests with hub/playwright.config.js
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -16,13 +15,10 @@ const PLAYWRIGHT = join(ROOT, "node_modules/@playwright/test/cli.js");
 const CHECK_I18N = join(CORE, "scripts/check-i18n.js");
 const node = process.execPath;
 
-// Languages of the hub that must be complete (hub.json "strict"; the others fall back to English, as a warning).
-const HUB_STRICT = JSON.parse(readFileSync(join(ROOT, "hub/hub.json"), "utf8")).strict ?? ["en", "de"];
-
 const HUB = {
   name: "hub",
   dir: join(ROOT, "hub"),
-  check: ["--dir", "i18n", "--languages", "lib/languages.js", "--strict", HUB_STRICT.join(",")],
+  check: ["--dir", "i18n", "--languages", "lib/languages.js"],
   tests: join(ROOT, "hub/playwright.config.js"),
 };
 

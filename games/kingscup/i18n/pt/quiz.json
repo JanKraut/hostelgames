@@ -1,0 +1,8 @@
+{
+  "h": "O que significa esta carta?",
+  "lead": "Teste rápido. Uma carta do círculo e o nome de uma regra – pertence a esta carta?",
+  "card": "tiras",
+  "q": "É esta a regra desta carta?",
+  "next": "Próxima carta",
+  "why": "Esta carta significa «{name}»."
+}

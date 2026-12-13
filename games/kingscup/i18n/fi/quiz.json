@@ -1,0 +1,8 @@
+{
+  "h": "Mitä tämä kortti tarkoittaa?",
+  "lead": "Pikatesti. Yksi kortti kehästä ja säännön nimi – kuuluuko se tähän korttiin?",
+  "card": "nostat",
+  "q": "Onko tämä tämän kortin sääntö?",
+  "next": "Seuraava kortti",
+  "why": "Tämä kortti tarkoittaa ”{name}”."
+}

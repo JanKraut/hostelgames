@@ -1,0 +1,23 @@
+{
+  "h": "Platí tenhle hod?",
+  "lead": "Rychlý test. Pět kostek a jedno pole z dolní části.",
+  "roll": "Pět hozených kostek",
+  "box": "Pole",
+  "q": "Platí tenhle hod pro toto pole?",
+  "next": "Další hod",
+  "threeOk": "Aspoň tři kostky ukazují stejné číslo – zapíšeš součet všech pěti.",
+  "threeMore": "Platí i čtyři nebo pět stejných – Trojice vyžaduje jen aspoň tři.",
+  "threeNo": "Trojice potřebuje aspoň tři kostky se stejným číslem.",
+  "fourOk": "Aspoň čtyři kostky ukazují stejné číslo – zapíšeš součet všech pěti.",
+  "fourNo": "Čtveřice potřebuje aspoň čtyři kostky se stejným číslem.",
+  "fullOk": "Tři kostky jednoho čísla a dvě jiného – vždy 25 bodů.",
+  "fullKniffel": "Pět stejných je podle základních pravidel Kniffel, ne Full house – ten potřebuje dvě různá čísla.",
+  "fullNo": "Full house potřebuje tři kostky jednoho čísla a dvě jiného.",
+  "smallOk": "V hodu jsou čtyři čísla po sobě – 30 bodů.",
+  "smallLarge": "Pět po sobě obsahuje i čtyři po sobě – proto to platí jako Malá postupka (30 bodů).",
+  "smallNo": "Malá postupka potřebuje čtyři čísla po sobě bez mezery.",
+  "largeOk": "Všech pět čísel jde po sobě – 40 bodů.",
+  "largeNo": "Velká postupka potřebuje pět čísel po sobě: 1–5 nebo 2–6.",
+  "kniffelOk": "Všech pět kostek ukazuje stejné číslo – Kniffel, 50 bodů!",
+  "kniffelNo": "Kniffel potřebuje, aby všech pět kostek ukazovalo stejné číslo."
+}

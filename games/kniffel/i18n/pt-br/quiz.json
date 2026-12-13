@@ -1,0 +1,13 @@
+{
+  "h": "Essa jogada vale?",
+  "roll": "Cinco dados jogados",
+  "q": "Essa jogada vale para esta casa?",
+  "next": "Próxima jogada",
+  "threeOk": "Pelo menos três dados mostram o mesmo número – anote a soma dos cinco.",
+  "threeMore": "Quatro ou cinco iguais também valem – a Trinca só exige pelo menos três.",
+  "threeNo": "Uma Trinca precisa de pelo menos três dados com o mesmo número.",
+  "fourOk": "Pelo menos quatro dados mostram o mesmo número – anote a soma dos cinco.",
+  "fullKniffel": "Cinco iguais são um Kniffel, não um Full house nas regras básicas – é preciso ter dois números diferentes.",
+  "smallOk": "A jogada tem quatro números seguidos – 30 pontos.",
+  "smallNo": "Uma Sequência pequena precisa de quatro números seguidos, sem buracos."
+}

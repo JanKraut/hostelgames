@@ -1,0 +1,23 @@
+{
+  "h": "Teller dette kastet?",
+  "lead": "Kjapp test. Fem terninger og ett felt fra nedre del.",
+  "roll": "Fem kastede terninger",
+  "box": "Felt",
+  "q": "Teller dette kastet for dette feltet?",
+  "next": "Neste kast",
+  "threeOk": "Minst tre terninger viser samme tall – du fører opp summen av alle fem.",
+  "threeMore": "Fire eller fem like teller også – Tre like krever bare minst tre.",
+  "threeNo": "Tre like krever minst tre terninger med samme tall.",
+  "fourOk": "Minst fire terninger viser samme tall – du fører opp summen av alle fem.",
+  "fourNo": "Fire like krever minst fire terninger med samme tall.",
+  "fullOk": "Tre av ett tall og to av et annet – alltid 25 poeng.",
+  "fullKniffel": "Fem like er en Kniffel, ikke Hus i grunnreglene – det krever to forskjellige tall.",
+  "fullNo": "Hus krever tre terninger av ett tall og to av et annet.",
+  "smallOk": "Kastet har fire tall på rad – 30 poeng.",
+  "smallLarge": "Fem på rad inneholder også fire på rad – så det teller som Liten straight (30 poeng).",
+  "smallNo": "Liten straight krever fire tall på rad uten hull.",
+  "largeOk": "Alle fem tallene er på rad – 40 poeng.",
+  "largeNo": "Stor straight krever fem tall på rad: 1–5 eller 2–6.",
+  "kniffelOk": "Alle fem terningene viser samme tall – Kniffel, 50 poeng!",
+  "kniffelNo": "En Kniffel krever at alle fem terningene viser samme tall."
+}
