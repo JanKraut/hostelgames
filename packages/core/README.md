@@ -119,8 +119,8 @@ zusammen ein Objekt; ein Key darf nur in einer Datei stehen. `check-i18n` lehnt 
 eintragen (Ablauf: [`docs/alle-sprachen.md`](../../docs/alle-sprachen.md)).
 
 **Prüfung:** `npm run check` (Teil von `npm run build`, `scripts/check-i18n.js`) prüft
-automatisch alle `.astro`-Dateien des Spiels (bzw. Hubs) und des Cores. Streng für `en` und `de` (Fehler bei
-fehlenden oder überzähligen Texten), für weitere Sprachen als Warnung. Platzhalter (`{mine}` …),
+automatisch alle `.astro`-Dateien des Spiels (bzw. Hubs) und des Cores. Streng für jede Sprache, die das Spiel
+(bzw. der Hub) hat: fehlende oder überzählige Texte sind ein Fehler. Platzhalter (`{mine}` …),
 unbalancierte/abweichende HTML-Tags, tote `#abschnitt`-Links und Abweichungen zwischen `game.json`
 und den JSON-Dateien sind in allen Sprachen Fehler. Nummerierte Texte (`faq1q`, `var1`, `playS1h` …)
 sind ein Fehler; Werte, die kein Text sind (Antwort und Bild einer Quizfrage), müssen in jeder Sprache

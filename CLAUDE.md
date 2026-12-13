@@ -61,10 +61,11 @@ erzeugten `Logomark*.astro` nicht lesen (Logo neu: `packages/core/scripts/build-
   Schatten und halbdurchsichtige Flächen (`--shade-NN`, `--light-NN`); `npm run check` warnt bei festen Farbwerten.
 
 ## Sprachen
-- Englisch ist Referenz. Jede Textänderung: `de` UND `en`, nur diese zwei öffnen – und darin nur die Datei der Seite:
+- Englisch ist Referenz. Jede Textänderung in **allen Sprachen, die das Spiel (bzw. der Hub) schon hat** – erst `en`, dann `de`
+  und die übrigen aus dem Englischen übersetzen; darin nur die Datei der Seite öffnen (`npm run check` bricht ab, solange ein Text fehlt):
   `i18n/<code>/` hat `common.json` (oberste Ebene) und je Seite eine Datei, die wie ihr Key heißt
   (`rules.json`, `strategy.json`, `quick.json`, `sheet.json`, `quiz.json`; Hub: je Hub-Seite, z. B. `offline.json`).
-- Andere Sprachen nur, wenn Jan es sagt (Ablauf: `docs/alle-sprachen.md`).
+- **Neue Sprachen** außer `en` und `de` nur, wenn Jan es sagt (Ablauf: `docs/alle-sprachen.md`). `es-419` und `pt-br` enthalten nur Abweichungen von `es` bzw. `pt`.
 - Feste Begriffe unter „Begriffe“ in der `CLAUDE.md` eines Spiels gelten in allen Sprachen: Ein
   Begriff ohne Übersetzung bleibt überall gleich (nicht übersetzen). Bei Paaren `en / de` die übrigen
   Sprachen aus dem englischen Begriff übersetzen und auf allen Seiten gleich verwenden.

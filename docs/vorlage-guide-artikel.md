@@ -50,5 +50,5 @@ Warum es in jedes Hostel gehört … [Zu den Regeln](/shitheadgame/de/)
   Domain `/kniffel/de/`. Der Build setzt das Präfix der Vorschau selbst davor – nur bei
   Markdown-Links (`[Text](/pfad/)`), nicht bei Links in HTML.
 - Neue Artikel mit `draft: true` anlegen und erst auf Jans Freigabe entfernen.
-- Texte: de + en wie überall; andere Sprachen nur auf Ansage.
+- Texte: in allen Sprachen des Hubs wie überall; neue Sprachen nur auf Ansage.
 - Vor dem Commit: `npm run build -- hub` und `npm test -- hub` (prüft u. a. jeden Link und jede Sprache).
