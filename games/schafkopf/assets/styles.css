@@ -28,13 +28,8 @@
 
 .suits .suit {
   grid-row: span 2;
-  color: var(--ink-strong);
   font-size: 1.9rem;
   line-height: 1;
-}
-
-.suits .suit.r {
-  color: var(--card-red);
 }
 
 .suits li span:last-child {

@@ -1,7 +1,7 @@
 ---
 // Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
 // ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
-import { Card, CardPoints, CardRow, RuleCards, SheetCta, Tariff, TrumpRows } from "@hostelgames/core/components";
+import { Card, CardPoints, CardRow, RuleCards, SheetCta, Suit, Tariff, TrumpRows } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t, lang, figures } = Astro.locals.hg;
 const r = t.rules;
@@ -9,14 +9,14 @@ const O = r.rO;
 const U = r.rU;
 const K = r.rK;
 const A = r.rA;
-const moves = [[r.pA, K, "♠", r.trick1], [r.pB, "9", "♠", r.trick2], [r.pC, "7", "♥", r.trick3], [r.pD, U, "♦", r.trick4]];
+const moves = [[r.pA, K, "gras", r.trick1], [r.pB, "9", "gras", r.trick2], [r.pC, "7", "herz", r.trick3], [r.pD, U, "schellen", r.trick4]];
 ---
-{/* Bayerische Farben und ihre französischen Gegenstücke, von hoch nach niedrig. */}
+{/* Bayerische Farben (gezeichnet vom Core) und ihre französischen Gegenstücke, von hoch nach niedrig. */}
 {name === "suits" && (
 <ul class="suits">
   {figures.suits(t).map((s) => (
   <li>
-    <span class={s.red ? "suit r" : "suit"} aria-hidden="true">{s.symbol}</span>
+    <span class="suit" aria-hidden="true"><Suit suit={s.suit} /></span>
     <b>{s.name}</b>
     <span>{s.french}</span>
   </li>
@@ -26,15 +26,15 @@ const moves = [[r.pA, K, "♠", r.trick1], [r.pB, "9", "♠", r.trick2], [r.pC, 
 {/* Die 14 Trümpfe im Sauspiel, von oben nach unten. */}
 {name === "trumpRows" && (<>
 <TrumpRows rows={[
-  { label: r.trOber, cards: [[O, "♣"], [O, "♠"], [O, "♥"], [O, "♦"]] },
-  { label: r.trUnter, cards: [[U, "♣"], [U, "♠"], [U, "♥"], [U, "♦"]] },
-  { label: r.trHerz, cards: [[A, "♥"], ["10", "♥"], [K, "♥"], ["9", "♥"], ["8", "♥"], ["7", "♥"]] },
+  { label: r.trOber, cards: [[O, "eichel"], [O, "gras"], [O, "herz"], [O, "schellen"]] },
+  { label: r.trUnter, cards: [[U, "eichel"], [U, "gras"], [U, "herz"], [U, "schellen"]] },
+  { label: r.trHerz, cards: [[A, "herz"], ["10", "herz"], [K, "herz"], ["9", "herz"], ["8", "herz"], ["7", "herz"]] },
 ]} label={r.trAlt} />
 <div class="rankscale" aria-hidden="true"><span>{r.trHigh}</span><span>{r.trLow}</span></div>
 </>)}
 {name === "ranks" && (<>
 <div class="ranks" role="img" aria-label={r.suitAlt}>
-  <CardRow cards={[[A, "♠"], ["10", "♠"], [K, "♠"], ["9", "♠"], ["8", "♠"], ["7", "♠"]]} />
+  <CardRow cards={[[A, "gras"], ["10", "gras"], [K, "gras"], ["9", "gras"], ["8", "gras"], ["7", "gras"]]} />
 </div>
 <div class="rankscale" aria-hidden="true"><span>{r.trHigh}</span><span>{r.trLow}</span></div>
 </>)}

@@ -6,6 +6,14 @@ import { languages, site } from "@hostelgames/core/game";
 
 siteTests({ languages, site });
 
+/** The 14 trumps of the Sauspiel from the top, as rank letter + "bav-<suit>": 4 Ober, 4 Unter, 6 Herz. */
+const SUITS = ["eichel", "gras", "herz", "schellen"];
+const TRUMPS = (r) => [
+  ...SUITS.map((s) => `${r.rO}bav-${s}`),
+  ...SUITS.map((s) => `${r.rU}bav-${s}`),
+  ...[r.rA, "10", r.rK, "9", "8", "7"].map((rank) => `${rank}bav-herz`),
+];
+
 for (const lang of languages) {
   const r = lang.t.rules;
 
@@ -19,12 +27,10 @@ for (const lang of languages) {
   test(`${lang.code}: four suits, the 14 trumps in order, card points add up to 120`, async ({ page }) => {
     await open(page, lang);
     await expect(page.locator(".suits li")).toHaveCount(4);
-    const trumps = await page.locator(".trumps .card .c").evaluateAll((all) => all.map((c) => c.textContent));
-    expect(trumps).toEqual([
-      ...["♣", "♠", "♥", "♦"].map((s) => r.rO + s),
-      ...["♣", "♠", "♥", "♦"].map((s) => r.rU + s),
-      ...[r.rA, "10", r.rK, "9", "8", "7"].map((rank) => rank + "♥"),
-    ]);
+    await expect(page.locator(".suits .suit .bav")).toHaveCount(4);
+    // Rank letter and Bavarian suit (drawn: class bav-<suit>) of each card.
+    const trumps = await page.locator(".trumps .card .c").evaluateAll((all) => all.map((c) => c.textContent + c.querySelector(".bav").classList[1]));
+    expect(trumps).toEqual(TRUMPS(r));
     await expect(page.locator(".hero .fan .card")).toHaveCount(4);
     // One card of each rank, four cards of each rank in the pack: 4 × (11 + 10 + 4 + 3 + 2) = 120.
     const points = await page.locator(".points b").allTextContents();
@@ -50,12 +56,8 @@ for (const lang of languages) {
 
   test(`${lang.code}: quick start page with the 14 trumps, card points and games`, async ({ page }) => {
     await open(page, lang, "quickstart/");
-    const trumps = await page.locator(".ch-trumps .ch-card").evaluateAll((all) => all.map((c) => c.textContent));
-    expect(trumps).toEqual([
-      ...["♣", "♠", "♥", "♦"].map((s) => r.rO + s),
-      ...["♣", "♠", "♥", "♦"].map((s) => r.rU + s),
-      ...[r.rA, "10", r.rK, "9", "8", "7"].map((rank) => rank + "♥"),
-    ]);
+    const trumps = await page.locator(".ch-trumps .ch-card").evaluateAll((all) => all.map((c) => c.textContent + c.querySelector(".bav").classList[1]));
+    expect(trumps).toEqual(TRUMPS(r));
     await expect(page.locator(".ch-vals li")).toHaveCount(6);
     await expect(page.locator(".ch-rows li")).toHaveCount(6);
   });

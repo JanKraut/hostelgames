@@ -76,6 +76,7 @@ export { default as Specials } from "./Specials.astro";
 export { default as Stack } from "./Stack.astro";
 export { default as Steps } from "./Steps.astro";
 export { default as Strats } from "./Strats.astro";
+export { default as Suit } from "./Suit.astro";
 export { default as SwapCards } from "./SwapCards.astro";
 export { default as Tariff } from "./Tariff.astro";
 export { default as Themeswitch } from "./Themeswitch.astro";

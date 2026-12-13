@@ -19,7 +19,7 @@
   "sHerzF": "hearts = hearts",
   "sSchellen": "Schellen",
   "sSchellenF": "bells = diamonds",
-  "setupP": "With a French pack the <strong>queen is the Ober</strong> and the <strong>jack is the Unter</strong>. That's how the cards on this page are drawn: Q = Ober, J = Unter, A = Sau.",
+  "setupP": "With a French pack the <strong>queen is the Ober</strong> and the <strong>jack is the Unter</strong>. The cards on this page show the Bavarian suits with these letters: Q = Ober, J = Unter, A = Sau.",
   "dealP": "The dealer shuffles, lets the player on their right cut and deals clockwise, <strong>twice four cards</strong> to everyone, so each player holds 8 cards. The player to the dealer's left is called <strong>Vorhand</strong>: they announce first and lead the first trick. After every game the deal moves one seat to the left.",
   "trH": "Trumps",
   "trLead": "In the standard game, the <strong>Sauspiel</strong>, there are 14 trumps. Every trump beats every card of the other suits.",

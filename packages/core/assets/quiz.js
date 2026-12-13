@@ -2,7 +2,7 @@
 // /assets/core/quiz.js). Markup: components/Quiz.astro. The game's own /assets/quiz.js only knows
 // its rules and starts the quiz:
 //
-//   import { startQuiz, cardHTML, pick, RANKS, SUITS } from "./core/quiz.js";
+//   import { startQuiz, cardHTML, pick, RANKS, SUITS } from "./core/quiz.js";   (Bavarian suits: BAVARIAN_SUITS)
 //
 //   startQuiz({
 //     // New question: show it in the stage (QuizStage.astro), return what judge needs.
@@ -19,6 +19,8 @@ const $ = (id) => document.getElementById(id);
 
 export const RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
 export const SUITS = ["♠", "♥", "♦", "♣"];
+/** Bavarian suits (Schafkopf), drawn by CSS – same list as lib/view.js. */
+export const BAVARIAN_SUITS = ["eichel", "gras", "herz", "schellen"];
 
 /** Random element of a list. */
 export const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -26,10 +28,13 @@ export const pick = (list) => list[Math.floor(Math.random() * list.length)];
 /** Fills {placeholders} of a text: fill("{a} of {b}", { a: 1, b: 2 }). */
 export const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 
+/** One suit, same markup as components/Suit.astro: ♣ ♠ ♥ ♦ as text, a Bavarian one as its drawing. */
+export const suitHTML = (suit) => (BAVARIAN_SUITS.includes(suit) ? `<i class="bav bav-${suit}" aria-hidden="true"></i>` : suit);
+
 /** A playing card, same markup as components/Card.astro. */
 export function cardHTML(rank, suit) {
   const red = suit === "♥" || suit === "♦" ? " r" : "";
-  return `<div class="card${red}"><div class="c">${rank}<span>${suit}</span></div><div class="pip">${suit}</div></div>`;
+  return `<div class="card${red}"><div class="c">${rank}<span>${suitHTML(suit)}</span></div><div class="pip">${suitHTML(suit)}</div></div>`;
 }
 
 /** Several overlapping cards, e.g. a pair: cardsHTML([["8", "♠"], ["8", "♥"]]). */

@@ -14,15 +14,15 @@ const A = r.rA;
 {/* Die 14 Trümpfe von hoch nach niedrig, in drei Reihen. */}
 {name === "chTrumps" && (
 <ChTrumps rows={[
-  { label: r.trOber, cards: [[O, "♣"], [O, "♠"], [O, "♥"], [O, "♦"]] },
-  { label: r.trUnter, cards: [[U, "♣"], [U, "♠"], [U, "♥"], [U, "♦"]] },
-  { label: r.trHerz, cards: [[A, "♥"], ["10", "♥"], [K, "♥"], ["9", "♥"], ["8", "♥"], ["7", "♥"]] },
+  { label: r.trOber, cards: [[O, "eichel"], [O, "gras"], [O, "herz"], [O, "schellen"]] },
+  { label: r.trUnter, cards: [[U, "eichel"], [U, "gras"], [U, "herz"], [U, "schellen"]] },
+  { label: r.trHerz, cards: [[A, "herz"], ["10", "herz"], [K, "herz"], ["9", "herz"], ["8", "herz"], ["7", "herz"]] },
 ]} label={r.trAlt} />
 )}
 {name === "chVals" && (
 <ChVals items={[
-  { card: [A, "♣"], value: "11", best: true }, { card: ["10", "♠"], value: "10", best: true }, { card: [K, "♥"], value: "4" },
-  { card: [O, "♦"], value: "3" }, { card: [U, "♣"], value: "2" }, { card: ["9–7"], value: "0" },
+  { card: [A, "eichel"], value: "11", best: true }, { card: ["10", "gras"], value: "10", best: true }, { card: [K, "herz"], value: "4" },
+  { card: [O, "schellen"], value: "3" }, { card: [U, "eichel"], value: "2" }, { card: ["9–7"], value: "0" },
 ]} />
 )}
 {name === "chRows" && <ChRows items={[["1", k.gmSau], ["5", k.gmWenz], ["5", k.gmSolo]]} />}
