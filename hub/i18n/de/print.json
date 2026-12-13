@@ -1,0 +1,56 @@
+{
+  "slug": "zum-ausdrucken",
+  "seoT": "Spielblöcke zum Ausdrucken: Kniffelblock & Punkteblock (PDF) | Hostelgames",
+  "seoD": "Kostenlose Spielblöcke zum Ausdrucken: Kniffelblock in A5 und ein Punkteblock für jedes Spiel mit 8 Spielern und 20 Runden. PDF auf Deutsch und Englisch.",
+  "h1": "Zum Ausdrucken",
+  "sub": "Spielblöcke als PDF – an der Hostel-Rezeption ausdrucken, auf den Tisch legen, los geht’s. Kostenlos, ohne Anmeldung.",
+  "downloadsNav": "Downloads",
+  "tipsNav": "Tipps zum Drucken",
+  "faqNav": "FAQ",
+  "pdfIn": "PDF · {language}",
+  "languages": {
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "online": "Lieber am Handy? Zum Online-Block",
+  "items": {
+    "kniffel": {
+      "h": "Kniffelblock",
+      "meta": "A5 · bis zu 6 Spieler",
+      "p": "Alle Felder von Einser bis Chance, neben jedem ein kurzer Hinweis: was zählt, wie viele Punkte. Bonus, Summen und Endsumme haben eigene Zeilen.",
+      "alt": "Vorschau des Kniffelblocks"
+    },
+    "sheet": {
+      "h": "Punkteblock für jedes Spiel",
+      "meta": "A4 · bis zu 8 Spieler · 20 Runden",
+      "p": "Für jedes Spiel ohne eigenen Block: Cabo, Cambio, Schafkopf, Rommé und alles, wobei ihr Punkte zählt. Nach jeder fünften Runde hilft eine kräftigere Linie beim Überblick.",
+      "alt": "Vorschau des Punkteblocks"
+    }
+  },
+  "tipsH": "Tipps zum Drucken",
+  "tips": [
+    "<strong>Originalgröße:</strong> mit 100 % („Tatsächliche Größe“) drucken, nicht „An Seite anpassen“ – dann behalten die Felder ihre Größe.",
+    "<strong>Zwei Kniffelblöcke auf einem A4-Blatt:</strong> „2 Seiten pro Blatt“ wählen und das Blatt in der Mitte durchschneiden.",
+    "<strong>Schwarz-weiß reicht:</strong> Die Blöcke funktionieren auch ohne Farbe.",
+    "<strong>Ein Blatt für die ganze Runde:</strong> Jeder Spieler bekommt eine Spalte – Namen in die oberste Zeile schreiben."
+  ],
+  "faqH": "Häufige Fragen",
+  "faq": [
+    {
+      "q": "Sind die Blöcke kostenlos?",
+      "a": "Ja. Herunterladen, ausdrucken und kopieren, so oft ihr wollt – für eure Runde, euer Hostel oder eure Bar."
+    },
+    {
+      "q": "Was ist der QR-Code auf dem Blatt?",
+      "a": "Er führt zu hostelgames.com. Dort findet ihr die Regeln aller Spiele – praktisch, wenn jemand am Tisch sie noch nicht kennt."
+    },
+    {
+      "q": "Für welche Spiele passt der Punkteblock?",
+      "a": "Für jedes Spiel, bei dem ihr Runde für Runde Punkte aufschreibt, z. B. Cabo, Cambio, Schafkopf oder Rommé. Mit 20 Runden passen auch lange Abende auf ein Blatt."
+    },
+    {
+      "q": "Gibt es die Blöcke in meiner Sprache?",
+      "a": "Vorerst auf Deutsch und Englisch. Weitere Sprachen folgen."
+    }
+  ]
+}

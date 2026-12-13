@@ -62,7 +62,7 @@ const dice = m.featured.dice;
             {cat.more.map((e) => (!e.soon ? <a class="hm-chip" href={withPrefix(e.href)}>{e.name}</a> : <a class="hm-chip is-soon">{e.name}<span class="hn-soon">{m.soonBadge}</span></a>))}
           </div>
           {cat.sheets && <a class="hn-item" href={withPrefix(cat.sheets.href)}><span class="hn-ic"><Icon name="sheet" /></span><span class="hn-tx">{cat.sheets.label}</span><span class="hn-arr" aria-hidden="true">→</span></a>}
-          {cat.dice && <Item icon="print" label={m.printSheets} url="" sub={m.printSheetsSub} soon={true} m={m} />}
+          {cat.dice && <Item icon="print" label={m.printSheets} url={cat.print} sub={m.printSheetsSub} soon={!cat.print} m={m} />}
         </div>
         <a class="ctabtn go hn-all hm-all" href={withPrefix(cat.all.href)}>{cat.all.label}<span class="go-ic" aria-hidden="true"></span></a>
       </div>

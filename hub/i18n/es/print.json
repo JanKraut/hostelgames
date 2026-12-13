@@ -1,0 +1,56 @@
+{
+  "slug": "para-imprimir",
+  "seoT": "Hojas de puntuación para imprimir: Kniffel y hoja universal (PDF) | Hostelgames",
+  "seoD": "Hojas de puntuación gratis para imprimir: Kniffel en A5 y una hoja para cualquier juego con 8 jugadores y 20 rondas. PDF en inglés y alemán.",
+  "h1": "Para imprimir",
+  "sub": "Hojas de puntuación en PDF: imprímelas en la recepción del hostel, déjalas en la mesa y a jugar. Gratis y sin registro.",
+  "downloadsNav": "Descargas",
+  "tipsNav": "Consejos para imprimir",
+  "faqNav": "Preguntas frecuentes",
+  "pdfIn": "PDF · {language}",
+  "languages": {
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "online": "¿Prefieres el móvil? Abre la hoja de puntuación online",
+  "items": {
+    "kniffel": {
+      "h": "Hoja de puntuación de Kniffel",
+      "meta": "A5 · hasta 6 jugadores",
+      "p": "Todas las casillas, de unos a Chance, con una breve pista al lado de cada una: qué cuenta y cuántos puntos da. El bonus, los totales y el total final tienen su propia fila.",
+      "alt": "Vista previa de la hoja de puntuación de Kniffel"
+    },
+    "sheet": {
+      "h": "Hoja de puntuación para cualquier juego",
+      "meta": "A4 · hasta 8 jugadores · 20 rondas",
+      "p": "Para cualquier juego sin hoja propia: Cabo, Cambio, Schafkopf, Rummy y todo lo que lleve puntos. Una línea más gruesa cada cinco rondas ayuda a no perderse.",
+      "alt": "Vista previa de la hoja de puntuación universal"
+    }
+  },
+  "tipsH": "Consejos para imprimir",
+  "tips": [
+    "<strong>Tamaño real:</strong> imprime al 100 % («Tamaño real»), no «Ajustar a la página», para que las casillas mantengan su tamaño.",
+    "<strong>Dos hojas de Kniffel en un A4:</strong> elige «2 páginas por hoja» y corta la hoja por la mitad.",
+    "<strong>En blanco y negro también vale:</strong> las hojas funcionan sin color.",
+    "<strong>Una hoja para todo el grupo:</strong> cada jugador tiene una columna; escribid los nombres en la fila de arriba."
+  ],
+  "faqH": "Preguntas frecuentes",
+  "faq": [
+    {
+      "q": "¿Las hojas son gratis?",
+      "a": "Sí. Descárgalas, imprímelas y cópialas todas las veces que quieras: para tu grupo, tu hostel o tu bar."
+    },
+    {
+      "q": "¿Qué es el código QR de la hoja?",
+      "a": "Lleva a hostelgames.com, donde encontrarás las reglas de todos los juegos; muy útil si alguien en la mesa aún no las conoce."
+    },
+    {
+      "q": "¿Para qué juegos sirve la hoja universal?",
+      "a": "Para cualquier juego en el que apuntéis puntos ronda a ronda, por ejemplo Cabo, Cambio, Schafkopf o Rummy. Con 20 rondas caben hasta las noches largas."
+    },
+    {
+      "q": "¿Hay hojas en español?",
+      "a": "De momento en inglés y alemán. Habrá más idiomas."
+    }
+  ]
+}

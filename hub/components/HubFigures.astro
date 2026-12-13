@@ -7,8 +7,10 @@
 //                  Three ways – finger (everyone puts a finger on the screen, one is picked at random), names
 //                  (names or a number of players → first player or the whole order), dice (everyone rolls, the
 //                  highest starts, ties roll again). Texts under `whoStarts`; texts the script needs in data-*.
+//   printables     page "Printables": one card per PDF (preview, PDF per language, online score sheet), the whole
+//                  section #downloads. Data: views.printables (downloads in the register), styles .prt in hub.css.
 const { name } = Astro.props;
-const { views, lang } = Astro.locals.hg;
+const { views, lang, route, withPrefix } = Astro.locals.hg;
 const w = lang.t.whoStarts;
 ---
 {name === "homeScreen" && (
@@ -84,4 +86,26 @@ const w = lang.t.whoStarts;
       </div>
     </div>
   </section>
+)}
+{name === "printables" && (
+<section id="downloads" class="prt">
+  {views.printables(route, lang).map((d) => (
+  <article class="prt-card" id={d.key}>
+    <a class="prt-prev" href={withPrefix(d.files[0].href)} download><img src={withPrefix(d.preview)} alt={d.alt} width="400" height={d.height} loading="lazy"></a>
+    <div class="prt-tx">
+      <h2>{d.h}</h2>
+      <p class="prt-meta">{d.meta}</p>
+      <p>{d.p}</p>
+      <div class="prt-btns">
+        {d.files.map((f) => f.main ? (
+        <a class="ctabtn go" href={withPrefix(f.href)} hreflang={f.lang} download>{f.label}<span class="go-ic" aria-hidden="true"></span></a>
+        ) : (
+        <a class="prt-alt" href={withPrefix(f.href)} hreflang={f.lang} download>{f.label}</a>
+        ))}
+      </div>
+      {d.online && <p class="prt-online"><a href={withPrefix(d.online.href)}>{d.online.label} →</a></p>}
+    </div>
+  </article>
+  ))}
+</section>
 )}

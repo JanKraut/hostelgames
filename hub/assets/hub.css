@@ -364,6 +364,87 @@
   margin-top: 0.35rem;
 }
 
+/* ---------- Printables (HubFigures.astro printables): one card per PDF ---------- */
+
+.prt {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.2rem;
+}
+
+.prt-card {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) 1fr;
+  gap: 1.2rem;
+  align-items: start;
+  padding: 1.2rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.prt-prev {
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px var(--shade-16);
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+
+.prt-prev:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.prt-prev img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prt-tx h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  line-height: 1.15;
+}
+
+.prt-meta {
+  margin: 0.2rem 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.prt-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.9rem;
+}
+
+.prt-btns .ctabtn.go {
+  margin-inline: 0;
+}
+
+.prt-alt {
+  font-weight: 700;
+}
+
+.prt-online {
+  margin: 0.8rem 0 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 30rem) {
+  .prt-card {
+    grid-template-columns: 1fr;
+  }
+
+  .prt-prev {
+    max-width: 12rem;
+  }
+}
+
 /* ---------- Tool "Who goes first?" (assets/whostarts.js) ---------- */
 
 .wgf-modes {
