@@ -4,7 +4,6 @@ title: "Shithead: What Happens If You Can’t Play?"
 description: "No card that’s equal or higher? Then you pick up the whole discard pile. Here’s how that works with hand cards, face-up cards and face-down cards – and which house rules are around."
 date: 2026-12-12
 games: [shithead]
-draft: true
 ---
 **Short answer:** If you can’t play a card that is equal to or higher than the top card, you **pick up the whole discard pile** into your hand. Your turn ends there, and the next player may play any card on the empty table.
 

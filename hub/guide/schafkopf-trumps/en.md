@@ -4,7 +4,6 @@ title: "Schafkopf: Which Cards Are Trumps?"
 description: "In the standard game there are 14 trumps: the four Ober, the four Unter and the six hearts. In a Wenz only the Unter are trumps, in a Solo the chosen suit replaces hearts. The full order at a glance."
 date: 2026-12-12
 games: [schafkopf, doppelkopf]
-draft: true
 ---
 **Short answer:** In the standard game, the **Sauspiel**, there are **14 trumps**: the **4 Ober**, the **4 Unter** and the **6 remaining hearts**. Every trump beats every card of the other suits. In a **Wenz** only the four Unter are trumps, in a **Solo** the player’s chosen suit takes the place of hearts.
 

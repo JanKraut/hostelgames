@@ -4,7 +4,6 @@ title: "Shithead: How Many Players and Decks?"
 description: "One deck is enough for 2 to 5 players, with 6 you deal fewer table cards, and from 7 you shuffle in a second deck. Four players is the sweet spot."
 date: 2026-12-12
 games: [shithead]
-draft: true
 ---
 **Short answer:** With **one 52-card deck** you can play Shithead with **2 to 5 players**. With **6 players** you deal only two face-down and two face-up cards each. From **7 players** you shuffle in a **second deck**. The best game is with **4 players**.
 

@@ -4,7 +4,6 @@ title: "Kniffel vs Yahtzee: What’s the Difference?"
 description: "Same dice, same 13 boxes, same 50 points for five of a kind – Kniffel and Yahtzee are one game. The small differences are in the extra bonus and in the name."
 date: 2026-12-12
 games: [kniffel]
-draft: true
 ---
 **Short answer:** Kniffel and Yahtzee are the same game. Kniffel is the German name, Yahtzee the American one. You roll five dice up to three times, fill 13 boxes on a score sheet and the highest total wins. The only real differences are how many points an extra five of a kind is worth – and whose trademark is printed on the box.
 

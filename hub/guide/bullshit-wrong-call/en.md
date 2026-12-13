@@ -3,7 +3,6 @@ slug: bullshit-what-happens-if-you-call-wrongly
 title: "Bullshit: What Happens If You Call Bullshit Wrongly?"
 description: "If the cards were honest, you – the caller – pick up the whole pile. How a call is resolved, who plays next, and which house rules make a wrong call cheaper or more expensive."
 date: 2026-12-12
-draft: true
 ---
 **Short answer:** If you call “Bullshit!” and the cards were honest, **you pick up the whole discard pile**. That’s the price of doubting. If the player really lied, they pick it up instead.
 

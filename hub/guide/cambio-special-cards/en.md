@@ -4,7 +4,6 @@ title: "Cambio: What Do the Special Cards Mean?"
 description: "Peek with 7 and 8, spy with 9 and 10, blind swap with jack and queen, look and swap with the black king. Plus: why the red king and the joker are the best cards in the game."
 date: 2026-12-12
 games: [cambio, cabo]
-draft: true
 ---
 **Short answer:** In Cambio four kinds of cards have a power when you draw them and throw them away right away. **7 and 8:** peek at one of your own cards. **9 and 10:** spy on one card of another player. **Jack and queen:** blind swap – one of your cards for one of another player’s. **Black king:** look at one of your cards and one of another player’s, then decide whether to swap them.
 

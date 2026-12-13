@@ -4,7 +4,6 @@ title: "Cabo vs Cambio: What’s the Difference?"
 description: "Four face-down cards, a bad memory and one call to end the round: Cabo and Cambio are close relatives. The differences are in the card values, the powers and whether you can throw matching cards at any time."
 date: 2026-12-12
 games: [cabo, cambio]
-draft: true
 ---
 **Short answer:** Cabo and Cambio are two versions of the same idea. Everyone gets four face-down cards, peeks at two, and tries to end up with the lowest total by swapping cards and remembering them. The main difference: in **Cambio** anyone may throw a matching card onto the discard pile at any time (stacking), which makes it faster and wilder. **Cabo** is calmer and is about memory and the right moment to call.
 

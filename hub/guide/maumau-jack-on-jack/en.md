@@ -4,7 +4,6 @@ title: "Mau-Mau: Can You Play a Jack on a Jack?"
 description: "By the basic rules a jack fits on any card – so also on a jack. Many groups still forbid it: “Bube auf Bube stinkt”. What applies, and what happens with the wish."
 date: 2026-12-12
 games: [maumau]
-draft: true
 ---
 **Short answer:** It depends on your group. By the basic rule a **jack fits on any card**, so also on another jack. But in many places – especially in Germany – it is **forbidden**, with the saying *“Bube auf Bube stinkt”* (“jack on jack stinks”). Agree on it before the first card.
 

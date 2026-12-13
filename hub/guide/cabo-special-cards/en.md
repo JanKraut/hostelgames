@@ -4,7 +4,6 @@ title: "Cabo: What Do the Special Cards Do?"
 description: "7 and 8 let you peek, 9 and 10 let you spy, jack and queen swap cards, kings do nothing. All powers at a glance – and when you may use them."
 date: 2026-12-12
 games: [cabo, cambio]
-draft: true
 ---
 **Short answer:** In Cabo the cards from **7 to queen** have a power. **7 and 8:** look at one of your own cards. **9 and 10:** look at one card of another player. **Jack and queen:** swap any two cards on the table without looking. **Kings** have no power – but the red king is worth 0 points, the black king 13.
 

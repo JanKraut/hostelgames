@@ -4,7 +4,6 @@ title: "Shithead vs Asshole: What’s the Difference?"
 description: "Both games end with a loser who gets a rude name – but they play completely differently. Shithead is about cards on the table and special cards, Asshole about tricks, ranks and swapping cards."
 date: 2026-12-12
 games: [shithead, asshole, president]
-draft: true
 ---
 **Short answer:** No, they are not the same game. In both you try to get rid of your cards, and the last one gets a rude title. But **Shithead** is played with nine cards each, a draw pile and special cards like the 10 that burns the pile. **Asshole** deals out the whole deck, is played in tricks, and the ranks from King to Asshole decide who has to hand over their best cards in the next round.
 
