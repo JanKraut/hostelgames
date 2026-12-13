@@ -4,11 +4,12 @@
 // views, switched by the game's assets/scoresheet.js (./core/scoresheet.js): new game (#sheet-setup),
 // sheet (#sheet-game), final score (#sheet-result). Table, lists and the input dialog are built by the
 // script. Texts: `sheet` of the game (core standard texts underneath). A page can pass extra texts to the
-// script as `extra` (an object).
+// script as `extra` (an object). Below the new game: a link to the printable score sheet on hostelgames.com.
 import { scriptJson, sheetData } from "../lib/view.js";
 const { extra } = Astro.props;
-const { site, lang, t } = Astro.locals.hg;
+const { site, lang, t, nav, withPrefix } = Astro.locals.hg;
 const s = t.sheet;
+const print = nav.links(lang.code).print;
 ---
   <noscript><p class="sheet-note">{s.noJs}</p></noscript>
 
@@ -29,6 +30,7 @@ const s = t.sheet;
       <ul class="sheet-recent" id="sheet-recent-list"></ul>
     </div>
     <p class="sheet-note">{s.storageNote}</p>
+    <p class="sheet-note sheet-print"><a href={withPrefix(print)}>{s.print} →</a></p>
   </section>
 
   <section id="sheet-game" hidden aria-label={s.h1}>

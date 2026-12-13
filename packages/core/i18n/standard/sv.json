@@ -94,7 +94,8 @@
     "h1": "Poängblock online",
     "finishOpen": "{n} rutor är fortfarande tomma. Avsluta ändå?",
     "who": "Vem sa ”{game}”?",
-    "calledBy": "{name} sa {game}"
+    "calledBy": "{name} sa {game}",
+    "print": "Hellre på papper? Poängblock att skriva ut"
   },
   "rules": {
     "nav": {

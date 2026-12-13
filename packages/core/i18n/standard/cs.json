@@ -94,7 +94,8 @@
     "h1": "Online blok",
     "finishOpen": "Prázdná pole: {n}. Přesto vyhodnotit?",
     "who": "Kdo řekl „{game}“?",
-    "calledBy": "{game}: ohlašuje {name}"
+    "calledBy": "{game}: ohlašuje {name}",
+    "print": "Raději na papíře? Bodovací list k vytisknutí"
   },
   "rules": {
     "nav": {

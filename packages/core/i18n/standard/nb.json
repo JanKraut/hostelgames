@@ -94,7 +94,8 @@
     "h1": "Poengblokk på nett",
     "finishOpen": "{n} felt er fortsatt tomme. Avslutte likevel?",
     "who": "Hvem sa «{game}»?",
-    "calledBy": "{name} sa {game}"
+    "calledBy": "{name} sa {game}",
+    "print": "Heller på papir? Poengark til utskrift"
   },
   "rules": {
     "nav": {

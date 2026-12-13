@@ -94,7 +94,8 @@
     "h1": "Online-Block",
     "finishOpen": "Es sind noch {n} Felder frei. Trotzdem abrechnen?",
     "who": "Wer hat „{game}“ gesagt?",
-    "calledBy": "{name} hat {game} gesagt"
+    "calledBy": "{name} hat {game} gesagt",
+    "print": "Lieber auf Papier? Spielblock zum Ausdrucken"
   },
   "rules": {
     "nav": {
