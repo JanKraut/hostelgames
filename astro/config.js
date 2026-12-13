@@ -112,7 +112,6 @@ export async function astroConfig() {
     base: build.base,
     trailingSlash: "always",
     build: { format: "directory" },
-    compressHTML: false,
     devToolbar: { enabled: false },
     server: { port: Number(process.env.PORT ?? 8080) },
     vite: { plugins: [external, parts(build)], logLevel: "warn" },
