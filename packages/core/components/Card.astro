@@ -1,8 +1,9 @@
 ---
-// A playing card (styles in assets/css/03-game-pieces.css). size: "" | "sm" | "xs"; extra: more classes,
-// e.g. "gold"; pip = false: without the big suit in the middle.
+// A playing card (styles in assets/css/03-game-pieces.css). suit: ♣ ♠ ♥ ♦ or a Bavarian one (eichel, gras, herz,
+// schellen; Suit.astro); size: "" | "sm" | "xs"; extra: more classes, e.g. "gold"; pip = false: without the big suit in the middle.
 import { isRed } from "../lib/view.js";
+import Suit from "./Suit.astro";
 const { rank, suit, size = "", extra = "", pip = true } = Astro.props;
 const cls = ["card", isRed(suit) && "r", size, extra].filter(Boolean).join(" ");
 ---
-<div class={cls}><div class="c">{rank}<span>{suit}</span></div>{pip && <div class="pip">{suit}</div>}</div>
+<div class={cls}><div class="c">{rank}<span><Suit suit={suit} /></span></div>{pip && <div class="pip"><Suit suit={suit} /></div>}</div>

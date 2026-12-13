@@ -12,6 +12,13 @@ const RED = /[♥♦]/;
 /** Whether a suit (or a group like "♥♦") is red. */
 export const isRed = (suit) => RED.test(suit ?? "");
 
+/** The Bavarian suits (Schafkopf), written by name: they have no characters like ♣ ♠ ♥ ♦ and are drawn by CSS
+ *  (.bav in assets/css/03-game-pieces.css). Same list in assets/quiz.js. */
+export const BAVARIAN_SUITS = ["eichel", "gras", "herz", "schellen"];
+
+/** How components/Suit.astro shows a suit: { bav: classes } for a Bavarian suit ("eichel"), else { text } (♣, "♥♦", ""). */
+export const suitOf = (suit) => (BAVARIAN_SUITS.includes(suit) ? { bav: `bav bav-${suit}` } : { text: suit ?? "" });
+
 /** Pips 1–9 in the 3 × 3 grid of a die, row by row, for the faces 1 to 6 (0 = a die still to roll). */
 const PIPS = [[], [5], [3, 7], [3, 5, 7], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
 

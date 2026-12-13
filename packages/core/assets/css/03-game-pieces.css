@@ -60,6 +60,52 @@
   font-size: calc(var(--w) * 0.5);
 }
 
+/* ---------- Bavarian suits (components/Suit.astro; Schafkopf) ---------- */
+
+/* Eichel, Gras, Herz, Schellen have no characters like ♣ ♠ ♥ ♦: each is a shape (--bav-shape, an SVG used as a
+   mask) filled with its colour (--bav-color). 1em wide and high, so it sits where the French suit would. */
+.bav {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  background-color: var(--bav-color);
+  -webkit-mask: var(--bav-shape) center / contain no-repeat;
+  mask: var(--bav-shape) center / contain no-repeat;
+}
+
+/* The drawings fill their square, the characters ♣ ♠ ♥ ♦ do not: a little smaller in the middle of a card,
+   a little bigger next to the small rank of a mini card. */
+.card .pip .bav {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.ch-card small .bav {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.bav-eichel {
+  --bav-color: var(--card-brown);
+  --bav-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill-rule='evenodd'%3E%3Cpath d='M48 4C51 4 53 9 53 19H46C47 13 46 9 45 6C46 4.6 47 4 48 4Z'/%3E%3Cpath d='M15 47C15 29 30 17 50 17C70 17 85 29 85 47C80 49.5 20 49.5 15 47Z M40 26.8L43.2 30L40 33.2L36.8 30Z M50 26.8L53.2 30L50 33.2L46.8 30Z M60 26.8L63.2 30L60 33.2L56.8 30Z M30 36.3L33.2 39.5L30 42.7L26.8 39.5Z M40 36.3L43.2 39.5L40 42.7L36.8 39.5Z M50 36.3L53.2 39.5L50 42.7L46.8 39.5Z M60 36.3L63.2 39.5L60 42.7L56.8 39.5Z M70 36.3L73.2 39.5L70 42.7L66.8 39.5Z'/%3E%3Cpath d='M24 52.5C37 55 63 55 76 52.5C77 75 66 91 50 97C34 91 23 75 24 52.5Z M33 61C32 70 35 79 40 85C36 77 35 69 36 61.5Z'/%3E%3C/svg%3E");
+}
+
+.bav-gras {
+  --bav-color: var(--card-green);
+  --bav-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill-rule='evenodd'%3E%3Cpath d='M50 4C58 16 88 28 89 55C90 72 76 82 61 79C57 78 54 76 53 74L55 95H45L47 74C46 76 43 78 39 79C24 82 10 72 11 55C12 28 42 16 50 4Z M49 20H51L51.8 70H48.2Z M48.6 38L33 28.5L31.8 30.5L48.6 41.5Z M51.4 38L67 28.5L68.2 30.5L51.4 41.5Z M48.4 52L26 41L24.9 43.2L48.4 55.6Z M51.6 52L74 41L75.1 43.2L51.6 55.6Z M48.2 65L30 58L29.2 60.3L48.2 68.6Z M51.8 65L70 58L70.8 60.3L51.8 68.6Z'/%3E%3C/svg%3E");
+}
+
+.bav-herz {
+  --bav-color: var(--card-red);
+  --bav-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill-rule='evenodd'%3E%3Cpath d='M50 92C36 79 7 61 7 36C7 20 18 9 32 9C41 9 47 15 50 23C53 15 59 9 68 9C82 9 93 20 93 36C93 61 64 79 50 92Z M19 33C19 25 24 19 31 18C26 22 24 27 24 34Z'/%3E%3C/svg%3E");
+}
+
+.bav-schellen {
+  --bav-color: var(--card-gold);
+  --bav-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill-rule='evenodd'%3E%3Cpath d='M50 3A8 8 0 1 1 49.99 3Z M46.4 11a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0Z'/%3E%3Cpath d='M50 20A37 37 0 1 1 49.99 20Z M15.5 49H84.5L85.4 53.5H14.6Z M14.6 60.5H85.4L84.5 65H15.5Z M45 77a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z M48.4 81H51.6V91H48.4Z'/%3E%3C/svg%3E");
+}
+
 /* A row of cards */
 .row {
   display: flex;

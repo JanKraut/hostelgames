@@ -61,6 +61,17 @@ test("cheat sheet lists: values, special cards, powers, trumps, legend, note", a
   assert.match(await render("ChNote", { text: "note" }), /<p class="ch-note">note<\/p>/);
 });
 
+test("Card and ChCard: French suits as text, Bavarian suits as drawing (Suit)", async () => {
+  assert.equal(await render("Card", { rank: "Q", suit: "♥" }), '<div class="card r"><div class="c">Q<span>♥</span></div><div class="pip">♥</div></div>');
+  const bav = '<i class="bav bav-eichel" aria-hidden="true"></i>';
+  assert.equal(await render("Card", { rank: "O", suit: "eichel", size: "xs" }), `<div class="card xs"><div class="c">O<span>${bav}</span></div><div class="pip">${bav}</div></div>`);
+  // Herz is red in the drawing, not by the class .r (the rank stays dark like on every Bavarian card)
+  assert.match(await render("Card", { rank: "A", suit: "herz" }), /^<div class="card"><div class="c">A<span><i class="bav bav-herz"/);
+  assert.equal(await render("ChCard", { rank: "U", suit: "schellen" }), '<span class="ch-card">U<small><i class="bav bav-schellen" aria-hidden="true"></i></small></span>');
+  assert.equal(await render("Suit", { suit: "♥♦" }), "♥♦");
+  assert.equal(await render("Suit", { suit: "gras" }), '<i class="bav bav-gras" aria-hidden="true"></i>');
+});
+
 test("ChBlock: heading and text, or more content", async () => {
   assert.match(await render("ChBlock", { heading: "Deal", text: "5 each" }), /^<div class="ch-block"><h3>Deal<\/h3><p>5 each<\/p><\/div>$/);
   assert.match(await render("ChBlock", { heading: "Values" }, { slots: { default: "<ul></ul>" } }), /<h3>Values<\/h3><ul><\/ul>/);

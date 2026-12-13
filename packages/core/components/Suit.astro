@@ -1,0 +1,7 @@
+---
+// One suit: a French one as its character (♣ ♠ ♥ ♦, also a group like "♥♦"), a Bavarian one (eichel, gras, herz,
+// schellen) as its drawing (.bav in assets/css/03-game-pieces.css). Used by Card, ChCard and HandPoints.
+import { suitOf } from "../lib/view.js";
+const s = suitOf(Astro.props.suit);
+---
+{s.bav ? <i class={s.bav} aria-hidden="true"></i> : s.text}

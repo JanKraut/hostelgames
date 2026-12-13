@@ -79,6 +79,8 @@
   --card-red: #c8243b;
   --card-red-dark: #a61c30;
   --card-green: #1f7a4d;
+  /* Schellen of the Bavarian cards (.bav-schellen), the light --gold, also in dark mode */
+  --card-gold: #d68400;
   --menu-hover: #fff6e3;
   --menu-current: #fbe7bf;
   /* Headings, links and lines in the menus (always light, also in dark mode) */

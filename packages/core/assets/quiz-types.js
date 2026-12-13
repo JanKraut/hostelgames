@@ -130,12 +130,13 @@ export const trumpJudge = (trump) => ({ rank, suit }, text) => {
  * @param {string[]} rules.ranks                                       ranks of the deck
  * @param {(rank: string, suit: string) => string|null} rules.trump    key of the explanation, null = no trump
  * @param {Record<string, string>} [rules.letters]                     letter on the card per rank (Schafkopf: O, U …)
+ * @param {string[]} [rules.suits]                                     suits of the deck (default ♠ ♥ ♦ ♣; Schafkopf: BAVARIAN_SUITS)
  */
-export function trumpQuiz({ ranks, trump, letters = {} }) {
+export function trumpQuiz({ ranks, trump, letters = {}, suits = SUITS }) {
   startQuiz({
     judge: trumpJudge(trump),
     deal() {
-      const card = { rank: pick(ranks), suit: pick(SUITS) };
+      const card = { rank: pick(ranks), suit: pick(suits) };
       $("quizCard").innerHTML = cardHTML(letters[card.rank] ?? card.rank, card.suit);
       claim("");
       return card;

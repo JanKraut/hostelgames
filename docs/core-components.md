@@ -100,6 +100,9 @@ Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML g
   - `<RankLadder items={[{ icon, h?, p }]} style="named"|"stairs" />` – Ränge: `named` mit Name und „wann“, erster auf Filz, letzter rot umrandet (Arschloch); `stairs` als Treppe (President).
   - `<SwapCards s={{ from: [icon, name], to: [icon, name], give: { cards, p }, back: { cards, p } }} label style="boxes"|"rows" />` – Kartentausch: `boxes` ein Kasten pro Richtung (Arschloch), `rows` Spieler links und rechts, Karten mit Pfeilen dazwischen (President).
 - `<Card rank suit size="" extra="" pip={true} />` – `size`: `"" | "sm" | "xs"`, `extra`: z. B. `"gold"`; rote Farben (`♥`, `♦`) automatisch `.r`.
+  **Bayerische Farben:** als `suit` den Namen `"eichel"`, `"gras"`, `"herz"` oder `"schellen"` statt ♣ ♠ ♥ ♦ – überall, wo Karten
+  `[rang, farbe]` genommen werden (Card, ChCard, CardRow, TrumpRows, Hands …); gezeichnet von `<Suit suit />` (`.bav` in
+  `03-game-pieces.css`, Farbe je Farbe fest). Im Quiz `suitHTML`/`cardHTML` und `BAVARIAN_SUITS` aus `quiz.js` (Beispiel: Schafkopf).
 - `<Back size="sm" />`, `<Stack rank suit extra="" />`, `<CardRow cards={[[rank, suit, extra?], …]} size="" />`, `<AnyCard c={[rank, suit] | ["back"]} size pip />`, `<ChCard rank suit="" extra="" hidden={false} />` (Mini-Karte für die Kurzanleitung).
 - `<DiceFace n size="" extra="" />` – ein Würfel, `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `<Dice list={[1, [5, "held"], 0]} size="" />`, `<SheetIcon />` (Block-mit-Stift-SVG für `art/factsheet-art.astro`), `<Cup extra="" />` (Becher der Trinkspiele).
 
@@ -128,7 +131,7 @@ Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML g
 - **Flächen & Text:** `--page`, `--surface`, `--ink`, `--ink-strong`, `--muted`, `--line`, `--control-line`, `--summary-hover`, `--paper`.
 - **Filz / Kopf / Spickzettel:** `--felt`, `--felt-text`, `--felt-soft`, `--felt-btn`, `--felt-btn-text`, `--felt-chip`, `--felt-chip-hover`, `--head-bg`, `--head-bg-2`, `--head-text`, `--head-soft`, `--head-accent`, `--head-well`, `--head-chip`, `--head-chip-border`, `--cheat-bg`, `--cheat-text`, `--cheat-heading`, `--cheat-dt`.
 - **Akzente & Status:** `--gold`, `--gold-line`, `--highlight`, `--red`, `--on-red`, `--ok`, `--ko`, `--on-green`, `--decision-note`.
-- **Karten & Holz:** `--card-ink`, `--card-red`, `--card-red-dark`, `--card-green`, `--card-brown`, `--wood-a`, `--wood-b`, `--wood-edge`, `--wood-text`, `--wood-text-shadow`, `--wood-text-55`.
+- **Karten & Holz:** `--card-ink`, `--card-red`, `--card-red-dark`, `--card-green`, `--card-brown`, `--card-gold`, `--wood-a`, `--wood-b`, `--wood-edge`, `--wood-text`, `--wood-text-shadow`, `--wood-text-55`.
 - **Transparenzen (statt `rgba()`):** `--shade-10`, `--shade-12`, `--shade-16`, `--shade-18`, `--shade-20`, `--shade-24`, `--shade-25`; `--light-14`, `--light-25`, `--light-35`, `--light-45`, `--light-70`.
 - **Schriften:** `--font-body`, `--font-display`, `--font-display-weight`, `--font-cards`, `--font-cards-weight`, `--font-emoji`.
 
@@ -162,7 +165,7 @@ Erscheint automatisch am Ende der Regelseite, sobald `quiz.json` Fragen hat oder
 **Fertige Quiztypen** (`assets/quiz.js` mit `import { … } from "./core/quiz-types.js"`) – nur Karten und Regeln angeben:
 - `beatQuiz({ ranks })` – „Darfst du sie legen?“, gleich viele Karten, höherer Rang (`ranks` von niedrig nach hoch; Asshole, President). Texte: `top`, `mine`, `count`, `topHighest`, `equal`, `lower`, `higher`, `highest`.
 - `claimQuiz({ points, pointsText, power, powers })` – eine Karte, Behauptung über Punkte oder Fähigkeit (Cabo, Cambio). Texte: `card`, `claimPoints`, `claim_<power>`, `why_<power>` und die Keys aus `pointsText`.
-- `trumpQuiz({ ranks, trump, letters? })` – „Ist sie Trumpf?“ (`trump(rank, suit)` = Key der Erklärung oder `null`; Doppelkopf, Schafkopf). Texte: `card`, `plain` und die Keys aus `trump`.
+- `trumpQuiz({ ranks, trump, letters?, suits? })` – „Ist sie Trumpf?“ (`trump(rank, suit)` = Key der Erklärung oder `null`; `suits` Standard ♠ ♥ ♦ ♣, Schafkopf `BAVARIAN_SUITS`; Doppelkopf, Schafkopf). Texte: `card`, `plain` und die Keys aus `trump`.
 
 **Andere erzeugte Fragen** (`assets/quiz.js`, gewinnt über `questions`):
 - **Imports:** `import { startQuiz, cardHTML, cardsHTML, dieHTML, claim, quizData, pick, fill, RANKS, SUITS } from "./core/quiz.js";`
