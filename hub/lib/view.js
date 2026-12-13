@@ -24,6 +24,15 @@ export const countText = (texts, n) => fill(n === 1 ? texts.countOne : texts.cou
 /** Folder of a game: its own domain on hostelgames.com, else /<path>/ next to the hub (also in the preview). */
 export const gameBase = (game, site) => (site.indexable && game.domain ? `${game.domain}/` : `/${game.path}/`);
 
+/**
+ * Address of a link written from the root of the site (Markdown in the Guide, e.g. /shitheadgame/de/): on hostelgames.com a
+ * game with its own domain lives there (https://shitheadgame.de/de/), everything else gets the site's path prefix.
+ */
+export const siteAddress = (site, games) => (address) => {
+  const game = typeof address === "string" && games.find((g) => address.startsWith(`/${g.path}/`));
+  return site.withPrefix(game ? gameBase(game, site) + address.slice(game.path.length + 2) : address);
+};
+
 /** Start page of a game in the page's language (if the game has it); sub = a page of the game, e.g. "play/". */
 export const gameHref = (game, lang, site, sub = "") => gameBase(game, site) + (game.languages.includes(lang.code) ? lang.path.replace("/", "") : "") + sub;
 

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { HUB_PAGES, MENU, hubCategories, hubData, hubMenu } from "../lib/data.js";
-import { artItems, countText, fill, gameHref, gameHrefIn, gameName, gameTile, playersText, randomGameUrls } from "../lib/view.js";
+import { artItems, countText, fill, gameHref, gameHrefIn, gameName, gameTile, playersText, randomGameUrls, siteAddress } from "../lib/view.js";
 import { createSite } from "@hostelgames/core/site";
 
 const preview = { indexable: false, pathPrefix: "/hostelgames/" };
@@ -105,4 +105,17 @@ test("structured data: website on the start page, FAQ and lists on the other pag
   assert.equal(blocks[1].mainEntity.length, de.t.quick.faq.length);
   assert.doesNotMatch(JSON.stringify(blocks[1]), /<[a-z]/, "answers without HTML");
   for (const item of blocks[0].itemListElement) assert.match(item.url, /^https:\/\//);
+});
+
+test("links in the Guide: a game with its own domain lives there on hostelgames.com, in the preview next to the hub", () => {
+  const games = [{ path: "shitheadgame", domain: "https://shitheadgame.de" }, { path: "kniffel" }];
+  const live = siteAddress(createSite(null, { origin: "https://hostelgames.com", pathPrefix: "/" }), games);
+  const preview = siteAddress({ withPrefix: (a) => (a.startsWith("/") ? `/hostelgames${a}` : a), indexable: false }, games);
+  assert.equal(live("/shitheadgame/de/"), "https://shitheadgame.de/de/");
+  assert.equal(live("/shitheadgame/"), "https://shitheadgame.de/");
+  assert.equal(live("/kniffel/de/scoresheet/"), "/kniffel/de/scoresheet/");
+  assert.equal(live("/de/alle-spiele/"), "/de/alle-spiele/");
+  assert.equal(preview("/shitheadgame/de/"), "/hostelgames/shitheadgame/de/");
+  assert.equal(preview("/kniffel/"), "/hostelgames/kniffel/");
+  assert.equal(live("#top"), "#top");
 });

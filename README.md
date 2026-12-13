@@ -65,16 +65,16 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 <!-- games:start -->
 | Spiel | Status | Adresse |
 | --- | --- | --- |
-| [Asshole](games/asshole/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/assholegame/) (Domain assholegame.de noch nicht aktiv) |
+| [Asshole](games/asshole/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/asshole/) |
 | [Bridge](games/bridge/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/bridge/) |
-| [Cabo](games/cabo/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cabogame/) (Domain cabogame.de noch nicht aktiv) |
-| [Cambio](games/cambio/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cambiogame/) (Domain cambiogame.de noch nicht aktiv) |
+| [Cabo](games/cabo/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cabo/) |
+| [Cambio](games/cambio/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cambio/) |
 | [Doppelkopf](games/doppelkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/doppelkopf/) |
 | [Jule](games/jule/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/jule/) |
 | [King’s Cup](games/kingscup/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/kingscup/) |
 | [Kniffel](games/kniffel/) | Live | https://hostelgames.com/kniffel/ |
 | [Mau-Mau](games/maumau/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maumau/) |
-| [President](games/president/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/presidentsgame/) (Domain presidentsgame.de noch nicht aktiv) |
+| [President](games/president/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/president/) |
 | [Schafkopf](games/schafkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/schafkopf/) |
 | [Shithead](games/shithead/) | Live | https://shitheadgame.de (auch https://hostelgames.com/shitheadgame/) |
 <!-- games:end -->

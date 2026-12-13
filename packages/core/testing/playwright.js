@@ -284,7 +284,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
     // Tabs: in the order of game.json, the game against bots last.
     const tabs = [...pages.filter((p) => p.name !== "play"), ...pages.filter((p) => p.name === "play")];
 
-    // Address of a page, e.g. …/hostelgames/cabogame/de/strategy/ (and not just any …/strategy/).
+    // Address of a page, e.g. …/hostelgames/cabo/de/strategy/ (and not just any …/strategy/).
     const at = (lang, sub) => new RegExp(`${site.pathPrefix}${lang.path.slice(1)}${sub}$`);
 
     test("the tabs lead to every page and back to the rules", async ({ page }) => {

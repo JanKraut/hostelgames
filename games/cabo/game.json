@@ -1,7 +1,6 @@
 {
   "slug": "cabo",
   "name": "Cabo",
-  "domain": "https://cabogame.de",
   "category": "cards",
   "status": "draft",
   "languages": ["en", "de"],
