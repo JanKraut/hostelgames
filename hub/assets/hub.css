@@ -1345,7 +1345,7 @@ a.hm-chip:not([href]) {
   font-weight: 700;
 }
 
-/* A–Z: filter buttons – one category (.fseg) plus any number of tags (.ftags) */
+/* A–Z: filter buttons – one category (.fseg) plus any number of tags (.ftags); sort (.fsort) */
 .fbar {
   display: flex;
   flex-wrap: wrap;
@@ -1355,7 +1355,8 @@ a.hm-chip:not([href]) {
 }
 
 .fseg,
-.ftags {
+.ftags,
+.fsort {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -1372,7 +1373,8 @@ a.hm-chip:not([href]) {
 }
 
 .fseg .fbtn,
-.ftags .fbtn {
+.ftags .fbtn,
+.fsort .fbtn {
   border: 1.5px solid var(--control-line);
   border-radius: 8px;
 }
@@ -1385,6 +1387,23 @@ a.hm-chip:not([href]) {
 .fbtn:focus-visible {
   outline: 2px solid var(--gold-line);
   outline-offset: -2px;
+}
+
+.fsort {
+  align-items: center;
+}
+
+.fsort-label {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.az-sorted {
+  margin-top: 1.5rem;
+}
+
+.az-sorted[hidden] {
+  display: none;
 }
 
 .fcount {

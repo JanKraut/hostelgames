@@ -9,6 +9,8 @@
   "tagLabel": "Filter",
   "empty": "No game matches all of these filters.",
   "reset": "Reset filters",
+  "sortLabel": "Sort",
+  "sort": { "az": "A–Z", "short": "Shortest first", "long": "Longest first" },
   "faqH": "Frequently asked questions",
   "faq": [
     {

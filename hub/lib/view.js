@@ -418,10 +418,18 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
-    /** All games A–Z (pages/games-a-z.astro): letters with their games, filter buttons, count. */
+    /** All games A–Z (pages/games-a-z.astro): letters with their games, filter and sort buttons, count. */
     gamesAZ(lang) {
       const t = lang.t;
-      const all = filters.byLang[lang.code];
+      // Order by playing time ("duration" in game.json, minutes [from, to]): shortest first = by the lower end, longest
+      // first = by the upper end; ties by name, games without a duration always last. Rank per game in data-short/data-long.
+      const named = filters.byLang[lang.code];
+      const timed = named.filter((game) => game.minutes);
+      const untimed = named.filter((game) => !game.minutes);
+      const rank = (order) => new Map([...[...timed].sort(order), ...untimed].map((game, i) => [game.slug, i]));
+      const short = rank((a, b) => a.minutes[0] - b.minutes[0] || a.minutes[1] - b.minutes[1]);
+      const long = rank((a, b) => b.minutes[1] - a.minutes[1] || b.minutes[0] - a.minutes[0]);
+      const all = named.map((game) => ({ ...game, rank: { short: short.get(game.slug), long: long.get(game.slug) } }));
       const groups = [];
       for (const game of all) {
         const group = groups.find((g) => g.letter === game.letter);
@@ -434,6 +442,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         cats: ["cards", "dice", "drinking"].map((key) => ({ key, label: t.categories[key].name })),
         tags: filters.chips.filter((tag) => !["cards", "dice", "drinking"].includes(tag)).map((tag) => ({ tag, label: t.filter.tags[tag] })),
         count: countText(t.filter, all.length),
+        sorts: ["az", "short", "long"].map((key) => ({ key, label: t.allGames.sort[key] })),
       };
     },
 

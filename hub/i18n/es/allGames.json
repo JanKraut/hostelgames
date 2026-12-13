@@ -9,6 +9,8 @@
   "tagLabel": "Filtro",
   "empty": "Ningún juego cumple todos estos filtros.",
   "reset": "Quitar filtros",
+  "sortLabel": "Ordenar",
+  "sort": { "az": "A–Z", "short": "Más cortos primero", "long": "Más largos primero" },
   "faqH": "Preguntas frecuentes",
   "faq": [
     {
