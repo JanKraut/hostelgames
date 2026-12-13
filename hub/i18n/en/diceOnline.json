@@ -1,0 +1,22 @@
+{
+  "slug": "online-dice",
+  "seoT": "Online dice: roll dice on your phone | Hostelgames",
+  "seoD": "No dice at hand? Soon you can roll one or more dice right here on your phone – free, no app.",
+  "h1": "Online dice",
+  "sub": "No dice at hand? Soon you can roll right here on your phone.",
+  "soonNav": "Coming soon",
+  "soonH": "The online dice is coming soon",
+  "soon": "We are still building it: one or more dice, rolled on your phone, free and without an app. Until then, this page stays a placeholder.",
+  "soonNote": "Check back soon – the links in the game rules already point here.",
+  "meanNav": "Until then",
+  "meanH": "Until then",
+  "meanLead": "Without real dice you can still get going:",
+  "mean": [
+    "<strong>Who goes first?</strong> The tool under “More” in the menu can already roll a die for every player.",
+    "<strong>Ask the reception:</strong> many hostels keep dice and cards for their guests.",
+    "<strong>Games without dice:</strong> under “Find” in the menu you’ll find games that need neither cards nor dice."
+  ],
+  "nextH": "Pick a game in the meantime",
+  "nextP": "Card games, dice games, drinking games – all rules in one place.",
+  "nextBtn": "Browse the games"
+}

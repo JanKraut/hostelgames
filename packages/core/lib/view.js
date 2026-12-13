@@ -162,6 +162,36 @@ export function factsheetOf(info, factsheet) {
   };
 }
 
+/** Kinds of link in the fact sheet's "What you need" (info.gearN), written as [text](kind):
+ *  "5 dice, sheet & pen" → "[5 dice](dice), [sheet & pen](sheet)". */
+export const GEAR_LINKS = ["dice", "sheet"];
+
+/**
+ * The text "What you need" (info.gearN) as parts [{ text, href }] for FactsheetGear.astro.
+ * [text](dice) → the hub page "Online dice"; [text](sheet) → the game's own online score sheet if it has
+ * one (pages: "scoresheet"), otherwise the hub page "Online score sheets". All of them full addresses:
+ * hub pages on hostelgames.com, the own score sheet on the game's own site (e.g. https://shitheadgame.de/…).
+ * @param {string} text   info.gearN
+ * @param {{ game: object, home: string, hub: { dice: string, sheets: string } }} where
+ *   home: the game's start page in this language (nav.gameUrl), hub: nav.links(code)
+ */
+export function gearParts(text = "", { game, home, hub }) {
+  const href = {
+    dice: hub.dice,
+    sheet: game?.pages?.includes("scoresheet") ? `${home}scoresheet/` : hub.sheets,
+  };
+  const parts = [];
+  let last = 0;
+  for (const m of text.matchAll(/\[([^\]]+)\]\(([a-z]+)\)/g)) {
+    if (!GEAR_LINKS.includes(m[2])) throw new Error(`info.gearN: unknown link "(${m[2]})" in "${text}" (${GEAR_LINKS.join(", ")})`);
+    if (m.index > last) parts.push({ text: text.slice(last, m.index), href: null });
+    parts.push({ text: m[1], href: href[m[2]] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last), href: null });
+  return parts;
+}
+
 // ---------- Blocks ----------
 
 /** Links of a section bar (Secnav.astro) from [[target, label, class?], …]: a target starting
