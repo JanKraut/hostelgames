@@ -4,7 +4,6 @@ title: "Is Bridge Hard to Learn?"
 description: "The rules of play fit into one evening – it’s the bidding that takes time. What makes Bridge tricky, how long it really takes, and three ways to get started without a club."
 date: 2026-12-12
 games: [bridge, schafkopf]
-draft: true
 ---
 **Short answer:** The **rules** of Bridge are not hard – you can learn them in one evening. What takes time is the **bidding**: the short auction before every deal, where you and your partner describe your hands with a handful of bids. That’s where Bridge gets deep, and why some people play it for a lifetime.
 

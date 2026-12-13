@@ -4,7 +4,6 @@ title: "Which Card Games Can You Play with a Standard Deck?"
 description: "One ordinary 52-card deck is enough for a whole evening: from Shithead and President to Cabo, King’s Cup and Bridge. Plus the games you can play with a 32-card pack – just take out the 2s to 6s."
 date: 2026-12-12
 games: [shithead, president, cabo, cambio, kingscup, bridge, asshole, maumau, schafkopf]
-draft: true
 ---
 **Short answer:** With one ordinary **52-card deck** you can play Shithead, President, Cabo, King’s Cup, Bridge and Bullshit; add the two jokers and you have Cambio. Take out the cards from 2 to 6 and you get a **32-card pack** for Asshole, Mau-Mau and Schafkopf. You don’t need to buy a special game for any of them.
 

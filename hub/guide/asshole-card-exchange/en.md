@@ -4,7 +4,6 @@ title: "Asshole: Which Cards Do You Have to Give Away?"
 description: "The Asshole hands the King their two highest cards, the Vice Asshole gives the Vice King their highest one – and gets cards of the other’s choice back. How the swap works with 3, 4 or more players."
 date: 2026-12-12
 games: [asshole, president]
-draft: true
 ---
 **Short answer:** At the start of every new round the **Asshole gives the King their 2 highest cards**, and the **Vice Asshole gives the Vice King their 1 highest card**. In return the King gives back 2 cards and the Vice King 1 card – any cards they like, usually their lowest. Citizens don’t swap.
 

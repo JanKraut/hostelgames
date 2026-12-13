@@ -4,7 +4,6 @@ title: "Kniffel: When Do You Get the Bonus?"
 description: "35 bonus points as soon as Ones to Sixes add up to 63 or more. Why 63 is exactly three of every number, how to make up for a missing die – and what the “bonus” for a second Kniffel is."
 date: 2026-12-12
 games: [kniffel]
-draft: true
 ---
 **Short answer:** You get **35 bonus points** if your **upper section** – Ones, Twos, Threes, Fours, Fives and Sixes – adds up to **63 or more**. The bonus is added at the end, together with the lower section.
 

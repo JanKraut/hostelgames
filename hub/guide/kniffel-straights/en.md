@@ -4,7 +4,6 @@ title: "Kniffel: What Counts as a Small and Large Straight?"
 description: "Small straight: four numbers in a row for 30 points. Large straight: five in a row for 40. Which rolls count, why a large straight is also a small one – and why 1-2-3-5-6 is no straight at all."
 date: 2026-12-12
 games: [kniffel]
-draft: true
 ---
 **Short answer:** A **small straight** is **four numbers in a row** – 1-2-3-4, 2-3-4-5 or 3-4-5-6 – and is worth **30 points**. The fifth die doesn’t matter. A **large straight** is **five numbers in a row** – 1-2-3-4-5 or 2-3-4-5-6 – and is worth **40 points**.
 

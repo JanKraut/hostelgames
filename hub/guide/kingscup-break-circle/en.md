@@ -4,7 +4,6 @@ title: "King’s Cup: What Happens If You Break the Circle?"
 description: "Open a gap in the ring of cards and you take a sip as a penalty – or, in many groups, you have to drink the King’s Cup straight away. What applies, and how to avoid breaking it."
 date: 2026-12-12
 games: [kingscup]
-draft: true
 ---
 **Short answer:** If you open a gap in the ring of cards while drawing, you **take a sip** as a penalty. In many groups the rule is stricter: whoever breaks the ring has to **drink the King’s Cup** straight away. Agree on this before the first card.
 

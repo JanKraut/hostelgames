@@ -4,7 +4,6 @@ title: "President: Is 2 the Highest Card?"
 description: "Yes – in President the 3 is the lowest card and the 2 the highest, even above the ace. Here’s what that means for single cards and pairs, and which house rules make the 2 even stronger."
 date: 2026-12-12
 games: [president, asshole]
-draft: true
 ---
 **Short answer:** Yes. In President the **3 is the lowest** card and the **2 is the highest**, even above the ace. The order is 3, 4, 5, 6, 7, 8, 9, 10, jack, queen, king, ace, 2. Suits don’t matter.
 

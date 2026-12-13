@@ -86,7 +86,7 @@ export const PAGES = [
   { key: "dice", type: "games-in-category", tag: "dice" },
   { key: "drinking", type: "games-in-category", tag: "drinking" },
   // Best-of lists, comparisons, advice: one file per article in hub/guide/
-  { key: "guide", type: "guide-overview", draft: true },
+  { key: "guide", type: "guide-overview" },
 ];
 
 /** Menu "Find" (and the box "Find more games" on the filter pages, and the quick filters on the start

@@ -3,7 +3,6 @@ slug: bullshit-cheat-i-doubt-it
 title: "Bullshit, Cheat, I Doubt It: One Game, Many Names"
 description: "Bullshit, Cheat, I Doubt It, Liar, Lügen or Mogeln – it’s all the same bluffing card game. What really differs from table to table is which rank you have to announce and who may call the bluff."
 date: 2026-12-12
-draft: true
 ---
 **Short answer:** Bullshit, Cheat, I Doubt It, Liar and the German Lügen or Mogeln are one and the same card game. You play cards face down, announce what they are – and may lie. If someone calls your bluff and you lied, you pick up the whole pile. The name tells you little about the rules: two groups that both say “Liar” often play differently.
 

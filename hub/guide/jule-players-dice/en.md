@@ -4,7 +4,6 @@ title: "Jule: How Many Players and Dice Do You Need?"
 description: "One die, a pen and paper – and at least two players, with no upper limit. How Jule works in small and big groups, and when two dice make sense."
 date: 2026-12-12
 games: [jule, kniffel]
-draft: true
 ---
 **Short answer:** For Jule you need **one die**, **paper and a pen** and **at least two players**. There is no upper limit – the more players, the longer you wait for the die. With four players a game takes about 15 minutes.
 
