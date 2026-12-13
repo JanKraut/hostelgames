@@ -216,6 +216,15 @@
 }
 
 /* Keep anchored sections clear of the sticky section bar */
+/* On phones the section bar (Setup, FAQ …) stays smaller than the page menu above it. */
+@media (max-width: 40rem) {
+  .secnav-bar a,
+  .secnav-more summary,
+  .secnav-more a {
+    font-size: 0.88rem;
+  }
+}
+
 .secnav ~ main section[id] {
   scroll-margin-top: 3.2rem;
 }

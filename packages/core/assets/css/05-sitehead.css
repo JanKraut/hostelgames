@@ -352,8 +352,9 @@
     gap: 0.8rem;
   }
 
+  /* The page menu (Rules, Quick guide …) is bigger than the section bar below it. */
   .pagetabs a {
-    font-size: 0.9rem;
+    font-size: 1.05rem;
   }
 
   /* Order on phones: QR, language, burger; the light / dark switch is inside the menu. */
@@ -540,7 +541,7 @@
   border-radius: 7px;
   background: var(--paper);
   color: var(--card-ink);
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   line-height: 1.2;
   list-style: none;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
