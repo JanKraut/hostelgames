@@ -2004,6 +2004,28 @@ html:not(.js) .sharebox.hubshare {
   margin-top: 0.4rem;
 }
 
+/* Tables in articles (comparisons): like the core's .tariff */
+.guide-text table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+}
+
+.guide-text th,
+.guide-text td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.guide-text thead th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 .guide-back {
   margin-top: 2.4rem;
 }
