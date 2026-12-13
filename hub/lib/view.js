@@ -510,6 +510,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         nav: [...cats.map((c) => [c.key, c.label]), ["about", t.sheets.aboutNav], ["faq", t.filter.faqNav]],
         about: t.sheets.about ?? [],
         soonNote: filters.withTag(lang.code, "scoresheet").some((game) => game.soon),
+        // Printable score sheets (page "Printables")
+        print: url("print", lang),
       };
     },
   };

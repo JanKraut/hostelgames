@@ -15,6 +15,7 @@ import { CATEGORIES, ROOT, visibleGames } from "./games.js";
 import { readTexts } from "./texts.js";
 import { DEFAULT_LANGUAGE, LANGUAGES } from "./languages.js";
 import { HUB, PAGES_ORIGIN, PAGES_PREFIX } from "./site.js";
+import { PAGES as HUB_REGISTER } from "../../../hub/lib/pages.js";
 
 /** The search in the header: markup and texts are there, switched on once it works. */
 export const SEARCH = false;
@@ -33,7 +34,14 @@ const load = (code) => {
 const english = load(DEFAULT_LANGUAGE);
 
 // Overview pages of the hub used by the menu: menu entry → key of the hub page.
-export const HUB_PAGES = { allGames: "allGames", players: "players", noGear: "nogear", play: "online", sheets: "sheets", dice: "diceOnline" };
+export const HUB_PAGES = { allGames: "allGames", players: "players", noGear: "nogear", play: "online", sheets: "sheets", dice: "diceOnline", print: "print" };
+
+/** Anchor of a game on the page "Printables" (downloads of the hub register): its own sheet (#kniffel), otherwise
+ *  the score sheet for any game (#sheet). */
+export function printAnchor(slug) {
+  const downloads = HUB_REGISTER.find((page) => page.key === "print")?.downloads ?? [];
+  return `#${downloads.find((d) => d.game && d.game === slug)?.key ?? "sheet"}`;
+}
 const HUB_I18N = new URL("hub/i18n/", ROOT);
 const hubSlugs = new Map();
 
@@ -131,6 +139,8 @@ export function createNav(site, all = visibleGames(site)) {
         hub,
         find: hub,
         ...Object.fromEntries(Object.entries(HUB_PAGES).map(([entry, key]) => [entry, page(key)])),
+        // Printables: straight to the sheet of this game (or the one for any game)
+        print: page("print") + printAnchor(site.game?.slug),
         random: others.map((game) => gameUrl(game, code)),
         categories: CATEGORIES.map((key) => ({ key, href: page(key) })),
         popular: POPULAR.map((slug) => all.find((game) => game.slug === slug))

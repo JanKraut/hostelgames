@@ -364,6 +364,11 @@
   margin-top: 0.35rem;
 }
 
+.hub-print {
+  margin-top: 1.4rem;
+  font-weight: 700;
+}
+
 /* ---------- Printables (HubFigures.astro printables): one card per PDF ---------- */
 
 .prt {

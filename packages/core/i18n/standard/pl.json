@@ -94,7 +94,8 @@
     "h1": "Arkusz online",
     "finishOpen": "Puste pola: {n}. Mimo to zakończyć?",
     "who": "Kto powiedział „{game}”?",
-    "calledBy": "{game}: zapowiada {name}"
+    "calledBy": "{game}: zapowiada {name}",
+    "print": "Wolisz na papierze? Tabela wyników do wydruku"
   },
   "rules": {
     "nav": {

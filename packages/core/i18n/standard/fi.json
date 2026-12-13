@@ -94,7 +94,8 @@
     "h1": "Pistelappu netissä",
     "finishOpen": "{n} ruutua on vielä tyhjänä. Lopetetaanko silti?",
     "who": "Kuka sanoi ”{game}”?",
-    "calledBy": "{name} sanoi {game}"
+    "calledBy": "{name} sanoi {game}",
+    "print": "Mieluummin paperilla? Tulostettava pistelomake"
   },
   "rules": {
     "nav": {

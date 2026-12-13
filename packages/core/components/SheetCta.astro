@@ -1,9 +1,12 @@
 ---
-// Compact inline CTA box linking to the online score sheet (rules pages).
+// Compact inline CTA box linking to the online score sheet (rules pages), and below it to the printable score
+// sheet on hostelgames.com (page "Printables", straight to this game's sheet).
 const { href, text, btn } = Astro.props;
-const { withPrefix } = Astro.locals.hg;
+const { withPrefix, nav, lang, t } = Astro.locals.hg;
+const print = nav.links(lang.code).print;
 ---
 <div class="cta sheet-cta">
   <p>{text}</p>
   <a class="ctabtn" href={withPrefix(href)}>{btn}</a>
 </div>
+<p class="sheet-cta-print"><a href={withPrefix(print)}>{t.sheet.print} →</a></p>

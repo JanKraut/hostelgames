@@ -94,7 +94,8 @@
     "h1": "Feuille de score en ligne",
     "finishOpen": "Il reste {n} cases vides. Terminer quand même ?",
     "who": "Qui a annoncé « {game} » ?",
-    "calledBy": "{name} a annoncé {game}"
+    "calledBy": "{name} a annoncé {game}",
+    "print": "Plutôt sur papier ? Feuille de score à imprimer"
   },
   "rules": {
     "nav": {

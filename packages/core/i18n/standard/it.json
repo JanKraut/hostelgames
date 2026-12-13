@@ -94,7 +94,8 @@
     "h1": "Segnapunti online",
     "finishOpen": "Ci sono ancora {n} caselle vuote. Chiudere comunque?",
     "who": "Chi ha detto «{game}»?",
-    "calledBy": "{name} ha detto {game}"
+    "calledBy": "{name} ha detto {game}",
+    "print": "Meglio su carta? Segnapunti da stampare"
   },
   "rules": {
     "nav": {

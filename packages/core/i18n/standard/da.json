@@ -94,7 +94,8 @@
     "h1": "Online pointblok",
     "finishOpen": "{n} felter er stadig tomme. Afslut alligevel?",
     "who": "Hvem sagde “{game}”?",
-    "calledBy": "{name} sagde {game}"
+    "calledBy": "{name} sagde {game}",
+    "print": "Hellere på papir? Pointblok til udskrift"
   },
   "rules": {
     "nav": {
