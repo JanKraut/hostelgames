@@ -32,11 +32,11 @@ draft: true
 
 ## Cabo: the memory game
 
-Cabo rewards patience. You can see the discard pile, take a known card from it and slowly build a low hand. Calling “Cabo” is a bet: if you’re lowest, you score 0 – if not, you pay 10 penalty points on top. Black kings at 13 points are the cards you want to get rid of fast. [Cabo rules](/cabogame/)
+Cabo rewards patience. You can see the discard pile, take a known card from it and slowly build a low hand. Calling “Cabo” is a bet: if you’re lowest, you score 0 – if not, you pay 10 penalty points on top. Black kings at 13 points are the cards you want to get rid of fast. [Cabo rules](/cabo/)
 
 ## Cambio: the reaction game
 
-Cambio adds stacking: as soon as a card lands on the discard pile, everyone may throw a card of the same rank on top – their own, or someone else’s if they know it matches (then they give that player one of their cards in return). A wrong guess costs a penalty card. That makes Cambio fast, noisy and great for a hostel table. Once someone calls “Cambio”, their cards are locked. [Cambio rules](/cambiogame/)
+Cambio adds stacking: as soon as a card lands on the discard pile, everyone may throw a card of the same rank on top – their own, or someone else’s if they know it matches (then they give that player one of their cards in return). A wrong guess costs a penalty card. That makes Cambio fast, noisy and great for a hostel table. Once someone calls “Cambio”, their cards are locked. [Cambio rules](/cambio/)
 
 ## The names are messy
 
@@ -48,4 +48,4 @@ Both games are passed on by word of mouth, and many groups mix the rules: they s
 - **Big group, lots of energy, people who like to interrupt:** Cambio.
 - **Mixed group:** start with Cabo, then add stacking once everyone knows the powers.
 
-Both games have a free online score sheet that adds up the rounds: [Cabo](/cabogame/scoresheet/) and [Cambio](/cambiogame/scoresheet/).
+Both games have a free online score sheet that adds up the rounds: [Cabo](/cabo/scoresheet/) and [Cambio](/cambio/scoresheet/).

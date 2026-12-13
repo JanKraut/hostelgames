@@ -22,8 +22,8 @@ Die 2 ist also stark, aber kein Joker. Die 2er fürs Ende einer Runde aufzuheben
 - **Revolution:** Wer vier Gleiche legt, dreht die Reihenfolge um – die 3 wird zur höchsten und die 2 zur niedrigsten Karte, bis der nächste Vierling sie zurückdreht.
 - **Joker:** Zwei Joker im Deck stehen über der 2.
 
-Sprecht das vor dem ersten Geben ab. Ohne diese Regeln spielt ihr das Grundspiel aus unseren [President-Regeln](/presidentsgame/de/).
+Sprecht das vor dem ersten Geben ab. Ohne diese Regeln spielt ihr das Grundspiel aus unseren [President-Regeln](/president/de/).
 
 ## Warum die 2 und nicht das Ass?
 
-Viele Spiele dieser Familie setzen die 2 ganz nach oben – so ist das Ass nicht automatisch die beste Karte, und jede Hand hat eine Überraschung. In der deutschen Fassung, **Arschloch**, spielt man meist mit 32 Karten von 7 bis Ass: Da gibt es gar keine 2er, und das Ass ist die höchste Karte. Mit 52 Karten spielen viele Arschloch-Runden die 2 aber ebenfalls als höchste Karte. Mehr zu den Unterschieden: [Zu den Arschloch-Regeln](/assholegame/de/).
+Viele Spiele dieser Familie setzen die 2 ganz nach oben – so ist das Ass nicht automatisch die beste Karte, und jede Hand hat eine Überraschung. In der deutschen Fassung, **Arschloch**, spielt man meist mit 32 Karten von 7 bis Ass: Da gibt es gar keine 2er, und das Ass ist die höchste Karte. Mit 52 Karten spielen viele Arschloch-Runden die 2 aber ebenfalls als höchste Karte. Mehr zu den Unterschieden: [Zu den Arschloch-Regeln](/asshole/de/).

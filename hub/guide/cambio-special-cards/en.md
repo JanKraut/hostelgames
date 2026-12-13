@@ -37,4 +37,4 @@ From then on the caller’s cards are **locked**: nobody may look at them, swap 
 
 ## House rules
 
-Every table plays Cambio a little differently: sometimes only the jack is a blind swap and the queen lets you look first, sometimes every king can look and swap, and some groups play without powers for jacks and queens. Agree on this before you start. All the rules are on the [Cambio rules page](/cambiogame/). The differences to Cabo: [Cabo vs Cambio](/guide/cabo-vs-cambio/).
+Every table plays Cambio a little differently: sometimes only the jack is a blind swap and the queen lets you look first, sometimes every king can look and swap, and some groups play without powers for jacks and queens. Agree on this before you start. All the rules are on the [Cambio rules page](/cambio/). The differences to Cabo: [Cabo vs Cambio](/guide/cabo-vs-cambio/).

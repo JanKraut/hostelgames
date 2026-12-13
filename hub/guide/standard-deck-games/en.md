@@ -13,9 +13,9 @@ draft: true
 | Game | Players | What it is |
 |---|---|---|
 | [Shithead](/shitheadgame/) | 2–5, more with a second deck | get rid of your cards, special cards, don’t be last |
-| [President](/presidentsgame/) | 4–7 (3 works) | tricks, ranks and card swap, the 2 is the highest card |
-| [Cabo](/cabogame/) | 2–5 | memory game: lowest total wins |
-| [Cambio](/cambiogame/) | 2–6 | like Cabo, plus jokers and stacking |
+| [President](/president/) | 4–7 (3 works) | tricks, ranks and card swap, the 2 is the highest card |
+| [Cabo](/cabo/) | 2–5 | memory game: lowest total wins |
+| [Cambio](/cambio/) | 2–6 | like Cabo, plus jokers and stacking |
 | [King’s Cup](/kingscup/) | 3–12 | drinking game with a rule for every card |
 | [Bridge](/bridge/) | exactly 4 | the classic partnership game with bidding |
 | Bullshit (Cheat, Lügen) | 3–8 | bluffing: play cards face down and lie |
@@ -26,7 +26,7 @@ Many German games use a 32-card **Skat pack**. No problem with a normal deck: ta
 
 | Game | Players | What it is |
 |---|---|---|
-| [Asshole](/assholegame/) | 3–5 (with 52 cards up to 8) | tricks, ranks and card swap |
+| [Asshole](/asshole/) | 3–5 (with 52 cards up to 8) | tricks, ranks and card swap |
 | [Mau-Mau](/maumau/) | 2–5 (with 52 cards up to 8) | match suit or rank, special cards 7, 8 and jack |
 | [Schafkopf](/schafkopf/) | exactly 4 | Bavarian trick game; queens are the Ober, jacks the Unter |
 

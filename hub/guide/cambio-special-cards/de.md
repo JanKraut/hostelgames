@@ -34,4 +34,4 @@ Ab dann sind die Karten des Ansagers **gesperrt**: Niemand darf sie anschauen, t
 
 ## Hausregeln
 
-Jeder Tisch spielt Cambio ein bisschen anders: Mal ist nur der Bube ein Blindtausch und die Dame lässt dich vorher schauen, mal darf jeder König anschauen und tauschen, und manche Runden spielen ohne Fähigkeiten für Bube und Dame. Sprecht das vor dem Start ab. Alle Regeln stehen auf der [Cambio-Regelseite](/cambiogame/de/). Die Unterschiede zu Cabo: [Cabo oder Cambio?](/de/guide/cabo-oder-cambio/)
+Jeder Tisch spielt Cambio ein bisschen anders: Mal ist nur der Bube ein Blindtausch und die Dame lässt dich vorher schauen, mal darf jeder König anschauen und tauschen, und manche Runden spielen ohne Fähigkeiten für Bube und Dame. Sprecht das vor dem Start ab. Alle Regeln stehen auf der [Cambio-Regelseite](/cambio/de/). Die Unterschiede zu Cabo: [Cabo oder Cambio?](/de/guide/cabo-oder-cambio/)

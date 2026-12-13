@@ -38,4 +38,4 @@ At the start, **7 and 8** are gold: you only know two of your four cards, and ev
 - **Simpler swap:** with a jack or queen you always swap one of your own cards with a card of another player.
 - **Only one king at 0:** only the king of diamonds counts 0, the other three kings count 13.
 
-All the rules are on the [Cabo rules page](/cabogame/). Cambio has slightly different powers – compare them in [Cabo vs Cambio](/guide/cabo-vs-cambio/).
+All the rules are on the [Cabo rules page](/cabo/). Cambio has slightly different powers – compare them in [Cabo vs Cambio](/guide/cabo-vs-cambio/).

@@ -32,4 +32,4 @@ Der Kartentausch macht Arschloch erst zu mehr als einem einfachen Kartenspiel. D
 - **Der König wählt:** Statt die höchsten Karten zu bekommen, nennt der König einen Wert („Hast du ein Ass?“) und bekommt die Karte, wenn das Arschloch sie hat.
 - **Neue Plätze:** Nach jeder Runde setzen sich alle in der Reihenfolge ihrer Ränge.
 
-Sprecht das vor dem ersten Geben ab. Alle Regeln stehen auf der [Arschloch-Regelseite](/assholegame/de/). Bei **President** läuft der Tausch genauso: Der Bettler gibt dem Präsidenten zwei Karten, der Vize-Bettler dem Vizepräsidenten eine – [Zu den President-Regeln](/presidentsgame/de/).
+Sprecht das vor dem ersten Geben ab. Alle Regeln stehen auf der [Arschloch-Regelseite](/asshole/de/). Bei **President** läuft der Tausch genauso: Der Bettler gibt dem Präsidenten zwei Karten, der Vize-Bettler dem Vizepräsidenten eine – [Zu den President-Regeln](/president/de/).

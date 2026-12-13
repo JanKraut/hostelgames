@@ -35,11 +35,11 @@ Shithead is quick, loud and full of reversals. Because your face-up and face-dow
 
 ## How Asshole feels
 
-Asshole is a game of tricks and patience. You may always pass, so saving your aces for the right moment is half the strategy. The real fun starts in round two: the ranks come into play, the Asshole deals and has to give their two highest cards to the King – who sends back two cards of their choice. That keeps the King on top and makes climbing back up hard. [Asshole rules](/assholegame/)
+Asshole is a game of tricks and patience. You may always pass, so saving your aces for the right moment is half the strategy. The real fun starts in round two: the ranks come into play, the Asshole deals and has to give their two highest cards to the King – who sends back two cards of their choice. That keeps the King on top and makes climbing back up hard. [Asshole rules](/asshole/)
 
 ## And President?
 
-President is the same family as Asshole: tricks, passing, ranks and card swap. It is usually played with 52 cards, the 3 as the lowest and the 2 as the highest card, and the ranks are called President, Vice-President, Citizen, Vice-Scum and Scum. [President rules](/presidentsgame/)
+President is the same family as Asshole: tricks, passing, ranks and card swap. It is usually played with 52 cards, the 3 as the lowest and the 2 as the highest card, and the ranks are called President, Vice-President, Citizen, Vice-Scum and Scum. [President rules](/president/)
 
 ## Which one suits your group?
 

@@ -35,4 +35,4 @@ The swap is what makes Asshole more than a simple card game. The King gets two a
 - **The King picks:** instead of getting the highest cards, the King names a rank (“Do you have an ace?”) and gets it if the Asshole has one.
 - **New seats:** after every round everyone sits down in order of rank.
 
-Agree on these before the first deal. All the rules are on the [Asshole rules page](/assholegame/). In **President** the swap works the same way: the Scum gives the President two cards, the Vice-Scum gives the Vice-President one – [President rules](/presidentsgame/).
+Agree on these before the first deal. All the rules are on the [Asshole rules page](/asshole/). In **President** the swap works the same way: the Scum gives the President two cards, the Vice-Scum gives the Vice-President one – [President rules](/president/).

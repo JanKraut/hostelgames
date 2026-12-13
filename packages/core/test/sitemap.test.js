@@ -71,8 +71,8 @@ test("live game without own domain (below hostelgames.com) gets neither sitemap.
   assert.deepEqual(sitemapFiles(site, languages), {});
 });
 
-test("draft game with own domain gets neither sitemap.xml nor robots.txt", () => {
-  const site = withEnv({ SITE_ORIGIN: "https://assholegame.de", SITE_PATH_PREFIX: "/" }, () => createSite(ASSHOLE));
+test("draft game on hostelgames.com gets neither sitemap.xml nor robots.txt", () => {
+  const site = withEnv({ SITE_ORIGIN: "https://hostelgames.com", SITE_PATH_PREFIX: "/asshole/" }, () => createSite(ASSHOLE));
   const languages = languageList(site.game.languages, site.origin + site.pathPrefix);
   assert.deepEqual(sitemapFiles(site, languages), {});
 });

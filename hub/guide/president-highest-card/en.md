@@ -25,8 +25,8 @@ So the 2 is strong, but it’s not a joker. Holding on to your 2s for the end of
 - **Revolution:** whoever plays four of a kind turns the order upside down – the 3 becomes the highest card and the 2 the lowest, until the next four of a kind turns it back.
 - **Jokers:** two jokers in the deck rank above the 2.
 
-Agree on these before the first deal. Without them you play the basic game from our [President rules](/presidentsgame/).
+Agree on these before the first deal. Without them you play the basic game from our [President rules](/president/).
 
 ## Why the 2 and not the ace?
 
-Many games of the climbing family put the 2 at the top – it keeps the ace from being the obvious best card and gives every hand a surprise. In the German version, **Asshole**, you usually play with 32 cards from 7 to ace: there are no 2s at all, and the ace is the highest card. With 52 cards many Asshole groups play the 2 as the top card too. More on the differences: [Asshole rules](/assholegame/).
+Many games of the climbing family put the 2 at the top – it keeps the ace from being the obvious best card and gives every hand a surprise. In the German version, **Asshole**, you usually play with 32 cards from 7 to ace: there are no 2s at all, and the ace is the highest card. With 52 cards many Asshole groups play the 2 as the top card too. More on the differences: [Asshole rules](/asshole/).

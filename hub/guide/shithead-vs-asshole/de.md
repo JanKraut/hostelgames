@@ -32,11 +32,11 @@ Shithead ist schnell, laut und voller Wendungen. Weil deine offenen und verdeckt
 
 ## So fühlt sich Arschloch an
 
-Arschloch ist ein Spiel aus Stichen und Geduld. Passen ist immer erlaubt, also ist das Aufheben der Asse für den richtigen Moment die halbe Strategie. Richtig los geht es ab der zweiten Runde: Die Ränge zählen, das Arschloch gibt und muss seine zwei höchsten Karten an den König abgeben – der zwei Karten seiner Wahl zurückschickt. So bleibt der König oben, und der Aufstieg wird schwer. [Zu den Arschloch-Regeln](/assholegame/de/)
+Arschloch ist ein Spiel aus Stichen und Geduld. Passen ist immer erlaubt, also ist das Aufheben der Asse für den richtigen Moment die halbe Strategie. Richtig los geht es ab der zweiten Runde: Die Ränge zählen, das Arschloch gibt und muss seine zwei höchsten Karten an den König abgeben – der zwei Karten seiner Wahl zurückschickt. So bleibt der König oben, und der Aufstieg wird schwer. [Zu den Arschloch-Regeln](/asshole/de/)
 
 ## Und President?
 
-President gehört zur selben Familie wie Arschloch: Stiche, Passen, Ränge und Kartentausch. Meist spielt man mit 52 Karten, die 3 ist die niedrigste und die 2 die höchste Karte, und die Ränge heißen Präsident, Vizepräsident, Bürger, Vize-Bettler und Bettler. [Zu den President-Regeln](/presidentsgame/de/)
+President gehört zur selben Familie wie Arschloch: Stiche, Passen, Ränge und Kartentausch. Meist spielt man mit 52 Karten, die 3 ist die niedrigste und die 2 die höchste Karte, und die Ränge heißen Präsident, Vizepräsident, Bürger, Vize-Bettler und Bettler. [Zu den President-Regeln](/president/de/)
 
 ## Welches Spiel passt zu eurer Runde?
 

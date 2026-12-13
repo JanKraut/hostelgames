@@ -29,11 +29,11 @@ description: "Vier verdeckte Karten, ein schlechtes Gedächtnis und ein Ruf, der
 
 ## Cabo: das Gedächtnisspiel
 
-Cabo belohnt Geduld. Du siehst den Ablagestapel, kannst eine bekannte Karte davon nehmen und dir langsam eine niedrige Hand bauen. „Cabo“ zu sagen ist eine Wette: Bist du der Niedrigste, bekommst du 0 Punkte – wenn nicht, zahlst du 10 Strafpunkte obendrauf. Schwarze Könige mit 13 Punkten willst du so schnell wie möglich loswerden. [Zu den Cabo-Regeln](/cabogame/de/)
+Cabo belohnt Geduld. Du siehst den Ablagestapel, kannst eine bekannte Karte davon nehmen und dir langsam eine niedrige Hand bauen. „Cabo“ zu sagen ist eine Wette: Bist du der Niedrigste, bekommst du 0 Punkte – wenn nicht, zahlst du 10 Strafpunkte obendrauf. Schwarze Könige mit 13 Punkten willst du so schnell wie möglich loswerden. [Zu den Cabo-Regeln](/cabo/de/)
 
 ## Cambio: das Reaktionsspiel
 
-Cambio legt das Abwerfen obendrauf: Sobald eine Karte auf dem Ablagestapel landet, dürfen alle eine Karte mit demselben Wert drauflegen – eine eigene oder die eines anderen, wenn man weiß, dass sie passt (dann gibt man ihm eine eigene Karte in die Lücke). Ein Irrtum kostet eine Strafkarte. Das macht Cambio schnell, laut und perfekt für den Hosteltisch. Wer „Cambio“ ruft, dessen Karten sind ab dann gesperrt. [Zu den Cambio-Regeln](/cambiogame/de/)
+Cambio legt das Abwerfen obendrauf: Sobald eine Karte auf dem Ablagestapel landet, dürfen alle eine Karte mit demselben Wert drauflegen – eine eigene oder die eines anderen, wenn man weiß, dass sie passt (dann gibt man ihm eine eigene Karte in die Lücke). Ein Irrtum kostet eine Strafkarte. Das macht Cambio schnell, laut und perfekt für den Hosteltisch. Wer „Cambio“ ruft, dessen Karten sind ab dann gesperrt. [Zu den Cambio-Regeln](/cambio/de/)
 
 ## Die Namen gehen durcheinander
 
@@ -45,4 +45,4 @@ Beide Spiele werden mündlich weitergegeben, und viele Runden mischen die Regeln
 - **Große Gruppe, viel Energie, Leute, die gern dazwischenrufen:** Cambio.
 - **Gemischte Runde:** Fangt mit Cabo an und nehmt das Abwerfen dazu, sobald alle die Fähigkeiten kennen.
 
-Für beide Spiele gibt es einen kostenlosen Online-Spielblock, der die Runden zusammenzählt: [Cabo](/cabogame/de/scoresheet/) und [Cambio](/cambiogame/de/scoresheet/).
+Für beide Spiele gibt es einen kostenlosen Online-Spielblock, der die Runden zusammenzählt: [Cabo](/cabo/de/scoresheet/) und [Cambio](/cambio/de/scoresheet/).

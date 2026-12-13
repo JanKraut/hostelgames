@@ -35,4 +35,4 @@ Am Anfang sind **7 und 8** Gold wert: Du kennst nur zwei deiner vier Karten, und
 - **Einfacher tauschen:** Mit Bube oder Dame tauschst du immer eine eigene Karte mit einer Karte einer anderen Person.
 - **Nur ein König mit 0:** Nur der Karo-König zählt 0, die anderen drei Könige zählen 13.
 
-Alle Regeln stehen auf der [Cabo-Regelseite](/cabogame/de/). Bei Cambio können die Karten etwas anderes – vergleicht sie in [Cabo oder Cambio?](/de/guide/cabo-oder-cambio/)
+Alle Regeln stehen auf der [Cabo-Regelseite](/cabo/de/). Bei Cambio können die Karten etwas anderes – vergleicht sie in [Cabo oder Cambio?](/de/guide/cabo-oder-cambio/)

@@ -1,7 +1,6 @@
 {
   "slug": "president",
   "name": "President",
-  "domain": "https://presidentsgame.de",
   "category": "cards",
   "status": "draft",
   "languages": ["en", "de"],

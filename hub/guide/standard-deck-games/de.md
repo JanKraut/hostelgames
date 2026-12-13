@@ -10,9 +10,9 @@ description: "Ein ganz normales Deck mit 52 Karten reicht für einen ganzen Aben
 | Spiel | Spieler | Worum es geht |
 |---|---|---|
 | [Shithead](/shitheadgame/de/) | 2–5, mehr mit einem zweiten Deck | Karten loswerden, Sonderkarten, nicht Letzter werden |
-| [President](/presidentsgame/de/) | 4–7 (3 geht auch) | Stiche, Ränge und Kartentausch, die 2 ist die höchste Karte |
-| [Cabo](/cabogame/de/) | 2–5 | Gedächtnisspiel: die niedrigste Summe gewinnt |
-| [Cambio](/cambiogame/de/) | 2–6 | wie Cabo, dazu Joker und Abwerfen |
+| [President](/president/de/) | 4–7 (3 geht auch) | Stiche, Ränge und Kartentausch, die 2 ist die höchste Karte |
+| [Cabo](/cabo/de/) | 2–5 | Gedächtnisspiel: die niedrigste Summe gewinnt |
+| [Cambio](/cambio/de/) | 2–6 | wie Cabo, dazu Joker und Abwerfen |
 | [King’s Cup](/kingscup/de/) | 3–12 | Trinkspiel mit einer Regel für jede Karte |
 | [Bridge](/bridge/de/) | genau 4 | der Klassiker für Paare, mit Reizung |
 | Bullshit (Lügen, Mogeln) | 3–8 | Bluffen: Karten verdeckt legen und lügen |
@@ -23,7 +23,7 @@ Viele deutsche Spiele nutzen ein **Skatblatt** mit 32 Karten. Mit einem normalen
 
 | Spiel | Spieler | Worum es geht |
 |---|---|---|
-| [Arschloch](/assholegame/de/) | 3–5 (mit 52 Karten bis 8) | Stiche, Ränge und Kartentausch |
+| [Arschloch](/asshole/de/) | 3–5 (mit 52 Karten bis 8) | Stiche, Ränge und Kartentausch |
 | [Mau-Mau](/maumau/de/) | 2–5 (mit 52 Karten bis 8) | Farbe oder Wert bedienen, Sonderkarten 7, 8 und Bube |
 | [Schafkopf](/schafkopf/de/) | genau 4 | bayerisches Stichspiel; die Damen sind die Ober, die Buben die Unter |
 
