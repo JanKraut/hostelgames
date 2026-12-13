@@ -32,7 +32,7 @@
     "astro": "7.5.1",
     "js-yaml": "4.3.2",
     "markdown-it": "15.0.3",
-    "qrcode-generator": "1.4.4"
+    "qrcode-generator": "2.0.4"
   },
   "scripts": {
     "test": "node --test test/*.test.js ../../hub/test/*.test.js ../../astro/test/*.test.js"
