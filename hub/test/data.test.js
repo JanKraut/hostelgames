@@ -83,6 +83,18 @@ test("all data of the hub from the repo", () => {
     assert.ok(v.menu(lang).categories.length);
     assert.ok(v.footer(lang).games.length);
     assert.ok(v.gamesAZ(lang).groups.length);
+    // Rank by playing time: shortest first by the lower end, longest first by the upper end, without duration last
+    const az = v.gamesAZ(lang).groups.flatMap((g) => g.games);
+    for (const key of ["short", "long"]) {
+      const order = [...az].sort((a, b) => a.rank[key] - b.rank[key]);
+      assert.deepEqual(order.map((g) => g.rank[key]), az.map((_, i) => i));
+      const timed = order.filter((g) => g.minutes);
+      assert.deepEqual(order.slice(0, timed.length), timed);
+      for (let i = 1; i < timed.length; i++) {
+        if (key === "short") assert.ok(timed[i - 1].minutes[0] <= timed[i].minutes[0]);
+        else assert.ok(timed[i - 1].minutes[1] >= timed[i].minutes[1]);
+      }
+    }
     assert.ok(v.hubHome(lang).categories.length);
     assert.equal(v.gamesByPlayers(lang).sections.at(-1).id, "players-more");
   }

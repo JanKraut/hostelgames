@@ -190,6 +190,22 @@ test.describe("all games A–Z", () => {
     expect(tags.length).toBeLessThan(all);
     for (const t of tags) expect(t.split(" ")).toContain("dice");
   });
+
+  test("sorting by playing time shows one list without letters, in rank order; A–Z brings the letters back", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "same script on the phone");
+    const allGames = routes.page.allGames.find((r) => r.lang.code === de.code);
+    await openRoute(page, allGames);
+    const all = await page.locator("#games .games > li").count();
+    await page.locator('.fbtn[data-sort="short"]').click();
+    await expect(page).toHaveURL(/[?&]s=short/);
+    await expect(page.locator(".az-letter:visible")).toHaveCount(0);
+    const ranks = await page.locator(".az-sorted > li").evaluateAll((items) => items.map((li) => Number(li.dataset.short)));
+    expect(ranks.length).toBe(all);
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
+    await page.locator('.fbtn[data-sort="az"]').click();
+    await expect(page.locator(".az-sorted > li")).toHaveCount(0);
+    await expect(page).not.toHaveURL(/[?&]s=/);
+  });
 });
 
 test("language redirect: the English start page sends to the saved language, without one it stays English", async ({ page, browser, baseURL }) => {

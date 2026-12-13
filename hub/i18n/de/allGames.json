@@ -9,6 +9,8 @@
   "tagLabel": "Filter",
   "empty": "Kein Spiel passt zu allen gewählten Filtern.",
   "reset": "Filter zurücksetzen",
+  "sortLabel": "Sortieren",
+  "sort": { "az": "A–Z", "short": "Kürzeste zuerst", "long": "Längste zuerst" },
   "faqH": "Häufige Fragen",
   "faq": [
     {
