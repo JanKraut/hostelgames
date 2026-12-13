@@ -1,0 +1,80 @@
+{
+  "h": "Quick quiz",
+  "lead": "Who drinks? Yes or no?",
+  "next": "Next question",
+  "questions": [
+    {
+      "q": "Is this a Mäxchen?",
+      "a": true,
+      "why": "A 2 and a 1 is the Mäxchen, the highest throw.",
+      "dice": [
+        2,
+        1
+      ]
+    },
+    {
+      "q": "Do you have to drink alcohol?",
+      "a": false,
+      "why": "Water, soft drinks and alcohol-free beer count just as much."
+    },
+    {
+      "q": "The cup is lifted. Does the doubter drink?",
+      "a": true,
+      "why": "A double 1 beats every normal throw, so it’s higher than 65. The announcement was true.",
+      "dice": [
+        1,
+        1
+      ],
+      "claim": "Announced: 65"
+    },
+    {
+      "q": "The cup is lifted. Does the doubter drink?",
+      "a": true,
+      "why": "The throw is exactly as high as the announcement. Equal counts as true.",
+      "dice": [
+        4,
+        3
+      ],
+      "claim": "Announced: 43"
+    },
+    {
+      "q": "The cup is lifted. Does the doubter drink?",
+      "a": false,
+      "why": "Every double is higher than 65. The announcer lied and drinks.",
+      "dice": [
+        6,
+        5
+      ],
+      "claim": "Announced: 11"
+    },
+    {
+      "q": "The cup is lifted. Does the doubter take two sips?",
+      "a": true,
+      "why": "It really is a Mäxchen. Doubting a real Mäxchen costs two sips.",
+      "dice": [
+        1,
+        2
+      ],
+      "claim": "Announced: Mäxchen"
+    },
+    {
+      "q": "The cup is lifted. Does the announcer drink?",
+      "a": true,
+      "why": "A double 6 is high, but the Mäxchen is higher. The announcer lied.",
+      "dice": [
+        6,
+        6
+      ],
+      "claim": "Announced: Mäxchen"
+    },
+    {
+      "q": "Is this throw called 35?",
+      "a": false,
+      "why": "The higher die always comes first: it’s a 53.",
+      "dice": [
+        3,
+        5
+      ]
+    }
+  ]
+}

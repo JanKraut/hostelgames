@@ -1,0 +1,27 @@
+/* Eigene Styles von Mäxchen Trinkspiel, geladen nach core.css. Nur Grafiken, die es nur in diesem Spiel
+   gibt; Farben nur über die Tokens aus packages/core/assets/css/01-tokens.css. */
+
+/* Rangfolge der Würfe (Regeln, Kurzanleitung): Würfe als Kacheln nebeneinander statt untereinander. */
+.mx-order .rolls {
+  grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr));
+}
+
+.mx-order .roll {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.mx-order .roll-n {
+  text-align: center;
+}
+
+/* Kopfbild: Glas neben den beiden Würfeln, so hoch wie ein Würfel. */
+.mx-hero {
+  align-items: flex-end;
+}
+
+.mx-hero .cup {
+  width: calc(var(--d, 52px) * 1.15);
+  height: auto;
+}

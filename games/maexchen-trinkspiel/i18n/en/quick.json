@@ -1,0 +1,16 @@
+{
+  "h": "Mäxchen drinking game at a glance",
+  "ruleH": "21 beats everything",
+  "rule": "A 2 and a 1 is the Mäxchen – the highest throw. Higher die first: 5 and 2 = 52.",
+  "orderH": "Order of the throws",
+  "order": "Normal throws 31 to 65, then doubles 11 to 66, then the Mäxchen.",
+  "orderAlt": "Order of the throws: 31 lowest, 65, 11, 66, Mäxchen highest",
+  "maexchenName": "Mäxchen",
+  "play": "Roll in secret, announce something higher than the last player – true or not – and pass the closed cup to the left.",
+  "doubtH": "Believe or lift",
+  "doubt": "Believe: roll again and announce higher. Lift: throw at least as high as announced → you drink, lower → the announcer drinks.",
+  "drinks": "1 sip for a caught lie or a wrong doubt, 2 sips for doubting a real Mäxchen. Nobody is out.",
+  "safe": "Only small sips, never shots. Water counts too. Whoever has had enough stops.",
+  "ctaStratP": "When to lie, when to lift and the odds of every throw.",
+  "ctaRulesP": "All rules with house rules and FAQ."
+}

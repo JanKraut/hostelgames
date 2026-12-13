@@ -1,0 +1,118 @@
+{
+  "h1": "Mäxchen Trinkspiel",
+  "h1sub": "Regeln",
+  "nav": {
+    "values": "Würfe",
+    "how-to-play": "Spielablauf",
+    "doubt": "Aufdecken",
+    "drinks": "Wer trinkt",
+    "safe": "Verantwortung"
+  },
+  "setupLead": "Du brauchst zwei Würfel, einen Becher und für jeden ein Getränk.",
+  "setupList": [
+    "<strong>Zwei Würfel und ein Becher.</strong> Der Becher muss die Würfel ganz verdecken. Ein Bierdeckel obendrauf dient als Deckel.",
+    "<strong>Ein Getränk für jeden</strong> – mit oder ohne Alkohol – und Wasser auf dem Tisch.",
+    "<strong>Wer anfängt:</strong> Jeder würfelt einmal offen, der niedrigste Wurf beginnt. Gespielt wird im Uhrzeigersinn."
+  ],
+  "valuesH": "Die Rangfolge der Würfe",
+  "valuesLead": "Der höhere Würfel wird immer zuerst gelesen: Eine 5 und eine 2 sind 52, nie 25. Von niedrig nach hoch gibt es drei Gruppen.",
+  "normalH": "Normale Würfe",
+  "normalP": "Der niedrigste Wurf ist 31, der höchste normale Wurf ist 65.",
+  "normalAlt": "Normale Würfe von niedrig nach hoch: 31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65",
+  "doublesH": "Pasche",
+  "doublesP": "Jeder Pasch schlägt jeden normalen Wurf, sogar ein Einser-Pasch schlägt die 65. Unter den Paschen gewinnt der höhere.",
+  "doublesAlt": "Pasche von niedrig nach hoch: 11, 22, 33, 44, 55, 66",
+  "maexchenH": "Das Mäxchen",
+  "maexchenP": "Eine 2 und eine 1 sind das <strong>Mäxchen</strong>, der höchste Wurf überhaupt. Es schlägt sogar den Sechser-Pasch und kann nicht überboten werden.",
+  "maexchenName": "Mäxchen",
+  "maexchenAlt": "Das Mäxchen: eine 2 und eine 1, der höchste Wurf",
+  "playH": "Spielablauf",
+  "playLead": "Du würfelst heimlich, sagst eine Zahl an und gibst den Becher weiter. Jede Ansage muss höher sein als die davor.",
+  "playS": [
+    {
+      "h": "Heimlich würfeln",
+      "p": "Schüttle den Becher, stell ihn umgedreht auf den Tisch und schau so darunter, dass niemand sonst die Würfel sieht."
+    },
+    {
+      "h": "Ansagen",
+      "p": "Sag laut eine Zahl, z. B. „52“. Sie muss <strong>höher</strong> sein als die letzte Ansage. Du darfst die Wahrheit sagen oder lügen. Ist dein Wurf zu niedrig, musst du lügen."
+    },
+    {
+      "h": "Becher weitergeben",
+      "p": "Gib den geschlossenen Becher an den Spieler links von dir weiter. Der darf noch nicht darunterschauen."
+    },
+    {
+      "h": "Glauben oder aufdecken",
+      "p": "Der nächste Spieler entscheidet: Er glaubt die Ansage und spielt weiter, oder er zweifelt sie an und deckt den Becher auf (siehe <a href=\"#doubt\">Aufdecken</a>)."
+    }
+  ],
+  "throwAlt": "Beispielwurf: eine 5 und eine 2",
+  "throwP": "Dieser Wurf ist eine <strong>52</strong>. War die letzte Ansage 51 oder niedriger, kannst du ehrlich „52“ sagen. War sie 53 oder höher, musst du lügen, z. B. „54“.",
+  "doubtH": "Glauben oder aufdecken",
+  "doubtLead": "Kommt der Becher zu dir, entscheidest du, bevor du darunterschaust.",
+  "dq": "Glaubst du die Ansage?",
+  "believeH": "Glauben",
+  "believeSteps": [
+    "Nimm den Becher und würfle heimlich neu.",
+    "Sag etwas Höheres an als dein Vorgänger.",
+    "Gib den Becher weiter."
+  ],
+  "liftH": "Aufdecken",
+  "liftSteps": [
+    "Heb den Becher hoch, sodass alle die Würfel sehen.",
+    "Ist der Wurf <strong>mindestens so hoch</strong> wie die Ansage? Dann trinkst du.",
+    "Ist er <strong>niedriger</strong>? Dann trinkt der Ansager."
+  ],
+  "doubtP": "Nach dem Aufdecken ist die Runde vorbei. Wer getrunken hat, beginnt die nächste Runde mit einem neuen Wurf und darf jede Zahl ansagen.",
+  "drinksH": "Wer trinkt",
+  "drinksLead": "Jede Runde endet damit, dass genau ein Spieler trinkt.",
+  "drinksList": [
+    "Beim Lügen erwischt: Der Ansager nimmt <strong>1 Schluck</strong>.",
+    "Zu Unrecht angezweifelt: Wer aufgedeckt hat, nimmt <strong>1 Schluck</strong>.",
+    "Ein echtes Mäxchen angezweifelt: <strong>2 Schlucke</strong>."
+  ],
+  "drinksP": "Niemand scheidet aus. Ihr spielt, so lange ihr wollt – und hört auf, wenn es keinen Spaß mehr macht.",
+  "safeH": "Verantwortungsvoll spielen",
+  "safeLead": "Das Spiel soll allen Spaß machen – auch am nächsten Morgen.",
+  "safe": [
+    "<strong>Nur für Erwachsene</strong>, die im jeweiligen Land Alkohol trinken dürfen.",
+    "<strong>Immer Schlucke, nie Shots.</strong> Einigt euch vor dem Start auf kleine Schlucke.",
+    "<strong>Niemand muss Alkohol trinken.</strong> Wasser, Softdrinks und alkoholfreies Bier zählen genauso.",
+    "<strong>Wasser auf den Tisch</strong>, Pausen machen und nach dem Spiel nie Auto fahren. Wer genug hat, steigt aus – ohne Diskussion."
+  ],
+  "varLead": "Jeder Tisch hat seine Hausregeln. Sprecht sie vorher ab – und bleibt bei Schlucken.",
+  "variants": [
+    "<strong>Mäxchen, alle trinken:</strong> Wird ein echtes Mäxchen aufgedeckt, nehmen alle einen Schluck außer dem, der es gewürfelt hat.",
+    "<strong>Mäxchen-Regel:</strong> Wer ein echtes Mäxchen aufdeckt, erfindet eine Regel für den Rest des Spiels, z. B. nur mit links trinken. Wer sie bricht, nimmt einen Schluck.",
+    "<strong>Richtung wechseln:</strong> Nach jedem Mäxchen geht der Becher andersherum. So kannst du dich bei dem rächen, der dich angelogen hat.",
+    "<strong>Mäxchen blind weitergeben:</strong> Glaubst du ein Mäxchen, nimmst du einen Schluck, ohne aufzudecken, und die nächste Runde beginnt.",
+    "<strong>Ungeschickt:</strong> Wer einen Würfel vom Tisch fallen lässt oder zu früh unter den Becher schaut, nimmt einen Schluck.",
+    "<strong>Ohne Alkohol:</strong> Spielt mit Wasser, Saft oder alkoholfreiem Bier, oder macht Striche auf dem Bierdeckel statt zu trinken. Die Regeln bleiben gleich."
+  ],
+  "faq": [
+    {
+      "q": "Muss man Alkohol trinken?",
+      "a": "Nein. Wasser, Softdrinks und alkoholfreies Bier zählen genauso. Der Spaß ist das Bluffen, nicht der Alkohol."
+    },
+    {
+      "q": "Wie viel ist ein Schluck?",
+      "a": "Ein kleiner. Sprecht das vorher ab. Spielt nie mit Shots – eine lange Runde Mäxchen bedeutet viele Schlucke."
+    },
+    {
+      "q": "Warum trinkt man beim Mäxchen doppelt?",
+      "a": "Das Mäxchen ist der höchste Wurf und kann nicht überboten werden. Wer ein echtes anzweifelt, zahlt doppelt – deshalb ist ein Mäxchen so oft ein Bluff."
+    },
+    {
+      "q": "Wann ist das Spiel vorbei?",
+      "a": "Wann ihr wollt. Es gibt keine Leben, und niemand scheidet aus. Legt eine Zahl von Runden oder eine Zeit fest, oder hört einfach auf."
+    },
+    {
+      "q": "Was ist der Unterschied zu Mäxchen als Würfelspiel?",
+      "a": "Die Regeln sind gleich. Beim Würfelspiel verliert man Leben, und wer zuletzt noch Leben hat, gewinnt. Beim Trinkspiel trinkt man stattdessen einen Schluck, und niemand scheidet aus."
+    },
+    {
+      "q": "Wie viele Spieler braucht man?",
+      "a": "Ab 3 Spielern. Am meisten Spaß macht es mit 4 bis 8."
+    }
+  ]
+}

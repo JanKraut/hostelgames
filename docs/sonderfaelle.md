@@ -110,6 +110,21 @@ Seite hat keine Seitendatei.
 | Mau-Mau | Kurzanleitung | – | `chSpecials` | Core-Baustein `ChSpecials` mit Daten des Spiels | [figures/quickstart.astro](../games/maumau/figures/quickstart.astro) |
 | Mau-Mau | Kurzanleitung | – | `chRows` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/maumau/figures/quickstart.astro) |
 | Mau-Mau | Kurzanleitung | – | `sc` | Core-Baustein `ChVals` mit Daten des Spiels | [figures/quickstart.astro](../games/maumau/figures/quickstart.astro) |
+| Mäxchen | Regeln | `#values` | `normal` | eigenes HTML | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
+| Mäxchen | Regeln | `#values` | `doubles` | eigenes HTML | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
+| Mäxchen | Regeln | `#values` | `maexchen` | eigenes HTML | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
+| Mäxchen | Regeln | `#how-to-play` | `throw` | eigenes HTML | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
+| Mäxchen | Regeln | `#doubt` | `decide` | Core-Baustein `Decide` mit Daten des Spiels | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
+| Mäxchen | Strategie | `#odds` | `odds` | Core-Baustein `Odds` mit Daten des Spiels | [figures/strategy.astro](../games/maexchen/figures/strategy.astro) |
+| Mäxchen | Kurzanleitung | – | `order` | eigenes HTML | [figures/quickstart.astro](../games/maexchen/figures/quickstart.astro) |
+| Mäxchen Trinkspiel | Regeln | `#values` | `normal` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
+| Mäxchen Trinkspiel | Regeln | `#values` | `doubles` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
+| Mäxchen Trinkspiel | Regeln | `#values` | `maexchen` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
+| Mäxchen Trinkspiel | Regeln | `#how-to-play` | `throw` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
+| Mäxchen Trinkspiel | Regeln | `#doubt` | `decide` | Core-Baustein `Decide` mit Daten des Spiels | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
+| Mäxchen Trinkspiel | Regeln | `#safe` | `safe` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
+| Mäxchen Trinkspiel | Strategie | `#odds` | `odds` | Core-Baustein `Odds` mit Daten des Spiels | [figures/strategy.astro](../games/maexchen-trinkspiel/figures/strategy.astro) |
+| Mäxchen Trinkspiel | Kurzanleitung | – | `order` | eigenes HTML | [figures/quickstart.astro](../games/maexchen-trinkspiel/figures/quickstart.astro) |
 | President | Regeln | `#setup` | `ranks` | eigenes HTML | [figures/rules.astro](../games/president/figures/rules.astro) |
 | President | Regeln | `#how-to-play` | `combos` | eigenes HTML | [figures/rules.astro](../games/president/figures/rules.astro) |
 | President | Regeln | `#how-to-play` | `check` | Core-Baustein `Check` mit Daten des Spiels | [figures/rules.astro](../games/president/figures/rules.astro) |
@@ -157,3 +172,9 @@ Sonderfälle der Art „Core-Baustein mit Daten des Spiels“ sind schon gemeins
 - `suits`: Bridge, Schafkopf
 - `specials`: Cabo, Cambio
 - `trumpRows`: Doppelkopf, Schafkopf
+- `safe`: King’s Cup, Mäxchen Trinkspiel
+- `normal`: Mäxchen, Mäxchen Trinkspiel
+- `doubles`: Mäxchen, Mäxchen Trinkspiel
+- `maexchen`: Mäxchen, Mäxchen Trinkspiel
+- `throw`: Mäxchen, Mäxchen Trinkspiel
+- `order`: Mäxchen, Mäxchen Trinkspiel

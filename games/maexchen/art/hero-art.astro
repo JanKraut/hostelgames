@@ -1,0 +1,5 @@
+---
+// Picture in the big header (core components/HeadHero.astro): the Mäxchen, 2 and 1.
+import { DiceFace } from "@hostelgames/core/components";
+---
+<div class="throw" aria-hidden="true">{[2, 1].map((n) => <DiceFace n={n} />)}</div>

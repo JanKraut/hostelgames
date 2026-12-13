@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Mäxchen: zwei Würfel mit 2 und 1 auf gelbem Grund. Nach Änderungen: node scripts/generate-icons.js maexchen --force -->
+  <rect width="64" height="64" rx="14" fill="#f4cf71"/>
+  <g transform="rotate(-10 20 34)">
+    <rect x="5" y="19" width="28" height="28" rx="6" fill="#fbfaf6" stroke="#4a3d22" stroke-opacity=".45" stroke-width="1.5"/>
+    <circle cx="12.5" cy="26.5" r="3.2" fill="#1d1a14"/>
+    <circle cx="25.5" cy="39.5" r="3.2" fill="#1d1a14"/>
+  </g>
+  <g transform="rotate(9 44 30)">
+    <rect x="30" y="16" width="28" height="28" rx="6" fill="#fbfaf6" stroke="#4a3d22" stroke-opacity=".45" stroke-width="1.5"/>
+    <circle cx="44" cy="30" r="3.6" fill="#D2452F"/>
+  </g>
+</svg>

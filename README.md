@@ -74,6 +74,8 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 | [King’s Cup](games/kingscup/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/kingscup/) |
 | [Kniffel](games/kniffel/) | Live | https://hostelgames.com/kniffel/ |
 | [Mau-Mau](games/maumau/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maumau/) |
+| [Mäxchen](games/maexchen/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maexchen/) |
+| [Mäxchen Trinkspiel](games/maexchen-trinkspiel/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maexchen-trinkspiel/) |
 | [President](games/president/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/president/) |
 | [Schafkopf](games/schafkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/schafkopf/) |
 | [Shithead](games/shithead/) | Live | https://shitheadgame.de (auch https://hostelgames.com/shitheadgame/) |

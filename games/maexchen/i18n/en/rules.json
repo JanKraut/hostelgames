@@ -1,0 +1,111 @@
+{
+  "h1": "Mäxchen",
+  "h1sub": "Rules",
+  "nav": {
+    "values": "Throws",
+    "how-to-play": "How to play",
+    "doubt": "Doubting",
+    "scoring": "Lives"
+  },
+  "setupLead": "You need two dice, a cup and something to keep track of lives.",
+  "setupList": [
+    "<strong>Two dice and a cup.</strong> The cup must hide the dice completely. A coaster or a beer mat on top works as a lid.",
+    "<strong>Lives:</strong> every player starts with 6 lives. Keep track on paper, with strokes on a coaster or with a third die in front of each player.",
+    "<strong>Who starts:</strong> everyone rolls once in the open, the lowest throw starts. Play goes clockwise."
+  ],
+  "valuesH": "The order of the throws",
+  "valuesLead": "You always read the higher die first: a 5 and a 2 is 52, never 25. From low to high there are three groups.",
+  "normalH": "Normal throws",
+  "normalP": "The lowest throw is 31, the highest normal throw is 65.",
+  "normalAlt": "Normal throws from low to high: 31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65",
+  "doublesH": "Doubles",
+  "doublesP": "Every double beats every normal throw, even a double 1 beats 65. Among the doubles, the higher one wins.",
+  "doublesAlt": "Doubles from low to high: 11, 22, 33, 44, 55, 66",
+  "maexchenH": "The Mäxchen",
+  "maexchenP": "A 2 and a 1 is the <strong>Mäxchen</strong>, the highest throw of all. It beats even a double 6 and can’t be beaten.",
+  "maexchenName": "Mäxchen",
+  "maexchenAlt": "The Mäxchen: a 2 and a 1, the highest throw",
+  "playH": "How to play",
+  "playLead": "You roll in secret, announce a number and pass the cup on. Every announcement must be higher than the one before.",
+  "playS": [
+    {
+      "h": "Roll in secret",
+      "p": "Shake the cup, put it upside down on the table and peek under it so that nobody else can see the dice."
+    },
+    {
+      "h": "Announce",
+      "p": "Say a number out loud, e.g. “52”. It must be <strong>higher</strong> than the last announcement. You may tell the truth or lie. If your throw is too low, you have to lie."
+    },
+    {
+      "h": "Pass the cup",
+      "p": "Pass the closed cup to the player on your left. That player must not look under it yet."
+    },
+    {
+      "h": "Believe or lift",
+      "p": "The next player decides: believe the announcement and keep playing, or doubt it and lift the cup (see <a href=\"#doubt\">Doubting</a>)."
+    }
+  ],
+  "throwAlt": "Example throw: a 5 and a 2",
+  "throwP": "This throw is a <strong>52</strong>. If the last announcement was 51 or lower, you can say “52” truthfully. If it was 53 or higher, you have to lie, e.g. “54”.",
+  "doubtH": "Believe or lift the cup",
+  "doubtLead": "When the cup reaches you, you decide before you look under it.",
+  "dq": "Do you believe the announcement?",
+  "believeH": "Believe",
+  "believeSteps": [
+    "Take the cup and roll again in secret.",
+    "Announce something higher than your neighbour did.",
+    "Pass the cup on."
+  ],
+  "liftH": "Lift the cup",
+  "liftSteps": [
+    "Lift the cup so that everyone can see the dice.",
+    "Is the throw <strong>at least as high</strong> as the announcement? Then you lose a life.",
+    "Is it <strong>lower</strong>? Then the player who announced it loses a life."
+  ],
+  "doubtP": "After the cup has been lifted, the round is over. The player who lost a life starts the next round with a fresh throw and can announce any number.",
+  "doubtNote": "Mäxchen announced: if you lift the cup and it really is a Mäxchen, you lose <strong>two</strong> lives. If it was a lie, the announcer loses one life as usual.",
+  "scoringH": "Lives and the end of the game",
+  "scoringLead": "Every round ends with exactly one player losing a life.",
+  "scoringList": [
+    "Caught lying: the announcer loses <strong>1 life</strong>.",
+    "Wrongly doubted: the player who lifted the cup loses <strong>1 life</strong>.",
+    "Doubted a real Mäxchen: <strong>2 lives</strong>."
+  ],
+  "scoringP": "Whoever has no lives left is out. The last player with lives wins.",
+  "varLead": "Mäxchen is played a little differently at every table. Agree on these before you start.",
+  "variants": [
+    "<strong>Drinking game:</strong> instead of losing a life, take a sip, and nobody is out. All rules and house rules are on the page of the Mäxchen drinking game.",
+    "<strong>Pass a Mäxchen on blindly:</strong> if you believe a Mäxchen, you can’t beat it. You lose a life without lifting the cup, and the next round starts.",
+    "<strong>Pass without rolling:</strong> if you believe the announcement, you may pass the cup on without rolling. You still have to announce something higher. Risky, because you don’t know what is under the cup.",
+    "<strong>Equal is enough or not:</strong> at some tables you may announce the same number again. Then the cup only has to show at least that number.",
+    "<strong>Lift once in the open:</strong> the next player may lift the cup, look at the dice in the open and roll only one of them. This makes bluffing harder.",
+    "<strong>Little Mäxchen:</strong> in Denmark the game is called Mia or Meyer. Some tables there make 31 the “little Mia”: instead of the lowest throw, it becomes the second highest, just below the Mäxchen.",
+    "<strong>Lives:</strong> fewer lives (e.g. 3) make the game faster, more (e.g. 10) make it longer."
+  ],
+  "faq": [
+    {
+      "q": "Is 21 really higher than 66?",
+      "a": "Yes. A 2 and a 1 is the Mäxchen, the highest throw of all – higher than any double. That’s the trick of the game: the lowest-looking numbers are the strongest."
+    },
+    {
+      "q": "What happens if the throw is exactly as high as the announcement?",
+      "a": "Then the announcement was true. The player who lifted the cup loses a life."
+    },
+    {
+      "q": "Do I have to say exactly what I rolled?",
+      "a": "No. You may announce anything that is higher than the last announcement, even if you rolled more. Saying less than you rolled is allowed and sometimes smart."
+    },
+    {
+      "q": "Can I look under the cup before I decide?",
+      "a": "No. You decide to believe or to lift without looking. If you believe, you roll again in secret and only then look."
+    },
+    {
+      "q": "Is Mäxchen the same as Liar’s Dice?",
+      "a": "No. Both are bluffing games with dice, but in Liar’s Dice every player has their own five dice and you bet on all the dice on the table. Mäxchen has only two dice and one cup that goes around."
+    },
+    {
+      "q": "How many players do you need?",
+      "a": "Two players are enough, but it’s most fun with 4 to 8. With more than 10, the cup takes long to come back to you."
+    }
+  ]
+}

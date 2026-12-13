@@ -1,0 +1,16 @@
+{
+  "h": "Mäxchen Trinkspiel auf einen Blick",
+  "ruleH": "21 schlägt alles",
+  "rule": "Eine 2 und eine 1 sind das Mäxchen – der höchste Wurf. Höherer Würfel zuerst: 5 und 2 = 52.",
+  "orderH": "Rangfolge der Würfe",
+  "order": "Normale Würfe 31 bis 65, dann Pasche 11 bis 66, dann das Mäxchen.",
+  "orderAlt": "Rangfolge der Würfe: 31 am niedrigsten, 65, 11, 66, Mäxchen am höchsten",
+  "maexchenName": "Mäxchen",
+  "play": "Heimlich würfeln, etwas Höheres als der Vorgänger ansagen – wahr oder nicht – und den geschlossenen Becher nach links geben.",
+  "doubtH": "Glauben oder aufdecken",
+  "doubt": "Glauben: neu würfeln und höher ansagen. Aufdecken: Wurf mindestens so hoch wie angesagt → du trinkst, niedriger → der Ansager trinkt.",
+  "drinks": "1 Schluck für eine erwischte Lüge oder falsches Anzweifeln, 2 Schlucke für ein angezweifeltes echtes Mäxchen. Niemand scheidet aus.",
+  "safe": "Nur kleine Schlucke, nie Shots. Wasser zählt auch. Wer genug hat, hört auf.",
+  "ctaStratP": "Wann du lügen, wann du aufdecken solltest, und die Chancen jedes Wurfs.",
+  "ctaRulesP": "Alle Regeln mit Hausregeln und FAQ."
+}

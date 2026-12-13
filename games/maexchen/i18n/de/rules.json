@@ -1,0 +1,111 @@
+{
+  "h1": "Mäxchen",
+  "h1sub": "Regeln",
+  "nav": {
+    "values": "Würfe",
+    "how-to-play": "Spielablauf",
+    "doubt": "Aufdecken",
+    "scoring": "Leben"
+  },
+  "setupLead": "Du brauchst zwei Würfel, einen Becher und etwas, um die Leben zu zählen.",
+  "setupList": [
+    "<strong>Zwei Würfel und ein Becher.</strong> Der Becher muss die Würfel ganz verdecken. Ein Bierdeckel obendrauf dient als Deckel.",
+    "<strong>Leben:</strong> Jeder startet mit 6 Leben. Zählt auf Papier, mit Strichen auf einem Bierdeckel oder mit einem dritten Würfel vor jedem Spieler.",
+    "<strong>Wer anfängt:</strong> Jeder würfelt einmal offen, der niedrigste Wurf beginnt. Gespielt wird im Uhrzeigersinn."
+  ],
+  "valuesH": "Die Rangfolge der Würfe",
+  "valuesLead": "Der höhere Würfel wird immer zuerst gelesen: Eine 5 und eine 2 sind 52, nie 25. Von niedrig nach hoch gibt es drei Gruppen.",
+  "normalH": "Normale Würfe",
+  "normalP": "Der niedrigste Wurf ist 31, der höchste normale Wurf ist 65.",
+  "normalAlt": "Normale Würfe von niedrig nach hoch: 31, 32, 41, 42, 43, 51, 52, 53, 54, 61, 62, 63, 64, 65",
+  "doublesH": "Pasche",
+  "doublesP": "Jeder Pasch schlägt jeden normalen Wurf, sogar ein Einser-Pasch schlägt die 65. Unter den Paschen gewinnt der höhere.",
+  "doublesAlt": "Pasche von niedrig nach hoch: 11, 22, 33, 44, 55, 66",
+  "maexchenH": "Das Mäxchen",
+  "maexchenP": "Eine 2 und eine 1 sind das <strong>Mäxchen</strong>, der höchste Wurf überhaupt. Es schlägt sogar den Sechser-Pasch und kann nicht überboten werden.",
+  "maexchenName": "Mäxchen",
+  "maexchenAlt": "Das Mäxchen: eine 2 und eine 1, der höchste Wurf",
+  "playH": "Spielablauf",
+  "playLead": "Du würfelst heimlich, sagst eine Zahl an und gibst den Becher weiter. Jede Ansage muss höher sein als die davor.",
+  "playS": [
+    {
+      "h": "Heimlich würfeln",
+      "p": "Schüttle den Becher, stell ihn umgedreht auf den Tisch und schau so darunter, dass niemand sonst die Würfel sieht."
+    },
+    {
+      "h": "Ansagen",
+      "p": "Sag laut eine Zahl, z. B. „52“. Sie muss <strong>höher</strong> sein als die letzte Ansage. Du darfst die Wahrheit sagen oder lügen. Ist dein Wurf zu niedrig, musst du lügen."
+    },
+    {
+      "h": "Becher weitergeben",
+      "p": "Gib den geschlossenen Becher an den Spieler links von dir weiter. Der darf noch nicht darunterschauen."
+    },
+    {
+      "h": "Glauben oder aufdecken",
+      "p": "Der nächste Spieler entscheidet: Er glaubt die Ansage und spielt weiter, oder er zweifelt sie an und deckt den Becher auf (siehe <a href=\"#doubt\">Aufdecken</a>)."
+    }
+  ],
+  "throwAlt": "Beispielwurf: eine 5 und eine 2",
+  "throwP": "Dieser Wurf ist eine <strong>52</strong>. War die letzte Ansage 51 oder niedriger, kannst du ehrlich „52“ sagen. War sie 53 oder höher, musst du lügen, z. B. „54“.",
+  "doubtH": "Glauben oder aufdecken",
+  "doubtLead": "Kommt der Becher zu dir, entscheidest du, bevor du darunterschaust.",
+  "dq": "Glaubst du die Ansage?",
+  "believeH": "Glauben",
+  "believeSteps": [
+    "Nimm den Becher und würfle heimlich neu.",
+    "Sag etwas Höheres an als dein Vorgänger.",
+    "Gib den Becher weiter."
+  ],
+  "liftH": "Aufdecken",
+  "liftSteps": [
+    "Heb den Becher hoch, sodass alle die Würfel sehen.",
+    "Ist der Wurf <strong>mindestens so hoch</strong> wie die Ansage? Dann verlierst du ein Leben.",
+    "Ist er <strong>niedriger</strong>? Dann verliert der Ansager ein Leben."
+  ],
+  "doubtP": "Nach dem Aufdecken ist die Runde vorbei. Wer ein Leben verloren hat, beginnt die nächste Runde mit einem neuen Wurf und darf jede Zahl ansagen.",
+  "doubtNote": "Mäxchen angesagt: Deckst du auf und es ist wirklich ein Mäxchen, verlierst du <strong>zwei</strong> Leben. War es gelogen, verliert der Ansager wie üblich ein Leben.",
+  "scoringH": "Leben und Spielende",
+  "scoringLead": "Jede Runde endet damit, dass genau ein Spieler ein Leben verliert.",
+  "scoringList": [
+    "Beim Lügen erwischt: Der Ansager verliert <strong>1 Leben</strong>.",
+    "Zu Unrecht angezweifelt: Wer aufgedeckt hat, verliert <strong>1 Leben</strong>.",
+    "Ein echtes Mäxchen angezweifelt: <strong>2 Leben</strong>."
+  ],
+  "scoringP": "Wer keine Leben mehr hat, scheidet aus. Wer als Letzter noch Leben hat, gewinnt.",
+  "varLead": "Mäxchen wird an jedem Tisch ein bisschen anders gespielt. Sprecht das vorher ab.",
+  "variants": [
+    "<strong>Als Trinkspiel:</strong> Statt ein Leben zu verlieren, nimmst du einen Schluck, und niemand scheidet aus. Alle Regeln und Hausregeln stehen beim Mäxchen Trinkspiel.",
+    "<strong>Mäxchen blind weitergeben:</strong> Glaubst du ein Mäxchen, kannst du es nicht überbieten. Du verlierst ein Leben, ohne aufzudecken, und die nächste Runde beginnt.",
+    "<strong>Ohne Würfeln weitergeben:</strong> Glaubst du die Ansage, darfst du den Becher weitergeben, ohne neu zu würfeln. Du musst trotzdem etwas Höheres ansagen. Riskant, weil du nicht weißt, was unter dem Becher liegt.",
+    "<strong>Gleich reicht oder nicht:</strong> An manchen Tischen darf man dieselbe Zahl noch einmal ansagen. Dann muss der Becher nur mindestens diese Zahl zeigen.",
+    "<strong>Einmal offen nachwürfeln:</strong> Der nächste Spieler darf den Becher anheben, die Würfel offen ansehen und nur einen davon neu würfeln. Das macht Bluffen schwerer.",
+    "<strong>Kleines Mäxchen:</strong> In Dänemark heißt das Spiel Mia oder Meyer. Dort macht man die 31 oft zum „kleinen Mia“: Sie ist dann nicht der niedrigste, sondern der zweithöchste Wurf, direkt unter dem Mäxchen.",
+    "<strong>Leben:</strong> Weniger Leben (z. B. 3) machen das Spiel schneller, mehr (z. B. 10) länger."
+  ],
+  "faq": [
+    {
+      "q": "Ist 21 wirklich höher als 66?",
+      "a": "Ja. Eine 2 und eine 1 sind das Mäxchen, der höchste Wurf überhaupt – höher als jeder Pasch. Das ist der Witz am Spiel: Die kleinsten Zahlen sind die stärksten."
+    },
+    {
+      "q": "Was passiert, wenn der Wurf genau so hoch ist wie die Ansage?",
+      "a": "Dann war die Ansage wahr. Wer aufgedeckt hat, verliert ein Leben."
+    },
+    {
+      "q": "Muss ich genau das ansagen, was ich gewürfelt habe?",
+      "a": "Nein. Du darfst alles ansagen, was höher ist als die letzte Ansage, auch wenn du mehr gewürfelt hast. Weniger zu sagen, als du hast, ist erlaubt und oft schlau."
+    },
+    {
+      "q": "Darf ich unter den Becher schauen, bevor ich entscheide?",
+      "a": "Nein. Du entscheidest, ohne zu schauen, ob du glaubst oder aufdeckst. Glaubst du, würfelst du heimlich neu und schaust erst dann."
+    },
+    {
+      "q": "Ist Mäxchen dasselbe wie Liar’s Dice?",
+      "a": "Nein. Beides sind Bluffspiele mit Würfeln, aber bei Liar’s Dice hat jeder Spieler eigene fünf Würfel, und man wettet auf alle Würfel am Tisch. Bei Mäxchen gibt es nur zwei Würfel und einen Becher, der reihum geht."
+    },
+    {
+      "q": "Wie viele Spieler braucht man?",
+      "a": "Zwei reichen, am meisten Spaß macht es mit 4 bis 8. Mit mehr als 10 dauert es lange, bis der Becher wieder bei dir ist."
+    }
+  ]
+}

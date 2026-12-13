@@ -1,0 +1,43 @@
+{
+  "slug": "maexchen-trinkspiel",
+  "name": "Mäxchen Trinkspiel",
+  "category": "drinking",
+  "status": "draft",
+  "languages": ["en", "de"],
+  "pages": ["rules", "strategy", "quickstart"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": "setupList" }] },
+    { "id": "values", "h": "valuesH", "lead": "valuesLead", "content": [
+      { "sub": "normalH" }, { "p": "normalP" }, { "figure": "normal" },
+      { "sub": "doublesH" }, { "p": "doublesP" }, { "figure": "doubles" },
+      { "sub": "maexchenH" }, { "p": "maexchenP" }, { "figure": "maexchen" }
+    ] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }, { "figure": "throw" }, { "p": "throwP" }] },
+    { "id": "doubt", "h": "doubtH", "lead": "doubtLead", "content": [{ "figure": "decide" }, { "p": "doubtP" }] },
+    { "id": "drinks", "h": "drinksH", "lead": "drinksLead", "content": [{ "list": "drinksList" }, { "p": "drinksP" }] },
+    { "id": "safe", "h": "safeH", "lead": "safeLead", "content": [{ "figure": "safe" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "odds", "h": "oddsH", "lead": "oddsLead", "content": [{ "figure": "odds" }, { "p": "oddsP" }] },
+    { "id": "tips", "h": "tipsH", "lead": "tipsLead", "content": [{ "strats": "tipsItems" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "21" },
+      { "block": "orderH", "text": "order", "content": [{ "figure": "order" }] },
+      { "block": "/rules.playH", "text": "play" },
+      { "block": "doubtH", "text": "doubt" },
+      { "block": "/rules.drinksH", "text": "drinks" },
+      { "block": "/rules.safeH", "text": "safe" }
+    ]
+  },
+  "related": ["maexchen"],
+  "players": { "min": 3, "max": 10 },
+  "duration": "15–30 min",
+  "factsheet": { "scales": [["luck", "skill", 40], ["easy", "complex", 15], ["kids", "adults", 100]], "people": [2, 3] }
+}
