@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "odds": "Odds",
+    "announce": "Announcing",
+    "doubt": "Doubting"
+  },
+  "h1": "Mäxchen strategy",
+  "h1sub": "",
+  "sub": "Luck decides your throw, but you decide what you say and when you lift the cup. With the odds and a little poker face, you lose far fewer lives.",
+  "principle": "Every announcement makes the next turn harder. Your job is to pass on an announcement that is believable – and to doubt at the right moment.",
+  "principleItems": [
+    "<strong>Know the odds:</strong> half of all throws are 61 or higher. Above 65, lying gets risky fast.",
+    "<strong>Don’t go higher than you need:</strong> a small step makes it easier for your neighbour – and for you when the cup comes back.",
+    "<strong>Watch your neighbour:</strong> how long does the player look under the cup? Does the voice change? Most players have a tell."
+  ],
+  "oddsH": "The odds",
+  "oddsLead": "There are 36 possible throws. Every double comes up in 1 of 36 throws, every other number in 2 of 36 (5 and 2 or 2 and 5).",
+  "oddsGoal": "roll higher than {value}",
+  "oddsP": "When you believe an announcement, you need a new throw that is <strong>higher</strong>. After a 54 that works exactly half the time. After a 65 only in about one throw out of five – then you probably have to lie.",
+  "announceH": "Announcing",
+  "announceLead": "What you say matters more than what you rolled.",
+  "announceItems": [
+    "<strong>Tell the truth when it’s enough:</strong> if your throw beats the last announcement, say it or a little less. A true announcement can’t cost you a life.",
+    "<strong>Say less than you rolled:</strong> rolled a 66 after a 52? Announce 53 or 61. You stay safe, and your neighbour has an easy time – which helps you next round.",
+    "<strong>Lie small:</strong> if you have to lie, go just one step higher. “54” after “53” sounds more honest than a sudden double.",
+    "<strong>Use doubles as a bluff:</strong> low doubles like 11 or 22 sound believable and are a good lie after a 65.",
+    "<strong>Don’t announce a Mäxchen without having it:</strong> almost everyone lifts the cup after a Mäxchen. A real one costs the doubter two lives – a fake one costs you."
+  ],
+  "doubtH": "Doubting",
+  "doubtLead": "Lifting the cup is a bet that your neighbour is lying.",
+  "doubtItems": [
+    "<strong>Doubt high announcements:</strong> after 66 you have only a 6 % chance of beating it yourself. Lifting is almost always better.",
+    "<strong>Believe low announcements:</strong> up to 53 you will beat the number with a new throw more often than not.",
+    "<strong>Count the steps:</strong> if the announcement jumped far above the last one, it’s often a lie. Small steps are usually true.",
+    "<strong>Think about the Mäxchen:</strong> a real Mäxchen comes up in only 1 of 18 throws. Still, a doubted Mäxchen costs two lives – so lift when the player has no reason to be honest."
+  ],
+  "mistakes": [
+    "Always announcing exactly what you rolled – you make it hard for yourself when the cup comes back.",
+    "Jumping straight to a double when a small step would do.",
+    "Believing a 65 or a double and then having to lie yourself.",
+    "Forgetting that 21 is the highest throw and 31 the lowest.",
+    "Looking under the cup before deciding to believe or lift."
+  ],
+  "ctaQuickP": "The order of the throws and the rules on one screen.",
+  "ctaRulesP": "Order of the throws, doubting, lives and variants."
+}

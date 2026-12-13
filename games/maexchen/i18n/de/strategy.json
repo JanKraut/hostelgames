@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "odds": "Chancen",
+    "announce": "Ansagen",
+    "doubt": "Aufdecken"
+  },
+  "h1": "Mäxchen Strategie",
+  "h1sub": "",
+  "sub": "Dein Wurf ist Glück, aber was du ansagst und wann du aufdeckst, entscheidest du. Mit den Chancen im Kopf und etwas Pokerface verlierst du viel weniger Leben.",
+  "principle": "Jede Ansage macht den nächsten Zug schwerer. Deine Aufgabe: eine glaubwürdige Ansage weitergeben – und im richtigen Moment aufdecken.",
+  "principleItems": [
+    "<strong>Kenne die Chancen:</strong> Die Hälfte aller Würfe ist 61 oder höher. Über 65 wird Lügen schnell riskant.",
+    "<strong>Nicht höher als nötig:</strong> Ein kleiner Schritt macht es deinem Nachbarn leichter – und dir, wenn der Becher zurückkommt.",
+    "<strong>Beobachte deinen Nachbarn:</strong> Wie lange schaut er unter den Becher? Ändert sich die Stimme? Fast jeder hat ein Zeichen."
+  ],
+  "oddsH": "Die Chancen",
+  "oddsLead": "Es gibt 36 mögliche Würfe. Jeder Pasch fällt in 1 von 36 Würfen, jede andere Zahl in 2 von 36 (5 und 2 oder 2 und 5).",
+  "oddsGoal": "höher als {value} würfeln",
+  "oddsP": "Glaubst du eine Ansage, brauchst du einen neuen Wurf, der <strong>höher</strong> ist. Nach einer 54 klappt das genau in der Hälfte der Fälle. Nach einer 65 nur noch etwa in einem von fünf Würfen – dann musst du wahrscheinlich lügen.",
+  "announceH": "Ansagen",
+  "announceLead": "Was du sagst, zählt mehr als das, was du gewürfelt hast.",
+  "announceItems": [
+    "<strong>Die Wahrheit sagen, wenn sie reicht:</strong> Schlägt dein Wurf die letzte Ansage, sag ihn oder etwas weniger. Eine wahre Ansage kann dich kein Leben kosten.",
+    "<strong>Weniger sagen, als du hast:</strong> Nach einer 52 einen Sechser-Pasch gewürfelt? Sag 53 oder 61. Du bist sicher, und dein Nachbar hat es leicht – das hilft dir in der nächsten Runde.",
+    "<strong>Klein lügen:</strong> Musst du lügen, geh nur einen Schritt höher. „54“ nach „53“ klingt ehrlicher als ein plötzlicher Pasch.",
+    "<strong>Pasche als Bluff:</strong> Kleine Pasche wie 11 oder 22 klingen glaubwürdig und sind eine gute Lüge nach einer 65.",
+    "<strong>Kein Mäxchen ansagen, das du nicht hast:</strong> Nach einem Mäxchen deckt fast jeder auf. Ein echtes kostet den Zweifler zwei Leben – ein falsches kostet dich."
+  ],
+  "doubtH": "Aufdecken",
+  "doubtLead": "Aufdecken ist eine Wette darauf, dass dein Nachbar lügt.",
+  "doubtItems": [
+    "<strong>Hohe Ansagen anzweifeln:</strong> Nach einer 66 hast du selbst nur 6 % Chance, sie zu überbieten. Aufdecken ist fast immer besser.",
+    "<strong>Niedrige Ansagen glauben:</strong> Bis 53 überbietest du die Zahl mit einem neuen Wurf öfter, als du scheiterst.",
+    "<strong>Zähl die Schritte:</strong> Springt die Ansage weit über die letzte, ist sie oft gelogen. Kleine Schritte stimmen meistens.",
+    "<strong>Denk ans Mäxchen:</strong> Ein echtes Mäxchen fällt nur in 1 von 18 Würfen. Trotzdem kostet ein angezweifeltes Mäxchen zwei Leben – deck also auf, wenn der Spieler keinen Grund hatte, ehrlich zu sein."
+  ],
+  "mistakes": [
+    "Immer genau das ansagen, was man gewürfelt hat – das macht es dir selbst schwer, wenn der Becher zurückkommt.",
+    "Gleich auf einen Pasch springen, wo ein kleiner Schritt reichen würde.",
+    "Eine 65 oder einen Pasch glauben und dann selbst lügen müssen.",
+    "Vergessen, dass 21 der höchste und 31 der niedrigste Wurf ist.",
+    "Unter den Becher schauen, bevor man sich fürs Glauben oder Aufdecken entschieden hat."
+  ],
+  "ctaQuickP": "Rangfolge der Würfe und Regeln auf einem Bildschirm.",
+  "ctaRulesP": "Rangfolge der Würfe, Aufdecken, Leben und Varianten."
+}

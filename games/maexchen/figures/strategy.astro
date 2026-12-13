@@ -1,0 +1,8 @@
+---
+// Sonderfälle der Strategieseite: Chancen, eine Ansage zu überbieten. Aufruf in game.json
+// ({ "figure": "odds" } in "strategySections"); Daten in figures.js.
+import { Odds } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+---
+{name === "odds" && <Odds items={figures.odds(t)} />}

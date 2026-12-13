@@ -1,0 +1,72 @@
+{
+  "h": "Kurzes Quiz",
+  "lead": "Kennst du die Rangfolge der Würfe? Ja oder nein?",
+  "next": "Nächste Frage",
+  "questions": [
+    {
+      "q": "Ist das ein Mäxchen?",
+      "a": true,
+      "why": "Eine 2 und eine 1 sind das Mäxchen, der höchste Wurf.",
+      "dice": [2, 1]
+    },
+    {
+      "q": "Wird dieser Wurf als 35 angesagt?",
+      "a": false,
+      "why": "Der höhere Würfel kommt immer zuerst: Das ist eine 53.",
+      "dice": [3, 5]
+    },
+    {
+      "q": "Ist das der niedrigste Wurf im Spiel?",
+      "a": true,
+      "why": "31 ist der niedrigste Wurf. Die 21 wäre als Zahl kleiner, ist aber das Mäxchen.",
+      "dice": [3, 1]
+    },
+    {
+      "q": "Der Becher wird aufgedeckt. Verliert der Zweifler ein Leben?",
+      "a": true,
+      "why": "Ein Einser-Pasch schlägt jeden normalen Wurf, ist also höher als 65. Die Ansage war wahr.",
+      "dice": [1, 1],
+      "claim": "Angesagt: 65"
+    },
+    {
+      "q": "Der Becher wird aufgedeckt. Verliert der Zweifler ein Leben?",
+      "a": true,
+      "why": "Der Wurf ist genau so hoch wie die Ansage. Gleich zählt als wahr.",
+      "dice": [4, 3],
+      "claim": "Angesagt: 43"
+    },
+    {
+      "q": "Der Becher wird aufgedeckt. Verliert der Zweifler ein Leben?",
+      "a": false,
+      "why": "65 ist der höchste normale Wurf, aber jeder Pasch ist höher. Der Ansager hat gelogen und verliert ein Leben.",
+      "dice": [6, 5],
+      "claim": "Angesagt: 11"
+    },
+    {
+      "q": "Der Becher wird aufgedeckt. Verliert der Ansager ein Leben?",
+      "a": true,
+      "why": "Ein Sechser-Pasch ist hoch, aber das Mäxchen ist höher. Der Ansager hat gelogen.",
+      "dice": [6, 6],
+      "claim": "Angesagt: Mäxchen"
+    },
+    {
+      "q": "Der Becher wird aufgedeckt. Verliert der Zweifler zwei Leben?",
+      "a": true,
+      "why": "Es ist wirklich ein Mäxchen. Wer ein echtes Mäxchen anzweifelt, verliert zwei Leben.",
+      "dice": [1, 2],
+      "claim": "Angesagt: Mäxchen"
+    },
+    {
+      "q": "Dein Vorgänger hat 62 angesagt. Du hast das gewürfelt. Darfst du 61 ansagen?",
+      "a": false,
+      "why": "Jede Ansage muss höher sein als die davor. Du musst 63 oder mehr sagen – hier also lügen.",
+      "dice": [6, 1]
+    },
+    {
+      "q": "Schlägt dieser Wurf eine 64?",
+      "a": true,
+      "why": "Jeder Pasch, sogar ein Zweier-Pasch, ist höher als jeder normale Wurf.",
+      "dice": [2, 2]
+    }
+  ]
+}

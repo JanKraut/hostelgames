@@ -1,0 +1,42 @@
+{
+  "slug": "maexchen",
+  "name": "Mäxchen",
+  "category": "dice",
+  "status": "draft",
+  "languages": ["en", "de"],
+  "pages": ["rules", "strategy", "quickstart"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": "setupList" }] },
+    { "id": "values", "h": "valuesH", "lead": "valuesLead", "content": [
+      { "sub": "normalH" }, { "p": "normalP" }, { "figure": "normal" },
+      { "sub": "doublesH" }, { "p": "doublesP" }, { "figure": "doubles" },
+      { "sub": "maexchenH" }, { "p": "maexchenP" }, { "figure": "maexchen" }
+    ] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }, { "figure": "throw" }, { "p": "throwP" }] },
+    { "id": "doubt", "h": "doubtH", "lead": "doubtLead", "content": [{ "figure": "decide" }, { "p": "doubtP" }, { "note": "doubtNote" }] },
+    { "id": "scoring", "h": "scoringH", "lead": "scoringLead", "content": [{ "list": "scoringList" }, { "p": "scoringP" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "odds", "h": "oddsH", "lead": "oddsLead", "content": [{ "figure": "odds" }, { "p": "oddsP" }] },
+    { "id": "announce", "h": "announceH", "lead": "announceLead", "content": [{ "strats": "announceItems" }] },
+    { "id": "doubt", "h": "doubtH", "lead": "doubtLead", "content": [{ "strats": "doubtItems" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "21" },
+      { "block": "orderH", "text": "order", "content": [{ "figure": "order" }] },
+      { "block": "/rules.playH", "text": "play" },
+      { "block": "doubtH", "text": "doubt" },
+      { "block": "endH", "text": "end" }
+    ]
+  },
+  "related": [],
+  "players": { "min": 2, "max": 10 },
+  "duration": "10–20 min",
+  "factsheet": { "scales": [["luck", "skill", 45], ["easy", "complex", 15], ["chill", "party", 80]], "people": [2, 3] }
+}

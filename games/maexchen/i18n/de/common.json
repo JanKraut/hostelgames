@@ -1,0 +1,25 @@
+{
+  "h1": "Mäxchen",
+  "tagline": "Zwei Würfel, ein Becher und jede Menge Lügen",
+  "sub": "Ein Bluffspiel mit zwei Würfeln und einem Becher: heimlich würfeln, eine Zahl ansagen – ob sie stimmt oder nicht – und den Becher weitergeben. Wer beim Lügen erwischt wird oder die Wahrheit anzweifelt, verliert ein Leben.",
+  "goal": "<strong>Ziel:</strong> keine Leben verlieren – gut bluffen und die Lügen der anderen durchschauen.",
+  "seo": {
+    "rulesT": "Mäxchen Regeln – So geht das Würfel-Bluffspiel",
+    "rulesD": "Mäxchen (auch Meiern oder Mäxle) erklärt: Rangfolge der Würfe, Spielzug, Anzweifeln, Leben, Varianten und FAQ.",
+    "strategyT": "Mäxchen Strategie – Tipps zum Bluffen und Aufdecken",
+    "strategyD": "Mäxchen Strategie: die Chancen jeder Ansage, wann du lügen und wann du aufdecken solltest, und die häufigsten Fehler.",
+    "quickT": "Mäxchen Kurzanleitung – Spickzettel",
+    "quickD": "Mäxchen auf einen Blick, auf einem Bildschirm: Rangfolge der Würfe, Spielzug, Aufdecken und Leben."
+  },
+  "info": {
+    "players1": "2–4",
+    "mode1": "schnell, Mann gegen Mann",
+    "players2": "5–10",
+    "mode2": "laute Partyrunde",
+    "timeN": "15",
+    "similar": "Liar’s Dice, Bullshit, Jule",
+    "gearN": "2",
+    "gearAlt": "Zwei Würfel und ein Becher",
+    "intro": "Mäxchen (auch Meiern, Mäxle oder Meier) ist ein Klassiker aus Kneipe und WG-Küche. Du brauchst nur zwei Würfel und einen Becher – ein Bierdeckel obendrauf dient als Deckel. Der höchste Wurf ist das Mäxchen: eine 2 und eine 1."
+  }
+}

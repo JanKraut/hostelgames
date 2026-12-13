@@ -1,0 +1,25 @@
+{
+  "h1": "Mäxchen",
+  "tagline": "Two dice, one cup and a lot of lying",
+  "sub": "A bluffing game with two dice and a cup: roll in secret, announce a number – true or not – and pass the cup on. Whoever gets caught lying, or doubts the truth, loses a life.",
+  "goal": "<strong>The goal:</strong> don’t lose your lives – bluff well and spot the lies of the others.",
+  "seo": {
+    "rulesT": "Mäxchen Rules – How to Play the Dice Bluffing Game",
+    "rulesD": "How to play Mäxchen (also Meier or Mia): order of the throws, a turn, doubting, lives, variants and FAQ.",
+    "strategyT": "Mäxchen Strategy – Tips for Bluffing and Doubting",
+    "strategyD": "Mäxchen strategy: the odds of every announcement, when to lie, when to lift the cup and the most common mistakes.",
+    "quickT": "Mäxchen Quick Start – Cheat Sheet",
+    "quickD": "Mäxchen at a glance on one screen: order of the throws, a turn, doubting and lives."
+  },
+  "info": {
+    "players1": "2–4",
+    "mode1": "quick, head to head",
+    "players2": "5–10",
+    "mode2": "loud party round",
+    "timeN": "15",
+    "similar": "Liar’s Dice, Bullshit, Jule",
+    "gearN": "2",
+    "gearAlt": "Two dice and a cup",
+    "intro": "Mäxchen (also called Meier, Meiern or Mia) is a classic German bar and party game. You only need two dice and a cup – a coaster on top works as a lid. The highest throw is the Mäxchen: a 2 and a 1."
+  }
+}
