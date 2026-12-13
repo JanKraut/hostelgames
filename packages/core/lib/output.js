@@ -69,7 +69,7 @@ export function copiedFiles(site, dirs = siteDirs()) {
   const pages = site.game?.pages ?? [];
   const files = PUBLISHED.filter((file) => !ONLY_WITH[file] || pages.includes(ONLY_WITH[file])).map((file) => [join(CORE_ASSETS, file), `assets/core/${file.split("/").pop()}`]);
   // QR code library (MIT) for the share box
-  files.push([require.resolve("qrcode-generator/qrcode.js"), "assets/core/qrcode.js"]);
+  files.push([require.resolve("qrcode-generator"), "assets/core/qrcode.js"]);
   for (const [file, source] of fontFiles(fonts)) files.push([source, `assets/core/fonts/${file}`]);
   if (existsSync(assets)) files.push([assets, "assets"]);
   // Classic favicon at the site root (16, 32, 48 px), which search engines look for.

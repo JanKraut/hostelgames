@@ -20,7 +20,7 @@
 // Data in en.md (date, games, draft) counts for every language. Template: docs/vorlage-guide-artikel.md.
 // Plain functions, independent of the static site generator (Markdown with markdown-it, front matter with js-yaml).
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import yaml from "js-yaml";
+import { JSON_SCHEMA, load as loadYaml } from "js-yaml";
 import MarkdownIt from "markdown-it";
 
 export const GUIDE_DIR = new URL("../guide/", import.meta.url);
@@ -45,7 +45,7 @@ function markdownFor(withPrefix) {
 export function readArticleFile(text, where = "") {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(text);
   if (!match) throw new Error(`${where}: starts without front matter (--- … ---)`);
-  const meta = yaml.load(match[1], { schema: yaml.JSON_SCHEMA }) ?? {};
+  const meta = loadYaml(match[1], { schema: JSON_SCHEMA }) ?? {};
   return { meta, body: match[2] };
 }
 
