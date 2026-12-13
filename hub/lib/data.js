@@ -13,7 +13,7 @@ import { LANGUAGES, LANGUAGE_CODES, createLanguages } from "@hostelgames/core/la
 import { hubRoutes, translatedSubpaths } from "@hostelgames/core/routes";
 import { GUIDE_DIR, guideArticles, guideRoutes } from "./guide.js";
 import { PAGES, PAGE_KEYS, TYPES, pageProblems, shownPages } from "./pages.js";
-import { hubView } from "./view.js";
+import { hubView, siteAddress } from "./view.js";
 
 const HUB_JSON = new URL("../hub.json", import.meta.url);
 const HUB_I18N = new URL("../i18n/", import.meta.url);
@@ -255,7 +255,7 @@ export function hubData(site) {
     const routes = hubpages.routes;
     // Guide: articles from hub/guide/ below the folder of the page "guide" (only if the site builds it)
     const articles = hubpages.list.some((page) => page.key === "guide")
-      ? guideArticles(languages, { dir: GUIDE_DIR, indexable: site.indexable, gameSlugs: all.map((game) => game.slug), withPrefix: site.withPrefix })
+      ? guideArticles(languages, { dir: GUIDE_DIR, indexable: site.indexable, gameSlugs: all.map((game) => game.slug), withPrefix: siteAddress(site, all) })
       : [];
     const guide = { articles, routes: articles.length ? guideRoutes(languages, articles, hubpages.subpaths("guide")) : [] };
     const data = {
