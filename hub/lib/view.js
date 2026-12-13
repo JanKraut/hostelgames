@@ -263,6 +263,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
             sheets: cat.sheets.length ? { href: `${url("sheets", lang)}#${cat.key}`, label: cat.sheets.length > 1 ? m.sheets : m.sheet } : null,
             // Dice games: a note "no pen needed", printable score sheets and (no featured game yet) the online dice
             dice: cat.key === "dice",
+            print: url("print", lang),
             featured,
             all: { href: url(cat.key, lang), label: m.all[cat.key] },
           };
@@ -369,6 +370,32 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         sections,
         next: page.next ? [[texts[page.next.h], texts[page.next.p], lang.path, texts[page.next.btn]]] : null,
       };
+    },
+
+    /** Printables (HubFigures.astro printables, downloads of the page in the register): one card per download
+     *  with its preview (in the page's language, else English) and one PDF button per language – the page's
+     *  language first, then English; a game with an online score sheet gets a link to it. */
+    printables(route, lang) {
+      const p = lang.t[route.key];
+      return (route.page.downloads ?? []).map((d) => {
+        const own = d.files[lang.code] ? lang.code : "en";
+        const codes = [own, ...Object.keys(d.files).filter((code) => code !== own).sort((a, b) => (a === "en" ? -1 : b === "en" ? 1 : a.localeCompare(b)))];
+        const game = d.game ? games.find((g) => g.slug === d.game) : null;
+        return {
+          key: d.key,
+          ...p.items[d.key],
+          preview: `/assets/print/${d.files[own]}.png`,
+          // Preview 400 px wide, height from the paper (A4 210 × 297 mm, A5 148 × 210 mm)
+          height: Math.round(d.paper === "A5" ? (400 * 210) / 148 : (400 * 297) / 210),
+          files: codes.map((code, i) => ({
+            href: `/assets/print/${d.files[code]}.pdf`,
+            label: fill(p.pdfIn, { language: p.languages[code] }),
+            lang: code,
+            main: i === 0,
+          })),
+          online: game?.pages.includes("scoresheet") ? { href: gameHref(game, lang, site, "scoresheet/"), label: p.online } : null,
+        };
+      });
     },
 
     /** Offline page: adding to the home screen on iPhone and Android (HubFigures.astro homeScreen). */

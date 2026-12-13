@@ -25,6 +25,7 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | `hub/components/HubNav.astro`, `HubMenu.astro` | Menü von hostelgames.com (breit: Finden, Karten-, Würfel-, Trinkspiele, Mehr; Handy: Burger). Inhalt der Spielkategorien `MENU` in `hub/lib/data.js`, Texte in `menu.json`; Einträge ohne fertige Seite haben noch keinen Link |
 | `scripts/new-game/` | Legt ein neues Spiel an (`npm run new-game`): `index.js`, Vorlage `template/`, Spielfamilien `families.js` und `families/` |
 | `scripts/run.js`, `scripts/build-all.js` | Starten Prüfung, Build, Dev-Server und Tests eines Spiels oder des Hubs (`npm run build -- <slug|hub>` usw.) bzw. bauen alles nach `_site/`; Befehle gemeinsam in `scripts/lib/sites.js`, Astro über `scripts/astro.js` |
+| `scripts/printables/` | Druckvorlagen (`npm run printables`): Spielblöcke als PDF mit Vorschaubild nach `hub/assets/print/`, Texte in `texts.js` |
 | `scripts/compare/` | Vergleichsstand (`npm run compare`): baut einen älteren Stand und den Arbeitsstand und vergleicht beide |
 | `scripts/readme-games.js` | Schreibt die Tabelle „Alle Spiele“ aus den `game.json`-Dateien |
 | `scripts/ci/` | `plan.js` (mit Tests) bestimmt, welche Spiele getestet und deployt werden (geänderte Dateien) |
@@ -95,6 +96,7 @@ npm run serve                # _site/ ansehen: http://localhost:8080/hostelgames
 npm run check -- shithead    # Übersetzungen eines Spiels prüfen (ohne Namen: alle + README-Tabelle)
 npm test -- shithead         # Tests eines Spiels (vorher bauen); npm test -- hub für hostelgames.com; ohne Namen: alle
 npm run new-game -- skat --name "Skat"   # neues Spiel anlegen, siehe unten
+npm run printables           # Spielblöcke zum Ausdrucken neu erzeugen (PDF + Vorschau)
 npm run compare              # Build von main gegen den Arbeitsstand vergleichen, siehe unten
 ```
 

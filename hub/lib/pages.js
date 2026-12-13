@@ -14,8 +14,8 @@
 
 /**
  * Types of page, each with one page component of the same name in hub/pages/ (<type>.astro):
- *   info-page              info page from its sections: sections, optional next (box at the end) and
- *                          script (/assets/<script>, e.g. a tool on the page)
+ *   info-page              info page from its sections: sections, optional next (box at the end),
+ *                          script (/assets/<script>, e.g. a tool on the page) and downloads (printables)
  *   games-with-tag         every game with one tag: tag, optional soon (games without a folder yet)
  *   games-in-category      a main category: tag = category; games coming soon from the menu (MENU in data.js)
  *   games-a-z              all games A–Z with filter buttons
@@ -72,6 +72,22 @@ export const PAGES = [
       "faq",
     ],
   },
+  {
+    key: "print",
+    type: "info-page",
+    sections: [
+      { id: "downloads", nav: "downloadsNav", figure: "printables" },
+      { id: "tips", nav: "tipsNav", h: "tipsH", content: [{ list: "tips" }] },
+      "faq",
+    ],
+    // The PDFs (and a preview picture each) in hub/assets/print/<file>.pdf / .png, made by `npm run printables`
+    // (scripts/printables/, file names there in texts.js). paper: A4 or A5 (preview 400 px wide); files: file name per language; game: a game whose
+    // online score sheet is linked too. Texts: print.items.<key> { h, p, meta }.
+    downloads: [
+      { key: "kniffel", game: "kniffel", paper: "A5", files: { en: "hostelgames-kniffel-score-sheet", de: "hostelgames-kniffelblock" } },
+      { key: "sheet", paper: "A4", files: { en: "hostelgames-score-sheet", de: "hostelgames-punkteblock" } },
+    ],
+  },
   { key: "allGames", type: "games-a-z" },
   { key: "quick", type: "games-with-tag", tag: "quick" },
   { key: "two", type: "games-with-tag", tag: "two" },
@@ -111,7 +127,7 @@ export const MORE_MENU = [
   {
     h: "learnH",
     items: [
-      { icon: "print", label: "print", sub: "printSub" },
+      { icon: "print", label: "print", sub: "printSub", page: "print" },
       { icon: "quiz", label: "quiz", sub: "quizSub" },
     ],
   },
@@ -132,7 +148,7 @@ export const FOOTER = {
     { label: "whoStarts", page: "whoStarts" },
     { label: "sheetsOnline", page: "sheets" },
     { label: "offline", page: "offline" },
-    { label: "print" },
+    { label: "print", page: "print" },
     { label: "quiz" },
   ],
 };
@@ -153,6 +169,7 @@ export function pageProblems(pages = PAGES) {
     if (!TYPES.includes(page.type)) problems.push(`${page.key}: unknown type "${page.type}" (${TYPES.join(", ")})`);
     if (["games-with-tag", "games-in-category"].includes(page.type) && !page.tag) problems.push(`${page.key}: type ${page.type} needs a tag`);
     if (page.type === "info-page" && !page.sections?.length) problems.push(`${page.key}: an info page needs sections`);
+    for (const d of page.downloads ?? []) if (!d.files?.en) problems.push(`${page.key}: download ${d.key} needs an English file`);
   }
   for (const item of [...MORE_MENU.flatMap((g) => g.items), ...FOOTER.helpers]) {
     if (item.page && !keys.has(item.page)) problems.push(`menu/footer: no page "${item.page}"`);

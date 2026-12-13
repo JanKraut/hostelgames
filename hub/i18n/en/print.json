@@ -1,0 +1,56 @@
+{
+  "slug": "printables",
+  "seoT": "Printable score sheets: Kniffel & universal score pad (PDF) | Hostelgames",
+  "seoD": "Free score sheets to print: Kniffel in A5 and a score pad for any game with 8 players and 20 rounds. PDF in English and German.",
+  "h1": "Printables",
+  "sub": "Score sheets as PDF – print them at the hostel reception, pass them round the table, done. Free, no sign-up.",
+  "downloadsNav": "Downloads",
+  "tipsNav": "Printing tips",
+  "faqNav": "FAQ",
+  "pdfIn": "PDF · {language}",
+  "languages": {
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "online": "Rather on your phone? Open the online score sheet",
+  "items": {
+    "kniffel": {
+      "h": "Kniffel score sheet",
+      "meta": "A5 · up to 6 players",
+      "p": "All boxes from Ones to Chance, with a short hint next to each one: what counts, how many points. Bonus, totals and grand total have their own rows.",
+      "alt": "Preview of the Kniffel score sheet"
+    },
+    "sheet": {
+      "h": "Score sheet for any game",
+      "meta": "A4 · up to 8 players · 20 rounds",
+      "p": "For every game without its own sheet: Cabo, Cambio, Schafkopf, Rummy and anything else you keep score in. A stronger line after every fifth round helps you keep track.",
+      "alt": "Preview of the universal score sheet"
+    }
+  },
+  "tipsH": "Printing tips",
+  "tips": [
+    "<strong>Actual size:</strong> print at 100 % (“Actual size”), not “Fit to page”, so the boxes keep their size.",
+    "<strong>Two Kniffel sheets on one A4 page:</strong> choose “2 pages per sheet” and cut the page in half.",
+    "<strong>Black and white is fine:</strong> the sheets work without colour too.",
+    "<strong>One sheet for the whole group:</strong> each player gets a column – write the names in the top row."
+  ],
+  "faqH": "Frequently asked questions",
+  "faq": [
+    {
+      "q": "Are the sheets free?",
+      "a": "Yes. Download, print and copy them as often as you like – for your group, your hostel or your bar."
+    },
+    {
+      "q": "What is the QR code on the sheet?",
+      "a": "It leads to hostelgames.com, where you find the rules of every game – handy when someone at the table doesn’t know them yet."
+    },
+    {
+      "q": "Which games can I use the universal score sheet for?",
+      "a": "For every game where you write down points round by round, e.g. Cabo, Cambio, Schafkopf or Rummy. With 20 rounds even long evenings fit on one sheet."
+    },
+    {
+      "q": "Is there a sheet in my language?",
+      "a": "For now in English and German. More languages will follow."
+    }
+  ]
+}

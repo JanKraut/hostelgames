@@ -4,7 +4,7 @@ import { cpSync, createReadStream, existsSync, mkdirSync, renameSync, rmSync, st
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { copiedFiles, finishBuild, writtenFiles } from "../packages/core/lib/output.js";
 
-const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".pdf": "application/pdf" };
 
 /** A game below another site (hostelgames.com/<path>/) gets <path>/404/index.html from Astro (only a 404 page
  *  at the root of the build becomes 404.html): moved to <path>/404.html, where the server looks for it. */
