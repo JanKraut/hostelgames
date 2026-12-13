@@ -1013,6 +1013,12 @@ ol.steps p {
   margin-top: 0;
 }
 
+.sheet-cta-print {
+  margin: 0.6rem 0 0;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
 /* ---------- Prüfbox „Was darf drauf?“ (.check, .ck-row, .ck …: Arschloch, Mau-Mau) ---------- */
 
 .check {

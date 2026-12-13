@@ -94,7 +94,8 @@
     "h1": "Online score sheet",
     "finishOpen": "{n} boxes are still empty. Finish anyway?",
     "who": "Who called “{game}”?",
-    "calledBy": "{name} called {game}"
+    "calledBy": "{name} called {game}",
+    "print": "Prefer paper? Print a score sheet"
   },
   "rules": {
     "nav": {

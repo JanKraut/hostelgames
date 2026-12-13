@@ -94,7 +94,8 @@
     "h1": "Folha de pontuação online",
     "finishOpen": "Ainda há {n} casas vazias. Terminar na mesma?",
     "who": "Quem disse “{game}”?",
-    "calledBy": "{name} disse {game}"
+    "calledBy": "{name} disse {game}",
+    "print": "Preferes papel? Folha de pontuação para imprimir"
   },
   "rules": {
     "nav": {

@@ -94,7 +94,8 @@
     "h1": "Online scoreblok",
     "finishOpen": "Er zijn nog {n} vakjes leeg. Toch afronden?",
     "who": "Wie riep ‘{game}’?",
-    "calledBy": "{name} riep {game}"
+    "calledBy": "{name} riep {game}",
+    "print": "Liever op papier? Scoreblok om te printen"
   },
   "rules": {
     "nav": {

@@ -94,7 +94,8 @@
     "h1": "Hoja de puntuación online",
     "finishOpen": "Aún quedan {n} casillas vacías. ¿Terminar igualmente?",
     "who": "¿Quién dijo «{game}»?",
-    "calledBy": "{name} dijo {game}"
+    "calledBy": "{name} dijo {game}",
+    "print": "¿Prefieres papel? Hoja de puntuación para imprimir"
   },
   "rules": {
     "nav": {
