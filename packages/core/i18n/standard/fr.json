@@ -171,5 +171,13 @@
     "accept": "Accepter",
     "decline": "Refuser",
     "cookies": "Paramètres des cookies"
+  },
+  "footer": {
+    "home": "Page d’accueil de Hostelgames",
+    "about": "Règles, stratégie, antisèches et outils en ligne pour les jeux de cartes, de dés et à boire auxquels on joue dans les auberges du monde entier.",
+    "againH": "Encore {name} ?",
+    "againSub": "Choisissez le prochain jeu pour la table",
+    "random": "Lancer le dé pour un jeu au hasard",
+    "project": "un projet de"
   }
 }

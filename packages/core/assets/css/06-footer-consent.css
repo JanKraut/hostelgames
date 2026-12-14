@@ -1,87 +1,249 @@
-/* ---------- Footer ---------- */
+/* ---------- Footer of the game pages (components/GameFooter.astro) ---------- */
+/* Concept "E2": logo with a line about Hostelgames, "Not <game> again?" with the die and the
+   arrow button to all games, the game's pages, then legal links and copyright. For now one column on
+   every screen width (phone first); the desktop layout follows later. */
 
-/* "powered by hostelgames" above the footer of every game page, links to the hub */
-.poweredby {
-  margin: 2rem auto 0;
-  padding: 1.2rem 1.25rem 0;
-  max-width: 34rem;
+.gamefoot {
+  margin-top: 2.5rem;
   border-top: 1px solid var(--line);
-  text-align: center;
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-}
-
-.poweredby a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.poweredby a:hover b {
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-underline-offset: 0.2em;
-}
-
-.poweredby b {
   color: var(--ink);
+}
+
+.gf-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  max-width: 47rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 0;
+}
+
+.gamefoot p {
+  max-width: 34rem;
+  margin: 0;
+}
+
+.gf-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+/* One-line word mark (LogomarkLine.astro); colours like the logo in the header */
+.gf-logo {
+  --lg-ink: var(--head-text);
+  --lg-gold: var(--gold);
+  --lg-red: #d2452f;
+  display: block;
+}
+
+:root[data-theme="dark"] .gf-logo {
+  --lg-ink: var(--ink-strong);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gf-logo {
+    --lg-ink: var(--ink-strong);
+  }
+}
+
+.gf-logo svg {
+  display: block;
+  width: 13.75rem;
+  height: auto;
+}
+
+.gf-about,
+.gf-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.gf-next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.gf-h {
+  margin: 0;
+  color: var(--ink-strong);
+  font-size: 1.15rem;
   font-weight: 800;
 }
 
-.poweredby svg {
-  width: 1.4em;
-  height: 0.85em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
+.gf-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
 }
 
-.poweredby svg circle {
-  fill: currentColor;
-  stroke: none;
+/* The die: dark button in light mode, light button in dark mode (like the hub footer) */
+.gf-random {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0 1.1rem 0 0.85rem;
+  border-radius: 6px;
+  background: var(--head-text);
+  color: var(--head-bg);
+  font-weight: 800;
+  text-decoration: none;
 }
 
-.poweredby + footer {
-  padding-top: 1rem;
+.gf-die {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: rotate(-8deg);
+  transition: transform 0.25s;
 }
 
-footer {
-  padding: 2rem 1.25rem 3rem;
+.gf-die rect {
+  fill: var(--head-bg);
+}
+
+.gf-die circle {
+  fill: var(--head-text);
+}
+
+@media (hover: hover) {
+  .gf-random:hover .gf-die {
+    transform: rotate(14deg);
+  }
+}
+
+.gamefoot .ctabtn.go {
+  margin-inline: 0;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Phones: both buttons as wide as the column, arrow button with the text on the left */
+@media (max-width: 39.99rem) {
+  .gf-btns {
+    flex-direction: column;
+  }
+
+  .gamefoot .ctabtn.go {
+    width: auto;
+    grid-template-columns: 1fr 2.4rem;
+    text-align: start;
+  }
+}
+
+.gf-cap {
+  margin: 0 0 0.35rem;
+  color: var(--menu-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="dark"] .gf-cap {
+  color: var(--highlight);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .gf-cap {
+    color: var(--highlight);
+  }
+}
+
+/* The game's pages: two columns on phones */
+.gf-pages ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem;
+  max-width: 24rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gf-pages a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.gf-pages a:hover,
+.gf-pages a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.gf-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 0 2rem;
+  border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.92rem;
-  text-align: center;
+  font-size: 0.875rem;
 }
 
-footer p {
-  margin: 0 auto 0.6rem;
-  max-width: 34rem;
+.gf-legal {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
 }
 
-footer .copyright {
-  margin-bottom: 0;
-  font-size: 0.85rem;
+.gf-legal > a,
+.gf-legal > button {
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }
 
-footer .copyright a {
+.gf-legal > a:hover,
+.gf-legal > button:hover {
+  color: var(--ink-strong);
+}
+
+/* Language menu (Langmenu.astro) as a small button; the list opens upwards */
+.gf-lang .langmenu summary {
+  border: 1px solid var(--control-line);
+  color: var(--ink-strong);
+}
+
+/* The list is placed against the whole row (.gf-legal), so it never sticks out of a narrow screen */
+.gf-lang .langmenu {
+  position: static;
+}
+
+.gf-lang .langmenu ul {
+  inset-inline: 0 auto;
+  top: auto;
+  bottom: calc(100% + 0.4rem);
+}
+
+.gf-copy a {
   color: inherit;
   font-weight: 700;
   text-decoration-color: var(--gold);
   text-underline-offset: 0.2em;
 }
 
-footer .legal {
-  font-size: 0.85rem;
-}
-
-footer .legal a {
-  color: inherit;
-  text-decoration-color: var(--gold);
-  text-underline-offset: 0.2em;
-}
-
-footer .heart {
+.gf-copy .heart {
   width: 0.95em;
   height: 0.95em;
   fill: var(--red);

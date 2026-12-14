@@ -61,7 +61,7 @@ a {
 
 @media (hover: hover) {
   /* Links in running text: the underline gets thicker or appears */
-  :where(p:not(.poweredby) a:not(.ctabtn)):hover {
+  :where(p a:not(.ctabtn)):hover {
     text-decoration-line: underline;
     text-decoration-thickness: 2px;
   }

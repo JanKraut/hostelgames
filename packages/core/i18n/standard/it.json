@@ -171,5 +171,13 @@
     "accept": "Accetta",
     "decline": "Rifiuta",
     "cookies": "Impostazioni dei cookie"
+  },
+  "footer": {
+    "home": "Pagina iniziale di Hostelgames",
+    "about": "Regole, strategia, bigini e strumenti online per i giochi di carte, di dadi e alcolici che si giocano negli ostelli di tutto il mondo.",
+    "againH": "Di nuovo {name}?",
+    "againSub": "Scegliete il prossimo gioco per il tavolo",
+    "random": "Tira il dado per un gioco a caso",
+    "project": "un progetto di"
   }
 }

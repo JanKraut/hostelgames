@@ -137,6 +137,14 @@ export function pageTabs(game, t, nt, langPath, here = "") {
   return tabs.map(([sub, label, play]) => ({ href: langPath + sub, label, current: sub === (here || ""), play }));
 }
 
+// ---------- Footer of a game page ----------
+
+/** Heading of the footer's "next game" block (GameFooter.astro): footer.againH with the game's name,
+ *  e.g. "Not Shithead again?"; empty without a game. */
+export function footerHeading(t, game) {
+  return game ? t.footer.againH.replace("{name}", game.name) : "";
+}
+
 /** Game categories in the menu "All games" (Sitehead.astro): [{ href, emoji, label }]. */
 export function menuCategories(categories, nt) {
   const names = { cards: ["🃏", nt.navCards], dice: ["🎲", nt.navDice], drinking: ["🍻", nt.navDrinking] };

@@ -171,5 +171,13 @@
     "accept": "Aceitar",
     "decline": "Recusar",
     "cookies": "Definições de cookies"
+  },
+  "footer": {
+    "home": "Página inicial da Hostelgames",
+    "about": "Regras, estratégia, cábulas e ferramentas online para os jogos de cartas, dados e de beber que se jogam em hostels de todo o mundo.",
+    "againH": "{name} outra vez?",
+    "againSub": "Escolham o próximo jogo para a mesa",
+    "random": "Lançar o dado para um jogo ao acaso",
+    "project": "um projeto de"
   }
 }

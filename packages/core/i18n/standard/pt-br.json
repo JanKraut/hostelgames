@@ -62,5 +62,10 @@
   "legal": {
     "consent": "Usamos cookies para oferecer a você a melhor experiência no nosso site.",
     "cookies": "Configurações de cookies"
+  },
+  "footer": {
+    "about": "Regras, estratégia, colas e ferramentas online para os jogos de cartas, dados e de beber que se jogam em hostels do mundo todo.",
+    "againH": "{name} de novo?",
+    "random": "Rolar o dado para um jogo aleatório"
   }
 }

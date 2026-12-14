@@ -31,5 +31,8 @@
   },
   "legal": {
     "consent": "Usamos cookies para ofrecerte la mejor experiencia en nuestro sitio."
+  },
+  "footer": {
+    "againSub": "Elijan el próximo juego para la mesa"
   }
 }

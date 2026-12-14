@@ -171,5 +171,13 @@
     "accept": "Accepter",
     "decline": "Afvis",
     "cookies": "Cookie-indstillinger"
+  },
+  "footer": {
+    "home": "Hostelgames forside",
+    "about": "Regler, strategi, snydeark og onlineværktøjer til de kort-, terning- og drukspil, folk spiller på hostels verden over.",
+    "againH": "Ikke {name} igen?",
+    "againSub": "Find det næste spil til bordet",
+    "random": "Slå et tilfældigt spil",
+    "project": "et projekt fra"
   }
 }

@@ -171,5 +171,13 @@
     "accept": "Godta",
     "decline": "Avslå",
     "cookies": "Innstillinger for informasjonskapsler"
+  },
+  "footer": {
+    "home": "Hostelgames forside",
+    "about": "Regler, strategi, jukselapper og nettverktøy for kort-, terning- og drikkespillene folk spiller på hostell over hele verden.",
+    "againH": "Ikke {name} igjen?",
+    "againSub": "Finn neste spill til bordet",
+    "random": "Kast terningen for et tilfeldig spill",
+    "project": "et prosjekt fra"
   }
 }

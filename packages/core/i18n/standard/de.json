@@ -171,5 +171,13 @@
     "accept": "Akzeptieren",
     "decline": "Ablehnen",
     "cookies": "Cookie-Einstellungen"
+  },
+  "footer": {
+    "home": "Hostelgames Startseite",
+    "about": "Regeln, Strategie, Spickzettel und Online-Werkzeuge für die Karten-, Würfel- und Trinkspiele, die in Hostels auf der ganzen Welt gespielt werden.",
+    "againH": "Nicht schon wieder {name}?",
+    "againSub": "Sucht euch das nächste Spiel für den Tisch aus",
+    "random": "Zufälliges Spiel würfeln",
+    "project": "ein Projekt von"
   }
 }

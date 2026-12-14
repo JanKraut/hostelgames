@@ -139,7 +139,6 @@
    ========================================================================== */
 
 html.playing footer,
-html.playing .poweredby,
 html.playing #next-steps,
 html.playing #share {
   display: none;
