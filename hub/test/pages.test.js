@@ -14,6 +14,7 @@ test("the register has no problems; problems are found", () => {
   assert.match(pageProblems([{ key: "x", type: "nope" }]).join(), /unknown type/);
   assert.match(pageProblems([{ key: "x", type: "games-with-tag" }]).join(), /needs a tag/);
   assert.match(pageProblems([{ key: "x", type: "info-page" }]).join(), /needs sections/);
+  assert.match(pageProblems([{ key: "x", type: "info-page", sections: ["faq"], next: { page: "nope" } }]).join(), /next page "nope"/);
   assert.match(pageProblems([{ key: "x", type: "games-a-z" }, { key: "x", type: "games-a-z" }]).join(), /twice/);
 });
 

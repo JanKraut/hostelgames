@@ -38,5 +38,6 @@
   "related": ["maexchen-trinkspiel"],
   "players": { "min": 2, "max": 10 },
   "duration": "10–20 min",
+  "dice": { "count": 2, "hidden": true },
   "factsheet": { "scales": [["luck", "skill", 45], ["easy", "complex", 15], ["chill", "party", 80]], "people": [2, 3] }
 }

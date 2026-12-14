@@ -185,7 +185,7 @@ export const GEAR_LINKS = ["dice", "sheet"];
  */
 export function gearParts(text = "", { game, home, hub }) {
   const href = {
-    dice: hub.dice,
+    dice: game?.dice && game?.slug ? `${hub.dice}?game=${game.slug}` : hub.dice,
     sheet: game?.pages?.includes("scoresheet") ? `${home}scoresheet/` : hub.sheets,
   };
   const parts = [];

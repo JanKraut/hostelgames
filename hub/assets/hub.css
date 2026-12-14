@@ -2138,3 +2138,503 @@ html:not(.js) .sharebox.hubshare {
 .guide-article > .hubnote:first-child {
   margin-top: 2rem;
 }
+
+/* ---------- Tool "Online dice" (HubFigures.astro diceOnlineTool, assets/dice-online.js) ---------- */
+
+.dice-app {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.dice-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dice-stage {
+  display: grid;
+  gap: 1rem;
+  padding: 1.15rem;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.dice-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.75rem;
+  min-height: 1.6rem;
+  text-align: center;
+}
+
+.dice-counter {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--felt);
+  color: var(--felt-text);
+  font-size: 0.85rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dice-counter.is-done {
+  background: var(--felt-btn);
+  color: var(--felt-btn-text);
+}
+
+.dice-hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.dice-tray {
+  display: grid;
+  place-items: center;
+  min-height: 9.5rem;
+  padding: 1.4rem 1rem;
+}
+
+.dice-tray.is-tappable {
+  cursor: pointer;
+}
+
+.dice-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.dice-slots[hidden],
+.dice-cup[hidden],
+.dice-counter[hidden],
+.dice-hint[hidden],
+.dice-sum[hidden],
+.dice-tag[hidden],
+.dice-history[hidden],
+.dice-history-empty[hidden],
+.dice-clear[hidden],
+.dice-actions button[hidden] {
+  display: none;
+}
+
+.dice-slot {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--wood-text);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.dice-slot:disabled {
+  cursor: default;
+}
+
+.dice-slot:focus-visible {
+  outline: 3px solid var(--felt);
+  outline-offset: 3px;
+}
+
+.dice-slot .die {
+  --d: 68px;
+}
+
+.dice-slot.is-held {
+  transform: translateY(-4px);
+}
+
+.dice-slot.is-rolling .die {
+  animation: dice-tumble 0.12s linear infinite alternate;
+}
+
+@keyframes dice-tumble {
+  from {
+    transform: rotate(-10deg) scale(0.96);
+  }
+  to {
+    transform: rotate(10deg) scale(1.04);
+  }
+}
+
+.dice-tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--felt-btn);
+  color: var(--felt-btn-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+}
+
+.dice-cup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dice-cup-svg {
+  display: block;
+  width: 4.2rem;
+  height: auto;
+  filter: drop-shadow(0 5px 8px var(--shade-25));
+}
+
+.dice-cup-body {
+  fill: var(--felt-btn);
+  stroke: var(--card-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.dice-cup-band {
+  fill: var(--felt);
+}
+
+.dice-cup-rim {
+  fill: var(--card-ink);
+}
+
+.dice-cup.is-shaking .dice-cup-svg {
+  animation: dice-cup-shake 0.11s linear infinite alternate;
+}
+
+@keyframes dice-cup-shake {
+  from {
+    transform: translateX(-5px) rotate(-7deg);
+  }
+  to {
+    transform: translateX(5px) rotate(7deg);
+  }
+}
+
+.dice-cup-label {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--felt-btn);
+  color: var(--paper);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.dice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.dice-roll,
+.dice-peek {
+  min-width: 9.5rem;
+  min-height: 3.1rem;
+  font-size: 1.05rem;
+}
+
+.dice-peek {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.dice-peek.is-active {
+  background: var(--felt-btn);
+  border-color: var(--felt-btn);
+  color: var(--felt-btn-text);
+}
+
+.dice-actions .wgf-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.dice-sum {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.dice-sum strong {
+  color: var(--ink-strong);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+/* Settings bar: count & roll limit steppers + toggle chips */
+.dice-bar {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.dice-steppers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.5rem;
+}
+
+.dice-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dice-label {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.dice-step {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--control-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--page);
+}
+
+.dice-step-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink-strong);
+  font: 800 1.25rem/1 var(--font-body);
+  cursor: pointer;
+}
+
+.dice-step-btn:hover:not(:disabled) {
+  background: var(--summary-hover);
+}
+
+.dice-step-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.dice-step-val {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  padding: 0 0.35rem;
+  color: var(--ink-strong);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  border-inline: 1.5px solid var(--line);
+  height: 2.75rem;
+}
+
+.dice-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dice-toggle {
+  border: 1.5px solid var(--control-line);
+  border-radius: 8px;
+}
+
+/* Presets ("For your game") */
+.dice-subh {
+  margin: 0 0 0.65rem;
+  font-size: 1.15rem;
+}
+
+.dice-preset-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 0.6rem;
+}
+
+.dice-preset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--control-line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.dice-preset:hover {
+  border-color: var(--gold-line);
+  background: var(--summary-hover);
+}
+
+.dice-preset[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--card-ink);
+}
+
+.dice-preset b {
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.dice-preset small {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.dice-preset[aria-pressed="true"] small {
+  color: var(--card-ink);
+  opacity: 0.85;
+}
+
+/* History (last 10 rolls) */
+.dice-history-box {
+  padding: 1rem 1.15rem;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.dice-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.dice-history-head .dice-subh {
+  margin: 0;
+}
+
+.dice-clear {
+  padding: 0.35rem 0.7rem;
+  border: 1.5px solid var(--control-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 0.85rem/1.2 var(--font-body);
+  cursor: pointer;
+}
+
+.dice-clear:hover {
+  background: var(--summary-hover);
+}
+
+.dice-history-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.dice-history {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dice-history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--page);
+}
+
+.dice-hist-dice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dice-hist-sum {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--summary-hover);
+  color: var(--ink-strong);
+  font-size: 0.88rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-slot,
+  .dice-preset {
+    transition: none;
+  }
+
+  .dice-slot.is-rolling .die,
+  .dice-cup.is-shaking .dice-cup-svg {
+    animation: none;
+  }
+}
+
+@media (max-width: 26rem) {
+  .dice-stage,
+  .dice-bar,
+  .dice-history-box {
+    padding: 0.85rem;
+  }
+
+  .dice-tray {
+    min-height: 8rem;
+    padding: 1rem 0.6rem;
+  }
+
+  .dice-slots {
+    gap: 0.55rem;
+  }
+
+  .dice-slot .die {
+    --d: 52px;
+  }
+
+  .dice-actions .wgf-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+  }
+}
+

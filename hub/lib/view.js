@@ -263,6 +263,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
             sheets: cat.sheets.length ? { href: `${url("sheets", lang)}#${cat.key}`, label: cat.sheets.length > 1 ? m.sheets : m.sheet } : null,
             // Dice games: a note "no pen needed", printable score sheets and (no featured game yet) the online dice
             dice: cat.key === "dice",
+            diceOnline: cat.key === "dice" ? url("diceOnline", lang) : "",
             print: url("print", lang),
             featured,
             all: { href: url(cat.key, lang), label: m.all[cat.key] },
@@ -368,7 +369,75 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         texts,
         nav: sections.filter((s) => s.nav).map((s) => [s.id, s.nav]),
         sections,
-        next: page.next ? [[texts[page.next.h], texts[page.next.p], lang.path, texts[page.next.btn]]] : null,
+        next: page.next ? [[texts[page.next.h], texts[page.next.p], page.next.page ? url(page.next.page, lang) : lang.path, texts[page.next.btn]]] : null,
+      };
+    },
+
+    /** Online dice tool (HubFigures.astro diceOnlineTool): game presets from game.json ("dice") and
+     *  the JSON payload read by assets/dice-online.js (#dice-config). */
+    diceOnline(lang) {
+      const t = lang.t;
+      const d = t.diceOnline;
+      const preset = (game) => ({
+        count: game.dice.count,
+        hold: Boolean(game.dice.hold),
+        rolls: game.dice.rolls ?? 0,
+        hidden: Boolean(game.dice.hidden),
+      });
+      const meta = (p) => {
+        const parts = [p.count === 1 ? d.dieOne : fill(d.dieMany, { n: p.count })];
+        if (p.hold) parts.push(d.metaHold);
+        if (p.rolls) parts.push(p.rolls === 1 ? d.metaRollsOne : fill(d.metaRollsMany, { n: p.rolls }));
+        if (p.hidden) parts.push(d.metaCup);
+        return parts.join(" · ");
+      };
+      const withDice = games.filter((game) => game.dice);
+      // Preset buttons: dice games (category "dice"), live first then by localized name;
+      // ?game=<slug> lookup includes every visible game with a `dice` field (e.g. Mäxchen Drinking Game).
+      const presets = withDice
+        .filter((game) => game.category === "dice")
+        .map((game) => {
+          const p = preset(game);
+          return { slug: game.slug, name: gameName(game, t), meta: meta(p), live: game.status === "live", ...p };
+        })
+        .sort((a, b) => Number(b.live) - Number(a.live) || a.name.localeCompare(b.name, lang.code));
+      const gameMap = Object.fromEntries(withDice.map((game) => [game.slug, preset(game)]));
+      return {
+        presets,
+        config: {
+          games: gameMap,
+          t: {
+            tapToRoll: d.tapToRoll,
+            tapToHold: d.tapToHold,
+            heldCount: d.heldCount,
+            allHeld: d.allHeld,
+            rollsReady: d.rollsReady,
+            rollOf: d.rollOf,
+            rollsDone: d.rollsDone,
+            cupReady: d.cupReady,
+            cupCovered: d.cupCovered,
+            cupPeeking: d.cupPeeking,
+            cupRevealed: d.cupRevealed,
+            rollBtn: d.rollBtn,
+            rollCupBtn: d.rollCupBtn,
+            peekBtn: d.peekBtn,
+            revealBtn: d.revealBtn,
+            coverBtn: d.coverBtn,
+            sumLabel: d.sumLabel,
+            rollsUnlimited: d.rollsUnlimited,
+            historyEmpty: d.historyEmpty,
+            historySum: d.historySum,
+            dieAria: d.dieAria,
+            dieAriaOpen: d.dieAriaOpen,
+            dieAriaHold: d.dieAriaHold,
+            dieAriaHeld: d.dieAriaHeld,
+            heldBadge: d.heldBadge,
+            announce: d.announce,
+            announceSum: d.announceSum,
+            announceCovered: d.announceCovered,
+            announceHidden: d.announceHidden,
+          },
+        },
       };
     },
 

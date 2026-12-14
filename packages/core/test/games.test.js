@@ -87,6 +87,19 @@ test("factsheet: scales with two info texts and 0–100, two groups of 1–3 peo
   assert.throws(() => readGame(gameDir({ ...BASE, factsheet: { ...ok, id: "Fact Sheet" } })), /factsheet\.id/);
 });
 
+test("dice: optional preset for Online Dice (count 1–6, optional hold, rolls, hidden)", () => {
+  assert.ok(readGame(gameDir({ ...BASE, dice: { count: 5, hold: true, rolls: 3 } })));
+  assert.ok(readGame(gameDir({ ...BASE, dice: { count: 2, hidden: true } })));
+  assert.ok(readGame(gameDir({ ...BASE, dice: { count: 1 } })));
+  assert.throws(() => readGame(gameDir({ ...BASE, dice: 5 })), /"dice" must be an object/);
+  assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 0 } })), /"dice\.count"/);
+  assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 7 } })), /"dice\.count"/);
+  assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 5, hold: "yes" } })), /"dice\.hold"/);
+  assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 5, rolls: 0 } })), /"dice\.rolls"/);
+  assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 2, hidden: 1 } })), /"dice\.hidden"/);
+  assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 2, sides: 20 } })), /unknown field/);
+});
+
 test("languages: codes from game.json, menu order and flags from the core, texts with fallback", () => {
   const file = gameDir({ ...BASE, languages: ["de", "en", "es-419"] }, [], {
     en: { title: "Rules", more: "More" },

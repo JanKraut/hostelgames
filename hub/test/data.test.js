@@ -131,3 +131,23 @@ test("links in the Guide: a game with its own domain lives there on hostelgames.
   assert.equal(preview("/kniffel/"), "/hostelgames/kniffel/");
   assert.equal(live("#top"), "#top");
 });
+
+test("online dice view: game presets from game.json, menu CTA link and next box to dice games", () => {
+  const data = hubData(createSite(null));
+  for (const lang of data.languages) {
+    const dice = data.views.diceOnline(lang);
+    assert.ok(dice.presets.some((p) => p.slug === "kniffel" && p.count === 5 && p.hold && p.rolls === 3));
+    assert.ok(dice.presets.some((p) => p.slug === "jule" && p.count === 1 && !p.hold && !p.hidden));
+    assert.ok(dice.presets.some((p) => p.slug === "maexchen" && p.count === 2 && p.hidden));
+    // Drinking variant is available via ?game= deep link without duplicating the Mäxchen preset button
+    assert.ok("maexchen-trinkspiel" in dice.config.games);
+    assert.equal(dice.presets.some((p) => p.slug === "maexchen-trinkspiel"), false);
+    // Dice category menu tile links to the online dice page
+    const diceCat = data.views.menu(lang).categories.find((c) => c.key === "dice");
+    assert.equal(diceCat.diceOnline, data.hubpages.url("diceOnline", lang));
+    // Next box on diceOnline links to the dice games category page
+    const route = data.hubpages.byType["info-page"].find((r) => r.key === "diceOnline" && r.lang.code === lang.code);
+    const info = data.views.infoPage(route, lang);
+    assert.equal(info.next[0][2], data.hubpages.url("dice", lang));
+  }
+});

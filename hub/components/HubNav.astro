@@ -75,7 +75,7 @@ const dice = m.featured.dice;
           <span class="hn-h hn-h-big">{dice.h}</span>
           <span class="hn-s">{dice.sub}</span>
           <p>{dice.p}</p>
-          <a class="hn-cta">{dice.btn}</a>
+          <a class="hn-cta" href={withPrefix(cat.diceOnline || undefined)}>{dice.btn}</a>
           <Art items={views.artItems([5, 3, 6])} />
         </div>
         )}

@@ -39,5 +39,6 @@
   "related": ["maexchen"],
   "players": { "min": 3, "max": 10 },
   "duration": "15–30 min",
+  "dice": { "count": 2, "hidden": true },
   "factsheet": { "scales": [["luck", "skill", 40], ["easy", "complex", 15], ["kids", "adults", 100]], "people": [2, 3] }
 }
