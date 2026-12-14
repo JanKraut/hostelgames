@@ -20,6 +20,8 @@ Seite hat keine Seitendatei.
 | Asshole | Strategie | `#key-cards` | `keyCards` | Core-Baustein `Specials` mit Daten des Spiels | [figures/strategy.astro](../games/asshole/figures/strategy.astro) |
 | Asshole | Kurzanleitung | – | `chRanks` | eigenes HTML | [figures/quickstart.astro](../games/asshole/figures/quickstart.astro) |
 | Asshole | Kurzanleitung | – | `chRows` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/asshole/figures/quickstart.astro) |
+| Blackjack | Regeln | `#values` | `values` | Core-Baustein `CardPoints` mit Daten des Spiels | [figures/rules.astro](../games/blackjack/figures/rules.astro) |
+| Blackjack | Regeln | `#values` | `hands` | Core-Baustein `Hands` mit Daten des Spiels | [figures/rules.astro](../games/blackjack/figures/rules.astro) |
 | Bridge | Regeln | `#setup` | `compass` | eigenes HTML | [figures/rules.astro](../games/bridge/figures/rules.astro) |
 | Bridge | Regeln | `#setup` | `ranks` | eigenes HTML | [figures/rules.astro](../games/bridge/figures/rules.astro) |
 | Bridge | Regeln | `#bidding` | `suits` | eigenes HTML | [figures/rules.astro](../games/bridge/figures/rules.astro) |

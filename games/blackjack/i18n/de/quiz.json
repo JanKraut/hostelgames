@@ -1,0 +1,32 @@
+{
+  "h": "Schnelles Quiz",
+  "lead": "Kennst du die Blackjack-Regeln? Ja oder nein?",
+  "next": "Nächste Frage",
+  "questions": [
+    {
+      "q": "Zählt ein König 10 Punkte?",
+      "a": true,
+      "why": "Bube, Dame und König zählen alle 10."
+    },
+    {
+      "q": "Du hast 22, der Dealer überkauft sich mit 24. Gewinnst du?",
+      "a": false,
+      "why": "Du hast dich zuerst überkauft, dein Einsatz ist schon verloren."
+    },
+    {
+      "q": "Muss der Dealer bei 17 stehen bleiben?",
+      "a": true,
+      "why": "Der Dealer zieht bis mindestens 17 und bleibt dann stehen (außer ihr spielt „Dealer zieht auf weiche 17“)."
+    },
+    {
+      "q": "Zahlt Ass plus Dame als erste zwei Karten 3 zu 2?",
+      "a": true,
+      "why": "Das ist ein Blackjack – Einsatz 2, Gewinn 3."
+    },
+    {
+      "q": "Darfst du nach einer dritten Karte noch verdoppeln?",
+      "a": false,
+      "why": "Verdoppeln geht nur auf die ersten zwei Karten."
+    }
+  ]
+}

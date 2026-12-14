@@ -1,0 +1,25 @@
+{
+  "h1": "Blackjack",
+  "tagline": "Schlag den Dealer bis 21 – der Casino-Klassiker für jeden Hosteltisch",
+  "sub": "Der Casino-Klassiker ohne Casino: Komm näher an 21 als der Dealer, ohne drüber zu gehen. Schnelle Runden, einfache Rechnerei und ein Dealer-Platz, der immer wieder wechselt.",
+  "goal": "<strong>Das Ziel:</strong> jede Runde näher an 21 sein als der Dealer – ohne über 21 zu kommen.",
+  "seo": {
+    "rulesT": "Blackjack Regeln – So wird gespielt",
+    "rulesD": "Blackjack für zu Hause oder im Hostel: Kartenwerte, Karte oder stehen bleiben, Verdoppeln und Teilen, Regeln für den Dealer, Auszahlung, Varianten und FAQ.",
+    "strategyT": "Blackjack Strategie – Tipps zum Gewinnen",
+    "strategyD": "Blackjack-Strategie einfach erklärt: wann du ziehst, stehen bleibst, verdoppelst oder teilst – und welche Fehler die meisten Chips kosten.",
+    "quickT": "Blackjack Kurzanleitung – Spickzettel",
+    "quickD": "Blackjack auf einen Blick: Kartenwerte, eine Runde, die Dealer-Regel und die Auszahlung auf einem Bildschirm."
+  },
+  "info": {
+    "players1": "2–4",
+    "mode1": "schnelle Runden",
+    "players2": "5–8",
+    "mode2": "beste Runde",
+    "timeN": "15",
+    "similar": "17 und 4, Pontoon, Baccara",
+    "gearN": "52 Karten (ohne Joker), Chips oder Streichhölzer",
+    "gearAlt": "Ein normales Kartenspiel mit 52 Karten und ein paar Chips",
+    "intro": "Blackjack ist das bekannteste Kartenspiel im Casino – und funktioniert genauso gut am Hosteltisch mit Streichhölzern statt Chips. Alle spielen gegen den Dealer, nicht gegeneinander, deshalb kann man in jeder Runde einsteigen."
+  }
+}

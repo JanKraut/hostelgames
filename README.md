@@ -67,6 +67,7 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 | Spiel | Status | Adresse |
 | --- | --- | --- |
 | [Asshole](games/asshole/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/asshole/) |
+| [Blackjack](games/blackjack/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/blackjack/) |
 | [Bridge](games/bridge/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/bridge/) |
 | [Cabo](games/cabo/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cabo/) |
 | [Cambio](games/cambio/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cambio/) |

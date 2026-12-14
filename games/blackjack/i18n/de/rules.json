@@ -1,0 +1,105 @@
+{
+  "h1": "Blackjack",
+  "h1sub": "Regeln",
+  "nav": {
+    "values": "Kartenwerte",
+    "how-to-play": "Spielablauf",
+    "options": "Deine Züge",
+    "dealer": "Dealer",
+    "scoring": "Auszahlung"
+  },
+  "setupLead": "Eine Person ist der Dealer, alle anderen spielen gegen den Dealer.",
+  "setupList": [
+    "Ein Kartenspiel mit 52 Karten (ohne Joker); ab 6 Personen zwei Kartenspiele zusammenmischen.",
+    "Chips, Streichhölzer oder Münzen zum Setzen – alle starten mit gleich vielen, z. B. 20.",
+    "Dealer bestimmen (höchste gezogene Karte). Der Dealer mischt, teilt aus und zahlt aus."
+  ],
+  "valuesH": "Kartenwerte",
+  "valuesLead": "Zähl die Werte deiner Karten zusammen. Die Farbe spielt keine Rolle.",
+  "valPips": "Augenwert",
+  "valFaces": "10, B, D, K",
+  "valAce": "du wählst",
+  "valuesP": "Ein Ass zählt 11, außer du kämst damit über 21 – dann zählt es 1. Eine Hand mit einem Ass als 11 heißt <strong>weich</strong> (A + 6 = weiche 17), weil dich eine weitere Karte nie überkaufen kann.",
+  "handsLabel": "Beispielhände",
+  "handsEx": [
+    {
+      "h": "Blackjack",
+      "p": "Ass und eine Karte mit Wert 10 als erste zwei Karten: die beste Hand."
+    },
+    {
+      "h": "Weiche 17",
+      "p": "Das Ass zählt 11. Zieh ruhig noch eine Karte – ist sie zu hoch, zählt das Ass nur 1."
+    },
+    {
+      "h": "Überkauft",
+      "p": "25 – über 21. Dein Einsatz ist sofort verloren."
+    }
+  ],
+  "playH": "Spielablauf",
+  "playLead": "Eine Runde hat vier Schritte, jedes Mal gleich.",
+  "playS": [
+    {
+      "h": "Setzen",
+      "p": "Alle legen ihren Einsatz vor sich, bevor Karten ausgeteilt werden."
+    },
+    {
+      "h": "Austeilen",
+      "p": "Der Dealer gibt allen zwei Karten offen, sich selbst eine offen und eine verdeckt."
+    },
+    {
+      "h": "Hand spielen",
+      "p": "Links vom Dealer beginnend zieht jede Person Karten (<strong>Karte</strong>) oder hört auf (<strong>stehen bleiben</strong>), bis sie zufrieden oder über 21 ist."
+    },
+    {
+      "h": "Dealer spielt und zahlt",
+      "p": "Der Dealer deckt die verdeckte Karte auf, zieht nach fester Regel und rechnet dann alle Einsätze ab."
+    }
+  ],
+  "optionsH": "Deine Züge",
+  "optionsLead": "Wenn du dran bist, hast du bis zu vier Möglichkeiten.",
+  "optionsList": [
+    "<strong>Karte (Hit):</strong> eine weitere Karte nehmen. So oft du willst, bis du stehen bleibst oder überkauft bist.",
+    "<strong>Stehen bleiben (Stand):</strong> deine Summe behalten und den Zug beenden.",
+    "<strong>Verdoppeln (Double down):</strong> nur auf die ersten zwei Karten – Einsatz verdoppeln und genau eine Karte nehmen.",
+    "<strong>Teilen (Split):</strong> zwei Karten mit gleichem Wert? Einen zweiten, gleich hohen Einsatz setzen und als zwei eigene Hände spielen."
+  ],
+  "optionsNote": "Wer über 21 kommt (<strong>überkauft</strong>), verliert den Einsatz sofort – auch wenn sich der Dealer später überkauft.",
+  "dealerH": "Der Dealer",
+  "dealerLead": "Der Dealer hat keine Wahl – er folgt einer festen Regel.",
+  "dealerP": "Der Dealer zieht, bis er mindestens 17 hat, und bleibt dann stehen, auch wenn Spieler mehr haben. Überkauft sich der Dealer, gewinnen alle, die noch in der Runde sind.",
+  "dealerNote": "Den Dealer-Platz weitergeben: alle fünf Runden nach links, damit jede Person einmal den Vorteil der Bank hat.",
+  "scoringH": "Auszahlung",
+  "scoringLead": "Nach dem Dealer wird jede Hand mit der des Dealers verglichen.",
+  "scoringList": [
+    "<strong>Blackjack</strong> (Ass + 10 als erste zwei Karten) zahlt 3 zu 2: Einsatz 2, Gewinn 3.",
+    "<strong>Mehr als der Dealer</strong> oder der Dealer überkauft sich: du gewinnst deinen Einsatz (1 zu 1).",
+    "<strong>Gleiche Summe:</strong> Unentschieden (Push) – du behältst deinen Einsatz.",
+    "<strong>Weniger als der Dealer</strong> oder überkauft: der Dealer nimmt deinen Einsatz."
+  ],
+  "scoringP": "Spielt eine feste Zahl an Runden oder bis zu einer Uhrzeit. Wer am Ende die meisten Chips hat, gewinnt.",
+  "varLead": "Macht das vor dem Start aus.",
+  "variants": [
+    "<strong>Dealer zieht auf weiche 17:</strong> der Dealer muss bei A + 6 noch eine Karte nehmen – etwas besser für den Dealer.",
+    "<strong>Blackjack übernimmt die Bank:</strong> wer einen echten Blackjack bekommt, wird der nächste Dealer.",
+    "<strong>Aufgeben (Surrender):</strong> nach den ersten zwei Karten darfst du aufgeben und bekommst den halben Einsatz zurück.",
+    "<strong>Als Trinkspiel:</strong> Schlucke statt Chips setzen – wer verliert, trinkt seinen Einsatz, überkauft sich der Dealer, trinkt der Dealer."
+  ],
+  "faq": [
+    {
+      "q": "Wer gewinnt, wenn Spieler und Dealer beide 21 haben?",
+      "a": "Unentschieden, der Spieler behält den Einsatz. Ausnahme: Ein Blackjack (zwei Karten) schlägt eine 21 aus drei oder mehr Karten."
+    },
+    {
+      "q": "Ist Ass plus 10 nach dem Teilen ein Blackjack?",
+      "a": "Nein. Nach dem Teilen zählt es einfach als 21 und zahlt 1 zu 1."
+    },
+    {
+      "q": "Darf ich nach dem Teilen nochmal teilen oder verdoppeln?",
+      "a": "Übliche Hausregel: ja, bis zu drei Hände, aber geteilte Asse bekommen nur je eine Karte."
+    },
+    {
+      "q": "Wann wird neu gemischt?",
+      "a": "Wenn noch etwa ein Viertel der Karten übrig ist, vor der nächsten Runde alle Karten zusammenmischen."
+    }
+  ]
+}

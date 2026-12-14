@@ -1,0 +1,25 @@
+{
+  "h1": "Blackjack",
+  "tagline": "Beat the dealer to 21 – the casino classic for any hostel table",
+  "sub": "The casino classic without the casino: get closer to 21 than the dealer without going over. Quick rounds, simple maths and a dealer seat that keeps changing hands.",
+  "goal": "<strong>The goal:</strong> end each round closer to 21 than the dealer – without going over 21.",
+  "seo": {
+    "rulesT": "Blackjack Rules – How to Play",
+    "rulesD": "How to play Blackjack at home or in the hostel: card values, hit or stand, doubling and splitting, the dealer's rules, payouts, variants and FAQ.",
+    "strategyT": "Blackjack Strategy – Tips to Win",
+    "strategyD": "Blackjack strategy made simple: when to hit, stand, double down or split, and the mistakes that cost you the most chips.",
+    "quickT": "Blackjack Quick Start – Cheat Sheet",
+    "quickD": "Blackjack at a glance: card values, a round, the dealer's rule and payouts on one screen."
+  },
+  "info": {
+    "players1": "2–4",
+    "mode1": "quick rounds",
+    "players2": "5–8",
+    "mode2": "best round",
+    "timeN": "15",
+    "similar": "Seventeen and Four, Pontoon, Baccarat",
+    "gearN": "52 cards (no jokers), chips or matches",
+    "gearAlt": "A standard deck of 52 playing cards and some chips",
+    "intro": "Blackjack is the most famous casino card game – and it works just as well on a hostel table with matches instead of chips. Everyone plays against the dealer, not against each other, so newcomers can join any round."
+  }
+}

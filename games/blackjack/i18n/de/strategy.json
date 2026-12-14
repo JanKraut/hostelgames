@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "hit-or-stand": "Ziehen oder stehen",
+    "double-split": "Verdoppeln & Teilen"
+  },
+  "h1": "Blackjack-Strategie",
+  "h1sub": "",
+  "sub": "Blackjack ist eines der wenigen Spiele, bei denen sich die richtige Entscheidung ausrechnen lässt. Mit diesen Faustregeln spielst du fast perfekt.",
+  "principle": "Der Dealer spielt blind nach fester Regel – du kannst auf seine offene Karte reagieren.",
+  "principleItems": [
+    "<strong>Denk an den Dealer:</strong> zeigt er eine 2 bis 6, überkauft er sich oft. Lass ihn das Risiko tragen.",
+    "<strong>Rechne mit einer 10 darunter:</strong> fast ein Drittel aller Karten ist 10 wert – nimm das für die verdeckte Karte an."
+  ],
+  "hitH": "Ziehen oder stehen bleiben",
+  "hitLead": "Deine Summe gegen die offene Karte des Dealers entscheidet.",
+  "hitItems": [
+    "<strong>17 oder mehr:</strong> immer stehen bleiben.",
+    "<strong>13 bis 16:</strong> stehen gegen 2–6, ziehen gegen 7 oder höher.",
+    "<strong>12:</strong> stehen gegen 4–6, sonst ziehen.",
+    "<strong>11 oder weniger:</strong> immer ziehen – du kannst dich nicht überkaufen.",
+    "<strong>Weiche 17 oder weniger:</strong> immer ziehen, das Ass schützt dich."
+  ],
+  "dsH": "Verdoppeln und Teilen",
+  "dsLead": "Hier gewinnst du die großen Runden.",
+  "dsItems": [
+    "<strong>Auf 11 verdoppeln</strong> fast immer, auf 10, außer der Dealer zeigt eine 10 oder ein Ass.",
+    "<strong>Asse und Achten immer teilen</strong> – zwei Hände mit 11 oder 8 sind besser als eine 12 oder 16.",
+    "<strong>Zehnen und Fünfen nie teilen</strong> – 20 ist eine starke Hand, 10 eine starke Verdopplung."
+  ],
+  "mistakes": [
+    "Versicherung gegen ein Dealer-Ass nehmen – auf Dauer verliert sie.",
+    "Bei 12 gegen eine 2 oder 3 des Dealers aus Angst stehen bleiben.",
+    "Den Einsatz erhöhen, um Verluste zurückzuholen – die Karten erinnern sich nicht an die letzte Runde."
+  ],
+  "ctaQuickP": "Alle Regeln auf einem Bildschirm – perfekt zum Offenlassen am Tisch.",
+  "ctaRulesP": "Kartenwerte, Züge und Auszahlung Schritt für Schritt erklärt."
+}

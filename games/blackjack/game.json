@@ -1,0 +1,38 @@
+{
+  "slug": "blackjack",
+  "name": "Blackjack",
+  "category": "cards",
+  "status": "draft",
+  "languages": ["en", "de"],
+  "pages": ["rules", "strategy", "quickstart"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": "setupList" }] },
+    { "id": "values", "h": "valuesH", "lead": "valuesLead", "content": [{ "figure": "values" }, { "p": "valuesP" }, { "figure": "hands" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }] },
+    { "id": "options", "h": "optionsH", "lead": "optionsLead", "content": [{ "list": "optionsList" }, { "note": "optionsNote" }] },
+    { "id": "dealer", "h": "dealerH", "lead": "dealerLead", "content": [{ "p": "dealerP" }, { "note": "dealerNote" }] },
+    { "id": "scoring", "h": "scoringH", "lead": "scoringLead", "content": [{ "list": "scoringList" }, { "p": "scoringP" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "hit-or-stand", "h": "hitH", "lead": "hitLead", "content": [{ "strats": "hitItems" }] },
+    { "id": "double-split", "h": "dsH", "lead": "dsLead", "content": [{ "strats": "dsItems" }] },
+    "mistakes"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "21" },
+      { "block": "/rules.valuesH", "text": "values" },
+      { "block": "/rules.playH", "text": "play" },
+      { "block": "/rules.dealerH", "text": "dealer" },
+      { "block": "endH", "text": "end" }
+    ]
+  },
+  "related": [],
+  "players": { "min": 2, "max": 8},
+  "duration": "15–45 min",
+  "factsheet": { "scales": [["luck", "skill", 35], ["easy", "complex", 20], ["chill", "party", 65]], "people": [2, 3] }
+}
