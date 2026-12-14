@@ -40,3 +40,32 @@ for (const lang of languages) {
     await expect(page.locator(".ch-path .die")).toHaveCount(12);
   });
 }
+
+test("play page: start, roll, bots take their turn, game over with ranking", async ({ page }) => {
+  // Without motion the bots are quick. Dice in a fixed cycle 1 2 3 4 5 6 6 (odd length, so with two
+  // players each sees every number): the game ends after a few dozen rolls.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => {
+    let i = 0;
+    Math.random = () => (Math.min(i++ % 7, 5) + 0.5) / 6;
+  });
+  const de = languages.find((l) => l.code === "de");
+  await open(page, de, "play/");
+  await page.locator('#setup-form input[name="bots"][value="1"]').check({ force: true });
+  await page.locator("#setup-form button[type=submit]").click();
+  await expect(page.locator("#sheets .sheet")).toHaveCount(2);
+  await expect(page.locator("#sheets .sheet.you")).toHaveCount(1);
+
+  // Roll whenever it is your turn until the game is over.
+  const over = page.locator("#over");
+  for (let n = 0; n < 400 && !(await over.isVisible()); n++) {
+    const roll = page.locator("#btn-roll");
+    if (await roll.isEnabled()) await roll.click();
+    else await page.waitForTimeout(40);
+  }
+  await expect(over).toBeVisible();
+  await expect(page.locator("#ranking li")).toHaveCount(2);
+  await expect(page.locator("#btn-again")).toHaveText(de.t.game.again);
+  await expect(page.locator("#sheets .sheet.won")).toHaveCount(1);
+  await expect(page.locator(".statsbox table.stats").first()).toBeAttached();
+});

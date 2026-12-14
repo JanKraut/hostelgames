@@ -1,0 +1,25 @@
+---
+// Game against bots in the core frame (Play.astro: header, settings, top bar, game over, statistics).
+// Here only the table of Jule: a sheet per player (filled by ui.js), the die, the roll button and the log.
+// The "levels" of the frame are the ways to play (classic, three rolls, keep rolling); texts under `game`.
+import { Play } from "@hostelgames/core/components";
+import Game from "@hostelgames/core/layouts/Game.astro";
+const g = Astro.locals.hg.t.game;
+---
+<Game styles={["/assets/game/game.css"]} scripts={["/assets/game/ui.js"]}>
+<Play options={{ bots: [1, 2, 3, 4], botsDefault: 2, levels: ["classic", "three", "streak"], levelDefault: "classic" }}>
+    <ol id="sheets" class="sheets" aria-label={g.sheets}></ol>
+
+    <div class="rollzone">
+      <button type="button" id="die" class="die big" data-n="0" aria-label={g.rollAria}></button>
+      <div class="status" aria-live="polite">
+        <p id="status"></p>
+        <ol id="log" class="log"></ol>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="btn-roll" class="bigbtn">{g.roll}</button>
+    </div>
+</Play>
+</Game>
