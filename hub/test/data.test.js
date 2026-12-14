@@ -136,9 +136,9 @@ test("online dice view: game presets from game.json, menu CTA link and next box 
   const data = hubData(createSite(null));
   for (const lang of data.languages) {
     const dice = data.views.diceOnline(lang);
-    assert.ok(dice.presets.some((p) => p.slug === "kniffel" && p.count === 5 && p.hold && p.rolls === 3));
+    assert.ok(dice.presets.some((p) => p.slug === "kniffel" && p.count === 5 && p.hold && p.rolls === 3 && p.sum));
     assert.ok(dice.presets.some((p) => p.slug === "jule" && p.count === 1 && !p.hold && !p.hidden));
-    assert.ok(dice.presets.some((p) => p.slug === "maexchen" && p.count === 2 && p.hidden));
+    assert.ok(dice.presets.some((p) => p.slug === "maexchen" && p.count === 2 && p.hidden && p.sum === false));
     // Drinking variant is available via ?game= deep link without duplicating the Mäxchen preset button
     assert.ok("maexchen-trinkspiel" in dice.config.games);
     assert.equal(dice.presets.some((p) => p.slug === "maexchen-trinkspiel"), false);

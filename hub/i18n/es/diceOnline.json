@@ -18,11 +18,12 @@
   "rollsDone": "Las {max} tiradas usadas",
   "cupReady": "Modo cubilete: tira en secreto bajo el cubilete.",
   "cupCovered": "Tapados bajo el cubilete",
+  "cupPass": "Mantén pulsado «Mirar» para ver y luego pasa el móvil.",
   "cupPeeking": "Mirando: suelta para volver a tapar",
   "cupRevealed": "Destapados para todos",
   "rollBtn": "Tirar",
   "rollCupBtn": "Tirar en el cubilete",
-  "peekBtn": "Mantener para ver",
+  "peekBtn": "Mirar",
   "revealBtn": "Mostrar a todos",
   "coverBtn": "Volver a tapar",
   "nextBtnTurn": "Siguiente jugador",
@@ -56,14 +57,14 @@
   "heldBadge": "Fijo",
   "announce": "{values}",
   "announceSum": "{values} – suma {sum}",
-  "announceCovered": "Tirada bajo el cubilete. Mantén pulsado para ver.",
+  "announceCovered": "Tirada bajo el cubilete. Mantén pulsado Mirar para ver.",
   "announceHidden": "Dados tapados de nuevo.",
   "aboutH": "Tira dados online: justos y directos en tu navegador",
   "aboutLead": "Un dado para Jule, cinco con bloqueo para Kniffel o dos bajo un cubilete para Mäxchen: esta página sustituye los dados que faltan en cualquier mesa.",
   "about": [
     "<strong>Azar real en tu navegador:</strong> cada tirada usa el generador criptográfico de números aleatorios de tu navegador (<code>crypto.getRandomValues</code>). Todos los números del 1 al 6 tienen exactamente la misma probabilidad.",
     "<strong>Pensado para juegos de dados reales:</strong> aparta dados individuales entre tiradas, lleva la cuenta de hasta 3 tiradas por turno o mantén el resultado oculto bajo el cubilete y pasa el móvil.",
-    "<strong>Funciona sin wifi una vez abierto:</strong> todo se ejecuta localmente en tu navegador, sin servidor ni API; ideal si el wifi del hostel se corta a mitad de la partida.",
+    "<strong>Tiradas sin conexión:</strong> con la página abierta, cada tirada ocurre directamente en tu navegador, sin servidor ni API; si el wifi del hostel se corta a mitad de la partida, seguís tirando. Para recargar la página sí hace falta conexión, así que deja la pestaña abierta.",
     "<strong>Nada sale de tu móvil:</strong> solo tus ajustes, la última tirada y las últimas 10 tiradas se guardan localmente en tu navegador. No se envía ni se rastrea nada."
   ],
   "aboutNote": "Consejo: en la ficha de cada juego de dados, el enlace de los dados abre esta página directamente con el ajuste adecuado.",
@@ -75,11 +76,11 @@
     },
     {
       "q": "¿Cómo funcionan «Apartar dados» y el modo cubilete?",
-      "a": "Con «Apartar dados» activo, toca cualquier dado después de tirar para fijarlo en dorado; en la siguiente tirada solo giran los demás. En el «Modo cubilete», el resultado queda oculto hasta que mantienes pulsado «Mantener para ver»; al soltar, se vuelve a tapar para pasar el móvil."
+      "a": "Con «Apartar dados» activo, toca cualquier dado después de tirar para fijarlo; en la siguiente tirada solo giran los demás. En el «Modo cubilete», el resultado queda oculto: mantén pulsado «Mirar» para verlo tú, suelta para volver a taparlo y pasa el móvil. «Mostrar a todos» lo descubre para todos."
     },
     {
       "q": "¿Sigue funcionando si se corta la conexión?",
-      "a": "Sí. Una vez abierta la página, cada tirada ocurre en tu móvil sin pedir nada a ningún servidor. Además, la última tirada se mantiene si el navegador recarga la pestaña."
+      "a": "Sí, mientras la pestaña siga abierta: cada tirada ocurre en tu móvil sin pedir nada a ningún servidor. Para recargar la página hace falta conexión; al recargar, tu última tirada sigue ahí."
     },
     {
       "q": "¿Se guarda o se envía algo a un servidor?",

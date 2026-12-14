@@ -97,6 +97,9 @@ test("dice: optional preset for Online Dice (count 1–6, optional hold, rolls, 
   assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 5, hold: "yes" } })), /"dice\.hold"/);
   assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 5, rolls: 0 } })), /"dice\.rolls"/);
   assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 2, hidden: 1 } })), /"dice\.hidden"/);
+  assert.ok(readGame(gameDir({ ...BASE, dice: { count: 2, hidden: true, sum: false } })));
+  assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 5, rolls: 11 } })), /"dice\.rolls"/);
+  assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 2, sum: "no" } })), /"dice\.sum"/);
   assert.throws(() => readGame(gameDir({ ...BASE, dice: { count: 2, sides: 20 } })), /unknown field/);
 });
 

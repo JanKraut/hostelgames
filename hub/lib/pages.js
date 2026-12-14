@@ -15,7 +15,7 @@
 /**
  * Types of page, each with one page component of the same name in hub/pages/ (<type>.astro):
  *   info-page              info page from its sections: sections, optional next (box at the end),
- *                          script (/assets/<script>, e.g. a tool on the page) and downloads (printables)
+ *                          script (/assets/<script>, e.g. a tool on the page), style (/assets/<style>, a stylesheet only for this page) and downloads (printables)
  *   games-with-tag         every game with one tag: tag, optional soon (games without a folder yet)
  *   games-in-category      a main category: tag = category; games coming soon from the menu (MENU in data.js)
  *   games-a-z              all games A–Z with filter buttons
@@ -102,6 +102,7 @@ export const PAGES = [
     key: "diceOnline",
     type: "info-page",
     script: "dice-online.js",
+    style: "dice-online.css",
     sections: [
       { id: "tool", nav: "toolNav", figure: "diceOnlineTool" },
       { id: "about", nav: "aboutNav", h: "aboutH", lead: "aboutLead", content: [{ list: "about" }, { note: "aboutNote" }] },

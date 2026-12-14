@@ -1,4 +1,4 @@
-// Online dice tool (HubFigures.astro diceOnlineTool, styles .dice-* in hub.css).
+// Online dice tool (HubFigures.astro diceOnlineTool, styles .dice-* in dice-online.css).
 //
 // Features (Stufe 1 + 2 + history from Stufe 3):
 //   - 1–6 W6 dice rolled via crypto.getRandomValues (./core/dice.js), with reduced-motion support
@@ -16,7 +16,7 @@ const STORE_KEY = "hostelgames:dice-online";
 const STORE_VERSION = 1;
 const MIN_DICE = 1;
 const MAX_DICE = 6;
-const MAX_ROLLS_STEP = 10;
+const MAX_ROLLS = 10; // same limit as "dice.rolls" in packages/core/lib/games.js
 const MAX_HISTORY = 10;
 
 const fill = (text, values) => String(text ?? "").replace(/\{(\w+)\}/g, (all, key) => (key in values ? values[key] : all));
@@ -49,7 +49,7 @@ function sanitizeState(raw, knownGames) {
   const count = Number.isInteger(raw.count) ? clamp(raw.count, MIN_DICE, MAX_DICE) : 1;
   const hidden = Boolean(raw.hidden);
   const hold = hidden ? false : Boolean(raw.hold);
-  const maxRolls = Number.isInteger(raw.maxRolls) ? clamp(raw.maxRolls, 0, 20) : 0;
+  const maxRolls = Number.isInteger(raw.maxRolls) ? clamp(raw.maxRolls, 0, MAX_ROLLS) : 0;
   const showSum = typeof raw.showSum === "boolean" ? raw.showSum : true;
   const preset = typeof raw.preset === "string" && raw.preset in knownGames ? raw.preset : null;
 
@@ -67,7 +67,7 @@ function sanitizeState(raw, knownGames) {
     ? (maxRolls > 0 ? Math.min(raw.rollsUsed, maxRolls) : raw.rollsUsed)
     : 0;
   const covered = rolled && hidden ? Boolean(raw.covered) : false;
-  const loggedCurrent = rolled && hidden ? Boolean(raw.loggedCurrent) : false;
+  const loggedCurrent = rolled ? Boolean(raw.loggedCurrent) : false;
 
   const history = Array.isArray(raw.history)
     ? raw.history
@@ -159,6 +159,7 @@ function init(root) {
     target.hidden = Boolean(preset.hidden);
     target.hold = target.hidden ? false : Boolean(preset.hold);
     target.maxRolls = preset.rolls ?? 0;
+    target.showSum = preset.sum !== false;
     target.preset = slug;
     resetTurnOn(target);
   }
@@ -215,6 +216,13 @@ function init(root) {
     return state.showSum && values.length > 1
       ? fill(t.announceSum, { values: list, sum: sumOf(values) })
       : fill(t.announce, { values: list });
+  }
+
+  /** Puts the current throw into the history once. */
+  function logCurrent() {
+    if (state.loggedCurrent) return;
+    pushHistory(state.values);
+    state.loggedCurrent = true;
   }
 
   function pushHistory(values) {
@@ -299,7 +307,7 @@ function init(root) {
     if (state.hidden) {
       if (!state.rolled) hint = t.cupReady;
       else if (peeking) hint = t.cupPeeking;
-      else if (state.covered) hint = t.cupCovered;
+      else if (state.covered) hint = t.cupPass;
       else hint = t.cupRevealed;
     } else if (!state.rolled) {
       hint = t.tapToRoll;
@@ -319,9 +327,10 @@ function init(root) {
 
     rollBtn.textContent = state.hidden ? t.rollCupBtn : t.rollBtn;
     rollBtn.disabled = rolling || exhausted || allHeld;
-    rollBtn.classList.toggle("wgf-btn-2", (exhausted || allHeld) && !state.hidden);
-
     const cupHasThrow = state.hidden && state.rolled;
+    // Cup mode with a covered throw: "Peek" is the main button, rolling again the second one.
+    rollBtn.classList.toggle("wgf-btn-2", ((exhausted || allHeld) && !state.hidden) || (cupHasThrow && state.covered));
+
     peekBtn.hidden = !(cupHasThrow && state.covered);
     peekBtn.disabled = rolling;
     peekBtn.classList.toggle("is-active", peeking);
@@ -355,7 +364,7 @@ function init(root) {
       rollsValEl.removeAttribute("aria-label");
     }
     rollsDecBtn.disabled = rolling || state.maxRolls <= 0;
-    rollsIncBtn.disabled = rolling || state.maxRolls >= MAX_ROLLS_STEP;
+    rollsIncBtn.disabled = rolling || state.maxRolls >= MAX_ROLLS;
 
     toggleHoldBtn.setAttribute("aria-pressed", String(state.hold));
     toggleHiddenBtn.setAttribute("aria-pressed", String(state.hidden));
@@ -458,7 +467,9 @@ function init(root) {
     state.rolled = true;
     state.rollsUsed += 1;
     rolling = false;
-    pushHistory(state.values);
+    // Hold mode: only the final throw of a turn goes to the history (last allowed throw or "Next player").
+    state.loggedCurrent = false;
+    if (!state.hold || turnsExhausted()) logCurrent();
     save();
     render();
     announce(formatRollAnnouncement(state.values));
@@ -467,6 +478,7 @@ function init(root) {
   function nextPlayer() {
     if (rolling) return;
     peeking = false;
+    if (state.rolled && !state.hidden) logCurrent();
     resetTurnOn(state);
     save();
     render();
@@ -491,10 +503,7 @@ function init(root) {
     peeking = false;
     state.covered = !state.covered;
     if (!state.covered) {
-      if (!state.loggedCurrent) {
-        pushHistory(state.values);
-        state.loggedCurrent = true;
-      }
+      logCurrent();
       save();
       render();
       announce(formatRollAnnouncement(state.values));
@@ -573,7 +582,7 @@ function init(root) {
   // Roll limit stepper (0 = unlimited, 1..10)
   function setMaxRolls(next) {
     if (rolling) return;
-    const clamped = clamp(next, 0, MAX_ROLLS_STEP);
+    const clamped = clamp(next, 0, MAX_ROLLS);
     if (clamped === state.maxRolls) return;
     state.maxRolls = clamped;
     if (state.maxRolls > 0 && state.rollsUsed > state.maxRolls) state.rollsUsed = state.maxRolls;
@@ -641,10 +650,9 @@ function init(root) {
     render();
   });
 
-  // Initial render + Screen Wake Lock
+  // Initial render; the screen stays on from the first roll (roll() acquires the wake lock)
   save();
   render();
-  wakeLock.acquire();
 }
 
 const root = document.querySelector(".dice-tool");

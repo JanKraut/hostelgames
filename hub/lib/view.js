@@ -383,6 +383,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         hold: Boolean(game.dice.hold),
         rolls: game.dice.rolls ?? 0,
         hidden: Boolean(game.dice.hidden),
+        sum: game.dice.sum !== false,
       });
       const meta = (p) => {
         const parts = [p.count === 1 ? d.dieOne : fill(d.dieMany, { n: p.count })];
@@ -416,6 +417,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
             rollsDone: d.rollsDone,
             cupReady: d.cupReady,
             cupCovered: d.cupCovered,
+            cupPass: d.cupPass,
             cupPeeking: d.cupPeeking,
             cupRevealed: d.cupRevealed,
             rollBtn: d.rollBtn,

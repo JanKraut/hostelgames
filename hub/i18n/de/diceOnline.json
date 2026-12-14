@@ -18,11 +18,12 @@
   "rollsDone": "Alle {max} Würfe verbraucht",
   "cupReady": "Becher-Modus – heimlich unter dem Becher würfeln.",
   "cupCovered": "Unter dem Becher verdeckt",
+  "cupPass": "„Nachsehen“ gedrückt halten zum Anschauen, dann Handy weitergeben.",
   "cupPeeking": "Nachsehen – loslassen zum Zudecken",
   "cupRevealed": "Für alle aufgedeckt",
   "rollBtn": "Würfeln",
   "rollCupBtn": "Im Becher würfeln",
-  "peekBtn": "Aufdecken (halten)",
+  "peekBtn": "Nachsehen",
   "revealBtn": "Für alle zeigen",
   "coverBtn": "Wieder zudecken",
   "nextBtnTurn": "Nächster Spieler",
@@ -56,14 +57,14 @@
   "heldBadge": "Gehalten",
   "announce": "{values}",
   "announceSum": "{values} – Summe {sum}",
-  "announceCovered": "Unter dem Becher gewürfelt. Zum Nachsehen gedrückt halten.",
+  "announceCovered": "Unter dem Becher gewürfelt. Zum Nachsehen „Nachsehen“ gedrückt halten.",
   "announceHidden": "Würfel wieder zugedeckt.",
   "aboutH": "Online würfeln – fair und direkt im Browser",
   "aboutLead": "Ein Würfel für Jule, fünf mit Halten für Kniffel oder zwei unter dem Becher für Mäxchen: Diese Seite ersetzt fehlende Würfel an jedem Tisch.",
   "about": [
     "<strong>Echter Zufall im Browser:</strong> Jeder Wurf nutzt den kryptografischen Zufallsgenerator deines Browsers (<code>crypto.getRandomValues</code>). Jede Zahl von 1 bis 6 hat genau dieselbe Chance.",
     "<strong>Für echte Würfelspiele gebaut:</strong> Halte einzelne Würfel zwischen den Würfen fest, zähle bis zu 3 Würfe pro Zug mit oder lass den Wurf unter dem Becher verdeckt und gib das Handy weiter.",
-    "<strong>Einmal offen, auch ohne WLAN nutzbar:</strong> Alles läuft direkt im Browser ohne Server und ohne API – praktisch, wenn das Hostel-WLAN mitten in der Runde ausfällt.",
+    "<strong>Würfeln ohne Netz:</strong> Ist die Seite einmal offen, läuft jeder Wurf direkt im Browser, ohne Server und ohne API – fällt das Hostel-WLAN mitten in der Runde aus, würfelt ihr einfach weiter. Zum Neuladen der Seite braucht es Netz, also den Tab offen lassen.",
     "<strong>Nichts verlässt dein Handy:</strong> Nur deine Einstellungen, der letzte Wurf und der Verlauf der letzten 10 Würfe bleiben lokal im Browser gespeichert. Nichts wird übertragen."
   ],
   "aboutNote": "Tipp: Im Steckbrief jedes Würfelspiels öffnet der Würfel-Link diese Seite direkt mit der passenden Voreinstellung.",
@@ -75,11 +76,11 @@
     },
     {
       "q": "Wie funktionieren Halten und der Becher-Modus?",
-      "a": "Ist „Halten“ aktiv, tippst du nach dem Wurf einfach auf die Würfel, die liegen bleiben sollen – beim nächsten Wurf rollen nur die anderen. Im „Becher-Modus“ bleibt der Wurf verdeckt, bis du „Aufdecken (halten)“ gedrückt hältst; lässt du los, deckt der Becher die Würfel wieder zu und du gibst das Handy weiter."
+      "a": "Ist „Halten“ aktiv, tippst du nach dem Wurf auf die Würfel, die liegen bleiben sollen – beim nächsten Wurf rollen nur die anderen. Im „Becher-Modus“ bleibt der Wurf verdeckt: „Nachsehen“ gedrückt halten, um selbst nachzuschauen, loslassen, und der Becher deckt die Würfel wieder zu – dann gibst du das Handy weiter. „Für alle zeigen“ deckt den Wurf für alle auf."
     },
     {
       "q": "Funktioniert das auch, wenn das Netz weg ist?",
-      "a": "Ja. Sobald die Seite geöffnet ist, läuft jeder Wurf direkt auf deinem Handy ganz ohne Serveranfrage. Auch wenn der Browser den Tab neu lädt, bleibt dein letzter Wurf stehen."
+      "a": "Ja, solange der Tab offen bleibt: Jeder Wurf läuft direkt auf deinem Handy, ganz ohne Serveranfrage. Zum Neuladen der Seite braucht es Netz – dann steht auch dein letzter Wurf wieder da."
     },
     {
       "q": "Wird etwas gespeichert oder übertragen?",

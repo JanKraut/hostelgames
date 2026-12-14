@@ -18,11 +18,12 @@
   "rollsDone": "All {max} rolls used",
   "cupReady": "Cup mode – roll in secret under the cup.",
   "cupCovered": "Covered under the cup",
+  "cupPass": "Press and hold “Peek” to look, then pass the phone.",
   "cupPeeking": "Peeking – release to cover again",
   "cupRevealed": "Uncovered for everyone",
   "rollBtn": "Roll",
   "rollCupBtn": "Roll in cup",
-  "peekBtn": "Hold to peek",
+  "peekBtn": "Peek",
   "revealBtn": "Show all",
   "coverBtn": "Cover again",
   "nextBtnTurn": "Next player",
@@ -56,14 +57,14 @@
   "heldBadge": "Held",
   "announce": "{values}",
   "announceSum": "{values} – sum {sum}",
-  "announceCovered": "Rolled under the cup. Hold to peek.",
+  "announceCovered": "Rolled under the cup. Press and hold Peek to look.",
   "announceHidden": "Dice covered again.",
   "aboutH": "Roll dice online – fair and right in your browser",
   "aboutLead": "One die for Jule, five with hold for Kniffel or two under a cup for Mäxchen: this page replaces missing dice at any table.",
   "about": [
     "<strong>Real randomness in your browser:</strong> every throw uses your browser’s cryptographic random number generator (<code>crypto.getRandomValues</code>). Every number from 1 to 6 has the exact same chance.",
     "<strong>Made for real dice games:</strong> hold individual dice between rolls, count up to 3 throws per turn, or keep your throw hidden under the cup and pass the phone on.",
-    "<strong>Works without Wi-Fi once opened:</strong> everything runs locally in your browser without a server or API – ideal when hostel Wi-Fi drops out mid-game.",
+    "<strong>Rolls without a connection:</strong> once the page is open, every roll happens right in your browser, without a server or API – a Wi-Fi dropout mid-game doesn’t stop the dice. Reloading the page does need a connection, so keep the tab open.",
     "<strong>Nothing leaves your phone:</strong> only your settings, your last throw and the last 10 rolls are kept locally in your browser. Nothing is uploaded or tracked."
   ],
   "aboutNote": "Tip: on every dice game’s rules page, the dice link in the fact sheet opens this page with the right preset straight away.",
@@ -75,11 +76,11 @@
     },
     {
       "q": "How do hold mode and cup mode work?",
-      "a": "With “Hold dice” turned on, tap any die after rolling to lock it in gold; the next roll only throws the remaining dice. In “Cup mode”, the throw stays hidden until you press and hold “Hold to peek” – let go to cover the dice again before passing the phone."
+      "a": "With “Hold dice” turned on, tap any die after rolling to lock it; the next roll only throws the remaining dice. In “Cup mode”, the throw stays hidden: press and hold “Peek” to look yourself, let go to cover the dice again, then pass the phone on. “Show all” reveals the throw to everyone."
     },
     {
       "q": "Does it keep working if my connection drops?",
-      "a": "Yes. Once the page is open, every roll happens right on your phone without any server requests. Your last throw also stays put if the browser reloads the tab."
+      "a": "Yes, as long as the tab stays open: every roll happens right on your phone, without any server requests. Reloading the page needs a connection – with one, your last throw is still there."
     },
     {
       "q": "Is anything saved or sent to a server?",

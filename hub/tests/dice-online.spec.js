@@ -94,6 +94,8 @@ test.describe("Online dice (Stufe 1 + 2 + history)", () => {
     const r2 = await dieValues(page);
     expect(r2[0]).toBe(r1[0]);
     expect(r2[2]).toBe(r1[2]);
+    // Hold mode: partial throws of a turn stay out of the history
+    await expect(page.locator('[data-role="history"]')).toBeHidden();
 
     // Holding all remaining dice disables Roll until one is released
     await page.locator(".dice-slot").nth(1).click();
@@ -107,9 +109,12 @@ test.describe("Online dice (Stufe 1 + 2 + history)", () => {
     await page.locator('[data-action="roll"]').click();
     await expect(page.locator('[data-role="counter"]')).toHaveText("Alle 3 Würfe verbraucht");
     await expect(page.locator('[data-action="roll"]')).toBeDisabled();
+    // The final throw of the turn is logged once, also after "Next player"
+    await expect(page.locator('[data-role="history"] > li')).toHaveCount(1);
 
     // Next player resets counter and holds
     await page.locator('[data-action="next"]').click();
+    await expect(page.locator('[data-role="history"] > li')).toHaveCount(1);
     await expect(page.locator('[data-role="counter"]')).toHaveText("3 Würfe pro Zug");
     await expect(page.locator('[data-action="roll"]')).toBeEnabled();
     await expect(page.locator(".dice-slot .die.held")).toHaveCount(0);
@@ -122,9 +127,14 @@ test.describe("Online dice (Stufe 1 + 2 + history)", () => {
     await page.locator('[data-preset="maexchen"]').click();
     await expect(page.locator('[data-role="count-val"]')).toHaveText("2");
     await expect(page.locator('[data-toggle="hidden"]')).toHaveAttribute("aria-pressed", "true");
+    // Mäxchen reads the dice as a number (6 and 5 = 65), so the preset hides the sum
+    await expect(page.locator('[data-toggle="showSum"]')).toHaveAttribute("aria-pressed", "false");
 
-    // Roll under the cup: dice and sum stay hidden, history stays empty
+    // Roll under the cup: dice and sum stay hidden, history stays empty; "Peek" becomes the main button
     await page.locator('[data-action="roll"]').click();
+    await expect(page.locator('[data-action="roll"]')).toHaveClass(/wgf-btn-2/);
+    await expect(page.locator('[data-action="peek"]')).not.toHaveClass(/wgf-btn-2/);
+    await expect(page.locator('[data-role="hint"]')).toHaveText("„Nachsehen“ gedrückt halten zum Anschauen, dann Handy weitergeben.");
     await expect(page.locator('[data-role="cup"]')).toBeVisible();
     await expect(page.locator('[data-role="slots"]')).toBeHidden();
     await expect(page.locator('[data-role="sum"]')).toBeHidden();
@@ -136,7 +146,7 @@ test.describe("Online dice (Stufe 1 + 2 + history)", () => {
     await peek.dispatchEvent("pointerdown", { pointerId: 1 });
     await expect(page.locator('[data-role="slots"]')).toBeVisible();
     await expect(page.locator('[data-role="cup"]')).toBeHidden();
-    await expect(page.locator('[data-role="sum"]')).toBeVisible();
+    await expect(page.locator('[data-role="sum"]')).toBeHidden();
     await expect(page.locator('[data-role="history"]')).toBeHidden();
 
     await peek.dispatchEvent("pointerup", { pointerId: 1 });
@@ -200,6 +210,26 @@ test.describe("Online dice (Stufe 1 + 2 + history)", () => {
     await page.locator('[data-action="clear-history"]').click();
     await expect(page.locator('[data-role="history"]')).toBeHidden();
     await expect(page.locator('[data-role="history-empty"]')).toBeVisible();
+  });
+
+  test("screen stays on only from the first roll (not while just reading the page)", async ({ page }) => {
+    await page.addInitScript(() => {
+      window.__wakeLocks = 0;
+      Object.defineProperty(navigator, "wakeLock", {
+        value: {
+          request: async () => {
+            window.__wakeLocks += 1;
+            return { release: async () => {}, addEventListener: () => {} };
+          },
+        },
+      });
+    });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await openDice(page);
+    await expect(page.locator('[data-action="roll"]')).toBeEnabled();
+    expect(await page.evaluate(() => window.__wakeLocks)).toBe(0);
+    await page.locator('[data-action="roll"]').click();
+    await expect.poll(() => page.evaluate(() => window.__wakeLocks)).toBe(1);
   });
 
   test("animation completes cleanly without reduced motion", async ({ page }) => {
