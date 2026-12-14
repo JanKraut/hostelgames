@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "hit-or-stand": "Hit or stand",
+    "double-split": "Double & split"
+  },
+  "h1": "Blackjack strategy",
+  "h1sub": "",
+  "sub": "Blackjack is one of the few games where the right decision can be worked out. These rules of thumb get you close to perfect play.",
+  "principle": "The dealer has to play blind by a fixed rule – you can react to the dealer's open card.",
+  "principleItems": [
+    "<strong>Think dealer bust:</strong> with a 2 to 6 showing, the dealer often busts. Let them take the risk.",
+    "<strong>Assume a 10 underneath:</strong> almost a third of all cards are worth 10, so guess the hidden card as one."
+  ],
+  "hitH": "Hit or stand",
+  "hitLead": "Your total against the dealer's open card decides.",
+  "hitItems": [
+    "<strong>17 or more:</strong> always stand.",
+    "<strong>13 to 16:</strong> stand against a 2–6, hit against a 7 or higher.",
+    "<strong>12:</strong> stand against a 4–6, otherwise hit.",
+    "<strong>11 or less:</strong> always hit – you can't bust.",
+    "<strong>Soft 17 or less:</strong> always hit, the ace protects you."
+  ],
+  "dsH": "Double down and split",
+  "dsLead": "This is where you win the big rounds.",
+  "dsItems": [
+    "<strong>Double on 11</strong> almost always, and on 10 unless the dealer shows a 10 or an ace.",
+    "<strong>Always split aces and eights</strong> – two hands of 11 or 8 beat one hand of 12 or 16.",
+    "<strong>Never split tens or fives</strong> – 20 is a great hand, 10 is a great double."
+  ],
+  "mistakes": [
+    "Taking insurance against a dealer ace – in the long run it loses.",
+    "Standing on 12 against a dealer 2 or 3 out of fear of busting.",
+    "Raising your bet to chase losses – the cards don't remember the last round."
+  ],
+  "ctaQuickP": "All the rules on one screen – perfect to keep open at the table.",
+  "ctaRulesP": "Card values, options and payouts explained step by step."
+}

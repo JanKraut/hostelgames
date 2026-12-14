@@ -1,0 +1,32 @@
+{
+  "h": "Quick quiz",
+  "lead": "Do you know the Blackjack rules? Yes or no?",
+  "next": "Next question",
+  "questions": [
+    {
+      "q": "Does a king count 10 points?",
+      "a": true,
+      "why": "Jack, queen and king all count 10."
+    },
+    {
+      "q": "You have 22, the dealer busts with 24. Do you win?",
+      "a": false,
+      "why": "You busted first, so your bet is already lost."
+    },
+    {
+      "q": "Does the dealer have to stand on 17?",
+      "a": true,
+      "why": "The dealer draws to at least 17 and then stands (unless you play \"dealer hits soft 17\")."
+    },
+    {
+      "q": "Does an ace plus a queen pay 3 to 2 as your first two cards?",
+      "a": true,
+      "why": "That's a blackjack – bet 2, win 3."
+    },
+    {
+      "q": "Can you double down after taking a third card?",
+      "a": false,
+      "why": "Doubling is only allowed on your first two cards."
+    }
+  ]
+}

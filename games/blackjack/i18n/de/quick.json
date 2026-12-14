@@ -1,0 +1,12 @@
+{
+  "h": "Blackjack auf einen Blick",
+  "ruleH": "Bis 21",
+  "rule": "Wer näher an 21 ist als der Dealer, gewinnt – über 21 verliert sofort.",
+  "values": "2–10 zählen ihren Augenwert, Bube, Dame, König 10, ein Ass 1 oder 11.",
+  "play": "Setzen, zwei Karten bekommen, dann ziehen oder stehen bleiben. Auf zwei Karten verdoppeln, Paare teilen.",
+  "dealer": "Der Dealer zieht bis 17 und bleibt dann stehen – ohne Wahl.",
+  "endH": "Auszahlung",
+  "end": "Gewinn 1 zu 1, Blackjack 3 zu 2, gleiche Summe behält den Einsatz. Die meisten Chips am Ende gewinnen.",
+  "ctaStratP": "Wann ziehen, stehen, verdoppeln oder teilen – einfache Faustregeln.",
+  "ctaRulesP": "Alle Regeln, Varianten und FAQ im Detail."
+}

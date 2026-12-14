@@ -1,0 +1,12 @@
+{
+  "h": "Blackjack at a glance",
+  "ruleH": "Get to 21",
+  "rule": "Closer to 21 than the dealer wins – over 21 loses straight away.",
+  "values": "2–10 count their face value, J, Q, K count 10, an ace 1 or 11.",
+  "play": "Bet, get two cards, then hit or stand. Double down on two cards, split pairs.",
+  "dealer": "The dealer draws to 17 and then stands – no choices.",
+  "endH": "Payouts",
+  "end": "Win 1 to 1, blackjack 3 to 2, same total keeps the bet. Most chips at the end wins.",
+  "ctaStratP": "When to hit, stand, double or split – simple rules of thumb.",
+  "ctaRulesP": "All rules, variants and FAQ in detail."
+}

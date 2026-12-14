@@ -1,0 +1,105 @@
+{
+  "h1": "Blackjack",
+  "h1sub": "Rules",
+  "nav": {
+    "values": "Card values",
+    "how-to-play": "How to play",
+    "options": "Your options",
+    "dealer": "Dealer",
+    "scoring": "Payouts"
+  },
+  "setupLead": "One player is the dealer, everyone else plays against the dealer.",
+  "setupList": [
+    "One deck of 52 cards (no jokers); from 6 players, shuffle two decks together.",
+    "Chips, matches or coins for betting – everyone starts with the same amount, e.g. 20.",
+    "Pick a dealer (highest card drawn). The dealer shuffles, deals and pays out."
+  ],
+  "valuesH": "Card values",
+  "valuesLead": "Add up the values of your cards. Suits don't matter.",
+  "valPips": "face value",
+  "valFaces": "10, J, Q, K",
+  "valAce": "you choose",
+  "valuesP": "An ace counts 11 unless that would take you over 21 – then it counts 1. A hand with an ace counted as 11 is called <strong>soft</strong> (A + 6 = soft 17), because one more card can never bust it.",
+  "handsLabel": "Example hands",
+  "handsEx": [
+    {
+      "h": "Blackjack",
+      "p": "Ace plus a 10-value card as your first two cards: the best hand."
+    },
+    {
+      "h": "Soft 17",
+      "p": "The ace counts 11. Take another card safely – if it's too high, the ace drops to 1."
+    },
+    {
+      "h": "Bust",
+      "p": "25 – over 21. You lose your bet straight away."
+    }
+  ],
+  "playH": "How to play",
+  "playLead": "A round has four steps, the same every time.",
+  "playS": [
+    {
+      "h": "Bet",
+      "p": "Every player puts their bet in front of them before any cards are dealt."
+    },
+    {
+      "h": "Deal",
+      "p": "The dealer gives each player two cards face up and themselves one card face up and one face down."
+    },
+    {
+      "h": "Play your hand",
+      "p": "Starting left of the dealer, each player takes cards (<strong>hit</strong>) or stops (<strong>stand</strong>) until they are happy or over 21."
+    },
+    {
+      "h": "Dealer plays and pays",
+      "p": "The dealer turns over the hidden card, draws by the fixed rule and then settles every bet."
+    }
+  ],
+  "optionsH": "Your options",
+  "optionsLead": "On your turn you have up to four choices.",
+  "optionsList": [
+    "<strong>Hit:</strong> take another card. As often as you like, until you stand or bust.",
+    "<strong>Stand:</strong> keep your total and end your turn.",
+    "<strong>Double down:</strong> only on your first two cards – double your bet and take exactly one more card.",
+    "<strong>Split:</strong> two cards of the same value? Add a second bet of the same size and play them as two separate hands."
+  ],
+  "optionsNote": "Going over 21 (<strong>bust</strong>) loses your bet immediately – even if the dealer busts later.",
+  "dealerH": "The dealer",
+  "dealerLead": "The dealer has no choices – they follow a fixed rule.",
+  "dealerP": "The dealer draws until reaching at least 17 and then stands, even if players have more. If the dealer busts, everyone still in the round wins.",
+  "dealerNote": "Rotate the dealer seat: pass it to the left every five rounds so everyone gets the house edge once.",
+  "scoringH": "Payouts",
+  "scoringLead": "After the dealer's turn, every hand is compared with the dealer's.",
+  "scoringList": [
+    "<strong>Blackjack</strong> (ace + 10 as first two cards) pays 3 to 2: bet 2, win 3.",
+    "<strong>Higher than the dealer</strong> or the dealer busts: you win your bet (1 to 1).",
+    "<strong>Same total:</strong> push – you keep your bet.",
+    "<strong>Lower than the dealer</strong> or bust: the dealer takes your bet."
+  ],
+  "scoringP": "Play a fixed number of rounds or until a time limit. Whoever has the most chips at the end wins.",
+  "varLead": "Agree on these before you start.",
+  "variants": [
+    "<strong>Dealer hits soft 17:</strong> the dealer must take a card on A + 6 – slightly better for the dealer.",
+    "<strong>Blackjack takes the bank:</strong> whoever gets a natural blackjack becomes the next dealer.",
+    "<strong>Surrender:</strong> after your first two cards you may give up and get half your bet back.",
+    "<strong>Drinking version:</strong> bet sips instead of chips – losers drink what they bet, a dealer bust means the dealer drinks."
+  ],
+  "faq": [
+    {
+      "q": "Who wins if both the player and the dealer have 21?",
+      "a": "It's a push and the player keeps the bet. Exception: a blackjack (two cards) beats a 21 made of three or more cards."
+    },
+    {
+      "q": "Is an ace plus a 10 after a split a blackjack?",
+      "a": "No. After a split it simply counts as 21 and pays 1 to 1."
+    },
+    {
+      "q": "Can I split again or double after a split?",
+      "a": "Common house rule: yes, up to three hands, but split aces get only one card each."
+    },
+    {
+      "q": "When do we reshuffle?",
+      "a": "When about a quarter of the deck is left, shuffle all cards back together before the next round."
+    }
+  ]
+}
