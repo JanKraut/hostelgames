@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Game page: the table of Jule. The frame (settings, top bar, game over,
+   statistics, buttons) comes from the core (assets/core/play.css, components/Play.astro).
+   The sheets look like the sheet on the rules page (.jsheet in assets/styles.css), only smaller.
+   Only core tokens.
+   ========================================================================== */
+
+/* While a game runs the table fills one screen: sheets on top, die in the middle, button at the bottom. */
+.table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 100dvh;
+  padding: 0.3rem 0 max(0.6rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- Sheets: one per player, you first ---------- */
+
+.sheets {
+  display: grid;
+  /* Phones: always two columns, so five sheets take three rows. Wider screens: as many as fit. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 560px) {
+  .sheets {
+    grid-template-columns: repeat(auto-fill, minmax(10.4rem, 1fr));
+  }
+}
+
+.sheet {
+  min-width: 0;
+  margin: 0;
+  padding: 0.5rem 0.6rem 0.45rem;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--card-ink);
+  box-shadow: 0 1px 0 var(--shade-20), 0 4px 12px var(--shade-18);
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.2s;
+}
+
+/* Whose turn it is */
+.sheet.turn {
+  outline-color: var(--gold);
+}
+
+.sheet.won {
+  outline-color: var(--felt);
+}
+
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0 0 0.3rem;
+  border-bottom: 2px solid currentColor;
+}
+
+.sheet-name {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sheet.you .sheet-name::after {
+  content: " ★";
+  color: var(--gold-line);
+}
+
+.sheet-need {
+  flex: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.sheet-row {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: 0.25rem;
+  align-items: center;
+  margin: 0.15rem 0;
+}
+
+.sheet-dir {
+  font-size: 0.8rem;
+  font-weight: 800;
+  opacity: 0.6;
+}
+
+.sheet-nums {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-nums li {
+  display: grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  font-family: var(--font-cards);
+  font-weight: var(--font-cards-weight);
+  font-size: 0.95rem;
+  opacity: 0.3;
+}
+
+/* Narrow phones: six numbers still fit in half the width. */
+@media (max-width: 380px) {
+  .sheet {
+    padding-inline: 0.45rem;
+  }
+
+  .sheet-row {
+    grid-template-columns: 0.8rem 1fr;
+  }
+
+  /* The numbers share the row and stay round. */
+  .sheet-nums li {
+    flex: 0 1 1.3rem;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    aspect-ratio: 1;
+    font-size: 0.88rem;
+  }
+}
+
+.sheet-nums li.done,
+.sheet-nums li.struck,
+.sheet-nums li.next {
+  opacity: 1;
+}
+
+.sheet-nums li.struck {
+  text-decoration: line-through 2px var(--card-red);
+}
+
+.sheet-nums li.next {
+  outline: 2px dashed currentColor;
+  outline-offset: -2px;
+}
+
+/* ---------- The die, status and log ---------- */
+
+.rollzone {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 11rem;
+}
+
+button.die {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.die:disabled {
+  cursor: default;
+}
+
+.die.big {
+  --d: 88px;
+}
+
+/* Your turn: the die invites you to tap it. */
+.table.yours .die.big {
+  outline: 3px dashed var(--gold);
+  outline-offset: 6px;
+}
+
+.die.big:focus-visible {
+  outline: 3px solid var(--gold-line);
+  outline-offset: 6px;
+}
+
+.die.big.hit {
+  outline: 3px solid var(--felt);
+  outline-offset: 6px;
+}
+
+/* An empty die before the first roll */
+.die.big[data-n="0"] {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .die.big.rolling {
+    animation: tumble 0.14s linear infinite alternate;
+  }
+
+  .die.big.hit {
+    animation: land 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes tumble {
+    from { transform: rotate(-12deg) translateY(-4px); }
+    to { transform: rotate(12deg) translateY(2px); }
+  }
+
+  @keyframes land {
+    50% { transform: scale(1.12); }
+  }
+}
+
+.status {
+  width: 100%;
+  max-width: 28rem;
+  text-align: center;
+}
+
+#status {
+  min-height: 2.8em;
+  margin: 0;
+  font-weight: 700;
+}
+
+.log {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  list-style: none;
+}
+
+/* The newest line is already the status: the log shows what came before. */
+.log li:first-child {
+  display: none;
+}
+
+.log li {
+  margin: 0.1rem 0;
+}
+
+/* ---------- Roll button ---------- */
+
+.controls {
+  display: flex;
+  flex: none;
+  justify-content: center;
+}
+
+.controls .bigbtn {
+  min-width: 12rem;
+}

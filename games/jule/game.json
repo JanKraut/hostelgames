@@ -4,7 +4,7 @@
   "category": "dice",
   "status": "draft",
   "languages": ["en", "de"],
-  "pages": ["rules", "strategy", "quickstart"],
+  "pages": ["rules", "strategy", "quickstart", "play"],
   "sections": [
     { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": ["setup1", "setup2", "setup3"] }, { "p": "setupP" }] },
     { "id": "how-to-play", "h": "turnH", "lead": "turnLead", "content": [{ "steps": "playS" }, { "sub": "exH" }, { "figure": "rolls" }, { "p": "exP" }] },
