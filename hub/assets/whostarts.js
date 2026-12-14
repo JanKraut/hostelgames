@@ -7,6 +7,9 @@
 // Chance comes from crypto.getRandomValues. Names are kept on this device only (localStorage).
 // Texts come from data-* attributes of the section (whoStarts in the hub's i18n).
 
+import { readStorage, writeStorage } from "./core/browser.js";
+import { animateDice, makeDie, randomInt, reducedMotion, rollDie } from "./core/dice.js";
+
 const HOLD_MS = 2000; // fingers must rest this long before the pick
 const COLORS = 8; // finger colours .f0 … .f7 in hub.css
 const STORE = "hg-wgf-names";
@@ -14,17 +17,10 @@ const STORE = "hg-wgf-names";
 const root = document.querySelector(".wgf");
 if (root) init(root);
 
-/** Random whole number from 0 to n - 1. */
-function random(n) {
-  const value = new Uint32Array(1);
-  crypto.getRandomValues(value);
-  return value[0] % n;
-}
-
 function shuffle(list) {
   const copy = [...list];
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = random(i + 1);
+    const j = randomInt(i + 1);
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
@@ -37,8 +33,6 @@ const buzz = (ms) => {
     /* not supported */
   }
 };
-
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function init(root) {
   const text = root.dataset;
@@ -103,7 +97,7 @@ function initFinger(pad, status, text) {
 
   function pick() {
     const ids = [...fingers.keys()];
-    const winner = ids[random(ids.length)];
+    const winner = ids[randomInt(ids.length)];
     state = "picked";
     pad.classList.remove("is-waiting");
     pad.classList.add("is-picked");
@@ -164,18 +158,8 @@ function initNames(root, text) {
   const orderList = order.querySelector("ol");
   let running = false;
 
-  try {
-    area.value = localStorage.getItem(STORE) ?? "";
-  } catch {
-    /* storage blocked */
-  }
-  area.addEventListener("input", () => {
-    try {
-      localStorage.setItem(STORE, area.value);
-    } catch {
-      /* storage blocked */
-    }
-  });
+  area.value = readStorage(STORE, "");
+  area.addEventListener("input", () => writeStorage(STORE, area.value));
 
   /** The players: the names entered, or "Player 1" … "Player n". */
   function players() {
@@ -205,14 +189,14 @@ function initNames(root, text) {
     order.hidden = true;
     winnerLine.textContent = "";
     const items = showChips(list);
-    const winner = random(list.length);
+    const winner = randomInt(list.length);
     const done = () => {
       items.forEach((li, i) => li.classList.toggle("is-winner", i === winner));
       winnerLine.textContent = text.start.replace("{name}", list[winner]);
       buzz(120);
       running = false;
     };
-    if (calm()) return done();
+    if (reducedMotion()) return done();
 
     // Short spin: the highlight runs through the names, slowing down, and stops on the winner.
     running = true;
@@ -255,27 +239,6 @@ function initNames(root, text) {
 }
 
 // ---------- Dice ----------
-const PIPS = [[], [5], [3, 7], [3, 5, 7], [1, 3, 7, 9], [1, 3, 5, 7, 9], [1, 3, 4, 6, 7, 9]];
-
-/** A die showing n, same markup as <DiceFace n={n} size="sm" /> in core DiceFace.astro. */
-function makeDie(n) {
-  const die = document.createElement("span");
-  die.className = "die sm";
-  setDie(die, n);
-  return die;
-}
-
-function setDie(die, n) {
-  die.dataset.n = n;
-  die.replaceChildren(
-    ...Array.from({ length: 9 }, (_, i) => {
-      const pip = document.createElement("i");
-      if (PIPS[n].includes(i + 1)) pip.className = "p";
-      return pip;
-    }),
-  );
-}
-
 function initDice(root, text) {
   const count = root.querySelector(".wgf-dicenum");
   const rounds = root.querySelector(".wgf-rounds");
@@ -294,24 +257,21 @@ function initDice(root, text) {
       const li = document.createElement("li");
       const label = document.createElement("span");
       label.textContent = name(p);
-      const die = makeDie(1 + random(6));
+      const die = makeDie(rollDie(), { size: "sm" });
       li.append(label, die);
       row.append(li);
       return die;
     });
     rounds.append(row);
 
-    // Rolling: the faces change a few times, then stop.
-    if (!calm()) {
-      row.classList.add("is-rolling");
-      for (let k = 0; k < 8; k++) {
-        dice.forEach((die) => setDie(die, 1 + random(6)));
-        await wait(70 + k * 15);
-      }
-      row.classList.remove("is-rolling");
-    }
-    const results = players.map(() => 1 + random(6));
-    dice.forEach((die, i) => setDie(die, results[i]));
+    const results = players.map(() => rollDie());
+    await animateDice(dice, results, {
+      steps: 8,
+      baseMs: 70,
+      stepMs: 15,
+      onStart: () => row.classList.add("is-rolling"),
+      onDone: () => row.classList.remove("is-rolling"),
+    });
     const top = Math.max(...results);
     const best = players.filter((_, i) => results[i] === top);
     row.querySelectorAll("li").forEach((li, i) => li.classList.toggle(results[i] === top ? "is-top" : "is-out", true));
@@ -334,7 +294,7 @@ function initDice(root, text) {
       tie.className = "wgf-tie";
       tie.textContent = text.tie.replace("{names}", players.map(name).join(", "));
       rounds.append(tie);
-      await wait(calm() ? 0 : 600);
+      await wait(reducedMotion() ? 0 : 600);
     }
     winnerLine.textContent = text.start.replace("{name}", name(players[0]));
     rounds.lastElementChild.querySelectorAll(".is-top").forEach((li) => li.classList.add("is-winner"));

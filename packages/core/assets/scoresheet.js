@@ -29,6 +29,8 @@
 // Context (ctx): t, gameName, extra, el, fill, num, icon, choices, game(), commit(), openDialog(), closeDialog(),
 // setError(). After a rule changed the game, it calls ctx.commit() (saves and draws the sheet again).
 
+import { createWakeLock, readJson, writeJson } from "./browser.js";
+
 const STORE_VERSION = 1;
 const MAX_GAMES = 20;
 
@@ -147,21 +149,13 @@ export function startSheet(createRules) {
   // ---------- Storage ----------
 
   function load() {
-    try {
-      const data = JSON.parse(localStorage.getItem(STORE_KEY));
-      if (data && data.version === STORE_VERSION && data.games) return data;
-    } catch {
-      // broken or blocked storage: start empty
-    }
+    const data = readJson(STORE_KEY);
+    if (data && data.version === STORE_VERSION && data.games) return data;
     return { version: STORE_VERSION, current: null, games: {} };
   }
 
   function save() {
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(store));
-    } catch {
-      // storage full or blocked (e.g. private mode): the game goes on anyway
-    }
+    writeJson(STORE_KEY, store);
   }
 
   /** Delete the oldest games when there are too many. */
@@ -180,19 +174,13 @@ export function startSheet(createRules) {
   // ---------- Views ----------
 
   const VIEWS = ["sheet-setup", "sheet-game", "sheet-result"];
-  let wakeLock = null;
+  const wakeLock = createWakeLock();
 
   function show(view) {
     for (const id of VIEWS) $(id).hidden = id !== view;
     // Keep the screen on while playing, if the browser can.
-    if (view === "sheet-game" && "wakeLock" in navigator && !wakeLock) {
-      navigator.wakeLock.request("screen").then((lock) => {
-        wakeLock = lock;
-        lock.addEventListener("release", () => (wakeLock = null));
-      }).catch(() => {});
-    } else if (view !== "sheet-game" && wakeLock) {
-      wakeLock.release().catch(() => {});
-    }
+    if (view === "sheet-game") wakeLock.acquire();
+    else wakeLock.release();
   }
 
   // New game: names of the players, setup options, list of the last games

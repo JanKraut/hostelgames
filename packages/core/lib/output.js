@@ -28,7 +28,7 @@ const CSS_DIR = join(CORE_ASSETS, "css");
 
 // Files of assets/ that are published as they are (to assets/core/<name>); service-worker-template.js is a template (→ sw.js).
 // sheet.css only for games with a score sheet, play.js / play.css only for games with a game against bots.
-const PUBLISHED = ["core.js", "share.js", "quiz.js", "quiz-list.js", "quiz-types.js", "scoresheet.js", "scoresheet-rounds.js", "css/sheet.css", "play.js", "css/play.css"];
+const PUBLISHED = ["core.js", "browser.js", "dice.js", "share.js", "quiz.js", "quiz-list.js", "quiz-types.js", "scoresheet.js", "scoresheet-rounds.js", "css/sheet.css", "play.js", "css/play.css"];
 const ONLY_WITH = { "css/sheet.css": "scoresheet", "css/play.css": "play", "play.js": "play" };
 
 /** Folders of a site: its own folder (srcDir: root files like favicon.ico) and its assets/
