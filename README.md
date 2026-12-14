@@ -231,6 +231,7 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | `related` | `["president"]` | ähnliche Spiele (Slugs), optional |
 | `players`, `duration` | `{ "min": 3, "max": 6 }`, `"20–30 min"` | optional, für die Startseite und die Filterseiten (siehe unten) |
 | `tags` | `["nogear"]` | optional: Filter-Tags, die sich nicht ableiten lassen (`MANUAL_TAGS`); `nogear` = braucht weder Karten noch Würfel |
+| `dice` | `{ "count": 5, "hold": true, "rolls": 3 }` | optional: Voreinstellung für „Würfel online“ auf dem Hub (`count` 1–6, optional `hold`, `rolls` 1–10, `hidden` für Becher-Modus, `sum: false` blendet die Summe aus, z. B. Mäxchen); verlinkt aus dem Steckbrief direkt mit `?game=<slug>` |
 | `factsheet` | `{ "scales": [["luck", "skill", 35], ["easy", "complex", 20], ["kids", "adults", 15]], "people": [2, 3] }` | optional: Steckbrief im Kopf der Regelseite (`packages/core/components/Factsheet.astro`). `scales`: zwei Texte aus `info` und ein Wert 0–100; `people`: Personen im Symbol der beiden Spielergruppen (1–3); `id`: Anker (Standard `factsheet`) |
 | `testShards`, `deploy.environment` | `3` | nur für die CI, siehe unten |
 

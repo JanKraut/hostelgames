@@ -9,9 +9,14 @@
 //                  highest starts, ties roll again). Texts under `whoStarts`; texts the script needs in data-*.
 //   printables     page "Printables": one card per PDF (preview, PDF per language, online score sheet), the whole
 //                  section #downloads. Data: views.printables (downloads in the register), styles .prt in hub.css.
+//   diceOnlineTool tool "Online dice" (assets/dice-online.js, styles .dice-* in assets/dice-online.css), the whole section #tool.
+//                  1–6 dice, hold, roll counter, cup mode (hold to peek), game presets from game.json and last 10 rolls.
+import { scriptJson } from "@hostelgames/core/view";
 const { name } = Astro.props;
 const { views, lang, route, withPrefix } = Astro.locals.hg;
 const w = lang.t.whoStarts;
+const d = lang.t.diceOnline;
+const dice = name === "diceOnlineTool" ? views.diceOnline(lang) : null;
 ---
 {name === "homeScreen" && (
 <div class="howto">
@@ -107,5 +112,92 @@ const w = lang.t.whoStarts;
     </div>
   </article>
   ))}
+</section>
+)}
+{name === "diceOnlineTool" && dice && (
+<section id="tool" class="dice-tool">
+  <noscript><p class="hubnote">{d.noJs}</p></noscript>
+  <script type="application/json" id="dice-config" is:inline set:html={scriptJson(dice.config)}></script>
+
+  <div class="dice-app js-only">
+    <div class="dice-stage">
+      <div class="dice-status">
+        <span class="dice-counter" data-role="counter" hidden></span>
+        <span class="dice-hint" data-role="hint">{d.tapToRoll}</span>
+      </div>
+
+      <div class="dice-tray wood" data-role="tray" role="group" aria-label={d.trayLabel}>
+        <div class="dice-slots" data-role="slots"></div>
+        <div class="dice-cup" data-role="cup" hidden>
+          <svg class="dice-cup-svg" viewBox="0 0 64 56" width="56" height="49" aria-hidden="true">
+            <path class="dice-cup-body" d="M16 10h32l8 36H8z"/>
+            <rect class="dice-cup-band" x="14" y="21" width="36" height="6" rx="2"/>
+            <rect class="dice-cup-rim" x="5" y="45" width="54" height="6" rx="3"/>
+          </svg>
+          <span class="dice-cup-label" data-role="cup-label">{d.cupCovered}</span>
+        </div>
+      </div>
+
+      <div class="dice-actions">
+        <button type="button" class="wgf-btn dice-roll" data-action="roll">{d.rollBtn}</button>
+        <button type="button" class="wgf-btn dice-peek" data-action="peek" hidden>{d.peekBtn}</button>
+        <button type="button" class="wgf-btn wgf-btn-2 dice-reveal" data-action="reveal" hidden>{d.revealBtn}</button>
+        <button type="button" class="wgf-btn wgf-btn-2 dice-next" data-action="next" hidden>{d.nextBtnTurn}</button>
+      </div>
+
+      <p class="dice-sum" data-role="sum" hidden></p>
+      <p class="dice-sr" data-role="live" aria-live="polite" aria-atomic="true"></p>
+    </div>
+
+    <div class="dice-bar" role="group" aria-label={d.settingsLabel}>
+      <div class="dice-steppers">
+        <div class="dice-stepper">
+          <span class="dice-label">{d.countLabel}</span>
+          <div class="dice-step">
+            <button type="button" class="dice-step-btn" data-action="count-dec" aria-label={d.countDec}>−</button>
+            <output class="dice-step-val" data-role="count-val">1</output>
+            <button type="button" class="dice-step-btn" data-action="count-inc" aria-label={d.countInc}>+</button>
+          </div>
+        </div>
+        <div class="dice-stepper">
+          <span class="dice-label">{d.rollsLabel}</span>
+          <div class="dice-step">
+            <button type="button" class="dice-step-btn" data-action="rolls-dec" aria-label={d.rollsDec}>−</button>
+            <output class="dice-step-val" data-role="rolls-val" aria-label={d.rollsUnlimited}>∞</output>
+            <button type="button" class="dice-step-btn" data-action="rolls-inc" aria-label={d.rollsInc}>+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dice-toggles">
+        <button type="button" class="fbtn dice-toggle" data-toggle="hold" aria-pressed="false">{d.holdLabel}</button>
+        <button type="button" class="fbtn dice-toggle" data-toggle="hidden" aria-pressed="false">{d.cupLabel}</button>
+        <button type="button" class="fbtn dice-toggle" data-toggle="showSum" aria-pressed="true">{d.sumToggle}</button>
+      </div>
+    </div>
+
+    {dice.presets.length > 0 && (
+    <div class="dice-presets">
+      <h2 class="dice-subh">{d.presetsH}</h2>
+      <div class="dice-preset-list" role="group" aria-label={d.presetsH}>
+        {dice.presets.map((p) => (
+        <button type="button" class="dice-preset" data-preset={p.slug} aria-pressed="false">
+          <b>{p.name}</b>
+          <small>{p.meta}</small>
+        </button>
+        ))}
+      </div>
+    </div>
+    )}
+
+    <div class="dice-history-box">
+      <div class="dice-history-head">
+        <h2 class="dice-subh">{d.historyH}</h2>
+        <button type="button" class="dice-clear" data-action="clear-history" hidden>{d.historyClear}</button>
+      </div>
+      <p class="dice-history-empty" data-role="history-empty">{d.historyEmpty}</p>
+      <ol class="dice-history" data-role="history" hidden></ol>
+    </div>
+  </div>
 </section>
 )}

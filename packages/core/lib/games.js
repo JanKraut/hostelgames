@@ -30,6 +30,8 @@
 //   players    { "min": 3, "max": 6 } (optional)
 //   tags       filter tags that can't be derived, e.g. ["nogear"] (optional, see MANUAL_TAGS)
 //   duration   e.g. "20–30 min" (optional)
+//   dice       preset for the hub's online dice tool: { "count": 1..6, "hold"?: true, "rolls"?: 1..10, "hidden"?: true,
+//              "sum"?: false } (optional; sum false hides the sum, e.g. Mäxchen reads the dice as a number)
 //   testShards, deploy.environment  only for CI, see scripts/ci/plan.js
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -152,6 +154,17 @@ export function readGame(file) {
   if (game.tags !== undefined) {
     if (!list(game.tags)) fail(`"tags" must be a list, e.g. ["nogear"]`);
     for (const tag of game.tags) if (!MANUAL_TAGS.includes(tag)) fail(`unknown tag "${tag}" – tags set by hand: ${MANUAL_TAGS.join(", ")} (the others come from the other fields)`);
+  }
+  if (game.dice !== undefined) {
+    const d = game.dice;
+    const known = ["count", "hold", "rolls", "hidden", "sum"];
+    if (!d || typeof d !== "object" || Array.isArray(d)) fail(`"dice" must be an object like { "count": 5, "hold": true, "rolls": 3 }`);
+    for (const key of Object.keys(d)) if (!known.includes(key)) fail(`"dice.${key}": unknown field – known: ${known.join(", ")}`);
+    if (!Number.isInteger(d.count) || d.count < 1 || d.count > 6) fail(`"dice.count" must be a whole number 1–6`);
+    if (d.hold !== undefined && typeof d.hold !== "boolean") fail(`"dice.hold" must be true or false`);
+    if (d.rolls !== undefined && (!Number.isInteger(d.rolls) || d.rolls < 1 || d.rolls > 10)) fail(`"dice.rolls" must be a whole number 1–10`);
+    if (d.hidden !== undefined && typeof d.hidden !== "boolean") fail(`"dice.hidden" must be true or false`);
+    if (d.sum !== undefined && typeof d.sum !== "boolean") fail(`"dice.sum" must be true or false`);
   }
   if (game.alternateName !== undefined && !list(game.alternateName)) fail(`"alternateName" must be a list of names`);
   return game;

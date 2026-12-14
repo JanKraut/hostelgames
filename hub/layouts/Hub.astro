@@ -5,7 +5,8 @@
 // The frame brings the header (exactly the same on every hub page; game pages have their own), then the page's
 // content, then the footer (HubFooter.astro). A page itself brings everything in between: section navigation
 // (Secnav) and <main class="wrap">. share.js runs on every page: the QR button at the top (Sitehead.astro).
-// Props: script (a module in /assets/, e.g. "allgames.js"; a page of the register names its own) and share
+// Props: script (a module in /assets/, e.g. "allgames.js"; a page of the register names its own, and may name a
+// stylesheet of its own as style) and share
 // (qrcode.js right away: the QR box at the end of the start page).
 import { Redirect, Sitehead, TrackingBody, TrackingHead } from "@hostelgames/core/components";
 import { CORE_FONTS, scriptJson } from "@hostelgames/core/view";
@@ -19,6 +20,8 @@ const { share = false } = Astro.props;
 // hubHead: canonical and alternate addresses of the page (astro/page.astro, hub/lib/view.js head).
 const { site, lang, views, route, textKey, pageTitle, pageDescription, assetVersion, hubHead: h, withPrefix } = Astro.locals.hg;
 const script = route.page?.script ?? Astro.props.script;
+// A page of the register can bring its own stylesheet (in /assets/, loaded only there), e.g. the online dice.
+const style = route.page?.style;
 ---
 <!DOCTYPE html>
 <html lang={lang.htmlLang}>
@@ -43,6 +46,7 @@ const script = route.page?.script ?? Astro.props.script;
 <link rel="stylesheet" href={withPrefix(`/assets/core/fonts.css?v=${assetVersion}`)}>
 <link rel="stylesheet" href={withPrefix(`/assets/core/core.css?v=${assetVersion}`)}>
 <link rel="stylesheet" href={withPrefix(`/assets/hub.css?v=${assetVersion}`)}>
+{style && <link rel="stylesheet" href={withPrefix(`/assets/${style}?v=${assetVersion}`)}>}
 {script && <script type="module" is:inline src={withPrefix(`/assets/${script}?v=${assetVersion}`)}></script>}
 {share && <script is:inline src={withPrefix(`/assets/core/qrcode.js?v=${assetVersion}`)} defer></script>}
 <script type="module" is:inline src={withPrefix(`/assets/core/core.js?v=${assetVersion}`)}></script>

@@ -41,7 +41,7 @@ const dice = m.featured.dice;
         ) : cat.dice && (
         <div class="hm-catch">
           <span class="hm-ct"><span class="hn-k">{dice.k}</span><span class="hn-h">{dice.h}</span><span class="hn-s">{dice.sub}</span></span>
-          <a class="hn-cta">{dice.btn}</a>
+          <a class="hn-cta" href={withPrefix(cat.diceOnline || undefined)}>{dice.btn}</a>
         </div>
         )}
 

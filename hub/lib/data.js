@@ -175,7 +175,7 @@ export const MENU = {
     soon: ["bullshit", "poker", "romme", "skat"],
   },
   dice: {
-    // The big tile is the online dice (built separately, not linked yet).
+    // The big tile is the online dice (linked in HubNav.astro / HubMenu.astro).
     featured: null,
     popular: ["kniffel", "jule"],
     soon: ["maexchen", "perudo", "schocken", "zehntausend"],

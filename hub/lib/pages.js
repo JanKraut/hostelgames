@@ -15,7 +15,7 @@
 /**
  * Types of page, each with one page component of the same name in hub/pages/ (<type>.astro):
  *   info-page              info page from its sections: sections, optional next (box at the end),
- *                          script (/assets/<script>, e.g. a tool on the page) and downloads (printables)
+ *                          script (/assets/<script>, e.g. a tool on the page), style (/assets/<style>, a stylesheet only for this page) and downloads (printables)
  *   games-with-tag         every game with one tag: tag, optional soon (games without a folder yet)
  *   games-in-category      a main category: tag = category; games coming soon from the menu (MENU in data.js)
  *   games-a-z              all games A–Z with filter buttons
@@ -98,16 +98,17 @@ export const PAGES = [
   // Games without a folder yet, shown as "coming soon" (names: menu.soon.<key>)
   { key: "nogear", type: "games-with-tag", tag: "nogear", soon: ["neverhaveiever", "mostlikely", "paranoia"] },
   { key: "sheets", type: "games-with-scoresheet" },
-  // Placeholder until the online dice works: the fact sheets of the games already link here
-  // (link "dice" in info.gearN). The menu "More" keeps showing it with "soon".
   {
     key: "diceOnline",
     type: "info-page",
+    script: "dice-online.js",
+    style: "dice-online.css",
     sections: [
-      { id: "soon", nav: "soonNav", h: "soonH", content: [{ p: "soon" }, { note: "soonNote" }] },
-      { id: "meanwhile", nav: "meanNav", h: "meanH", lead: "meanLead", content: [{ list: "mean" }] },
+      { id: "tool", nav: "toolNav", figure: "diceOnlineTool" },
+      { id: "about", nav: "aboutNav", h: "aboutH", lead: "aboutLead", content: [{ list: "about" }, { note: "aboutNote" }] },
+      "faq",
     ],
-    next: { h: "nextH", p: "nextP", btn: "nextBtn" },
+    next: { h: "nextH", p: "nextP", btn: "nextBtn", page: "dice" },
   },
   { key: "cards", type: "games-in-category", tag: "cards" },
   { key: "dice", type: "games-in-category", tag: "dice" },
@@ -132,7 +133,7 @@ export const MORE_MENU = [
     items: [
       { icon: "hand", label: "whoStarts", page: "whoStarts" },
       { icon: "sheet", label: "sheetsOnline", page: "sheets" },
-      { icon: "die", label: "diceOnline" },
+      { icon: "die", label: "diceOnline", page: "diceOnline" },
     ],
   },
   {
@@ -158,6 +159,7 @@ export const FOOTER = {
   helpers: [
     { label: "whoStarts", page: "whoStarts" },
     { label: "sheetsOnline", page: "sheets" },
+    { label: "diceOnline", page: "diceOnline" },
     { label: "offline", page: "offline" },
     { label: "print", page: "print" },
     { label: "quiz" },
@@ -181,6 +183,9 @@ export function pageProblems(pages = PAGES) {
     if (["games-with-tag", "games-in-category"].includes(page.type) && !page.tag) problems.push(`${page.key}: type ${page.type} needs a tag`);
     if (page.type === "info-page" && !page.sections?.length) problems.push(`${page.key}: an info page needs sections`);
     for (const d of page.downloads ?? []) if (!d.files?.en) problems.push(`${page.key}: download ${d.key} needs an English file`);
+  }
+  for (const page of pages) {
+    if (page.next?.page && !keys.has(page.next.page)) problems.push(`${page.key}: next page "${page.next.page}" does not exist`);
   }
   for (const item of [...MORE_MENU.flatMap((g) => g.items), ...FOOTER.helpers]) {
     if (item.page && !keys.has(item.page)) problems.push(`menu/footer: no page "${item.page}"`);

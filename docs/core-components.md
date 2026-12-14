@@ -147,7 +147,7 @@ Müssen im Spiel **nicht** angelegt werden (nur bei Abweichung überschreiben):
 - **Oberste Ebene (`common.json`):** `themeSwitch`, `shH`, `shLead`, `shBtn`, `shCopy`, `shCopied`, `shClose`, `shAlt`, `pgLabel`, `pgRules`, `pgStrategy`, `pgQuick`, `pgSheet`, `navLabel`, `nfT`, `nfH`, `nfBtn`.
 - **`info.*`:** `label`, `luck`, `skill`, `easy`, `complex`, `kids`, `adults`, `chill`, `party`, `playersH`, `timeH`, `timeU`, `similarH`, `introH`, `gearH`.
 
-**Links in „Was ihr braucht“ (`info.gearN`):** Teile als `[Text](dice)` oder `[Text](sheet)` schreiben, in jeder Sprache gleich, z. B. `"[5 Würfel](dice), [Block & Stift](sheet)"`. `dice` → Hub-Seite „Würfel online“, `sheet` → eigener Online-Block (wenn `pages` `scoresheet` enthält), sonst Hub-Seite „Online-Spielblöcke“. Immer volle Adressen (`gearParts` in `packages/core/lib/view.js`); Karten, Becher usw. ohne Link.
+**Links in „Was ihr braucht“ (`info.gearN`):** Teile als `[Text](dice)` oder `[Text](sheet)` schreiben, in jeder Sprache gleich, z. B. `"[5 Würfel](dice), [Block & Stift](sheet)"`. `dice` → Hub-Seite „Würfel online“ (mit `?game=<slug>`, wenn `game.json` ein Feld `dice` hat), `sheet` → eigener Online-Block (wenn `pages` `scoresheet` enthält), sonst Hub-Seite „Online-Spielblöcke“. Immer volle Adressen (`gearParts` in `packages/core/lib/view.js`); Karten, Becher usw. ohne Link.
 - **`rules.*`:** `nav.setup`, `nav.how-to-play`, `nav.scoring`, `nav.variants`, `nav.faq`, `nav.practice`, `setupH`, `dealH`, `varH`, `faqH`, `sheetCtaBtn`.
 - **`strategy.*`:** `nav.principle`, `principleH`, `nav.mistakes`, `mistakesH`, `ctaRulesH`, `ctaRulesP`, `ctaRulesBtn`, `ctaQuickH`, `ctaQuickBtn`.
 - **`quick.*`:** `ctaStratH`, `ctaStratBtn`, `ctaRulesH`, `ctaRulesBtn`.

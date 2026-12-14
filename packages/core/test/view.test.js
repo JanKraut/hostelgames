@@ -189,6 +189,11 @@ test("gearParts: [text](dice) to the hub, [text](sheet) to the own score sheet o
     { text: "1 die, ", href: null },
     { text: "paper & pen", href: hub.sheets },
   ]);
+  assert.deepEqual(gearParts("[5 Würfel](dice), [Block & Stift](sheet)", { game: { slug: "kniffel", dice: { count: 5, hold: true, rolls: 3 }, pages: ["rules", "scoresheet"] }, home, hub }), [
+    { text: "5 Würfel", href: `${hub.dice}?game=kniffel` },
+    { text: ", ", href: null },
+    { text: "Block & Stift", href: `${home}scoresheet/` },
+  ]);
   assert.deepEqual(gearParts("52 cards", { game: { pages: ["rules"] }, home, hub }), [{ text: "52 cards", href: null }]);
   assert.throws(() => gearParts("[cup](drinks)", { game: {}, home, hub }), /unknown link/);
 });
