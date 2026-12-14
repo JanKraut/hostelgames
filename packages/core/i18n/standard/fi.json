@@ -171,5 +171,13 @@
     "accept": "Hyväksy",
     "decline": "Hylkää",
     "cookies": "Evästeasetukset"
+  },
+  "footer": {
+    "home": "Hostelgamesin etusivu",
+    "about": "Säännöt, strategia, lunttilaput ja verkkotyökalut kortti-, noppa- ja juomapeleihin, joita pelataan hostelleissa ympäri maailmaa.",
+    "againH": "Ei taas {name}?",
+    "againSub": "Valitkaa pöytään seuraava peli",
+    "random": "Heitä satunnainen peli",
+    "project": "projekti, jonka takana on"
   }
 }

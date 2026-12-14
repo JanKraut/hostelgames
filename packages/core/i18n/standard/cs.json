@@ -171,5 +171,13 @@
     "accept": "Přijmout",
     "decline": "Odmítnout",
     "cookies": "Nastavení cookies"
+  },
+  "footer": {
+    "home": "Úvodní stránka Hostelgames",
+    "about": "Pravidla, strategie, taháky a online nástroje pro karetní, kostkové a pijácké hry, které se hrají v hostelech po celém světě.",
+    "againH": "Zase {name}?",
+    "againSub": "Vyberte další hru ke stolu",
+    "random": "Hodit si na náhodnou hru",
+    "project": "projekt od"
   }
 }

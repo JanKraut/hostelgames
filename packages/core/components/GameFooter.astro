@@ -1,15 +1,64 @@
 ---
-// Footer of every game page. The copyright line is the same in every language; the line above it is
-// the game's own text `foot`, if it has one. Between them the links to legal notice and privacy policy
-// of mut-im-rucksack.de (data/legal.js; texts: `legal` in the standard texts). Above it a
-// "powered by Hostelgames" line, linking to the hub start page.
+// Footer of every game page (concept "E2" from the footer designs, Dec. 2026). From top to bottom:
+// the one-line Hostelgames logo (LogomarkLine.astro, links to the hub) with a short line about Hostelgames,
+// "Not <game> again?" with the die "Roll a random game" (core.js .js-random, same list as the menu) and the
+// yellow arrow button to all games A–Z, then the game's own pages (same list as the page tabs, lib/view.js
+// pageTabs). Bottom row: legal links (data/legal.js), cookie settings (only with tracking), language menu
+// and the copyright line. Texts: `footer.*` and `legal` in the standard texts, `navAZ` from the nav texts.
+// Layout for now the same on every screen width (phone first); the desktop layout follows later.
+import CookieSettings from "./CookieSettings.astro";
+import Langmenu from "./Langmenu.astro";
+import LogomarkLine from "./LogomarkLine.astro";
 import legal from "../data/legal.js";
-const { site, lang, withPrefix } = Astro.locals.hg;
-const lt = lang.t.legal;
+import { footerHeading, pageTabs } from "../lib/view.js";
+const { site, lang, nav, subpath, withPrefix } = Astro.locals.hg;
+const t = lang.t;
+const ft = t.footer;
+const lt = t.legal;
+const nt = nav.t(lang.code);
+const game = site.game;
+const links = nav.links(lang.code);
+const tabs = game ? pageTabs(game, t, nt, lang.path, subpath || "") : [];
+const againH = footerHeading(t, game);
 ---
-<p class="poweredby"><a href={withPrefix(site.hubUrl(lang.code))}><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M10 2h26a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H10L2 12z"/><circle cx="10" cy="12" r="2.5"/></svg>powered by <b>Hostelgames.com</b></a></p>
-<footer>
-  {lang.t.foot && <p><Fragment set:html={lang.t.foot} /></p>}
-  <p class="legal"><a href={withPrefix(legal.imprintUrl)} target="_blank" rel="noopener">{lt.imprint}</a> · <a href={withPrefix(legal.privacyUrl)} target="_blank" rel="noopener">{lt.privacy}</a></p>
-  <p class="copyright">Copyright © 2026 – <a href="https://mut-im-rucksack.de/" target="_blank" rel="noopener">Mut im Rucksack</a> · Made with <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.4 3 5 6.5 5c2.1 0 3.6 1.2 4.5 2.6h2C13.9 6.2 15.4 5 17.5 5 21 5 22.9 8.4 21.5 11.7 19.5 16.4 12 21 12 21Z"/></svg> by Jan Kraut</p>
+<footer class="gamefoot">
+  <div class="gf-wrap">
+    <div class="gf-brand">
+      <a class="gf-logo" href={withPrefix(links.hub)} aria-label={ft.home}>
+        <svg viewBox="0 0 832 124" aria-hidden="true"><LogomarkLine /></svg>
+      </a>
+      <p class="gf-about">{ft.about}</p>
+    </div>
+
+    <div class="gf-next">
+      {againH && <h2 class="gf-h">{againH}</h2>}
+      <p class="gf-sub">{ft.againSub}</p>
+      <div class="gf-btns">
+        <a class="gf-random js-random" href={withPrefix(links.hub)} data-games={JSON.stringify(links.random)}>
+          <svg class="gf-die" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="7"/><circle cx="10" cy="10" r="2.6"/><circle cx="24" cy="10" r="2.6"/><circle cx="17" cy="17" r="2.6"/><circle cx="10" cy="24" r="2.6"/><circle cx="24" cy="24" r="2.6"/></svg>
+          {ft.random}
+        </a>
+        <a class="ctabtn go gf-all" href={withPrefix(links.allGames)}>{nt.navAZ}<span class="go-ic" aria-hidden="true"></span></a>
+      </div>
+    </div>
+
+    {tabs.length > 0 && (
+    <nav class="gf-pages" aria-labelledby="gf-pages-h">
+      <h2 class="gf-cap" id="gf-pages-h">{game.name}</h2>
+      <ul>
+        {tabs.map((p) => <li><a href={withPrefix(p.href)} aria-current={p.current ? "page" : undefined}>{p.label}</a></li>)}
+      </ul>
+    </nav>
+    )}
+
+    <div class="gf-bottom">
+      <div class="gf-legal">
+        <a href={withPrefix(legal.imprintUrl)} target="_blank" rel="noopener">{lt.imprint}</a>
+        <a href={withPrefix(legal.privacyUrl)} target="_blank" rel="noopener">{lt.privacy}</a>
+        <CookieSettings />
+        <span class="gf-lang"><Langmenu /></span>
+      </div>
+      <p class="gf-copy">© 2026 Hostelgames · {ft.project} <a href="https://mut-im-rucksack.de/" target="_blank" rel="noopener">Mut im Rucksack</a> · Made with <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.4 3 5 6.5 5c2.1 0 3.6 1.2 4.5 2.6h2C13.9 6.2 15.4 5 17.5 5 21 5 22.9 8.4 21.5 11.7 19.5 16.4 12 21 12 21Z"/></svg> by Jan Kraut</p>
+    </div>
+  </div>
 </footer>

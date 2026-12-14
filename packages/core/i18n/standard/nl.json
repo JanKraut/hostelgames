@@ -171,5 +171,13 @@
     "accept": "Accepteren",
     "decline": "Weigeren",
     "cookies": "Cookie-instellingen"
+  },
+  "footer": {
+    "home": "Startpagina van Hostelgames",
+    "about": "Regels, strategie, spiekbriefjes en online tools voor de kaart-, dobbel- en drankspellen die in hostels over de hele wereld worden gespeeld.",
+    "againH": "Niet alweer {name}?",
+    "againSub": "Kies het volgende spel voor aan tafel",
+    "random": "Gooi voor een willekeurig spel",
+    "project": "een project van"
   }
 }

@@ -108,8 +108,8 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
           await expect(page.locator("link[rel=alternate][hreflang]")).toHaveCount(languages.length + 1);
           // Previews and drafts: never indexed.
           await expect(page.locator("meta[name=robots][content=noindex]")).toHaveCount(noindex ? 1 : 0);
-          await expect(page.locator(".langmenu a[aria-current=page]")).toHaveAttribute("data-lang", lang.code);
-          await expect(page.locator(`.langmenu a[data-lang="${lang.code}"]`)).toHaveAttribute("href", new RegExp(`${sub}$`));
+          await expect(page.locator(".sitehead .langmenu a[aria-current=page]")).toHaveAttribute("data-lang", lang.code);
+          await expect(page.locator(`.sitehead .langmenu a[data-lang="${lang.code}"]`)).toHaveAttribute("href", new RegExp(`${sub}$`));
           if (pages.length > 1) await expect(page.locator(".pagetabs a[aria-current=page]")).toHaveCount(1);
 
           const text = await page.locator("body").innerText();
@@ -348,9 +348,9 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
   test("language menu shows a drawn flag for every language", async ({ page }) => {
     const lang = languages.find((l) => l.code === "de") ?? languages[0];
     await open(page, lang);
-    await expect(page.locator(".langmenu summary .flag svg.flagsvg")).toHaveCount(1);
-    await expect(page.locator(".langmenu li .flag svg.flagsvg")).toHaveCount(languages.length);
-    for (const svg of await page.locator(".langmenu li .flagsvg").all()) {
+    await expect(page.locator(".sitehead .langmenu summary .flag svg.flagsvg")).toHaveCount(1);
+    await expect(page.locator(".sitehead .langmenu li .flag svg.flagsvg")).toHaveCount(languages.length);
+    for (const svg of await page.locator(".sitehead .langmenu li .flagsvg").all()) {
       expect(await svg.locator("rect, path, circle").count()).toBeGreaterThan(0);
     }
   });
@@ -430,37 +430,38 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
       const lang = languages.find((l) => l.code === "de") ?? languages[0];
       await open(page, lang);
       await page.locator(".navmenu summary").click();
-      await page.locator(".langmenu summary").click();
-      await expect(page.locator(".langmenu ul")).toBeVisible();
+      await page.locator(".sitehead .langmenu summary").click();
+      await expect(page.locator(".sitehead .langmenu ul")).toBeVisible();
       await expect(page.locator(".navpanel")).toBeHidden();
       await page.mouse.click(2, 2);
-      await expect(page.locator(".langmenu ul")).toBeHidden();
+      await expect(page.locator(".sitehead .langmenu ul")).toBeHidden();
     });
 
     test("random game leads to another game", async ({ page }) => {
       const lang = languages.find((l) => l.code === "de") ?? languages[0];
       await open(page, lang);
-      const gamesList = JSON.parse(await page.locator(".js-random").getAttribute("data-games"));
+      const gamesList = JSON.parse(await page.locator(".js-random").first().getAttribute("data-games"));
       expect(gamesList.length).toBeGreaterThan(0);
       expect(gamesList.some((url) => url.includes(`/${game.path}/`))).toBe(false);
     });
   });
 
   test.describe("footer", () => {
-    test("copyright, mut-im-rucksack link and hub links on every page", async ({ page }) => {
+    test("copyright, mut-im-rucksack link, hub logo and next-game buttons on every page", async ({ page }) => {
       const lang = languages.find((l) => l.code === "de") ?? languages[0];
       const hub = /^https:\/\/(hostelgames\.com|jankraut\.github\.io\/hostelgames)\/de\/$/;
       for (const { sub } of pages) {
         await open(page, lang, sub);
-        const footer = page.locator("footer .copyright");
-        await expect(footer).toContainText("Copyright © 2026");
+        const footer = page.locator("footer .gf-copy");
+        await expect(footer).toContainText("© 2026 Hostelgames");
         await expect(footer).toContainText("by Jan Kraut");
         await expect(footer.locator("a")).toHaveAttribute("href", "https://mut-im-rucksack.de/");
         await expect(footer.locator("a")).toHaveAttribute("target", "_blank");
         await expect(footer.locator("a")).toHaveAttribute("rel", /noopener/);
         await expect(footer.locator("svg.heart")).toBeVisible();
-        await expect(page.locator(".poweredby a")).toContainText("powered by Hostelgames.com");
-        await expect(page.locator(".poweredby a")).toHaveAttribute("href", hub);
+        await expect(page.locator("footer .gf-logo")).toHaveAttribute("href", hub);
+        await expect(page.locator("footer .gf-all")).toBeVisible();
+        await expect(page.locator("footer .gf-random")).toBeVisible();
       }
       await open(page, lang);
       await expect(page.locator(".hero .gamename")).toHaveText(game.name);
@@ -537,8 +538,8 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
       await expect(page.locator("#qr svg")).toBeVisible();
 
       if (other.code !== start.code) {
-        await page.locator(".langmenu summary").click();
-        await page.locator(`.langmenu a[data-lang="${other.code}"]`).click();
+        await page.locator(".sitehead .langmenu summary").click();
+        await page.locator(`.sitehead .langmenu a[data-lang="${other.code}"]`).click();
         await expect(page.locator("html")).toHaveAttribute("lang", other.htmlLang);
         await page.evaluate(() => document.fonts.ready);
         const failedFonts = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error").length);
@@ -563,8 +564,8 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
       await expect(page.locator("#shCopy")).toBeHidden();
       if (quiz.includes("rules")) await expect(page.locator("#practice")).toBeHidden();
 
-      await page.locator(".langmenu summary").click();
-      await page.locator(`.langmenu a[data-lang="${other.code}"]`).click();
+      await page.locator(".sitehead .langmenu summary").click();
+      await page.locator(`.sitehead .langmenu a[data-lang="${other.code}"]`).click();
       await expect(page.locator("html")).toHaveAttribute("lang", other.htmlLang);
     });
 
@@ -598,15 +599,15 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
     await expect(page).toHaveURL(baseURL);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
-    await page.locator(".langmenu summary").click();
-    await page.locator('.langmenu a[data-lang="de"]').click();
+    await page.locator(".sitehead .langmenu summary").click();
+    await page.locator('.sitehead .langmenu a[data-lang="de"]').click();
     await expect(page).toHaveURL(/\/de\/$/);
 
     await page.goto(baseURL);
     await expect(page).toHaveURL(/\/de\/$/);
 
-    await page.locator(".langmenu summary").click();
-    await page.locator('.langmenu a[data-lang="en"]').click();
+    await page.locator(".sitehead .langmenu summary").click();
+    await page.locator('.sitehead .langmenu a[data-lang="en"]').click();
     await page.goto(baseURL);
     await expect(page).toHaveURL(baseURL);
     await context.close();

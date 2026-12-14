@@ -23,7 +23,7 @@ test.describe("game page in every language", () => {
       await expect(page.locator("#setup h2")).toHaveText(lang.t.game.setupH);
       await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", `${lang.url}play/`);
       // The language menu stays on the game page.
-      await expect(page.locator('.langmenu a[data-lang="de"]')).toHaveAttribute("href", /\/de\/play\/$/);
+      await expect(page.locator('.sitehead .langmenu a[data-lang="de"]')).toHaveAttribute("href", /\/de\/play\/$/);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(0);
     });

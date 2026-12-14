@@ -171,5 +171,13 @@
     "accept": "Akceptuj",
     "decline": "Odrzuć",
     "cookies": "Ustawienia plików cookie"
+  },
+  "footer": {
+    "home": "Strona główna Hostelgames",
+    "about": "Zasady, strategia, ściągi i narzędzia online do gier karcianych, kościanych i alkoholowych, w które gra się w hostelach na całym świecie.",
+    "againH": "Znowu {name}?",
+    "againSub": "Wybierzcie następną grę do stołu",
+    "random": "Rzuć kostką i wylosuj grę",
+    "project": "projekt"
   }
 }

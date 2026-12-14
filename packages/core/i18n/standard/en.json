@@ -171,5 +171,13 @@
     "accept": "Accept",
     "decline": "Decline",
     "cookies": "Cookie settings"
+  },
+  "footer": {
+    "home": "Hostelgames home page",
+    "about": "Rules, strategy, cheat sheets and online tools for the card, dice and drinking games people play in hostels around the world.",
+    "againH": "Not {name} again?",
+    "againSub": "Pick the next game for the table",
+    "random": "Roll a random game",
+    "project": "a project by"
   }
 }

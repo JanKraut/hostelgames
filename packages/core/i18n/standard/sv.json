@@ -171,5 +171,13 @@
     "accept": "Acceptera",
     "decline": "Avböj",
     "cookies": "Cookieinställningar"
+  },
+  "footer": {
+    "home": "Hostelgames startsida",
+    "about": "Regler, strategi, fusklappar och onlineverktyg för kort-, tärnings- och drickspelen som spelas på vandrarhem världen över.",
+    "againH": "Inte {name} igen?",
+    "againSub": "Välj nästa spel till bordet",
+    "random": "Slå fram ett slumpat spel",
+    "project": "ett projekt av"
   }
 }

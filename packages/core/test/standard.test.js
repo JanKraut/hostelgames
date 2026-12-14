@@ -73,7 +73,7 @@ test("menu texts (i18n/<code>.json): complete in every language", () => {
 // A new text in a block fails here until it is in i18n/standard/ (all languages) or on this list.
 const FROM_GAME = [
   "h1", "sub", "goal", // header
-  "nfCode", "nfP", "nfPunch", "nfBtnQuick", "foot", // optional
+  "nfCode", "nfP", "nfPunch", "nfBtnQuick", // optional
   "rules.h1", "rules.h1sub", "rules.varLead", "rules.variants", "rules.faq",
   "strategy.mistakes",
   "info.players", "info.mode", "info.timeN", "info.similar", "info.intro", "info.gearN", "info.gearAlt",
@@ -92,6 +92,7 @@ test("core blocks only use standard texts, or texts every game writes itself", (
     ["quiz", "q", ["components/Quiz.astro", "components/QuizStage.astro"]],
     ["quiz", "text", ["assets/quiz.js", "assets/quiz-list.js"]],
     ["info", "i", ["components/Factsheet.astro", "components/FactsheetGear.astro", "components/FactsheetPlayers.astro"]],
+    ["footer", "ft", ["components/GameFooter.astro"]],
     ["legal", "lt", ["components/GameFooter.astro", "components/TrackingBody.astro", "components/CookieSettings.astro"]],
     ["", "t", ["components/Sharebox.astro", "components/Share.astro", "components/Sitehead.astro", "components/Themeswitch.astro", "components/HeadHero.astro", "components/HeadNotfound.astro"]],
     ["", "lang.t", ["layouts/Game.astro", "components/GameFooter.astro"]],
