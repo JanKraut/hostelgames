@@ -2166,3 +2166,15 @@ html:not(.js) .sharebox.hubshare {
   margin-bottom: 0.4rem;
   transform: rotate(-4deg);
 }
+
+.nf-cards .nf-pile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.nf-pile svg {
+  display: block;
+  width: 70%;
+}

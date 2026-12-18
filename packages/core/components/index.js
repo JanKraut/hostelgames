@@ -71,6 +71,7 @@ export { default as Sheet } from "./Sheet.astro";
 export { default as SheetCta } from "./SheetCta.astro";
 export { default as SheetIcon } from "./SheetIcon.astro";
 export { default as ShitheadCard } from "./ShitheadCard.astro";
+export { default as ShitheadPile } from "./ShitheadPile.astro";
 export { default as Sitehead } from "./Sitehead.astro";
 export { default as Specials } from "./Specials.astro";
 export { default as Stack } from "./Stack.astro";

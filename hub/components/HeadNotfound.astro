@@ -1,7 +1,7 @@
 ---
-// Header of the 404 page below the header row (frame and header row: layouts/Hub.astro): "4 · die · 4",
+// Header of the 404 page below the header row (frame and header row: layouts/Hub.astro): "4 · die with the Shithead pile · 4",
 // heading, text and two buttons (texts hub/i18n/<code>/notFound.json, addresses views.notFound).
-import { Card, DiceFace } from "@hostelgames/core/components";
+import { Card, ShitheadPile } from "@hostelgames/core/components";
 const { views, lang, withPrefix } = Astro.locals.hg;
 const v = views.notFound(lang);
 const n = v.texts;
@@ -9,7 +9,7 @@ const n = v.texts;
     <div class="nf-body">
     <div class="nf-cards" aria-hidden="true">
       <Card rank="4" suit="♠" />
-      <DiceFace n={4} />
+      <span class="die nf-pile"><ShitheadPile /></span>
       <Card rank="4" suit="♥" />
     </div>
     <p class="nf-code">{n.code}</p>
