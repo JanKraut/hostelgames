@@ -221,8 +221,8 @@
   bottom: -6px;
   min-width: 1.5rem;
   padding: 0.1rem 0.35rem;
-  border-radius: 999px;
-  background: var(--gold);
+  border-radius: var(--radius-btn);
+  background: var(--felt);
   color: var(--card-ink);
   font-size: 0.75rem;
   font-weight: 700;

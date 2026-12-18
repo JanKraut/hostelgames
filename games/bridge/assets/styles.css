@@ -71,7 +71,7 @@
   grid-area: mid;
   padding: 0.35rem 0.5rem;
   border: 1.5px dashed var(--wood-text-55);
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   color: var(--wood-text);
   font-size: 0.8rem;
   font-weight: 800;

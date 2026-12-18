@@ -682,7 +682,7 @@
 .hx-pts {
   min-width: 1.8rem;
   padding: 0.1rem 0.45rem;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   background: var(--felt);
   color: var(--felt-text);
   font-size: 0.88rem;
@@ -703,7 +703,7 @@
 
 .hx-sum b {
   padding: 0.25rem 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   background: var(--felt-btn);
   color: var(--felt-btn-text);
   font-size: 0.95rem;
@@ -763,7 +763,7 @@
 
 .fn-step {
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   background: var(--felt-btn);
   color: var(--felt-btn-text);
   font-size: 0.75rem;

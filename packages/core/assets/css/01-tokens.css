@@ -60,6 +60,12 @@
   --highlight: #f4cf71;
   --red: #c43d2e;
   --on-red: #ffffff;
+  /* Buttons and chips: one corner radius everywhere (round only for icon-only buttons).
+     Primary buttons are --felt; --accent marks the active / selected state and "No". */
+  --radius-btn: 6px;
+  --accent: #e05747;
+  /* Dark text on --accent: 4.5:1 (white would only reach 3.7:1) */
+  --on-accent: #1a1d21;
   /* Quiz feedback on the blue panels */
   --ok: #17613a;
   --ko: #8f2418;

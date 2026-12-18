@@ -62,8 +62,8 @@
 .trainer .quiz-claim {
   max-width: 22rem;
   padding: 0.35rem 1rem;
-  border-radius: 10px;
-  background: var(--gold);
+  border-radius: var(--radius-btn);
+  background: var(--felt);
   color: var(--card-ink);
   font-weight: 800;
   font-size: 1.05rem;
@@ -92,7 +92,7 @@
   min-width: 7rem;
   padding: 0.95rem 1.6rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   font: 700 1.1rem/1 var(--font-body);
   cursor: pointer;
 }
@@ -103,8 +103,8 @@
 }
 
 .trainer .no {
-  background: var(--red);
-  color: var(--on-red);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .trainer .next {
