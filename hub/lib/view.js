@@ -127,6 +127,11 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return { ...hubHead(languages, lang, subpath, subpaths), subpaths };
     },
 
+    /** 404 page (HeadNotfound.astro): its texts and the addresses of the two buttons. */
+    notFound(lang) {
+      return { texts: lang.t.notFound, games: url("allGames", lang), home: lang.path };
+    },
+
     /** Heading and intro of a hub page below the header row (HeadPage.astro): <key>.h1 / .sub, an article its title. */
     pageHead(route, lang) {
       if (route?.article) return { h1: route.article.langs[lang.code].title, sub: route.article.langs[lang.code].description };
@@ -154,6 +159,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, url: abs(item.url), name: item.name })),
       });
       const gameItems = (gameList, sub = "") => gameList.filter((game) => !game.soon).map((game) => ({ url: gameHref(game, lang, site, sub), name: game.label || gameName(game, lang.t) }));
+      if (route.notFound) return [];
       const out = [];
       if (!route.key) {
         out.push({

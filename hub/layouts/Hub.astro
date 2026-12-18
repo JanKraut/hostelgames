@@ -5,11 +5,13 @@
 // The frame brings the header (exactly the same on every hub page; game pages have their own), then the page's
 // content, then the footer (HubFooter.astro). A page itself brings everything in between: section navigation
 // (Secnav) and <main class="wrap">. share.js runs on every page: the QR button at the top (Sitehead.astro).
+// The 404 page (route.notFound, hub/pages/hub-notfound.astro): noindex, no canonical or language links, its own header.
 // Props: script (a module in /assets/, e.g. "allgames.js"; a page of the register names its own, and may name a
 // stylesheet of its own as style) and share
 // (qrcode.js right away: the QR box at the end of the start page).
 import { Redirect, Sitehead, TrackingBody, TrackingHead } from "@hostelgames/core/components";
 import { CORE_FONTS, scriptJson } from "@hostelgames/core/view";
+import HeadNotfound from "../components/HeadNotfound.astro";
 import HeadPage from "../components/HeadPage.astro";
 import HeadStart from "../components/HeadStart.astro";
 import HubFooter from "../components/HubFooter.astro";
@@ -30,12 +32,12 @@ const style = route.page?.style;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{pageTitle}</title>
 <meta name="description" content={pageDescription}>
-{!site.indexable && <meta name="robots" content="noindex">}
-<link rel="canonical" href={withPrefix(h.canonical)}>
-{h.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={withPrefix(a.href)}>)}
+{(!site.indexable || route.notFound) && <meta name="robots" content="noindex">}
+{!route.notFound && <link rel="canonical" href={withPrefix(h.canonical)}>}
+{!route.notFound && h.alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={withPrefix(a.href)}>)}
 {views.structuredData(route, lang).map((data) => <script type="application/ld+json" is:inline set:html={scriptJson(data)}></script>)}
 <script is:inline>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
-{lang.path === "/" && <Redirect />}
+{lang.path === "/" && !route.notFound && <Redirect />}
 <TrackingHead />
 <meta name="theme-color" content="#f4cf71" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
@@ -54,14 +56,14 @@ const style = route.page?.style;
 </head>
 <body>
 <TrackingBody />
-<header class="hero">
+<header class={route.notFound ? "hero notfound" : "hero"}>
   <div class="wrap">
     <Sitehead>
       <Logo slot="logo" />
       <HubNav slot="nav" />
       <HubMenu slot="menu" />
     </Sitehead>
-    {textKey ? <HeadPage /> : <HeadStart />}
+    {route.notFound ? <HeadNotfound /> : textKey ? <HeadPage /> : <HeadStart />}
   </div>
 </header>
 <slot />

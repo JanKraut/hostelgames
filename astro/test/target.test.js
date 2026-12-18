@@ -65,6 +65,7 @@ test("pages: one address each, every game with its 404 page", async () => {
     const seen = paths.map((p) => p.params.path ?? "");
     assert.equal(new Set(seen).size, seen.length, "an address appears twice");
     assert.ok(seen.includes(""), "start page of the hub");
+    assert.ok(seen.includes("404"), "404 page of the hub");
     for (const s of gameSites(await target(env))) {
       assert.ok(seen.includes(`${s.folder}404`), `${s.name}: 404 page`);
       assert.ok(seen.includes(s.folder.slice(0, -1)), `${s.name}: rules page`);
