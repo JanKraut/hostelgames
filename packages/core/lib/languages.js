@@ -43,6 +43,10 @@ export const LANGUAGES = [
   { code: "sv", flag: "🇸🇪", name: "Svenska" },
 ];
 
+/** og:locale of each language (Open Graph wants language_TERRITORY): the territory the language is mostly
+ *  meant for, es-419 as es_LA (the code Facebook knows for Latin America). */
+const OG_LOCALES = { en: "en_US", cs: "cs_CZ", da: "da_DK", de: "de_DE", es: "es_ES", "es-419": "es_LA", fr: "fr_FR", it: "it_IT", nl: "nl_NL", nb: "nb_NO", pl: "pl_PL", pt: "pt_PT", "pt-br": "pt_BR", fi: "fi_FI", sv: "sv_SE" };
+
 export const LANGUAGE_CODES = LANGUAGES.map((lang) => lang.code);
 
 /** Folder of the standard texts, one <code>.json per language, all complete (a language with a fallback only stores what differs; test/standard.test.js). */
@@ -78,6 +82,7 @@ export function languageList(codes, baseUrl) {
       fallback: (lang.fallback ?? []).filter((code) => codes.includes(code)),
       // BCP 47 tag for <html lang> and hreflang, e.g. pt-BR
       htmlLang: lang.code.replace(/-([a-z]{2})$/, (_, region) => `-${region.toUpperCase()}`),
+      ogLocale: OG_LOCALES[lang.code],
       path,
       url: baseUrl + path.slice(1),
     };

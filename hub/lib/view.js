@@ -62,11 +62,15 @@ export const randomGameUrls = (games, lang, site) =>
 
 /** Head of a hub page (layouts/Hub.astro): canonical, alternate links and the folder of the page in
  *  every language (subpaths, for the language menu and the redirect; null on the start page). */
-export function hubHead(languages, lang, subpath, subpaths) {
+export function hubHead(languages, lang, subpath, subpaths, site) {
   const folder = (l) => (subpaths ? subpaths[l.code] ?? "" : "");
   const links = languages.map((l) => ({ hreflang: l.htmlLang, href: l.url + folder(l) }));
   return {
     canonical: lang.url + (subpath || ""),
+    // Share image (Open Graph, Twitter Card): the same default image on every hub page (hub/assets/og-image.png).
+    ogImage: site.origin + site.pathPrefix + "assets/og-image.png",
+    ogLocale: lang.ogLocale,
+    ogAlternates: languages.filter((l) => l.code !== lang.code && l.ogLocale && l.ogLocale !== lang.ogLocale).map((l) => l.ogLocale),
     alternates: [...links, { hreflang: "x-default", href: languages[0].url + folder(languages[0]) }],
   };
 }
@@ -124,7 +128,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
      *  brings its own, route.subpaths; the start page has none). */
     head(lang, textKey, subpath, route) {
       const subpaths = route?.subpaths ?? (textKey ? hubpages.subpaths(textKey) : null);
-      return { ...hubHead(languages, lang, subpath, subpaths), subpaths };
+      return { ...hubHead(languages, lang, subpath, subpaths, site), subpaths };
     },
 
     /** 404 page (HeadNotfound.astro): its texts and the addresses of the two buttons. */

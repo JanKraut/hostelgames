@@ -70,12 +70,15 @@ export const headerClass = (head) => ({ sheet: "hero hero-small", play: "hero he
 export function gameHead({ site, lang, languages, subpath = "", notFound = false, pageDescription, ogImage, siteFiles, styles }) {
   const game = site.game;
   const sub = subpath || "";
+  // Own image of the game, else (a game below hostelgames.com) the default image of the hub.
   const image = ogImage || siteFiles?.ogImage;
+  const hubImage = !game.domain ? site.hubUrl("en") + "assets/og-image.png" : null;
   return {
     noindex: !site.indexable || game.status !== "live" || Boolean(notFound),
     canonical: notFound ? null : lang.url + sub,
     alternates: notFound ? [] : alternateLinks(languages, () => sub),
-    ogImage: !notFound && image ? { url: site.origin + site.pathPrefix + image, alt: game.name } : null,
+    ogImage: notFound ? null : image ? { url: site.origin + site.pathPrefix + image } : hubImage ? { url: hubImage } : null,
+    ogAlternates: lang.ogLocale ? languages.filter((l) => l.code !== lang.code && l.ogLocale && l.ogLocale !== lang.ogLocale).map((l) => l.ogLocale) : [],
     jsonLd:
       !notFound && lang.code === "en" && sub === ""
         ? {
