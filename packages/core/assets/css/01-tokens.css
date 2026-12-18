@@ -4,8 +4,8 @@
    header with page tabs, language menu with flags, light / dark switch, footer.
    Loaded before each game's own stylesheet, which adds everything game-specific.
 
-   Source of /assets/core/core.css: lib/output.js (coreCss) joins all
-   assets/css/NN-*.css files in name order. Edit only the file of the part you change:
+   Source of /assets/core/core.css: lib/output.js (coreCss) joins @font-face
+   rules (lib/fonts-css.js) and all assets/css/NN-*.css files in name order. Edit only the file of the part you change:
      01-tokens            colours (light / dark), fonts, spacing
      02-base              reset, typography, layout
      03-game-pieces       game pieces: playing cards, Shithead card, wooden table, cup, dice, fact sheet icons

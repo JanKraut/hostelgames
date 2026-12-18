@@ -15,7 +15,11 @@ test("dev server: files of the game, of the core and made from data", () => {
   assert.equal(styles.file, join(ROOT, "games/jule/assets/styles.css"));
   assert.match(styles.type, /^text\/css/);
   assert.equal(devFile(jule, "/hostelgames/jule/assets/core/core.js").file, join(ROOT, "packages/core/assets/core.js"));
-  assert.match(devFile(jule, "/hostelgames/jule/assets/core/core.css").text, /--/);
+  const coreCss = devFile(jule, "/hostelgames/jule/assets/core/core.css").text;
+  assert.match(coreCss, /^@font-face \{/);
+  assert.match(coreCss, /manrope-latin-700-normal\.woff2/);
+  assert.match(coreCss, /--/);
+  assert.equal(devFile(jule, "/hostelgames/jule/assets/core/fonts.css"), null);
   assert.equal(devFile(jule, "/hostelgames/jule/favicon.ico").file, join(ROOT, "games/jule/favicon.ico"));
 });
 
