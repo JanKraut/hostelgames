@@ -72,7 +72,7 @@ export function gameHead({ site, lang, languages, subpath = "", notFound = false
   const sub = subpath || "";
   // Own image of the game, else (a game below hostelgames.com) the default image of the hub.
   const image = ogImage || siteFiles?.ogImage;
-  const hubImage = !game.domain ? site.hubUrl("en") + "assets/og-image.png" : null;
+  const hubImage = !image && !game.domain && site.hubUrl ? site.hubUrl("en") + "assets/og-image.png" : null;
   return {
     noindex: !site.indexable || game.status !== "live" || Boolean(notFound),
     canonical: notFound ? null : lang.url + sub,
