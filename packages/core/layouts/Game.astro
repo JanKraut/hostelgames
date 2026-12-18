@@ -35,7 +35,7 @@ const Head = { hero: HeadHero, sheet: HeadSheet, play: HeadPlay, notfound: HeadN
 const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 ---
 <!DOCTYPE html>
-<html lang={lang.htmlLang}>
+<html lang={lang.htmlLang} data-offline>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
