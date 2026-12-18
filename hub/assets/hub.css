@@ -302,7 +302,7 @@
 
 .game-sheet {
   justify-self: start;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   padding: 0.15rem 0.65rem;
   background: var(--felt);
   color: var(--felt-text);
@@ -321,7 +321,7 @@
 .game-draft {
   justify-self: start;
   border: 1px dashed currentColor;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   padding: 0.1rem 0.6rem;
   font-size: 0.8rem;
   font-weight: 700;
@@ -456,7 +456,7 @@
   display: inline-flex;
   margin-bottom: 1rem;
   border: 1.5px solid var(--control-line);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-btn);
   overflow: hidden;
 }
 
@@ -475,8 +475,8 @@
 }
 
 .wgf-mode[aria-pressed="true"] {
-  background: var(--gold);
-  color: var(--card-ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Finger field: takes every touch, no scrolling, zooming, selecting or context menu */
@@ -628,9 +628,9 @@
 /* Rectangular buttons with rounded corners, colours as the core's CTA button */
 .wgf-btn {
   padding: 0.85rem 1.4rem;
-  border: 2px solid var(--gold);
-  border-radius: 0.75rem;
-  background: var(--gold);
+  border: 2px solid var(--felt);
+  border-radius: var(--radius-btn);
+  background: var(--felt);
   color: var(--card-ink);
   font: inherit;
   font-weight: 800;
@@ -1462,12 +1462,12 @@ a.hm-chip:not([href]) {
 .ftags .fbtn,
 .fsort .fbtn {
   border: 1.5px solid var(--control-line);
-  border-radius: 8px;
+  border-radius: var(--radius-btn);
 }
 
 .fbtn[aria-pressed="true"] {
-  background: var(--gold);
-  color: var(--card-ink);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .fbtn:focus-visible {

@@ -324,7 +324,7 @@
 
 .dice-toggle {
   border: 1.5px solid var(--control-line);
-  border-radius: 8px;
+  border-radius: var(--radius-btn);
 }
 
 /* Presets ("For your game") */
@@ -346,7 +346,7 @@
   gap: 0.15rem;
   padding: 0.7rem 0.9rem;
   border: 1.5px solid var(--control-line);
-  border-radius: 10px;
+  border-radius: var(--radius-btn);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -361,9 +361,9 @@
 }
 
 .dice-preset[aria-pressed="true"] {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: var(--card-ink);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .dice-preset b {
@@ -405,7 +405,7 @@
 .dice-clear {
   padding: 0.35rem 0.7rem;
   border: 1.5px solid var(--control-line);
-  border-radius: 8px;
+  border-radius: var(--radius-btn);
   background: transparent;
   color: var(--ink);
   font: 700 0.85rem/1.2 var(--font-body);

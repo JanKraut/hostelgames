@@ -76,7 +76,7 @@
 .shbtn {
   padding: 0.9rem 1.4rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   background: var(--felt-chip);
   color: var(--felt-text);
   font: 700 1.05rem/1 var(--font-body);
@@ -145,8 +145,8 @@
 .ctabtn {
   display: inline-block;
   padding: 0.95rem 1.6rem;
-  border-radius: 999px;
-  background: var(--gold);
+  border-radius: var(--radius-btn);
+  background: var(--felt);
   color: var(--card-ink);
   font-weight: 700;
   text-decoration: none;

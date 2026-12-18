@@ -102,7 +102,7 @@
 .memvis .mv-code {
   margin: 0;
   padding: 0.2rem 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--radius-btn);
   background: var(--felt);
   color: var(--felt-text);
   font-family: var(--font-cards);
