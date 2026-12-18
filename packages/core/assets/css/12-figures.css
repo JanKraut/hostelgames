@@ -10,7 +10,7 @@
   gap: 0.4rem;
   margin: 1.2rem 0;
   padding: 1.2rem 1rem 1rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }
@@ -223,7 +223,7 @@
   justify-items: center;
   margin: 1.2rem 0;
   padding: 1.2rem 1rem 1rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }
@@ -270,7 +270,7 @@
 .sumvis {
   margin: 1.2rem 0;
   padding: 1.2rem 1rem 1rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }
@@ -311,7 +311,7 @@
   gap: 0.7rem;
   margin: 0.8rem 0 1rem;
   padding: 1rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }
@@ -406,7 +406,7 @@
   justify-content: center;
   margin: 1rem 0;
   padding: 1.1rem 1rem 0.9rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }
@@ -447,7 +447,7 @@
 .playex {
   margin: 1rem 0;
   padding: 1.1rem 1rem 0.5rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }
@@ -485,7 +485,7 @@
   justify-items: center;
   gap: 0.45rem;
   padding: 0.75rem 0.8rem;
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   background: var(--light-35);
 }
 
@@ -525,7 +525,7 @@
   margin: 0.6rem 0 1rem;
   padding: 1rem;
   border: 2px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-box);
 }
 
 .bt-table {
@@ -583,7 +583,7 @@
 .pointladder {
   margin: 1rem 0;
   padding: 1rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }
@@ -607,7 +607,7 @@
   gap: 0.65rem;
   align-items: baseline;
   padding: 0.45rem 0.65rem;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--light-45);
 }
 
@@ -634,7 +634,7 @@
 .handex {
   margin: 1.2rem 0 0;
   padding: 1rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }
@@ -658,7 +658,7 @@
   gap: 0.6rem;
   align-items: center;
   padding: 0.45rem 0.7rem;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--paper);
   color: var(--card-ink);
 }
@@ -725,7 +725,7 @@
 .finesse {
   margin: 1.2rem 0 0;
   padding: 1rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }
@@ -743,7 +743,7 @@
   align-content: start;
   gap: 0.45rem;
   padding: 0.7rem 0.5rem;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--light-45);
   text-align: center;
 }
@@ -804,7 +804,7 @@
   gap: 0.7rem;
   align-items: center;
   padding: 0.6rem 0.9rem;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--line) inset;
 }
@@ -857,7 +857,7 @@
   gap: 0.8rem;
   align-items: center;
   padding: 0.6rem 0.9rem;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: 0 0 0 1px var(--line) inset;
 }
@@ -905,7 +905,7 @@
   justify-items: center;
   gap: 0.6rem;
   padding: 0.9rem 0.8rem 0.8rem;
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
   text-align: center;
@@ -949,7 +949,7 @@
   align-items: center;
   margin: 1rem 0;
   padding: 1rem 0.8rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }

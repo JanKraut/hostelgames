@@ -17,7 +17,7 @@ ol.steps h3 {
   gap: 0.5rem;
   margin: 1rem 0;
   padding: 1rem 0.6rem 0.8rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
   text-align: center;

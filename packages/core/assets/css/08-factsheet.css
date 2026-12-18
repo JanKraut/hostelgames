@@ -23,7 +23,7 @@
 
 .fs-box {
   padding: 0.9rem 1rem;
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   background: var(--head-well);
 }
 
@@ -218,7 +218,7 @@
 .fs-intro {
   margin-top: 0.7rem;
   padding: 1rem 1.1rem 1.1rem;
-  border-radius: 14px;
+  border-radius: var(--radius-box);
   background: var(--head-well);
   text-align: center;
 }

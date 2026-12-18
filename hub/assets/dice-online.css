@@ -20,7 +20,7 @@
   gap: 1rem;
   padding: 1.15rem;
   border: 1.5px solid var(--line);
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--surface);
 }
 
@@ -96,7 +96,7 @@
   gap: 0.4rem;
   padding: 0.25rem;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: transparent;
   color: var(--wood-text);
   font: inherit;
@@ -250,7 +250,7 @@
   gap: 1rem;
   padding: 1rem 1.15rem;
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   background: var(--surface);
 }
 
@@ -276,7 +276,7 @@
   display: inline-flex;
   align-items: center;
   border: 1.5px solid var(--control-line);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background: var(--page);
 }
@@ -386,7 +386,7 @@
 .dice-history-box {
   padding: 1rem 1.15rem;
   border: 1.5px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   background: var(--surface);
 }
 
@@ -438,7 +438,7 @@
   gap: 0.4rem 0.75rem;
   padding: 0.45rem 0.65rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--page);
 }
 
