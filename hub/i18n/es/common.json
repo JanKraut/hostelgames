@@ -1,6 +1,6 @@
 {
   "seo": {
-    "title": "Hostel Games – juegos de cartas de todos los hostels del mundo",
+    "title": "Hostelgames – juegos de cartas de todos los hostels del mundo",
     "description": "Reglas, estrategia, chuletas y partidas contra bots de los juegos de cartas que se juegan en hostels de todo el mundo."
   },
   "h1": "Juegos de cartas de hostels de todo el mundo",
@@ -41,5 +41,44 @@
   "shH": "Compartir esta página",
   "shLead": "Que los demás de la mesa escaneen el código. Así cada uno puede elegir un juego y su propio idioma.",
   "tableH": "¿En la mesa? Comparte esta página.",
-  "tableLead": "Todos escanean el código, eligen un juego y leen las reglas en su propio idioma."
+  "tableLead": "Todos escanean el código, eligen un juego y leen las reglas en su propio idioma.",
+  "games": {
+    "asshole": {
+      "tagline": "Gana y conviértete en rey; pierde y entrega tus mejores cartas"
+    },
+    "blackjack": {
+      "tagline": "Gana al crupier llegando a 21: el clásico del casino para cualquier mesa de hostel"
+    },
+    "bridge": {
+      "tagline": "Cuatro jugadores, dos parejas, trece bazas: pujad vuestro contrato y jugad con el muerto"
+    },
+    "cabo": {
+      "tagline": "Mira, intercambia y recuerda: canta Cabo con la mano más baja"
+    },
+    "cambio": {
+      "tagline": "Cuatro cartas ocultas y buena memoria: gana el total más bajo"
+    },
+    "doppelkopf": {
+      "tagline": "El juego de bazas favorito de Alemania: 48 cartas, Re contra Kontra, 121 puntos para ganar"
+    },
+    "jule": {
+      "tagline": "Un dado, seis números seguidos… y todo el camino de vuelta"
+    },
+    "maexchen": {
+      "tagline": "Dos dados, un cubilete y muchas mentiras"
+    },
+    "maexchen-trinkspiel": {
+      "name": "Mäxchen: juego para beber",
+      "tagline": "Tira, haz farol, bebe: el clásico juego de dados para beber"
+    },
+    "maumau": {
+      "tagline": "Iguala el palo o el valor, grita «Mau» y gana quien se quede primero sin cartas"
+    },
+    "president": {
+      "tagline": "Deshazte primero de tus cartas, conviértete en President y haz que el Scum te entregue sus mejores cartas"
+    },
+    "schafkopf": {
+      "tagline": "El clásico de Baviera: cuatro jugadores, Ober y Unter como triunfos, 61 puntos para ganar"
+    }
+  }
 }

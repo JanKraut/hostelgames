@@ -199,6 +199,8 @@ for (const lang of LANGUAGES) {
     }
     const list = inList(key);
     if (list && listFrom.has(list[0]) && list[1] >= englishLists.get(list[0])) continue; // reported as list length
+    // Hub: name/tagline of a game in a language the game doesn't have (games.<slug>.tagline, see hub/lib/data.js).
+    if (/^games\.[a-z0-9-]+\.(name|tagline)$/.test(key)) continue;
     if (!(key in english)) incomplete(lang.code, key, `not in ${DEFAULT} (typo or leftover?)`);
   }
 
