@@ -9,7 +9,9 @@ RewriteRule ^ https://hostelgames.com%{REQUEST_URI} [R=301,L]
 
 AddType application/manifest+json .webmanifest
 
-# No "ErrorDocument 404" yet: the hub has no 404 page of its own (only the games below /<slug>/ have one).
+# 404 page of the hub (hub/pages/hub-notfound.astro). It applies to the whole folder, so also to a missing page
+# below a live game (hostelgames.com/<slug>/) that has no ErrorDocument of its own.
+ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
   # Fonts and images may be cached for a week …

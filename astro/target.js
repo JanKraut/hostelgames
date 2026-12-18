@@ -40,12 +40,15 @@ function gamePaths(languages, game) {
   return [...pages, { path: "/404", route: notFound }];
 }
 
-/** Pages of the hub: start page, the pages of the register by type (hub/lib/pages.js) and the Guide's articles. */
+/** Pages of the hub: start page, the pages of the register by type (hub/lib/pages.js), the Guide's articles and the 404 page. */
 function hubPaths(data) {
   const start = data.routes.start.map((route) => ({ path: route.path, route, type: "hub-home" }));
   const pages = Object.entries(data.hubpages.byType).flatMap(([type, routes]) => routes.map((route) => ({ path: route.path, route, type })));
   const articles = data.guide.routes.map((route) => ({ path: route.path, route, type: "guide-article" }));
-  return [...start, ...pages, ...articles];
+  // 404 page (404.html): in the first language, not listed anywhere (no menu, no sitemap, always noindex).
+  const lang = data.languages[0];
+  const notFound = { lang, subpath: "", notFound: true, title: lang.t.notFound.seoT, description: lang.t.notFound.seoD };
+  return [...start, ...pages, ...articles, { path: "/404", route: notFound, type: "hub-notfound" }];
 }
 
 function gameSite(game, where, folder) {
