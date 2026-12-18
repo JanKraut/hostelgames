@@ -45,6 +45,13 @@ test("pips of a die", () => {
   assert.equal(diePips(7).length, 9);
 });
 
+test("share image of a game without a domain: its own, else the hub's", () => {
+  const below = { ...site, game: { ...game, domain: undefined }, origin: "https://hostelgames.com", pathPrefix: "/maumau/", hubUrl: () => "https://hostelgames.com/" };
+  assert.equal(gameHead({ site: below, lang: en, languages }).ogImage.url, "https://hostelgames.com/assets/og-image.png");
+  assert.equal(gameHead({ site: below, lang: en, languages, siteFiles: { ogImage: "assets/og-image.png" } }).ogImage.url, "https://hostelgames.com/maumau/assets/og-image.png");
+  assert.equal(gameHead({ site: below, lang: en, languages, notFound: true }).ogImage, null);
+});
+
 test("head of a game page", () => {
   const head = gameHead({ site, lang: en, languages, subpath: "", pageDescription: "Rules", siteFiles: { ogImage: "assets/og-image.png" } });
   assert.equal(head.noindex, false);
