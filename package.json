@@ -18,7 +18,7 @@
     "printables": "node scripts/printables/index.js"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.0",
     "parse5": "8.1.1"
   }
 }
