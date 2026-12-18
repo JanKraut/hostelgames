@@ -2139,7 +2139,7 @@ html:not(.js) .sharebox.hubshare {
   margin-top: 2rem;
 }
 
-/* ---------- 404 page (components/HeadNotfound.astro): two fours and a die ---------- */
+/* ---------- 404 page (components/HeadNotfound.astro): the Shithead between two fours (as on the Shithead 404 page) ---------- */
 
 .nf-cards {
   display: flex;
@@ -2161,20 +2161,7 @@ html:not(.js) .sharebox.hubshare {
   transform: rotate(6deg);
 }
 
-.nf-cards .die {
-  --d: clamp(56px, 19vw, 96px);
+.nf-cards .card.sh {
+  --w: clamp(78px, 27vw, 134px);
   margin-bottom: 0.4rem;
-  transform: rotate(-4deg);
-}
-
-.nf-cards .nf-pile {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-.nf-pile svg {
-  display: block;
-  width: 70%;
 }

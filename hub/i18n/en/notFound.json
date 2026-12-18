@@ -3,8 +3,8 @@
   "seoD": "This page doesn’t exist. Pick a game and get back into the round.",
   "code": "Error 404",
   "h1": "This page isn’t on the table.",
-  "sub": "Maybe the link is old, or someone took the card out of the deck. Pick a game and you’re back in the round.",
-  "punch": "Roll again.",
+  "sub": "Maybe someone played a 10 and burned it. Or the link is just old. Pick a game and you’re back in the round.",
+  "punch": "Well. You’re the shithead.",
   "btnGames": "All games A–Z",
   "btnHome": "Back to the start page"
 }
