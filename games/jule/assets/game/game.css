@@ -39,7 +39,7 @@
   border-radius: 6px;
   background: var(--paper);
   color: var(--card-ink);
-  box-shadow: 0 1px 0 var(--shade-20), 0 4px 12px var(--shade-18);
+  box-shadow: var(--shadow-sheet);
   outline: 3px solid transparent;
   outline-offset: 2px;
   transition: outline-color 0.2s;

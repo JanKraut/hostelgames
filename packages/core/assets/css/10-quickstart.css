@@ -106,7 +106,7 @@
   padding: 0 3px;
   border-radius: 5px;
   background: var(--paper);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-card-sm);
   color: var(--card-ink);
   font-family: var(--font-cards);
   font-weight: var(--font-cards-weight);

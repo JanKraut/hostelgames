@@ -39,8 +39,10 @@
   --head-chip-hover: rgba(255, 255, 255, 0.7);
   --head-chip-border: rgba(0, 0, 0, 0.15);
   --head-well: rgba(255, 255, 255, 0.4);
-  --felt-text: #202020;
-  --felt-soft: #4a3d22;
+  --on-felt: #202020;
+  --on-felt-soft: #4a3d22;
+  --felt-text: var(--on-felt);
+  --felt-soft: var(--on-felt-soft);
   --paper: #ffffff;
   --page: #fdf9ec;
   --surface: #ffffff;
@@ -69,9 +71,11 @@
   --accent: #e05747;
   /* Dark text on --accent: 4.5:1 (white would only reach 3.7:1) */
   --on-accent: #1a1d21;
-  /* Quiz feedback on the blue panels */
+  /* Quiz feedback on the yellow panels, and lighter variants for dark --surface cards */
   --ok: #17613a;
   --ko: #8f2418;
+  --ok-surface: var(--ok);
+  --ko-surface: var(--ko);
   /* Cheat sheet box */
   /* Buttons on the yellow panels */
   --felt-btn: #202020;
@@ -83,7 +87,9 @@
   --cheat-heading: var(--head-text);
   --cheat-dt: var(--head-accent);
 
-  /* Fixed colours: cards and wood always look the same */
+  /* Fixed colours: cards, logo and wood always look the same */
+  --white: #ffffff;
+  --logo-red: #d2452f;
   --card-ink: #1a1d21;
   --card-red: #c8243b;
   --card-red-dark: #a61c30;
@@ -100,6 +106,13 @@
   --wood-edge: #6e4826;
   --wood-text: #fff4e2;
   --wood-text-shadow: 0 1px 2px rgba(40, 20, 5, 0.6);
+  --wood-bg:
+    repeating-linear-gradient(0deg, rgba(60, 32, 12, 0.28) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(255, 235, 200, 0.06) 0 2px, rgba(70, 40, 15, 0.07) 2px 4px, transparent 4px 9px, rgba(70, 40, 15, 0.05) 9px 10px, transparent 10px 15px),
+    radial-gradient(ellipse 45% 7% at 28% 30%, rgba(80, 45, 15, 0.32), transparent 70%),
+    radial-gradient(ellipse 35% 5% at 72% 62%, rgba(80, 45, 15, 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 6% at 40% 88%, rgba(80, 45, 15, 0.22), transparent 70%),
+    linear-gradient(180deg, var(--wood-a), var(--wood-b));
   /* Shithead card (brown pile) and the note under the "no" branch of a decision */
   --card-brown: #7a4520;
   --decision-note: #55605a;
@@ -115,15 +128,35 @@
   --shade-20: rgba(0, 0, 0, 0.2);
   --shade-24: rgba(0, 0, 0, 0.24);
   --shade-25: rgba(0, 0, 0, 0.25);
+  --shade-30: rgba(0, 0, 0, 0.3);
   --shade-40: rgba(0, 0, 0, 0.4);
-  /* Backdrop behind dialogs on top of a page (game over in the game against bots) */
+  /* Backdrop behind dialogs on top of a page (game over, QR popup, score sheet) */
   --backdrop: rgba(10, 20, 15, 0.55);
   --light-14: rgba(255, 255, 255, 0.14);
   --light-25: rgba(255, 255, 255, 0.25);
   --light-35: rgba(255, 255, 255, 0.35);
   --light-45: rgba(255, 255, 255, 0.45);
+  --light-50: rgba(255, 255, 255, 0.5);
   --light-70: rgba(255, 255, 255, 0.7);
   --wood-text-55: rgba(255, 244, 226, 0.55);
+
+  /* Shadows: elevation, button hovers and game pieces */
+  --shadow-sm: 0 2px 8px var(--shade-16);
+  --shadow-md: 0 6px 16px var(--shade-16);
+  --shadow-menu: 0 0 0 1px var(--line), 0 8px 24px var(--shade-16);
+  --shadow-panel: 0 10px 30px var(--shade-20);
+  --shadow-bar: 0 -6px 24px var(--shade-16);
+  --shadow-dialog: 0 20px 50px var(--shade-40);
+  --shadow-lift: 0 4px 12px var(--shade-20);
+  --shadow-btn-hover: inset 0 0 0 100vmax var(--shade-10), 0 4px 12px var(--shade-20);
+  --shadow-btn-hover-dark: inset 0 0 0 100vmax var(--light-14), 0 4px 12px var(--shade-20);
+  --shadow-tag: drop-shadow(0 3px 3px rgba(60, 40, 0, 0.18));
+  --shadow-card: 0 1px 0 var(--shade-25), 0 6px 16px var(--shade-25);
+  --shadow-card-sm: 0 1px 0 var(--shade-25), 0 3px 8px var(--shade-20);
+  --shadow-card-fan: -2px 0 4px var(--shade-18), 0 4px 10px var(--shade-25);
+  --shadow-die: 0 1px 0 var(--shade-25), 0 5px 12px var(--shade-25);
+  --shadow-sheet: 0 1px 0 var(--shade-20), 0 6px 18px var(--shade-18);
+  --shadow-wood: inset 0 0 0 2px rgba(60, 32, 12, 0.35), 0 5px 0 var(--wood-edge), 0 10px 18px var(--shade-18);
 
   /* Fonts */
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -141,6 +174,48 @@
    Applies when chosen with the switch, or by the system setting when nothing was
    chosen. Both blocks must stay identical. */
 :root[data-theme="dark"] {
+  --felt: #f4cf71;
+  --head-bg: #171a1f;
+  --head-bg-2: #262a31;
+  --head-text: #ffffff;
+  --head-soft: #c8ccd4;
+  --head-accent: #f4cf71;
+  --head-tabline: #f4cf71;
+  --head-chip: rgba(255, 255, 255, 0.12);
+  --head-chip-hover: rgba(255, 255, 255, 0.2);
+  --head-chip-border: rgba(255, 255, 255, 0.28);
+  --head-well: rgba(0, 0, 0, 0.18);
+  --felt-text: var(--on-felt);
+  --felt-soft: var(--on-felt-soft);
+  --paper: #f4f2ec;
+  --page: #171a1f;
+  --surface: #22262c;
+  --ink: #c3c3c3;
+  --ink-strong: #ffffff;
+  --muted: #9899ab;
+  --line: #3a404c;
+  --control-line: #767d8b;
+  --summary-hover: #2c3139;
+  --gold: #eeab2d;
+  --gold-line: #eeab2d;
+  --highlight: #f4cf71;
+  --red: #c43d2e;
+  --on-red: #ffffff;
+  --ok: #17613a;
+  --ko: #8f2418;
+  --ok-surface: #5fcf8e;
+  --ko-surface: #ff8b7b;
+  --cheat-bg: var(--surface);
+  --cheat-text: var(--ink);
+  --cheat-heading: var(--ink-strong);
+  --cheat-dt: #f4cf71;
+  --shadow-panel: 0 10px 30px var(--shade-40);
+  --shadow-bar: 0 -6px 24px var(--shade-40);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
     --felt: #f4cf71;
     --head-bg: #171a1f;
     --head-bg-2: #262a31;
@@ -152,8 +227,8 @@
     --head-chip-hover: rgba(255, 255, 255, 0.2);
     --head-chip-border: rgba(255, 255, 255, 0.28);
     --head-well: rgba(0, 0, 0, 0.18);
-    --felt-text: #202020;
-    --felt-soft: #4a3d22;
+    --felt-text: var(--on-felt);
+    --felt-soft: var(--on-felt-soft);
     --paper: #f4f2ec;
     --page: #171a1f;
     --surface: #22262c;
@@ -170,49 +245,14 @@
     --on-red: #ffffff;
     --ok: #17613a;
     --ko: #8f2418;
+    --ok-surface: #5fcf8e;
+    --ko-surface: #ff8b7b;
     --cheat-bg: var(--surface);
     --cheat-text: var(--ink);
     --cheat-heading: var(--ink-strong);
     --cheat-dt: #f4cf71;
+    --shadow-panel: 0 10px 30px var(--shade-40);
+    --shadow-bar: 0 -6px 24px var(--shade-40);
     color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-      --felt: #f4cf71;
-      --head-bg: #171a1f;
-      --head-bg-2: #262a31;
-      --head-text: #ffffff;
-      --head-soft: #c8ccd4;
-      --head-accent: #f4cf71;
-      --head-tabline: #f4cf71;
-    --head-tabline: #f4cf71;
-      --head-chip: rgba(255, 255, 255, 0.12);
-      --head-chip-hover: rgba(255, 255, 255, 0.2);
-      --head-chip-border: rgba(255, 255, 255, 0.28);
-      --head-well: rgba(0, 0, 0, 0.18);
-      --felt-text: #202020;
-      --felt-soft: #4a3d22;
-      --paper: #f4f2ec;
-      --page: #171a1f;
-      --surface: #22262c;
-      --ink: #c3c3c3;
-      --ink-strong: #ffffff;
-      --muted: #9899ab;
-      --line: #3a404c;
-    --control-line: #767d8b;
-    --summary-hover: #2c3139;
-      --gold: #eeab2d;
-      --gold-line: #eeab2d;
-      --highlight: #f4cf71;
-      --red: #c43d2e;
-      --on-red: #ffffff;
-      --ok: #17613a;
-      --ko: #8f2418;
-      --cheat-bg: var(--surface);
-      --cheat-text: var(--ink);
-      --cheat-heading: var(--ink-strong);
-      --cheat-dt: #f4cf71;
-      color-scheme: dark;
-}
+  }
 }
