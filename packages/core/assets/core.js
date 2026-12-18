@@ -6,7 +6,9 @@
 // ---------- Offline ----------
 
 // sw.js sits at the root of the site, two folders above this script (assets/core/).
-if ("serviceWorker" in navigator) {
+// Only pages of a game have one (layouts/Game.astro sets data-offline on <html>); the hub has none,
+// so it must not ask for it (404 in the console and in PageSpeed).
+if ("serviceWorker" in navigator && document.documentElement.hasAttribute("data-offline")) {
   navigator.serviceWorker.register(new URL("../../sw.js", import.meta.url)).catch(() => {});
 }
 
