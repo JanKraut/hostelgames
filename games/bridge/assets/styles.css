@@ -27,7 +27,7 @@
   width: 100%;
   max-width: 9rem;
   padding: 0.5rem 0.45rem;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--paper);
   color: var(--card-ink);
   box-shadow: 0 3px 10px var(--shade-24);
@@ -96,7 +96,7 @@
   align-items: center;
   padding: 0.7rem 0.85rem;
   border: 2px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--surface);
 }
 
@@ -110,7 +110,7 @@
   place-items: center;
   width: 2.3rem;
   height: 2.3rem;
-  border-radius: 9px;
+  border-radius: var(--radius-card);
   background: var(--paper);
   color: var(--card-ink);
   font-size: 1.45rem;
@@ -145,7 +145,7 @@
 .auction-wrap {
   margin: 0.8rem 0 0.5rem;
   padding: 0.85rem 0.75rem;
-  border-radius: 18px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
 }
@@ -333,7 +333,7 @@
 .quiz-bid {
   min-width: 5.2rem;
   padding: 0.7rem 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--paper);
   color: var(--card-ink);
   font: var(--font-cards-weight) 2.2rem/1 var(--font-cards);

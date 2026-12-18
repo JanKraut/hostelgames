@@ -19,7 +19,7 @@
   justify-items: center;
   gap: 0.4rem;
   padding: 1rem 0.8rem;
-  border-radius: 16px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
   text-align: center;

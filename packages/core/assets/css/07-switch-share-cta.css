@@ -14,6 +14,7 @@
 }
 
 /* ---------- Share box (components/Share.astro) ---------- */
+/* Share box, QR code and QR popup keep their own radii (20px / 16px) for now: not on --radius-box. */
 
 .sharebox {
   padding: 1.5rem 1.2rem;
@@ -134,7 +135,7 @@
 .cta {
   padding: 1.4rem 1.2rem;
   border: 2px solid var(--felt);
-  border-radius: 20px;
+  border-radius: var(--radius-box);
   text-align: center;
 }
 

@@ -3,7 +3,7 @@
 .trainer {
   margin: 1rem 0;
   padding: 1.3rem 1rem 1.2rem;
-  border-radius: 20px;
+  border-radius: var(--radius-box);
   background: var(--felt);
   color: var(--felt-text);
   text-align: center;

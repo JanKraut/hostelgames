@@ -23,7 +23,7 @@
   align-items: center;
   padding: 0.7rem 0.9rem;
   border: 2px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
 }
 
 .suits .suit {
