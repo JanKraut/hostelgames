@@ -12,6 +12,7 @@
 //   description: …                   one or two sentences: card on the overview, meta description
 //   seoT: …                          optional page title (default: "<title> | Hostelgames")
 //   date: 2026-12-11                 date of the article (newest first on the overview)
+//   updated: 2026-12-20              optional: date of the last real change of the text (dateModified)
 //   games: [shithead, kingscup]      optional: games (slugs) shown as tiles at the end
 //   draft: true                      optional: only in the preview (GitHub Pages), never on hostelgames.com
 //   ---
@@ -60,6 +61,8 @@ function articleProblems(id, code, meta, body, gameSlugs) {
   if (/\s(href|src)\s*=\s*["']?\//i.test(body)) problems.push(`${at}: link to pages of the site with Markdown ([text](/path/)), not with HTML`);
   if (code === "en") {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date ?? "")) problems.push(`${at}: date must be YYYY-MM-DD`);
+    if (meta.updated !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(meta.updated)) problems.push(`${at}: updated must be YYYY-MM-DD`);
+    else if (meta.updated && meta.updated < (meta.date ?? "")) problems.push(`${at}: updated must not be before date`);
     for (const slug of meta.games ?? []) if (!gameSlugs.includes(slug)) problems.push(`${at}: there is no game "${slug}"`);
   }
   return problems;
@@ -67,7 +70,8 @@ function articleProblems(id, code, meta, body, gameSlugs) {
 
 /**
  * All articles of the Guide for the hub's languages, newest first:
- *   [{ id, date, games: [slug …], draft, langs: { <code>: { slug, title, description, seoT, html, own } } }]
+ *   [{ id, date, updated, games: [slug …], draft, langs: { <code>: { slug, title, description, seoT, html, own } } }]
+ * updated = date of the last real change of the text (updated in en.md), else the date of the article.
  * own = the language has its own file (false: the English text). Drafts only where shown is false
  * for them (site.indexable: hostelgames.com). withPrefix: lib/site.js, for links and pictures in the text.
  * Throws on problems (missing fields, # headings, unknown games, HTML links to the site).
@@ -100,7 +104,7 @@ export function guideArticles(languages, { dir = GUIDE_DIR, indexable = false, g
         own,
       };
     }
-    const article = { id, date: en.meta.date, games: en.meta.games ?? [], draft: en.meta.draft === true, langs };
+    const article = { id, date: en.meta.date, updated: en.meta.updated || en.meta.date, games: en.meta.games ?? [], draft: en.meta.draft === true, langs };
     if (!(article.draft && indexable)) articles.push(article);
   }
   if (problems.length) throw new Error(`Guide:\n  ${problems.join("\n  ")}`);

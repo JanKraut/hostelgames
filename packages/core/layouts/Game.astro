@@ -26,11 +26,11 @@ import TrackingHead from "../components/TrackingHead.astro";
 import { CORE_FONTS, gameHead, headerClass, mainAttributes, scriptJson } from "../lib/view.js";
 import { nextStepItems } from "../lib/next.js";
 const { styles, scripts = [], classicScripts = [], ogImage } = Astro.props;
-const { site, lang, languages, subpath, notFound, pageTitle, pageDescription, siteFiles, assetVersion, head, share, page, withPrefix } = Astro.locals.hg;
+const { site, lang, languages, subpath, notFound, pageTitle, pageDescription, siteFiles, assetVersion, head, share, page, withPrefix, nav } = Astro.locals.hg;
 const sub = subpath || "";
 const game = site.game;
 // What depends on the page (noindex, addresses, og:image, JSON-LD, stylesheets, section bar): lib/view.js gameHead.
-const h = gameHead({ site, lang, languages, subpath: sub, notFound, pageDescription, ogImage, siteFiles, styles });
+const h = gameHead({ site, lang, languages, subpath: sub, notFound, pageTitle, pageDescription, navT: nav?.t(lang.code), ogImage, siteFiles, styles });
 const Head = { hero: HeadHero, sheet: HeadSheet, play: HeadPlay, notfound: HeadNotFound }[head];
 const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 ---
@@ -63,7 +63,7 @@ const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 <meta name="twitter:image" content={h.ogImage.url}>
 <meta name="twitter:image:alt" content={pageTitle}>
 </>)}
-{h.jsonLd && <script type="application/ld+json" is:inline set:html={scriptJson(h.jsonLd)}></script>}
+{h.jsonLd.map((data) => <script type="application/ld+json" is:inline set:html={scriptJson(data)}></script>)}
 </>)}
 <script is:inline>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
 {h.redirect && <Redirect />}

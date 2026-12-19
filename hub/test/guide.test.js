@@ -37,12 +37,13 @@ test("articles: every language, English where a file is missing, Markdown as HTM
   assert.equal(article.langs.es.title, "Best games");
   assert.equal(article.langs.es.own, false);
   assert.equal(article.langs.en.seoT, "Best games | Hostelgames");
+  assert.equal(article.updated, "2026-12-01", "without updated: the date of the article");
   assert.match(article.langs.en.html, /<h2>Heading<\/h2>/);
 });
 
 test("problems stop the build", () => {
   assert.throws(() => guideArticles(languages, { dir: only("broken"), gameSlugs: ["shithead"] }), (error) => {
-    for (const part of [/slug must be/, /description is missing/, /date must be/, /no game "nogame"/, /use ## for headings/]) assert.match(error.message, part);
+    for (const part of [/slug must be/, /description is missing/, /date must be/, /no game "nogame"/, /use ## for headings/, /updated must be YYYY-MM-DD/]) assert.match(error.message, part);
     return true;
   });
 });
