@@ -42,14 +42,14 @@ alles, was unabhängig vom Generator ist (`lib/`).
 | `lib/content.js` | Inhalt von Regeln, Strategie und Kurzanleitung als Daten (`sections`, `strategySections`, `quickstart` der game.json): Aufbau oben in der Datei, Prüfung (`contentProblems`), Texte (`sectionsOf`, `quickOf`), Sonderfälle (`figuresOf`). Die Seite baut `components/ContentPage.astro`; Sonderfälle sind Teile der Seitendatei des Spiels (`figures/<seite>.astro`) |
 | `lib/slots.js` | Steckplätze: welche Core-Bausteine ein Spiel mit `art/<steckplatz>.astro` ersetzen darf (`SLOTS`); `slotProblems` meldet Dateien in `art/`, die weder Steckplatz sind noch vom Spiel genutzt werden (`npm run check`, Core-Test) |
 | `lib/routes.js` | Alle Seiten mit Adresse, unabhängig vom Generator: `gameRoutes` (Seiten eines Spiels je Sprache, Titel/Beschreibung aus `seo`), `hubRoutes` (Startseite und Hub-Seiten mit übersetztem Ordner aus `<key>.slug`), `SUBPATHS`, `translatedSubpaths`; daraus baut `astro/target.js` die Seiten des Builds |
-| `lib/output.js` | Was ein Build außer den Seiten enthält, unabhängig vom Generator: `siteFilesOf` (optionale Dateien einer Seite), `copiedFiles` (Core-Assets, Schriften, QR-Bibliothek, `assets/`, `favicon.ico`, Manifest/`.htaccess`), `writtenFiles` (`core.css`, `fonts.css`, Sitemap, Manifest), `finishBuild` schreibt sie nach dem Build und zuletzt den Service Worker (`astro/assets.js`) |
+| `lib/output.js` | Was ein Build außer den Seiten enthält, unabhängig vom Generator: `siteFilesOf` (optionale Dateien einer Seite), `copiedFiles` (Core-Assets, Schriften, QR-Bibliothek, `assets/`, `favicon.ico`, Manifest/`.htaccess`), `writtenFiles` (`core.css`, Sitemap, Manifest), `finishBuild` schreibt sie nach dem Build und zuletzt den Service Worker (`astro/assets.js`) |
 | `lib/urls.js` | Eine Adresse mit dem Pfad-Präfix ihrer Seite (`prefixUrl`), genutzt von `withPrefix` (`lib/site.js`, in Komponenten aus `Astro.locals.hg`) |
-| `lib/fonts-css.js` | Erzeugt `fonts.css` aus den `@fontsource`-Paketen |
+| `lib/fonts-css.js` | Erzeugt die `@font-face`-Regeln (Teil von `core.css`) aus den `@fontsource`-Paketen |
 | `scripts/check-i18n.js` | prüft die Übersetzungen eines Spiels oder des Hubs (`npm run check -- <slug|hub>`) |
 | `scripts/serve.js` | `node packages/core/scripts/serve.js <ordner> <präfix>`: kleiner Server für Tests und Vorschau |
 
 Veröffentlicht wird alles unter `/assets/core/` jeder Seite (`core.css`, `sheet.css`, `play.css`, `core.js`, `browser.js`, `dice.js`, `share.js`,
-`quiz.js`, `quiz-list.js`, `quiz-types.js`, `play.js`, `qrcode.js`, `fonts.css`, `fonts/`; `sheet.css` nur mit `scoresheet`, `play.css`/`play.js` nur mit `play` in `pages`). Die Texte für Schalter, Teilen-Box, Quiz und
+`quiz.js`, `quiz-list.js`, `quiz-types.js`, `play.js`, `qrcode.js`, `fonts/`; `sheet.css` nur mit `scoresheet`, `play.css`/`play.js` nur mit `play` in `pages`). Die Texte für Schalter, Teilen-Box, Quiz und
 Seitenreiter kommen aus `i18n/standard/`; ein Spiel kann jeden davon in seinen eigenen i18n-Dateien
 überschreiben (z. B. `shH`). Der Footer zeigt `foot` eines Spiels nicht mehr (seit dem neuen Footer, Dez. 2026).
 

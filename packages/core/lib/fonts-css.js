@@ -1,4 +1,4 @@
-// Builds assets/core/fonts.css from the @font-face rules shipped with @fontsource,
+// Builds the @font-face rules (prepended to assets/core/core.css) from the rules shipped with @fontsource,
 // keeping only the weights and subsets listed in data/fonts.js. The font files
 // themselves are copied to assets/core/fonts/ after the build (lib/output.js).
 import { readFileSync } from "node:fs";

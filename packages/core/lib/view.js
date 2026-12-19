@@ -30,7 +30,6 @@ export function diePips(n) {
 
 // ---------- Head of a page ----------
 
-/** The two font files every page needs first (body text and headings), preloaded in <head>. */
 /** Attributes of <main> on a page of a game: the layout writes it around the page's content (Game.astro),
  *  followed by the "Weiter"-Kästen and the share box. */
 export function mainAttributes(page) {
@@ -46,7 +45,8 @@ export function scriptJson(data) {
   return JSON.stringify(data).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 }
 
-export const CORE_FONTS = ["manrope-latin-400-normal.woff2", "manrope-latin-800-normal.woff2"];
+/** The three font files every page needs first (body text, bold and headings), preloaded in <head>. */
+export const CORE_FONTS = ["manrope-latin-400-normal.woff2", "manrope-latin-700-normal.woff2", "manrope-latin-800-normal.woff2"];
 
 /** <link rel="alternate"> of a page in every language: [{ hreflang, href }], x-default last.
  *  subpathOf(lang) = folder of the page in that language ("" = start page). */
@@ -94,7 +94,6 @@ export function gameHead({ site, lang, languages, subpath = "", notFound = false
         : null,
     redirect: lang.path === "/" && !notFound,
     stylesheets: [
-      "/assets/core/fonts.css",
       "/assets/core/core.css",
       ...(sub === "scoresheet/" ? ["/assets/core/sheet.css"] : []),
       ...(sub === "play/" ? ["/assets/core/play.css"] : []),
