@@ -17,7 +17,7 @@ export const SLOTS = {
   "factsheet-gear": "the box \"What you need\" of the fact sheet",
   "quiz-stage": "picture of a quiz question (Quiz.astro)",
   "quiz-data": "data for the game's quiz.js from other texts (no core default)",
-  "notfound-art": "picture on the 404 page (HeadNotfound.astro)",
+  "notfound-art": "picture on the 404 page (HeadNotFound.astro)",
 };
 
 /** .astro files of a game folder (figures/, art/, pages/), as paths relative to it. */

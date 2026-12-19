@@ -1,10 +1,10 @@
 ---
 // Menu of hostelgames.com on phones and narrow screens: burger button at the end of the top row (slot "menu"
-// of the core Sitehead.astro), after QR and language. The panel lists Find, the game categories and More as
+// of the core SiteHead.astro), after QR and language. The panel lists Find, the game categories and More as
 // accordion sections (<details name="hubacc">: one open at a time, class "nested" so core.js leaves them
 // alone); at the bottom "Play online" and the light / dark switch. Same content as HubNav.astro (wide screens),
 // stacked. Links, names and pictures of every entry: hub/lib/view.js menu.
-import { Themeswitch } from "@hostelgames/core/components";
+import { ThemeSwitch } from "@hostelgames/core/components";
 import Art from "./Art.astro";
 import Icon from "./Icon.astro";
 import Item from "./Item.astro";
@@ -81,7 +81,7 @@ const dice = m.featured.dice;
 
     <div class="hm-foot">
       <a class="hn-play" href={withPrefix(v.online)}><Icon name="play" size={14} />{m.play}</a>
-      <span class="hm-theme"><Themeswitch /></span>
+      <span class="hm-theme"><ThemeSwitch /></span>
     </div>
   </nav>
 </details>

@@ -13,14 +13,14 @@
 // (siteFiles): favicon.ico, manifest.webmanifest, assets/apple-touch-icon.png and assets/og-image.png.
 import GameFooter from "../components/GameFooter.astro";
 import HeadHero from "../components/HeadHero.astro";
-import HeadNotfound from "../components/HeadNotfound.astro";
+import HeadNotFound from "../components/HeadNotFound.astro";
 import HeadPlay from "../components/HeadPlay.astro";
 import HeadSheet from "../components/HeadSheet.astro";
 import NextSteps from "../components/NextSteps.astro";
 import Redirect from "../components/Redirect.astro";
 import SectionNav from "../components/SectionNav.astro";
 import Share from "../components/Share.astro";
-import Sitehead from "../components/Sitehead.astro";
+import SiteHead from "../components/SiteHead.astro";
 import TrackingBody from "../components/TrackingBody.astro";
 import TrackingHead from "../components/TrackingHead.astro";
 import { CORE_FONTS, gameHead, headerClass, mainAttributes, scriptJson } from "../lib/view.js";
@@ -31,7 +31,7 @@ const sub = subpath || "";
 const game = site.game;
 // What depends on the page (noindex, addresses, og:image, JSON-LD, stylesheets, section bar): lib/view.js gameHead.
 const h = gameHead({ site, lang, languages, subpath: sub, notFound, pageDescription, ogImage, siteFiles, styles });
-const Head = { hero: HeadHero, sheet: HeadSheet, play: HeadPlay, notfound: HeadNotfound }[head];
+const Head = { hero: HeadHero, sheet: HeadSheet, play: HeadPlay, notfound: HeadNotFound }[head];
 const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 ---
 <!DOCTYPE html>
@@ -87,7 +87,7 @@ const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 {Head && (
 <header class={headerClass(head)}>
   <div class="wrap">
-    <Sitehead />
+    <SiteHead />
     <Head />
   </div>
 </header>

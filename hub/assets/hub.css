@@ -1,7 +1,7 @@
 /* Hub page (hostelgames.com). Colours, fonts, header and footer come from
    @hostelgames/core (assets/core/core.css). */
 
-/* Header: the top row (Sitehead.astro, from core) with the big logo on the left (link to the
+/* Header: the top row (SiteHead.astro, from core) with the big logo on the left (link to the
    start page, its top in line with the icons) and QR button, light / dark switch and language
    menu on the right; below it the heading. */
 .sitehead:has(.sitelogo) {
@@ -1827,7 +1827,7 @@ a.glink:hover {
   text-underline-offset: 0.2em;
 }
 
-/* Language menu (core Langmenu.astro) as a button; the list opens upwards */
+/* Language menu (core LangMenu.astro) as a button; the list opens upwards */
 .hf-lang .langmenu summary {
   border: 1px solid var(--head-chip-border);
   background: var(--head-chip);
@@ -2139,7 +2139,7 @@ html:not(.js) .sharebox.hubshare {
   margin-top: 2rem;
 }
 
-/* ---------- 404 page (components/HeadNotfound.astro): two fours and a die still to roll ---------- */
+/* ---------- 404 page (components/HeadNotFound.astro): two fours and a die still to roll ---------- */
 
 .nf-cards {
   display: flex;
