@@ -219,7 +219,7 @@
   color: var(--ink-strong);
 }
 
-/* Language menu (Langmenu.astro) as a small button; the list opens upwards */
+/* Language menu (LangMenu.astro) as a small button; the list opens upwards */
 .gf-lang .langmenu summary {
   border: 1px solid var(--control-line);
   color: var(--ink-strong);

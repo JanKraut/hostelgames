@@ -94,7 +94,7 @@ test("core blocks only use standard texts, or texts every game writes itself", (
     ["info", "i", ["components/Factsheet.astro", "components/FactsheetGear.astro", "components/FactsheetPlayers.astro"]],
     ["footer", "ft", ["components/GameFooter.astro"]],
     ["legal", "lt", ["components/GameFooter.astro", "components/TrackingBody.astro", "components/CookieSettings.astro"]],
-    ["", "t", ["components/Sharebox.astro", "components/Share.astro", "components/Sitehead.astro", "components/Themeswitch.astro", "components/HeadHero.astro", "components/HeadNotfound.astro"]],
+    ["", "t", ["components/ShareBox.astro", "components/Share.astro", "components/SiteHead.astro", "components/ThemeSwitch.astro", "components/HeadHero.astro", "components/HeadNotFound.astro"]],
     ["", "lang.t", ["layouts/Game.astro", "components/GameFooter.astro"]],
   ];
   const english = flatten(standardTexts("en"));

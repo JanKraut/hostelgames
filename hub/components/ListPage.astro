@@ -4,13 +4,13 @@
 // about: paragraphs, already filled in), the FAQ (texts.faqH, faq) and the box "Find more games" (the other
 // entries of the "Find" menu, hub/lib/view.js filterLinks).
 // nav: [[id, label], …] of the section bar (views.<name>(…).nav, e.g. views.gamesByPlayers).
-import { Faq, Secnav } from "@hostelgames/core/components";
+import { Faq, SecNav } from "@hostelgames/core/components";
 import Item from "./Item.astro";
 const { nav, texts, about = null } = Astro.props;
 const { views, lang, textKey } = Astro.locals.hg;
 const t = lang.t;
 ---
-<Secnav label={t.navLabel} more={t.navMore} items={nav} />
+<SecNav label={t.navLabel} more={t.navMore} items={nav} />
 
 <main class="wrap">
 <slot />

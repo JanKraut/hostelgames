@@ -131,7 +131,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return { ...hubHead(languages, lang, subpath, subpaths, site), subpaths };
     },
 
-    /** 404 page (HeadNotfound.astro): its texts and the addresses of the two buttons. */
+    /** 404 page (HeadNotFound.astro): its texts and the addresses of the two buttons. */
     notFound(lang) {
       return { texts: lang.t.notFound, games: url("allGames", lang), home: lang.path };
     },
