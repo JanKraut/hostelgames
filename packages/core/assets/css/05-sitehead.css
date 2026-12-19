@@ -208,7 +208,7 @@
   border-radius: 7px;
   background: var(--paper);
   color: var(--card-ink);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-panel);
   text-align: start;
 }
 
@@ -315,7 +315,7 @@
   padding: 0 0.75rem;
   border: 1.5px solid var(--control-line);
   border-radius: 7px;
-  background: #fff;
+  background: var(--white);
   color: var(--muted);
 }
 
@@ -407,7 +407,7 @@
   --tag-tilt: 6deg;
   --lg-ink: var(--head-text);
   --lg-gold: var(--gold);
-  --lg-red: #d2452f;
+  --lg-red: var(--logo-red);
   position: relative;
   display: flex;
   align-items: center;
@@ -415,7 +415,7 @@
   font-size: var(--tag-h);
   transform: rotate(var(--tag-tilt));
   transform-origin: 4.34% 50%;
-  filter: drop-shadow(0 3px 3px rgba(60, 40, 0, 0.18));
+  filter: var(--shadow-tag);
 }
 
 .gamelogo::before {
@@ -525,7 +525,7 @@
   width: 1.5rem;
   height: 1rem;
   border-radius: 3px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 0 0 1px var(--shade-18);
 }
 
 .langmenu ul {
@@ -544,7 +544,7 @@
   font-size: 0.92rem;
   line-height: 1.2;
   list-style: none;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-panel);
 }
 
 .langmenu a {
