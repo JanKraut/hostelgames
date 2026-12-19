@@ -132,7 +132,11 @@ jobs:
       name: ${{ matrix.game.environment }}
       url: ${{ matrix.game.domain }}/
     steps:
+      # The whole history: <lastmod> in sitemap.xml is the date of the last commit of each page's texts
+      # (packages/core/lib/lastmod.js); a shallow clone has no dates, the sitemap then has no <lastmod>.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 24

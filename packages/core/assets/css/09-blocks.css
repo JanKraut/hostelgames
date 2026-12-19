@@ -190,7 +190,7 @@
   padding: 0.4rem;
   border-radius: 8px;
   background: var(--paper);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-panel);
   list-style: none;
 }
 
@@ -241,7 +241,7 @@
 
 .ranks .card {
   --w: 52px;
-  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-card-fan);
 }
 
 /* Overlap cards just enough to fit the width (default 13 cards; override --ranks-n / --ranks-gap). */
@@ -589,7 +589,7 @@ ol.steps p {
 
 .tr-cards .card {
   --w: 40px;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 3px 8px rgba(0, 0, 0, 0.22);
+  box-shadow: var(--shadow-card-sm);
 }
 
 .tr-say {
@@ -784,7 +784,7 @@ ol.steps p {
   width: 100%;
   padding: 0.7rem 0.6rem 1rem;
   border-radius: var(--radius-box);
-  background: rgba(255, 255, 255, 0.35);
+  background: var(--light-35);
 }
 
 .swapex .sx-title {
@@ -1070,11 +1070,11 @@ ol.steps p {
 }
 
 .ck-yes {
-  box-shadow: 0 0 0 2px var(--ok) inset;
+  box-shadow: 0 0 0 2px var(--ok-surface) inset;
 }
 
 .ck-yes b {
-  color: var(--ok);
+  color: var(--ok-surface);
 }
 
 .ck-no {
@@ -1083,24 +1083,11 @@ ol.steps p {
 }
 
 .ck-no b {
-  color: var(--ko);
+  color: var(--ko-surface);
 }
 
 .ck-no .ck-cards {
   opacity: 0.55;
-}
-
-/* ok / ko from the core are too dark on the dark surface: lighter shades there. */
-:root[data-theme="dark"] .check {
-  --ok: #5fcf8e;
-  --ko: #ff8b7b;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .check {
-    --ok: #5fcf8e;
-    --ko: #ff8b7b;
-  }
 }
 
 .ck-cards {
@@ -1247,7 +1234,7 @@ ol.steps p {
 }
 
 .tp-cards .card {
-  box-shadow: -2px 0 4px var(--shade-18), 0 4px 10px var(--shade-25);
+  box-shadow: var(--shadow-card-fan);
 }
 
 /* Cards overlap on narrow phones so the row always fits (default 4 cards). */
@@ -1291,7 +1278,7 @@ ol.steps p {
 }
 
 .hand-cards .card {
-  box-shadow: -2px 0 4px var(--shade-18), 0 4px 10px var(--shade-25);
+  box-shadow: var(--shadow-card-fan);
 }
 
 .hand-cards .card + .card {

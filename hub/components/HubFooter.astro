@@ -6,7 +6,7 @@
 // copyright, legal links (core data/legal.js), cookie settings (core CookieSettings.astro, only with tracking:
 // reopens the consent banner) and the language menu. Texts: footer.* and menu.* in the hub's i18n.
 // Entries of the four columns ({ label, url, soon }) and the random game: hub/lib/view.js footer.
-import { CookieSettings, Langmenu, Logomark } from "@hostelgames/core/components";
+import { CookieSettings, LangMenu, Logomark } from "@hostelgames/core/components";
 import legal from "@hostelgames/core/data/legal.js";
 const { views, lang, withPrefix } = Astro.locals.hg;
 const t = lang.t;
@@ -44,7 +44,7 @@ const columns = [["hf-popular", f.popularH, v.popular], ["hf-games", f.gamesH, v
         <a href={withPrefix(legal.imprintUrl)} target="_blank" rel="noopener">{lt.imprint}</a>
         <a href={withPrefix(legal.privacyUrl)} target="_blank" rel="noopener">{lt.privacy}</a>
         <CookieSettings />
-        <span class="hf-lang"><Langmenu /></span>
+        <span class="hf-lang"><LangMenu /></span>
       </div>
     </div>
   </div>

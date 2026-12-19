@@ -7,7 +7,7 @@
 // and the copyright line. Texts: `footer.*` and `legal` in the standard texts, `navAZ` from the nav texts.
 // Layout for now the same on every screen width (phone first); the desktop layout follows later.
 import CookieSettings from "./CookieSettings.astro";
-import Langmenu from "./Langmenu.astro";
+import LangMenu from "./LangMenu.astro";
 import LogomarkLine from "./LogomarkLine.astro";
 import legal from "../data/legal.js";
 import { footerHeading, pageTabs } from "../lib/view.js";
@@ -56,7 +56,7 @@ const againH = footerHeading(t, game);
         <a href={withPrefix(legal.imprintUrl)} target="_blank" rel="noopener">{lt.imprint}</a>
         <a href={withPrefix(legal.privacyUrl)} target="_blank" rel="noopener">{lt.privacy}</a>
         <CookieSettings />
-        <span class="gf-lang"><Langmenu /></span>
+        <span class="gf-lang"><LangMenu /></span>
       </div>
       <p class="gf-copy">© 2026 Hostelgames · {ft.project} <a href="https://mut-im-rucksack.de/" target="_blank" rel="noopener">Mut im Rucksack</a> · Made with <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.4 3 5 6.5 5c2.1 0 3.6 1.2 4.5 2.6h2C13.9 6.2 15.4 5 17.5 5 21 5 22.9 8.4 21.5 11.7 19.5 16.4 12 21 12 21Z"/></svg> by Jan Kraut</p>
     </div>

@@ -99,7 +99,14 @@ function hubSite(where, folder) {
     sitemap: {
       languages,
       games: data.games.filter((game) => !game.domain),
-      paths: [...hubpages.list.map((page) => hubpages.subpaths(page.key)), ...guide.routes.filter((r) => r.lang.code === "en").map((r) => r.subpaths)],
+      // Source files of the texts of each page, for <lastmod> (packages/core/lib/lastmod.js).
+      home: (code) => [`hub/i18n/${code}/common.json`],
+      paths: [
+        ...hubpages.list.map((page) => ({ at: hubpages.subpaths(page.key), sources: (code) => [`hub/i18n/${code}/${page.key}.json`] })),
+        ...guide.routes
+          .filter((r) => r.lang.code === "en")
+          .map((r) => ({ at: r.subpaths, sources: (code) => [`hub/guide/${r.article.id}/${r.article.langs[code]?.own ? code : "en"}.md`] })),
+      ],
     },
   };
 }

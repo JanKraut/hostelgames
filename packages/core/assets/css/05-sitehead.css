@@ -1,4 +1,4 @@
-/* ---------- Top of every page (components/Sitehead.astro) ----------
+/* ---------- Top of every page (components/SiteHead.astro) ----------
    First row on the right: menu "All games", QR button, light / dark switch, language menu.
    Game pages add a second row: name and hostelgames tag on the left, links to the game's
    pages on the right. On phones (below 40rem) the tag moves to the top
@@ -208,7 +208,7 @@
   border-radius: 7px;
   background: var(--paper);
   color: var(--card-ink);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-panel);
   text-align: start;
 }
 
@@ -315,7 +315,7 @@
   padding: 0 0.75rem;
   border: 1.5px solid var(--control-line);
   border-radius: 7px;
-  background: #fff;
+  background: var(--white);
   color: var(--muted);
 }
 
@@ -396,7 +396,7 @@
   }
 }
 
-/* The hostelgames luggage tag with the one-line word mark (Gamelogo.astro), hanging on a
+/* The hostelgames luggage tag with the one-line word mark (GameLogo.astro), hanging on a
    string from the top edge of the page and tipped slightly, as if hooked up there. Its letters
    are as big as the old text tag's (cap height about 9px). Everything is sized in em of the
    tag's height (font-size), so "by" and the string scale with it. The tag turns around its
@@ -407,7 +407,7 @@
   --tag-tilt: 6deg;
   --lg-ink: var(--head-text);
   --lg-gold: var(--gold);
-  --lg-red: #d2452f;
+  --lg-red: var(--logo-red);
   position: relative;
   display: flex;
   align-items: center;
@@ -415,7 +415,7 @@
   font-size: var(--tag-h);
   transform: rotate(var(--tag-tilt));
   transform-origin: 4.34% 50%;
-  filter: drop-shadow(0 3px 3px rgba(60, 40, 0, 0.18));
+  filter: var(--shadow-tag);
 }
 
 .gamelogo::before {
@@ -525,7 +525,7 @@
   width: 1.5rem;
   height: 1rem;
   border-radius: 3px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 0 0 1px var(--shade-18);
 }
 
 .langmenu ul {
@@ -544,7 +544,7 @@
   font-size: 0.92rem;
   line-height: 1.2;
   list-style: none;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-panel);
 }
 
 .langmenu a {

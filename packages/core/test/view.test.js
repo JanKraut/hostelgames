@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  CORE_FONTS,
   gearParts,
   alternateLinks,
   breadcrumbList,
@@ -30,6 +31,10 @@ const de = { code: "de", htmlLang: "de", name: "Deutsch", path: "/de/", url: "ht
 const languages = [en, de];
 const game = { name: "Shithead", status: "live", pages: ["rules", "strategy", "quickstart"], sections: ["setup", "faq", "practice"], strategySections: ["mistakes"] };
 const site = { game, indexable: true, origin: "https://shitheadgame.de", pathPrefix: "/" };
+
+test("preloaded core fonts cover all used latin weights", () => {
+  assert.deepEqual(CORE_FONTS, ["manrope-latin-400-normal.woff2", "manrope-latin-700-normal.woff2", "manrope-latin-800-normal.woff2"]);
+});
 
 test("red suits", () => {
   assert.equal(isRed("♥"), true);
@@ -66,7 +71,7 @@ test("head of a game page", () => {
   assert.equal(head.jsonLd[1].author.name, "Hostelgames");
   assert.equal(head.redirect, true);
   assert.equal(head.sectionNav, "rules");
-  assert.deepEqual(head.stylesheets, ["/assets/core/fonts.css", "/assets/core/core.css", "/assets/styles.css"]);
+  assert.deepEqual(head.stylesheets, ["/assets/core/core.css", "/assets/styles.css"]);
 
   const strategy = gameHead({ site, lang: de, languages, subpath: "strategy/" });
   assert.equal(strategy.canonical, "https://shitheadgame.de/de/strategy/");
@@ -77,7 +82,7 @@ test("head of a game page", () => {
   assert.equal(strategy.sectionNav, "strategy");
 
   const sheet = gameHead({ site, lang: en, languages, subpath: "scoresheet/", styles: ["/assets/x.css"] });
-  assert.deepEqual(sheet.stylesheets.slice(2), ["/assets/core/sheet.css", "/assets/styles.css", "/assets/x.css"]);
+  assert.deepEqual(sheet.stylesheets, ["/assets/core/core.css", "/assets/core/sheet.css", "/assets/styles.css", "/assets/x.css"]);
   assert.equal(sheet.sectionNav, null);
 
   const notFound = gameHead({ site, lang: en, languages, subpath: "", notFound: true });

@@ -10,10 +10,10 @@
 // becomes a burger button; the light / dark switch is then inside the menu.
 // Texts: header and menu from @hostelgames/core (i18n/, nav.t), page names, share and switch texts from
 // the site's own i18n (pgLabel, pgRules, pgStrategy, pgQuick, pgSheet, shH, themeSwitch). Links of the menu: lib/nav.js.
-import Gamelogo from "./Gamelogo.astro";
-import Langmenu from "./Langmenu.astro";
-import Sharebox from "./Sharebox.astro";
-import Themeswitch from "./Themeswitch.astro";
+import GameLogo from "./GameLogo.astro";
+import LangMenu from "./LangMenu.astro";
+import ShareBox from "./ShareBox.astro";
+import ThemeSwitch from "./ThemeSwitch.astro";
 import { menuCategories, pageTabs } from "../lib/view.js";
 const { site, lang, nav, subpath, withPrefix } = Astro.locals.hg;
 const t = lang.t;
@@ -26,7 +26,7 @@ const chevron = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fi
 ---
 <div class={game ? "sitehead sitehead-game" : "sitehead"}>
   {game && (<>
-  <Gamelogo />
+  <GameLogo />
   <a class="gamename" href={withPrefix(lang.path)}>{game.name}</a>
   {tabs.length > 0 && (
   <nav class="pagetabs" aria-label={t.pgLabel}>
@@ -92,7 +92,7 @@ const chevron = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fi
         </div>
         <div class="navfoot">
           <a class="navhub" href={withPrefix(links.hub)}>{nt.navHub} →</a>
-          <span class="navtheme"><Themeswitch /></span>
+          <span class="navtheme"><ThemeSwitch /></span>
         </div>
       </div>
     </details>
@@ -104,8 +104,8 @@ const chevron = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fi
     <button type="button" class="topbtn qrbtn js-only" aria-label={t.shH} title={t.shH} aria-haspopup="dialog">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20v1M20 14h1" stroke-linecap="round"/></svg>
     </button>
-    <span class="toptheme"><Themeswitch /></span>
-    <Langmenu />
+    <span class="toptheme"><ThemeSwitch /></span>
+    <LangMenu />
     <slot name="menu" />
   </div>
 </div>
@@ -115,6 +115,6 @@ const chevron = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fi
     <button type="button" class="qrclose" aria-label={t.shClose} title={t.shClose}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
-    <Sharebox t={t} url={lang.url + (subpath || "")} />
+    <ShareBox t={t} url={lang.url + (subpath || "")} />
   </div>
 </dialog>

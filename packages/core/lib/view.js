@@ -30,7 +30,6 @@ export function diePips(n) {
 
 // ---------- Head of a page ----------
 
-/** The two font files every page needs first (body text and headings), preloaded in <head>. */
 /** Attributes of <main> on a page of a game: the layout writes it around the page's content (Game.astro),
  *  followed by the "Weiter"-Kästen and the share box. */
 export function mainAttributes(page) {
@@ -46,7 +45,8 @@ export function scriptJson(data) {
   return JSON.stringify(data).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 }
 
-export const CORE_FONTS = ["manrope-latin-400-normal.woff2", "manrope-latin-800-normal.woff2"];
+/** The three font files every page needs first (body text, bold and headings), preloaded in <head>. */
+export const CORE_FONTS = ["manrope-latin-400-normal.woff2", "manrope-latin-700-normal.woff2", "manrope-latin-800-normal.woff2"];
 
 /** <link rel="alternate"> of a page in every language: [{ hreflang, href }], x-default last.
  *  subpathOf(lang) = folder of the page in that language ("" = start page). */
@@ -146,7 +146,6 @@ export function gameHead({ site, lang, languages, subpath = "", notFound = false
     jsonLd: notFound ? [] : gameStructuredData({ site, lang, sub, pageTitle, pageDescription, navT, image: ogImageUrl }),
     redirect: lang.path === "/" && !notFound,
     stylesheets: [
-      "/assets/core/fonts.css",
       "/assets/core/core.css",
       ...(sub === "scoresheet/" ? ["/assets/core/sheet.css"] : []),
       ...(sub === "play/" ? ["/assets/core/play.css"] : []),
@@ -167,7 +166,7 @@ export function redirectTargets(languages, site, subpath, subpaths) {
   }));
 }
 
-/** Entries of the language menu (components/Langmenu.astro): the same page in every language.
+/** Entries of the language menu (components/LangMenu.astro): the same page in every language.
  *  subpaths = { code: folder } for pages whose folder is translated (hub), else subpath. */
 export function languageLinks(languages, lang, subpath, subpaths) {
   return languages.map((l) => ({
@@ -181,7 +180,7 @@ export function languageLinks(languages, lang, subpath, subpaths) {
 
 // ---------- Header of a game page ----------
 
-/** Links to the pages of a game (Sitehead.astro), in the order of "pages" in game.json, the game
+/** Links to the pages of a game (SiteHead.astro), in the order of "pages" in game.json, the game
  *  against bots last as "Play online": [{ href, label, current, play }]; empty with only one page.
  *  t = texts of the page, nt = header texts (nav.t), here = sub path of the page. */
 export function pageTabs(game, t, nt, langPath, here = "") {
@@ -200,7 +199,7 @@ export function footerHeading(t, game) {
   return game ? t.footer.againH.replace("{name}", game.name) : "";
 }
 
-/** Game categories in the menu "All games" (Sitehead.astro): [{ href, emoji, label }]. */
+/** Game categories in the menu "All games" (SiteHead.astro): [{ href, emoji, label }]. */
 export function menuCategories(categories, nt) {
   const names = { cards: ["🃏", nt.navCards], dice: ["🎲", nt.navDice], drinking: ["🍻", nt.navDrinking] };
   return categories.map((cat) => ({ href: cat.href, emoji: names[cat.key][0], label: names[cat.key][1] }));
@@ -257,14 +256,14 @@ export function gearParts(text = "", { game, home, hub }) {
 
 // ---------- Blocks ----------
 
-/** Links of a section bar (Secnav.astro) from [[target, label, class?], …]: a target starting
+/** Links of a section bar (SecNav.astro) from [[target, label, class?], …]: a target starting
  *  with "/" or "#" is the href itself, anything else an anchor on the page. */
 export function secnavLinks(items) {
   return items.map(([target, label, cls]) => ({ href: target[0] === "/" || target[0] === "#" ? target : `#${target}`, label, cls }));
 }
 
 /** Section bar of the rules or strategy page: the anchors of game.json "sections" / "strategySections"
- *  with their labels (rules.nav / strategy.nav), the quiz marked js-only. [[id, label, class], …] for Secnav. */
+ *  with their labels (rules.nav / strategy.nav), the quiz marked js-only. [[id, label, class], …] for SecNav. */
 export function sectionNavItems(t, game, page = "rules") {
   const ids = page === "strategy" ? game.strategySections : game.sections;
   const labels = page === "strategy" ? t.strategy?.nav : t.rules?.nav;

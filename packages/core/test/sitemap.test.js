@@ -97,3 +97,33 @@ test("hub sitemap lists the hub's own pages in every language", () => {
   assert.match(xml, /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/hostelgames\.com\/offline\/"\/>/);
   assert.equal((xml.match(/<url>/g) ?? []).length, 3 * languages.length);
 });
+
+test("lastmod: last change of the sources of each page, the same in every build; none without dates", async () => {
+  const { gameSources, latestChange } = await import("../lib/lastmod.js");
+  const dates = {
+    "games/kniffel/game.json": "2026-12-01",
+    "games/kniffel/i18n/de/rules.json": "2026-12-05",
+    "games/kniffel/i18n/es/rules.json": "2026-12-07",
+    "games/kniffel/i18n/en/rules.json": "2026-12-03",
+    "hub/i18n/en/common.json": "2026-12-02",
+    "hub/i18n/de/offline.json": "2026-12-09",
+  };
+  assert.equal(latestChange(dates, gameSources("kniffel", "de")), "2026-12-05");
+  assert.equal(latestChange(dates, gameSources("kniffel", "es-419")), "2026-12-07", "es-419 holds only differences from es");
+  assert.equal(latestChange(dates, gameSources("kniffel", "fi")), "2026-12-01", "game.json counts for every language");
+  assert.equal(latestChange(null, gameSources("kniffel", "de")), null);
+
+  const site = withEnv({ SITE_ORIGIN: "https://hostelgames.com", SITE_PATH_PREFIX: "/" }, () => createSite(null));
+  const languages = languageList(["en", "de"], site.origin + site.pathPrefix);
+  const kniffel = visibleGames(site).find((g) => g.slug === "kniffel");
+  const options = { games: [kniffel], home: (code) => [`hub/i18n/${code}/common.json`], paths: [{ at: { en: "offline/", de: "offline/" }, sources: (code) => [`hub/i18n/${code}/offline.json`] }] };
+  const xml = sitemapFiles(site, languages, { ...options, dates })["sitemap.xml"];
+  const lastmodOf = (loc) => xml.match(new RegExp(`<loc>${loc.replace(/[.\/]/g, "\\$&")}</loc>\\n\\s*<lastmod>([^<]+)</lastmod>`))?.[1];
+  assert.equal(lastmodOf("https://hostelgames.com/"), "2026-12-02");
+  assert.equal(lastmodOf("https://hostelgames.com/de/"), undefined, "no source changed: no lastmod");
+  assert.equal(lastmodOf("https://hostelgames.com/de/offline/"), "2026-12-09");
+  assert.equal(lastmodOf("https://hostelgames.com/kniffel/de/"), "2026-12-05");
+  assert.equal(lastmodOf("https://hostelgames.com/kniffel/fi/strategy/"), "2026-12-01");
+  assert.equal(sitemapFiles(site, languages, { ...options, dates })["sitemap.xml"], xml, "same input, same file");
+  assert.doesNotMatch(sitemapFiles(site, languages, { ...options, dates: null })["sitemap.xml"], /<lastmod>/);
+});
