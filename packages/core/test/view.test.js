@@ -3,8 +3,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  CORE_FONTS,
   gearParts,
   alternateLinks,
+  breadcrumbList,
+  gameStructuredData,
   diePips,
   factsheetOf,
   gameHead,
@@ -28,6 +31,10 @@ const de = { code: "de", htmlLang: "de", name: "Deutsch", path: "/de/", url: "ht
 const languages = [en, de];
 const game = { name: "Shithead", status: "live", pages: ["rules", "strategy", "quickstart"], sections: ["setup", "faq", "practice"], strategySections: ["mistakes"] };
 const site = { game, indexable: true, origin: "https://shitheadgame.de", pathPrefix: "/" };
+
+test("preloaded core fonts cover all used latin weights", () => {
+  assert.deepEqual(CORE_FONTS, ["manrope-latin-400-normal.woff2", "manrope-latin-700-normal.woff2", "manrope-latin-800-normal.woff2"]);
+});
 
 test("red suits", () => {
   assert.equal(isRed("♥"), true);
@@ -58,31 +65,66 @@ test("head of a game page", () => {
   assert.equal(head.canonical, "https://shitheadgame.de/");
   assert.deepEqual(head.alternates.map((a) => a.hreflang), ["en", "de", "x-default"]);
   assert.equal(head.ogImage.url, "https://shitheadgame.de/assets/og-image.png");
-  assert.deepEqual(head.jsonLd.inLanguage, ["en", "de"]);
+  assert.deepEqual(head.jsonLd.map((d) => d["@type"]), ["WebSite", "Article"]);
+  assert.equal(head.jsonLd[0].inLanguage, "en");
+  assert.equal(head.jsonLd[1].image, "https://shitheadgame.de/assets/og-image.png");
+  assert.equal(head.jsonLd[1].author.name, "Hostelgames");
   assert.equal(head.redirect, true);
   assert.equal(head.sectionNav, "rules");
-  assert.deepEqual(head.stylesheets, ["/assets/core/fonts.css", "/assets/core/core.css", "/assets/styles.css"]);
+  assert.deepEqual(head.stylesheets, ["/assets/core/core.css", "/assets/styles.css"]);
 
   const strategy = gameHead({ site, lang: de, languages, subpath: "strategy/" });
   assert.equal(strategy.canonical, "https://shitheadgame.de/de/strategy/");
-  assert.equal(strategy.jsonLd, null);
+  // No breadcrumb without the label of the page (texts pgStrategy …): this language has no texts here.
+  assert.deepEqual(strategy.jsonLd.map((d) => d["@type"]), ["Article"]);
+  assert.equal(strategy.jsonLd[0].mainEntityOfPage, "https://shitheadgame.de/de/strategy/");
   assert.equal(strategy.redirect, false);
   assert.equal(strategy.sectionNav, "strategy");
 
   const sheet = gameHead({ site, lang: en, languages, subpath: "scoresheet/", styles: ["/assets/x.css"] });
-  assert.deepEqual(sheet.stylesheets.slice(2), ["/assets/core/sheet.css", "/assets/styles.css", "/assets/x.css"]);
+  assert.deepEqual(sheet.stylesheets, ["/assets/core/core.css", "/assets/core/sheet.css", "/assets/styles.css", "/assets/x.css"]);
   assert.equal(sheet.sectionNav, null);
 
   const notFound = gameHead({ site, lang: en, languages, subpath: "", notFound: true });
   assert.equal(notFound.noindex, true);
   assert.equal(notFound.canonical, null);
   assert.deepEqual(notFound.alternates, []);
-  assert.equal(notFound.jsonLd, null);
+  assert.deepEqual(notFound.jsonLd, []);
   assert.equal(notFound.redirect, false);
   assert.equal(notFound.sectionNav, null);
 
   assert.equal(gameHead({ site: { ...site, indexable: false }, lang: en, languages }).noindex, true);
   assert.equal(gameHead({ site: { ...site, game: { ...game, status: "draft" } }, lang: en, languages }).noindex, true);
+});
+
+test("structured data of a game page: WebSite in every language, Article on content pages, breadcrumbs", () => {
+  const deT = { ...de, t: { pgStrategy: "Strategie", pgSheet: "Spielblock" } };
+  const start = gameStructuredData({ site, lang: deT, sub: "", pageTitle: "Shithead Regeln", pageDescription: "Regeln" });
+  assert.deepEqual(start.map((d) => d["@type"]), ["WebSite", "Article"]);
+  assert.equal(start[0].inLanguage, "de");
+  assert.equal(start[0].url, "https://shitheadgame.de/de/");
+
+  // Own domain: game › page
+  const sheet = gameStructuredData({ site, lang: deT, sub: "scoresheet/" });
+  assert.deepEqual(sheet.map((d) => d["@type"]), ["BreadcrumbList"]);
+  assert.deepEqual(sheet[0].itemListElement.map((i) => [i.name, i.item]), [["Shithead", "https://shitheadgame.de/de/"], ["Spielblock", "https://shitheadgame.de/de/scoresheet/"]]);
+
+  // Below hostelgames.com: Hostelgames › game (› page)
+  const below = { ...site, game: { ...game, name: "Kniffel" }, hubUrl: (code) => (code === "de" ? "https://hostelgames.com/de/" : "https://hostelgames.com/") };
+  const kde = { ...deT, url: "https://hostelgames.com/kniffel/de/" };
+  const home = gameStructuredData({ site: below, lang: kde, sub: "" });
+  assert.deepEqual(home.at(-1).itemListElement.map((i) => i.item), ["https://hostelgames.com/de/", "https://hostelgames.com/kniffel/de/"]);
+  const strat = gameStructuredData({ site: below, lang: kde, sub: "strategy/" });
+  assert.deepEqual(strat.at(-1).itemListElement.map((i) => i.name), ["Hostelgames", "Kniffel", "Strategie"]);
+
+  // Never HowTo or FAQPage
+  assert.ok(![...start, ...sheet, ...home, ...strat].some((d) => ["HowTo", "FAQPage"].includes(d["@type"])));
+});
+
+test("breadcrumbList needs at least two steps", () => {
+  assert.equal(breadcrumbList([{ name: "A", url: "https://a/" }]), null);
+  assert.equal(breadcrumbList([{ name: "A", url: "https://a/" }, null, { name: "", url: "https://b/" }]), null);
+  assert.equal(breadcrumbList([{ name: "A", url: "https://a/" }, { name: "B", url: "https://a/b/" }]).itemListElement[1].position, 2);
 });
 
 test("header class by kind of header", () => {

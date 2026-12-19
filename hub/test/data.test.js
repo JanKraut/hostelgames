@@ -113,10 +113,26 @@ test("structured data: website on the start page, FAQ and lists on the other pag
   assert.deepEqual(data.views.structuredData(start, de).map((b) => b["@type"]), ["WebSite"]);
   const quick = data.hubpages.byType["games-with-tag"].find((r) => r.key === "quick" && r.lang.code === "de");
   const blocks = data.views.structuredData(quick, de);
-  assert.deepEqual(blocks.map((b) => b["@type"]), ["ItemList", "FAQPage"]);
-  assert.equal(blocks[1].mainEntity.length, de.t.quick.faq.length);
-  assert.doesNotMatch(JSON.stringify(blocks[1]), /<[a-z]/, "answers without HTML");
+  assert.deepEqual(blocks.map((b) => b["@type"]), ["ItemList", "BreadcrumbList", "FAQPage"]);
+  assert.equal(blocks[2].mainEntity.length, de.t.quick.faq.length);
+  assert.doesNotMatch(JSON.stringify(blocks[2]), /<[a-z]/, "answers without HTML");
+  assert.deepEqual(blocks[1].itemListElement.map((i) => i.name), ["Hostelgames", de.t.quick.h1]);
+  assert.equal(blocks[1].itemListElement[0].item, de.url);
   for (const item of blocks[0].itemListElement) assert.match(item.url, /^https:\/\//);
+});
+
+test("structured data of an article: Article with dates, image, author and page; breadcrumb over the Guide", () => {
+  const data = hubData(createSite(null));
+  const de = data.languages.find((l) => l.code === "de");
+  const route = data.guide.routes.find((r) => r.lang.code === "de");
+  const [article, crumbs] = data.views.structuredData(route, de);
+  assert.equal(article["@type"], "Article");
+  for (const field of ["datePublished", "dateModified", "image", "author", "mainEntityOfPage"]) assert.ok(article[field], field);
+  assert.ok(article.dateModified >= article.datePublished);
+  assert.equal(article.author.name, "Hostelgames");
+  assert.equal(crumbs["@type"], "BreadcrumbList");
+  assert.deepEqual(crumbs.itemListElement.map((i) => i.name), ["Hostelgames", de.t.guide.h1, route.article.langs.de.title]);
+  for (const item of crumbs.itemListElement) assert.match(item.item, /^https:\/\//);
 });
 
 test("links in the Guide: a game with its own domain lives there on hostelgames.com, in the preview next to the hub", () => {

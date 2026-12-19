@@ -63,7 +63,6 @@ const style = route.page?.style;
 <link rel="icon" href={withPrefix("/assets/favicon.svg")} type="image/svg+xml">
 <link rel="apple-touch-icon" href={withPrefix("/assets/apple-touch-icon.png")}>
 {CORE_FONTS.map((file) => <link rel="preload" href={withPrefix(`/assets/core/fonts/${file}`)} as="font" type="font/woff2" crossorigin>)}
-<link rel="stylesheet" href={withPrefix(`/assets/core/fonts.css?v=${assetVersion}`)}>
 <link rel="stylesheet" href={withPrefix(`/assets/core/core.css?v=${assetVersion}`)}>
 <link rel="stylesheet" href={withPrefix(`/assets/hub.css?v=${assetVersion}`)}>
 {style && <link rel="stylesheet" href={withPrefix(`/assets/${style}?v=${assetVersion}`)}>}

@@ -6,7 +6,7 @@
 //   copiedFiles   files published as they are: core assets (core.js, share.js, quiz …), fonts,
 //                 the QR library, the site's own assets/ and optional root files
 //                 (favicon.ico, .htaccess on the own domain; for games manifest.webmanifest)
-//   writtenFiles  text files made from data: core.css, fonts.css, sitemap.xml and robots.txt
+//   writtenFiles  text files made from data: core.css (with @font-face rules), sitemap.xml and robots.txt
 //                 (lib/sitemap.js), manifest.webmanifest of a game (lib/manifest.js)
 //   finishBuild   writes writtenFiles into the output folder, then the service worker (template assets/service-worker-template.js)
 //                 with the list and a hash of all files – so it has to run last
@@ -51,13 +51,13 @@ export function siteFilesOf(site, dirs = siteDirs()) {
   };
 }
 
-/** core.css: all assets/css/NN-*.css files in name order, one blank line between them. */
+/** core.css: @font-face rules (lib/fonts-css.js) followed by all assets/css/NN-*.css files in name order. */
 export function coreCss() {
-  return readdirSync(CSS_DIR)
+  const parts = readdirSync(CSS_DIR)
     .filter((file) => /^\d\d-.+\.css$/.test(file))
     .sort()
-    .map((file) => readFileSync(join(CSS_DIR, file), "utf8"))
-    .join("\n");
+    .map((file) => readFileSync(join(CSS_DIR, file), "utf8"));
+  return [fontsCss(fonts), ...parts].join("\n");
 }
 
 /** Whether a game brings its own manifest.webmanifest (otherwise the core writes one). */
@@ -85,7 +85,6 @@ export function copiedFiles(site, dirs = siteDirs()) {
 /** Text files made from data: { target: text }. `sitemap`: options of sitemapFiles (the hub's games and pages). */
 export function writtenFiles(site, languages, { dirs = siteDirs(), sitemap } = {}) {
   const files = {
-    "assets/core/fonts.css": fontsCss(fonts),
     "assets/core/core.css": coreCss(),
   };
   if (languages) Object.assign(files, sitemapFiles(site, languages, sitemap));

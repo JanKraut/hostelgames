@@ -39,9 +39,9 @@
   margin: 0 auto 0.9rem;
   padding: 10px;
   border-radius: 16px;
-  background: #fff;
+  background: var(--white);
   line-height: 0;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-md);
 }
 
 .qr:empty {
@@ -93,8 +93,8 @@
 /* The popup sits inside <header class="hero">, which sets the header's text colours
    (white in dark mode). The box is gold in both modes, so it needs the felt text colours. */
 .qrpop {
-  --felt-text: #202020;
-  --felt-soft: #4a3d22;
+  --felt-text: var(--on-felt);
+  --felt-soft: var(--on-felt-soft);
   width: min(26rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   padding: 0;
@@ -105,7 +105,7 @@
 }
 
 .qrpop::backdrop {
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--backdrop);
 }
 
 .qrpop .sharebox {
@@ -179,7 +179,7 @@
   width: 2.4rem;
   height: 2.4rem;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--light-50);
 }
 
 .go-ic::after {
@@ -208,11 +208,11 @@
 
 @media (hover: hover) {
   .ctabtn:hover {
-    box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-btn-hover);
   }
 
   .shbtn.primary:hover {
-    box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-btn-hover-dark);
   }
 
   .shbtn:not(.primary):hover {

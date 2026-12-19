@@ -31,7 +31,7 @@
 
 .dv-fan .card {
   margin: 0 -14px;
-  box-shadow: 0 4px 10px var(--shade-18);
+  box-shadow: var(--shadow-card-sm);
 }
 
 .dv-fan .card:nth-child(1) {
@@ -149,7 +149,7 @@
 }
 
 .pv-cards .card {
-  box-shadow: 0 3px 8px var(--shade-18);
+  box-shadow: var(--shadow-card-sm);
 }
 
 .pv-fan .card {

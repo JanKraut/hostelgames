@@ -128,13 +128,14 @@ Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML g
 
 ## Design-Tokens (`01-tokens.css`) – keine festen Farben in `styles.css`!
 
-- **Flächen & Text:** `--page`, `--surface`, `--ink`, `--ink-strong`, `--muted`, `--line`, `--control-line`, `--summary-hover`, `--paper`.
-- **Filz / Kopf / Spickzettel:** `--felt`, `--felt-text`, `--felt-soft`, `--felt-btn`, `--felt-btn-text`, `--felt-chip`, `--felt-chip-hover`, `--head-bg`, `--head-bg-2`, `--head-text`, `--head-soft`, `--head-accent`, `--head-well`, `--head-chip`, `--head-chip-border`, `--cheat-bg`, `--cheat-text`, `--cheat-heading`, `--cheat-dt`.
-- **Akzente & Status:** `--gold`, `--gold-line`, `--highlight`, `--red`, `--on-red`, `--ok`, `--ko`, `--on-green`, `--decision-note`.
+- **Flächen & Text:** `--page`, `--surface`, `--ink`, `--ink-strong`, `--muted`, `--line`, `--control-line`, `--summary-hover`, `--paper`, `--white`.
+- **Filz / Kopf / Spickzettel:** `--felt`, `--on-felt`, `--on-felt-soft`, `--felt-text`, `--felt-soft`, `--felt-btn`, `--felt-btn-text`, `--felt-chip`, `--felt-chip-hover`, `--head-bg`, `--head-bg-2`, `--head-text`, `--head-soft`, `--head-accent`, `--head-well`, `--head-chip`, `--head-chip-border`, `--cheat-bg`, `--cheat-text`, `--cheat-heading`, `--cheat-dt`.
+- **Akzente & Status:** `--gold`, `--gold-line`, `--highlight`, `--red`, `--on-red`, `--logo-red`, `--ok`, `--ko`, `--ok-surface`, `--ko-surface`, `--on-green`, `--decision-note`.
 - **Rundungen:** `--radius-box` (8px: Boxen, Kästen, Dialoge), `--radius-card` (6px: kleine Karten, Listeneinträge, Eingabefelder), `--radius-btn` (6px: Knöpfe und Chips; rund nur bei reinen Icon-Knöpfen). Keine festen px-Werte für Boxen, Karten und Knöpfe.
 - **Knöpfe & Chips:** `--radius-btn`, Primärknopf `--felt` (dunkle Schrift `--card-ink`), Akzent `--accent` für aktiv/gewählt und „Nein“ mit Schrift `--on-accent`.
-- **Karten & Holz:** `--card-ink`, `--card-red`, `--card-red-dark`, `--card-green`, `--card-brown`, `--card-gold`, `--wood-a`, `--wood-b`, `--wood-edge`, `--wood-text`, `--wood-text-shadow`, `--wood-text-55`.
-- **Transparenzen (statt `rgba()`):** `--shade-10`, `--shade-12`, `--shade-16`, `--shade-18`, `--shade-20`, `--shade-24`, `--shade-25`; `--light-14`, `--light-25`, `--light-35`, `--light-45`, `--light-70`.
+- **Karten & Holz:** `--card-ink`, `--card-red`, `--card-red-dark`, `--card-green`, `--card-brown`, `--card-gold`, `--wood-a`, `--wood-b`, `--wood-edge`, `--wood-text`, `--wood-text-shadow`, `--wood-text-55`, `--wood-bg`.
+- **Transparenzen (statt `rgba()`):** `--shade-10`, `--shade-12`, `--shade-16`, `--shade-18`, `--shade-20`, `--shade-24`, `--shade-25`, `--shade-30`, `--shade-40`, `--backdrop`; `--light-14`, `--light-25`, `--light-35`, `--light-45`, `--light-50`, `--light-70`.
+- **Schatten:** `--shadow-sm`, `--shadow-md`, `--shadow-menu`, `--shadow-panel`, `--shadow-bar`, `--shadow-dialog`, `--shadow-lift`, `--shadow-btn-hover`, `--shadow-btn-hover-dark`, `--shadow-tag`, `--shadow-card`, `--shadow-card-sm`, `--shadow-card-fan`, `--shadow-die`, `--shadow-sheet`, `--shadow-wood`.
 - **Schriften:** `--font-body`, `--font-display`, `--font-display-weight`, `--font-cards`, `--font-cards-weight`, `--font-emoji`.
 
 ## Name und Tagline auf dem Hub

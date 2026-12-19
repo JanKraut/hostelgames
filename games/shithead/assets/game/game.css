@@ -114,7 +114,7 @@
   border: 1.5px solid var(--paper);
   border-radius: 2px;
   background: repeating-linear-gradient(45deg, var(--card-red) 0 2px, var(--card-red-dark) 2px 4px);
-  box-shadow: -1px 0 2px rgba(0, 0, 0, 0.25);
+  box-shadow: -1px 0 2px var(--shade-25);
 }
 
 .fanback + .fanback {
@@ -135,7 +135,7 @@
   padding: 0 0.2rem;
   border-radius: 4px;
   background: var(--paper);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 2px var(--shade-30);
   color: var(--card-ink);
   font: var(--font-cards-weight) 0.8rem/1.45rem var(--font-cards);
   text-align: center;
@@ -210,7 +210,7 @@
 }
 
 .card.emptyslot {
-  border: 2px dashed rgba(255, 255, 255, 0.35);
+  border: 2px dashed var(--light-35);
   background: transparent;
   box-shadow: none;
 }
@@ -355,7 +355,7 @@ button.card {
 }
 
 .card.playable {
-  box-shadow: 0 0 0 3px var(--gold), 0 4px 10px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 0 3px var(--gold), 0 4px 10px var(--shade-25);
 }
 
 .card.selected {
@@ -478,7 +478,7 @@ button.card {
   }
 
   .bigbtn:hover:not(:disabled) {
-    box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-btn-hover);
   }
 
   .topbar a:hover,
@@ -490,6 +490,6 @@ button.card {
   /* Cards you can click right now: during the swap, on your turn, not greyed out */
   #me.active button.card:not(.dim):hover,
   #me.swapping button.card:hover {
-    box-shadow: 0 0 0 3px var(--gold-line), 0 6px 14px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 0 3px var(--gold-line), 0 6px 14px var(--shade-30);
   }
 }

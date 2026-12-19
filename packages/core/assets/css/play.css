@@ -205,7 +205,7 @@ html.playing .game {
   overflow-y: auto;
   border: 0;
   background: var(--page);
-  box-shadow: 0 20px 50px var(--shade-40);
+  box-shadow: var(--shadow-dialog);
 }
 
 .overbox h2 {
