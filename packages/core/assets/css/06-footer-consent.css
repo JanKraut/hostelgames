@@ -250,7 +250,7 @@
   vertical-align: -0.12em;
 }
 
-/* ---------- Consent banner (only with tracking, see components/TrackingBody.astro) ---------- */
+/* ---------- Consent banner (only with tracking, see components/ConsentBanner.astro) ---------- */
 /* Card at the bottom left (max. 390px) on desktop, full-width bottom bar on phones.
    Uses core surface, border, button, radius and shadow tokens in both light and dark mode. */
 

@@ -29,20 +29,20 @@ Sonderfälle: `docs/sonderfaelle.md`.
   ```astro
   ---
   // Sonderfälle der Regelseite: … Aufruf in game.json ({ "figure": "<name>" } in "sections").
-  import { Decide, Specials } from "@hostelgames/core/components";
+  import { DecisionTree, SpecialCards } from "@hostelgames/core/components";
   const { name } = Astro.props;
   const { t, lang, figures } = Astro.locals.hg;   // auch site, game, languages
   const r = t.rules;
   ---
-  {name === "decide" && <Decide d={{ q: r.dq, branches: [{ h: r.yesH, kind: "yes" }, { h: r.noH, kind: "no" }] }} />}
-  {name === "specials" && <Specials items={figures.specials(t)} />}
+  {name === "decide" && <DecisionTree d={{ q: r.dq, branches: [{ h: r.yesH, kind: "yes" }, { h: r.noH, kind: "no" }] }} />}
+  {name === "specials" && <SpecialCards items={figures.specials(t)} />}
   ```
 
   Texte mit HTML mit `<Fragment set:html={r.text} />`, ohne HTML einfach `{r.text}`. Adressen ab der Wurzel der Seite
   schreiben und im Attribut eines HTML-Elements immer über `withPrefix()` (aus `Astro.locals.hg`):
-  `href={withPrefix(lang.path + "scoresheet/")}`, `src={withPrefix("/assets/…")}`; an Core-Komponenten ohne (`<SheetCta href={…} />`). Ein neuer Baustein kommt nur in den Core, wenn ihn
+  `href={withPrefix(lang.path + "scoresheet/")}`, `src={withPrefix("/assets/…")}`; an Core-Komponenten ohne (`<ScoreSheetCta href={…} />`). Ein neuer Baustein kommt nur in den Core, wenn ihn
   mehrere Spiele brauchen.
-- Daten eines Sonderfalls, die erst zusammengesetzt werden (Liste aus Karten und Text-Keys, nummerierte Texte, Rechnungen), stehen in `games/<slug>/figures.js` als Funktion `export const name = (t) => …`; die Seitendatei ruft `figures.name(t)` und gibt nur aus. Helfer: `@hostelgames/core/figures` – `cardValues([[rang, farbe, wert]], { best })` (für `CardPoints`), `numberedRows(texte, "sc", 5)` (Zeilen für `Tariff`), `textCards(texte, "c_", [[id, rang, farbe]], { withId })` (für `RuleCards`), `oddsItems(ziele, [[würfel, prozent]])` (für `Odds`), `escapeHtml(text)`.
+- Daten eines Sonderfalls, die erst zusammengesetzt werden (Liste aus Karten und Text-Keys, nummerierte Texte, Rechnungen), stehen in `games/<slug>/figures.js` als Funktion `export const name = (t) => …`; die Seitendatei ruft `figures.name(t)` und gibt nur aus. Helfer: `@hostelgames/core/figures` – `cardValues([[rang, farbe, wert]], { best })` (für `CardPoints`), `numberedRows(texte, "sc", 5)` (Zeilen für `ScoreTable`), `textCards(texte, "c_", [[id, rang, farbe]], { withId })` (für `RuleCards`), `oddsItems(ziele, [[würfel, prozent]])` (für `DiceOdds`), `escapeHtml(text)`.
 
 ## Logik gehört nach `lib/`, nicht in Komponenten
 
@@ -54,57 +54,57 @@ Keys suchen und Entscheidungen über mehrere Werte stehen als Funktion in `packa
 ## Astro-Komponenten (`@hostelgames/core/components`)
 
 ```astro
-import { Section, Steps, Decide, Variants, Faq, Strats, Mistakes, SheetCta, CheatSheet, ChRule, ChBlock, ChRows, ChVals, ChSpecials, ChPowers, ChTrumps, ChLegend, ChNote } from "@hostelgames/core/components";
-import { Specials, RuleCards, CardPoints, Tariff, TrumpRows, Hands, Rolls, Odds } from "@hostelgames/core/components";
-import { Card, Back, Stack, CardRow, AnyCard, ChCard, DiceFace, Dice, SheetIcon, Cup } from "@hostelgames/core/components";
+import { CheatBlock, CheatLegend, CheatNote, CheatPowers, CheatRows, CheatRule, CheatSheet, CheatSpecials, CheatTrumps, CheatVals, ContentSection, DecisionTree, Faq, Mistakes, ScoreSheetCta, Steps, StrategyTips, Variants } from "@hostelgames/core/components";
+import { CardPoints, DiceOdds, DiceRolls, ExampleHands, RuleCards, ScoreTable, SpecialCards, TrumpRows } from "@hostelgames/core/components";
+import { AnyCard, Card, CardBack, CardRow, CardStack, CheatCard, Cup, Dice, DiceFace, ScoreSheetIcon } from "@hostelgames/core/components";
 ```
 
 Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML gibt der Baustein selbst ungeprüft aus.
 
-- Abschnittsleisten setzt das Layout: Regelseite aus `sections`, Strategieseite aus `strategySections` der `game.json` (Beschriftung `rules.nav.<id>` / `strategy.nav.<id>`) – nicht selbst einbauen. `<SecNav label={t.navLabel} more={t.navMore} items={[…]} />` nur noch für den Hub. Was nicht in eine Zeile passt, wandert ins Menü „Mehr“ (`core.js`); das Bot-Spiel steht nicht in der Leiste, nur in den Seiten-Links im Kopf.
-- `<Section id="swap" heading={r.swapH} lead={r.swapLead}>…</Section>` – Abschnitt mit `h2` und optionalem `.lead`; auf Regel- und Strategieseite setzt ihn der Core aus `sections` (siehe oben).
-- `<Decide d={{ q, sub?, branches: [{ h, kind?: "yes"|"no", p?, steps?, note? }], next? }} />` – Entscheidung auf Filz (`.decide`, z. B. „passt die Karte?“); `note` = gestrichelter Hinweis am Ende des Zweigs.
+- Abschnittsleisten setzt das Layout: Regelseite aus `sections`, Strategieseite aus `strategySections` der `game.json` (Beschriftung `rules.nav.<id>` / `strategy.nav.<id>`) – nicht selbst einbauen. `<SectionBar label={t.navLabel} more={t.navMore} items={[…]} />` nur noch für den Hub. Was nicht in eine Zeile passt, wandert ins Menü „Mehr“ (`core.js`); das Bot-Spiel steht nicht in der Leiste, nur in den Seiten-Links im Kopf.
+- `<ContentSection id="swap" heading={r.swapH} lead={r.swapLead}>…</ContentSection>` – Abschnitt mit `h2` und optionalem `.lead`; auf Regel- und Strategieseite setzt ihn der Core aus `sections` (siehe oben).
+- `<DecisionTree d={{ q, sub?, branches: [{ h, kind?: "yes"|"no", p?, steps?, note? }], next? }} />` – Entscheidung auf Filz (`.decide`, z. B. „passt die Karte?“); `note` = gestrichelter Hinweis am Ende des Zweigs.
 - `<Steps items={r.playS} />` – nummerierte Liste aus dem Array `[{ h, p }, …]`; Name **immer** `<abschnitt>S` (`setupS`, `playS` für `how-to-play`, `swapS` …). In der `game.json`: `{ "steps": "playS" }`.
 - `<Variants texts={r} />` – `varH`, optional `varLead`, Array `variants` (Prop `id`, Standard `variants`).
 - `<Faq texts={r} />` – `faqH`, Array `faq: [{ q, a }]` (Prop `id`, Standard `faq`).
-- `<Strats items={s.tipsItems} />` – Strategieliste aus Array von HTML-Strings.
+- `<StrategyTips items={s.tipsItems} />` – Strategieliste aus Array von HTML-Strings.
 - `<Mistakes texts={s} />` – `mistakesH` + `mistakes`-Array.
 - **Weiter-Kästen** setzt immer das Layout, auf jeder Seite (Regeln, Strategie, Quickstart, Online-Block, Spielen) zwei Stück; ein Spiel baut nie eigene (`npm run check` bricht sonst ab, `siteTests` prüft die Links jeder Seite). Ziele (`packages/core/lib/next.js`):
   Regeln → Strategie + Online-Block (sonst Spielen, sonst Quickstart); Strategie → Regeln + Online-Block (sonst Spielen, sonst Quickstart);
   Quickstart → Regeln + Online-Block (sonst Strategie); Online-Block und Spielen → Regeln + Quickstart.
   Texte `cta<Ziel>H/P/Btn` (Ziel `Rules`, `Strat`, `Quick`, `Sheet`, `Play`): zuerst die Texte der Seite selbst (`rules`, `strategy`, `quick`, `sheet`, `game`), dann Standard `next.*`, dann die anderen Seiten – jeder Text wird also nur einmal geschrieben.
 - `<div class="bonus">Bild<p>…</p></div>` – Kasten mit Bild links und Text rechts (Kniffel-Bonus, vierter König).
-- `<SheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />` – Inline-Hinweis auf `scoresheet/`.
-- Spickzettel der Kurzanleitung: `<CheatSheet heading two>` (Rahmen), `<ChRule icon heading text extra="" />`, `<ChBlock heading text="" extra="">…</ChBlock>`, `<ChRows items={[[badge, text, klasse?], …]} round={false} />` (Zeilen mit Abzeichen) – Rahmen, `ChRule`, `ChBlock`, `ChNote` setzt der Core aus `quickstart`; die anderen in Sonderfällen.
+- `<ScoreSheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />` – Inline-Hinweis auf `scoresheet/`.
+- Spickzettel der Kurzanleitung: `<CheatSheet heading two>` (Rahmen), `<CheatRule icon heading text extra="" />`, `<CheatBlock heading text="" extra="">…</CheatBlock>`, `<CheatRows items={[[badge, text, klasse?], …]} round={false} />` (Zeilen mit Abzeichen) – Rahmen, `CheatRule`, `CheatBlock`, `CheatNote` setzt der Core aus `quickstart`; die anderen in Sonderfällen.
   Listen mit Mini-Karten im Spickzettel (Karten `[rang, farbe, klasse?]`, Rang ohne Farbe = Bereich wie `"2–10"`):
-  `<ChVals items={[{ card, value, best? }]} style="vals"|"inline"|"tiles" />` (Kartenwerte; `inline` = vier Kacheln mit Wert neben der Karte wie bei Bridge, `tiles` = Kacheln mit Wert unter der Karte wie bei Mau-Mau), `<ChSpecials items={[{ cards, text, kind?: "any"|"order", wide? }]} />` (Sonderkarten, 4 Karten = Fächer),
-  `<ChPowers items={[{ cards, text }]} />` (Fähigkeiten), `<ChTrumps rows={[{ label, cards }]} label={…} />` (Trumpfreihen),
-  `<ChLegend content={text | [[text, "any"|"order"], …]} />` (Textzeile oder Farbkästchen), `<ChNote text={…} />`. Das Quiz am Ende der Kurzanleitung setzt der Core.
+  `<CheatVals items={[{ card, value, best? }]} style="vals"|"inline"|"tiles" />` (Kartenwerte; `inline` = vier Kacheln mit Wert neben der Karte wie bei Bridge, `tiles` = Kacheln mit Wert unter der Karte wie bei Mau-Mau), `<CheatSpecials items={[{ cards, text, kind?: "any"|"order", wide? }]} />` (Sonderkarten, 4 Karten = Fächer),
+  `<CheatPowers items={[{ cards, text }]} />` (Fähigkeiten), `<CheatTrumps rows={[{ label, cards }]} label={…} />` (Trumpfreihen),
+  `<CheatLegend content={text | [[text, "any"|"order"], …]} />` (Textzeile oder Farbkästchen), `<CheatNote text={…} />`. Das Quiz am Ende der Kurzanleitung setzt der Core.
 
 **Bilder** – Karten als `[rang, farbe, extra?]`, Würfel wie bei `Dice`:
-- `<Specials items={[{ cards, h, p, tag?: { text, kind: "any"|"order" }, note?, list? }]} extra="" group="" />` – Sonderkarten/Kräfte (`.specials`): 1 Karte normal, 2–3 überlappend, 4 als Fächer. Mit `group="tilt"` (Cabo) oder `"overlap"` (Cambio) stehen alle Karten klein nebeneinander, die zweite schräg.
+- `<SpecialCards items={[{ cards, h, p, tag?: { text, kind: "any"|"order" }, note?, list? }]} extra="" group="" />` – Sonderkarten/Kräfte (`.specials`): 1 Karte normal, 2–3 überlappend, 4 als Fächer. Mit `group="tilt"` (Cabo) oder `"overlap"` (Cambio) stehen alle Karten klein nebeneinander, die zweite schräg.
 - `<RuleCards items={[{ card, id?, h, p, wide? }]} two={true} />` – eine Box pro Karte (`.rulecards`), `id` → `#card-<id>`, `wide` = ganze Zeile.
 - `<CardPoints items={[{ cards, value, label?, best? }]} size="xs" pip={true} style="points" />` – Kartenwerte: `"points"` Kästen auf Papier (Doppelkopf, Bridge …), `"felt"` kleine Karten mit Wert auf Filz (Cabo), `"boxes"` große Kästen mit Wert und Beschriftung (Cambio).
-- `<Tariff head={["Spiel", "Punkte"]} rows={[["Sauspiel", "20"], …]} />` – Wertungs-/Ansagetabelle (`.tariff`); aus `figures.js` auch `<Tariff {...figures.scoring(t)} />`.
+- `<ScoreTable head={["Spiel", "Punkte"]} rows={[["Sauspiel", "20"], …]} />` – Wertungs-/Ansagetabelle (`.tariff`); aus `figures.js` auch `<ScoreTable {...figures.scoring(t)} />`.
 - `<TrumpRows rows={[{ label, cards }]} label={…} size="sm" />` – Trumpfreihen auf Filz (`.trumps`).
-- `<Hands items={[{ h, cards, p }]} label={…} />` – Beispielhände (`.hands`).
-- `<Rolls items={[{ n, dice }]} label={…} />` – Beispielwürfe (`.rolls`); ein Wurf mit Ziel (Jule) hat statt `dice` `need`, `die`, `hit?`, `res` (`.roll.target`). `<Odds items={[{ dice, goal, pct }]} />` – Chancen (`.odds`).
+- `<ExampleHands items={[{ h, cards, p }]} label={…} />` – Beispielhände (`.hands`).
+- `<DiceRolls items={[{ n, dice }]} label={…} />` – Beispielwürfe (`.rolls`); ein Wurf mit Ziel (Jule) hat statt `dice` `need`, `die`, `hit?`, `res` (`.roll.target`). `<DiceOdds items={[{ dice, goal, pct }]} />` – Chancen (`.odds`).
 - **Grafiken mit eigenem Aussehen (`12-figures.css`)**, Karten auch als `["back"]` (verdeckt):
   - `<DealScene d={{ hand, handNote, table, up, down?, swap? }} label={…} />` – Austeilen auf Filz: Hand als Fächer oben, Stapel (offen auf verdeckt) unten, Beschriftungen mit geschwungenen Pfeilen; `swap: true` = Doppelpfeil zwischen Hand und Tisch (Shithead).
   - `<PhaseSteps items={[{ cards, layout: "fan"|"stacks"|"backs", h, p }]} />` – Schritte nebeneinander mit Pfeilen, im Stil von `DealScene` (Shithead).
   - `<CardSquare sq={{ cards, piles?: [{ card, h, p }], h?, p?, far?, near? }} label={…} />` – eigene vier Karten im Quadrat: mit `piles` Stapel darüber und Text darunter (Cabo), sonst `far`/`near` als Text darüber/darunter (Cambio).
   - `<ScoreRows rows={[{ h, p?, cards, sum, result }]} />` – Abrechnung, eine Zeile pro Spieler (Cabo). `<CardSum items={[{ card, value }]} total label />` – Karten mit Werten addiert (Cambio).
-  - `<DrawPiles piles={[{ cards, p }]} label />` – Stapel auf dem Tisch (Mau-Mau). `<PlayExample ex={{ h, alt, top: { label, card }, hand: { label, cards }, why }} />` – Beispielzug (Mau-Mau).
-  - `<Check c={{ q?, top: { cards, p, alt? }, items: [{ ok, cards, p }] }} style="row"|"list" />` – „Was darf drauf?“: `row` nebeneinander mit ✓/✗ (Mau-Mau, Arschloch, CSS `.check` in `09-blocks`), `list` Tischkarten oben, Möglichkeiten als Liste (President).
+  - `<DrawPiles piles={[{ cards, p }]} label />` – Stapel auf dem Tisch (Mau-Mau). `<ExampleMove ex={{ h, alt, top: { label, card }, hand: { label, cards }, why }} />` – Beispielzug (Mau-Mau).
+  - `<TopCardCheck c={{ q?, top: { cards, p, alt? }, items: [{ ok, cards, p }] }} style="row"|"list" />` – „Was darf drauf?“: `row` nebeneinander mit ✓/✗ (Mau-Mau, Arschloch, CSS `.check` in `09-blocks`), `list` Tischkarten oben, Möglichkeiten als Liste (President).
   - `<PointScale caption rows={[{ pts, label }]} />` – Punkte-Richtwerte, `<HandPoints h={{ h, alt, suits: [[farbe, karten, punkte], …], breakdown, bid, why }} />` – Beispielhand nach Farben, `<Finesse f={{ h, alt, seats: [{ seat: "dummy"|"opp"|"you", label, cards, step? }], why }} />` – Schnitt (Bridge).
   - `<RankLadder items={[{ icon, h?, p }]} style="named"|"stairs" />` – Ränge: `named` mit Name und „wann“, erster auf Filz, letzter rot umrandet (Arschloch); `stairs` als Treppe (President).
   - `<SwapCards s={{ from: [icon, name], to: [icon, name], give: { cards, p }, back: { cards, p } }} label style="boxes"|"rows" />` – Kartentausch: `boxes` ein Kasten pro Richtung (Arschloch), `rows` Spieler links und rechts, Karten mit Pfeilen dazwischen (President).
 - `<Card rank suit size="" extra="" pip={true} />` – `size`: `"" | "sm" | "xs"`, `extra`: z. B. `"gold"`; rote Farben (`♥`, `♦`) automatisch `.r`.
   **Bayerische Farben:** als `suit` den Namen `"eichel"`, `"gras"`, `"herz"` oder `"schellen"` statt ♣ ♠ ♥ ♦ – überall, wo Karten
-  `[rang, farbe]` genommen werden (Card, ChCard, CardRow, TrumpRows, Hands …); gezeichnet von `<Suit suit />` (`.bav` in
+  `[rang, farbe]` genommen werden (Card, CheatCard, CardRow, TrumpRows, ExampleHands …); gezeichnet von `<Suit suit />` (`.bav` in
   `03-game-pieces.css`, Farbe je Farbe fest). Im Quiz `suitHTML`/`cardHTML` und `BAVARIAN_SUITS` aus `quiz.js` (Beispiel: Schafkopf).
-- `<Back size="sm" />`, `<Stack rank suit extra="" />`, `<CardRow cards={[[rank, suit, extra?], …]} size="" />`, `<AnyCard c={[rank, suit] | ["back"]} size pip />`, `<ChCard rank suit="" extra="" hidden={false} />` (Mini-Karte für die Kurzanleitung).
-- `<DiceFace n size="" extra="" />` – ein Würfel, `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `<Dice list={[1, [5, "held"], 0]} size="" />`, `<SheetIcon />` (Block-mit-Stift-SVG für `art/factsheet-art.astro`), `<Cup extra="" />` (Becher der Trinkspiele).
+- `<CardBack size="sm" />`, `<CardStack rank suit extra="" />`, `<CardRow cards={[[rank, suit, extra?], …]} size="" />`, `<AnyCard c={[rank, suit] | ["back"]} size pip />`, `<CheatCard rank suit="" extra="" hidden={false} />` (Mini-Karte für die Kurzanleitung).
+- `<DiceFace n size="" extra="" />` – ein Würfel, `n = 1..6` (`0` = `.open`, gestrichelt), `size`: `"" | "sm" | "xs" | "fs"`, `extra`: `"held" | "dim"`. `<Dice list={[1, [5, "held"], 0]} size="" />`, `<ScoreSheetIcon />` (Block-mit-Stift-SVG für `art/factsheet-art.astro`), `<Cup extra="" />` (Becher der Trinkspiele).
 
 ## Core-CSS-Klassen (ohne eigenes CSS nutzbar)
 
@@ -187,20 +187,20 @@ Erscheint automatisch am Ende der Regelseite, sobald `quiz.json` Fragen hat oder
 
   ```astro
   ---
-  import { Sheet } from "@hostelgames/core/components";
+  import { ScoreSheet } from "@hostelgames/core/components";
   import Game from "@hostelgames/core/layouts/Game.astro";
   ---
-  <Game scripts={["/assets/scoresheet.js"]}><Sheet /></Game>
+  <Game scripts={["/assets/scoresheet.js"]}><ScoreSheet /></Game>
   ```
 
-  Zusatztexte für das Skript als `<Sheet extra={{ … }} />`.
+  Zusatztexte für das Skript als `<ScoreSheet extra={{ … }} />`.
 - Regeln: `startSheet(rules)` aus `./core/scoresheet.js`; für Rundenblöcke `roundsRules(config)` oder `cardRoundsRules(config)` aus `./core/scoresheet-rounds.js`.
 
 ## Spiel gegen Bots (`pages/play.astro` + `assets/game/`) – nur auf ausdrückliche Ansage von Jan
 
-- Seite: `<Game styles={["/assets/game/game.css"]} scripts={["/assets/game/ui.js"]}><Play>…Tisch…</Play></Game>`
-  (Imports wie beim Online-Block); optional `<Play options={{ bots: [1, 2, 3, 4], botsDefault: 2, levels: ["easy", "normal"], levelDefault: "normal" }}>`.
-- Rahmen aus dem Core (`Play.astro`, `play.css`): Einstellungen (Name, Bots, Schwierigkeit), Kopfzeile am Tisch, Spielende, Statistik; den Kopf mit Zurück-Link setzt das Layout.
+- Seite: `<Game styles={["/assets/game/game.css"]} scripts={["/assets/game/ui.js"]}><BotGame>…Tisch…</BotGame></Game>`
+  (Imports wie beim Online-Block); optional `<BotGame options={{ bots: [1, 2, 3, 4], botsDefault: 2, levels: ["easy", "normal"], levelDefault: "normal" }}>`.
+- Rahmen aus dem Core (`BotGame.astro`, `play.css`): Einstellungen (Name, Bots, Schwierigkeit), Kopfzeile am Tisch, Spielende, Statistik; den Kopf mit Zurück-Link setzt das Layout.
 - Skript: `import { startPlay, fill, textItem } from "../core/play.js";` →
   `const play = startPlay({ stats: [{ key: "wins", text: "statsWins" }], start({ bots, level, player, names }) {…}, stop() {…} })`,
   am Ende `play.over({ text, ranking: [{ name, you, note }], result: { wins: true } })`, Texte in `play.texts`.

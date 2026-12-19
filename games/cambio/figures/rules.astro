@@ -1,7 +1,7 @@
 ---
 // Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
 // ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
-import { Card, CardPoints, CardSquare, CardSum, Decide, SheetCta, Specials } from "@hostelgames/core/components";
+import { Card, CardPoints, CardSquare, CardSum, DecisionTree, ScoreSheetCta, SpecialCards } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t, lang } = Astro.locals.hg;
 const r = t.rules;
@@ -21,13 +21,13 @@ const r = t.rules;
 ]} style="boxes" />
 )}
 {name === "decide" && (
-<Decide d={{ q: r.turnDq, sub: r.turnDqs, next: r.turnNext, branches: [
+<DecisionTree d={{ q: r.turnDq, sub: r.turnDqs, next: r.turnNext, branches: [
   { h: r.turnKeepH, p: r.turnKeepP },
   { h: r.turnDropH, p: r.turnDropP },
 ] }} />
 )}
 {name === "specials" && (<>
-<Specials items={[
+<SpecialCards items={[
   { cards: [["7", "♥"], ["8", "♣"]], h: r.powersPeekH, p: r.powersPeekP },
   { cards: [["9", "♠"], ["10", "♦"]], h: r.powersSpyH, p: r.powersSpyP },
   { cards: [["J", "♦"], ["Q", "♠"]], h: r.powersBlindH, p: r.powersBlindP },
@@ -62,4 +62,4 @@ const r = t.rules;
 ]} total={"= 10 " + r.scoringPoints} label={r.scoringAlt} />
 )}
 {/* Hinweis auf den Online-Block (scoresheet/) */}
-{name === "sheetCta" && <SheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />}
+{name === "sheetCta" && <ScoreSheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />}

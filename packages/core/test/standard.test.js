@@ -85,16 +85,16 @@ test("core blocks only use standard texts, or texts every game writes itself", (
   const read = (...files) => files.map((file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8").replace(/\{#[\s\S]*?#\}|^\s*(?:\/\/|\*|\/\*).*$/gm, "")).join("\n");
   // [texts, name of the variable in these files, files]
   const BLOCKS = [
-    ["sheet", "s", ["components/Sheet.astro", "components/HeadSheet.astro"]],
+    ["sheet", "s", ["components/ScoreSheet.astro", "components/HeadScoreSheet.astro"]],
     ["sheet", "t", ["assets/scoresheet.js", "assets/scoresheet-rounds.js"]],
-    ["game", "g", ["components/Play.astro", "components/HeadPlay.astro"]],
+    ["game", "g", ["components/BotGame.astro", "components/HeadBotGame.astro"]],
     ["game", "T", ["assets/play.js"]],
     ["quiz", "q", ["components/Quiz.astro", "components/QuizStage.astro"]],
     ["quiz", "text", ["assets/quiz.js", "assets/quiz-list.js"]],
     ["info", "i", ["components/Factsheet.astro", "components/FactsheetGear.astro", "components/FactsheetPlayers.astro"]],
     ["footer", "ft", ["components/GameFooter.astro"]],
-    ["legal", "lt", ["components/GameFooter.astro", "components/TrackingBody.astro", "components/CookieSettings.astro"]],
-    ["", "t", ["components/ShareBox.astro", "components/Share.astro", "components/SiteHead.astro", "components/ThemeSwitch.astro", "components/HeadHero.astro", "components/HeadNotFound.astro"]],
+    ["legal", "lt", ["components/GameFooter.astro", "components/ConsentBanner.astro", "components/CookieSettings.astro"]],
+    ["", "t", ["components/ShareContent.astro", "components/ShareSection.astro", "components/SiteHead.astro", "components/ThemeSwitch.astro", "components/HeadHero.astro", "components/GameHeadNotFound.astro"]],
     ["", "lang.t", ["layouts/Game.astro", "components/GameFooter.astro"]],
   ];
   const english = flatten(standardTexts("en"));

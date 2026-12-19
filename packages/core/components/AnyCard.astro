@@ -1,7 +1,7 @@
 ---
 // One card [rank, suit, extra?] or a face-down card ["back"].
-import Back from "./Back.astro";
+import CardBack from "./CardBack.astro";
 import Card from "./Card.astro";
 const { c, size, pip = true } = Astro.props;
 ---
-{c[0] === "back" ? <Back size={size} /> : <Card rank={c[0]} suit={c[1]} size={size} extra={c[2]} pip={pip} />}
+{c[0] === "back" ? <CardBack size={size} /> : <Card rank={c[0]} suit={c[1]} size={size} extra={c[2]} pip={pip} />}

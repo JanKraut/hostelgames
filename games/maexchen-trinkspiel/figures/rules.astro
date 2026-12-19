@@ -1,19 +1,19 @@
 ---
 // Sonderfälle der Regelseite: Rangfolge der Würfe, Beispielwurf, „glauben oder aufdecken“ und „Verantwortungsvoll spielen“.
 // Aufruf in game.json ({ "figure": "<name>" } in "sections"); Daten in figures.js.
-import { Decide, DiceFace, Rolls } from "@hostelgames/core/components";
+import { DecisionTree, DiceFace, DiceRolls } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t, figures } = Astro.locals.hg;
 const r = t.rules;
 ---
-{name === "normal" && <div class="mx-order"><Rolls items={figures.normal(t)} label={r.normalAlt} /></div>}
-{name === "doubles" && <div class="mx-order"><Rolls items={figures.doubles(t)} label={r.doublesAlt} /></div>}
-{name === "maexchen" && <div class="mx-order"><Rolls items={figures.maexchen(t)} label={r.maexchenAlt} /></div>}
+{name === "normal" && <div class="mx-order"><DiceRolls items={figures.normal(t)} label={r.normalAlt} /></div>}
+{name === "doubles" && <div class="mx-order"><DiceRolls items={figures.doubles(t)} label={r.doublesAlt} /></div>}
+{name === "maexchen" && <div class="mx-order"><DiceRolls items={figures.maexchen(t)} label={r.maexchenAlt} /></div>}
 {name === "throw" && (
 <div class="throw" role="img" aria-label={r.throwAlt}>{[5, 2].map((n) => <DiceFace n={n} />)}</div>
 )}
 {name === "decide" && (
-<Decide d={{
+<DecisionTree d={{
   q: r.dq,
   branches: [
     { h: r.believeH, kind: "yes", steps: r.believeSteps },

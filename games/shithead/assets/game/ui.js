@@ -1,6 +1,6 @@
 // The game page: the table, your moves and the bots' turns.
 // All game rules live in engine.js, the computer players in bots.js. Settings, names, statistics
-// and "game over" come from the core frame (components/Play.astro, assets/core/play.js).
+// and "game over" come from the core frame (components/BotGame.astro, assets/core/play.js).
 
 import * as E from "./engine.js";
 import { chooseMove, chooseSwaps } from "./bots.js";

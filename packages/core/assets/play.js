@@ -1,4 +1,4 @@
-// Frame of the game against bots (published as /assets/core/play.js, page body: components/Play.astro).
+// Frame of the game against bots (published as /assets/core/play.js, page body: components/BotGame.astro).
 // The game brings the rules, the bots and the table (its own assets/game/ui.js); the core does the rest:
 // settings (name, bots, level; remembered on this device), bot names, switching between the
 // settings, the table and "game over", the ranking and the statistics (only on this device).
