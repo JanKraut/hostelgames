@@ -84,7 +84,8 @@
     "<strong>Naslepo:</strong> Před prvním hodem nahlásíš, na které pole hraješ. Nevyjde to? Zapíšeš tam 0.",
     "<strong>Trojitý Kniffel:</strong> Každý má tři sloupce; druhý se počítá dvakrát, třetí třikrát. 39 kol – na dlouhé večery.",
     "<strong>Šetření hodů:</strong> Nevyužité hody si můžeš ušetřit na pozdější tah (dohromady maximálně 3).",
-    "<strong>Pravidla Yatzy:</strong> Skandinávská verze má navíc Jeden pár a Dva páry, Malá postupka je jen 1‑2‑3‑4‑5 (15 bodů), Velká jen 2‑3‑4‑5‑6 (20) a horní bonus je 50."
+    "<strong>Pravidla Yatzy:</strong> Skandinávská verze má navíc Jeden pár a Dva páry, Malá postupka je jen 1‑2‑3‑4‑5 (15 bodů), Velká jen 2‑3‑4‑5‑6 (20) a horní bonus je 50.",
+    "<strong>Kniffel Extreme:</strong> Vydání od Schmidt Spiele se šesti kostkami, z nichž jedna je desetistěnná, a 22 políčky místo 13 – potřebuje vlastní bodovací list."
   ],
   "faq": [
     {
@@ -114,6 +115,10 @@
     {
       "q": "Je Kniffel totéž co Yahtzee?",
       "a": "Téměř. Yahtzee je americký název, Yatzy skandinávský; pole jsou v základu stejná, ale bonusy a postupky se trochu liší (viz <a href=\"#variants\">Varianty</a>). Kniffel a Yahtzee jsou také ochranné známky komerčních kostkových her; tahle stránka vysvětluje hru s pěti obyčejnými kostkami."
+    },
+    {
+      "q": "Co se stane, když hodím druhý Kniffel?",
+      "a": "Podle základních pravidel nedostaneš žádné body navíc: zapíšeš ho do jiného volného políčka, kam se hodí – do políčka jeho čísla, Trojice, Čtveřice nebo Šance. S variantami <strong>Další Kniffely</strong> a <strong>Pravidlo žolíka</strong> (viz <a href=\"#variants\">Varianty</a>) má větší hodnotu."
     },
     {
       "q": "Jak se v Kniffelu zlepšit?",

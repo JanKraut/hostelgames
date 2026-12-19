@@ -84,7 +84,8 @@
     "<strong>Blind:</strong> Før dit første kast melder du, hvilket felt du spiller på. Går det galt? Så får du 0 der.",
     "<strong>Tredobbelt Kniffel:</strong> Hver spiller har tre kolonner; den anden tæller dobbelt, den tredje tredobbelt. 39 runder – til lange aftener.",
     "<strong>Gemte kast:</strong> Kast du ikke bruger, kan gemmes til en senere tur (højst 3 i alt).",
-    "<strong>Yatzy-regler:</strong> Den skandinaviske udgave har også Et par og To par, Lille straight er kun 1‑2‑3‑4‑5 (15 point), Stor straight kun 2‑3‑4‑5‑6 (20), og bonussen øverst er 50."
+    "<strong>Yatzy-regler:</strong> Den skandinaviske udgave har også Et par og To par, Lille straight er kun 1‑2‑3‑4‑5 (15 point), Stor straight kun 2‑3‑4‑5‑6 (20), og bonussen øverst er 50.",
+    "<strong>Kniffel Extreme:</strong> En udgave fra Schmidt Spiele med seks terninger, hvoraf den ene har ti sider, og 22 felter i stedet for 13 – den kræver sin egen pointblok."
   ],
   "faq": [
     {
@@ -114,6 +115,10 @@
     {
       "q": "Er Kniffel det samme som Yahtzee?",
       "a": "Næsten. Yahtzee er det amerikanske navn, Yatzy det skandinaviske; felterne er stort set de samme, men bonus og straights adskiller sig lidt (se <a href=\"#variants\">Varianter</a>). Kniffel og Yahtzee er også varemærker for kommercielle terningespil; denne side forklarer, hvordan man spiller med fem almindelige terninger."
+    },
+    {
+      "q": "Hvad sker der, hvis jeg slår en Kniffel mere?",
+      "a": "Efter grundreglerne giver den ingen ekstra point: Du skriver den i et andet åbent felt, hvor den passer – feltet for dens tal, 3 ens, 4 ens eller Chance. Med varianterne <strong>Ekstra Kniffel</strong> og <strong>Jokerregel</strong> (se <a href=\"#variants\">Varianter</a>) er den mere værd."
     },
     {
       "q": "Hvordan bliver jeg bedre til Kniffel?",

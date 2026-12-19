@@ -84,7 +84,8 @@
     "<strong>Sokko:</strong> Ennen ensimmäistä heittoa kerrot, mitä ruutua yrität. Ei onnistu? Silloin merkitset sinne 0.",
     "<strong>Kolmois-Kniffel:</strong> Jokaisella on kolme saraketta; toinen lasketaan tuplana, kolmas triplana. 39 kierrosta – pitkille illoille.",
     "<strong>Säästetyt heitot:</strong> Käyttämättä jääneet heitot voi säästää myöhemmälle vuorolle (yhteensä enintään 3).",
-    "<strong>Yatzy-säännöt:</strong> Pohjoismaisessa versiossa on mukana myös Yksi pari ja Kaksi paria, Pieni suora on vain 1‑2‑3‑4‑5 (15 pistettä), Iso suora vain 2‑3‑4‑5‑6 (20) ja yläosan bonus on 50."
+    "<strong>Yatzy-säännöt:</strong> Pohjoismaisessa versiossa on mukana myös Yksi pari ja Kaksi paria, Pieni suora on vain 1‑2‑3‑4‑5 (15 pistettä), Iso suora vain 2‑3‑4‑5‑6 (20) ja yläosan bonus on 50.",
+    "<strong>Kniffel Extreme:</strong> Schmidt Spielen painos, jossa on kuusi noppaa, joista yksi on kymmenensivuinen, ja 22 ruutua 13:n sijaan – siihen tarvitaan oma pistelomake."
   ],
   "faq": [
     {
@@ -114,6 +115,10 @@
     {
       "q": "Onko Kniffel sama asia kuin Yahtzee?",
       "a": "Melkein. Yahtzee on amerikkalainen nimi ja Yatzy pohjoismainen; ruudut ovat pääosin samat, mutta bonus ja suorat eroavat hieman (katso <a href=\"#variants\">Muunnelmat</a>). Kniffel ja Yahtzee ovat myös kaupallisten noppapelien tavaramerkkejä; tämä sivu kertoo, miten peliä pelataan viidellä tavallisella nopalla."
+    },
+    {
+      "q": "Mitä tapahtuu, jos heitän toisen Kniffelin?",
+      "a": "Perussäännöillä siitä ei saa lisäpisteitä: kirjaat sen johonkin toiseen vapaaseen ruutuun, johon se sopii – sen luvun ruutuun, Kolme samaa, Neljä samaa tai Sattuma. Muunnelmilla <strong>Lisä-Kniffelit</strong> ja <strong>Jokerisääntö</strong> (katso <a href=\"#variants\">Muunnelmat</a>) se on arvokkaampi."
     },
     {
       "q": "Miten kehityn paremmaksi Kniffelissä?",

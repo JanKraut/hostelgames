@@ -84,7 +84,8 @@
     "<strong>Alla cieca:</strong> prima del primo lancio dichiari la casella per cui giochi. Sbagliato? Segni 0 lì.",
     "<strong>Triplo Kniffel:</strong> ogni giocatore ha tre colonne; la seconda vale doppio, la terza triplo. 39 turni – per le serate lunghe.",
     "<strong>Lanci da parte:</strong> i lanci non usati possono essere conservati per un turno successivo (al massimo 3 in totale).",
-    "<strong>Regole Yatzy:</strong> la versione scandinava ha anche Una coppia e Doppia coppia, la Scala piccola è solo 1‑2‑3‑4‑5 (15 punti), la Scala grande solo 2‑3‑4‑5‑6 (20) e il bonus superiore vale 50."
+    "<strong>Regole Yatzy:</strong> la versione scandinava ha anche Una coppia e Doppia coppia, la Scala piccola è solo 1‑2‑3‑4‑5 (15 punti), la Scala grande solo 2‑3‑4‑5‑6 (20) e il bonus superiore vale 50.",
+    "<strong>Kniffel Extreme:</strong> Un’edizione di Schmidt Spiele con sei dadi, di cui uno a dieci facce, e 22 caselle invece di 13: serve un foglio segnapunti apposito."
   ],
   "faq": [
     {
@@ -114,6 +115,10 @@
     {
       "q": "Kniffel è uguale a Yahtzee?",
       "a": "Quasi. Yahtzee è il nome americano, Yatzy quello scandinavo; le caselle sono sostanzialmente le stesse, ma bonus e scale cambiano un po’ (vedi <a href=\"#variants\">Varianti</a>). Kniffel e Yahtzee sono anche marchi registrati di giochi di dadi in commercio; questa pagina spiega come giocare con cinque dadi normali."
+    },
+    {
+      "q": "Cosa succede se faccio un secondo Kniffel?",
+      "a": "Con le regole base non dà punti extra: lo scrivi in un’altra casella libera in cui va bene – la casella del suo numero, Tris, Poker o Chance. Con le varianti <strong>Kniffel extra</strong> e <strong>Regola del jolly</strong> (vedi <a href=\"#variants\">Varianti</a>) vale di più."
     },
     {
       "q": "Come miglioro a Kniffel?",

@@ -84,7 +84,8 @@
     "<strong>Blint:</strong> Före första kastet säger du vilken ruta du spelar på. Lyckas det inte? Då blir det 0 där.",
     "<strong>Trippel-Kniffel:</strong> Varje spelare har tre kolumner; den andra räknas dubbelt, den tredje tredubbelt. 39 rundor – för långa kvällar.",
     "<strong>Sparade kast:</strong> Kast du inte använder får sparas till en senare tur (högst 3 totalt).",
-    "<strong>Yatzy-regler:</strong> Den skandinaviska versionen har även Ett par och Två par, Liten stege är bara 1‑2‑3‑4‑5 (15 poäng), Stor stege bara 2‑3‑4‑5‑6 (20) och bonusen upptill är 50."
+    "<strong>Yatzy-regler:</strong> Den skandinaviska versionen har även Ett par och Två par, Liten stege är bara 1‑2‑3‑4‑5 (15 poäng), Stor stege bara 2‑3‑4‑5‑6 (20) och bonusen upptill är 50.",
+    "<strong>Kniffel Extreme:</strong> En utgåva från Schmidt Spiele med sex tärningar, varav en tiosidig, och 22 rutor i stället för 13 – den kräver ett eget poängblock."
   ],
   "faq": [
     {
@@ -114,6 +115,10 @@
     {
       "q": "Är Kniffel samma sak som Yahtzee?",
       "a": "Nästan. Yahtzee är det amerikanska namnet, Yatzy det skandinaviska; rutorna är i grunden desamma, men bonus och stegar skiljer sig lite (se <a href=\"#variants\">Varianter</a>). Kniffel och Yahtzee är dessutom varumärken för kommersiella tärningsspel; den här sidan förklarar hur man spelar med fem vanliga tärningar."
+    },
+    {
+      "q": "Vad händer om jag slår en Kniffel till?",
+      "a": "Enligt grundreglerna ger den inga extrapoäng: du skriver in den i en annan ledig ruta där den passar – rutan för talet, Tretal, Fyrtal eller Chans. Med varianterna <strong>Extra Kniffel</strong> och <strong>Jokerregel</strong> (se <a href=\"#variants\">Varianter</a>) är den värd mer."
     },
     {
       "q": "Hur blir jag bättre på Kniffel?",
