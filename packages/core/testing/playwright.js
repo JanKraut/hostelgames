@@ -643,20 +643,30 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
     });
   });
 
-  test("structured data: one WebSite block, only on the English start page", async ({ page }) => {
-    await page.goto("./");
-    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
-    expect(blocks).toHaveLength(1);
-    const data = JSON.parse(blocks[0]);
-    expect(data["@type"]).toBe("WebSite");
-    expect(data.name).toBe(game.name);
-    if (game.alternateName) expect(data.alternateName).toEqual(game.alternateName);
-    expect(data.inLanguage).toContain("de");
-    await page.goto("de/");
-    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+  test("structured data: WebSite on the start page of every language, Article and breadcrumbs, no HowTo or FAQPage", async ({ page }) => {
+    const blocksOf = async (sub) => {
+      await page.goto(sub);
+      return (await page.locator('script[type="application/ld+json"]').allTextContents()).map((text) => JSON.parse(text));
+    };
+    for (const [sub, code] of [["./", "en"], ["de/", "de"]]) {
+      const blocks = await blocksOf(sub);
+      const types = blocks.map((d) => d["@type"]);
+      expect(types.filter((t) => t === "WebSite")).toHaveLength(1);
+      expect(types).toContain("Article");
+      const site = blocks.find((d) => d["@type"] === "WebSite");
+      expect(site.name).toBe(game.name);
+      if (game.alternateName) expect(site.alternateName).toEqual(game.alternateName);
+      expect(site.inLanguage).toBe(code);
+      expect(types).not.toContain("HowTo");
+      expect(types).not.toContain("FAQPage");
+    }
     if (pages.length > 1) {
-      await page.goto(pages[1].sub);
-      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(0);
+      const blocks = await blocksOf(pages[1].sub);
+      const types = blocks.map((d) => d["@type"]);
+      expect(types).not.toContain("WebSite");
+      const crumbs = blocks.find((d) => d["@type"] === "BreadcrumbList");
+      expect(crumbs, "breadcrumb on a page below the start page").toBeTruthy();
+      for (const item of crumbs.itemListElement) expect(item.item).toMatch(/^https?:\/\//);
     }
   });
 

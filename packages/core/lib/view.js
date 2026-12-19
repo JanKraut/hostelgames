@@ -58,40 +58,92 @@ export function alternateLinks(languages, subpathOf) {
 /** Class of the <header> of a game page by its kind (lib/routes.js HEADS). */
 export const headerClass = (head) => ({ sheet: "hero hero-small", play: "hero hero-small", notfound: "hero notfound" })[head] ?? "hero";
 
+/** Who writes the texts of every page (author of an Article): the Hostelgames brand. */
+export const AUTHOR = { "@type": "Organization", name: "Hostelgames", url: "https://hostelgames.com/" };
+
+/** BreadcrumbList (schema.org) from [{ name, url }], or null with fewer than two steps (a start page). */
+export function breadcrumbList(steps) {
+  const list = steps.filter((step) => step && step.name && step.url);
+  if (list.length < 2) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: list.map((step, i) => ({ "@type": "ListItem", position: i + 1, name: step.name, item: step.url })),
+  };
+}
+
+/** Name of a page of a game in the breadcrumb: its tab label (pgRules … in the game's texts, navPlay from the header). */
+const pageLabel = (t = {}, navT = {}, sub) =>
+  ({ "strategy/": t.pgStrategy, "quickstart/": t.pgQuick, "scoresheet/": t.pgSheet, "play/": navT.navPlay })[sub];
+
+/**
+ * Structured data of a game page (schema.org, JSON-LD in layouts/Game.astro), a list:
+ *   start page of every language   WebSite (name, address, language, description, publisher)
+ *   rules, strategy, quick start   Article (headline, description, language, address, image, author, publisher)
+ *   every page below the start page and every page of a game below hostelgames.com   BreadcrumbList:
+ *     Hostelgames (hub start page, only for games without their own domain) › game › page
+ * No HowTo and no FAQPage: Google shows neither as a rich result any more.
+ */
+export function gameStructuredData({ site, lang, sub = "", pageTitle, pageDescription, navT = {}, image }) {
+  const game = site.game;
+  const url = lang.url + sub;
+  const publisher = { "@type": "Organization", name: "Mut im Rucksack", url: "https://mut-im-rucksack.de/" };
+  const out = [];
+  if (sub === "") {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: game.name,
+      alternateName: game.alternateName,
+      url: lang.url,
+      description: pageDescription,
+      inLanguage: lang.htmlLang,
+      publisher,
+    });
+  }
+  if (["", "strategy/", "quickstart/"].includes(sub)) {
+    out.push({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: pageTitle,
+      description: pageDescription,
+      inLanguage: lang.htmlLang,
+      url,
+      mainEntityOfPage: url,
+      ...(image ? { image } : {}),
+      author: AUTHOR,
+      publisher,
+    });
+  }
+  const hub = !game.domain && site.hubUrl ? { name: "Hostelgames", url: site.hubUrl(lang.code) } : null;
+  out.push(breadcrumbList([hub, { name: game.name, url: lang.url }, sub ? { name: pageLabel(lang.t, navT, sub), url } : null]));
+  return out.filter(Boolean);
+}
+
 /**
  * Everything in <head> of a game page that depends on the page (layouts/Game.astro):
  *   noindex     previews, drafts and the 404 page are not listed by search engines
  *   canonical, alternates   address of the page and of its other languages (not on the 404 page)
- *   ogImage     { url, alt } or null; jsonLd: WebSite data on the English start page, else null
+ *   ogImage     { url, alt } or null
+ *   jsonLd      structured data of the page (schema.org), a list: see gameStructuredData
  *   redirect    the language redirect (components/Redirect.astro) on the pages in English
  *   stylesheets every stylesheet of the page in order (without ?v=…)
  *   sectionNav  "rules" / "strategy": the section bar under the header, else null
  */
-export function gameHead({ site, lang, languages, subpath = "", notFound = false, pageDescription, ogImage, siteFiles, styles }) {
+export function gameHead({ site, lang, languages, subpath = "", notFound = false, pageTitle, pageDescription, navT = {}, ogImage, siteFiles, styles }) {
   const game = site.game;
   const sub = subpath || "";
   // Own image of the game, else (a game below hostelgames.com) the default image of the hub.
   const image = ogImage || siteFiles?.ogImage;
   const hubImage = !image && !game.domain && site.hubUrl ? site.hubUrl("en") + "assets/og-image.png" : null;
+  const ogImageUrl = image ? site.origin + site.pathPrefix + image : hubImage;
   return {
     noindex: !site.indexable || game.status !== "live" || Boolean(notFound),
     canonical: notFound ? null : lang.url + sub,
     alternates: notFound ? [] : alternateLinks(languages, () => sub),
-    ogImage: notFound ? null : image ? { url: site.origin + site.pathPrefix + image } : hubImage ? { url: hubImage } : null,
+    ogImage: notFound || !ogImageUrl ? null : { url: ogImageUrl },
     ogAlternates: lang.ogLocale ? languages.filter((l) => l.code !== lang.code && l.ogLocale && l.ogLocale !== lang.ogLocale).map((l) => l.ogLocale) : [],
-    jsonLd:
-      !notFound && lang.code === "en" && sub === ""
-        ? {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: game.name,
-            alternateName: game.alternateName,
-            url: site.origin + site.pathPrefix,
-            description: pageDescription,
-            inLanguage: languages.map((l) => l.htmlLang),
-            publisher: { "@type": "Organization", name: "Mut im Rucksack", url: "https://mut-im-rucksack.de/" },
-          }
-        : null,
+    jsonLd: notFound ? [] : gameStructuredData({ site, lang, sub, pageTitle, pageDescription, navT, image: ogImageUrl }),
     redirect: lang.path === "/" && !notFound,
     stylesheets: [
       "/assets/core/fonts.css",

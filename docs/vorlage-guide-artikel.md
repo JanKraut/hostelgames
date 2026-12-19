@@ -40,6 +40,7 @@ Warum es in jedes Hostel gehört … [Zu den Regeln](/shitheadgame/de/)
 | `description` | ein, zwei Sätze: Einleitung unter der Überschrift, Karte, Meta-Beschreibung |
 | `seoT` | optional: Seitentitel (Standard: „`title` \| Hostelgames“) |
 | `date` | `JJJJ-MM-TT`, nur in `en.md`; neueste Artikel zuerst |
+| `updated` | optional, `JJJJ-MM-TT`, nur in `en.md`: letzte inhaltliche Änderung (`dateModified` im Markup); Standard: `date`. Nur bei echten Änderungen am Text setzen, nicht bei Tippfehlern |
 | `games` | optional, nur in `en.md`: Spiele (Slugs) als Kacheln am Ende |
 | `draft` | optional, nur in `en.md`: `true` = nur in der Vorschau (GitHub Pages), nie auf hostelgames.com |
 

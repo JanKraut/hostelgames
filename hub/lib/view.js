@@ -6,6 +6,7 @@
 //
 // The plain helpers below (gameHref, gameName …) only work with what they are given.
 
+import { AUTHOR, breadcrumbList } from "@hostelgames/core/view";
 import { FIND_MENU, FOOTER, MORE_MENU, PAGES, START_FILTERS } from "./pages.js";
 
 /** Icons of the games coming soon among "Popular" (icon names of components/Icon.astro; default "die"). */
@@ -149,7 +150,11 @@ export function hubView({ site, languages, games, categories, filters, filterLim
      *   every page with a FAQ (texts <key>.faq)   FAQPage with its questions and answers (text without HTML)
      *   list pages        ItemList of the games they link (filter, category, A–Z, score sheets; not those coming
      *                     soon; none for an empty list)
-     *   Guide             ItemList of the articles; an article: Article (headline, date, language)
+     *   Guide             ItemList of the articles; an article: Article (headline, dates, language, image,
+     *                     author, publisher, page)
+     *   every page below the start page   BreadcrumbList: Hostelgames › page (an article: › Guide › article)
+     * No HowTo and no new FAQPage: Google shows neither as a rich result any more (the FAQPage of pages
+     * with a FAQ stays, it costs nothing).
      */
     structuredData(route, lang) {
       const abs = (href) => (/^https?:/.test(href) ? href : site.origin + site.pathPrefix.slice(0, -1) + href);
@@ -177,6 +182,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         });
         return out;
       }
+      const home = { name: "Hostelgames", url: lang.url };
       if (route.article) {
         const a = route.article.langs[lang.code];
         out.push({
@@ -185,11 +191,16 @@ export function hubView({ site, languages, games, categories, filters, filterLim
           headline: a.title,
           description: a.description,
           datePublished: route.article.date,
+          dateModified: route.article.updated ?? route.article.date,
           inLanguage: a.own ? lang.htmlLang : "en",
           url: pageUrl,
+          mainEntityOfPage: pageUrl,
+          image: site.origin + site.pathPrefix + "assets/og-image.png",
+          author: AUTHOR,
           publisher: { "@type": "Organization", name: "Hostelgames", url: lang.url },
         });
-        return out;
+        out.push(breadcrumbList([home, { name: lang.t.guide?.h1, url: abs(url("guide", lang)) }, { name: a.title, url: pageUrl }]));
+        return out.filter(Boolean);
       }
       const type = route.page?.type;
       if (type === "games-with-tag") out.push(list(gameItems(filters.withTag(lang.code, route.tag), route.tag === "online" ? "play/" : "")));
@@ -197,6 +208,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       if (type === "games-a-z") out.push(list(gameItems(filters.byLang[lang.code])));
       if (type === "games-with-scoresheet") out.push(list(gameItems(filters.withTag(lang.code, "scoresheet"), "scoresheet/")));
       if (type === "guide-overview") out.push(list(guide.articles.map((article) => ({ url: `${url("guide", lang)}${article.langs[lang.code].slug}/`, name: article.langs[lang.code].title }))));
+      out.push(breadcrumbList([home, { name: lang.t[route.key]?.h1, url: pageUrl }]));
       out.splice(0, out.length, ...out.filter(Boolean));
       const faq = lang.t[route.key]?.faq;
       if (Array.isArray(faq) && faq.length) {
