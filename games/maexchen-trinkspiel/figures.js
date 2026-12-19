@@ -8,7 +8,7 @@ export const MAEXCHEN = "21";
 
 const dice = (value) => [Number(value[0]), Number(value[1])];
 
-/** Beispielwürfe für Rolls: { n, dice }. */
+/** Beispielwürfe für DiceRolls: { n, dice }. */
 const rolls = (values) => values.map((value) => ({ n: value, dice: dice(value) }));
 
 export const normal = () => rolls(NORMAL);

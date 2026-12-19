@@ -4,14 +4,14 @@
 // textKey (its texts in the hub's i18n) and subpath (its folder from <textKey>.slug, translated per language).
 // The frame brings the header (exactly the same on every hub page; game pages have their own), then the page's
 // content, then the footer (HubFooter.astro). A page itself brings everything in between: section navigation
-// (SecNav) and <main class="wrap">. share.js runs on every page: the QR button at the top (SiteHead.astro).
+// (SectionBar) and <main class="wrap">. share.js runs on every page: the QR button at the top (SiteHead.astro).
 // The 404 page (route.notFound, hub/pages/hub-notfound.astro): noindex, no canonical or language links, its own header.
 // Props: script (a module in /assets/, e.g. "allgames.js"; a page of the register names its own, and may name a
 // stylesheet of its own as style) and share
 // (qrcode.js right away: the QR box at the end of the start page).
-import { Redirect, SiteHead, TrackingBody, TrackingHead } from "@hostelgames/core/components";
+import { ConsentBanner, LangRedirect, SiteHead, TrackingHead } from "@hostelgames/core/components";
 import { CORE_FONTS, scriptJson } from "@hostelgames/core/view";
-import HeadNotFound from "../components/HeadNotFound.astro";
+import HubHeadNotFound from "../components/HubHeadNotFound.astro";
 import HeadPage from "../components/HeadPage.astro";
 import HeadStart from "../components/HeadStart.astro";
 import HubFooter from "../components/HubFooter.astro";
@@ -55,7 +55,7 @@ const style = route.page?.style;
 </>)}
 {views.structuredData(route, lang).map((data) => <script type="application/ld+json" is:inline set:html={scriptJson(data)}></script>)}
 <script is:inline>document.documentElement.classList.add("js");try{var th=localStorage.getItem("theme");if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script>
-{lang.path === "/" && !route.notFound && <Redirect />}
+{lang.path === "/" && !route.notFound && <LangRedirect />}
 <TrackingHead />
 <meta name="theme-color" content="#f4cf71" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171a1f" media="(prefers-color-scheme: dark)">
@@ -73,7 +73,7 @@ const style = route.page?.style;
 <script type="module" is:inline src={withPrefix(`/assets/core/share.js?v=${assetVersion}`)}></script>
 </head>
 <body>
-<TrackingBody />
+<ConsentBanner />
 <header class={route.notFound ? "hero notfound" : "hero"}>
   <div class="wrap">
     <SiteHead>
@@ -81,7 +81,7 @@ const style = route.page?.style;
       <HubNav slot="nav" />
       <HubMenu slot="menu" />
     </SiteHead>
-    {route.notFound ? <HeadNotFound /> : textKey ? <HeadPage /> : <HeadStart />}
+    {route.notFound ? <HubHeadNotFound /> : textKey ? <HeadPage /> : <HeadStart />}
   </div>
 </header>
 <slot />

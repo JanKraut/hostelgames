@@ -1,7 +1,7 @@
 ---
 // Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
 // ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
-import { DiceFace, Odds } from "@hostelgames/core/components";
+import { DiceFace, DiceOdds } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t, figures } = Astro.locals.hg;
 const s = t.strategy;
@@ -23,7 +23,7 @@ const s = t.strategy;
   <p class="par-sum"><span>{s.parSum}</span><b>69 · +6</b></p>
 </figure>
 )}
-{name === "keep" && <Odds items={figures.keep(t)} />}
+{name === "keep" && <DiceOdds items={figures.keep(t)} />}
 {name === "strikeOrder" && (
 <ol class="strike-order">
   {s.strike.map((item) => (

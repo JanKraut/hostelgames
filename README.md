@@ -202,7 +202,7 @@ oder es `assets/quiz.js` gibt (Fragen, die das Spiel selbst erzeugt).
 
 Alles Gemeinsame – Layout (`layouts/Game.astro`), Kopf (`HeadHero.astro`), Sprachmenü, Seitenreiter, Karten
 (`Card.astro`), Würfel (`DiceFace.astro` ein Würfel, `Dice.astro` eine Reihe), Bausteine (Abschnittsnavigation, Schritte, Varianten, FAQ,
-Weiter-Kästen, Bilder wie `Specials` oder `Tariff`; alle in `packages/core/components/`, Übersicht
+Weiter-Kästen, Bilder wie `SpecialCards` oder `ScoreTable`; alle in `packages/core/components/`, Übersicht
 [`docs/core-components.md`](docs/core-components.md)), Teilen-Box, Quiz, 404-Seite, Footer und Tracking – kommt aus dem
 Core. Standardtexte (Teilen-Box, Seitennamen, Quiz, 404, Steckbrief-Beschriftungen,
 Standardüberschriften, Weiter-Kästen) stehen in `packages/core/i18n/standard/`; in die Texte des

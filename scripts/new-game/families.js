@@ -150,8 +150,8 @@ export const SECTIONS = {
     section: { id: "special-cards", h: "specialH", lead: "specialLead", content: [{ figure: "specials" }] },
     figures: {
       specials: {
-        use: ["Specials"],
-        astro: `<Specials items={figures.specials(t)} />`,
+        use: ["SpecialCards"],
+        astro: `<SpecialCards items={figures.specials(t)} />`,
         js: `/** Special cards: one card per special card, texts in rules.specials (same order). Adjust to the game. */
 export const specials = (t) => [["2", "♣"], ["8", "♥"], ["J", "♠"]].map((card, i) => ({ cards: [card], h: t.rules.specials[i].h, p: t.rules.specials[i].p }));`,
       },
@@ -203,8 +203,8 @@ export const values = () => cardValues([["A", "♠", "1"], ["2", "♥", "2"], ["
     section: { id: "powers", h: "powersH", lead: "powersLead", content: [{ figure: "powers" }] },
     figures: {
       powers: {
-        use: ["Specials"],
-        astro: `<Specials items={figures.powers(t)} />`,
+        use: ["SpecialCards"],
+        astro: `<SpecialCards items={figures.powers(t)} />`,
         js: `/** Powers: one card per power, texts in rules.powers (same order). Adjust to the game. */
 export const powers = (t) => [["7", "♥"], ["9", "♠"], ["J", "♦"]].map((card, i) => ({ cards: [card], h: t.rules.powers[i].h, p: t.rules.powers[i].p }));`,
       },
@@ -293,7 +293,7 @@ export const cards = (t) => [["A", "♠"], ["2", "♥"], ["3", "♣"], ["K", "�
     id: "scoring",
     section: { id: "scoring", h: "scoringH", lead: "scoringLead", content: [{ p: "scoringP" }, { figure: "sheetCta" }] },
     figures: {
-      sheetCta: { note: "Hinweis auf den Online-Block (scoresheet/)", use: ["SheetCta"], astro: `<SheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />` },
+      sheetCta: { note: "Hinweis auf den Online-Block (scoresheet/)", use: ["ScoreSheetCta"], astro: `<ScoreSheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />` },
     },
     texts: texts({
       nav: { scoring: { en: "Scoring", de: "Wertung" } },

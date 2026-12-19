@@ -9,7 +9,7 @@
 export const cardValues = (list, { best } = {}) =>
   list.map(([rank, suit, value]) => ({ cards: [[rank, suit]], value, ...(best === undefined ? {} : { best: value === best }) }));
 
-/** Rows of a table (Tariff.astro) from numbered texts: <prefix>1 + <prefix>1v, <prefix>2 + … up to count. */
+/** Rows of a table (ScoreTable.astro) from numbered texts: <prefix>1 + <prefix>1v, <prefix>2 + … up to count. */
 export const numberedRows = (texts, prefix, count) =>
   Array.from({ length: count }, (_, i) => [texts[`${prefix}${i + 1}`], texts[`${prefix}${i + 1}v`]]);
 
@@ -23,7 +23,7 @@ export const textCards = (texts, prefix, list, { withId = false } = {}) =>
     p: texts[`${prefix}${id}P`],
   }));
 
-/** Chances for Odds (Odds.astro) from [[dice, pct], …] and the goal texts in the same order (e.g. strategy.odds). */
+/** Chances for DiceOdds (DiceOdds.astro) from [[dice, pct], …] and the goal texts in the same order (e.g. strategy.odds). */
 export const oddsItems = (goals, list) => list.map(([dice, pct], i) => ({ dice, goal: goals[i], pct }));
 
 /** Text made safe for HTML, like Nunjucks' escape filter (for a text placed inside HTML built here). */

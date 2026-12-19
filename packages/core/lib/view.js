@@ -63,7 +63,7 @@ export const headerClass = (head) => ({ sheet: "hero hero-small", play: "hero he
  *   noindex     previews, drafts and the 404 page are not listed by search engines
  *   canonical, alternates   address of the page and of its other languages (not on the 404 page)
  *   ogImage     { url, alt } or null; jsonLd: WebSite data on the English start page, else null
- *   redirect    the language redirect (components/Redirect.astro) on the pages in English
+ *   redirect    the language redirect (components/LangRedirect.astro) on the pages in English
  *   stylesheets every stylesheet of the page in order (without ?v=…)
  *   sectionNav  "rules" / "strategy": the section bar under the header, else null
  */
@@ -105,7 +105,7 @@ export function gameHead({ site, lang, languages, subpath = "", notFound = false
   };
 }
 
-/** Targets of the language redirect (components/Redirect.astro): [{ code, path, sub }] – path = the
+/** Targets of the language redirect (components/LangRedirect.astro): [{ code, path, sub }] – path = the
  *  language folder with the path prefix, sub = folder of the page in that language. */
 export function redirectTargets(languages, site, subpath, subpaths) {
   return languages.map((l) => ({
@@ -205,21 +205,21 @@ export function gearParts(text = "", { game, home, hub }) {
 
 // ---------- Blocks ----------
 
-/** Links of a section bar (SecNav.astro) from [[target, label, class?], …]: a target starting
+/** Links of a section bar (SectionBar.astro) from [[target, label, class?], …]: a target starting
  *  with "/" or "#" is the href itself, anything else an anchor on the page. */
 export function secnavLinks(items) {
   return items.map(([target, label, cls]) => ({ href: target[0] === "/" || target[0] === "#" ? target : `#${target}`, label, cls }));
 }
 
 /** Section bar of the rules or strategy page: the anchors of game.json "sections" / "strategySections"
- *  with their labels (rules.nav / strategy.nav), the quiz marked js-only. [[id, label, class], …] for SecNav. */
+ *  with their labels (rules.nav / strategy.nav), the quiz marked js-only. [[id, label, class], …] for SectionBar. */
 export function sectionNavItems(t, game, page = "rules") {
   const ids = page === "strategy" ? game.strategySections : game.sections;
   const labels = page === "strategy" ? t.strategy?.nav : t.rules?.nav;
   return ids.map((id) => [id, labels?.[id], id === "practice" ? "js-only" : ""]);
 }
 
-/** Class of a special card in the cheat sheet (ChSpecials.astro): its kind and "wide". */
+/** Class of a special card in the cheat sheet (CheatSpecials.astro): its kind and "wide". */
 export const specialClass = (item) => [item.kind, item.wide ? "wide" : ""].filter(Boolean).join(" ");
 
 // ---------- Quiz, game against bots, score sheet ----------
@@ -235,7 +235,7 @@ export function quizOf(t, subpath, siteFiles) {
   return { h, texts, script: own ? "/assets/quiz.js" : "/assets/core/quiz-list.js" };
 }
 
-/** Settings of the game against bots (Play.astro) with their defaults. */
+/** Settings of the game against bots (BotGame.astro) with their defaults. */
 export function playSettings(options = {}) {
   return {
     bots: options.bots || [1, 2, 3, 4],
@@ -245,5 +245,5 @@ export function playSettings(options = {}) {
   };
 }
 
-/** Data the online score sheet script reads (Sheet.astro, #sheet-texts). */
+/** Data the online score sheet script reads (ScoreSheet.astro, #sheet-texts). */
 export const sheetData = (lang, game, texts, extra) => ({ lang: lang.code, game: game.name, t: texts, extra: extra || {} });

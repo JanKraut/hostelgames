@@ -1,6 +1,6 @@
 // The game page of Jule: the sheets, the die, your rolls and the bots' turns.
 // The rules live in engine.js. Bots have nothing to decide in Jule – they just roll.
-// Settings, names, statistics and "game over" come from the core frame (components/Play.astro,
+// Settings, names, statistics and "game over" come from the core frame (components/BotGame.astro,
 // assets/core/play.js); the frame's "level" is the way to play (classic, three, streak).
 
 import * as E from "./engine.js";

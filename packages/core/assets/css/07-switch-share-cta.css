@@ -13,7 +13,7 @@
   display: none;
 }
 
-/* ---------- Share box (components/Share.astro) ---------- */
+/* ---------- Share box (components/ShareSection.astro) ---------- */
 /* Share box, QR code and QR popup keep their own radii (20px / 16px) for now: not on --radius-box. */
 
 .sharebox {

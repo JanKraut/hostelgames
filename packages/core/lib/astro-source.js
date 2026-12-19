@@ -93,13 +93,13 @@ export function specialParts(file) {
 // Core components that are a section of the page with a fixed id (or id="…").
 const SECTION_COMPONENTS = { Faq: "faq", Variants: "variants", Mistakes: "mistakes", NextSteps: "next-steps" };
 
-/** Section ids of a page: <section id="…">, <Section id="…">, Faq/Variants/Mistakes/NextSteps (their id or the
+/** Section ids of a page: <section id="…">, <ContentSection id="…">, Faq/Variants/Mistakes/NextSteps (their id or the
  *  default) and the quiz block (Quiz: #practice). Ids that are not plain strings (id={…}) are not known here. */
 export function sectionIds(file) {
   const ids = [];
   for (const { name, attributes } of elements(file)) {
     const id = typeof attributes.id === "string" ? attributes.id : null;
-    if ((name === "section" || name === "Section") && id) ids.push(id);
+    if ((name === "section" || name === "ContentSection") && id) ids.push(id);
     else if (name in SECTION_COMPONENTS) ids.push(id ?? SECTION_COMPONENTS[name]);
     else if (name === "Quiz") ids.push("practice");
   }

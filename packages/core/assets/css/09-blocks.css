@@ -435,7 +435,7 @@ ol.steps p {
   line-height: 1.45;
 }
 
-/* Decide.astro: branch kind "yes" / "no", dashed hint at the end of a branch */
+/* DecisionTree.astro: branch kind "yes" / "no", dashed hint at the end of a branch */
 .yes-br .bh {
   color: var(--card-green);
 }
@@ -521,7 +521,7 @@ ol.steps p {
   font-size: 0.95rem;
 }
 
-/* Label after the heading of a special card (Specials.astro: tag.kind "any" / "order") */
+/* Label after the heading of a special card (SpecialCards.astro: tag.kind "any" / "order") */
 .sp-tag {
   display: inline-block;
   margin-inline-start: 0.3rem;
@@ -725,7 +725,7 @@ ol.steps p {
   transform: rotate(6deg);
 }
 
-/* Specials.astro group "tilt": small cards, the second tilted (Cabo) */
+/* SpecialCards.astro group "tilt": small cards, the second tilted (Cabo) */
 .sp-group.tilt {
   display: flex;
   justify-content: center;

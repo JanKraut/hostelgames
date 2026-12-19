@@ -1,7 +1,7 @@
 ---
 // Sonderfälle der Kurzanleitung: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
 // ({ "figure": "<name>" } in "quickstart"); Texte wie gewohnt aus t.
-import { ChRule, DiceFace } from "@hostelgames/core/components";
+import { CheatRule, DiceFace } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t } = Astro.locals.hg;
 const k = t.quick;
@@ -18,4 +18,4 @@ const k = t.quick;
   </div>
 </div>
 )}
-{name === "chRule" && <ChRule icon="🤫" heading={t.rules.silentH} text={k.silent} extra="ch-emoji" />}
+{name === "chRule" && <CheatRule icon="🤫" heading={t.rules.silentH} text={k.silent} extra="ch-emoji" />}

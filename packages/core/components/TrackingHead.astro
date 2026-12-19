@@ -1,6 +1,6 @@
 ---
 // Web analytics in <head>, configured in data/tracking.js. Empty when tracking is off. Nothing is
-// loaded before the visitor accepts in the consent banner (TrackingBody.astro): window.hgTracking()
+// loaded before the visitor accepts in the consent banner (ConsentBanner.astro): window.hgTracking()
 // loads it, right away if "yes" was chosen within the last legal.consentDays days (localStorage
 // "consent"), otherwise from core.js on "Accept".
 import tracking from "../data/tracking.js";
