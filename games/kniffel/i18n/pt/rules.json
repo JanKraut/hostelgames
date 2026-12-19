@@ -84,7 +84,8 @@
     "<strong>Às cegas:</strong> Antes do primeiro lançamento, anuncias a que casa vais jogar. Falhaste? Então apontas 0 aí.",
     "<strong>Kniffel triplo:</strong> Cada jogador tem três colunas; a segunda conta a dobrar e a terceira a triplicar. 39 rondas – para serões longos.",
     "<strong>Lançamentos guardados:</strong> Os lançamentos que não usares podem ser guardados para uma jogada futura (no máximo 3 ao todo).",
-    "<strong>Regras de Yatzy:</strong> A versão escandinava inclui também Um par e Dois pares, a Sequência pequena é só 1‑2‑3‑4‑5 (15 pontos), a grande só 2‑3‑4‑5‑6 (20) e o bónus superior é de 50."
+    "<strong>Regras de Yatzy:</strong> A versão escandinava inclui também Um par e Dois pares, a Sequência pequena é só 1‑2‑3‑4‑5 (15 pontos), a grande só 2‑3‑4‑5‑6 (20) e o bónus superior é de 50.",
+    "<strong>Kniffel Extreme:</strong> Uma edição da Schmidt Spiele com seis dados, um deles de dez faces, e 22 casas em vez de 13 – precisa da sua própria folha de pontuação."
   ],
   "faq": [
     {
@@ -114,6 +115,10 @@
     {
       "q": "Kniffel é o mesmo que Yahtzee?",
       "a": "Quase. Yahtzee é o nome americano e Yatzy o escandinavo; as casas são basicamente as mesmas, mas os bónus e as sequências mudam um pouco (vê <a href=\"#variants\">Variantes</a>). Kniffel e Yahtzee são também marcas de jogos de dados comerciais; esta página explica como jogar com cinco dados normais."
+    },
+    {
+      "q": "O que acontece se eu fizer um segundo Kniffel?",
+      "a": "Pelas regras básicas não dá pontos extra: escreves o resultado noutra casa livre onde encaixe – a casa do seu número, Trio, Quadra ou Sorte. Com as variantes <strong>Kniffels extra</strong> e <strong>Regra do joker</strong> (ver <a href=\"#variants\">Variantes</a>) vale mais."
     },
     {
       "q": "Como posso melhorar no Kniffel?",

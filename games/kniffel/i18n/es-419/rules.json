@@ -34,7 +34,8 @@
     "<strong>A ciegas:</strong> Antes de tu primera tirada, anuncias a qué casilla vas. ¿No sale? Entonces anotas un 0 ahí.",
     "<strong>Kniffel triple:</strong> Cada jugador tiene tres columnas; la segunda cuenta doble y la tercera triple. 39 rondas, ideal para tardes largas.",
     "<strong>Tiradas guardadas:</strong> Las tiradas que no uses puedes guardarlas para un turno posterior (como máximo 3 en total).",
-    "<strong>Reglas de Yatzy:</strong> La versión escandinava incluye también Pareja y Doble pareja, la Escalera pequeña es solo 1‑2‑3‑4‑5 (15 puntos), la grande solo 2‑3‑4‑5‑6 (20) y el bonus superior es de 50."
+    "<strong>Reglas de Yatzy:</strong> La versión escandinava incluye también Pareja y Doble pareja, la Escalera pequeña es solo 1‑2‑3‑4‑5 (15 puntos), la grande solo 2‑3‑4‑5‑6 (20) y el bonus superior es de 50.",
+    "<strong>Kniffel Extreme:</strong> Una edición de Schmidt Spiele con seis dados, uno de ellos de diez caras, y 22 casillas en lugar de 13; necesita su propia hoja de puntuación."
   ],
   "faq": [
     {
@@ -64,6 +65,10 @@
     {
       "q": "¿Kniffel es lo mismo que Yahtzee?",
       "a": "Casi. Yahtzee es el nombre estadounidense y Yatzy el escandinavo; las casillas son básicamente las mismas, pero los bonus y las escaleras cambian un poco (mira <a href=\"#variants\">Variantes</a>). Kniffel y Yahtzee son también marcas de juegos de dados comerciales; esta página explica cómo jugar con cinco dados normales."
+    },
+    {
+      "q": "¿Qué pasa si saco un segundo Kniffel?",
+      "a": "Según las reglas básicas no da puntos extra: lo anotas en otra casilla libre donde encaje (la de su número, Trío, Póker o Suerte). Con las variantes <strong>Kniffels extra</strong> y <strong>Regla del comodín</strong> (ver <a href=\"#variants\">Variantes</a>) vale más."
     },
     {
       "q": "¿Cómo puedo mejorar en Kniffel?",

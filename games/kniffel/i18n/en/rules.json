@@ -85,7 +85,8 @@
     "<strong>Blind:</strong> Before your first roll, announce the box you’re playing for. Wrong? Then you score 0 there.",
     "<strong>Triple Kniffel:</strong> Each player has three columns; the second counts double, the third triple. 39 rounds – for long evenings.",
     "<strong>Saved rolls:</strong> Rolls you don’t use can be saved for a later turn (at most 3 in total).",
-    "<strong>Yatzy rules:</strong> The Scandinavian version also has One pair and Two pairs, a Small straight is only 1‑2‑3‑4‑5 (15 points), a Large one only 2‑3‑4‑5‑6 (20), and the upper bonus is 50."
+    "<strong>Yatzy rules:</strong> The Scandinavian version also has One pair and Two pairs, a Small straight is only 1‑2‑3‑4‑5 (15 points), a Large one only 2‑3‑4‑5‑6 (20), and the upper bonus is 50.",
+    "<strong>Kniffel Extreme:</strong> An edition by Schmidt Spiele with six dice, one of them ten-sided, and 22 boxes instead of 13 – it needs its own score sheet."
   ],
   "faq": [
     {
@@ -115,6 +116,10 @@
     {
       "q": "Is Kniffel the same as Yahtzee?",
       "a": "Almost. Yahtzee is the American name, Yatzy the Scandinavian one; the boxes are basically the same, but bonuses and straights differ a little (see <a href=\"#variants\">Variants</a>). Kniffel and Yahtzee are also trademarks of commercial dice games; this page explains how to play with five ordinary dice."
+    },
+    {
+      "q": "What happens if I roll a second Kniffel?",
+      "a": "By the basic rules it scores no extra points: you write it into another open box where it fits – the box of that number, Three of a kind, Four of a kind or Chance. With the variants <strong>Extra Kniffels</strong> and <strong>Joker rule</strong> (see <a href=\"#variants\">Variants</a>) it is worth more."
     },
     {
       "q": "How do I get better at Kniffel?",
