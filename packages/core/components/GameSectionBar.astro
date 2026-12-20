@@ -3,8 +3,8 @@
 // or "strategySections" (strategy page) of game.json, in that order, labelled rules.nav.<id> /
 // strategy.nav.<id> (standard texts for setup, variants, faq, practice, principle, mistakes). The quiz
 // (practice) is marked js-only (items: lib/view.js sectionNavItems).
-import SecNav from "./SecNav.astro";
+import SectionBar from "./SectionBar.astro";
 import { sectionNavItems } from "../lib/view.js";
 const { t, game, page = "rules" } = Astro.props;
 ---
-<SecNav label={t.navLabel} more={t.navMore} items={sectionNavItems(t, game, page)} />
+<SectionBar label={t.navLabel} more={t.navMore} items={sectionNavItems(t, game, page)} />

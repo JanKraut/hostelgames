@@ -5,38 +5,38 @@ import { test } from "node:test";
 import { addresses, elements, importsFrom, parseAstro, sectionIds, specialParts } from "../lib/astro-source.js";
 
 const PAGE = `---
-import { Rolls, Tariff as Table } from "@hostelgames/core/components";
+import { DiceRolls, ScoreTable as Table } from "@hostelgames/core/components";
 import Local from "../art/local.astro";
 const { name } = Astro.props;
 ---
-{name === "rolls" && (<Rolls items={figures.rolls(t)} label={r.exAlt} />)}
+{name === "rolls" && (<DiceRolls items={figures.rolls(t)} label={r.exAlt} />)}
 {"table" === name && <Table {...figures.scoring(t)} />}
 {["a", "b"].includes(name) && (
   <div class="x">It's {"}"} a <b>{t.y}</b></div>
 )}
 {name === "local" && <Local />}
-{name === "two" && (<><Rolls items={[]} /><Rolls items={[]} /></>)}
+{name === "two" && (<><DiceRolls items={[]} /><DiceRolls items={[]} /></>)}
 `;
 
 test("special parts: names and whether a part is one core component", () => {
   const parts = specialParts(parseAstro(PAGE));
   assert.deepEqual(parts, [
-    { names: ["rolls"], component: "Rolls" },
-    { names: ["table"], component: "Tariff" },
+    { names: ["rolls"], component: "DiceRolls" },
+    { names: ["table"], component: "ScoreTable" },
     { names: ["a", "b"], component: null },
     { names: ["local"], component: null },
     { names: ["two"], component: null },
   ]);
-  assert.deepEqual(importsFrom(parseAstro(PAGE), "@hostelgames/core/components"), { Rolls: "Rolls", Table: "Tariff" });
+  assert.deepEqual(importsFrom(parseAstro(PAGE), "@hostelgames/core/components"), { DiceRolls: "DiceRolls", Table: "ScoreTable" });
 });
 
 test("section ids: section elements, core section components, the quiz", () => {
   const file = parseAstro(`<section id="setup"><h2>x</h2></section>
-<Section
-  id="swap" h={r.swapH}>x</Section>
+<ContentSection
+  id="swap" h={r.swapH}>x</ContentSection>
 <Faq texts={r.faq} />
 <Variants items={r.variants} id="house-rules" />
-<Section id={dynamic} />
+<ContentSection id={dynamic} />
 <Quiz />`);
   assert.deepEqual(sectionIds(file), ["setup", "swap", "faq", "house-rules", "practice"]);
 });
@@ -52,7 +52,7 @@ test("a syntax error names the file and line", () => {
 });
 
 test("addresses: on HTML elements, with or without withPrefix(); components are left out", () => {
-  const file = parseAstro(`<a href={withPrefix(lang.path)}>a</a><a href="/de/">b</a><a href="#faq">c</a><img src={pic} alt="" /><SheetCta href={lang.path} />`);
+  const file = parseAstro(`<a href={withPrefix(lang.path)}>a</a><a href="/de/">b</a><a href="#faq">c</a><img src={pic} alt="" /><ScoreSheetCta href={lang.path} />`);
   assert.deepEqual(addresses(file), [
     { element: "a", attribute: "href", literal: null, prefixed: true },
     { element: "a", attribute: "href", literal: "/de/", prefixed: false },

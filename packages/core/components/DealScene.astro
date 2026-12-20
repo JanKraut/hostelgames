@@ -4,7 +4,7 @@
 // d: { hand: [cards], handNote, table: [cards], up, down?, swap? } – swap: a curved double arrow between
 // hand and table (e.g. swapping a hand card with a table card, both outlined "gold").
 import AnyCard from "./AnyCard.astro";
-import Stack from "./Stack.astro";
+import CardStack from "./CardStack.astro";
 const { d, label } = Astro.props;
 ---
 <div class="dealvis" role="img" aria-label={label}>
@@ -20,7 +20,7 @@ const { d, label } = Astro.props;
   </svg>
   )}
   <div class="dv-table">
-    {d.table.map((c) => <Stack rank={c[0]} suit={c[1]} extra={c[2]} />)}
+    {d.table.map((c) => <CardStack rank={c[0]} suit={c[1]} extra={c[2]} />)}
   </div>
   <div class="dv-notes">
     <div class="dv-up">

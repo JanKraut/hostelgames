@@ -1,7 +1,7 @@
 ---
 // Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
 // ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
-import { PlayExample, RuleCards } from "@hostelgames/core/components";
+import { ExampleMove, RuleCards } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t } = Astro.locals.hg;
 const s = t.strategy;
@@ -9,7 +9,7 @@ const s = t.strategy;
 {/* Beispielzug: oben liegt die Pik 9; auf der Hand Pik Ass, Pik Dame, Herz 9, Kreuz Bube.
     Das Pik Ass (umrandet) baut 11 Punkte ab, hält Pik und Herz offen und spart den Buben. */}
 {name === "hand" && (
-<PlayExample ex={{ h: s.exH, alt: s.exAlt, top: { label: s.exTop, card: ["9", "♠"] },
+<ExampleMove ex={{ h: s.exH, alt: s.exAlt, top: { label: s.exTop, card: ["9", "♠"] },
   hand: { label: s.exHand, cards: [["A", "♠", "gold"], ["Q", "♠"], ["9", "♥"], ["J", "♣"]] }, why: s.exWhy }} />
 )}
 {name === "ruleCards" && (

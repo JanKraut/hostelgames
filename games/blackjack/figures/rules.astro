@@ -1,8 +1,8 @@
 ---
 // Sonderfälle der Regelseite von Blackjack. Aufruf in game.json ({ "figure": "<name>" } in "sections").
-import { CardPoints, Hands } from "@hostelgames/core/components";
+import { CardPoints, ExampleHands } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t, figures } = Astro.locals.hg;
 ---
 {name === "values" && <CardPoints items={figures.values(t)} style="boxes" />}
-{name === "hands" && <Hands items={figures.hands(t)} label={t.rules.handsLabel} />}
+{name === "hands" && <ExampleHands items={figures.hands(t)} label={t.rules.handsLabel} />}

@@ -12,22 +12,22 @@ Seite hat keine Seitendatei.
 | --- | --- | --- | --- | --- | --- |
 | Asshole | Regeln | `#setup` | `decks` | eigenes HTML | [figures/rules.astro](../games/asshole/figures/rules.astro) |
 | Asshole | Regeln | `#setup` | `ranks` | eigenes HTML | [figures/rules.astro](../games/asshole/figures/rules.astro) |
-| Asshole | Regeln | `#how-to-play` | `check` | Core-Baustein `Check` mit Daten des Spiels | [figures/rules.astro](../games/asshole/figures/rules.astro) |
+| Asshole | Regeln | `#how-to-play` | `check` | Core-Baustein `TopCardCheck` mit Daten des Spiels | [figures/rules.astro](../games/asshole/figures/rules.astro) |
 | Asshole | Regeln | `#how-to-play` | `trick` | eigenes HTML | [figures/rules.astro](../games/asshole/figures/rules.astro) |
 | Asshole | Regeln | `#scoring` | `rankLadder` | Core-Baustein `RankLadder` mit Daten des Spiels | [figures/rules.astro](../games/asshole/figures/rules.astro) |
 | Asshole | Regeln | `#swap` | `swapCards` | Core-Baustein `SwapCards` mit Daten des Spiels | [figures/rules.astro](../games/asshole/figures/rules.astro) |
 | Asshole | Strategie | `#swap` | `swap` | eigenes HTML | [figures/strategy.astro](../games/asshole/figures/strategy.astro) |
-| Asshole | Strategie | `#key-cards` | `keyCards` | Core-Baustein `Specials` mit Daten des Spiels | [figures/strategy.astro](../games/asshole/figures/strategy.astro) |
+| Asshole | Strategie | `#key-cards` | `keyCards` | Core-Baustein `SpecialCards` mit Daten des Spiels | [figures/strategy.astro](../games/asshole/figures/strategy.astro) |
 | Asshole | Kurzanleitung | – | `chRanks` | eigenes HTML | [figures/quickstart.astro](../games/asshole/figures/quickstart.astro) |
-| Asshole | Kurzanleitung | – | `chRows` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/asshole/figures/quickstart.astro) |
+| Asshole | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/asshole/figures/quickstart.astro) |
 | Blackjack | Regeln | `#values` | `values` | Core-Baustein `CardPoints` mit Daten des Spiels | [figures/rules.astro](../games/blackjack/figures/rules.astro) |
-| Blackjack | Regeln | `#values` | `hands` | Core-Baustein `Hands` mit Daten des Spiels | [figures/rules.astro](../games/blackjack/figures/rules.astro) |
+| Blackjack | Regeln | `#values` | `hands` | Core-Baustein `ExampleHands` mit Daten des Spiels | [figures/rules.astro](../games/blackjack/figures/rules.astro) |
 | Bridge | Regeln | `#setup` | `compass` | eigenes HTML | [figures/rules.astro](../games/bridge/figures/rules.astro) |
 | Bridge | Regeln | `#setup` | `ranks` | eigenes HTML | [figures/rules.astro](../games/bridge/figures/rules.astro) |
 | Bridge | Regeln | `#bidding` | `suits` | eigenes HTML | [figures/rules.astro](../games/bridge/figures/rules.astro) |
 | Bridge | Regeln | `#bidding` | `auctionWrap` | eigenes HTML | [figures/rules.astro](../games/bridge/figures/rules.astro) |
 | Bridge | Regeln | `#how-to-play` | `trick` | eigenes HTML | [figures/rules.astro](../games/bridge/figures/rules.astro) |
-| Bridge | Regeln | `#scoring` | `scoring` | Core-Baustein `Tariff` mit Daten des Spiels | [figures/rules.astro](../games/bridge/figures/rules.astro) |
+| Bridge | Regeln | `#scoring` | `scoring` | Core-Baustein `ScoreTable` mit Daten des Spiels | [figures/rules.astro](../games/bridge/figures/rules.astro) |
 | Bridge | Strategie | `#hand-eval` | `handEval` | Core-Baustein `CardPoints` mit Daten des Spiels | [figures/strategy.astro](../games/bridge/figures/strategy.astro) |
 | Bridge | Strategie | `#hand-eval` | `pointScale` | Core-Baustein `PointScale` mit Daten des Spiels | [figures/strategy.astro](../games/bridge/figures/strategy.astro) |
 | Bridge | Strategie | `#bidding-basics` | `handPoints` | Core-Baustein `HandPoints` mit Daten des Spiels | [figures/strategy.astro](../games/bridge/figures/strategy.astro) |
@@ -38,126 +38,126 @@ Seite hat keine Seitendatei.
 | Bridge | Kurzanleitung | – | `chRanks` | eigenes HTML | [figures/quickstart.astro](../games/bridge/figures/quickstart.astro) |
 | Cabo | Regeln | `#setup` | `setup` | Core-Baustein `CardSquare` mit Daten des Spiels | [figures/rules.astro](../games/cabo/figures/rules.astro) |
 | Cabo | Regeln | `#values` | `values` | Core-Baustein `CardPoints` mit Daten des Spiels | [figures/rules.astro](../games/cabo/figures/rules.astro) |
-| Cabo | Regeln | `#how-to-play` | `decide` | Core-Baustein `Decide` mit Daten des Spiels | [figures/rules.astro](../games/cabo/figures/rules.astro) |
+| Cabo | Regeln | `#how-to-play` | `decide` | Core-Baustein `DecisionTree` mit Daten des Spiels | [figures/rules.astro](../games/cabo/figures/rules.astro) |
 | Cabo | Regeln | `#how-to-play` | `row` | eigenes HTML | [figures/rules.astro](../games/cabo/figures/rules.astro) |
 | Cabo | Regeln | `#powers` | `specials` | eigenes HTML | [figures/rules.astro](../games/cabo/figures/rules.astro) |
 | Cabo | Regeln | `#scoring` | `scoreRows` | Core-Baustein `ScoreRows` mit Daten des Spiels | [figures/rules.astro](../games/cabo/figures/rules.astro) |
-| Cabo | Regeln | `#scoring` | `sheetCta` | Core-Baustein `SheetCta` mit Daten des Spiels | [figures/rules.astro](../games/cabo/figures/rules.astro) |
+| Cabo | Regeln | `#scoring` | `sheetCta` | Core-Baustein `ScoreSheetCta` mit Daten des Spiels | [figures/rules.astro](../games/cabo/figures/rules.astro) |
 | Cabo | Strategie | `#memory` | `memvis` | eigenes HTML | [figures/strategy.astro](../games/cabo/figures/strategy.astro) |
-| Cabo | Strategie | `#powers` | `specials` | Core-Baustein `Specials` mit Daten des Spiels | [figures/strategy.astro](../games/cabo/figures/strategy.astro) |
-| Cabo | Kurzanleitung | – | `chVals` | Core-Baustein `ChVals` mit Daten des Spiels | [figures/quickstart.astro](../games/cabo/figures/quickstart.astro) |
-| Cabo | Kurzanleitung | – | `chPowers` | Core-Baustein `ChPowers` mit Daten des Spiels | [figures/quickstart.astro](../games/cabo/figures/quickstart.astro) |
-| Cabo | Kurzanleitung | – | `chRows` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/cabo/figures/quickstart.astro) |
+| Cabo | Strategie | `#powers` | `specials` | Core-Baustein `SpecialCards` mit Daten des Spiels | [figures/strategy.astro](../games/cabo/figures/strategy.astro) |
+| Cabo | Kurzanleitung | – | `chVals` | Core-Baustein `CheatVals` mit Daten des Spiels | [figures/quickstart.astro](../games/cabo/figures/quickstart.astro) |
+| Cabo | Kurzanleitung | – | `chPowers` | Core-Baustein `CheatPowers` mit Daten des Spiels | [figures/quickstart.astro](../games/cabo/figures/quickstart.astro) |
+| Cabo | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/cabo/figures/quickstart.astro) |
 | Cambio | Regeln | `#setup` | `setup` | Core-Baustein `CardSquare` mit Daten des Spiels | [figures/rules.astro](../games/cambio/figures/rules.astro) |
 | Cambio | Regeln | `#values` | `cardPoints` | Core-Baustein `CardPoints` mit Daten des Spiels | [figures/rules.astro](../games/cambio/figures/rules.astro) |
-| Cambio | Regeln | `#how-to-play` | `decide` | Core-Baustein `Decide` mit Daten des Spiels | [figures/rules.astro](../games/cambio/figures/rules.astro) |
+| Cambio | Regeln | `#how-to-play` | `decide` | Core-Baustein `DecisionTree` mit Daten des Spiels | [figures/rules.astro](../games/cambio/figures/rules.astro) |
 | Cambio | Regeln | `#powers` | `specials` | eigenes HTML | [figures/rules.astro](../games/cambio/figures/rules.astro) |
 | Cambio | Regeln | `#stacking` | `stackvis` | eigenes HTML | [figures/rules.astro](../games/cambio/figures/rules.astro) |
 | Cambio | Regeln | `#scoring` | `cardSum` | Core-Baustein `CardSum` mit Daten des Spiels | [figures/rules.astro](../games/cambio/figures/rules.astro) |
-| Cambio | Regeln | `#scoring` | `sheetCta` | Core-Baustein `SheetCta` mit Daten des Spiels | [figures/rules.astro](../games/cambio/figures/rules.astro) |
-| Cambio | Strategie | `#powers` | `specials` | Core-Baustein `Specials` mit Daten des Spiels | [figures/strategy.astro](../games/cambio/figures/strategy.astro) |
+| Cambio | Regeln | `#scoring` | `sheetCta` | Core-Baustein `ScoreSheetCta` mit Daten des Spiels | [figures/rules.astro](../games/cambio/figures/rules.astro) |
+| Cambio | Strategie | `#powers` | `specials` | Core-Baustein `SpecialCards` mit Daten des Spiels | [figures/strategy.astro](../games/cambio/figures/strategy.astro) |
 | Cambio | Strategie | `#stacking` | `crossvis` | eigenes HTML | [figures/strategy.astro](../games/cambio/figures/strategy.astro) |
-| Cambio | Kurzanleitung | – | `chVals` | Core-Baustein `ChVals` mit Daten des Spiels | [figures/quickstart.astro](../games/cambio/figures/quickstart.astro) |
-| Cambio | Kurzanleitung | – | `chPowers` | Core-Baustein `ChPowers` mit Daten des Spiels | [figures/quickstart.astro](../games/cambio/figures/quickstart.astro) |
-| Cambio | Kurzanleitung | – | `chRows` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/cambio/figures/quickstart.astro) |
+| Cambio | Kurzanleitung | – | `chVals` | Core-Baustein `CheatVals` mit Daten des Spiels | [figures/quickstart.astro](../games/cambio/figures/quickstart.astro) |
+| Cambio | Kurzanleitung | – | `chPowers` | Core-Baustein `CheatPowers` mit Daten des Spiels | [figures/quickstart.astro](../games/cambio/figures/quickstart.astro) |
+| Cambio | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/cambio/figures/quickstart.astro) |
 | Doppelkopf | Regeln | `#setup` | `ranks` | eigenes HTML | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
 | Doppelkopf | Regeln | `#trumps` | `trumpRows` | eigenes HTML | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
 | Doppelkopf | Regeln | `#trumps` | `plain` | eigenes HTML | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
 | Doppelkopf | Regeln | `#points` | `points` | Core-Baustein `CardPoints` mit Daten des Spiels | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
 | Doppelkopf | Regeln | `#teams` | `teams` | Core-Baustein `RuleCards` mit Daten des Spiels | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
 | Doppelkopf | Regeln | `#how-to-play` | `trick` | eigenes HTML | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
-| Doppelkopf | Regeln | `#announcements` | `announcements` | Core-Baustein `Tariff` mit Daten des Spiels | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
+| Doppelkopf | Regeln | `#announcements` | `announcements` | Core-Baustein `ScoreTable` mit Daten des Spiels | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
 | Doppelkopf | Regeln | `#solos` | `solos` | Core-Baustein `RuleCards` mit Daten des Spiels | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
-| Doppelkopf | Regeln | `#scoring` | `scoring` | Core-Baustein `Tariff` mit Daten des Spiels | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
+| Doppelkopf | Regeln | `#scoring` | `scoring` | Core-Baustein `ScoreTable` mit Daten des Spiels | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
 | Doppelkopf | Regeln | `#scoring` | `scoring2` | Core-Baustein `RuleCards` mit Daten des Spiels | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
-| Doppelkopf | Strategie | `#hand` | `hand` | Core-Baustein `Hands` mit Daten des Spiels | [figures/strategy.astro](../games/doppelkopf/figures/strategy.astro) |
+| Doppelkopf | Strategie | `#hand` | `hand` | Core-Baustein `ExampleHands` mit Daten des Spiels | [figures/strategy.astro](../games/doppelkopf/figures/strategy.astro) |
 | Doppelkopf | Strategie | `#solo` | `solo` | Core-Baustein `RuleCards` mit Daten des Spiels | [figures/strategy.astro](../games/doppelkopf/figures/strategy.astro) |
-| Doppelkopf | Kurzanleitung | – | `chTrumps` | Core-Baustein `ChTrumps` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
-| Doppelkopf | Kurzanleitung | – | `chVals` | Core-Baustein `ChVals` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
-| Doppelkopf | Kurzanleitung | – | `chRows` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
-| Doppelkopf | Kurzanleitung | – | `chRows2` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
-| Jule | Regeln | `#how-to-play` | `rolls` | Core-Baustein `Rolls` mit Daten des Spiels | [figures/rules.astro](../games/jule/figures/rules.astro) |
+| Doppelkopf | Kurzanleitung | – | `chTrumps` | Core-Baustein `CheatTrumps` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
+| Doppelkopf | Kurzanleitung | – | `chVals` | Core-Baustein `CheatVals` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
+| Doppelkopf | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
+| Doppelkopf | Kurzanleitung | – | `chRows2` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
+| Jule | Regeln | `#how-to-play` | `rolls` | Core-Baustein `DiceRolls` mit Daten des Spiels | [figures/rules.astro](../games/jule/figures/rules.astro) |
 | Jule | Regeln | `#back` | `jsheet` | eigenes HTML | [figures/rules.astro](../games/jule/figures/rules.astro) |
 | Jule | Regeln | `#silent` | `silent` | eigenes HTML | [figures/rules.astro](../games/jule/figures/rules.astro) |
-| Jule | Strategie | `#odds` | `odds` | Core-Baustein `Odds` mit Daten des Spiels | [figures/strategy.astro](../games/jule/figures/strategy.astro) |
+| Jule | Strategie | `#odds` | `odds` | Core-Baustein `DiceOdds` mit Daten des Spiels | [figures/strategy.astro](../games/jule/figures/strategy.astro) |
 | Jule | Kurzanleitung | – | `chPath` | eigenes HTML | [figures/quickstart.astro](../games/jule/figures/quickstart.astro) |
-| Jule | Kurzanleitung | – | `chRule` | Core-Baustein `ChRule` mit Daten des Spiels | [figures/quickstart.astro](../games/jule/figures/quickstart.astro) |
+| Jule | Kurzanleitung | – | `chRule` | Core-Baustein `CheatRule` mit Daten des Spiels | [figures/quickstart.astro](../games/jule/figures/quickstart.astro) |
 | King’s Cup | Regeln | `#cards` | `cards` | Core-Baustein `RuleCards` mit Daten des Spiels | [figures/rules.astro](../games/kingscup/figures/rules.astro) |
 | King’s Cup | Regeln | `#kings` | `kings` | eigenes HTML | [figures/rules.astro](../games/kingscup/figures/rules.astro) |
 | King’s Cup | Regeln | `#safe` | `safe` | eigenes HTML | [figures/rules.astro](../games/kingscup/figures/rules.astro) |
 | King’s Cup | Strategie | `#cards` | `cards` | Core-Baustein `RuleCards` mit Daten des Spiels | [figures/strategy.astro](../games/kingscup/figures/strategy.astro) |
 | King’s Cup | Strategie | `#pace` | `notup` | eigenes HTML | [figures/strategy.astro](../games/kingscup/figures/strategy.astro) |
-| King’s Cup | Kurzanleitung | – | `cards` | Core-Baustein `ChSpecials` mit Daten des Spiels | [figures/quickstart.astro](../games/kingscup/figures/quickstart.astro) |
-| King’s Cup | Kurzanleitung | – | `chRows` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/kingscup/figures/quickstart.astro) |
+| King’s Cup | Kurzanleitung | – | `cards` | Core-Baustein `CheatSpecials` mit Daten des Spiels | [figures/quickstart.astro](../games/kingscup/figures/quickstart.astro) |
+| King’s Cup | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/kingscup/figures/quickstart.astro) |
 | King’s Cup | Kurzanleitung | – | `sheet` | eigenes HTML | [figures/quickstart.astro](../games/kingscup/figures/quickstart.astro) |
-| Kniffel | Regeln | `#setup` | `sheetCta` | Core-Baustein `SheetCta` mit Daten des Spiels | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
-| Kniffel | Regeln | `#how-to-play` | `rolls` | Core-Baustein `Rolls` mit Daten des Spiels | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
+| Kniffel | Regeln | `#setup` | `sheetCta` | Core-Baustein `ScoreSheetCta` mit Daten des Spiels | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
+| Kniffel | Regeln | `#how-to-play` | `rolls` | Core-Baustein `DiceRolls` mit Daten des Spiels | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
 | Kniffel | Regeln | `#upper` | `upper` | eigenes HTML | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
 | Kniffel | Regeln | `#upper` | `bonus` | eigenes HTML | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
 | Kniffel | Regeln | `#lower` | `boxes` | eigenes HTML | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
 | Kniffel | Regeln | `#scoring` | `sum` | eigenes HTML | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
 | Kniffel | Strategie | `#bonus` | `par` | eigenes HTML | [figures/strategy.astro](../games/kniffel/figures/strategy.astro) |
-| Kniffel | Strategie | `#keep` | `keep` | Core-Baustein `Odds` mit Daten des Spiels | [figures/strategy.astro](../games/kniffel/figures/strategy.astro) |
+| Kniffel | Strategie | `#keep` | `keep` | Core-Baustein `DiceOdds` mit Daten des Spiels | [figures/strategy.astro](../games/kniffel/figures/strategy.astro) |
 | Kniffel | Strategie | `#strike` | `strikeOrder` | eigenes HTML | [figures/strategy.astro](../games/kniffel/figures/strategy.astro) |
 | Kniffel | Kurzanleitung | – | `chUpper` | eigenes HTML | [figures/quickstart.astro](../games/kniffel/figures/quickstart.astro) |
 | Kniffel | Kurzanleitung | – | `chLower` | eigenes HTML | [figures/quickstart.astro](../games/kniffel/figures/quickstart.astro) |
 | Mau-Mau | Regeln | `#setup` | `decks` | eigenes HTML | [figures/rules.astro](../games/maumau/figures/rules.astro) |
 | Mau-Mau | Regeln | `#setup` | `drawPiles` | Core-Baustein `DrawPiles` mit Daten des Spiels | [figures/rules.astro](../games/maumau/figures/rules.astro) |
-| Mau-Mau | Regeln | `#how-to-play` | `check` | Core-Baustein `Check` mit Daten des Spiels | [figures/rules.astro](../games/maumau/figures/rules.astro) |
+| Mau-Mau | Regeln | `#how-to-play` | `check` | Core-Baustein `TopCardCheck` mit Daten des Spiels | [figures/rules.astro](../games/maumau/figures/rules.astro) |
 | Mau-Mau | Regeln | `#special` | `special` | Core-Baustein `RuleCards` mit Daten des Spiels | [figures/rules.astro](../games/maumau/figures/rules.astro) |
 | Mau-Mau | Regeln | `#mau` | `calls` | eigenes HTML | [figures/rules.astro](../games/maumau/figures/rules.astro) |
 | Mau-Mau | Regeln | `#scoring` | `scoring` | Core-Baustein `CardPoints` mit Daten des Spiels | [figures/rules.astro](../games/maumau/figures/rules.astro) |
-| Mau-Mau | Strategie | `#hand` | `hand` | Core-Baustein `PlayExample` mit Daten des Spiels | [figures/strategy.astro](../games/maumau/figures/strategy.astro) |
+| Mau-Mau | Strategie | `#hand` | `hand` | Core-Baustein `ExampleMove` mit Daten des Spiels | [figures/strategy.astro](../games/maumau/figures/strategy.astro) |
 | Mau-Mau | Strategie | `#specials` | `ruleCards` | Core-Baustein `RuleCards` mit Daten des Spiels | [figures/strategy.astro](../games/maumau/figures/strategy.astro) |
-| Mau-Mau | Kurzanleitung | – | `chSpecials` | Core-Baustein `ChSpecials` mit Daten des Spiels | [figures/quickstart.astro](../games/maumau/figures/quickstart.astro) |
-| Mau-Mau | Kurzanleitung | – | `chRows` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/maumau/figures/quickstart.astro) |
-| Mau-Mau | Kurzanleitung | – | `sc` | Core-Baustein `ChVals` mit Daten des Spiels | [figures/quickstart.astro](../games/maumau/figures/quickstart.astro) |
+| Mau-Mau | Kurzanleitung | – | `chSpecials` | Core-Baustein `CheatSpecials` mit Daten des Spiels | [figures/quickstart.astro](../games/maumau/figures/quickstart.astro) |
+| Mau-Mau | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/maumau/figures/quickstart.astro) |
+| Mau-Mau | Kurzanleitung | – | `sc` | Core-Baustein `CheatVals` mit Daten des Spiels | [figures/quickstart.astro](../games/maumau/figures/quickstart.astro) |
 | Mäxchen | Regeln | `#values` | `normal` | eigenes HTML | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
 | Mäxchen | Regeln | `#values` | `doubles` | eigenes HTML | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
 | Mäxchen | Regeln | `#values` | `maexchen` | eigenes HTML | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
 | Mäxchen | Regeln | `#how-to-play` | `throw` | eigenes HTML | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
-| Mäxchen | Regeln | `#doubt` | `decide` | Core-Baustein `Decide` mit Daten des Spiels | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
-| Mäxchen | Strategie | `#odds` | `odds` | Core-Baustein `Odds` mit Daten des Spiels | [figures/strategy.astro](../games/maexchen/figures/strategy.astro) |
+| Mäxchen | Regeln | `#doubt` | `decide` | Core-Baustein `DecisionTree` mit Daten des Spiels | [figures/rules.astro](../games/maexchen/figures/rules.astro) |
+| Mäxchen | Strategie | `#odds` | `odds` | Core-Baustein `DiceOdds` mit Daten des Spiels | [figures/strategy.astro](../games/maexchen/figures/strategy.astro) |
 | Mäxchen | Kurzanleitung | – | `order` | eigenes HTML | [figures/quickstart.astro](../games/maexchen/figures/quickstart.astro) |
 | Mäxchen Trinkspiel | Regeln | `#values` | `normal` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
 | Mäxchen Trinkspiel | Regeln | `#values` | `doubles` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
 | Mäxchen Trinkspiel | Regeln | `#values` | `maexchen` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
 | Mäxchen Trinkspiel | Regeln | `#how-to-play` | `throw` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
-| Mäxchen Trinkspiel | Regeln | `#doubt` | `decide` | Core-Baustein `Decide` mit Daten des Spiels | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
+| Mäxchen Trinkspiel | Regeln | `#doubt` | `decide` | Core-Baustein `DecisionTree` mit Daten des Spiels | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
 | Mäxchen Trinkspiel | Regeln | `#safe` | `safe` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
-| Mäxchen Trinkspiel | Strategie | `#odds` | `odds` | Core-Baustein `Odds` mit Daten des Spiels | [figures/strategy.astro](../games/maexchen-trinkspiel/figures/strategy.astro) |
+| Mäxchen Trinkspiel | Strategie | `#odds` | `odds` | Core-Baustein `DiceOdds` mit Daten des Spiels | [figures/strategy.astro](../games/maexchen-trinkspiel/figures/strategy.astro) |
 | Mäxchen Trinkspiel | Kurzanleitung | – | `order` | eigenes HTML | [figures/quickstart.astro](../games/maexchen-trinkspiel/figures/quickstart.astro) |
 | President | Regeln | `#setup` | `ranks` | eigenes HTML | [figures/rules.astro](../games/president/figures/rules.astro) |
 | President | Regeln | `#how-to-play` | `combos` | eigenes HTML | [figures/rules.astro](../games/president/figures/rules.astro) |
-| President | Regeln | `#how-to-play` | `check` | Core-Baustein `Check` mit Daten des Spiels | [figures/rules.astro](../games/president/figures/rules.astro) |
+| President | Regeln | `#how-to-play` | `check` | Core-Baustein `TopCardCheck` mit Daten des Spiels | [figures/rules.astro](../games/president/figures/rules.astro) |
 | President | Regeln | `#scoring` | `rankLadder` | Core-Baustein `RankLadder` mit Daten des Spiels | [figures/rules.astro](../games/president/figures/rules.astro) |
 | President | Regeln | `#swap` | `swap` | Core-Baustein `SwapCards` mit Daten des Spiels | [figures/rules.astro](../games/president/figures/rules.astro) |
 | President | Strategie | `#swap` | `swap` | eigenes HTML | [figures/strategy.astro](../games/president/figures/strategy.astro) |
-| President | Strategie | `#key-cards` | `keyCards` | Core-Baustein `Specials` mit Daten des Spiels | [figures/strategy.astro](../games/president/figures/strategy.astro) |
+| President | Strategie | `#key-cards` | `keyCards` | Core-Baustein `SpecialCards` mit Daten des Spiels | [figures/strategy.astro](../games/president/figures/strategy.astro) |
 | President | Kurzanleitung | – | `chRanks` | eigenes HTML | [figures/quickstart.astro](../games/president/figures/quickstart.astro) |
-| President | Kurzanleitung | – | `chRows` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/president/figures/quickstart.astro) |
+| President | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/president/figures/quickstart.astro) |
 | Schafkopf | Regeln | `#setup` | `suits` | eigenes HTML | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
 | Schafkopf | Regeln | `#trumps` | `trumpRows` | eigenes HTML | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
 | Schafkopf | Regeln | `#trumps` | `ranks` | eigenes HTML | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
 | Schafkopf | Regeln | `#points` | `points` | Core-Baustein `CardPoints` mit Daten des Spiels | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
 | Schafkopf | Regeln | `#games` | `games` | Core-Baustein `RuleCards` mit Daten des Spiels | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
 | Schafkopf | Regeln | `#how-to-play` | `trick` | eigenes HTML | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
-| Schafkopf | Regeln | `#scoring` | `scoring` | Core-Baustein `Tariff` mit Daten des Spiels | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
-| Schafkopf | Regeln | `#scoring` | `sheetCta` | Core-Baustein `SheetCta` mit Daten des Spiels | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
-| Schafkopf | Strategie | `#hand` | `hand` | Core-Baustein `Hands` mit Daten des Spiels | [figures/strategy.astro](../games/schafkopf/figures/strategy.astro) |
+| Schafkopf | Regeln | `#scoring` | `scoring` | Core-Baustein `ScoreTable` mit Daten des Spiels | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
+| Schafkopf | Regeln | `#scoring` | `sheetCta` | Core-Baustein `ScoreSheetCta` mit Daten des Spiels | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
+| Schafkopf | Strategie | `#hand` | `hand` | Core-Baustein `ExampleHands` mit Daten des Spiels | [figures/strategy.astro](../games/schafkopf/figures/strategy.astro) |
 | Schafkopf | Strategie | `#wenz-solo` | `wenzSolo` | Core-Baustein `RuleCards` mit Daten des Spiels | [figures/strategy.astro](../games/schafkopf/figures/strategy.astro) |
-| Schafkopf | Kurzanleitung | – | `chTrumps` | Core-Baustein `ChTrumps` mit Daten des Spiels | [figures/quickstart.astro](../games/schafkopf/figures/quickstart.astro) |
-| Schafkopf | Kurzanleitung | – | `chVals` | Core-Baustein `ChVals` mit Daten des Spiels | [figures/quickstart.astro](../games/schafkopf/figures/quickstart.astro) |
-| Schafkopf | Kurzanleitung | – | `chRows` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/schafkopf/figures/quickstart.astro) |
-| Schafkopf | Kurzanleitung | – | `chRows2` | Core-Baustein `ChRows` mit Daten des Spiels | [figures/quickstart.astro](../games/schafkopf/figures/quickstart.astro) |
+| Schafkopf | Kurzanleitung | – | `chTrumps` | Core-Baustein `CheatTrumps` mit Daten des Spiels | [figures/quickstart.astro](../games/schafkopf/figures/quickstart.astro) |
+| Schafkopf | Kurzanleitung | – | `chVals` | Core-Baustein `CheatVals` mit Daten des Spiels | [figures/quickstart.astro](../games/schafkopf/figures/quickstart.astro) |
+| Schafkopf | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/schafkopf/figures/quickstart.astro) |
+| Schafkopf | Kurzanleitung | – | `chRows2` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/schafkopf/figures/quickstart.astro) |
 | Shithead | Regeln | `#setup` | `ranks` | eigenes HTML | [figures/rules.astro](../games/shithead/figures/rules.astro) |
 | Shithead | Regeln | `#setup` | `setup` | Core-Baustein `DealScene` mit Daten des Spiels | [figures/rules.astro](../games/shithead/figures/rules.astro) |
 | Shithead | Regeln | `#swap` | `swap` | Core-Baustein `DealScene` mit Daten des Spiels | [figures/rules.astro](../games/shithead/figures/rules.astro) |
-| Shithead | Regeln | `#how-to-play` | `decide` | Core-Baustein `Decide` mit Daten des Spiels | [figures/rules.astro](../games/shithead/figures/rules.astro) |
-| Shithead | Regeln | `#special-cards` | `specials` | Core-Baustein `Specials` mit Daten des Spiels | [figures/rules.astro](../games/shithead/figures/rules.astro) |
+| Shithead | Regeln | `#how-to-play` | `decide` | Core-Baustein `DecisionTree` mit Daten des Spiels | [figures/rules.astro](../games/shithead/figures/rules.astro) |
+| Shithead | Regeln | `#special-cards` | `specials` | Core-Baustein `SpecialCards` mit Daten des Spiels | [figures/rules.astro](../games/shithead/figures/rules.astro) |
 | Shithead | Regeln | `#scoring` | `scoring` | Core-Baustein `PhaseSteps` mit Daten des Spiels | [figures/rules.astro](../games/shithead/figures/rules.astro) |
 | Shithead | Strategie | `#swap` | `swap` | eigenes HTML | [figures/strategy.astro](../games/shithead/figures/strategy.astro) |
-| Shithead | Strategie | `#using-special-cards` | `usingSpecialCards` | Core-Baustein `Specials` mit Daten des Spiels | [figures/strategy.astro](../games/shithead/figures/strategy.astro) |
+| Shithead | Strategie | `#using-special-cards` | `usingSpecialCards` | Core-Baustein `SpecialCards` mit Daten des Spiels | [figures/strategy.astro](../games/shithead/figures/strategy.astro) |
 | Shithead | Kurzanleitung | – | `chSpecials` | eigenes HTML | [figures/quickstart.astro](../games/shithead/figures/quickstart.astro) |
 | Shithead | Kurzanleitung | – | `chRanks` | eigenes HTML | [figures/quickstart.astro](../games/shithead/figures/quickstart.astro) |
 

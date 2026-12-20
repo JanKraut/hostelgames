@@ -4,15 +4,15 @@
 // a named part: { "figure": "<name>" } renders that file with name="<name>". Rendered by astro/page.astro for
 // every page built from data. <main>, header, section bar, "Weiter"-Kästen, share box and footer come from
 // the layout as on every page.
-import Block from "./Block.astro";
-import ChBlock from "./ChBlock.astro";
-import ChNote from "./ChNote.astro";
-import ChRule from "./ChRule.astro";
+import ContentBlock from "./ContentBlock.astro";
+import CheatBlock from "./CheatBlock.astro";
+import CheatNote from "./CheatNote.astro";
+import CheatRule from "./CheatRule.astro";
 import CheatSheet from "./CheatSheet.astro";
 import Faq from "./Faq.astro";
 import Mistakes from "./Mistakes.astro";
 import Quiz from "./Quiz.astro";
-import Section from "./Section.astro";
+import ContentSection from "./ContentSection.astro";
 import Variants from "./Variants.astro";
 import { quickOf, sectionsOf } from "../lib/content.js";
 const { site, t, page } = Astro.locals.hg;
@@ -22,13 +22,13 @@ const sections = page === "quickstart" ? [] : sectionsOf(site.game, page, t);
 {q ? (<>
   <CheatSheet heading={q.heading} two={q.two}>
     {q.blocks.map((b) => b.type === "rule" ? (
-      <ChRule icon={b.icon} heading={b.h} text={b.text} />
+      <CheatRule icon={b.icon} heading={b.h} text={b.text} />
     ) : b.type === "block" ? (
-      <ChBlock heading={b.h} text={b.text}>
-        {b.content.map((inner) => (inner.type === "note" ? <ChNote text={inner.text} /> : <Block b={inner} />))}
-      </ChBlock>
+      <CheatBlock heading={b.h} text={b.text}>
+        {b.content.map((inner) => (inner.type === "note" ? <CheatNote text={inner.text} /> : <ContentBlock b={inner} />))}
+      </CheatBlock>
     ) : (
-      <Block b={b} />
+      <ContentBlock b={b} />
     ))}
   </CheatSheet>
 
@@ -41,8 +41,8 @@ const sections = page === "quickstart" ? [] : sectionsOf(site.game, page, t);
     : sec.id === "practice" ? <Quiz />
     : null
   ) : (
-  <Section id={sec.id} heading={sec.h} lead={sec.lead}>
-    {sec.blocks.map((b) => <Block b={b} />)}
-  </Section>
+  <ContentSection id={sec.id} heading={sec.h} lead={sec.lead}>
+    {sec.blocks.map((b) => <ContentBlock b={b} />)}
+  </ContentSection>
   ))
 )}

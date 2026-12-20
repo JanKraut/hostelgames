@@ -1,7 +1,7 @@
 ---
 // Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
 // ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
-import { Card, CardPoints, CardRow, RuleCards, SheetCta, Suit, Tariff, TrumpRows } from "@hostelgames/core/components";
+import { Card, CardPoints, CardRow, RuleCards, ScoreSheetCta, ScoreTable, Suit, TrumpRows } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t, lang, figures } = Astro.locals.hg;
 const r = t.rules;
@@ -52,6 +52,6 @@ const moves = [[r.pA, K, "gras", r.trick1], [r.pB, "9", "gras", r.trick2], [r.pC
 </ol>
 <p class="tr-note"><Fragment set:html={r.trickNote} /></p>
 </>)}
-{name === "scoring" && <Tariff {...figures.scoring(t)} />}
+{name === "scoring" && <ScoreTable {...figures.scoring(t)} />}
 {/* Hinweis auf den Online-Block (scoresheet/) */}
-{name === "sheetCta" && <SheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />}
+{name === "sheetCta" && <ScoreSheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />}

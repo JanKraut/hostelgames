@@ -2139,7 +2139,7 @@ html:not(.js) .sharebox.hubshare {
   margin-top: 2rem;
 }
 
-/* ---------- 404 page (components/HeadNotFound.astro): two fours and a die still to roll ---------- */
+/* ---------- 404 page (components/HubHeadNotFound.astro): two fours and a die still to roll ---------- */
 
 .nf-cards {
   display: flex;

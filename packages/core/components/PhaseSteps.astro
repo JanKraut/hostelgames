@@ -3,7 +3,7 @@
 // face-up, then face-down cards). items: [{ cards, layout?, h, p }, …] – layout "fan" (fanned), "stacks"
 // (each card on a face-down card) or "backs" (overlapping); small cards.
 import AnyCard from "./AnyCard.astro";
-import Back from "./Back.astro";
+import CardBack from "./CardBack.astro";
 import Card from "./Card.astro";
 const { items = [] } = Astro.props;
 ---
@@ -13,7 +13,7 @@ const { items = [] } = Astro.props;
   <div class="pv-step">
     {item.layout === "stacks" ? (
     <div class="pv-cards" aria-hidden="true">
-      {item.cards.map((c) => <div class="pv-stack"><Back size="xs" /><Card rank={c[0]} suit={c[1]} size="xs" extra={c[2]} pip={false} /></div>)}
+      {item.cards.map((c) => <div class="pv-stack"><CardBack size="xs" /><Card rank={c[0]} suit={c[1]} size="xs" extra={c[2]} pip={false} /></div>)}
     </div>
     ) : (
     <div class={item.layout ? `pv-cards pv-${item.layout}` : "pv-cards"} aria-hidden="true">{item.cards.map((c) => <AnyCard c={c} size="xs" pip={false} />)}</div>

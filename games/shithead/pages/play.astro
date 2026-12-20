@@ -1,12 +1,12 @@
 ---
-// Game against bots in the core frame (Play.astro: header, settings, top bar, game over, statistics).
+// Game against bots in the core frame (BotGame.astro: header, settings, top bar, game over, statistics).
 // Here only the table of Shithead; texts under `game`.
-import { Play } from "@hostelgames/core/components";
+import { BotGame } from "@hostelgames/core/components";
 import Game from "@hostelgames/core/layouts/Game.astro";
 const g = Astro.locals.hg.t.game;
 ---
 <Game styles={["/assets/game/game.css"]} scripts={["/assets/game/ui.js"]}>
-<Play>
+<BotGame>
     <div id="opponents" class="opponents"></div>
 
     <div class="center">
@@ -42,5 +42,5 @@ const g = Astro.locals.hg.t.game;
       <button type="button" id="btn-pickup" class="bigbtn secondary">{g.pickUp}</button>
       <button type="button" id="btn-ready" class="bigbtn ready">{g.ready}</button>
     </div>
-</Play>
+</BotGame>
 </Game>

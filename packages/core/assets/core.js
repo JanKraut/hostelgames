@@ -113,7 +113,7 @@ for (const link of document.querySelectorAll(".js-random")) {
 }
 
 // ---------- Consent banner ----------
-// Only on sites with tracking (components/TrackingBody.astro). Shown until the visitor
+// Only on sites with tracking (components/ConsentBanner.astro). Shown until the visitor
 // accepts or declines; the choice is kept for data-days days in localStorage "consent".
 // "Accept" loads the tracking (window.hgTracking from TrackingHead.astro). Escape only
 // closes the banner for this page, like on mut-im-rucksack.de. A button with

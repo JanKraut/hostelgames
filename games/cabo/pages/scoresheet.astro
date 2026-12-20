@@ -1,7 +1,7 @@
 ---
 // Online-Block: Cabo auf einem Gerät, gespeichert nur im Browser (localStorage).
-// Rahmen und Ansichten kommen aus dem Core (Sheet.astro), die Regeln aus assets/scoresheet.js.
-import { Sheet } from "@hostelgames/core/components";
+// Rahmen und Ansichten kommen aus dem Core (ScoreSheet.astro), die Regeln aus assets/scoresheet.js.
+import { ScoreSheet } from "@hostelgames/core/components";
 import Game from "@hostelgames/core/layouts/Game.astro";
 ---
-<Game scripts={["/assets/scoresheet.js"]}><Sheet /></Game>
+<Game scripts={["/assets/scoresheet.js"]}><ScoreSheet /></Game>

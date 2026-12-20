@@ -1,7 +1,7 @@
 ---
 // Sonderfälle der Strategieseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
 // ({ "figure": "<name>" } in "strategySections"); Texte wie gewohnt aus t.
-import { Card, CardRow, Specials } from "@hostelgames/core/components";
+import { Card, CardRow, SpecialCards } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t, figures } = Astro.locals.hg;
 const s = t.strategy;
@@ -44,4 +44,4 @@ const s = t.strategy;
   </div>
 </figure>
 )}
-{name === "keyCards" && <Specials items={figures.keyCards(t)} />}
+{name === "keyCards" && <SpecialCards items={figures.keyCards(t)} />}

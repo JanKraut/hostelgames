@@ -134,7 +134,7 @@ function unbalanced(text) {
 }
 
 // Sections: <section id="…"> and the section components of the core with a fixed id:
-// <Section id="id" …>, <Faq texts={…} /> (#faq, or id="…"), <Variants …>, <Mistakes …>, <NextSteps …> (#next-steps).
+// <ContentSection id="id" …>, <Faq texts={…} /> (#faq, or id="…"), <Variants …>, <Mistakes …>, <NextSteps …> (#next-steps).
 // The quiz block (components/Quiz.astro) is the section #practice. Read with Astro's parser (lib/astro-source.js).
 const sectionIds = new Set(TEMPLATES.flatMap((file) => idsOf(readAstro(file))));
 // Pages built from data (lib/content.js): their sections are those in game.json.

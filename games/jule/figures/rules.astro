@@ -1,13 +1,13 @@
 ---
 // Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
 // ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
-import { Rolls } from "@hostelgames/core/components";
+import { DiceRolls } from "@hostelgames/core/components";
 const { name } = Astro.props;
 const { t } = Astro.locals.hg;
 const r = t.rules;
 ---
 {name === "rolls" && (
-<Rolls items={[
+<DiceRolls items={[
   { n: r.pA, need: r.exNeed + " 3", die: 3, hit: true, res: r.exHit },
   { n: r.pB, need: r.exNeed + " 1", die: 4, res: r.exMiss },
   { n: r.pC, need: r.exNeed + " 5", die: 5, hit: true, res: r.exHit },
