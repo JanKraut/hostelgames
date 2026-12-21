@@ -84,5 +84,54 @@
       "Travelling as a pair means a lot of waiting: at the gate, on the night bus, during a rainy day at the hostel. These games work with exactly two people and only need cards or dice.",
       "Short on time? Pick Mau-Mau, Shithead, Jule or Mäxchen. With more time, Kniffel, Cabo or Cambio fit well."
     ]
+  },
+  "cards2": {
+    "slug": "2-players",
+    "seoT": "Card Games for 2 Players: Rules | Hostelgames",
+    "seoD": "Two-player card games: Shithead, Mau-Mau, Cabo, Cambio and Blackjack with rules, playing time and the deck you need.",
+    "h1": "Card games for 2 players",
+    "sub": "Two people, one deck: these card games work as a pair.",
+    "label": "2-player card games",
+    "about": [
+      "Many card games need a bigger group, Asshole and President for example need at least three. You can play every game on this list with just two.",
+      "For a quick round pick Shithead or Mau-Mau. Cabo and Cambio are about remembering your cards. In Blackjack one of you is the dealer and the other bets against them."
+    ]
+  },
+  "cards4": {
+    "slug": "4-players",
+    "seoT": "Card Games for 4 Players: Rules | Hostelgames",
+    "seoD": "Card games for 4 players: Doppelkopf, Schafkopf, Bridge, Shithead, President and more, with rules and playing time.",
+    "h1": "Card games for 4 players",
+    "sub": "Four at the table gives you the widest choice.",
+    "label": "4-player card games",
+    "about": [
+      "Four is the easiest number for card games: besides shedding games like Shithead, President and Mau-Mau, the big trick-taking games work too. Bridge and Schafkopf need exactly four people, Doppelkopf four or five.",
+      "Plan your time: Shithead and Mau-Mau are over in minutes, Doppelkopf and Schafkopf can fill a whole evening.",
+      "Check your deck first. Schafkopf uses 32 cards, Doppelkopf a 48-card deck with two of each card."
+    ]
+  },
+  "dice4": {
+    "slug": "4-players",
+    "seoT": "Dice Games for 4 Players: Rules | Hostelgames",
+    "seoD": "Dice games for 4 players: Kniffel, Mäxchen and Jule with rules, playing time and the number of dice you need.",
+    "h1": "Dice games for 4 players",
+    "sub": "Four people, a few dice and you’re set.",
+    "label": "4-player dice games",
+    "about": [
+      "With four, dice games get lively without long waits. Every game here works with exactly four people.",
+      "Mäxchen is all about bluffing and needs two dice and a cup. Jule gets by with one die, paper and a pen. For Kniffel take five dice and a score sheet, on paper or online."
+    ]
+  },
+  "drinking4": {
+    "slug": "4-players",
+    "seoT": "Drinking Games for 4 Players | Hostelgames",
+    "seoD": "Drinking games for 4 players: King’s Cup and the Mäxchen Drinking Game with rules, playing time and what you need.",
+    "h1": "Drinking games for 4 players",
+    "sub": "Four: small enough to hear each other, big enough for a round.",
+    "label": "4-player drinking games",
+    "about": [
+      "Both drinking games on this list work with four. King’s Cup needs a 52-card deck and a big cup, the Mäxchen Drinking Game two dice and a cup.",
+      "Everyone drinks what and as much as they like. Water, juice and soft drinks count just the same, and anyone can sit a round out."
+    ]
   }
 }

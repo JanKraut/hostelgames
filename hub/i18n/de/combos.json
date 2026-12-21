@@ -84,5 +84,54 @@
       "Zu zweit unterwegs gibt es viele Wartezeiten: am Gate, im Nachtbus, beim Regen im Hostel. Diese Spiele funktionieren mit genau zwei Personen und brauchen nur Karten oder Würfel.",
       "Habt ihr wenig Zeit, nehmt Mau-Mau, Shithead, Jule oder Mäxchen. Dauert es länger, passen Kniffel, Cabo oder Cambio gut."
     ]
+  },
+  "cards2": {
+    "slug": "2-personen",
+    "seoT": "Kartenspiele zu zweit: für 2 Personen | Hostelgames",
+    "seoD": "Kartenspiele zu zweit: Shithead, Mau-Mau, Cabo, Cambio und Blackjack mit Regeln, Spieldauer und dem Deck, das ihr braucht.",
+    "h1": "Kartenspiele zu zweit",
+    "sub": "Zwei Leute, ein Deck: Diese Kartenspiele funktionieren für 2 Personen.",
+    "label": "Kartenspiele zu zweit",
+    "about": [
+      "Viele Kartenspiele brauchen eine größere Runde, Arschloch und President zum Beispiel mindestens drei Leute. Die Spiele in dieser Liste könnt ihr zu zweit spielen.",
+      "Für eine schnelle Runde nehmt Shithead oder Mau-Mau. Bei Cabo und Cambio müsst ihr euch eure Karten merken. Bei Blackjack gibt eine Person den Dealer, die andere setzt gegen sie."
+    ]
+  },
+  "cards4": {
+    "slug": "4-personen",
+    "seoT": "Kartenspiele für 4 Personen: Regeln | Hostelgames",
+    "seoD": "Kartenspiele für 4 Personen: Doppelkopf, Schafkopf, Bridge, Shithead, President und mehr mit Regeln und Spieldauer.",
+    "h1": "Kartenspiele für 4 Personen",
+    "sub": "Zu viert habt ihr die größte Auswahl am Tisch.",
+    "label": "Kartenspiele für 4",
+    "about": [
+      "Vier ist für Kartenspiele die bequemste Zahl: Neben Ablegespielen wie Shithead, President und Mau-Mau gehen auch die großen Stichspiele. Bridge und Schafkopf brauchen genau vier Leute, Doppelkopf vier oder fünf.",
+      "Plant Zeit ein: Shithead und Mau-Mau sind in wenigen Minuten gespielt, Doppelkopf und Schafkopf füllen einen ganzen Abend.",
+      "Prüft vorher das Deck. Für Schafkopf braucht ihr 32 Karten, für Doppelkopf ein Blatt mit 48 Karten, in dem jede Karte zweimal vorkommt."
+    ]
+  },
+  "dice4": {
+    "slug": "4-personen",
+    "seoT": "Würfelspiele für 4 Personen: Regeln | Hostelgames",
+    "seoD": "Würfelspiele für 4 Personen: Kniffel, Mäxchen und Jule mit Regeln, Spieldauer und der Anzahl Würfel, die ihr braucht.",
+    "h1": "Würfelspiele für 4 Personen",
+    "sub": "Vier Leute, ein paar Würfel, los geht’s.",
+    "label": "Würfelspiele für 4",
+    "about": [
+      "Zu viert kommt bei Würfelspielen schnell Stimmung auf, ohne dass jemand lange warten muss. Alle Spiele hier funktionieren mit genau vier Personen.",
+      "Mäxchen lebt vom Bluffen und braucht zwei Würfel und einen Becher. Jule kommt mit einem Würfel, Zettel und Stift aus. Für Kniffel nehmt ihr fünf Würfel und einen Block, auf Papier oder online."
+    ]
+  },
+  "drinking4": {
+    "slug": "4-personen",
+    "seoT": "Trinkspiele für 4 Personen | Hostelgames",
+    "seoD": "Trinkspiele für 4 Personen: King’s Cup und Mäxchen Trinkspiel mit Regeln, Spieldauer und allem, was ihr dafür braucht.",
+    "h1": "Trinkspiele für 4 Personen",
+    "sub": "Zu viert: klein genug, um sich zu hören, groß genug für eine Runde.",
+    "label": "Trinkspiele für 4",
+    "about": [
+      "Zu viert funktionieren beide Trinkspiele in dieser Liste. King’s Cup braucht ein 52er-Deck und einen großen Becher, das Mäxchen Trinkspiel zwei Würfel und einen Becher.",
+      "Jeder trinkt, was und wie viel er möchte. Wasser, Saft und alkoholfreie Getränke zählen genauso, und wer aussetzen will, setzt aus."
+    ]
   }
 }

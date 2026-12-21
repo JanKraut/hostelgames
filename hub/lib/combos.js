@@ -13,12 +13,16 @@
 //   also     further links on the page: keys of combinations or hub pages
 //   draft    only in the preview, not on hostelgames.com
 export const COMBOS = [
+  { key: "cards2", parent: "cards", all: ["cards", "two"], draft: true },
   { key: "cards3", parent: "cards", all: ["cards"], players: 3, draft: true },
+  { key: "cards4", parent: "cards", all: ["cards"], players: 4, draft: true },
   { key: "cardsGroups", parent: "cards", all: ["cards", "groups"], draft: true },
   // New drinking games played with a deck of cards: add them to "games" here
   { key: "drinkingCards", parent: "drinking", all: ["drinking"], games: ["kingscup"], draft: true },
-  { key: "drinking2", parent: "drinking", all: ["drinking", "two"], also: ["dice2", "two"], draft: true },
+  { key: "drinking2", parent: "drinking", all: ["drinking", "two"], also: ["cards2", "dice2", "two"], draft: true },
+  { key: "drinking4", parent: "drinking", all: ["drinking"], players: 4, draft: true },
   { key: "dice2", parent: "dice", all: ["dice", "two"], draft: true },
+  { key: "dice4", parent: "dice", all: ["dice"], players: 4, draft: true },
   { key: "travel", any: ["cards", "dice"], draft: true },
   { key: "travel2", parent: "travel", any: ["cards", "dice"], all: ["two"], draft: true },
 ];

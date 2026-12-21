@@ -84,5 +84,54 @@
       "Viajar en pareja trae muchas esperas: en la puerta de embarque, en el bus nocturno, un día de lluvia en el hostel. Estos juegos funcionan con exactamente dos personas y solo piden cartas o dados.",
       "¿Poco tiempo? Mau-Mau, Shithead, Jule o Mäxchen. Con más rato van bien Kniffel, Cabo o Cambio."
     ]
+  },
+  "cards2": {
+    "slug": "2-jugadores",
+    "seoT": "Juegos de cartas para 2 jugadores | Hostelgames",
+    "seoD": "Juegos de cartas para dos: Shithead, Mau-Mau, Cabo, Cambio y Blackjack con reglas, duración y la baraja que necesitáis.",
+    "h1": "Juegos de cartas para 2 jugadores",
+    "sub": "Dos personas y una baraja: estos juegos funcionan en pareja.",
+    "label": "Cartas para 2",
+    "about": [
+      "Muchos juegos de cartas piden un grupo más grande; Asshole y President, por ejemplo, al menos tres. Todos los de esta lista se pueden jugar entre dos.",
+      "Para una partida rápida, Shithead o Mau-Mau. En Cabo y Cambio hay que recordar las cartas. En Blackjack una persona reparte como dealer y la otra apuesta contra ella."
+    ]
+  },
+  "cards4": {
+    "slug": "4-jugadores",
+    "seoT": "Juegos de cartas para 4 jugadores | Hostelgames",
+    "seoD": "Juegos de cartas para cuatro: Doppelkopf, Schafkopf, Bridge, Shithead, President y más, con reglas y duración.",
+    "h1": "Juegos de cartas para 4 jugadores",
+    "sub": "Con cuatro en la mesa tenéis la mayor variedad.",
+    "label": "Cartas para 4",
+    "about": [
+      "Cuatro es el número más cómodo para las cartas: además de juegos de descarte como Shithead, President y Mau-Mau, funcionan los grandes juegos de bazas. Bridge y Schafkopf necesitan exactamente cuatro, Doppelkopf cuatro o cinco.",
+      "Contad con el tiempo: Shithead y Mau-Mau se acaban en minutos; Doppelkopf y Schafkopf llenan una tarde entera.",
+      "Revisad antes la baraja. Schafkopf usa 32 cartas y Doppelkopf una de 48, con cada carta repetida."
+    ]
+  },
+  "dice4": {
+    "slug": "4-jugadores",
+    "seoT": "Juegos de dados para 4 jugadores | Hostelgames",
+    "seoD": "Juegos de dados para cuatro: Kniffel, Mäxchen y Jule con reglas, duración y los dados que necesitáis.",
+    "h1": "Juegos de dados para 4 jugadores",
+    "sub": "Cuatro personas, unos dados y listo.",
+    "label": "Dados para 4",
+    "about": [
+      "Con cuatro, los juegos de dados se animan sin esperas largas. Todos los de esta lista funcionan con exactamente cuatro personas.",
+      "Mäxchen va de faroles y pide dos dados y un cubilete. A Jule le bastan un dado, papel y boli. Para Kniffel, cinco dados y una hoja de puntos, en papel o online."
+    ]
+  },
+  "drinking4": {
+    "slug": "4-jugadores",
+    "seoT": "Juegos para beber para 4 | Hostelgames",
+    "seoD": "Juegos para beber para cuatro: King’s Cup y Mäxchen Drinking Game con reglas, duración y lo que necesitáis.",
+    "h1": "Juegos para beber para 4",
+    "sub": "Cuatro: pocos para oírse bien, suficientes para una ronda.",
+    "label": "Beber entre cuatro",
+    "about": [
+      "Los dos juegos para beber de esta lista funcionan con cuatro. King’s Cup pide una baraja de 52 y un vaso grande; el Mäxchen Drinking Game, dos dados y un cubilete.",
+      "Cada persona bebe lo que quiera y cuanto quiera. El agua, el zumo y los refrescos valen igual, y cualquiera puede saltarse una ronda."
+    ]
   }
 }
