@@ -127,9 +127,14 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return { ...hubHead(languages, lang, subpath, subpaths), subpaths };
     },
 
-    /** 404 page (HeadNotfound.astro): its texts and the addresses of the two buttons. */
+    /** 404 page (HeadNotfound.astro): its texts and the addresses of the two buttons. [Text in brackets] in the
+     *  intro and the last line links to the Shithead page: { text, href? } parts. */
     notFound(lang) {
-      return { texts: lang.t.notFound, games: url("allGames", lang), home: lang.path };
+      const texts = lang.t.notFound;
+      const shithead = games.find((game) => game.slug === "shithead");
+      const href = shithead ? gameHref(shithead, lang, site) : "";
+      const parts = (text) => text.split(/(\[[^\]]+\])/).filter(Boolean).map((part) => (part.startsWith("[") && href ? { text: part.slice(1, -1), href } : { text: part.replace(/^\[|\]$/g, "") }));
+      return { texts, sub: parts(texts.sub), punch: parts(texts.punch), games: url("allGames", lang), home: lang.path };
     },
 
     /** Heading and intro of a hub page below the header row (HeadPage.astro): <key>.h1 / .sub, an article its title. */

@@ -14,8 +14,8 @@ const n = v.texts;
     </div>
     <p class="nf-code">{n.code}</p>
     <h1>{n.h1}</h1>
-    <p>{n.sub}</p>
-    <p class="nf-punch">{n.punch}</p>
+    <p>{v.sub.map((p) => p.href ? <a href={withPrefix(p.href)}>{p.text}</a> : p.text)}</p>
+    <p class="nf-punch">{v.punch.map((p) => p.href ? <a href={withPrefix(p.href)}>{p.text}</a> : p.text)}</p>
     <p class="nf-btns">
       <a class="ctabtn" href={withPrefix(v.games)}>{n.btnGames}</a>
       <a class="ctabtn alt" href={withPrefix(v.home)}>{n.btnHome}</a>
