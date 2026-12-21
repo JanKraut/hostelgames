@@ -5,7 +5,8 @@
 // yellow arrow button to all games A–Z, then the game's own pages (same list as the page tabs, lib/view.js
 // pageTabs). Bottom row: legal links (data/legal.js), cookie settings (only with tracking), language menu
 // and the copyright line. Texts: `footer.*` and `legal` in the standard texts, `navAZ` from the nav texts.
-// Layout for now the same on every screen width (phone first); the desktop layout follows later.
+// Phones: everything in one column. From 60rem the desktop layout (CSS only): logo, line and buttons on the
+// left, the game's pages in one row on the right; "Not <game> again?" only on phones. Width like the hub footer.
 import CookieSettings from "./CookieSettings.astro";
 import LangMenu from "./LangMenu.astro";
 import LogomarkLine from "./LogomarkLine.astro";
