@@ -1,0 +1,44 @@
+---
+// Template of the page of a commercial game (hub/commercial/<id>/<code>.md, hub/lib/commercial.js): title and tagline in
+// the header (HeadPage.astro), then the short answer, the facts, the link to the publisher's rules, our text, our own
+// similar games and the way back. No rules on this page. Content: hub/lib/view.js commercialGame.
+import GameTiles from "../components/GameTiles.astro";
+import Hub from "../layouts/Hub.astro";
+const { views, lang, route, withPrefix } = Astro.locals.hg;
+const t = lang.t;
+const c = t.commercial;
+const v = views.commercialGame(route, lang);
+---
+<Hub>
+<main class="wrap guide-article commercial">
+  <p class="hubnote">{c.checked} <time datetime={v.datetime}>{v.date}</time>{!v.own && <> · {c.inEnglish}</>}</p>
+  <p class="lead" lang={v.own ? lang.htmlLang : "en"}>{v.answer}</p>
+  <section id="facts" class="guide-text">
+    <h2>{c.factsH}</h2>
+    <table>
+      <tbody>
+        {v.facts.map(([label, value]) => (
+        <tr><th scope="row">{label}</th><td>{value}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+  <section id="official-rules" class="guide-text">
+    <h2>{c.rulesH}</h2>
+    <p>{v.rulesText}{v.rulesNote && <> {v.rulesNote}</>}</p>
+    <p><a class="ctabtn go" href={withPrefix(v.rules)} rel="noopener" target="_blank">{c.rulesBtn}<span class="go-ic" aria-hidden="true"></span></a></p>
+    {v.publisherUrl && <p><a href={withPrefix(v.publisherUrl)} rel="noopener" target="_blank">{c.publisherLink}</a></p>}
+  </section>
+  <article class="guide-text" lang={v.own ? lang.htmlLang : "en"}>
+<Fragment set:html={v.html} />
+  </article>
+  {v.games.length > 0 && (
+  <section id="games">
+    <h2>{c.gamesH}</h2>
+    <GameTiles list={v.games} />
+  </section>
+  )}
+  <p class="hubnote">{v.trademark}</p>
+  <p class="guide-back"><a class="ctabtn go" href={withPrefix(v.back)}>{c.back}<span class="go-ic" aria-hidden="true"></span></a></p>
+</main>
+</Hub>

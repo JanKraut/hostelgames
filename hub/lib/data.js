@@ -11,6 +11,8 @@ import { readFileSync } from "node:fs";
 import allGames, { CATEGORIES, GROUP_MIN, QUICK_MAX, gameTags, gameTitle, minutesOf, visibleGames } from "@hostelgames/core/games";
 import { LANGUAGES, LANGUAGE_CODES, createLanguages } from "@hostelgames/core/languages";
 import { hubRoutes, translatedSubpaths } from "@hostelgames/core/routes";
+import { comboRoutes, shownCombos } from "./combos.js";
+import { COMMERCIAL_DIR, commercialGames, commercialRoutes } from "./commercial.js";
 import { GUIDE_DIR, guideArticles, guideRoutes } from "./guide.js";
 import { PAGES, PAGE_KEYS, TYPES, pageProblems, shownPages } from "./pages.js";
 import { hubView, siteAddress } from "./view.js";
@@ -258,8 +260,17 @@ export function hubData(site) {
       ? guideArticles(languages, { dir: GUIDE_DIR, indexable: site.indexable, gameSlugs: all.map((game) => game.slug), withPrefix: siteAddress(site, all) })
       : [];
     const guide = { articles, routes: articles.length ? guideRoutes(languages, articles, hubpages.subpaths("guide")) : [] };
+    // Commercial games: one folder per game in hub/commercial/ below the folder of the page "commercial"
+    const commercialList = hubpages.list.some((page) => page.key === "commercial")
+      ? commercialGames(languages, { dir: COMMERCIAL_DIR, indexable: site.indexable, gameSlugs: all.map((game) => game.slug), withPrefix: siteAddress(site, all) })
+      : [];
+    const commercial = { games: commercialList, routes: commercialList.length ? commercialRoutes(languages, commercialList, hubpages.subpaths("commercial")) : [] };
+    // Landing pages for combinations of filters (hub/lib/combos.js)
+    const comboList = shownCombos(site);
+    const combos = { list: comboList, routes: comboRoutes(languages, comboList, hubpages.subpaths, [...all.map((game) => game.path), ...LANGUAGE_CODES]) };
     const data = {
       site,
+      combos,
       languages,
       games,
       categories: hubCategories(games),
@@ -269,6 +280,7 @@ export function hubData(site) {
       menu: hubMenu(games),
       routes,
       guide,
+      commercial,
     };
     cache.set(site, { ...data, views: hubView(data) });
   }

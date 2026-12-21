@@ -1,0 +1,36 @@
+---
+// Landing page of a combination of filters (hub/lib/combos.js): the text about it, then its games and links to
+// related pages. Texts under combos.<key>. What it shows: hub/lib/view.js gamesCombo.
+import GameTiles from "../components/GameTiles.astro";
+import Item from "../components/Item.astro";
+import Hub from "../layouts/Hub.astro";
+const { views, lang, route, textKey, withPrefix } = Astro.locals.hg;
+const t = lang.t;
+const f = t.filter;
+const v = views.gamesCombo(route, lang);
+---
+<Hub>
+<main class="wrap">
+  <section id="games">
+    {v.about.map((para) => (
+    <p>{para}</p>
+    ))}
+    {v.list.length > 0 && (<>
+    <h2>{v.heading}</h2>
+    <GameTiles list={v.list} />
+    </>)}
+    {v.soonNote && <p class="hubnote">{f.soonNote}</p>}
+    <h3 class="refine-h">{t.combos.relatedH}</h3>
+    <ul class="glinks">
+      {v.related.map((r) => (
+      <li><a class="glink" href={withPrefix(r.href)}>{r.label}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="more-filters" class="flinks">
+    <h2>{f.moreH}</h2>
+    <div class="flinks-grid">{views.filterLinks(lang, textKey).map((e) => <Item {...e} m={t.menu} />)}</div>
+  </section>
+</main>
+</Hub>

@@ -9,10 +9,10 @@ const data = hubData(site);
 const { languages, routes } = data;
 const de = languages.find((l) => l.code === "de") ?? languages[0];
 
-/** Every page of the hub: the start page, each own page and each article of the Guide, in every language. */
-const pages = [...routes.start, ...Object.values(routes.page).flat(), ...data.guide.routes].map((route) => ({
+/** Every page of the hub: the start page, each own page, each article of the Guide and each commercial game, in every language. */
+const pages = [...routes.start, ...Object.values(routes.page).flat(), ...data.guide.routes, ...data.commercial.routes, ...data.combos.routes].map((route) => ({
   ...route,
-  name: route.article ? `guide/${route.article.id}` : route.key ?? "start",
+  name: route.combo ? `combo/${route.combo.key}` : route.article ? `guide/${route.article.id}` : route.commercial ? `commercial/${route.commercial.id}` : route.key ?? "start",
 }));
 /** The same page in another language (articles: the same article). */
 const sameIn = (route, code) => pages.find((p) => p.name === route.name && p.lang.code === code);

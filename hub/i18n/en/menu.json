@@ -118,6 +118,8 @@
     "offline": "Play offline",
     "offlineSub": "Rules without Wi-Fi",
     "guide": "Guide",
-    "guideSub": "Lists, comparisons, tips"
+    "guideSub": "Lists, comparisons, tips",
+    "commercial": "Brand-name games",
+    "commercialSub": "UNO, Skyjo & more"
   }
 }

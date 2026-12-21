@@ -9,7 +9,7 @@ import ComingSoon from "../components/ComingSoon.astro";
 import GameTiles from "../components/GameTiles.astro";
 import ListPage from "../components/ListPage.astro";
 import Hub from "../layouts/Hub.astro";
-const { views, lang, route } = Astro.locals.hg;
+const { views, lang, route, withPrefix } = Astro.locals.hg;
 const t = lang.t;
 const p = t[route.key];
 const f = t.filter;
@@ -23,6 +23,14 @@ const v = views.gamesWithTag(route, lang);
     {v.list.length ? <GameTiles list={v.list} langCode="" sub={v.sub} /> : <p class="fempty">{f.empty}</p>}
     {v.soonNote && <p class="hubnote">{f.soonNote}</p>}
     <ComingSoon names={v.coming} />
+    {v.combos.length > 0 && (<>
+    <h3 class="refine-h">{t.combos.relatedH}</h3>
+    <ul class="glinks">
+      {v.combos.map((c) => (
+      <li><a class="glink" href={withPrefix(c.href)}>{c.label}</a></li>
+      ))}
+    </ul>
+    </>)}
   </section>
 </ListPage>
 </Hub>

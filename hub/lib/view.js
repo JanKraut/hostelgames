@@ -6,7 +6,9 @@
 //
 // The plain helpers below (gameHref, gameName …) only work with what they are given.
 
+import { CATEGORIES, gameTags, minutesOf } from "@hostelgames/core/games";
 import { AUTHOR, breadcrumbList } from "@hostelgames/core/view";
+import { inCombo } from "./combos.js";
 import { FIND_MENU, FOOTER, MORE_MENU, PAGES, START_FILTERS } from "./pages.js";
 
 /** Icons of the games coming soon among "Popular" (icon names of components/Icon.astro; default "die"). */
@@ -79,6 +81,7 @@ export function hubHead(languages, lang, subpath, subpaths, site) {
 /** Tile of a game (GameTile.astro, GameTiles.astro): name, tagline, meta line, badges and the link.
  *  langCode: link to that language version (language page); sub: a page of the game, e.g. "scoresheet/". */
 export function gameTile(game, lang, t, site, langCode = "", sub = "") {
+  if (game.brand) return game.tile; // a brand-name game (see brandGames in hubView)
   const gt = t.games?.[game.slug] ?? {};
   const players = playersText(game, t);
   return {
@@ -104,7 +107,10 @@ export function gameLink(game, lang, t, site, langCode = "") {
 }
 
 /** The functions the components call as views.<name>(…), bound to the hub's data. */
-export function hubView({ site, languages, games, categories, filters, filterLimits, hubpages, menu, guide = { articles: [] } }) {
+/** Players of a commercial game; without max (the publisher names none) "2+ players". */
+const commercialPlayers = (game, t) => (game.players.max ? playersText(game, t) : fill(t.commercial.playersFrom, { n: game.players.min }));
+
+export function hubView({ site, languages, games, categories, filters, filterLimits, hubpages, menu, guide = { articles: [] }, commercial = { games: [] }, combos = { list: [], routes: [] } }) {
   const url = (key, lang) => hubpages.url(key, lang);
   /** Label of an entry of the "Find" menu (menu.findItems.<key>.label). */
   const findLabel = (m, key) => m.findItems[key]?.label ?? "";
@@ -117,6 +123,42 @@ export function hubView({ site, languages, games, categories, filters, filterLim
   const pageUrl = (item, lang) => (item.page ? url(item.page, lang) : "");
   const moreEntry = (m, item, lang) => entry(item.icon, m.moreItems[item.label], pageUrl(item, lang), item.sub ? m.moreItems[item.sub] : "", !pageUrl(item, lang));
   const comingNames = (t, keys) => keys.map((key) => t.menu.soon[key]);
+
+  /** The brand-name games (hub/commercial/) as entries of the list pages: tags for the filters of A–Z
+   *  ("brand" plus those of gameTags) and the finished tile. */
+  const brandGames = (lang) =>
+    commercial.games.map((game) => {
+      const g = game.langs[lang.code];
+      const duration = game.minutes ? `${game.minutes} min` : "";
+      const players = { min: game.players.min, max: game.players.max ?? game.players.min };
+      const first = game.name.normalize("NFD")[0].toUpperCase();
+      return {
+        slug: `brand-${game.id}`,
+        brand: true,
+        label: game.name,
+        letter: /[A-Z]/.test(first) ? first : "#",
+        tags: [...gameTags({ category: game.category, players, duration, pages: [] }), "brand"],
+        minutes: minutesOf(duration),
+        tile: {
+          name: game.name,
+          tagline: g.tagline,
+          meta: [commercialPlayers(game, lang.t), duration].filter(Boolean).join(" · "),
+          soon: false,
+          sheet: false,
+          brand: true,
+          draft: game.draft,
+          href: `${url("commercial", lang)}${g.slug}/`,
+          hreflang: "",
+        },
+      };
+    });
+
+  /** Address of a combination page (hub/lib/combos.js), "" if the site doesn't build it. */
+  const comboUrl = (key, lang) => combos.routes.find((r) => r.key === key && r.lang.code === lang.code)?.path ?? "";
+  /** A link to a combination or a hub page: { href, label }. */
+  const pageLink = (key, lang) =>
+    comboUrl(key, lang) ? { href: comboUrl(key, lang), label: lang.t.combos[key].label } : { href: url(key, lang), label: lang.t[key]?.h1 };
+  const comboGames = (combo, lang) => filters.byLang[lang.code].filter((game) => inCombo(combo, game)).sort((a, b) => Number(a.soon) - Number(b.soon));
 
   return {
     gameHref,
@@ -144,6 +186,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
 
     /** Heading and intro of a hub page below the header row (HeadPage.astro): <key>.h1 / .sub, an article its title. */
     pageHead(route, lang) {
+      if (route?.combo) return { h1: lang.t.combos[route.key].h1, sub: lang.t.combos[route.key].sub };
+      if (route?.commercial) return { h1: route.commercial.langs[lang.code].title, sub: route.commercial.langs[lang.code].tagline };
       if (route?.article) return { h1: route.article.langs[lang.code].title, sub: route.article.langs[lang.code].description };
       const p = lang.t[route.key] ?? {};
       return { h1: p.h1, sub: p.sub };
@@ -188,6 +232,16 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         return out;
       }
       const home = { name: "Hostelgames", url: lang.url };
+      if (route.combo) {
+        const parents = [];
+        for (let key = route.combo.parent; key; key = combos.list.find((c) => c.key === key)?.parent) {
+          const link = pageLink(key, lang);
+          parents.unshift({ name: link.label, url: abs(link.href) });
+        }
+        out.push(list(gameItems(comboGames(route.combo, lang))));
+        out.push(breadcrumbList([home, ...parents, { name: lang.t.combos[route.key].h1, url: pageUrl }]));
+        return out.filter(Boolean);
+      }
       if (route.article) {
         const a = route.article.langs[lang.code];
         out.push({
@@ -207,12 +261,33 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         out.push(breadcrumbList([home, { name: lang.t.guide?.h1, url: abs(url("guide", lang)) }, { name: a.title, url: pageUrl }]));
         return out.filter(Boolean);
       }
+      if (route.commercial) {
+        const g = route.commercial.langs[lang.code];
+        return [
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: g.title,
+            description: g.description,
+            datePublished: route.commercial.date,
+            dateModified: route.commercial.checked,
+            inLanguage: g.own ? lang.htmlLang : "en",
+            url: pageUrl,
+            mainEntityOfPage: pageUrl,
+            image: site.origin + site.pathPrefix + "assets/og-image.png",
+            author: AUTHOR,
+            publisher: { "@type": "Organization", name: "Hostelgames", url: lang.url },
+          },
+          breadcrumbList([home, { name: lang.t.commercial?.h1, url: abs(url("commercial", lang)) }, { name: g.title, url: pageUrl }]),
+        ];
+      }
       const type = route.page?.type;
       if (type === "games-with-tag") out.push(list(gameItems(filters.withTag(lang.code, route.tag), route.tag === "online" ? "play/" : "")));
       if (type === "games-in-category") out.push(list(gameItems(filters.withTag(lang.code, route.tag))));
       if (type === "games-a-z") out.push(list(gameItems(filters.byLang[lang.code])));
       if (type === "games-with-scoresheet") out.push(list(gameItems(filters.withTag(lang.code, "scoresheet"), "scoresheet/")));
       if (type === "guide-overview") out.push(list(guide.articles.map((article) => ({ url: `${url("guide", lang)}${article.langs[lang.code].slug}/`, name: article.langs[lang.code].title }))));
+      if (type === "commercial-overview") out.push(list(commercial.games.map((game) => ({ url: `${url("commercial", lang)}${game.langs[lang.code].slug}/`, name: game.name }))));
       out.push(breadcrumbList([home, { name: lang.t[route.key]?.h1, url: pageUrl }]));
       out.splice(0, out.length, ...out.filter(Boolean));
       const faq = lang.t[route.key]?.faq;
@@ -252,6 +327,54 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         own: a.own,
         games: article.games.map((slug) => byLang.find((game) => game.slug === slug)).filter(Boolean),
         back: url("guide", lang),
+      };
+    },
+
+    /** Overview of the commercial games (pages/commercial-overview.astro): one card per game. */
+    commercialOverview(lang) {
+      const t = lang.t.commercial;
+      const base = url("commercial", lang);
+      const card = (game) => ({
+        href: `${base}${game.langs[lang.code].slug}/`,
+        name: game.name,
+        tagline: game.langs[lang.code].tagline,
+        meta: `${commercialPlayers(game, lang.t)} · ${fill(t.ageValue, { n: game.age })} · ${game.publisher}`,
+        draft: game.draft,
+      });
+      return {
+        cats: CATEGORIES.map((key) => ({ key, label: lang.t.categories[key].name, games: commercial.games.filter((game) => game.category === key).map(card) })),
+      };
+    },
+
+    /** Page of a commercial game (pages/commercial-game.astro): short answer, facts, the publisher's rules,
+     *  text, our games as tiles and the way back to the overview. */
+    commercialGame(route, lang) {
+      const t = lang.t.commercial;
+      const game = route.commercial;
+      const g = game.langs[lang.code];
+      const date = new Intl.DateTimeFormat(lang.htmlLang, { dateStyle: "long", timeZone: "UTC" });
+      const languageName = (code) => new Intl.DisplayNames([lang.htmlLang], { type: "language" }).of(code);
+      const byLang = filters.byLang[lang.code];
+      const facts = [
+        [t.players, commercialPlayers(game, lang.t)],
+        [t.age, fill(t.ageValue, { n: game.age })],
+        ...(game.minutes ? [[t.duration, fill(t.durationValue, { n: game.minutes })]] : []),
+        [t.publisher, game.publisher],
+      ];
+      return {
+        answer: g.answer,
+        facts,
+        rules: g.rules,
+        rulesNote: g.rulesLang ? fill(t.rulesIn, { language: languageName(g.rulesLang) }) : "",
+        rulesText: fill(t.rulesP, { publisher: game.publisher }),
+        publisherUrl: g.publisherUrl,
+        trademark: fill(t.trademark, { name: game.name }),
+        html: g.html,
+        own: g.own,
+        date: date.format(new Date(game.checked)),
+        datetime: game.checked,
+        games: game.games.map((slug) => byLang.find((own) => own.slug === slug)).filter(Boolean),
+        back: url("commercial", lang),
       };
     },
 
@@ -511,17 +634,44 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       const coming = menuCat ? [...menuCat.popularSoon, ...menuCat.more.filter((e) => e.soon).map((e) => e.soon)] : [];
       const allUrl = url("allGames", lang);
       const p = t[route.key];
+      // Subcategory "brand-name games": only where the site builds their pages (not yet on hostelgames.com)
+      const brandUrl = url("commercial", lang);
+      const brand = brandUrl ? brandGames(lang).filter((game) => game.tags.includes(route.tag)) : [];
       return {
-        nav: [["games", f.gamesNav], ["about", p.aboutNav], ["faq", f.faqNav]],
+        nav: [["games", f.gamesNav], ...(brandUrl ? [["brand", f.tags.brand]] : []), ["about", p.aboutNav], ["faq", f.faqNav]],
+        brand: brandUrl ? { list: brand, url: brandUrl } : null,
         about: p.about ?? [],
         list,
         heading: countText(f, list.length),
         soonNote: list.some((game) => game.soon),
+        combos: combos.list.filter((c) => c.parent === route.key).map((c) => pageLink(c.key, lang)),
         refine: filters.refine
+          // A filter with its own landing page is linked there (combos) instead of the filtered A–Z list
+          .filter((tag) => !combos.list.some((c) => c.parent === route.key && !c.players && !c.games && c.all?.join() === `${route.tag},${tag}`))
           .map((tag) => ({ tag, n: filters.countTags(lang.code, [route.tag, tag]) }))
           .filter((r) => r.n)
+          .concat(brand.length ? { tag: "brand", n: brand.length } : [])
           .map((r) => ({ href: `${allUrl}?c=${route.key}&f=${r.tag}`, label: f.tags[r.tag], n: r.n })),
         coming: comingNames(t, coming),
+      };
+    },
+
+    /** Landing page of a combination (pages/games-combo.astro): its text, games and related pages. */
+    gamesCombo(route, lang) {
+      const t = lang.t;
+      const combo = route.combo;
+      const list = comboGames(combo, lang);
+      const related = [
+        ...(combo.parent ? [combo.parent] : []),
+        ...combos.list.filter((c) => c.key !== combo.key && c.key !== combo.parent && (combo.parent ? c.parent === combo.parent : c.parent === combo.key)).map((c) => c.key),
+        ...(combo.also ?? []),
+      ];
+      return {
+        about: t.combos[combo.key].about,
+        list,
+        heading: countText(t.filter, list.length),
+        soonNote: list.some((game) => game.soon),
+        related: related.map((key) => pageLink(key, lang)),
       };
     },
 
@@ -534,6 +684,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       return {
         nav: [["games", f.gamesNav], ["about", p.aboutNav], ["faq", f.faqNav]],
         list,
+        combos: combos.list.filter((c) => c.all?.includes(route.tag)).map((c) => pageLink(c.key, lang)),
         heading: list.length ? countText(f, list.length) : f.gamesNav,
         // "Play online": the tiles open the game itself (page play/), not its rules
         sub: route.tag === "online" ? "play/" : "",
@@ -548,7 +699,8 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       const t = lang.t;
       // Order by playing time ("duration" in game.json, minutes [from, to]): shortest first = by the lower end, longest
       // first = by the upper end; ties by name, games without a duration always last. Rank per game in data-short/data-long.
-      const named = filters.byLang[lang.code];
+      const brand = url("commercial", lang) ? brandGames(lang) : [];
+      const named = [...filters.byLang[lang.code], ...brand].sort((a, b) => a.label.localeCompare(b.label, lang.code));
       const timed = named.filter((game) => game.minutes);
       const untimed = named.filter((game) => !game.minutes);
       const rank = (order) => new Map([...[...timed].sort(order), ...untimed].map((game, i) => [game.slug, i]));
@@ -565,7 +717,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         groups,
         nav: [...groups.map((g) => [g.id, g.letter]), ["faq", t.filter.faqNav]],
         cats: ["cards", "dice", "drinking"].map((key) => ({ key, label: t.categories[key].name })),
-        tags: filters.chips.filter((tag) => !["cards", "dice", "drinking"].includes(tag)).map((tag) => ({ tag, label: t.filter.tags[tag] })),
+        tags: [...filters.chips.filter((tag) => !CATEGORIES.includes(tag)), ...(brand.length ? ["brand"] : [])].map((tag) => ({ tag, label: t.filter.tags[tag] })),
         count: countText(t.filter, all.length),
         sorts: ["az", "short", "long"].map((key) => ({ key, label: t.allGames.sort[key] })),
       };

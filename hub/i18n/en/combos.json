@@ -1,0 +1,137 @@
+{
+  "relatedH": "Similar picks",
+  "cards3": {
+    "slug": "3-players",
+    "seoT": "Card Games for 3 Players: Rules | Hostelgames",
+    "seoD": "Three-player card games: Shithead, President, Mau-Mau, Cabo and more, with rules, playing time and the deck you need.",
+    "h1": "Card games for 3 players",
+    "sub": "Three at the table: these games work with exactly three people.",
+    "label": "3-player card games",
+    "about": [
+      "Three is an awkward number: many partnership games need four. This list only has card games you can play with exactly three people, such as shedding games like Shithead, President and Mau-Mau or memory games like Cabo and Cambio.",
+      "Check your deck: Mau-Mau and Asshole need 32 cards, Shithead, President and Cabo need 52, and Cambio adds two jokers. Each rules page says exactly what to bring."
+    ]
+  },
+  "cardsGroups": {
+    "slug": "large-groups",
+    "seoT": "Card Games for Large Groups | Hostelgames",
+    "seoD": "Card games for 7 or more: Shithead, President, Asshole and Blackjack with rules, player count and playing time.",
+    "h1": "Card games for large groups",
+    "sub": "Seven or more: card games where nobody has to sit out.",
+    "label": "Card games for large groups",
+    "about": [
+      "Seven people and you want to play cards? Most classics aren't built for that. This list only has games that take at least seven players.",
+      "From seven players, Shithead uses two decks. Expect longer waits in a big round, and explain the rules once to everyone before you deal."
+    ]
+  },
+  "drinkingCards": {
+    "slug": "card-games",
+    "seoT": "Drinking Card Games (52-Card Deck) | Hostelgames",
+    "seoD": "Drinking games with a standard 52-card deck: King’s Cup step by step, with player count, what you need and the rules.",
+    "h1": "Drinking card games",
+    "sub": "A 52-card deck, a big cup and a circle of people.",
+    "label": "Drinking card games",
+    "about": [
+      "For drinking card games, a standard 52-card deck is enough, the kind many hostels have lying around. In King’s Cup the cards form a ring around a big cup, and each card stands for a rule.",
+      "Everyone drinks what and as much as they like. Water, juice and soft drinks count just the same, and anyone can sit a round out."
+    ]
+  },
+  "drinking2": {
+    "slug": "2-players",
+    "seoT": "Drinking Games for 2 Players | Hostelgames",
+    "seoD": "Drinking games for two: our drinking games start at three players. Here is what you can play as a pair instead.",
+    "h1": "Drinking games for 2 players",
+    "sub": "Just the two of you? Honestly, most drinking games need a bigger circle.",
+    "label": "2-player drinking games",
+    "about": [
+      "Our drinking games, King’s Cup and the Mäxchen Drinking Game, are made for three or more. That’s why there is no game for exactly two here yet.",
+      "As a pair, games without drinking rules work well, for example Mäxchen with two dice and a cup, or a card game like Shithead. You’ll find them among the dice and card games for two.",
+      "Once a third person joins, you can start the drinking games. Drink what and as much as you like – water counts too."
+    ]
+  },
+  "dice2": {
+    "slug": "2-players",
+    "seoT": "Dice Games for 2 Players: Rules | Hostelgames",
+    "seoD": "Two-player dice games: Kniffel, Mäxchen and Jule with rules, playing time and the number of dice you need.",
+    "h1": "Dice games for 2 players",
+    "sub": "A few dice and one opponent are all it takes.",
+    "label": "2-player dice games",
+    "about": [
+      "Dice games are great for two: hardly any gear, quick to explain and fine on a small table. Every game here works with exactly two people.",
+      "Kniffel needs five dice and a score sheet, Mäxchen two dice and a cup, Jule just one die. Missing something? Use the online dice and, for Kniffel, the online score pad."
+    ]
+  },
+  "travel": {
+    "slug": "travel-games",
+    "seoT": "Travel Games: Card & Dice Games | Hostelgames",
+    "seoD": "Games for the road: card and dice games that only need a deck or a few dice in your backpack. With rules.",
+    "h1": "Travel games",
+    "sub": "Pocket-sized: a deck of cards or a few dice.",
+    "label": "Travel games",
+    "about": [
+      "A good travel game takes up little space and needs no power. That’s why this page lists our card and dice games: a deck or a few dice are enough for the common room, the ferry or the bus station.",
+      "Dice need a flat surface and are loud at night. Cards are quieter but blow away in the wind. Pack both if you can."
+    ]
+  },
+  "travel2": {
+    "slug": "2-players",
+    "seoT": "Travel Games for 2 Players | Hostelgames",
+    "seoD": "Travel games for two: card and dice games that take little space and work as a pair. With rules.",
+    "h1": "Travel games for 2 players",
+    "sub": "For couples, travel buddies and long waits.",
+    "label": "Travel games for 2",
+    "about": [
+      "Travelling as a pair means a lot of waiting: at the gate, on the night bus, during a rainy day at the hostel. These games work with exactly two people and only need cards or dice.",
+      "Short on time? Pick Mau-Mau, Shithead, Jule or Mäxchen. With more time, Kniffel, Cabo or Cambio fit well."
+    ]
+  },
+  "cards2": {
+    "slug": "2-players",
+    "seoT": "Card Games for 2 Players: Rules | Hostelgames",
+    "seoD": "Two-player card games: Shithead, Mau-Mau, Cabo, Cambio and Blackjack with rules, playing time and the deck you need.",
+    "h1": "Card games for 2 players",
+    "sub": "Two people, one deck: these card games work as a pair.",
+    "label": "2-player card games",
+    "about": [
+      "Many card games need a bigger group, Asshole and President for example need at least three. You can play every game on this list with just two.",
+      "For a quick round pick Shithead or Mau-Mau. Cabo and Cambio are about remembering your cards. In Blackjack one of you is the dealer and the other bets against them."
+    ]
+  },
+  "cards4": {
+    "slug": "4-players",
+    "seoT": "Card Games for 4 Players: Rules | Hostelgames",
+    "seoD": "Card games for 4 players: Doppelkopf, Schafkopf, Bridge, Shithead, President and more, with rules and playing time.",
+    "h1": "Card games for 4 players",
+    "sub": "Four at the table gives you the widest choice.",
+    "label": "4-player card games",
+    "about": [
+      "Four is the easiest number for card games: besides shedding games like Shithead, President and Mau-Mau, the big trick-taking games work too. Bridge and Schafkopf need exactly four people, Doppelkopf four or five.",
+      "Plan your time: Shithead and Mau-Mau are over in minutes, Doppelkopf and Schafkopf can fill a whole evening.",
+      "Check your deck first. Schafkopf uses 32 cards, Doppelkopf a 48-card deck with two of each card."
+    ]
+  },
+  "dice4": {
+    "slug": "4-players",
+    "seoT": "Dice Games for 4 Players: Rules | Hostelgames",
+    "seoD": "Dice games for 4 players: Kniffel, Mäxchen and Jule with rules, playing time and the number of dice you need.",
+    "h1": "Dice games for 4 players",
+    "sub": "Four people, a few dice and you’re set.",
+    "label": "4-player dice games",
+    "about": [
+      "With four, dice games get lively without long waits. Every game here works with exactly four people.",
+      "Mäxchen is all about bluffing and needs two dice and a cup. Jule gets by with one die, paper and a pen. For Kniffel take five dice and a score sheet, on paper or online."
+    ]
+  },
+  "drinking4": {
+    "slug": "4-players",
+    "seoT": "Drinking Games for 4 Players | Hostelgames",
+    "seoD": "Drinking games for 4 players: King’s Cup and the Mäxchen Drinking Game with rules, playing time and what you need.",
+    "h1": "Drinking games for 4 players",
+    "sub": "Four: small enough to hear each other, big enough for a round.",
+    "label": "4-player drinking games",
+    "about": [
+      "Both drinking games on this list work with four. King’s Cup needs a 52-card deck and a big cup, the Mäxchen Drinking Game two dice and a cup.",
+      "Everyone drinks what and as much as they like. Water, juice and soft drinks count just the same, and anyone can sit a round out."
+    ]
+  }
+}

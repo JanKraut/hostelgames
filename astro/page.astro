@@ -8,7 +8,8 @@
 //   games/<slug>/figures/<page>.astro   its special parts of rules, strategy, quick start ({ "figure": "<name>" })
 //   games/<slug>/art/<slot>.astro       its pictures in the core's blocks (slots: packages/core/lib/slots.js)
 //   games/<slug>/pages/<page>.astro     its tool pages (scoresheet, play), each in the core layout
-// The hub: hub/pages/<type>.astro, one per type of page (hub/lib/pages.js), plus hub-home (start page) and guide-article.
+// The hub: hub/pages/<type>.astro, one per type of page (hub/lib/pages.js), plus hub-home (start page), guide-article
+// and commercial-game. games-combo is the type of the pages of hub/lib/combos.js.
 import ContentPage from "../packages/core/components/ContentPage.astro";
 import Game from "../packages/core/layouts/Game.astro";
 import { CONTENT_PAGES } from "../packages/core/lib/routes.js";

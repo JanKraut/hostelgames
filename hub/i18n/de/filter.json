@@ -9,9 +9,14 @@
     "two": "Für 2 Personen",
     "groups": "Große Gruppen",
     "quick": "Schnell",
-    "scoresheet": "Online-Spielblock"
+    "scoresheet": "Online-Spielblock",
+    "brand": "Markenspiele"
   },
   "refineH": "Genauer suchen",
   "comingH": "Bald dabei",
-  "empty": "Hier ist noch kein Spiel – die ersten entstehen gerade."
+  "empty": "Hier ist noch kein Spiel – die ersten entstehen gerade.",
+  "brandBadge": "Markenspiel",
+  "brandLead": "Spiele aus dem Laden mit eigenem Material – mit Link zu den Regeln des Verlags.",
+  "brandEmpty": "In dieser Kategorie gibt es noch keine Markenspiele.",
+  "brandAll": "Alle Markenspiele"
 }

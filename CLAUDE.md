@@ -11,6 +11,8 @@ Hub hostelgames.com, jedes Spiel optional auf eigener Domain. Details: `README.m
   Teilen-Box, Sprachmenü, Footer, Tracking; dazu `site`/`languages`/Sitemap, Playwright-Konfiguration für alle Spiele
   (`config/playwright.js`), `check-i18n` und `siteTests`. Gemeinsames gehört hierher, nicht ins Spiel.
 - `hub/` hostelgames.com, listet `games/*/game.json`. **Neue Hub-Seite:** Eintrag im Seitenregister `hub/lib/pages.js` (Typ, Abschnitte, Menü/Footer) und Texte `hub/i18n/<code>/<key>.json` – keine eigene Seitendatei (eine pro Typ in `hub/pages/`). **Artikel im Guide:** `hub/guide/<id>/<code>.md`, Aufbau in `docs/vorlage-guide-artikel.md`.
+- **Markenspiele** (UNO, Skyjo …): `hub/commercial/<id>/<code>.md` – nur Link zu den Originalregeln und eigener Text,
+  nie Regeln nacherzählen. Aufbau in `docs/vorlage-markenspiel.md`.
 - `games/<slug>/` ein Spiel mit eigener `CLAUDE.md` (nur Spielregeln, feste Begriffe und
   Regeln für Besonderheiten). Welche Dateien besonders sind, steht nur im `README.md` des Spiels.
   `game.json` ist die einzige Quelle für `category`, `domain`, `status`, `languages`, `pages` und
