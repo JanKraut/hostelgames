@@ -73,6 +73,7 @@ export { default as SectionBar } from "./SectionBar.astro";
 export { default as ShareContent } from "./ShareContent.astro";
 export { default as ShareSection } from "./ShareSection.astro";
 export { default as ShitheadCard } from "./ShitheadCard.astro";
+export { default as ShitheadPile } from "./ShitheadPile.astro";
 export { default as SiteHead } from "./SiteHead.astro";
 export { default as SpecialCards } from "./SpecialCards.astro";
 export { default as Steps } from "./Steps.astro";
