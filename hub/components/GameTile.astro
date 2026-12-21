@@ -15,5 +15,6 @@ const Tag = g.soon ? "div" : "a";
   <span class="game-meta">{g.meta}
   </span>
   {g.soon ? <span class="game-soonbadge">{t.menu.soonBadge}</span> : g.sheet && <span class="game-sheet">{t.mSheet}</span>}
+  {g.brand && <span class="game-sheet">{t.filter.brandBadge}</span>}
   {g.draft && <span class="game-draft">{t.draft}</span>}
 </Tag>

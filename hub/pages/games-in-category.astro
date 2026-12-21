@@ -4,7 +4,7 @@
 // ?c=<category>&f=<tag>, only tags that at least one game of the category has) and the games of the menu that
 // don't exist yet (MENU in hub/lib/data.js: soon, popularSoon; names menu.soon). Texts under <key> (cards,
 // dice, drinking) plus the shared texts under `filter`. Games, heading, refine links: hub/lib/view.js
-// gamesInCategory; frame: ListPage.astro.
+// gamesInCategory; frame: ListPage.astro. Section "brand": the brand-name games of this category (hub/commercial/).
 import ComingSoon from "../components/ComingSoon.astro";
 import GameTiles from "../components/GameTiles.astro";
 import ListPage from "../components/ListPage.astro";
@@ -22,9 +22,12 @@ const v = views.gamesInCategory(route, lang);
     <p class="lead"><Fragment set:html={p.lead} /></p>
     <GameTiles list={v.list} />
     {v.soonNote && <p class="hubnote">{f.soonNote}</p>}
-    {v.refine.length > 0 && (<>
+    {v.refine.length + v.combos.length > 0 && (<>
     <h3 class="refine-h">{f.refineH}</h3>
     <ul class="glinks">
+      {v.combos.map((c) => (
+      <li><a class="glink" href={withPrefix(c.href)}>{c.label}</a></li>
+      ))}
       {v.refine.map((r) => (
       <li><a class="glink" href={withPrefix(r.href)}>{r.label} <small>{r.n}</small></a></li>
       ))}
@@ -32,5 +35,17 @@ const v = views.gamesInCategory(route, lang);
     </>)}
     <ComingSoon names={v.coming} />
   </section>
+  {v.brand && (
+  <section id="brand">
+    <h2>{f.tags.brand}</h2>
+    {v.brand.list.length > 0 ? (<>
+    <p class="lead">{f.brandLead}</p>
+    <GameTiles list={v.brand.list} />
+    </>) : (
+    <p class="hubnote">{f.brandEmpty}</p>
+    )}
+    <p class="guide-back"><a class="ctabtn go" href={withPrefix(v.brand.url)}>{f.brandAll}<span class="go-ic" aria-hidden="true"></span></a></p>
+  </section>
+  )}
 </ListPage>
 </Hub>

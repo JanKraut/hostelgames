@@ -24,7 +24,10 @@
  *   games-with-scoresheet  online score sheets by category
  *   guide-overview         overview of the Guide; its articles are files in hub/guide/ (hub/lib/guide.js,
  *                          page guide-article.astro)
- * Outside the register: the start page (hub-home.astro) and the Guide's articles (guide-article.astro).
+ *   commercial-overview    overview of the commercial games (UNO, Skyjo …); their pages are files in
+ *                          hub/commercial/ (hub/lib/commercial.js, page commercial-game.astro)
+ * Outside the register: the start page (hub-home.astro), the Guide's articles (guide-article.astro) and the
+ * pages of the commercial games (commercial-game.astro).
  *
  * draft: true – the page is only built in the preview (GitHub Pages), not on hostelgames.com; there the
  * menus show it with "soon" and without a link. Remove it to put the page live.
@@ -38,6 +41,7 @@ export const TYPES = [
   "games-by-language",
   "games-with-scoresheet",
   "guide-overview",
+  "commercial-overview",
 ];
 
 /**
@@ -115,6 +119,8 @@ export const PAGES = [
   { key: "drinking", type: "games-in-category", tag: "drinking" },
   // Best-of lists, comparisons, advice: one file per article in hub/guide/
   { key: "guide", type: "guide-overview" },
+  // Games from the shop: link to the publisher's rules plus our own text, one folder per game in hub/commercial/
+  { key: "commercial", type: "commercial-overview", draft: true },
 ];
 
 /** Menu "Find" (and the box "Find more games" on the filter pages, and the quick filters on the start
@@ -148,6 +154,7 @@ export const MORE_MENU = [
     items: [
       { icon: "offline", label: "offline", sub: "offlineSub", page: "offline" },
       { icon: "guide", label: "guide", sub: "guideSub", page: "guide" },
+      { icon: "sheet", label: "commercial", sub: "commercialSub", page: "commercial" },
     ],
   },
 ];

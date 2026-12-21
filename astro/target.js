@@ -40,15 +40,17 @@ function gamePaths(languages, game) {
   return [...pages, { path: "/404", route: notFound }];
 }
 
-/** Pages of the hub: start page, the pages of the register by type (hub/lib/pages.js), the Guide's articles and the 404 page. */
+/** Pages of the hub: start page, the pages of the register by type (hub/lib/pages.js), the Guide's articles, the commercial games, the combinations of filters and the 404 page. */
 function hubPaths(data) {
   const start = data.routes.start.map((route) => ({ path: route.path, route, type: "hub-home" }));
   const pages = Object.entries(data.hubpages.byType).flatMap(([type, routes]) => routes.map((route) => ({ path: route.path, route, type })));
   const articles = data.guide.routes.map((route) => ({ path: route.path, route, type: "guide-article" }));
+  const commercial = data.commercial.routes.map((route) => ({ path: route.path, route, type: "commercial-game" }));
   // 404 page (404.html): in the first language, not listed anywhere (no menu, no sitemap, always noindex).
   const lang = data.languages[0];
   const notFound = { lang, subpath: "", notFound: true, title: lang.t.notFound.seoT, description: lang.t.notFound.seoD };
-  return [...start, ...pages, ...articles, { path: "/404", route: notFound, type: "hub-notfound" }];
+  const combos = data.combos.routes.map((route) => ({ path: route.path, route, type: "games-combo" }));
+  return [...start, ...pages, ...articles, ...commercial, ...combos, { path: "/404", route: notFound, type: "hub-notfound" }];
 }
 
 function gameSite(game, where, folder) {
@@ -78,7 +80,7 @@ function hubSite(where, folder) {
   const data = hubData(site);
   const dir = join(ROOT, "hub");
   const dirs = { srcDir: dir, assets: join(dir, "assets") };
-  const { languages, hubpages, guide } = data;
+  const { languages, hubpages, guide, commercial, combos } = data;
   return {
     name: "hub",
     kind: "hub",
@@ -106,6 +108,10 @@ function hubSite(where, folder) {
         ...guide.routes
           .filter((r) => r.lang.code === "en")
           .map((r) => ({ at: r.subpaths, sources: (code) => [`hub/guide/${r.article.id}/${r.article.langs[code]?.own ? code : "en"}.md`] })),
+        ...combos.routes.filter((r) => r.lang.code === "en").map((r) => ({ at: r.subpaths, sources: (code) => [`hub/i18n/${code}/combos.json`] })),
+        ...commercial.routes
+          .filter((r) => r.lang.code === "en")
+          .map((r) => ({ at: r.subpaths, sources: (code) => [`hub/commercial/${r.commercial.id}/${r.commercial.langs[code]?.own ? code : "en"}.md`] })),
       ],
     },
   };

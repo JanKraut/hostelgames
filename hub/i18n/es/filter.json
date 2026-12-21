@@ -9,9 +9,14 @@
     "two": "Para 2 jugadores",
     "groups": "Grupos grandes",
     "quick": "Rápido",
-    "scoresheet": "Hoja de puntuación online"
+    "scoresheet": "Hoja de puntuación online",
+    "brand": "Juegos de marca"
   },
   "refineH": "Afinar la búsqueda",
   "comingH": "Próximamente",
-  "empty": "Todavía no hay juegos aquí: los primeros están en camino."
+  "empty": "Todavía no hay juegos aquí: los primeros están en camino.",
+  "brandBadge": "Juego de marca",
+  "brandLead": "Juegos de tienda con su propio material, con enlace a las reglas de la editorial.",
+  "brandEmpty": "Todavía no hay juegos de marca en esta categoría.",
+  "brandAll": "Todos los juegos de marca"
 }

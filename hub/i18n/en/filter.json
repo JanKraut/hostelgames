@@ -9,9 +9,14 @@
     "two": "For 2 players",
     "groups": "Large groups",
     "quick": "Quick",
-    "scoresheet": "Online score sheet"
+    "scoresheet": "Online score sheet",
+    "brand": "Brand-name games"
   },
   "refineH": "Narrow it down",
   "comingH": "Coming soon",
-  "empty": "No games here yet – the first ones are on their way."
+  "empty": "No games here yet – the first ones are on their way.",
+  "brandBadge": "Brand-name game",
+  "brandLead": "Shop-bought games with their own material – with a link to the publisher's rules.",
+  "brandEmpty": "There are no brand-name games in this category yet.",
+  "brandAll": "All brand-name games"
 }

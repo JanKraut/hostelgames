@@ -1,0 +1,38 @@
+---
+// Overview of the commercial games (type "commercial-overview" in hub/lib/pages.js): by category, one card per game, in the look of
+// the game tiles. The games are files in hub/commercial/<id>/<code>.md (hub/lib/commercial.js), each with its own page
+// (commercial-game.astro). Texts under `commercial`. Cards: hub/lib/view.js commercialOverview.
+import Hub from "../layouts/Hub.astro";
+const { views, lang, withPrefix } = Astro.locals.hg;
+const t = lang.t;
+const c = t.commercial;
+const v = views.commercialOverview(lang);
+---
+<Hub>
+<main class="wrap">
+  <section id="commercial-games">
+    <p class="lead">{c.lead}</p>
+  </section>
+  {v.cats.map((cat) => (
+  <section id={cat.key}>
+    <h2>{cat.label}</h2>
+    {cat.games.length ? (
+    <ul class="games guide-list">
+      {cat.games.map((game) => (
+      <li>
+        <a class="game" href={withPrefix(game.href)}>
+          <span class="game-name">{game.name}</span>
+          <span class="game-tagline">{game.tagline}</span>
+          <span class="game-meta">{game.meta}</span>
+          {game.draft && <span class="game-draft">{t.draft}</span>}
+        </a>
+      </li>
+      ))}
+    </ul>
+    ) : (
+    <p class="hubnote">{t.filter.brandEmpty}</p>
+    )}
+  </section>
+  ))}
+</main>
+</Hub>

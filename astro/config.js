@@ -71,7 +71,7 @@ const parts = (build) => ({
 
 /** Files whose change needs fresh data in dev (texts, game.json, the hub's data) – read from disk, so Vite does not
  *  see them as imports (figures.js and the .astro parts are imports of the parts module and reload by themselves). */
-const WATCHED = /\/(i18n\/.+\.json|game\.json|hub\.json|hub\/lib\/.+\.js|hub\/guide\/.+\.md|packages\/core\/(lib|data)\/.+\.js)$/;
+const WATCHED = /\/(i18n\/.+\.json|game\.json|hub\.json|hub\/lib\/.+\.js|hub\/(guide|commercial)\/.+\.md|packages\/core\/(lib|data)\/.+\.js)$/;
 
 function hostelgames(build) {
   return {

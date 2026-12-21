@@ -28,7 +28,7 @@ export const GUIDE_DIR = new URL("../guide/", import.meta.url);
 
 /** Markdown as HTML; links and pictures of the site (written from "/", e.g. /shitheadgame/de/) get the site's path
  *  prefix (withPrefix of lib/site.js) – nothing rewrites the finished page. */
-function markdownFor(withPrefix) {
+export function markdownFor(withPrefix) {
   const markdown = new MarkdownIt({ html: true, typographer: false });
   const rules = markdown.renderer.rules;
   for (const [rule, attribute] of [["link_open", "href"], ["image", "src"]]) {
