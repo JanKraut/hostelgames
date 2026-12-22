@@ -8,9 +8,11 @@
   "tags": {
     "two": "Für 2 Personen",
     "groups": "Große Gruppen",
-    "quick": "Schnell",
+    "quick": "Schnelle Spiele",
     "scoresheet": "Online-Spielblock",
-    "brand": "Markenspiele"
+    "brand": "Markenspiele",
+    "online": "Online spielen",
+    "nogear": "Ohne Karten & Würfel"
   },
   "refineH": "Genauer suchen",
   "comingH": "Bald dabei",
@@ -18,5 +20,20 @@
   "brandBadge": "Markenspiel",
   "brandLead": "Spiele aus dem Laden mit eigenem Material – mit Link zu den Regeln des Verlags.",
   "brandEmpty": "In dieser Kategorie gibt es noch keine Markenspiele.",
-  "brandAll": "Alle Markenspiele"
+  "brandAll": "Alle Markenspiele",
+  "search": "Spiel suchen …",
+  "searchLabel": "Spiel suchen",
+  "sortLabel": "Sortierung",
+  "sortBy": "Sortieren nach",
+  "filterLabel": "Filter",
+  "catLabel": "Kategorie",
+  "noMatch": "Kein Spiel passt zu deiner Auswahl.",
+  "reset": "Zurücksetzen",
+  "remove": "Filter „{name}“ entfernen",
+  "allCats": "Alle",
+  "sort": {
+    "az": "A–Z",
+    "short": "Kürzeste zuerst",
+    "long": "Längste zuerst"
+  }
 }

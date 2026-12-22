@@ -1,11 +1,12 @@
 ---
-// Main category page (type "games-in-category" in hub/lib/pages.js): card, dice or drinking games (the games come from
-// "category" in their game.json). Below the tiles: links that narrow the category down (the A–Z list with
-// ?c=<category>&f=<tag>, only tags that at least one game of the category has) and the games of the menu that
-// don't exist yet (MENU in hub/lib/data.js: soon, popularSoon; names menu.soon). Texts under <key> (cards,
-// dice, drinking) plus the shared texts under `filter`. Games, heading, refine links: hub/lib/view.js
-// gamesInCategory; frame: ListPage.astro. Section "brand": the brand-name games of this category (hub/commercial/).
+// Main category page (type "games-in-category" in hub/lib/pages.js): card, dice or drinking games (the games come
+// from "category" in their game.json). The filter toolbar (components/GameFilter.astro) starts with that category
+// chosen. Below the tiles: links to the combination pages of the category and the games of the menu that don't
+// exist yet (MENU in hub/lib/data.js: soon, popularSoon; names menu.soon). Texts under <key> (cards, dice,
+// drinking) plus the shared texts under `filter`. Games, toolbar, links: hub/lib/view.js gamesInCategory; frame:
+// ListPage.astro. Section "brand": the brand-name games of this category (hub/commercial/).
 import ComingSoon from "../components/ComingSoon.astro";
+import GameFilter from "../components/GameFilter.astro";
 import GameTiles from "../components/GameTiles.astro";
 import ListPage from "../components/ListPage.astro";
 import Hub from "../layouts/Hub.astro";
@@ -15,21 +16,19 @@ const p = t[route.key];
 const f = t.filter;
 const v = views.gamesInCategory(route, lang);
 ---
-<Hub>
+<Hub script="gamefilter.js">
 <ListPage nav={v.nav} texts={p} about={v.about}>
   <section id="games">
-    <h2>{v.heading}</h2>
     <p class="lead"><Fragment set:html={p.lead} /></p>
-    <GameTiles list={v.list} />
+    <GameFilter filter={v.filter}>
+      <GameTiles list={v.filter.games} />
+    </GameFilter>
     {v.soonNote && <p class="hubnote">{f.soonNote}</p>}
-    {v.refine.length + v.combos.length > 0 && (<>
+    {v.combos.length > 0 && (<>
     <h3 class="refine-h">{f.refineH}</h3>
     <ul class="glinks">
       {v.combos.map((c) => (
       <li><a class="glink" href={withPrefix(c.href)}>{c.label}</a></li>
-      ))}
-      {v.refine.map((r) => (
-      <li><a class="glink" href={withPrefix(r.href)}>{r.label} <small>{r.n}</small></a></li>
       ))}
     </ul>
     </>)}

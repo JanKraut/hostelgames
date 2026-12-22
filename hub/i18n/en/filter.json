@@ -8,9 +8,11 @@
   "tags": {
     "two": "For 2 players",
     "groups": "Large groups",
-    "quick": "Quick",
+    "quick": "Quick games",
     "scoresheet": "Online score sheet",
-    "brand": "Brand-name games"
+    "brand": "Brand-name games",
+    "online": "Play online",
+    "nogear": "No cards or dice"
   },
   "refineH": "Narrow it down",
   "comingH": "Coming soon",
@@ -18,5 +20,20 @@
   "brandBadge": "Brand-name game",
   "brandLead": "Shop-bought games with their own material – with a link to the publisher's rules.",
   "brandEmpty": "There are no brand-name games in this category yet.",
-  "brandAll": "All brand-name games"
+  "brandAll": "All brand-name games",
+  "search": "Search games …",
+  "searchLabel": "Search games",
+  "sortLabel": "Sort",
+  "sortBy": "Sort by",
+  "filterLabel": "Filter",
+  "catLabel": "Category",
+  "noMatch": "No game matches your selection.",
+  "reset": "Reset",
+  "remove": "Remove filter “{name}”",
+  "allCats": "All",
+  "sort": {
+    "az": "A–Z",
+    "short": "Shortest first",
+    "long": "Longest first"
+  }
 }

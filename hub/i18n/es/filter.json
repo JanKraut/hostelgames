@@ -8,9 +8,11 @@
   "tags": {
     "two": "Para 2 jugadores",
     "groups": "Grupos grandes",
-    "quick": "Rápido",
+    "quick": "Juegos rápidos",
     "scoresheet": "Hoja de puntuación online",
-    "brand": "Juegos de marca"
+    "brand": "Juegos de marca",
+    "online": "Jugar online",
+    "nogear": "Sin cartas ni dados"
   },
   "refineH": "Afinar la búsqueda",
   "comingH": "Próximamente",
@@ -18,5 +20,20 @@
   "brandBadge": "Juego de marca",
   "brandLead": "Juegos de tienda con su propio material, con enlace a las reglas de la editorial.",
   "brandEmpty": "Todavía no hay juegos de marca en esta categoría.",
-  "brandAll": "Todos los juegos de marca"
+  "brandAll": "Todos los juegos de marca",
+  "search": "Buscar un juego …",
+  "searchLabel": "Buscar un juego",
+  "sortLabel": "Ordenar",
+  "sortBy": "Ordenar por",
+  "filterLabel": "Filtros",
+  "catLabel": "Categoría",
+  "noMatch": "Ningún juego coincide con tu selección.",
+  "reset": "Restablecer",
+  "remove": "Quitar el filtro «{name}»",
+  "allCats": "Todos",
+  "sort": {
+    "az": "A–Z",
+    "short": "Más cortos primero",
+    "long": "Más largos primero"
+  }
 }

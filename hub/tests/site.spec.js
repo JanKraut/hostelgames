@@ -196,15 +196,37 @@ test.describe("all games A–Z", () => {
     const allGames = routes.page.allGames.find((r) => r.lang.code === de.code);
     await openRoute(page, allGames);
     const all = await page.locator("#games .games > li").count();
-    await page.locator('.fbtn[data-sort="short"]').click();
+    const sortBy = async (key) => {
+      await page.locator('[aria-controls="fpanel-sort"]').click();
+      await page.locator(`label:has(> [data-sort="${key}"])`).click();
+      await expect(page.locator("#fpanel-sort")).toBeHidden();
+    };
+    await sortBy("short");
     await expect(page).toHaveURL(/[?&]s=short/);
     await expect(page.locator(".az-letter:visible")).toHaveCount(0);
     const ranks = await page.locator(".az-sorted > li").evaluateAll((items) => items.map((li) => Number(li.dataset.short)));
     expect(ranks.length).toBe(all);
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
-    await page.locator('.fbtn[data-sort="az"]').click();
+    await sortBy("az");
     await expect(page.locator(".az-sorted > li")).toHaveCount(0);
     await expect(page).not.toHaveURL(/[?&]s=/);
+  });
+
+  test("a filter page starts with its filter chosen; removing the chip shows every game, search narrows it", async ({ page }) => {
+    const quick = routes.page.quick.find((r) => r.lang.code === de.code);
+    await openRoute(page, quick);
+    const all = await page.locator("#games .games > li").count();
+    const before = await page.locator("#games .games > li:visible").count();
+    expect(before).toBeLessThan(all);
+    await expect(page.locator(".fbadge")).toHaveText("1");
+    await page.locator('[data-chip="quick"]').click();
+    await expect(page.locator("#games .games > li:visible")).toHaveCount(all);
+    await expect(page).toHaveURL(/[?&]f=(&|$)/);
+    await page.locator(".fsearch-input").fill("kniffel");
+    await expect(page.locator("#games .games > li:visible")).toHaveCount(1);
+    await expect(page.locator('button[data-cat="dice"] small')).toHaveText("1");
+    await page.locator(".fsearch-input").fill("xyzxyz");
+    await expect(page.locator(".fempty")).toBeVisible();
   });
 });
 

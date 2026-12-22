@@ -1431,26 +1431,68 @@ a.hm-chip:not([href]) {
   font-weight: 700;
 }
 
-/* A–Z: filter buttons – one category (.fseg) plus any number of tags (.ftags); sort (.fsort) */
+/* Filter toolbar of the list pages (components/GameFilter.astro): search, sort and filter with their panels,
+   category buttons, chosen filters as chips. Selected = yellow (--felt), no red. */
 .fbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1rem;
-  align-items: center;
-  margin-bottom: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
 }
 
+.frow,
 .fseg,
-.ftags,
-.fsort {
+.fchips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.6rem;
+}
+
+.fchips {
+  align-items: center;
+}
+
+.fchips[hidden],
+.fchip[hidden],
+.fbadge[hidden] {
+  display: none;
+}
+
+.fsearch {
+  display: flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 0.9rem;
+  border: 1.5px solid var(--control-line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.fsearch:focus-within {
+  outline: 2px solid var(--gold-line);
+}
+
+.fsearch-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
 }
 
 .fbtn {
-  padding: 0.5rem 0.95rem;
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-btn);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -1458,30 +1500,145 @@ a.hm-chip:not([href]) {
   cursor: pointer;
 }
 
-.fseg .fbtn,
-.ftags .fbtn,
-.fsort .fbtn {
-  border: 1.5px solid var(--control-line);
-  border-radius: var(--radius-btn);
+.fbtn small {
+  color: var(--muted);
+}
+
+.fbtn:hover,
+.fbtn[aria-expanded="true"],
+.fpop-btn:has(.fbadge:not([hidden])) {
+  border-color: var(--gold-line);
 }
 
 .fbtn[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: var(--felt);
+  background: var(--felt);
+  color: var(--on-felt);
 }
 
-.fbtn:focus-visible {
+.fbtn[aria-pressed="true"] small {
+  color: var(--on-felt-soft);
+}
+
+.fbtn:focus-visible,
+.fchip:focus-visible,
+.freset:focus-visible {
   outline: 2px solid var(--gold-line);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
-.fsort {
-  align-items: center;
+.fpop {
+  position: relative;
+  display: flex;
 }
 
-.fsort-label {
+.fpop-btn {
+  flex: 1;
+}
+
+.fbadge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-btn);
+  background: var(--felt);
+  color: var(--on-felt);
+  font-size: 0.8rem;
+}
+
+.fpanel {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  z-index: 20;
+  display: grid;
+  gap: 0.2rem;
+  width: max-content;
+  min-width: 13rem;
+  margin: 0;
+  padding: 0.6rem;
+  border: 0;
+  border-radius: var(--radius-box);
+  background: var(--surface);
+  box-shadow: var(--shadow-menu);
+}
+
+.fpop-end .fpanel {
+  right: 0;
+  left: auto;
+}
+
+.fpanel[hidden] {
+  display: none;
+}
+
+.fpanel legend {
+  float: left;
+  width: 100%;
+  padding: 0.3rem 0.6rem;
   color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fopt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  clear: left;
+  padding: 0.55rem 0.6rem;
+  border-radius: var(--radius-card);
   font-weight: 700;
+  cursor: pointer;
+}
+
+.fopt:hover,
+.fopt:has(:checked) {
+  background: var(--summary-hover);
+  color: var(--ink-strong);
+}
+
+.fopt input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+.fchip {
+  padding: 0.35rem 0.8rem;
+  border: 1.5px solid var(--gold-line);
+  border-radius: var(--radius-btn);
+  background: var(--summary-hover);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.freset {
+  padding: 0.35rem 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--gold-line);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+@media (max-width: 40rem) {
+  .fsearch {
+    flex-basis: 100%;
+  }
+
+  .fpop {
+    flex: 1;
+  }
 }
 
 .az-sorted {

@@ -123,6 +123,52 @@ export function hubView({ site, languages, games, categories, filters, filterLim
   const pageUrl = (item, lang) => (item.page ? url(item.page, lang) : "");
   const moreEntry = (m, item, lang) => entry(item.icon, m.moreItems[item.label], pageUrl(item, lang), item.sub ? m.moreItems[item.sub] : "", !pageUrl(item, lang));
   const comingNames = (t, keys) => keys.map((key) => t.menu.soon[key]);
+  /** Ranks by playing time ("duration" in game.json, minutes [from, to]) of a list in name order, written to
+   *  data-short / data-long of each tile: shortest first = by the lower end, longest first = by the upper end; ties by
+   *  name, games without a duration always last. */
+  const ranks = (named) => {
+    const timed = named.filter((game) => game.minutes);
+    const untimed = named.filter((game) => !game.minutes);
+    const rank = (order) => new Map([...[...timed].sort(order), ...untimed].map((game, i) => [game.slug, i]));
+    const short = rank((a, b) => a.minutes[0] - b.minutes[0] || a.minutes[1] - b.minutes[1]);
+    const long = rank((a, b) => b.minutes[1] - a.minutes[1] || b.minutes[0] - a.minutes[0]);
+    return (game) => ({ short: short.get(game.slug), long: long.get(game.slug) });
+  };
+  /**
+   * Filter toolbar of the list pages (components/GameFilter.astro, assets/gamefilter.js): search, sort, filter by
+   * tags, one button per category. cat / tag = what the page has chosen from the start; sub = page of the games
+   * with that tag the tiles link to; list = the games (default: every game, live ones first). games = the whole
+   * list, those outside the choice hidden until the visitor removes the filter; shown = those of the choice.
+   */
+  const gameFilter = (lang, { cat = "", tag = "", sub = "", list = filters.withTags(lang.code, []) } = {}) => {
+    const f = lang.t.filter;
+    const rank = ranks([...list].sort((a, b) => a.label.localeCompare(b.label, lang.code)));
+    const hasTag = (game) => !tag || game.tags.includes(tag);
+    const games = list.map((game) => ({
+      ...game,
+      rank: rank(game),
+      sub: tag && game.tags.includes(tag) ? sub : "",
+      hidden: !(hasTag(game) && (!cat || game.tags.includes(cat))),
+    }));
+    const shown = games.filter((game) => !game.hidden);
+    return {
+      cat,
+      tag,
+      games,
+      shown,
+      count: countText(f, shown.length),
+      cats: ["", ...CATEGORIES].map((key) => ({
+        key,
+        label: key ? lang.t.categories[key].name : f.allCats,
+        n: list.filter((game) => hasTag(game) && (!key || game.tags.includes(key))).length,
+      })),
+      // Only tags that some game of the list has (and the page's own, even if it is still empty)
+      tags: [...filters.chips, "brand"]
+        .filter((key) => !CATEGORIES.includes(key) && (key === tag || list.some((game) => game.tags.includes(key))))
+        .map((key) => ({ tag: key, label: f.tags[key], remove: fill(f.remove, { name: f.tags[key] }) })),
+      sorts: ["az", "short", "long"].map((key) => ({ key, label: f.sort[key] })),
+    };
+  };
 
   /** The brand-name games (hub/commercial/) as entries of the list pages: tags for the filters of A–Z
    *  ("brand" plus those of gameTags) and the finished tile. */
@@ -629,10 +675,9 @@ export function hubView({ site, languages, games, categories, filters, filterLim
     gamesInCategory(route, lang) {
       const t = lang.t;
       const f = t.filter;
-      const list = filters.withTag(lang.code, route.tag);
+      const filter = gameFilter(lang, { cat: route.tag });
       const menuCat = menu.categories.find((c) => c.key === route.key);
       const coming = menuCat ? [...menuCat.popularSoon, ...menuCat.more.filter((e) => e.soon).map((e) => e.soon)] : [];
-      const allUrl = url("allGames", lang);
       const p = t[route.key];
       // Subcategory "brand-name games": only where the site builds their pages (not yet on hostelgames.com)
       const brandUrl = url("commercial", lang);
@@ -641,17 +686,9 @@ export function hubView({ site, languages, games, categories, filters, filterLim
         nav: [["games", f.gamesNav], ...(brandUrl ? [["brand", f.tags.brand]] : []), ["about", p.aboutNav], ["faq", f.faqNav]],
         brand: brandUrl ? { list: brand, url: brandUrl } : null,
         about: p.about ?? [],
-        list,
-        heading: countText(f, list.length),
-        soonNote: list.some((game) => game.soon),
+        filter,
+        soonNote: filter.shown.some((game) => game.soon),
         combos: combos.list.filter((c) => c.parent === route.key).map((c) => pageLink(c.key, lang)),
-        refine: filters.refine
-          // A filter with its own landing page is linked there (combos) instead of the filtered A–Z list
-          .filter((tag) => !combos.list.some((c) => c.parent === route.key && !c.players && !c.games && c.all?.join() === `${route.tag},${tag}`))
-          .map((tag) => ({ tag, n: filters.countTags(lang.code, [route.tag, tag]) }))
-          .filter((r) => r.n)
-          .concat(brand.length ? { tag: "brand", n: brand.length } : [])
-          .map((r) => ({ href: `${allUrl}?c=${route.key}&f=${r.tag}`, label: f.tags[r.tag], n: r.n })),
         coming: comingNames(t, coming),
       };
     },
@@ -680,15 +717,13 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       const t = lang.t;
       const f = t.filter;
       const p = t[route.key];
-      const list = filters.withTag(lang.code, route.tag);
+      // "Play online": the tiles of games with that tag open the game itself (page play/), not its rules
+      const filter = gameFilter(lang, { tag: route.tag, sub: route.tag === "online" ? "play/" : "" });
       return {
         nav: [["games", f.gamesNav], ["about", p.aboutNav], ["faq", f.faqNav]],
-        list,
+        filter,
         combos: combos.list.filter((c) => c.all?.includes(route.tag)).map((c) => pageLink(c.key, lang)),
-        heading: list.length ? countText(f, list.length) : f.gamesNav,
-        // "Play online": the tiles open the game itself (page play/), not its rules
-        sub: route.tag === "online" ? "play/" : "",
-        soonNote: list.some((game) => game.soon),
+        soonNote: filter.shown.some((game) => game.soon),
         coming: comingNames(t, route.page?.soon ?? []),
         about: (p.about ?? []).map((para) => fill(para, { max: filterLimits.quickMax, min: filterLimits.groupMin })),
       };
@@ -697,30 +732,17 @@ export function hubView({ site, languages, games, categories, filters, filterLim
     /** All games A–Z (pages/games-a-z.astro): letters with their games, filter and sort buttons, count. */
     gamesAZ(lang) {
       const t = lang.t;
-      // Order by playing time ("duration" in game.json, minutes [from, to]): shortest first = by the lower end, longest
-      // first = by the upper end; ties by name, games without a duration always last. Rank per game in data-short/data-long.
       const brand = url("commercial", lang) ? brandGames(lang) : [];
       const named = [...filters.byLang[lang.code], ...brand].sort((a, b) => a.label.localeCompare(b.label, lang.code));
-      const timed = named.filter((game) => game.minutes);
-      const untimed = named.filter((game) => !game.minutes);
-      const rank = (order) => new Map([...[...timed].sort(order), ...untimed].map((game, i) => [game.slug, i]));
-      const short = rank((a, b) => a.minutes[0] - b.minutes[0] || a.minutes[1] - b.minutes[1]);
-      const long = rank((a, b) => b.minutes[1] - a.minutes[1] || b.minutes[0] - a.minutes[0]);
-      const all = named.map((game) => ({ ...game, rank: { short: short.get(game.slug), long: long.get(game.slug) } }));
+      const filter = gameFilter(lang, { list: named });
+      const all = filter.games;
       const groups = [];
       for (const game of all) {
         const group = groups.find((g) => g.letter === game.letter);
         if (group) group.games.push(game);
         else groups.push({ letter: game.letter, id: `letter-${game.letter === "#" ? "num" : game.letter.toLowerCase()}`, games: [game] });
       }
-      return {
-        groups,
-        nav: [...groups.map((g) => [g.id, g.letter]), ["faq", t.filter.faqNav]],
-        cats: ["cards", "dice", "drinking"].map((key) => ({ key, label: t.categories[key].name })),
-        tags: [...filters.chips.filter((tag) => !CATEGORIES.includes(tag)), ...(brand.length ? ["brand"] : [])].map((tag) => ({ tag, label: t.filter.tags[tag] })),
-        count: countText(t.filter, all.length),
-        sorts: ["az", "short", "long"].map((key) => ({ key, label: t.allGames.sort[key] })),
-      };
+      return { filter, groups, nav: [...groups.map((g) => [g.id, g.letter]), ["faq", t.filter.faqNav]] };
     },
 
     /** Games by number of players (pages/games-by-players.astro): section bar and one section per number. */

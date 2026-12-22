@@ -1,0 +1,55 @@
+---
+// Filter toolbar of the list pages (All games A–Z, category and filter pages): row 1 search, sort and filter (both
+// open a small panel), row 2 one button per category, row 3 the chosen filters as removable chips. Below it the
+// count, the page's tiles (content) and the note when nothing matches. Script: assets/gamefilter.js (the page
+// loads it). filter = views.…(…).filter (hub/lib/view.js gameFilter); texts under `filter`. Without JavaScript
+// the toolbar is hidden and the page shows its own choice.
+import Icon from "./Icon.astro";
+const { filter: v } = Astro.props;
+const f = Astro.locals.hg.t.filter;
+---
+<div class="gfilter" data-cat={v.cat} data-tags={v.tag} data-count={f.count} data-count-one={f.countOne} data-empty={f.empty} data-no-match={f.noMatch}>
+  <div class="fbar js-only">
+    <div class="frow">
+      <label class="fsearch">
+        <Icon name="search" />
+        <input type="search" class="fsearch-input" placeholder={f.search} aria-label={f.searchLabel} autocomplete="off" />
+      </label>
+      <div class="fpop">
+        <button type="button" class="fbtn fpop-btn" aria-expanded="false" aria-controls="fpanel-sort"><Icon name="sort" />{f.sortLabel}</button>
+        <fieldset class="fpanel" id="fpanel-sort" hidden>
+          <legend>{f.sortBy}</legend>
+          {v.sorts.map((s) => (
+          <label class="fopt"><input type="radio" name="sort" data-sort={s.key} checked={s.key === "az"} /> {s.label}</label>
+          ))}
+        </fieldset>
+      </div>
+      <div class="fpop fpop-end">
+        <button type="button" class="fbtn fpop-btn" aria-expanded="false" aria-controls="fpanel-filter"><Icon name="filter" />{f.filterLabel} <span class="fbadge" hidden={!v.tag}>{v.tag ? 1 : 0}</span></button>
+        <fieldset class="fpanel" id="fpanel-filter" hidden>
+          <legend>{f.filterLabel}</legend>
+          {v.tags.map((c) => (
+          <label class="fopt"><input type="checkbox" data-tag={c.tag} checked={c.tag === v.tag} /> {c.label}</label>
+          ))}
+        </fieldset>
+      </div>
+    </div>
+    <div class="fseg" role="group" aria-label={f.catLabel}>
+      {v.cats.map((c) => (
+      <button type="button" class="fbtn" data-cat={c.key} aria-pressed={String(c.key === v.cat)}>{c.label} <small>{c.n}</small></button>
+      ))}
+    </div>
+    <div class="fchips" hidden={!v.tag}>
+      {v.tags.map((c) => (
+      <button type="button" class="fchip" data-chip={c.tag} aria-label={c.remove} hidden={c.tag !== v.tag}>{c.label} <span aria-hidden="true">×</span></button>
+      ))}
+      <button type="button" class="freset js-reset">{f.reset}</button>
+    </div>
+  </div>
+  <p class="fcount" aria-live="polite">{v.count}</p>
+  <slot />
+  <div class="fempty" hidden={v.shown.length > 0}>
+    <p>{f.empty}</p>
+    <button type="button" class="ctabtn js-reset js-only">{f.reset}</button>
+  </div>
+</div>
