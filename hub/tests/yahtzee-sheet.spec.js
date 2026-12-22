@@ -30,6 +30,15 @@ for (const route of routes) {
   });
 }
 
+test("listed on the page Online score sheets, with the dice games", async ({ page }) => {
+  for (const route of routes) {
+    const overview = data.routes.page.sheets.find((r) => r.lang.code === route.lang.code);
+    await open(page, overview.lang, overview.subpath);
+    const tile = page.locator("#dice a.game", { hasText: "Yahtzee" });
+    await expect(tile).toHaveAttribute("href", new RegExp(`${route.path}$`));
+  }
+});
+
 test("Yahtzee bonus: only with 50 in the Yahtzee box, adds to the totals, undo, saved", async ({ page }) => {
   const route = routes.find((r) => r.lang.code === "de");
   const s = route.lang.t.yahtzeeSheet.sheet;
