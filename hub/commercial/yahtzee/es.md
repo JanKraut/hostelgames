@@ -15,4 +15,4 @@ Sí, sobre todo para un grupo pequeño en una mesa más bien tranquila. Todo va 
 
 ## Qué meter en la mochila
 
-Si la caja se queda en casa, bastan cinco dados y algo para apuntar. Imprimid antes nuestra [hoja de puntuación](/es/para-imprimir/) o apuntad en el móvil con el [bloc de puntos online](/kniffel/es/scoresheet/).
+Si la caja se queda en casa, bastan cinco dados y algo para apuntar. Imprimid antes nuestra [hoja de puntuación](/es/para-imprimir/) o apuntad en el móvil con el [bloc de puntos para Yahtzee](/es/hoja-de-puntuacion-yahtzee/).

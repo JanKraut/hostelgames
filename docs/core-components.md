@@ -194,7 +194,7 @@ Erscheint automatisch am Ende der Regelseite, sobald `quiz.json` Fragen hat oder
   ```
 
   Zusatztexte für das Skript als `<ScoreSheet extra={{ … }} />`.
-- Regeln: `startSheet(rules)` aus `./core/scoresheet.js`; für Rundenblöcke `roundsRules(config)` oder `cardRoundsRules(config)` aus `./core/scoresheet-rounds.js`.
+- Regeln: `startSheet(rules)` aus `./core/scoresheet.js`; für den Würfelblock (13 Felder) `diceRules({ id })` aus `./core/scoresheet-dice.js`; für Rundenblöcke `roundsRules(config)` oder `cardRoundsRules(config)` aus `./core/scoresheet-rounds.js`.
 
 ## Spiel gegen Bots (`pages/play.astro` + `assets/game/`) – nur auf ausdrückliche Ansage von Jan
 

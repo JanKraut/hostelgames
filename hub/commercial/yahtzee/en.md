@@ -23,4 +23,4 @@ If someone at the table says Kniffel or Yatzy: our article [Kniffel vs Yahtzee](
 
 ## What to pack
 
-Five dice and something to score on are enough if the box stays at home. Print our [score sheet](/printables/) before you leave, or keep score on your phone with the [Kniffel score pad](/kniffel/scoresheet/).
+Five dice and something to score on are enough if the box stays at home. Print our [score sheet](/printables/) before you leave, or keep score on your phone with the [Yahtzee score sheet](/yahtzee-score-sheet/).

@@ -199,6 +199,32 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     });
 
+  /** Score sheets of the hub for brand-name games (they have no folder in games/): extra tiles of the page
+   *  "Online score sheets", only if the site builds the score sheet's page. */
+  const brandSheets = (lang) => {
+    const href = url("yahtzeeSheet", lang);
+    if (!href) return [];
+    const brand = commercial.games.find((game) => game.id === "yahtzee");
+    return [
+      {
+        brand: true,
+        category: "dice",
+        tags: ["dice", "scoresheet"],
+        tile: {
+          name: "Yahtzee",
+          tagline: brand?.langs[lang.code].tagline ?? lang.t.yahtzeeSheet.sub,
+          meta: playersText({ players: { min: 1, max: 8 } }, lang.t),
+          soon: false,
+          sheet: true,
+          brand: true,
+          draft: Boolean(hubpages.list.find((page) => page.key === "yahtzeeSheet")?.draft),
+          href,
+          hreflang: "",
+        },
+      },
+    ];
+  };
+
   /** Address of a combination page (hub/lib/combos.js), "" if the site doesn't build it. */
   const comboUrl = (key, lang) => combos.routes.find((r) => r.key === key && r.lang.code === lang.code)?.path ?? "";
   /** A link to a combination or a hub page: { href, label }. */
@@ -331,7 +357,10 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       if (type === "games-with-tag") out.push(list(gameItems(filters.withTag(lang.code, route.tag), route.tag === "online" ? "play/" : "")));
       if (type === "games-in-category") out.push(list(gameItems(filters.withTag(lang.code, route.tag))));
       if (type === "games-a-z") out.push(list(gameItems(filters.byLang[lang.code])));
-      if (type === "games-with-scoresheet") out.push(list(gameItems(filters.withTag(lang.code, "scoresheet"), "scoresheet/")));
+      if (type === "games-with-scoresheet") {
+        const brand = brandSheets(lang).map((game) => ({ url: game.tile.href, name: game.tile.name }));
+        out.push(list([...gameItems(filters.withTag(lang.code, "scoresheet"), "scoresheet/"), ...brand]));
+      }
       if (type === "guide-overview") out.push(list(guide.articles.map((article) => ({ url: `${url("guide", lang)}${article.langs[lang.code].slug}/`, name: article.langs[lang.code].title }))));
       if (type === "commercial-overview") out.push(list(commercial.games.map((game) => ({ url: `${url("commercial", lang)}${game.langs[lang.code].slug}/`, name: game.name }))));
       out.push(breadcrumbList([home, { name: lang.t[route.key]?.h1, url: pageUrl }]));
@@ -569,6 +598,19 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
+    /** Yahtzee score sheet (HubFigures.astro yahtzeeSheet): texts of the score sheet, field names, the link to
+     *  the page of the brand-name game (only if the site builds it) and the trademark note. */
+    yahtzeeSheet(lang) {
+      const page = lang.t.yahtzeeSheet;
+      const brand = commercial.games.find((game) => game.id === "yahtzee");
+      return {
+        texts: page.sheet,
+        extra: { fields: page.fields },
+        rules: brand ? { href: `${url("commercial", lang)}${brand.langs[lang.code].slug}/`, label: page.rulesLink } : null,
+        trademark: fill(lang.t.commercial.trademark, { name: "Yahtzee" }),
+      };
+    },
+
     /** Online dice tool (HubFigures.astro diceOnlineTool): game presets from game.json ("dice") and
      *  the JSON payload read by assets/dice-online.js (#dice-config). */
     diceOnline(lang) {
@@ -776,7 +818,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       const t = lang.t;
       const cats = ["cards", "dice", "drinking"]
         .filter((c) => filters.countTags(lang.code, [c, "scoresheet"]))
-        .map((c) => ({ key: c, label: t.categories[c].name, games: filters.withTags(lang.code, [c, "scoresheet"]) }));
+        .map((c) => ({ key: c, label: t.categories[c].name, games: [...filters.withTags(lang.code, [c, "scoresheet"]), ...brandSheets(lang).filter((game) => game.category === c)] }));
       return {
         cats,
         nav: [...cats.map((c) => [c.key, c.label]), ["about", t.sheets.aboutNav], ["faq", t.filter.faqNav]],

@@ -1,0 +1,80 @@
+{
+  "slug": "hoja-de-puntuacion-yahtzee",
+  "seoT": "Hoja de Yahtzee online, hasta 8 jugadores | Hostelgames",
+  "seoD": "Hoja de puntuación de Yahtzee en el navegador: toca para anotar y las sumas y bonus se calculan solos. Gratis, sin registro, en tu dispositivo.",
+  "h1": "Hoja de puntuación de Yahtzee",
+  "sub": "La hoja de Yahtzee en tu navegador, para 1 a 8 jugadores. Las sumas y los bonus se calculan solos.",
+  "sheetNav": "Hoja",
+  "faqNav": "FAQ",
+  "faqH": "Preguntas frecuentes",
+  "rulesLink": "Reglas oficiales de Yahtzee",
+  "faq": [
+    {
+      "q": "¿Cómo anoto otro Yahtzee?",
+      "a": "Toca el signo más en la fila «Bonus Yahtzee». Aparece cuando tu casilla de Yahtzee tiene 50. Después rellena como siempre una casilla libre con la misma tirada. La regla del comodín de las reglas oficiales indica cuál puedes usar."
+    },
+    {
+      "q": "¿Dónde se guardan los puntos?",
+      "a": "Solo en este navegador de tu dispositivo. No se envía nada y no necesitas cuenta."
+    },
+    {
+      "q": "¿Sirve también para Kniffel?",
+      "a": "Las casillas son las mismas; esta hoja añade el bonus de Yahtzee de 100 puntos. Kniffel tiene su propia hoja."
+    }
+  ],
+  "fields": {
+    "ones": "Unos",
+    "twos": "Doses",
+    "threes": "Treses",
+    "fours": "Cuatros",
+    "fives": "Cincos",
+    "sixes": "Seises",
+    "three": "Trío",
+    "four": "Póker",
+    "full": "Full",
+    "small": "Escalera corta",
+    "large": "Escalera larga",
+    "kniffel": "Yahtzee",
+    "chance": "Chance"
+  },
+  "sheet": {
+    "h1": "Hoja de Yahtzee",
+    "running": "En curso · ronda {round} de 13",
+    "round": "Ronda {round} de 13",
+    "upper": "Parte superior",
+    "lower": "Parte inferior",
+    "upperSum": "Total superior",
+    "bonus": "Bonus",
+    "bonusHint": "35 desde 63 puntos",
+    "hintFull": "3 iguales + 2 iguales",
+    "hintSmall": "4 seguidos",
+    "hintLarge": "5 seguidos",
+    "hintKniffel": "5 iguales",
+    "hintChance": "suma de todos los dados",
+    "bonusLeft": "faltan {n}",
+    "lowerSum": "Total inferior",
+    "total": "Total",
+    "cellLabel": "{field} de {name}",
+    "upperQ": "¿Cuántos dados muestran un {n}?",
+    "countPoints": "{k} dados, {points} puntos",
+    "tripleQ": "Al menos tres dados muestran el mismo número. Anota la suma de los cinco dados.",
+    "sumQ": "Vale cualquier tirada. Anota la suma de los cinco dados.",
+    "sumInvalid": "Escribe un número del 5 al 30.",
+    "quadQ": "Al menos cuatro dados muestran el mismo número. Sumas los cinco dados.",
+    "quadFour": "¿Qué número sale cuatro veces?",
+    "quadFifth": "¿Y el quinto dado?",
+    "quadTotal": "4 × {four} + {fifth} = {n} puntos",
+    "quadMissing": "Elige los dos dados.",
+    "fixedQ": "¿Conseguido?",
+    "got": "Conseguido ({points})",
+    "strike": "Tachar (0)",
+    "clear": "Vaciar casilla",
+    "none": "ninguno",
+    "breakdown": "Superior {upper} · Bonus {bonus} · Inferior {lower}",
+    "extraBonus": "Bonus Yahtzee",
+    "extraBonusHint": "100 por cada Yahtzee extra",
+    "extraBonusQ": "¿Has sacado otro Yahtzee? Anota el bonus y después rellena una casilla libre con esta tirada.",
+    "extraBonusAdd": "Anotar bonus (+{points})",
+    "extraBonusRemove": "Quitar uno"
+  }
+}

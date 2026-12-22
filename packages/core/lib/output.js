@@ -27,8 +27,8 @@ export const CORE_ASSETS = join(CORE, "assets");
 const CSS_DIR = join(CORE_ASSETS, "css");
 
 // Files of assets/ that are published as they are (to assets/core/<name>); service-worker-template.js is a template (→ sw.js).
-// sheet.css only for games with a score sheet, play.js / play.css only for games with a game against bots.
-const PUBLISHED = ["core.js", "browser.js", "dice.js", "share.js", "quiz.js", "quiz-list.js", "quiz-types.js", "scoresheet.js", "scoresheet-rounds.js", "css/sheet.css", "play.js", "css/play.css"];
+// sheet.css only for games with a score sheet (and the hub, whose Yahtzee score sheet uses it), play.js / play.css only for games with a game against bots.
+const PUBLISHED = ["core.js", "browser.js", "dice.js", "share.js", "quiz.js", "quiz-list.js", "quiz-types.js", "scoresheet.js", "scoresheet-rounds.js", "scoresheet-dice.js", "css/sheet.css", "play.js", "css/play.css"];
 const ONLY_WITH = { "css/sheet.css": "scoresheet", "css/play.css": "play", "play.js": "play" };
 
 /** Folders of a site: its own folder (srcDir: root files like favicon.ico) and its assets/
@@ -67,7 +67,7 @@ export const hasOwnManifest = ({ srcDir }) => existsSync(join(srcDir, "manifest.
 export function copiedFiles(site, dirs = siteDirs()) {
   const { srcDir, assets } = dirs;
   const pages = site.game?.pages ?? [];
-  const files = PUBLISHED.filter((file) => !ONLY_WITH[file] || pages.includes(ONLY_WITH[file])).map((file) => [join(CORE_ASSETS, file), `assets/core/${file.split("/").pop()}`]);
+  const files = PUBLISHED.filter((file) => !ONLY_WITH[file] || pages.includes(ONLY_WITH[file]) || (!site.game && file === "css/sheet.css")).map((file) => [join(CORE_ASSETS, file), `assets/core/${file.split("/").pop()}`]);
   // QR code library (MIT) for the share box
   files.push([require.resolve("qrcode-generator"), "assets/core/qrcode.js"]);
   for (const [file, source] of fontFiles(fonts)) files.push([source, `assets/core/fonts/${file}`]);

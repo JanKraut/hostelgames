@@ -114,6 +114,18 @@ export const PAGES = [
     ],
     next: { h: "nextH", p: "nextP", btn: "nextBtn", page: "dice" },
   },
+  // Score sheet for the brand-name game Yahtzee (same boxes as Kniffel, plus 100 per further Yahtzee)
+  {
+    key: "yahtzeeSheet",
+    type: "info-page",
+    draft: true,
+    script: "yahtzee-sheet.js",
+    style: "core/sheet.css",
+    sections: [
+      { id: "sheet", nav: "sheetNav", figure: "yahtzeeSheet" },
+      "faq",
+    ],
+  },
   { key: "cards", type: "games-in-category", tag: "cards" },
   { key: "dice", type: "games-in-category", tag: "dice" },
   { key: "drinking", type: "games-in-category", tag: "drinking" },
