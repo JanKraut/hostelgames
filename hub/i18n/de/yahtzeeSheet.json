@@ -1,0 +1,80 @@
+{
+  "slug": "yahtzee-block",
+  "seoT": "Yahtzee-Block online: bis 8 Spieler | Hostelgames",
+  "seoD": "Yahtzee-Block im Browser: Punkte antippen, Summen, oberer Bonus und Yahtzee-Bonus rechnen sich selbst. Kostenlos, ohne Anmeldung, auf deinem Gerät.",
+  "h1": "Yahtzee-Block online",
+  "sub": "Der Punkteblock für Yahtzee im Browser, für 1 bis 8 Spieler. Summen und Boni rechnet er für dich aus.",
+  "sheetNav": "Block",
+  "faqNav": "FAQ",
+  "faqH": "Häufige Fragen",
+  "rulesLink": "Offizielle Yahtzee-Regeln",
+  "faq": [
+    {
+      "q": "Wie trage ich einen weiteren Yahtzee ein?",
+      "a": "Tippe in der Zeile „Yahtzee-Bonus“ auf das Plus. Das geht, sobald dein Yahtzee-Feld mit 50 belegt ist. Danach füllst du für denselben Wurf wie gewohnt ein freies Feld aus. Welches erlaubt ist, regelt die Joker-Regel in der Anleitung."
+    },
+    {
+      "q": "Wo werden die Punkte gespeichert?",
+      "a": "Nur in diesem Browser auf deinem Gerät. Es wird nichts übertragen und du brauchst kein Konto."
+    },
+    {
+      "q": "Kann ich damit auch Kniffel spielen?",
+      "a": "Die Felder sind gleich, nur der Yahtzee-Bonus von 100 Punkten kommt dazu. Für Kniffel gibt es einen eigenen Block."
+    }
+  ],
+  "fields": {
+    "ones": "Einser",
+    "twos": "Zweier",
+    "threes": "Dreier",
+    "fours": "Vierer",
+    "fives": "Fünfer",
+    "sixes": "Sechser",
+    "three": "Dreierpasch",
+    "four": "Viererpasch",
+    "full": "Full House",
+    "small": "Kleine Straße",
+    "large": "Große Straße",
+    "kniffel": "Yahtzee",
+    "chance": "Chance"
+  },
+  "sheet": {
+    "h1": "Yahtzee-Block",
+    "running": "Läuft · Runde {round} von 13",
+    "round": "Runde {round} von 13",
+    "upper": "Oberer Teil",
+    "lower": "Unterer Teil",
+    "upperSum": "Summe oben",
+    "bonus": "Bonus",
+    "bonusHint": "35 ab 63 Punkten",
+    "hintFull": "3 gleiche + 2 gleiche",
+    "hintSmall": "4 in Folge",
+    "hintLarge": "5 in Folge",
+    "hintKniffel": "5 gleiche",
+    "hintChance": "Summe aller Würfel",
+    "bonusLeft": "noch {n}",
+    "lowerSum": "Summe unten",
+    "total": "Gesamt",
+    "cellLabel": "{field} für {name}",
+    "upperQ": "Wie viele Würfel zeigen eine {n}?",
+    "countPoints": "{k} Würfel, {points} Punkte",
+    "tripleQ": "Mindestens drei Würfel zeigen die gleiche Zahl. Trag die Summe aller fünf Würfel ein.",
+    "sumQ": "Jeder Wurf zählt. Trag die Summe aller fünf Würfel ein.",
+    "sumInvalid": "Gib eine Zahl von 5 bis 30 ein.",
+    "quadQ": "Mindestens vier Würfel zeigen die gleiche Zahl. Du bekommst die Summe aller fünf Würfel.",
+    "quadFour": "Welche Zahl liegt viermal?",
+    "quadFifth": "Und der fünfte Würfel?",
+    "quadTotal": "4 × {four} + {fifth} = {n} Punkte",
+    "quadMissing": "Wähle beide Würfel.",
+    "fixedQ": "Geschafft?",
+    "got": "Geschafft ({points})",
+    "strike": "Streichen (0)",
+    "clear": "Feld leeren",
+    "none": "keine",
+    "breakdown": "Oben {upper} · Bonus {bonus} · Unten {lower}",
+    "extraBonus": "Yahtzee-Bonus",
+    "extraBonusHint": "100 je weiterem Yahtzee",
+    "extraBonusQ": "Noch ein Yahtzee gewürfelt? Trag den Bonus ein und fülle danach ein freies Feld für diesen Wurf.",
+    "extraBonusAdd": "Bonus eintragen (+{points})",
+    "extraBonusRemove": "Einen abziehen"
+  }
+}

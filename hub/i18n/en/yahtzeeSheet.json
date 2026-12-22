@@ -1,0 +1,80 @@
+{
+  "slug": "yahtzee-score-sheet",
+  "seoT": "Yahtzee Score Sheet Online, up to 8 Players | Hostelgames",
+  "seoD": "Yahtzee score sheet in your browser: tap to score, totals, upper bonus and Yahtzee bonus add up by themselves. Free, no sign-up, saved on your device.",
+  "h1": "Yahtzee score sheet online",
+  "sub": "The Yahtzee score card in your browser, for 1 to 8 players. Totals and bonuses are worked out for you.",
+  "sheetNav": "Score sheet",
+  "faqNav": "FAQ",
+  "faqH": "Frequently asked questions",
+  "rulesLink": "Official Yahtzee rules",
+  "faq": [
+    {
+      "q": "How do I score another Yahtzee?",
+      "a": "Tap the plus in the row “Yahtzee bonus”. It appears once your Yahtzee box holds 50. Then fill a free box for the same roll as usual. Which one you may use is set by the Joker rule in the official rules."
+    },
+    {
+      "q": "Where are the scores saved?",
+      "a": "Only in this browser on your device. Nothing is sent anywhere and you don’t need an account."
+    },
+    {
+      "q": "Can I use it for Kniffel too?",
+      "a": "The boxes are the same, this sheet only adds the Yahtzee bonus of 100 points. Kniffel has a score sheet of its own."
+    }
+  ],
+  "fields": {
+    "ones": "Ones",
+    "twos": "Twos",
+    "threes": "Threes",
+    "fours": "Fours",
+    "fives": "Fives",
+    "sixes": "Sixes",
+    "three": "Three of a kind",
+    "four": "Four of a kind",
+    "full": "Full house",
+    "small": "Small straight",
+    "large": "Large straight",
+    "kniffel": "Yahtzee",
+    "chance": "Chance"
+  },
+  "sheet": {
+    "h1": "Yahtzee score sheet",
+    "running": "In progress · round {round} of 13",
+    "round": "Round {round} of 13",
+    "upper": "Upper section",
+    "lower": "Lower section",
+    "upperSum": "Upper total",
+    "bonus": "Bonus",
+    "bonusHint": "35 from 63 points",
+    "hintFull": "3 of a kind + a pair",
+    "hintSmall": "4 in a row",
+    "hintLarge": "5 in a row",
+    "hintKniffel": "5 of a kind",
+    "hintChance": "sum of all dice",
+    "bonusLeft": "{n} to go",
+    "lowerSum": "Lower total",
+    "total": "Grand total",
+    "cellLabel": "{field} for {name}",
+    "upperQ": "How many dice show a {n}?",
+    "countPoints": "{k} dice, {points} points",
+    "tripleQ": "At least three dice show the same number. Enter the total of all five dice.",
+    "sumQ": "Any roll counts. Enter the total of all five dice.",
+    "sumInvalid": "Enter a number from 5 to 30.",
+    "quadQ": "At least four dice show the same number. You score the total of all five dice.",
+    "quadFour": "Which number shows four times?",
+    "quadFifth": "And the fifth die?",
+    "quadTotal": "4 × {four} + {fifth} = {n} points",
+    "quadMissing": "Pick both dice.",
+    "fixedQ": "Did you get it?",
+    "got": "Got it ({points})",
+    "strike": "Strike (0)",
+    "clear": "Clear box",
+    "none": "none",
+    "breakdown": "Upper {upper} · Bonus {bonus} · Lower {lower}",
+    "extraBonus": "Yahtzee bonus",
+    "extraBonusHint": "100 per extra Yahtzee",
+    "extraBonusQ": "Rolled another Yahtzee? Add the bonus, then fill a free box for this roll.",
+    "extraBonusAdd": "Add bonus (+{points})",
+    "extraBonusRemove": "Take one off"
+  }
+}

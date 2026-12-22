@@ -11,11 +11,16 @@
 //                  section #downloads. Data: views.printables (downloads in the register), styles .prt in hub.css.
 //   diceOnlineTool tool "Online dice" (assets/dice-online.js, styles .dice-* in assets/dice-online.css), the whole section #tool.
 //                  1–6 dice, hold, roll counter, cup mode (hold to peek), game presets from game.json and last 10 rolls.
+//   yahtzeeSheet   page "Yahtzee score sheet": the core's score sheet (ScoreSheet.astro, assets/yahtzee-sheet.js),
+//                  the whole section #sheet, below it the link to the official rules (page of the brand-name
+//                  game) and the trademark note. Texts under `yahtzeeSheet`.
+import { ScoreSheet } from "@hostelgames/core/components";
 import { scriptJson } from "@hostelgames/core/view";
 const { name } = Astro.props;
 const { views, lang, route, withPrefix } = Astro.locals.hg;
 const w = lang.t.whoStarts;
 const d = lang.t.diceOnline;
+const yahtzee = name === "yahtzeeSheet" ? views.yahtzeeSheet(lang) : null;
 const dice = name === "diceOnlineTool" ? views.diceOnline(lang) : null;
 ---
 {name === "homeScreen" && (
@@ -200,4 +205,11 @@ const dice = name === "diceOnlineTool" ? views.diceOnline(lang) : null;
     </div>
   </div>
 </section>
+)}
+{name === "yahtzeeSheet" && yahtzee && (
+<div id="sheet" class="sheet">
+  <ScoreSheet game={{ name: "Yahtzee" }} texts={yahtzee.texts} extra={yahtzee.extra} />
+  {yahtzee.rules && <p class="sheet-note"><a href={withPrefix(yahtzee.rules.href)}>{yahtzee.rules.label} →</a></p>}
+  <p class="sheet-note">{yahtzee.trademark}</p>
+</div>
 )}

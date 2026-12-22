@@ -16,4 +16,4 @@ Sagt jemand am Tisch Kniffel oder Yatzy? Unser Artikel [Kniffel oder Yahtzee](/d
 
 ## Was in den Rucksack muss
 
-Bleibt die Schachtel zu Hause, reichen fünf Würfel und etwas zum Aufschreiben. Druckt vorher unseren [Kniffelblock](/de/zum-ausdrucken/) aus oder führt die Punkte am Handy mit dem [Online-Spielblock](/kniffel/de/scoresheet/).
+Bleibt die Schachtel zu Hause, reichen fünf Würfel und etwas zum Aufschreiben. Druckt vorher unseren [Kniffelblock](/de/zum-ausdrucken/) aus oder führt die Punkte am Handy mit dem [Yahtzee-Block](/de/yahtzee-block/).

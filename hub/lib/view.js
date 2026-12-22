@@ -569,6 +569,19 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       };
     },
 
+    /** Yahtzee score sheet (HubFigures.astro yahtzeeSheet): texts of the score sheet, field names, the link to
+     *  the page of the brand-name game (only if the site builds it) and the trademark note. */
+    yahtzeeSheet(lang) {
+      const page = lang.t.yahtzeeSheet;
+      const brand = commercial.games.find((game) => game.id === "yahtzee");
+      return {
+        texts: page.sheet,
+        extra: { fields: page.fields },
+        rules: brand ? { href: `${url("commercial", lang)}${brand.langs[lang.code].slug}/`, label: page.rulesLink } : null,
+        trademark: fill(lang.t.commercial.trademark, { name: "Yahtzee" }),
+      };
+    },
+
     /** Online dice tool (HubFigures.astro diceOnlineTool): game presets from game.json ("dice") and
      *  the JSON payload read by assets/dice-online.js (#dice-config). */
     diceOnline(lang) {
