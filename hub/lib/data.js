@@ -101,7 +101,7 @@ const liveFirst = (list) => [...list.filter((game) => !game.soon), ...list.filte
  * Games for the list pages of the hub (filter, category, A–Z …; which pages: hub/lib/pages.js): every game with its filter tags (gameTags, derived from
  * game.json), so pages fill themselves – a new game appears on every page it fits.
  *
- *   chips               the filter buttons on "All games A–Z" (pages/games-a-z.astro), in this order
+ *   chips               the tags of the filter toolbar (components/GameFilter.astro), in this order
  *   byLang              per language code: all games sorted by their name in that language
  *   players(code)       the games for each number of players (page "By number of players")
  *
@@ -142,13 +142,11 @@ export function hubFilters({ site, languages, games = allGames() }) {
       return sections;
     },
     playersMax: PLAYERS_MAX,
-    // Tags offered on a category page as "narrow it down" links (to the A–Z list with ?c=…&f=…)
-    refine: ["two", "groups", "quick", "scoresheet"],
     /** Games of a language with all the given tags (e.g. ["dice", "scoresheet"]); live ones first. */
     withTags,
     /** How many games of a language have all the given tags (e.g. ["cards", "two"]). */
     countTags: (code, tags) => byLang[code].filter((game) => tags.every((tag) => game.tags.includes(tag))).length,
-    chips: ["cards", "dice", "drinking", "two", "groups", "quick", "scoresheet"],
+    chips: ["cards", "dice", "drinking", "two", "groups", "quick", "scoresheet", "online", "nogear"],
     byLang,
     /** Games of a language with a tag; live ones first, then those coming soon. */
     withTag: (code, tag) => withTags(code, [tag]),

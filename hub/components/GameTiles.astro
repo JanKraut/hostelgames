@@ -1,11 +1,12 @@
 ---
 // Game tiles of the list pages (filter, category, A–Z, score sheets, Guide article): list = games from
-// hub/lib/data.js (with their filter tags; on A–Z also their rank by playing time, data-short/data-long). langCode and sub as in GameTile.astro.
+// hub/lib/data.js (with their filter tags; with the filter toolbar also their rank by playing time, data-short/data-long, hidden and
+// their own sub). langCode and sub as in GameTile.astro.
 import GameTile from "./GameTile.astro";
 const { list = [], langCode = "", sub = "" } = Astro.props;
 ---
 <ul class="games">
   {list.map((game) => (
-  <li data-tags={game.tags.join(" ")} data-short={game.rank?.short} data-long={game.rank?.long}><GameTile game={game} langCode={langCode} sub={sub} /></li>
+  <li data-tags={game.tags.join(" ")} data-short={game.rank?.short} data-long={game.rank?.long} hidden={game.hidden}><GameTile game={game} langCode={langCode} sub={game.sub ?? sub} /></li>
   ))}
 </ul>

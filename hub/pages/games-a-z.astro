@@ -1,55 +1,28 @@
 ---
-// All games A–Z (type "games-a-z" in hub/lib/pages.js, page allGames), grouped by first letter. Above the list filter buttons
-// (assets/allgames.js): one category (all / cards / dice / drinking) plus any number of tags (2 players, large
-// groups, quick, score sheet); a game must have all chosen tags. The choice is kept in the address
-// (?c=cards&f=two,quick), so a filtered list can be shared. Sort buttons: A–Z (letters) or by playing time, shortest
-// or longest first (?s=short|long) – then the tiles move into one list without letters (.az-sorted).
-// Without JavaScript the full list shows A–Z.
-// Texts under `allGames` and `filter`. Letters, buttons and count: hub/lib/view.js gamesAZ; frame: ListPage.astro.
+// All games A–Z (type "games-a-z" in hub/lib/pages.js, page allGames), grouped by first letter, with the filter
+// toolbar (components/GameFilter.astro, assets/gamefilter.js): when sorted by playing time the tiles move into one
+// list without letters (.az-sorted). Without JavaScript the full list shows A–Z.
+// Texts under `allGames` and `filter`. Letters and toolbar: hub/lib/view.js gamesAZ; frame: ListPage.astro.
+import GameFilter from "../components/GameFilter.astro";
 import GameTiles from "../components/GameTiles.astro";
 import ListPage from "../components/ListPage.astro";
 import Hub from "../layouts/Hub.astro";
 const { views, lang } = Astro.locals.hg;
-const t = lang.t;
-const a = t.allGames;
-const f = t.filter;
+const a = lang.t.allGames;
 const v = views.gamesAZ(lang);
 ---
-<Hub script="allgames.js">
+<Hub script="gamefilter.js">
 <ListPage nav={v.nav} texts={a}>
-  <section id="games" class="az" data-count={f.count} data-count-one={f.countOne}>
-    <div class="fbar js-only">
-      <div class="fseg" role="group" aria-label={a.catLabel}>
-        <button type="button" class="fbtn" data-cat="" aria-pressed="true">{a.allCats}</button>
-        {v.cats.map((c) => (
-        <button type="button" class="fbtn" data-cat={c.key} aria-pressed="false">{c.label}</button>
-        ))}
+  <section id="games" class="az">
+    <GameFilter filter={v.filter}>
+      {v.groups.map((g) => (
+      <div class="az-letter" id={g.id}>
+        <h2>{g.letter}</h2>
+        <GameTiles list={g.games} />
       </div>
-      <div class="ftags" role="group" aria-label={a.tagLabel}>
-        {v.tags.map((c) => (
-        <button type="button" class="fbtn" data-tag={c.tag} aria-pressed="false">{c.label}</button>
-        ))}
-      </div>
-      <div class="fsort" role="group" aria-label={a.sortLabel}>
-        <span class="fsort-label" aria-hidden="true">{a.sortLabel}</span>
-        {v.sorts.map((s) => (
-        <button type="button" class="fbtn" data-sort={s.key} aria-pressed={String(s.key === "az")}>{s.label}</button>
-        ))}
-      </div>
-    </div>
-    <p class="fcount" aria-live="polite">{v.count}</p>
-    {v.groups.map((g) => (
-    <div class="az-letter" id={g.id}>
-      <h2>{g.letter}</h2>
-      <GameTiles list={g.games} />
-    </div>
-    ))}
-    <ul class="games az-sorted" hidden></ul>
-
-    <div class="fempty" hidden>
-      <p>{a.empty}</p>
-      <button type="button" class="ctabtn js-reset">{a.reset}</button>
-    </div>
+      ))}
+      <ul class="games az-sorted" hidden></ul>
+    </GameFilter>
   </section>
 </ListPage>
 </Hub>
