@@ -357,13 +357,13 @@
 
 .dice-preset:hover {
   border-color: var(--gold-line);
-  background: var(--summary-hover);
 }
 
 .dice-preset[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+  border-color: var(--gold-line);
+  background: var(--summary-hover);
+  box-shadow: inset 0 0 0 0.5px var(--gold-line);
+  color: var(--ink-strong);
 }
 
 .dice-preset b {
@@ -378,8 +378,7 @@
 }
 
 .dice-preset[aria-pressed="true"] small {
-  color: var(--card-ink);
-  opacity: 0.85;
+  color: var(--ink);
 }
 
 /* History (last 10 rolls) */
