@@ -63,7 +63,8 @@
   --red: #c43d2e;
   --on-red: #ffffff;
   /* Buttons and chips: one corner radius everywhere (round only for icon-only buttons).
-     Primary buttons are --felt; --accent marks the active / selected state and "No". */
+     Primary buttons are --felt; a selected choice gets a frame in --gold-line on
+     --summary-hover; --accent marks "No". */
   --radius-btn: 6px;
   /* Boxes (cards, panels, dialogs) and small cards (list items, inputs) */
   --radius-box: 8px;
