@@ -14,7 +14,7 @@
   "upH": "Das gehört nach oben (offen):",
   "up": [
     "<strong>Die 10 – immer.</strong> Hast du vor dem Start eine 10, legst du sie als offene Karte hin. Spiel sie als letzte deiner offenen Karten. Durch den Burn bist du direkt noch mal dran und kannst sofort eine verdeckte Karte spielen.",
-    "<strong>Mehrere 10er:</strong> Leg nicht unbedingt beide offen hin. Zusammen gespielt sind sie zwar ein einziger Zug statt mehrerer. Behalte lieber eine als Backup auf der Hand.",
+    "<strong>Mehrere 10er:</strong> Leg nicht unbedingt beide offen hin. Zusammen gespielt sind sie zwar ein einziger Zug statt mehrerer, aber behalte lieber eine als Backup auf der Hand.",
     "<strong>Sonderkarten:</strong> Jede Karte mit einer Fähigkeit ist gut. Die unsichtbare 3 und die 10 sind im späten Spiel am stärksten. Auch die 2 ist gut, allerdings darf der nächste Spieler danach alles legen.",
     "<strong>Hohe Karten (K, D, B):</strong> Sie lassen sich leicht spielen, weil nur wenige Karten sie schlagen.",
     "<strong>Paare:</strong> Zwei gleiche offene Karten spielst du gleichzeitig. Liegt eine 10 daneben, nimm lieber zwei niedrige gleiche Karten als zwei verschiedene hohe. Mit der 10 dahinter spielt der niedrige Wert keine Rolle."
@@ -75,7 +75,7 @@
     {
       "rank": "3",
       "h": "3 – Unsichtbar",
-      "p": "Stark unterschätzt. Du kannst so einen Stapel mit hohen Karten weiterreichen. Die Chance, dass dein Gegner eine höhere Karte wie Dame oder König hat, ist gegeben, spiele daher lieber erst andere Karten, bevor du die 3 spielst. Außerdem ist sie dein Sicherheitsnetz gegen eine 7."
+      "p": "Stark unterschätzt. Du kannst so einen Stapel mit hohen Karten weiterreichen. Die Chance, dass dein Gegner eine höhere Karte wie Dame oder König hat, ist gegeben. Spiele daher lieber erst andere Karten, bevor du die 3 spielst. Außerdem ist sie dein Sicherheitsnetz gegen eine 7."
     },
     {
       "rank": "7",

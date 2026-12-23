@@ -1,0 +1,89 @@
+{
+  "h1": "Mehr zu Shithead",
+  "h1sub": "Hausregeln, Profi-Regeln & zwei Decks",
+  "sub": "Ihr kennt die Regeln und wollt mehr? Hier stehen die Zusatzregeln, die man unterwegs trifft, das Spiel mit zwei Decks und alle Namen, unter denen Shithead bekannt ist.",
+  "nav": {
+    "jokers": "Joker",
+    "penalties": "Strafen",
+    "players": "Zwei Decks"
+  },
+  "aboutH": "Was ist Shithead?",
+  "aboutLead": "Bei diesem Kartenspiel geht es nur darum, nicht Letzter zu werden. Alle wollen ihre Karten loswerden, und wer als Letzter welche hat, ist der Shithead.",
+  "aboutItems": [
+    "<strong>Drei Phasen:</strong> Zuerst spielst du deine Hand, dann deine offenen Karten und zuletzt die verdeckten, die du selbst nicht kennst.",
+    "<strong>Glück und Können:</strong> Der Tausch am Anfang und das Timing der Sonderkarten liegen bei dir. Die letzten drei Karten sind Schicksal.",
+    "<strong>Wie gemacht fürs Hostel:</strong> ein Deck, kein Zettel, wenig Sprache. Nach einer Runde können alle mitspielen."
+  ],
+  "hostelH": "Vor dem Austeilen klären",
+  "hostelLead": "Fast jeder hat Shithead mit etwas anderen Regeln gelernt. Mit diesen Punkten seid ihr in einer Minute einig:",
+  "hostelItems": [
+    "<strong>Welche Sonderkarten gelten?</strong> Bei uns sind es 2, 3, 7, 8 und 10. Der <a href=\"../quickstart/\">Spickzettel</a> auf einem Handy in der Mitte erspart jede Diskussion.",
+    "<strong>Darf man den Stapel freiwillig aufnehmen?</strong> Bei uns ja.",
+    "<strong>Darf man beim Four of a Kind Burn dazwischenwerfen?</strong> Bei uns ja, auch wenn man nicht dran ist.",
+    "<strong>Neue Leute am Tisch?</strong> Spielt die erste Runde mit offenen Handkarten und ohne Zusatzregeln."
+  ],
+  "advancedH": "Profi-Regeln für mehr Taktik",
+  "advancedLead": "Nehmt pro Runde höchstens zwei davon dazu, sonst verliert ihr den Überblick.",
+  "advancedItems": [
+    "<strong>3 auf die 8:</strong> Die 3 ist unsichtbar, also wirkt die 8 darunter weiter. Auch die nächste Person setzt aus.",
+    "<strong>Richtungswechsel:</strong> Eine Dame dreht die Spielrichtung um.",
+    "<strong>Buben-Tausch:</strong> Wer einen Buben legt, darf eine Handkarte gegen eine der eigenen verdeckten Karten tauschen.",
+    "<strong>Burn durch gleiche Farbe:</strong> Liegen vier Karten derselben Farbe direkt aufeinander, zum Beispiel vier Herzkarten, brennt der Stapel.",
+    "<strong>Keine 10 auf die 7:</strong> Nach einer 7 ist auch die 10 zu hoch. Dann helfen nur 7 oder niedriger.",
+    "<strong>Burn mit offenen Karten:</strong> Du darfst einen Four of a Kind Burn mit deinen offenen Karten vollmachen, obwohl du noch Handkarten hast."
+  ],
+  "jokersH": "Shithead mit Jokern",
+  "jokersLead": "Mischt einen oder zwei Joker dazu, und das Ende wird noch spannender.",
+  "jokersItems": [
+    "<strong>Immer legbar:</strong> Der Joker passt auf jede Karte.",
+    "<strong>Du entscheidest:</strong> Beim Legen sagst du, welche Karte er sein soll, zum Beispiel eine 10 für einen Burn.",
+    "<strong>Joker unter den verdeckten Karten, milde Fassung:</strong> Deckst du ihn auf, bekommst du zwei neue verdeckte Karten dazu. Ist der Nachziehstapel leer, kommen sie vom verbrannten Stapel.",
+    "<strong>Harte Fassung:</strong> Wer einen verdeckten Joker aufdeckt, ist sofort der Shithead. Legt vorher fest, welche der beiden gilt."
+  ],
+  "penaltiesH": "Strafen für Unaufmerksame",
+  "penaltiesLead": "Strafen sind freiwillig. Sie sorgen dafür, dass niemand mehr aufs Handy schaut.",
+  "penaltiesItems": [
+    "<strong>Nachziehen vergessen:</strong> Fällt es jemandem auf, bevor die nächste Person gelegt hat, ziehst du nach und nimmst eine Karte extra. Fällt es niemandem auf, hattest du Glück.",
+    "<strong>Letzte Karte nicht angesagt:</strong> Bevor du deine letzte Karte spielst, rufst du „Shithead!“. Vergisst du es, nimmst du den Ablagestapel auf.",
+    "<strong>Der Shithead arbeitet:</strong> Er mischt, teilt aus und holt die Getränke."
+  ],
+  "playersH": "Shithead mit zwei Decks und mehr Spielern",
+  "playersLead": "Ab sieben Leuten reicht ein Deck nicht mehr. Die Regeln bleiben trotzdem gleich.",
+  "playersItems": [
+    "<strong>Zu sechst mit einem Deck:</strong> Jeder bekommt nur zwei verdeckte und zwei offene Karten. Zehn Karten bleiben zum Nachziehen.",
+    "<strong>7 bis 10 Leute mit zwei Decks:</strong> 104 Karten, und jeder bekommt wieder neun. Zu zehnt bleiben 14 zum Nachziehen.",
+    "<strong>Der Four of a Kind Burn braucht weiter vier Karten.</strong> Von jedem Wert gibt es jetzt acht, deshalb brennt es öfter.",
+    "<strong>Mehr als zehn?</strong> Spielt an zwei Tischen. Am Ende treten die beiden Shitheads gegeneinander an.",
+    "Alle Zahlen dazu stehen unter <a href=\"https://hostelgames.com/de/guide/shithead-wie-viele-spieler-und-decks/\">Wie viele Spieler und wie viele Decks?</a>"
+  ],
+  "namesH": "Palace, Karma, Shed: ein Spiel, viele Namen",
+  "namesLead": "Der Name wechselt mit dem Land, das Spiel dahinter ist fast immer dasselbe.",
+  "namesItems": [
+    "<strong>Palace:</strong> so heißt Shithead oft in Nordamerika.",
+    "<strong>Karma und Shed:</strong> zwei höflichere Namen, die gut passen, wenn Kinder oder Schwiegereltern mitspielen.",
+    "<strong>China Hand, Ten-Two Slide, Zweeds pesten:</strong> seltener, der letzte kommt aus den Niederlanden.",
+    "<strong>Nicht verwechseln mit Arschloch:</strong> Das ist ein anderes Spiel. Die Unterschiede stehen unter <a href=\"https://hostelgames.com/de/guide/shithead-oder-arschloch/\">Shithead oder Arschloch?</a>"
+  ],
+  "faq": [
+    {
+      "q": "Darf man einen Four of a Kind Burn vollmachen, wenn man nicht dran ist?",
+      "a": "Ja. Wer die fehlende gleiche Karte hat, darf sie jederzeit dazulegen und spielt danach direkt weiter."
+    },
+    {
+      "q": "Darf man mit einer Sonderkarte aufhören?",
+      "a": "Ja, jede letzte Karte zählt. Manche Runden verbieten es, klärt das vorher."
+    },
+    {
+      "q": "Kann man Shithead mit 32 Karten spielen?",
+      "a": "Nein. Im Skatblatt fehlen die 2 und die 3, und damit zwei wichtige Sonderkarten. Ihr braucht 52 Karten."
+    },
+    {
+      "q": "Ist Shithead ein Trinkspiel?",
+      "a": "Nein, aber viele machen eins daraus: Wer den Stapel aufnimmt, trinkt einen kleinen Schluck. Wasser zählt auch."
+    },
+    {
+      "q": "Kann ich Shithead allein üben?",
+      "a": "Ja, <a href=\"../play/\">gegen Bots im Browser</a>, auch offline."
+    }
+  ]
+}

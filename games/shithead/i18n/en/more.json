@@ -1,0 +1,89 @@
+{
+  "h1": "More on Shithead",
+  "h1sub": "House rules, advanced rules & two decks",
+  "sub": "You know the rules and want more? Here are the extra rules you meet on the road, the game with two decks and all the names Shithead goes by.",
+  "nav": {
+    "jokers": "Jokers",
+    "penalties": "Penalties",
+    "players": "Two decks"
+  },
+  "aboutH": "What is Shithead?",
+  "aboutLead": "This card game is all about not finishing last. Everyone wants to get rid of their cards, and the last one holding any is the Shithead.",
+  "aboutItems": [
+    "<strong>Three stages:</strong> first you play your hand, then your face-up cards and finally the face-down ones, which you don’t know yourself.",
+    "<strong>Luck and skill:</strong> the swap at the start and the timing of your special cards are up to you. The last three cards are fate.",
+    "<strong>Made for hostels:</strong> one deck, no paper, few words. After one round everyone can join in."
+  ],
+  "hostelH": "Settle this before you deal",
+  "hostelLead": "Almost everyone learned Shithead with slightly different rules. These points get you to agree within a minute:",
+  "hostelItems": [
+    "<strong>Which special cards count?</strong> Ours are 2, 3, 7, 8 and 10. The <a href=\"../quickstart/\">cheat sheet</a> on a phone in the middle saves every argument.",
+    "<strong>May you pick up the pile voluntarily?</strong> With us, yes.",
+    "<strong>May you jump in for a Four of a Kind Burn?</strong> With us, yes, even when it isn’t your turn.",
+    "<strong>New people at the table?</strong> Play the first round with open hands and without extra rules."
+  ],
+  "advancedH": "Advanced rules for more tactics",
+  "advancedLead": "Add two of them per round at most, or you will lose track.",
+  "advancedItems": [
+    "<strong>3 on an 8:</strong> the 3 is invisible, so the 8 underneath still works. The next player misses a turn as well.",
+    "<strong>Reverse:</strong> a queen changes the direction of play.",
+    "<strong>Jack swap:</strong> whoever plays a jack may swap a card from their hand with one of their own face-down cards.",
+    "<strong>Burn by suit:</strong> if four cards of the same suit lie directly on top of each other, for example four hearts, the pile burns.",
+    "<strong>No 10 on a 7:</strong> after a 7, even the 10 is too high. Only a 7 or lower will do.",
+    "<strong>Burn with face-up cards:</strong> you may complete a Four of a Kind Burn with your face-up cards even though you still have cards in your hand."
+  ],
+  "jokersH": "Shithead with jokers",
+  "jokersLead": "Shuffle in one or two jokers and the ending gets even more exciting.",
+  "jokersItems": [
+    "<strong>Always playable:</strong> the joker fits on any card.",
+    "<strong>You decide:</strong> when you play it, you say which card it is, for example a 10 for a burn.",
+    "<strong>Joker among the face-down cards, mild version:</strong> if you turn it over, you get two extra face-down cards. If the draw pile is empty, they come from the burned pile.",
+    "<strong>Harsh version:</strong> whoever turns over a face-down joker is the Shithead at once. Agree beforehand which of the two applies."
+  ],
+  "penaltiesH": "Penalties for the inattentive",
+  "penaltiesLead": "Penalties are optional. They make sure nobody looks at their phone any more.",
+  "penaltiesItems": [
+    "<strong>Forgot to draw:</strong> if someone notices before the next player has played, you draw up and take one extra card. If nobody notices, you got lucky.",
+    "<strong>Last card not announced:</strong> before you play your last card, you call “Shithead!”. Forget it and you pick up the discard pile.",
+    "<strong>The Shithead works:</strong> they shuffle, deal and fetch the drinks."
+  ],
+  "playersH": "Shithead with two decks and more players",
+  "playersLead": "From seven people, one deck is no longer enough. The rules stay the same anyway.",
+  "playersItems": [
+    "<strong>Six players with one deck:</strong> everyone gets only two face-down and two face-up cards. Ten cards are left to draw.",
+    "<strong>7 to 10 players with two decks:</strong> 104 cards, and everyone gets nine again. With ten players, 14 are left to draw.",
+    "<strong>The Four of a Kind Burn still takes four cards.</strong> There are now eight of every rank, so the pile burns more often.",
+    "<strong>More than ten?</strong> Play at two tables. At the end the two Shitheads face each other.",
+    "All the numbers are under <a href=\"https://hostelgames.com/guide/shithead-how-many-players-and-decks/\">How many players and how many decks?</a>"
+  ],
+  "namesH": "Palace, Karma, Shed: one game, many names",
+  "namesLead": "The name changes with the country, the game behind it is almost always the same.",
+  "namesItems": [
+    "<strong>Palace:</strong> what Shithead is often called in North America.",
+    "<strong>Karma and Shed:</strong> two politer names that come in handy when children or your in-laws are playing.",
+    "<strong>China Hand, Ten-Two Slide, Zweeds pesten:</strong> less common, and the last one comes from the Netherlands.",
+    "<strong>Not to be confused with Asshole:</strong> that is a different game. The differences are under <a href=\"https://hostelgames.com/guide/shithead-vs-asshole/\">Shithead vs Asshole</a>."
+  ],
+  "faq": [
+    {
+      "q": "Can you complete a Four of a Kind Burn when it isn’t your turn?",
+      "a": "Yes. Whoever has the missing card of the same rank may add it at any time and then plays on right away."
+    },
+    {
+      "q": "Can you finish on a special card?",
+      "a": "Yes, any last card counts. Some groups don’t allow it, so agree beforehand."
+    },
+    {
+      "q": "Can you play Shithead with 32 cards?",
+      "a": "No. A 32-card pack has no 2s and 3s, and so lacks two important special cards. You need 52 cards."
+    },
+    {
+      "q": "Is Shithead a drinking game?",
+      "a": "No, but many people turn it into one: whoever picks up the pile takes a small sip. Water counts too."
+    },
+    {
+      "q": "Can I practise Shithead on my own?",
+      "a": "Yes, <a href=\"../play/\">against bots in your browser</a>, offline too."
+    }
+  ]
+}
