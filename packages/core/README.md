@@ -101,7 +101,7 @@ Nach dem ersten Besuch funktionieren die Spielseiten auch ohne Netz (inklusive a
 Quiz und QR-Code):
 
 - Nach jedem Build schreibt `lib/output.js` (`finishBuild`, aufgerufen von `astro/assets.js`) `sw.js` aus der Vorlage `assets/service-worker-template.js` und
-  trägt die Liste aller gebauten Dateien sowie einen Hash über deren Inhalt ein. Ändert sich etwas,
+  trägt die Liste aller gebauten Dateien sowie einen Hash über deren Inhalt ein (ohne den Suchindex, der erst danach entsteht). Ändert sich etwas,
   bekommt der nächste Besuch eine neue Cache-Version und der alte Speicher wird gelöscht.
 - HTML-Seiten kommen zuerst aus dem Netz (Updates sind sofort da) und nur offline aus dem Cache;
   CSS, JavaScript, Schriften und Icons kommen aus dem Cache.

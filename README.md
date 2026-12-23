@@ -14,7 +14,7 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | Pfad | Inhalt |
 | --- | --- |
 | `packages/core/` | **`@hostelgames/core`**: gemeinsamer Kern aller Seiten, siehe [README](packages/core/README.md) |
-| `astro/`, `astro.config.mjs` | **Ein Astro-Projekt** für Hub und alle Spiele: `target.js` (welche Seiten ein Build enthält: alles, nur der Hub oder ein Spiel), `page.astro` (die eine Route für alle Seiten, setzt den Kontext `Astro.locals.hg` mit `withPrefix`), `assets.js` (Dateien neben den Seiten: Core-Assets, `core.css`, Sitemap, Manifest, Service Worker), `config.js` |
+| `astro/`, `astro.config.mjs` | **Ein Astro-Projekt** für Hub und alle Spiele: `target.js` (welche Seiten ein Build enthält: alles, nur der Hub oder ein Spiel), `page.astro` (die eine Route für alle Seiten, setzt den Kontext `Astro.locals.hg` mit `withPrefix`), `assets.js` (Dateien neben den Seiten: Core-Assets, `core.css`, Sitemap, Manifest, Service Worker), `search.js` (Suchindex, siehe [Suche](#suche)), `config.js` |
 | `games/<slug>/` | Ein Spiel mit `game.json`, Texten, Sonderfällen, Bildern und Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
 | `hub/lib/pages.js` | **Seitenregister** von hostelgames.com: jede Hub-Seite einmal mit ihrem Typ (`info-page`, `games-with-tag`, `games-in-category`, `games-a-z`, `games-by-players`, `games-by-language`, `games-with-scoresheet`, `guide-overview`, `commercial-overview`; Typ = Name der Seitendatei), optional `draft: true` (nur in der Vorschau) und was der Typ braucht (Tag, Abschnitte einer Infoseite …); dazu die Menüs „Finden“ (`FIND_MENU`) und „Mehr“ (`MORE_MENU`), Footer (`FOOTER`) und Schnellfilter der Startseite. Menü, Footer, „Weitere Spiele finden“, Sitemap, Adressen und Tests ergeben sich daraus. **Neue Hub-Seite:** Eintrag hier + Texte `hub/i18n/<code>/<key>.json`, keine neue Seitendatei |
@@ -147,6 +147,19 @@ wo eine Komponente eine Adresse in ein Attribut schreibt, setzt `withPrefix()` d
 `lib/urls.js`) – einmal, nichts schreibt das fertige HTML um. `npm run check` meldet Adressen ohne `withPrefix` und
 Links ab `/` in Texten; Links in Guide-Artikeln (Markdown) bekommen den Präfix beim Umwandeln.
 Alles auf `github.io` bekommt `noindex` und keine Sitemap.
+
+## Suche
+
+Noch ausgeschaltet (`SEARCH = false` in `packages/core/lib/nav.js`); der Suchindex entsteht aber schon bei jedem Build
+(`astro/search.js`, [Pagefind](https://pagefind.app)), nicht im Dev-Server.
+
+- **Ein Index pro Domain** im Ordner `pagefind/`: hostelgames.com (Hub und alle Spiele ohne eigene Domain) und jedes Spiel mit
+  eigener Domain. Damit die Suche auch den Index der anderen Domain laden kann, erlauben ihn beide `.htaccess` (CORS).
+- **Ein Index für alle Sprachen.** Jeder Treffer nennt seine Sprache (Filter `lang`) und eine Kennung, die in allen Sprachen
+  gleich ist (`id`), damit jede Seite nur einmal erscheint. Wortstämme gibt es nur für Englisch.
+- Durchsucht werden Kopfbereich und `<main>`, ohne Menüs, Spielelisten und Bedienelemente (`NOT_SEARCHED`).
+- **Später:** Der Index steht nur deshalb nicht in der Dateiliste des Service Workers, weil er nach ihm geschrieben wird. Ihn dort
+  ausdrücklich ausnehmen und entscheiden, ob die Suche auch offline gehen soll.
 
 ## Neues Spiel anlegen
 
