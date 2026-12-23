@@ -1,0 +1,105 @@
+{
+  "h1": "Liar’s Dice",
+  "h1sub": "Rules",
+  "nav": {
+    "how-to-play": "How to play",
+    "raise": "Higher bids",
+    "doubt": "Challenge",
+    "scoring": "Winning"
+  },
+  "setupLead": "Your dice stay secret, but you bid on all the dice on the table.",
+  "setupList": [
+    "<strong>Five dice and a cup per person.</strong> Any mug you can’t see through works just as well.",
+    "<strong>Ones are wild:</strong> they count as whatever number is being bid on.",
+    "<strong>Who starts:</strong> everyone rolls one die, the highest begins. Play goes clockwise.",
+    "<strong>Not enough dice?</strong> Use your phones as cups. The link “5 dice” above under “What you need” leads to the online dice, where only you see your roll."
+  ],
+  "playH": "How to play",
+  "playLead": "A round goes on until someone no longer believes a bid.",
+  "playS": [
+    {
+      "h": "Roll",
+      "p": "Everyone shakes at the same time and turns the cup over on the table. Take a secret look under yours."
+    },
+    {
+      "h": "Bid",
+      "p": "On your turn, say how many dice of one number there are at least <strong>on the whole table</strong>, for example “four 3s”. It may be a lie."
+    },
+    {
+      "h": "Bid higher or challenge",
+      "p": "The next person bids higher or calls “Liar!”. You can’t pass."
+    },
+    {
+      "h": "Reveal",
+      "p": "After “Liar!” all cups go up. Whoever was wrong loses one die, and a new round begins."
+    }
+  ],
+  "raiseH": "What counts as a higher bid?",
+  "raiseLead": "You bid <strong>more dice</strong> of any number, or <strong>the same quantity</strong> of a higher number. The last bid was “four 3s”:",
+  "raises": [
+    "“five 3s”: more dice, same number",
+    "“four 5s”: same quantity, higher number",
+    "“five 2s”: more dice, so the number may be lower",
+    "“four 2s”: same quantity, lower number",
+    "“three 6s”: fewer dice are never allowed"
+  ],
+  "raiseOk": "allowed",
+  "raiseNo": "not allowed",
+  "raiseNote": "<strong>You may bid on ones.</strong> Then only real ones count, and 1 is the lowest number.",
+  "doubtH": "Challenge and count",
+  "doubtLead": "If you don’t believe the last bid, call “Liar!”. Then count all the dice with that number and all the ones.",
+  "dq": "Are there at least as many dice as the bid says?",
+  "trueH": "Yes",
+  "trueP": "The bid is right. <strong>The challenger</strong> loses one die.",
+  "falseH": "No",
+  "falseP": "The bid was too high. <strong>The bidder</strong> loses one die.",
+  "exH": "Example",
+  "exAlt": "Ana has 4, 4, 1, 2 and 6, Ben has 3, 4, 5, 5 and 2, Cleo has 1, 4, 6, 3 and 3. The 4s and the ones are marked, six in all.",
+  "exNames": [
+    "Ana",
+    "Ben",
+    "Cleo"
+  ],
+  "exP": "Cleo bid “six 4s” and Ana calls “Liar!”. There are four 4s and two ones on the table, exactly six together. The bid is right, so Ana loses one die.",
+  "scoringH": "Losing dice and winning",
+  "scoringLead": "In every round exactly one person loses one die.",
+  "scoringList": [
+    "Put lost dice in the middle where everyone can see them. That shows how many are still in the game.",
+    "Whoever lost the die starts the next round. If that person is out, the next one to their left starts.",
+    "Without dice you are out. <strong>The last person with dice wins.</strong>"
+  ],
+  "varLead": "There are no official rules. These are the house rules you will meet most often:",
+  "variants": [
+    "<strong>No wild ones:</strong> ones are just ones. The maths is easier, which is good for a first game.",
+    "<strong>Spot on:</strong> instead of bidding higher, you claim that the last bid is exactly right. If it is, you get a lost die back. If not, you lose one.",
+    "<strong>Anyone may challenge:</strong> you can call “Liar!” even when it isn’t your turn. If several people call, the one sitting closest to the bidder’s left counts.",
+    "<strong>The difference counts:</strong> whoever was wrong loses as many dice as the bid was off, but at least one. The game is over quickly.",
+    "<strong>As a drinking game:</strong> whoever loses a die takes a sip. Water and soft drinks count too."
+  ],
+  "faq": [
+    {
+      "q": "Do my own dice count?",
+      "a": "Yes. You bid on all the dice on the table, and that includes yours."
+    },
+    {
+      "q": "What happens if there are exactly as many dice as the bid says?",
+      "a": "Then the bid is right, because a bid always means “at least”. The challenger loses one die."
+    },
+    {
+      "q": "Can I bid on a number I don’t have?",
+      "a": "Yes, that is what the game is about. The others may have it, and your bluff may even turn out to be true."
+    },
+    {
+      "q": "Can I bid on ones?",
+      "a": "Yes. Then ones are not wild, and only dice that really show a 1 count. As 1 is the lowest number, you have to bid more dice than the person before you."
+    },
+    {
+      "q": "How many people can play?",
+      "a": "Two to eight. It is most fun with four to six."
+    },
+    {
+      "q": "Is Liar’s Dice the same as Mia (Mäxchen)?",
+      "a": "No. In Mäxchen one cup with two dice goes around the table. In Liar’s Dice everyone has five dice of their own, and you bid on all of them together."
+    }
+  ]
+}

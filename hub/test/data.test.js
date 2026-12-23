@@ -84,6 +84,17 @@ test("menu: Arschloch in German, President in every other language", () => {
   assert.deepEqual(hubMenu([shithead, game("president")], "de").categories[0].popular.map((g) => g.slug), ["president"]);
 });
 
+test("menu: \"soon\" goes away by itself once the site shows the game", () => {
+  const dice = (games) => hubMenu(games, "de").categories.find((c) => c.key === "dice");
+  const liarsdice = { ...kniffel, slug: "liarsdice", name: "Liar’s Dice" };
+  assert.deepEqual(dice([kniffel]).popularSoon, ["liarsdice"]);
+  assert.deepEqual(dice([kniffel, liarsdice]).popularSoon, []);
+  assert.deepEqual(dice([kniffel, liarsdice]).popular.map((g) => g.slug), ["kniffel", "liarsdice"]);
+  assert.ok(dice([kniffel]).more.some((e) => e.soon === "maexchen"));
+  assert.ok(!dice([{ ...kniffel, slug: "maexchen" }]).more.some((e) => e.soon === "maexchen"));
+  assert.ok(hubMenu([liarsdice], "en").footerPopular.some((e) => e.game?.slug === "liarsdice"));
+});
+
 test("all data of the hub from the repo", () => {
   const data = hubData(createSite(null));
   assert.equal(hubData(data.site), data, "worked out once per site");

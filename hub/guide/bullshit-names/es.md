@@ -37,7 +37,7 @@ description: "Bullshit, Cheat, I Doubt It, Liar, Lügen o Mogeln: es siempre el 
 ## No confundir con
 
 - **Mogel Motte:** un juego de cartas comercial en el que haces desaparecer cartas en secreto (bajo la mesa, en la manga). No se anuncia ni se duda de nada.
-- **Liar’s Dice y Mäxchen (Meiern):** también son juegos de farol, pero con dados y reglas totalmente distintas.
+- **[Liar’s Dice](/liarsdice/) y [Mäxchen](/maexchen/) (Meiern):** también son juegos de farol, pero con dados y reglas totalmente distintas.
 
 ## Nuestro consejo para grupos mixtos
 

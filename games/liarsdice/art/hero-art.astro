@@ -1,0 +1,10 @@
+---
+// Picture in the big header (core components/HeadHero.astro): a dice cup, turned over, and five dice in front of it.
+// Drei 4er und eine Eins: macht mit Joker vier passende Würfel.
+import { DiceFace } from "@hostelgames/core/components";
+import DiceCup from "./dicecup.astro";
+---
+<div class="ld-hero" aria-hidden="true">
+  <DiceCup />
+  <div class="throw">{[4, 1, 4, 6, 4].map((n) => <DiceFace n={n} />)}</div>
+</div>

@@ -1,0 +1,21 @@
+{
+  "h": "Liar’s Dice at a glance",
+  "ruleH": "Ones are wild",
+  "rule": "A 1 counts as whatever number is being bid on. Only in bids on ones is it just a one.",
+  "setup": "Five dice and a cup per person. Everyone rolls at the same time and only looks under their own cup.",
+  "bidH": "Bidding",
+  "bid": "Say how many dice of one number there are at least on the whole table. After “four 3s”, for example:",
+  "bids": [
+    "five 3s or five 2s",
+    "four 5s",
+    "four 2s or three 6s"
+  ],
+  "doubtH": "“Liar!”",
+  "doubt": "All cups go up. Count the number of the bid and the ones. At least that many: the challenger loses a die. Fewer: the bidder does.",
+  "endH": "End of the game",
+  "end": "Whoever loses a die starts the next round. The last person with dice wins.",
+  "tipH": "Rule of thumb",
+  "tip": "Your matching dice plus a third of all the hidden ones: that is how many there are on average.",
+  "ctaStratP": "The odds for every bid and when a bluff pays off.",
+  "ctaRulesP": "All the rules with an example, variations and FAQ."
+}

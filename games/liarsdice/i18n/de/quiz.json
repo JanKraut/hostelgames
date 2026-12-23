@@ -1,0 +1,65 @@
+{
+  "h": "Kurzes Quiz",
+  "lead": "Stimmt das Gebot, und was darfst du bieten? Ja oder nein?",
+  "next": "Nächste Frage",
+  "questions": [
+    {
+      "q": "Nur diese fünf Würfel sind im Spiel. Stimmt das Gebot?",
+      "a": true,
+      "why": "Zwei 3er und eine Eins als Joker, das sind drei.",
+      "dice": [3, 3, 1, 5, 6],
+      "claim": "Gebot: drei 3er"
+    },
+    {
+      "q": "Nur diese fünf Würfel sind im Spiel. Stimmt das Gebot?",
+      "a": false,
+      "why": "Es liegen nur zwei 5er da und keine Eins. Das Gebot ist zu hoch.",
+      "dice": [5, 5, 2, 6, 4],
+      "claim": "Gebot: drei 5er"
+    },
+    {
+      "q": "Das letzte Gebot war „vier 3er“. Darfst du „vier 5er“ bieten?",
+      "a": true,
+      "why": "Gleich viele Würfel mit einer höheren Zahl sind ein höheres Gebot."
+    },
+    {
+      "q": "Das letzte Gebot war „vier 3er“. Darfst du „fünf 2er“ bieten?",
+      "a": true,
+      "why": "Bietest du mehr Würfel, ist jede Zahl erlaubt, auch eine kleinere."
+    },
+    {
+      "q": "Das letzte Gebot war „fünf 4er“. Darfst du „vier 6er“ bieten?",
+      "a": false,
+      "why": "Weniger Würfel gehen nie, egal wie hoch die Zahl ist."
+    },
+    {
+      "q": "Jemand ruft „Lüge!“, und das liegt da. Verliert der Zweifler einen Würfel?",
+      "a": true,
+      "why": "Zwei 6er und eine Eins sind genau drei. Genau so viele reicht, also stimmt das Gebot.",
+      "dice": [6, 6, 1, 3, 2],
+      "claim": "Gebot: drei 6er"
+    },
+    {
+      "q": "Nur diese fünf Würfel sind im Spiel. Stimmt das Gebot?",
+      "a": false,
+      "why": "Bei Geboten auf Einsen zählen nur echte Einsen. Davon gibt es zwei.",
+      "dice": [1, 1, 4, 2, 6],
+      "claim": "Gebot: drei Einsen"
+    },
+    {
+      "q": "Du hast keinen einzigen 5er. Darfst du trotzdem auf 5er bieten?",
+      "a": true,
+      "why": "Lügen ist erlaubt. Vielleicht haben die anderen genug davon."
+    },
+    {
+      "q": "Es sind noch 15 fremde Würfel im Spiel. Passen davon im Schnitt etwa fünf?",
+      "a": true,
+      "why": "Ein Würfel passt mit der gebotenen Zahl oder einer Eins, das ist ein Drittel."
+    },
+    {
+      "q": "Du hast gerade einen Würfel verloren. Beginnt die Person links von dir die nächste Runde?",
+      "a": false,
+      "why": "Du beginnst selbst. Nur wenn du raus bist, fängt die nächste Person links an."
+    }
+  ]
+}

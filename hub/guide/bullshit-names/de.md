@@ -37,7 +37,7 @@ description: "Bullshit, Lügen, Mogeln, Cheat, I Doubt It oder Liar – alles da
 ## Nicht verwechseln mit
 
 - **Mogel Motte:** ein Kaufspiel, bei dem man Karten heimlich verschwinden lässt – unter den Tisch, in den Ärmel. Angesagt und angezweifelt wird nichts.
-- **Mäxchen (Meiern) und Liar’s Dice:** ebenfalls Bluffspiele, aber mit Würfeln und ganz anderen Regeln.
+- **[Mäxchen](/maexchen/) (Meiern) und [Liar’s Dice](/liarsdice/):** ebenfalls Bluffspiele, aber mit Würfeln und ganz anderen Regeln.
 
 ## Unser Tipp für gemischte Runden
 

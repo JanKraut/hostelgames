@@ -1,0 +1,27 @@
+{
+  "h1": "Liar’s Dice",
+  "tagline": "Five dice under a cup, and everyone bids on dice they can’t see",
+  "sub": "Everyone rolls in secret, then you bid in turn: how many 4s are there on the whole table? If someone doesn’t believe you, they call “Liar!” and all cups go up.",
+  "goal": "<strong>The goal:</strong> estimate well, bluff boldly and <strong>be the last one with dice</strong>.",
+  "seo": {
+    "rulesT": "Liar’s Dice Rules: How to Play (Perudo & Dudo)",
+    "rulesD": "Learn Liar’s Dice: five dice and a cup each, bid on everyone’s dice and call the liar. With wild ones, an example, house rules like spot on, and FAQ.",
+    "strategyT": "Liar’s Dice Strategy: Odds, Bluffs and When to Call",
+    "strategyD": "How safe is “six 5s”? A simple rule of thumb, a table with the odds for every bid, and tips on when to bluff and when to call “Liar!”.",
+    "quickT": "Liar’s Dice Cheat Sheet: Bids and Challenges",
+    "quickD": "Liar’s Dice at a glance: setup, higher bids, challenges, wild ones and the end of the game, plus a rule of thumb. All on one screen.",
+    "moreT": "Liar’s Dice Variations: Perudo, Spot On & Names",
+    "moreD": "More on Liar’s Dice: a rule set for hostels, the Perudo rules for ones, playing without cups, with two or eight people, other names and FAQ."
+  },
+  "info": {
+    "players1": "2–3",
+    "mode1": "quick duels",
+    "players2": "4–6",
+    "mode2": "best",
+    "timeN": "25",
+    "similar": "Mäxchen, Mäxchen Drinking Game, Bullshit",
+    "gearN": "[5 dice](dice) and 1 cup per person",
+    "gearAlt": "A dice cup and five dice",
+    "intro": "Liar’s Dice, also called Perudo or Dudo, is a bluffing game from South America. It hardly needs words: a quantity and a number are enough for every bid. That is why it even works at a table with five different languages."
+  }
+}

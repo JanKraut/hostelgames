@@ -1,0 +1,7 @@
+---
+// Picture in the fact sheet box "What you need" (core components/FactsheetGear.astro): the cup and five dice.
+import { DiceFace } from "@hostelgames/core/components";
+import DiceCup from "./dicecup.astro";
+---
+<DiceCup extra="small" />
+<span class="fs-dice">{[4, 1, 4, 6, 4].map((n) => <DiceFace n={n} size="fs" />)}</span>

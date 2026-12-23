@@ -86,7 +86,7 @@
     "romme": "Rummy",
     "skat": "Skat",
     "maexchen": "Mia",
-    "perudo": "Perudo",
+    "liarsdice": "Liar’s Dice",
     "schocken": "Schocken",
     "zehntausend": "Farkle",
     "busfahrer": "Ride the Bus",
@@ -100,6 +100,7 @@
     "assholedrink": "Asshole como juego para beber"
   },
   "soonSub": {
+    "liarsdice": "Perudo · faroles con cubilete",
     "busfahrer": "Con cartas",
     "beerpong": "Con vasos y una pelota",
     "neverhaveiever": "Sin material"

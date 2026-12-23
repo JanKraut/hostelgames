@@ -44,7 +44,7 @@
       { "block": "/rules.safeH", "text": "safe" }
     ]
   },
-  "related": ["maexchen"],
+  "related": ["maexchen", "liarsdice"],
   "players": { "min": 3, "max": 10 },
   "duration": "15–30 min",
   "dice": { "count": 2, "hidden": true, "sum": false },

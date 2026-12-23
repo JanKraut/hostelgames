@@ -1,0 +1,65 @@
+{
+  "h": "Quick quiz",
+  "lead": "Is the bid right, and what may you bid? Yes or no?",
+  "next": "Next question",
+  "questions": [
+    {
+      "q": "Only these five dice are in the game. Is the bid right?",
+      "a": true,
+      "why": "Two 3s and a wild one make three.",
+      "dice": [3, 3, 1, 5, 6],
+      "claim": "Bid: three 3s"
+    },
+    {
+      "q": "Only these five dice are in the game. Is the bid right?",
+      "a": false,
+      "why": "There are only two 5s and no one. The bid is too high.",
+      "dice": [5, 5, 2, 6, 4],
+      "claim": "Bid: three 5s"
+    },
+    {
+      "q": "The last bid was “four 3s”. May you bid “four 5s”?",
+      "a": true,
+      "why": "The same quantity of a higher number is a higher bid."
+    },
+    {
+      "q": "The last bid was “four 3s”. May you bid “five 2s”?",
+      "a": true,
+      "why": "If you bid more dice, any number is allowed, even a lower one."
+    },
+    {
+      "q": "The last bid was “five 4s”. May you bid “four 6s”?",
+      "a": false,
+      "why": "Fewer dice are never allowed, no matter how high the number is."
+    },
+    {
+      "q": "Someone calls “Liar!”, and this is on the table. Does the challenger lose a die?",
+      "a": true,
+      "why": "Two 6s and a one are exactly three. Exactly as many is enough, so the bid is right.",
+      "dice": [6, 6, 1, 3, 2],
+      "claim": "Bid: three 6s"
+    },
+    {
+      "q": "Only these five dice are in the game. Is the bid right?",
+      "a": false,
+      "why": "In bids on ones, only real ones count. There are two of them.",
+      "dice": [1, 1, 4, 2, 6],
+      "claim": "Bid: three ones"
+    },
+    {
+      "q": "You don’t have a single 5. May you still bid on 5s?",
+      "a": true,
+      "why": "Lying is allowed. The others may well have enough of them."
+    },
+    {
+      "q": "There are 15 dice in the other cups. Do about five of them match on average?",
+      "a": true,
+      "why": "A die matches with the number of the bid or a one, and that is a third."
+    },
+    {
+      "q": "You have just lost a die. Does the person to your left start the next round?",
+      "a": false,
+      "why": "You start yourself. Only if you are out does the next person to the left begin."
+    }
+  ]
+}

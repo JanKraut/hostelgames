@@ -1,0 +1,156 @@
+/* Eigene Styles von Liar’s Dice, geladen nach core.css. Nur Grafiken, die es nur in diesem Spiel
+   gibt; Farben nur über die Tokens aus packages/core/assets/css/01-tokens.css. */
+
+/* ---------- Würfelbecher (art/dicecup.astro), Kopfbild ---------- */
+
+.ld-cup {
+  display: block;
+  width: 8rem;
+  height: auto;
+}
+
+.ld-cup.small {
+  width: 2.5rem;
+}
+
+.ld-cup-body {
+  fill: var(--wood-b);
+}
+
+.ld-cup-side {
+  fill: var(--wood-edge);
+  opacity: 0.45;
+}
+
+.ld-cup-base {
+  fill: var(--wood-a);
+  stroke: var(--wood-edge);
+  stroke-width: 2.5;
+}
+
+.ld-cup-rim {
+  fill: none;
+  stroke: var(--wood-edge);
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.ld-cup-seam {
+  fill: none;
+  stroke: var(--felt);
+  stroke-dasharray: 7 5;
+  stroke-width: 2.5;
+}
+
+.ld-hero {
+  display: grid;
+  justify-items: center;
+  margin: 1rem 0 1.5rem;
+}
+
+.ld-hero .throw {
+  z-index: 1;
+  margin: -2.1rem 0 0;
+}
+
+/* ---------- Höhere Gebote (Regeln) ---------- */
+
+.ld-raise {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.8rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ld-raise li {
+  display: grid;
+  grid-template-columns: 1.5rem 4.2rem 1fr;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.ld-mark {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ok-surface);
+  color: var(--surface);
+  font-family: var(--font-emoji);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.ld-raise .ld-no .ld-mark {
+  background: var(--ko-surface);
+}
+
+.ld-bid {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--ink-strong);
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.ld-raise .ld-no .ld-bid {
+  opacity: 0.6;
+}
+
+/* ---------- Beispielrunde: fünf Würfel in einer Zeile, auch auf schmalen Handys ---------- */
+
+.ld-hands .roll {
+  grid-template-columns: 3.2rem 1fr;
+}
+
+.ld-hands .dicerow {
+  flex-wrap: nowrap;
+  gap: 0.6rem;
+}
+
+.ld-hands .die.sm {
+  --d: clamp(30px, 9.6vw, 40px);
+}
+
+.die.ld-dim {
+  opacity: 0.5;
+}
+
+/* ---------- Chancen (Strategie) ---------- */
+
+.ld-odds .tariff th,
+.ld-odds .tariff td {
+  text-align: right;
+}
+
+.ld-odds .tariff th:first-child {
+  text-align: left;
+}
+
+.ld-odds .tariff thead th {
+  white-space: nowrap;
+}
+
+@media (max-width: 24rem) {
+  .ld-odds .tariff th,
+  .ld-odds .tariff td {
+    padding-inline: 0.3rem;
+  }
+
+  .ld-odds .tariff thead th {
+    letter-spacing: 0;
+  }
+}
+
+/* ---------- Kurzanleitung ---------- */
+
+.ch-rows .ld-no {
+  opacity: 0.75;
+}

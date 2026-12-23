@@ -43,7 +43,7 @@
       { "block": "endH", "text": "end" }
     ]
   },
-  "related": ["maexchen-trinkspiel"],
+  "related": ["maexchen-trinkspiel", "liarsdice"],
   "players": { "min": 2, "max": 10 },
   "duration": "10–20 min",
   "dice": { "count": 2, "hidden": true, "sum": false },

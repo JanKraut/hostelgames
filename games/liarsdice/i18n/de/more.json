@@ -1,0 +1,64 @@
+{
+  "h1": "Mehr zu Liar’s Dice",
+  "h1sub": "Perudo, Hausregeln & Namen",
+  "sub": "Welche Regeln im Hostel am wenigsten Streit machen, wie in Südamerika gespielt wird und was ihr ohne 30 Würfel macht.",
+  "aboutH": "Was ist Liar’s Dice?",
+  "aboutLead": "Liar’s Dice ist ein Bluffspiel, bei dem ihr auf Würfel bietet, von denen ihr nur die eigenen seht.",
+  "aboutItems": [
+    "<strong>In Südamerika zu Hause:</strong> Dort heißt das Spiel Dudo oder Perudo und ist bis heute beliebt.",
+    "<strong>Von den Inka?</strong> Das wird oft erzählt. Einen sicheren Beleg dafür kennen wir nicht.",
+    "<strong>Aus Film und Videospiel bekannt:</strong> In „Pirates of the Caribbean: Fluch der Karibik 2“ spielt Will Turner gegen Davy Jones, und in „Red Dead Redemption“ könnt ihr es selbst spielen."
+  ],
+  "hostelH": "Liar’s Dice im Hostel: ein Regelset für alle",
+  "hostelLead": "Fast jeder kennt eine andere Fassung. Klärt diese Punkte vor der ersten Runde:",
+  "hostelItems": [
+    "<strong>Einsen sind Joker.</strong> Wer das Spiel aus Südamerika mitbringt, kennt es so.",
+    "<strong>Nur wer dran ist, darf zweifeln.</strong> Alle anderen halten sich raus, auch wenn es schwerfällt.",
+    "<strong>Drei Würfel statt fünf.</strong> Dann reichen 18 Würfel für sechs Leute, und die Partie ist schneller vorbei.",
+    "<strong>Zeigen statt reden:</strong> die Anzahl mit den Fingern, die Zahl mit einem Würfel. Das versteht jeder.",
+    "<strong>Keine Würfel?</strong> Jeder öffnet den Online-Würfel auf dem eigenen Handy. Den Link findet ihr auf der <a href=\"../\">Regelseite</a> bei „Was ihr braucht“."
+  ],
+  "advancedH": "Perudo-Regeln für Fortgeschrittene",
+  "advancedLead": "So wird das Spiel in Südamerika oft gespielt. Nehmt die Regeln am besten einzeln dazu.",
+  "advancedItems": [
+    "<strong>Auf Einsen wechseln:</strong> Davon gibt es weniger, deshalb halbiert ihr die Anzahl und rundet auf. Nach „fünf 3er“ reichen „drei Einsen“.",
+    "<strong>Zurück zu einer anderen Zahl:</strong> Verdoppelt die Anzahl und legt eins drauf. Nach „drei Einsen“ braucht ihr mindestens „sieben 4er“.",
+    "<strong>Nicht mit Einsen eröffnen,</strong> außer du hast nur noch einen Würfel.",
+    "<strong>Palo fijo:</strong> Fällt jemand auf einen einzigen Würfel, sind Einsen in der nächsten Runde keine Joker. Die gebotene Zahl darf dann nur wechseln, wer selbst nur noch einen Würfel hat."
+  ],
+  "playersH": "Zu zweit oder in großer Runde",
+  "playersLead": "Mit der Zahl der Leute steigen auch die Gebote.",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> Am Anfang kennst du die Hälfte aller Würfel. Es wird weniger geschätzt und mehr geblufft.",
+    "<strong>Finale mit je einem Würfel:</strong> Bietet auf die Summe beider Würfel statt auf eine Zahl. Das ist spannender.",
+    "<strong>4 bis 6 Leute:</strong> die beste Größe, mit genug verdeckten Würfeln und kurzen Wartezeiten.",
+    "<strong>Ab 7 Leuten:</strong> Startet mit drei Würfeln pro Person oder spielt an zwei Tischen."
+  ],
+  "namesH": "Andere Namen und verwandte Spiele",
+  "namesLead": "Unter diesen Namen findet ihr dasselbe Spiel oder etwas sehr Ähnliches.",
+  "namesItems": [
+    "<strong>Perudo und Dudo:</strong> die südamerikanischen Fassungen, mit den Regeln für Einsen von oben.",
+    "<strong>Bluff und Call My Bluff:</strong> gekaufte Ausgaben mit Spielplan. Das Spiel war 1993 „Spiel des Jahres“.",
+    "<strong>Pirate’s Dice:</strong> ein weiterer englischer Name.",
+    "<strong>Mäxchen:</strong> auch ein Bluffspiel, aber mit zwei Würfeln und einem Becher für alle.",
+    "<strong>Bullshit (Lügen):</strong> die gleiche Idee mit Karten."
+  ],
+  "faq": [
+    {
+      "q": "Ist das das Würfelspiel aus „Fluch der Karibik“?",
+      "a": "Ja, im zweiten Film wird Liar’s Dice gespielt. Einsen sind dort keine Joker."
+    },
+    {
+      "q": "Wie viele Würfel brauchen wir?",
+      "a": "Fünf pro Person, also 20 für vier Leute. Mit drei pro Person reichen zwölf."
+    },
+    {
+      "q": "Geht es auch ohne Becher?",
+      "a": "Ja. Haltet eine Hand vor eure Würfel oder nehmt das Handy als Becher."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen Liar’s Dice und Perudo?",
+      "a": "Liar’s Dice ist der Name für die ganze Spielfamilie. Perudo ist eine Fassung daraus: Einsen sind Joker, und wer auf Einsen bietet, halbiert die Anzahl."
+    }
+  ]
+}

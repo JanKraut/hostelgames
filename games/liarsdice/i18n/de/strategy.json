@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "odds": "Chancen",
+    "bids": "Bieten",
+    "doubt": "Anzweifeln"
+  },
+  "h1": "Liar’s Dice Strategie",
+  "h1sub": "",
+  "sub": "Du siehst nur deine eigenen Würfel, aber den Rest kannst du gut schätzen. Mit einer einfachen Faustregel liegst du bei den meisten Geboten richtig.",
+  "principle": "Zähl deine passenden Würfel und rechne ein Drittel aller verdeckten dazu. So viele liegen im Schnitt am Tisch.",
+  "principleItems": [
+    "<strong>Warum ein Drittel?</strong> Ein fremder Würfel passt, wenn er die gebotene Zahl oder eine Eins zeigt. Das sind zwei von sechs Seiten.",
+    "<strong>Ein Beispiel:</strong> Vier Leute haben je fünf Würfel. Du hast zwei passende, von den 15 anderen passen im Schnitt fünf. Bis „sieben“ ist das Gebot also gut.",
+    "<strong>Ohne Joker</strong> passt nur ein Sechstel. Dann liegen etwa halb so viele da."
+  ],
+  "oddsH": "Wie sicher ist ein Gebot?",
+  "oddsLead": "Zieh deine passenden Würfel vom Gebot ab. Die Tabelle zeigt, wie oft der Rest unter den 10, 15 oder 20 Würfeln der anderen liegt.",
+  "oddsHead": [
+    "Dir fehlen",
+    "von 10",
+    "von 15",
+    "von 20"
+  ],
+  "oddsPct": "{n} %",
+  "oddsP": "Beispiel: Geboten sind „sechs 5er“, zwei passende Würfel hast du selbst. Dir fehlen vier. Haben die anderen zusammen 15 Würfel, stimmt das Gebot in 79 % der Fälle. Also besser nicht zweifeln.",
+  "bidsH": "Bieten und bluffen",
+  "bidsLead": "Ein gutes Gebot ist glaubwürdig und bringt die nächste Person in Schwierigkeiten.",
+  "bidsItems": [
+    "<strong>Früh bluffen:</strong> Ein niedriges Gebot auf eine Zahl, die du nicht hast, zweifelt kaum jemand an. Oft steigen andere sogar darauf ein.",
+    "<strong>Den Druck weitergeben:</strong> Biete bis knapp an den Durchschnitt heran. Wer nach dir dran ist, muss dann darüber.",
+    "<strong>Die Zahl wechseln:</strong> Wer immer nur seine häufigste Zahl ansagt, verrät seinen Becher.",
+    "<strong>Einsen für dich behalten:</strong> Mit zwei Jokern passt fast jedes Gebot ein bisschen zu dir. Das müssen die anderen nicht wissen."
+  ],
+  "doubtH": "Wann du „Lüge!“ rufst",
+  "doubtLead": "Du kannst nur anzweifeln oder höher bieten. Vergleiche also immer beides.",
+  "doubtItems": [
+    "<strong>Unter 50 %:</strong> Ist das Gebot eher falsch als richtig, zweifle es an. Ein noch höheres Gebot wäre meistens schlechter.",
+    "<strong>Auf die Runde hören:</strong> Bieten mehrere auf dieselbe Zahl, hat wahrscheinlich jemand sie wirklich.",
+    "<strong>Bei Sprüngen aufpassen:</strong> Geht jemand von „vier“ direkt auf „sieben“, hat er viel davon oder will dich erschrecken. Rechne nach, statt zu raten.",
+    "<strong>Neu zählen:</strong> Nach jeder Runde fehlt ein Würfel. Ein Gebot, das am Anfang sicher war, ist mit zehn Würfeln frech."
+  ],
+  "mistakes": [
+    "Die Einsen vergessen. Mit ihnen passen doppelt so viele Würfel.",
+    "Anzweifeln, weil jemand lügt. Es zählt nur, ob die Anzahl stimmt, und die kann auch bei einem Bluff stimmen.",
+    "Immer mit der eigenen besten Zahl eröffnen.",
+    "Am Ende noch so hoch bieten wie am Anfang, obwohl kaum noch Würfel im Spiel sind.",
+    "Vergessen, dass „genau so viele“ reicht."
+  ],
+  "ctaQuickP": "Höhere Gebote, Joker und Anzweifeln auf einem Bildschirm.",
+  "ctaRulesP": "Bieten, Anzweifeln, ein Beispiel und die wichtigsten Hausregeln."
+}

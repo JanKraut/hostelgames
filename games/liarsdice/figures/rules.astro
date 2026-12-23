@@ -1,0 +1,29 @@
+---
+// Sonderfälle der Regelseite: höhere Gebote, die Entscheidung nach „Lüge!“ und eine Beispielrunde.
+// Aufruf in game.json ({ "figure": "<name>" } in "sections"); Daten in figures.js.
+import { DecisionTree, DiceFace, DiceRolls } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+const r = t.rules;
+---
+{name === "raise" && (
+<ul class="ld-raise" role="list">
+  {figures.raise(t).map((bid) => (
+  <li class={bid.ok ? "ld-ok" : "ld-no"}>
+    <span class="ld-mark" role="img" aria-label={bid.ok ? r.raiseOk : r.raiseNo}>{bid.ok ? "✓" : "✗"}</span>
+    <span class="ld-bid" aria-hidden="true"><b>{bid.count} ×</b><DiceFace n={bid.face} size="xs" /></span>
+    <span>{bid.text}</span>
+  </li>
+  ))}
+</ul>
+)}
+{name === "decide" && (
+<DecisionTree d={{
+  q: r.dq,
+  branches: [
+    { h: r.trueH, kind: "yes", p: r.trueP },
+    { h: r.falseH, kind: "no", p: r.falseP },
+  ],
+}} />
+)}
+{name === "example" && <div class="ld-hands"><DiceRolls items={figures.example(t)} label={r.exAlt} /></div>}
