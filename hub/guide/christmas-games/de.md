@@ -37,8 +37,10 @@ Jeder bringt ein kleines, verpacktes Geschenk mit, zum Beispiel für höchstens 
 4. **Tauschen:** Stellt einen Wecker auf zehn Minuten und legt ihn so hin, dass niemand die Zeit sieht. Jetzt gilt:
    - **1:** Alle Geschenke wandern einen Platz nach links.
    - **2:** Alle Geschenke wandern einen Platz nach rechts.
-   - **6:** Du tauschst dein Geschenk mit einer Person deiner Wahl.
-   - **3, 4, 5:** Nichts passiert.
+   - **3:** Du tauschst mit der Person, die dir gegenübersitzt.
+   - **4:** Nichts passiert.
+   - **5:** Zwei andere tauschen, und du bestimmst, wer.
+   - **6:** Du nimmst dir, was du willst, und gibst deins dafür her.
 5. **Schluss:** Klingelt der Wecker, behält jeder, was vor ihm liegt.
 
 **Beim Schrottwichteln** gelten dieselben Regeln, nur bringt jeder etwas Kurioses aus dem eigenen Haushalt mit. Dann ist das Ziel, den hässlichsten Kerzenständer wieder loszuwerden. Packt nichts ein, was jemandem in der Runde gehört oder einmal ein Geschenk von ihm war.

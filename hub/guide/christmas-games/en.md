@@ -40,8 +40,10 @@ Everyone brings a small wrapped present, for example for ten euros at most. Ther
 4. **Swap:** set a timer to ten minutes and put it where nobody can see the time. Now the numbers mean:
    - **1:** all presents move one seat to the left.
    - **2:** all presents move one seat to the right.
-   - **6:** you swap your present with a person of your choice.
-   - **3, 4, 5:** nothing happens.
+   - **3:** you swap with the person sitting opposite you.
+   - **4:** nothing happens.
+   - **5:** two others swap, and you decide who.
+   - **6:** you take whatever you want and give yours in return.
 5. **The end:** when the timer rings, everyone keeps what is in front of them.
 
 **For a white elephant version** the rules stay the same, but everyone brings something odd from their own home. The aim is then to get rid of the ugliest candlestick again. Do not wrap anything that belongs to someone at the table or was once a present from them.

@@ -37,8 +37,10 @@ Cada uno trae un regalo pequeño y envuelto, por ejemplo de diez euros como máx
 4. **Cambiar:** poned una alarma a diez minutos donde nadie vea el tiempo. Ahora cuenta esto:
    - **1:** todos los regalos pasan un sitio a la izquierda.
    - **2:** todos los regalos pasan un sitio a la derecha.
-   - **6:** cambias tu regalo con la persona que quieras.
-   - **3, 4, 5:** no pasa nada.
+   - **3:** cambias tu regalo con la persona que tienes enfrente.
+   - **4:** no pasa nada.
+   - **5:** otras dos personas intercambian sus regalos y tú decides quiénes.
+   - **6:** te quedas con el regalo que quieras y das el tuyo a cambio.
 5. **Final:** cuando suena la alarma, cada uno se queda lo que tiene delante.
 
 **En la versión de regalos absurdos** las reglas son las mismas, pero cada uno trae algo curioso de su propia casa. El objetivo es librarse del candelabro más feo. No envolváis nada que sea de alguien de la mesa o que os haya regalado.
