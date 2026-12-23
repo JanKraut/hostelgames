@@ -309,8 +309,11 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
 
     test("tabs: order from game.json, full names, current tab in view on a narrow phone", async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 700 });
-      const last = tabs.filter((p) => p.name !== "play").at(-1);
+      const all = tabs;
       for (const lang of languages) {
+        // A page some languages don't have yet ("pageLanguages") has no tab there.
+        const tabs = inLanguage(lang, all);
+        const last = tabs.filter((p) => p.name !== "play").at(-1);
         await open(page, lang, last.sub);
         const links = page.locator(".pagetabs a");
         await expect(links).toHaveCount(tabs.length);
