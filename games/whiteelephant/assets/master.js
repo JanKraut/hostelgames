@@ -7,12 +7,12 @@
 // a reload or a locked phone goes on where it was (localStorage). Texts and event kinds: figures.js master.
 import { createWakeLock } from "./core/browser.js";
 import { animateDice, makeDie, randomInt, reducedMotion, rollDie } from "./core/dice.js";
-import { bomb, button, choices, countdown, el, fill, load, namesEditor, pick, pickOther, ring, save, savedNames, unlock } from "./lib.js";
+import { PLAYERS_MIN, STALE, bomb, button, choices, countdown, el, fill, load, namesEditor, pick, pickOther, ring, save, saveGame, savedGame, savedNames, unlock } from "./lib.js";
 
 const EVENT_ODDS = { nice: 8, normal: 4, mean: 3 }; // one roll in …
 const CLOCK = { short: [5, 8], long: [10, 15] }; // minutes
-const STALE = 3 * 60 * 60 * 1000; // an alarm that rang hours ago: the evening is over
 const MANY = 15; // from here on a present is safe after two steals
+const STEPS = { dice: ["first", "take", "open", "swap", "end"], steal: ["first", "choose", "what", "final", "end"] };
 
 const root = document.getElementById("master");
 if (root) init(root, JSON.parse(document.getElementById("master-data").textContent));
@@ -26,10 +26,21 @@ function init(root, { theme, kinds, names: namesT, bomb: bombT, t }) {
   let state = resume() ?? { step: "start" };
 
   function resume() {
-    const { game } = load();
-    if (!game || game.theme !== theme || !Array.isArray(game.names)) return null;
-    if (Date.now() - (game.end || game.saved || 0) > STALE) return null;
-    return game;
+    const game = savedGame(theme);
+    return usable(game) && Date.now() - (game.end || game.saved || 0) <= STALE ? game : null;
+  }
+
+  /** Whether a stored round can be shown. What an older version of the page or a cut-off save left behind can't: better a new
+   *  round than an empty screen. */
+  function usable(game) {
+    const within = (n, list) => Number.isInteger(n) && n >= 0 && n < list.length;
+    if (!STEPS[game?.way]?.includes(game.step) || !(game.mood in EVENT_ODDS) || !(game.clock in CLOCK) || ![2, 3].includes(game.limit)) return false;
+    const { names, gifts, roll } = game;
+    if (!Array.isArray(names) || names.length < PLAYERS_MIN || !names.every((name) => typeof name === "string")) return false;
+    if (!within(game.at, names) || !within(game.chooser, names) || !within(game.question, t.first) || !Number.isFinite(game.end)) return false;
+    if (roll !== null && !(within(roll?.n - 1, t.normal) && (roll.event === undefined || within(roll.event, t.events)))) return false;
+    if (!Array.isArray(gifts) || !gifts.every((gift) => typeof gift?.what === "string" && within(gift.owner, names) && Number.isInteger(gift.steals))) return false;
+    return (game.blocked === null || within(game.blocked, gifts)) && (game.step !== "final" || gifts.length === names.length);
   }
 
   /** The next step. `change`: what is different from the state before. */
@@ -44,7 +55,7 @@ function init(root, { theme, kinds, names: namesT, bomb: bombT, t }) {
     stopCount = null;
     busy = false;
     state = next;
-    save({ game: state.step === "start" ? null : { ...state, saved: Date.now() } });
+    saveGame(theme, state.step === "start" ? null : { ...state, saved: Date.now() });
     render();
     // Screen readers and keyboards go on at the new step.
     const heading = screen.querySelector("h2");
@@ -109,7 +120,7 @@ function init(root, { theme, kinds, names: namesT, bomb: bombT, t }) {
         unlock();
         if (!names.ready()) return;
         const list = savedNames();
-        go({ theme, way, mood, clock, limit: limit ?? (list.length >= MANY ? 2 : 3), names: list, step: "first", question: randomInt(t.first.length), at: 0, end: 0, roll: null, gifts: [], chooser: 0, blocked: null });
+        go({ way, mood, clock, limit: limit ?? (list.length >= MANY ? 2 : 3), names: list, step: "first", question: randomInt(t.first.length), at: 0, end: 0, roll: null, gifts: [], chooser: 0, blocked: null });
       });
       return [say(null, namesT.label, p(t.startP)), names, ways, about, more, start];
     },
@@ -182,7 +193,7 @@ function init(root, { theme, kinds, names: namesT, bomb: bombT, t }) {
         say(name, action.h, p(fill(action.p, { task: task ?? "" }).replace(/\s+/g, " "))),
         kind === "dark" && button(t.dark, blackout, "second"),
         kind === "shop" && saleButton(),
-        kind === "bomb" && bomb(bombT, { onChange: (on) => (busy = on) }),
+        kind === "bomb" && bombBox(),
         button(fill(t.nextName, { name: state.names[following] }), () => go({ at: following, roll: null })),
         stop,
       ];
@@ -296,14 +307,27 @@ function init(root, { theme, kinds, names: namesT, bomb: bombT, t }) {
     return start;
   }
 
-  /** The alarm (or "stop now"): the round is over, everyone keeps what they have. */
+  /** The bomb goes out with its screen (stopCount), it must not tick on or go off in the next turn. */
+  function bombBox() {
+    const box = bomb(bombT, {
+      onChange(on) {
+        busy = on;
+        stopCount = on ? box.stop : null;
+      },
+    });
+    return box;
+  }
+
+  /** The alarm (or "stop now"): the round is over, everyone keeps what they have. Silent if it rang on another page (alarm.js). */
   function finish() {
-    ring();
+    if (savedGame(theme)?.step !== "end") ring();
     go({ step: "end" });
   }
   const alarm = () => state.step === "swap" && !busy && Date.now() >= state.end && finish();
   setInterval(alarm, 400);
   document.addEventListener("visibilitychange", alarm);
+  // After a reload any tap makes the alarm audible again.
+  root.addEventListener("click", () => state.step === "swap" && unlock());
 
   // ---------- Steal ----------
 

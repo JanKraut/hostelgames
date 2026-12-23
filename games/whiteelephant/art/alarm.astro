@@ -1,0 +1,14 @@
+---
+// Leiste am unteren Rand, solange auf einer anderen Seite eine Runde mit geheimem Wecker läuft: Er klingelt auch hier, und ein
+// Tipp führt zurück zum Spiel (assets/alarm.js). Steht auf jeder Seite des Spiels, sichtbar nur bei Bedarf.
+const { t, lang, page, withPrefix, assetVersion } = Astro.locals.hg;
+const a = t.tools.alarm;
+const here = { rules: "junk", backpack: "backpack" }[page];
+---
+<div class="alarmbar" id="alarm" role="status" hidden data-here={here} data-junk={withPrefix(lang.path)} data-backpack={withPrefix(`${lang.path}backpack/`)}>
+  <p data-part="tap">{a.tap}</p>
+  <p data-part="run" hidden>{a.run}</p>
+  <p data-part="rang" hidden>{a.rang}</p>
+  <a href={withPrefix(lang.path)}>{a.back}</a>
+</div>
+<script type="module" is:inline src={withPrefix(`/assets/alarm.js?v=${assetVersion}`)}></script>

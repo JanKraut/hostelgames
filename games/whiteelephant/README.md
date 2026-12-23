@@ -9,5 +9,6 @@ Besonderheiten:
   geheimem Wecker, Klau-Modus mit Zähler, ein Schritt zurück, läuft nach Neuladen weiter).
 - `assets/generator.js`, `art/generator.astro`: Ideen-Generator auf „Geschenkideen“.
 - `assets/extras.js`, `figures/extras.astro`: Links-rechts-Geschichte, Geheimaufträge, tickende Bombe, Schrott-Bingo, Urkunde.
-- `assets/lib.js`: was die Skripte teilen (Speicher, Namen, Töne, Bombe).
+- `assets/alarm.js`, `art/alarm.astro`: Leiste auf den übrigen Seiten, solange eine Runde mit Wecker läuft; er klingelt auch dort.
+- `assets/lib.js`: was die Skripte teilen (Speicher mit einer Runde je Spielleiter, Namen, Töne, Bombe).
 - `figures.js`: Daten der Werkzeuge und Reihenfolge der beiden Spielweisen je Sprache.
