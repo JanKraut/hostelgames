@@ -1,0 +1,122 @@
+{
+  "h1": "Ride the Bus",
+  "h1sub": "Drinking game rules in three rounds",
+  "nav": {
+    "how-to-play": "1. Questions",
+    "pyramid": "2. Pyramid",
+    "bus": "3. Bus ride",
+    "safe": "Play it safe"
+  },
+  "setupLead": "One deck, a few people, and off you go.",
+  "setupList": [
+    "<strong>52 cards</strong> without jokers, well shuffled. The ace is high.",
+    "<strong>2 to 8 people.</strong> One of them deals and turns the cards. The dealer plays too.",
+    "<strong>A drink for everyone,</strong> with or without alcohol."
+  ],
+  "playH": "Round 1: four questions",
+  "playLead": "In turn, everyone answers a question and then gets a card face up. After four times around, everyone has four cards.",
+  "playS": [
+    {
+      "h": "Red or black?",
+      "p": "Guess the colour of your first card."
+    },
+    {
+      "h": "Higher or lower?",
+      "p": "Is the second card higher or lower than the first?"
+    },
+    {
+      "h": "Inside or outside?",
+      "p": "Does the third card fall between the first two or outside them?"
+    },
+    {
+      "h": "Which suit?",
+      "p": "Clubs, spades, hearts or diamonds?"
+    }
+  ],
+  "drinksH": "Who drinks?",
+  "drinksP": "Wrong guess: you take <strong>one sip</strong>. Right guess: you give one sip to a person of your choice. If the new card has the same rank as an old one, it counts as wrong for “higher or lower” and as outside for “inside or outside”.",
+  "pyrH": "Round 2: the pyramid",
+  "pyrLead": "Lay out ten cards face down as a pyramid: four at the bottom, then three, two and one.",
+  "pyrAlt": "Pyramid of ten face-down cards: four at the bottom, then three, two and one. One to four sips from bottom to top.",
+  "sips": [
+    "1 sip",
+    "2 sips",
+    "3 sips",
+    "4 sips"
+  ],
+  "pyrList": [
+    "<strong>From bottom to top,</strong> the dealer turns over one card after another.",
+    "<strong>Does the rank match one of your cards?</strong> Put it on top and give out sips: one in the bottom row, four at the peak.",
+    "<strong>You don’t have to play it at once.</strong> Your card is worth more further up, but its rank may not come again.",
+    "<strong>The bus is ridden by</strong> whoever has the most cards left. If there is a tie, each of you draws a card and the lowest one rides."
+  ],
+  "busH": "Round 3: the bus ride",
+  "busLead": "Shuffle all the cards again. The rider now plays alone while the others cheer.",
+  "busS": [
+    {
+      "h": "Four cards face down",
+      "p": "The dealer lays four cards in a row."
+    },
+    {
+      "h": "The same four questions",
+      "p": "Red or black, higher or lower, inside or outside, which suit. One question per card."
+    },
+    {
+      "h": "Wrong guess?",
+      "p": "One sip, and you start again with four new cards."
+    },
+    {
+      "h": "Getting off",
+      "p": "Four right answers in a row and you may get off. After the fifth failed try it is the last stop, and the ride is over as well."
+    }
+  ],
+  "busNote": "The limit of five tries is our rule. Without it, even someone who guesses perfectly needs 14 rides on average.",
+  "safeH": "Play it safe",
+  "safeLead": "In Ride the Bus, one person often drinks far more than the others. That is why these rules are part of the game.",
+  "safeList": [
+    "<strong>Adults only,</strong> who are allowed to drink alcohol in the country you are in.",
+    "<strong>Always small sips, never shots.</strong>",
+    "<strong>Nobody has to drink alcohol.</strong> Water and soft drinks count just the same.",
+    "<strong>The rider may pick passengers:</strong> others can take over sips, and anyone may stop at any time.",
+    "<strong>Nobody drives afterwards,</strong> neither a bus nor a car. Put water on the table."
+  ],
+  "varLead": "Every group rides a slightly different bus. These are the most common differences:",
+  "variants": [
+    "<strong>Face card bus:</strong> common in Germany. Lay five cards face down in a row and turn them over one by one. A jack, queen, king or ace means one sip and a new row.",
+    "<strong>Big pyramid:</strong> 15 cards in five rows. The peak is then worth five sips.",
+    "<strong>Give and take:</strong> the rows alternate. In one you give out the sips, in the next you take them yourself.",
+    "<strong>From memory:</strong> your four cards lie face down. Play the wrong one and you drink yourself.",
+    "<strong>Short bus:</strong> only three questions, without “inside or outside”.",
+    "<strong>Without alcohol:</strong> every sip is a point. Whoever has the most at the end fetches the next round of drinks."
+  ],
+  "faq": [
+    {
+      "q": "How many people do you need for Ride the Bus?",
+      "a": "It works with two and gets really fun from four. With more than eight you run short of cards."
+    },
+    {
+      "q": "Who has to ride the bus?",
+      "a": "Whoever has the most cards left after the pyramid."
+    },
+    {
+      "q": "What happens with two cards of the same rank?",
+      "a": "For “higher or lower”, equal counts as a wrong guess. For “inside or outside”, equal counts as outside."
+    },
+    {
+      "q": "Is the ace high or low?",
+      "a": "High. It is the top card, above the king."
+    },
+    {
+      "q": "Can you play with 32 cards?",
+      "a": "Yes, with four people at most. The 7 is then the lowest card."
+    },
+    {
+      "q": "How long does Ride the Bus take?",
+      "a": "About 20 to 30 minutes, depending on how long the ride lasts."
+    },
+    {
+      "q": "Can you play Ride the Bus without alcohol?",
+      "a": "Yes. The guessing is the fun part, not the drink. Play with water or count points."
+    }
+  ]
+}

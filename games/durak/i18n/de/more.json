@@ -1,0 +1,56 @@
+{
+  "h1": "Mehr zu Durak",
+  "h1sub": "Schieben, Teams & Spielerzahl",
+  "sub": "Woher der Name kommt, wie der Schiebe-Durak funktioniert und welche Regeln sich für eine gemischte Runde im Hostel eignen.",
+  "aboutH": "Was ist Durak?",
+  "aboutLead": "Durak ist ein Kartenspiel aus Russland. Ihr greift euch reihum mit Karten an, und wer am Ende welche übrig hat, verliert.",
+  "aboutItems": [
+    "<strong>„Dummkopf“:</strong> Das bedeutet der Name. Gemeint ist, wer verliert.",
+    "<strong>Überall in Osteuropa:</strong> Reisende treffen das Spiel vom Baltikum bis Zentralasien.",
+    "<strong>Podkidnoi:</strong> So heißt die Grundform auf dieser Seite, „Durak mit Nachlegen“."
+  ],
+  "hostelH": "Ein Regelset für alle",
+  "hostelLead": "Sitzen Leute aus fünf Ländern am Tisch, kennt jeder eine andere Fassung. Unser Vorschlag:",
+  "hostelItems": [
+    "<strong>36 Karten, jeder für sich.</strong>",
+    "<strong>Beginnen mit einer Karte:</strong> Weitere kommen erst, wenn die erste geschlagen ist.",
+    "<strong>Kein Schieben in der ersten Runde.</strong> Danach stimmt ihr ab, ob ihr es dazunehmt.",
+    "<strong>Der Durak mischt und holt die Getränke.</strong> Das ist Strafe genug."
+  ],
+  "advancedH": "Schiebe-Durak: Regeln für Profis",
+  "advancedLead": "Beim Perewodnoi-Durak darf die angegriffene Person den Angriff weitergeben. Das macht jede Runde unberechenbar.",
+  "advancedItems": [
+    "<strong>So geht’s:</strong> Du wirst mit einer 8 angegriffen und legst eine zweite 8 daneben. Jetzt muss die Person links von dir beide schlagen.",
+    "<strong>Nur vor dem ersten Schlagen:</strong> Hast du schon eine Karte geschlagen, geht Schieben nicht mehr.",
+    "<strong>Nicht mehr, als die nächste Person hat:</strong> Sie braucht mindestens so viele Karten auf der Hand, wie auf dem Tisch liegen.",
+    "<strong>Auch die nächste Person darf schieben,</strong> wenn sie noch eine passende Karte hat."
+  ],
+  "playersH": "Durak zu zweit, im Team oder zu sechst",
+  "playersLead": "Das Spiel geht mit zwei bis sechs Leuten, fühlt sich aber jedes Mal anders an.",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> das taktischste Durak. Mit 24 Karten (9 bis Ass) geht es noch schneller.",
+    "<strong>Zu viert im Team:</strong> zwei gegen zwei. Dein Partner darf dir beim Verteidigen nicht helfen.",
+    "<strong>Zu sechst:</strong> drei gegen drei oder jeder für sich, am besten mit 52 Karten."
+  ],
+  "namesH": "Andere Namen und verwandte Spiele",
+  "namesLead": "Kennst du eines davon, verstehst du Durak schnell.",
+  "namesItems": [
+    "<strong>Podkidnoi und Perewodnoi:</strong> die beiden großen Fassungen, mit Nachlegen und mit Schieben.",
+    "<strong>Shithead:</strong> Auch hier gibt es nur einen Verlierer, der dann austeilt.",
+    "<strong>Mau-Mau:</strong> einfacher, aber mit demselben Ziel, die Karten loszuwerden."
+  ],
+  "faq": [
+    {
+      "q": "Wie lange dauert eine Runde Durak?",
+      "a": "Zehn bis zwanzig Minuten, zu zweit oft weniger."
+    },
+    {
+      "q": "Kann man Durak mit einem Skatblatt spielen?",
+      "a": "Ja, mit 32 Karten ab der 7. Zu fünft und zu sechst wird es dann aber knapp, spielt lieber höchstens zu viert."
+    },
+    {
+      "q": "Ist Durak ein Trinkspiel?",
+      "a": "Nein, aber viele machen eins daraus: Wer Durak wird, trinkt einen Schluck. Wasser zählt auch."
+    }
+  ]
+}

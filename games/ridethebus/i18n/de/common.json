@@ -1,0 +1,27 @@
+{
+  "h1": "Busfahrer",
+  "tagline": "Rot oder schwarz? Wer zu viele Karten behält, muss Bus fahren",
+  "sub": "Ein Trinkspiel in drei Runden: vier Fragen, eine Pyramide aus Karten und am Ende eine Busfahrt für die Person mit dem meisten Pech.",
+  "goal": "<strong>Das Ziel:</strong> Rate gut, werde in der Pyramide deine Karten los und werde <strong>nicht der Busfahrer</strong>.",
+  "seo": {
+    "rulesT": "Busfahrer Trinkspiel: Regeln und Ablauf erklärt",
+    "rulesD": "Busfahrer (Busfahren) einfach erklärt: die vier Fragen, die Pyramide, die Busfahrt am Ende, Varianten mit Bildkarten und Spielen ohne Alkohol.",
+    "strategyT": "Busfahrer Tipps: Chancen bei jeder Frage",
+    "strategyD": "Höher oder tiefer, dazwischen oder außerhalb? Die Chancen bei jeder Frage, wann du Karten in der Pyramide behältst und wie die Busfahrt klappt.",
+    "quickT": "Busfahrer Kurzanleitung: alle drei Runden",
+    "quickD": "Busfahrer auf einen Blick: vier Fragen, Pyramide, Busfahrt und wer wie viel trinkt. Alles auf einem Bildschirm.",
+    "moreT": "Busfahrer Varianten: Bildkarten, Pyramide & Raute",
+    "moreD": "Mehr zu Busfahrer: deutsche und amerikanische Fassung, Raute mit Bildkarten, große Gruppen, Spielen ohne Alkohol, andere Namen und FAQ."
+  },
+  "info": {
+    "players1": "2–4",
+    "mode1": "kleine Runde",
+    "players2": "5–8",
+    "mode2": "am lustigsten",
+    "timeN": "25",
+    "similar": "King’s Cup, Pyramide",
+    "gearN": "52 Karten & Getränke",
+    "gearAlt": "Ein Kartenspiel und ein Becher",
+    "intro": "Busfahrer kennt fast jeder, der einmal auf einer WG-Party war. Es braucht nur ein Kartendeck, und erklären könnt ihr es, während ihr schon spielt. Ob im Glas Bier oder Wasser ist, spielt keine Rolle."
+  }
+}

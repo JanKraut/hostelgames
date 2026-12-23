@@ -1,0 +1,12 @@
+{
+  "h": "Canasta at a glance",
+  "ruleH": "Seven of a kind = canasta",
+  "rule": "At least <strong>two natural</strong> and at most <strong>three wild</strong> cards (jokers, 2s) per meld. First to 5,000 points wins.",
+  "setup": "108 cards, two teams, 11 cards each. Lay down red 3s at once and draw again.",
+  "play": "Draw or take the discard pile → meld if you like → discard one card.",
+  "pile": "<strong>Normal:</strong> meld the top card with two matching cards, or add it to a meld. <strong>Frozen</strong> (2 or joker inside, or nothing melded yet): only with two natural cards of that rank.",
+  "first": "Score 0 to 1,495: <strong>50</strong> · 1,500 to 2,995: <strong>90</strong> · 3,000 or more: <strong>120</strong>",
+  "end": "Only with at least one canasta. Natural 500, mixed 300, red 3s 100 each, going out 100. Cards in hand count minus.",
+  "ctaStratP": "When to freeze, what to discard safely and when to go out.",
+  "ctaRulesP": "All the details, variations and FAQ."
+}

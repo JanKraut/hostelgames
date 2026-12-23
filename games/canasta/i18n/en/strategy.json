@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "pile": "Pile",
+    "going-out": "Going out"
+  },
+  "h1": "Canasta Strategy",
+  "h1sub": "",
+  "sub": "Canasta is rarely won by the best draws. It is won by the team that gets the discard pile at the right moment.",
+  "principle": "A big discard pile is worth more than ten draws from the stock. Play so that you get it and the others don’t.",
+  "principleItems": [
+    "<strong>Keep pairs:</strong> every pair in your hand lets you take one more rank from the pile.",
+    "<strong>Don’t meld everything:</strong> if you lay down a lot, you hold few cards and can hardly take the pile any more.",
+    "<strong>First meld first:</strong> until your team has melded, the pile is always frozen for you."
+  ],
+  "pileH": "The fight for the pile",
+  "pileLead": "Every card you discard is an offer to the player on your left.",
+  "pileItems": [
+    "<strong>Discard safely:</strong> ranks the next player has just thrown away themselves are good, and so are black 3s.",
+    "<strong>Save black 3s:</strong> they do most when the pile is big.",
+    "<strong>Freeze it when you are behind:</strong> a 2 in the pile takes away the advantage of the team with many melds.",
+    "<strong>Don’t freeze it when you are ahead:</strong> with many melds of your own, almost every card suits you."
+  ],
+  "outH": "When to go out?",
+  "outLead": "Going out earns only 100 points. What the others still hold matters much more.",
+  "outItems": [
+    "<strong>Go out early</strong> if the other team holds many cards and has no canasta yet.",
+    "<strong>Play on</strong> if you are only one or two cards short of the next canasta.",
+    "<strong>Ask your partner</strong> before you meld. They know how many points they still hold."
+  ],
+  "mistakes": [
+    "Adding a joker to an almost finished natural canasta and giving away 200 points.",
+    "Paying for the first meld with all your wild cards.",
+    "Feeding a big pile with a card the other team already has on the table.",
+    "Waiting too long for a second canasta while the others are about to go out."
+  ],
+  "ctaQuickP": "Card values, the first meld and scoring on one screen.",
+  "ctaRulesP": "All the rules with card values, variations and FAQ."
+}

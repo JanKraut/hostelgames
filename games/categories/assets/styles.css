@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Categories: only what this game needs on top of @hostelgames/core (core.css).
+   ========================================================================== */
+
+/* ---------- Topics as chips ---------- */
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.6rem 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.topics li {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+}
+
+/* ---------- Header picture: speech bubbles in a circle ---------- */
+
+.bubbles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 2.2rem 0 0.8rem;
+}
+
+.bubbles span {
+  position: relative;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-box);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.bubbles span::after {
+  position: absolute;
+  bottom: -0.45rem;
+  left: 1.1rem;
+  border: 0.5rem solid transparent;
+  border-top-color: var(--paper);
+  border-bottom: 0;
+  content: "";
+}
+
+.bubbles span:nth-child(2) {
+  transform: translateY(-0.9rem);
+}

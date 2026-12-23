@@ -1,0 +1,122 @@
+{
+  "h1": "Busfahrer",
+  "h1sub": "Trinkspiel-Regeln in drei Runden",
+  "nav": {
+    "how-to-play": "1. Fragen",
+    "pyramid": "2. Pyramide",
+    "bus": "3. Busfahrt",
+    "safe": "Sicher spielen"
+  },
+  "setupLead": "Ein Deck, ein paar Leute, und es geht los.",
+  "setupList": [
+    "<strong>52 Karten</strong> ohne Joker, gut gemischt. Das Ass ist die höchste Karte.",
+    "<strong>2 bis 8 Leute.</strong> Eine Person ist Geber und deckt die Karten auf. Sie spielt selbst mit.",
+    "<strong>Ein Getränk für alle,</strong> mit oder ohne Alkohol."
+  ],
+  "playH": "Runde 1: vier Fragen",
+  "playLead": "Reihum beantwortet jeder eine Frage und bekommt danach seine Karte offen hingelegt. Nach vier Durchgängen hat jeder vier Karten.",
+  "playS": [
+    {
+      "h": "Rot oder schwarz?",
+      "p": "Rate die Farbe deiner ersten Karte."
+    },
+    {
+      "h": "Höher oder tiefer?",
+      "p": "Ist die zweite Karte höher oder tiefer als die erste?"
+    },
+    {
+      "h": "Dazwischen oder außerhalb?",
+      "p": "Liegt die dritte Karte zwischen den ersten beiden oder außerhalb?"
+    },
+    {
+      "h": "Welche Farbe?",
+      "p": "Kreuz, Pik, Herz oder Karo?"
+    }
+  ],
+  "drinksH": "Wer trinkt?",
+  "drinksP": "Falsch geraten: Du trinkst <strong>einen Schluck</strong>. Richtig geraten: Du verteilst einen Schluck an eine Person deiner Wahl. Hat die neue Karte denselben Wert wie eine alte, gilt das bei „höher oder tiefer“ als falsch und bei „dazwischen oder außerhalb“ als außerhalb.",
+  "pyrH": "Runde 2: die Pyramide",
+  "pyrLead": "Legt zehn Karten verdeckt als Pyramide aus: vier unten, dann drei, zwei und eine.",
+  "pyrAlt": "Pyramide aus zehn verdeckten Karten: vier unten, dann drei, zwei und eine. Von unten nach oben ein bis vier Schlucke.",
+  "sips": [
+    "1 Schluck",
+    "2 Schlucke",
+    "3 Schlucke",
+    "4 Schlucke"
+  ],
+  "pyrList": [
+    "<strong>Von unten nach oben</strong> deckt der Geber eine Karte nach der anderen auf.",
+    "<strong>Passt der Wert zu einer deiner Karten?</strong> Dann leg sie darauf und verteile Schlucke: einen in der untersten Reihe, vier an der Spitze.",
+    "<strong>Du musst nicht sofort legen.</strong> Weiter oben ist deine Karte mehr wert, aber vielleicht kommt ihr Wert nicht noch einmal.",
+    "<strong>Busfahrer wird,</strong> wer am Ende die meisten Karten übrig hat. Bei Gleichstand zieht ihr je eine Karte, die niedrigste fährt."
+  ],
+  "busH": "Runde 3: die Busfahrt",
+  "busLead": "Mischt alle Karten neu. Der Busfahrer spielt jetzt allein, die anderen feuern an.",
+  "busS": [
+    {
+      "h": "Vier Karten verdeckt",
+      "p": "Der Geber legt vier Karten in eine Reihe."
+    },
+    {
+      "h": "Dieselben vier Fragen",
+      "p": "Rot oder schwarz, höher oder tiefer, dazwischen oder außerhalb, welche Farbe. Eine Frage pro Karte."
+    },
+    {
+      "h": "Falsch geraten?",
+      "p": "Ein Schluck, und es geht mit vier neuen Karten von vorn los."
+    },
+    {
+      "h": "Aussteigen",
+      "p": "Wer alle vier hintereinander richtig hat, darf aussteigen. Nach dem fünften Fehlversuch ist Endstation, dann ist die Fahrt auch vorbei."
+    }
+  ],
+  "busNote": "Das Limit von fünf Versuchen ist unsere Regel. Ohne Limit braucht selbst jemand, der perfekt rät, im Schnitt 14 Fahrten.",
+  "safeH": "Verantwortungsvoll spielen",
+  "safeLead": "Bei Busfahrer trinkt eine Person oft viel mehr als die anderen. Deshalb gehören diese Regeln dazu.",
+  "safeList": [
+    "<strong>Nur für Erwachsene,</strong> die im jeweiligen Land Alkohol trinken dürfen.",
+    "<strong>Immer kleine Schlucke, nie Shots.</strong>",
+    "<strong>Niemand muss Alkohol trinken.</strong> Wasser und Softdrinks zählen genauso.",
+    "<strong>Der Busfahrer darf Mitfahrer wählen:</strong> Andere können Schlucke übernehmen, und jeder darf jederzeit aufhören.",
+    "<strong>Danach fährt niemand,</strong> weder Bus noch Auto. Stellt Wasser auf den Tisch."
+  ],
+  "varLead": "Jede Gruppe fährt ein bisschen anders Bus. Das sind die häufigsten Unterschiede:",
+  "variants": [
+    "<strong>Bildkarten-Bus:</strong> In Deutschland verbreitet. Legt fünf Karten verdeckt in eine Reihe und deckt sie nacheinander auf. Bei Bube, Dame, König oder Ass gibt es einen Schluck und eine neue Reihe.",
+    "<strong>Große Pyramide:</strong> 15 Karten in fünf Reihen. Die Spitze ist dann fünf Schlucke wert.",
+    "<strong>Geben und nehmen:</strong> Die Reihen wechseln sich ab. In der einen verteilst du die Schlucke, in der nächsten trinkst du sie selbst.",
+    "<strong>Aus dem Gedächtnis:</strong> Eure vier Karten liegen verdeckt. Wer falsch legt, trinkt selbst.",
+    "<strong>Kurzer Bus:</strong> nur drei Fragen, ohne „dazwischen oder außerhalb“.",
+    "<strong>Ohne Alkohol:</strong> Jeder Schluck ist ein Punkt. Wer am Ende die meisten hat, holt die nächste Runde Getränke."
+  ],
+  "faq": [
+    {
+      "q": "Wie viele Leute braucht man für Busfahrer?",
+      "a": "Ab zwei geht es, ab vier macht es richtig Spaß. Mit mehr als acht reichen die Karten nicht mehr gut."
+    },
+    {
+      "q": "Wer wird Busfahrer?",
+      "a": "Wer nach der Pyramide die meisten Karten auf der Hand hat."
+    },
+    {
+      "q": "Was passiert bei zwei gleichen Karten?",
+      "a": "Bei „höher oder tiefer“ gilt gleich als falsch geraten. Bei „dazwischen oder außerhalb“ zählt gleich als außerhalb."
+    },
+    {
+      "q": "Ist das Ass hoch oder niedrig?",
+      "a": "Hoch. Es ist die höchste Karte, noch über dem König."
+    },
+    {
+      "q": "Kann man mit 32 Karten spielen?",
+      "a": "Ja, mit höchstens vier Leuten. Dann ist die 7 die niedrigste Karte."
+    },
+    {
+      "q": "Wie lange dauert Busfahrer?",
+      "a": "Etwa 20 bis 30 Minuten, je nachdem, wie lange die Busfahrt dauert."
+    },
+    {
+      "q": "Geht Busfahrer auch ohne Alkohol?",
+      "a": "Ja. Das Raten macht den Spaß aus, nicht das Getränk. Spielt mit Wasser oder zählt Punkte."
+    }
+  ]
+}

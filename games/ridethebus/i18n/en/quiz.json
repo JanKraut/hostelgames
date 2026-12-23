@@ -1,0 +1,63 @@
+{
+  "h": "Do you drink?",
+  "lead": "A quick test on the four questions. Yes or no?",
+  "next": "Next question",
+  "questions": [
+    {
+      "q": "You said “higher”; the second card is on the right. Do you drink?",
+      "a": false,
+      "why": "The king is higher than the 5. You may give a sip away.",
+      "cards": [
+        "5♠",
+        "K♥"
+      ]
+    },
+    {
+      "q": "You said “lower”. Do you drink?",
+      "a": true,
+      "why": "Equal is neither higher nor lower. It counts as wrong.",
+      "cards": [
+        "9♠",
+        "9♦"
+      ]
+    },
+    {
+      "q": "Your first two cards are on the left, the third on the right. Is it inside?",
+      "a": true,
+      "why": "The 8 falls between the 4 and the queen.",
+      "cards": [
+        "4♣",
+        "Q♥",
+        "8♦"
+      ]
+    },
+    {
+      "q": "Your first two cards are on the left, the third on the right. Is it inside?",
+      "a": false,
+      "why": "A card equal to one of the two counts as outside.",
+      "cards": [
+        "4♣",
+        "Q♥",
+        "Q♠"
+      ]
+    },
+    {
+      "q": "You have a 7. Is “higher” the better answer?",
+      "a": true,
+      "why": "There are seven ranks above the 7 and only five below.",
+      "cards": [
+        "7♦"
+      ]
+    },
+    {
+      "q": "Your card matches in the pyramid. Do you have to play it at once?",
+      "a": false,
+      "why": "You may wait. It is worth more further up, but it may never match again."
+    },
+    {
+      "q": "Do you have to drink alcohol?",
+      "a": false,
+      "why": "Water and soft drinks count just the same."
+    }
+  ]
+}

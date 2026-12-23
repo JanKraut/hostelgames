@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Ride the Bus: only what this game needs on top of @hostelgames/core (core.css).
+   ========================================================================== */
+
+/* ---------- Pyramid of face-down cards ---------- */
+
+.pyramid {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 1rem 0.8rem;
+  border-radius: var(--radius-box);
+  background: var(--felt);
+  color: var(--felt-text);
+}
+
+.pyr-row {
+  display: grid;
+  grid-template-columns: 1fr 5.5rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pyr-cards {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.pyr-row b {
+  font-size: 0.95rem;
+}
+
+/* ---------- Header picture: cards of the first round next to a drink ---------- */
+
+.bus-hero {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}

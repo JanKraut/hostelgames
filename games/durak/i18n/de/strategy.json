@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "attack": "Angriff",
+    "defence": "Verteidigung",
+    "endgame": "Endspiel"
+  },
+  "h1": "Durak Strategie",
+  "h1sub": "",
+  "sub": "Am Anfang willst du gute Karten sammeln, am Ende keine mehr haben. Der Wechsel dazwischen entscheidet, wer Durak wird.",
+  "principle": "Solange der Stapel voll ist, tut Aufnehmen kaum weh. Ist er leer, zählt jede einzelne Karte.",
+  "principleItems": [
+    "<strong>Trümpfe sparen:</strong> Gib früh keinen hohen Trumpf aus, nur um eine 7 zu schlagen.",
+    "<strong>Niedrige Karten zuerst:</strong> 6er und 7er wirst du nur beim Angreifen los, schlagen kannst du damit fast nichts.",
+    "<strong>Merk dir die Trumpfkarte:</strong> Sie wird zuletzt gezogen. Wer sie bekommt, wissen alle."
+  ],
+  "attackH": "Womit angreifen?",
+  "attackLead": "Ein guter Angriff wird dich schlechte Karten los und kostet die andere Person gute.",
+  "attackItems": [
+    "<strong>Mit Paaren beginnen:</strong> Hast du zwei 7er, greif mit einer an. Die zweite kannst du später sicher nachlegen.",
+    "<strong>Wissen nutzen:</strong> Hat jemand Karten aufgenommen, kennst du sie. Greif mit einer Farbe an, die diese Person nicht hat.",
+    "<strong>Nicht immer nachlegen:</strong> Will jemand aufnehmen, schenk ihm keine Trümpfe oder Asse dazu."
+  ],
+  "defH": "Schlagen oder aufnehmen?",
+  "defLead": "Aufnehmen ist kein Fehler, solange noch viele Karten im Stapel liegen.",
+  "defItems": [
+    "<strong>Früh aufnehmen,</strong> wenn du sonst einen hohen Trumpf brauchst und nur zwei schwache Karten auf dem Tisch liegen.",
+    "<strong>Mit bekannten Werten schlagen:</strong> Jeder neue Wert auf dem Tisch öffnet die Tür für weitere Karten. Schlag eine 9 lieber mit einem König, wenn schon ein König liegt.",
+    "<strong>Knapp schlagen:</strong> Reicht der Bube, spar dir das Ass."
+  ],
+  "endH": "Wenn der Stapel leer ist",
+  "endLead": "Ab jetzt zieht niemand mehr nach. Wer mitgezählt hat, ist im Vorteil.",
+  "endItems": [
+    "<strong>Zähl die Trümpfe:</strong> Es sind neun. Wie viele sind schon aus dem Spiel?",
+    "<strong>Zu zweit am Schluss</strong> kennst du die Hand der anderen Person genau: Es sind alle Karten, die du nicht hast und die nicht weg sind.",
+    "<strong>Heb dir einen Angriff auf:</strong> Eine einzelne niedrige Karte am Ende ist die häufigste Art zu verlieren."
+  ],
+  "mistakes": [
+    "Schon im ersten Angriff das Trumpf-Ass ausgeben.",
+    "Beim Schlagen unnötig neue Werte auf den Tisch bringen.",
+    "Jemandem, der ohnehin aufnimmt, gute Karten schenken.",
+    "Nicht merken, welche Karten jemand aufgenommen hat."
+  ],
+  "ctaQuickP": "Angreifen, schlagen, nachlegen und nachziehen auf einem Bildschirm.",
+  "ctaRulesP": "Alle Regeln mit Beispiel, Varianten und FAQ."
+}

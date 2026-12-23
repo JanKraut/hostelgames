@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f4cf71"/>
+  <g transform="rotate(-10 20 32)">
+    <rect x="6" y="12" width="28" height="40" rx="4" fill="#fbfaf6" stroke="#4a3d22" stroke-opacity=".35"/>
+    <text x="11" y="29" font-family="Arial, sans-serif" font-weight="800" font-size="15" fill="#c8243b">?</text>
+    <text x="15" y="46" font-family="Arial, sans-serif" font-size="14" fill="#c8243b">♥</text>
+  </g>
+  <path d="M36 28h20l-2.4 22a4 4 0 0 1-4 3.5h-7.2a4 4 0 0 1-4-3.5z" fill="#d68400"/>
+  <path d="M34 22h24l-3.2 30a4.5 4.5 0 0 1-4.5 4h-8.6a4.5 4.5 0 0 1-4.5-4z" fill="none" stroke="#1a1d21" stroke-width="2.4" stroke-linejoin="round"/>
+</svg>

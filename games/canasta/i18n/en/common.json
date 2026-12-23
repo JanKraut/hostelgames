@@ -1,0 +1,27 @@
+{
+  "h1": "Canasta",
+  "tagline": "Seven of a kind make a canasta – first to 5,000 points wins",
+  "sub": "A card game for long evenings: you and your partner collect cards of the same rank and wait for the moment when you may take the whole discard pile.",
+  "goal": "<strong>The goal:</strong> Collect cards of the same rank as a team, turn them into <strong>canastas</strong> of seven cards and be the first to reach <strong>5,000 points</strong>.",
+  "seo": {
+    "rulesT": "Canasta Rules: How to Play with Points & Examples",
+    "rulesD": "Canasta explained: card values, the first meld, when the discard pile is frozen, going out, scoring, versions for two and three players, and FAQ.",
+    "strategyT": "Canasta Strategy: Tips for the Pile and Going Out",
+    "strategyD": "Canasta tips: when to freeze the pile, which cards are safe to discard, when to meld and when your team should go out.",
+    "quickT": "Canasta Cheat Sheet: Points and Rules at a Glance",
+    "quickD": "Canasta at a glance: your turn, card values, the first meld, the frozen pile and scoring on one screen.",
+    "moreT": "Canasta for 2 or 3 Players & Hand and Foot",
+    "moreD": "More on canasta: where it comes from, an easy start, rules for two and three players, modern American canasta, Hand and Foot, and FAQ."
+  },
+  "info": {
+    "players1": "2–3",
+    "mode1": "every player alone",
+    "players2": "4",
+    "mode2": "two teams, at its best",
+    "timeN": "90",
+    "similar": "Rummy, Hand and Foot, Buraco",
+    "gearN": "2 decks with 4 jokers (108 cards)",
+    "gearAlt": "Two decks of cards with jokers",
+    "intro": "Canasta is related to rummy, but you play as a team and there are no runs. All that counts is how many cards of the same rank you collect. Allow half an hour until everyone knows the special rules."
+  }
+}

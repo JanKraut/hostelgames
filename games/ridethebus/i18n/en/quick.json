@@ -1,0 +1,11 @@
+{
+  "h": "Ride the Bus at a glance",
+  "ruleH": "Wrong = 1 sip",
+  "rule": "Right guess: you give one sip away. Aces are high, equal counts as wrong.",
+  "play": "Red or black? · Higher or lower? · Inside or outside? · Which suit?",
+  "pyr": "10 cards, rows of 4-3-2-1. Turn from the bottom, put matching cards on top, give out 1 to 4 sips. Whoever keeps the most cards rides the bus.",
+  "bus": "Four cards, the same four questions. Wrong: 1 sip and new cards. It ends with four right answers or after the fifth failed try.",
+  "safe": "Small sips, never shots. Water counts too. Anyone may stop at any time.",
+  "ctaStratP": "The odds on every question and when to keep cards.",
+  "ctaRulesP": "All the details, variations and FAQ."
+}

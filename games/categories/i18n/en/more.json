@@ -1,0 +1,55 @@
+{
+  "h1": "More on Categories",
+  "h1sub": "Versions, groups & relatives",
+  "sub": "How the game fits a mixed hostel group, what makes it harder and which games work in a similar way.",
+  "aboutH": "What is categories?",
+  "aboutLead": "Categories is a word game in a circle. One topic, one answer each, and whoever gets stuck loses the round.",
+  "aboutItems": [
+    "<strong>No equipment:</strong> it works on a bus, at the beach and in any queue.",
+    "<strong>Part of King’s Cup:</strong> there the 10 starts a round of categories.",
+    "<strong>With or without drinking:</strong> the game is the same, only the penalty changes."
+  ],
+  "hostelH": "Categories in a hostel",
+  "hostelLead": "In a group with many languages, keep these points in mind:",
+  "hostelItems": [
+    "<strong>Topics that work anywhere:</strong> countries, food, animals and brands rather than TV shows from home.",
+    "<strong>Any language counts</strong> as long as someone can confirm the word.",
+    "<strong>“Words for cheers”</strong> is the best way to start. Afterwards you know every country at the table.",
+    "<strong>Ten seconds instead of five</strong> if someone is still learning the language."
+  ],
+  "advancedH": "Making it harder",
+  "advancedLead": "For groups that find the basic game too easy.",
+  "advancedItems": [
+    "<strong>Two topics at once:</strong> each player chooses which one to answer. Both topics run until someone slips up.",
+    "<strong>Forbidden letter:</strong> no answer may contain an A.",
+    "<strong>Repeat it all:</strong> everyone first lists all the answers so far and then adds one."
+  ],
+  "playersH": "Categories with two or a crowd",
+  "playersLead": "The game adapts easily.",
+  "playersItems": [
+    "<strong>Two players:</strong> back and forth until someone runs dry. The loser gets the next drink.",
+    "<strong>More than twelve:</strong> form two circles, or two teams that answer in turn.",
+    "<strong>On a bus:</strong> play from one row of seats to the next."
+  ],
+  "namesH": "Related games",
+  "namesLead": "These games work on the same idea.",
+  "namesItems": [
+    "<strong>Scattergories:</strong> the version with paper and one letter per round.",
+    "<strong>I packed my bag:</strong> here you have to remember every answer.",
+    "<strong>King’s Cup:</strong> the 9 is for rhymes, the 10 for categories."
+  ],
+  "faq": [
+    {
+      "q": "What is the game called in German?",
+      "a": "“Kategorien”. It is played in exactly the same way."
+    },
+    {
+      "q": "How many rounds do you play?",
+      "a": "As many as you like. After ten to fifteen minutes is a good moment for another game."
+    },
+    {
+      "q": "What if it is always the same person drinking?",
+      "a": "Let them pick the topic and give them more time. Or count points instead of sips."
+    }
+  ]
+}

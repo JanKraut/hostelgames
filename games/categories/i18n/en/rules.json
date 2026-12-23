@@ -1,0 +1,143 @@
+{
+  "h1": "Categories",
+  "h1sub": "Rules and 40 ideas",
+  "nav": {
+    "how-to-play": "How to play",
+    "ideas": "Ideas",
+    "disputes": "Arguments",
+    "safe": "Play it safe"
+  },
+  "setupLead": "Sit or stand in a circle. That is all the setup there is.",
+  "setupList": [
+    "<strong>3 people or more,</strong> ideally 5 to 10.",
+    "<strong>A drink for everyone,</strong> with or without alcohol.",
+    "<strong>Whoever travelled last starts.</strong> Or whoever has an idea right now."
+  ],
+  "playH": "How to play",
+  "playLead": "A round often takes only a minute.",
+  "playS": [
+    {
+      "h": "Name a category",
+      "p": "Say a topic and give the first answer yourself, for example “beer brands: Guinness”."
+    },
+    {
+      "h": "Answer in turn",
+      "p": "Going clockwise, everyone names something that fits and has not been said yet."
+    },
+    {
+      "h": "Don’t hesitate",
+      "p": "You have about five seconds. When the group starts counting down out loud, it gets serious."
+    },
+    {
+      "h": "Slip up and drink",
+      "p": "No answer, a wrong one or a repeated one costs you a sip. Then you name the next category."
+    }
+  ],
+  "ideasH": "40 category ideas",
+  "ideasLead": "Start easy. It can get harder with every round.",
+  "easyH": "Easy",
+  "easy": [
+    "Beer brands",
+    "Farm animals",
+    "Fruit",
+    "Capital cities in Europe",
+    "Car brands",
+    "Things in a bathroom",
+    "Ice cream flavours",
+    "Ball sports",
+    "Pizza toppings",
+    "Colours"
+  ],
+  "midH": "Medium",
+  "mid": [
+    "Countries with five letters",
+    "Cocktails",
+    "Types of cheese",
+    "Films with a number in the title",
+    "Islands",
+    "Bands starting with “The”",
+    "Reasons for being late",
+    "Jobs with a uniform",
+    "Rivers",
+    "Things you can fold"
+  ],
+  "travelH": "For travellers",
+  "travel": [
+    "Words for “cheers”",
+    "Things in your backpack",
+    "Street food",
+    "Airports",
+    "Currencies",
+    "Noises in a dorm at night",
+    "Countries you have been to",
+    "Words you learned today",
+    "Things people leave behind in hostels",
+    "Airlines"
+  ],
+  "hardH": "Hard",
+  "hard": [
+    "Countries without a coast",
+    "Words without the letter E",
+    "Animals with six letters",
+    "Capital cities in Africa",
+    "First names with a Y",
+    "US presidents",
+    "Types of pasta",
+    "Coastal cities starting with M",
+    "Chemical elements",
+    "Games without cards or dice"
+  ],
+  "dispH": "When you can’t agree",
+  "dispLead": "Does “tomato” count as a fruit? These rules end the argument quickly.",
+  "dispList": [
+    "<strong>Vote:</strong> thumbs up or down. If it is a tie, the answer counts.",
+    "<strong>Phones stay away.</strong> You look things up after the round.",
+    "<strong>Doubted a right answer?</strong> Then the doubter drinks.",
+    "<strong>Other languages count</strong> as long as someone at the table understands the word."
+  ],
+  "scoringH": "The end",
+  "scoringLead": "Categories has no fixed end. Stop while it is still fun.",
+  "scoringP": "If you want a winner, give everyone three lives. Every slip costs one, and the last player left wins.",
+  "safeH": "Play it safe",
+  "safeLead": "The rounds are short, so the sips add up quickly.",
+  "safeList": [
+    "<strong>Adults only,</strong> who are allowed to drink alcohol in the country you are in. Without alcohol it is a game for all ages.",
+    "<strong>Small sips, never shots.</strong>",
+    "<strong>Nobody has to drink alcohol.</strong> Water and soft drinks count just the same.",
+    "<strong>Pick topics everyone can join in with.</strong> People still learning the language get more time."
+  ],
+  "varLead": "The basic game is simple. This makes it faster, harder or louder:",
+  "variants": [
+    "<strong>Alphabet:</strong> the first answer starts with A, the second with B and so on.",
+    "<strong>Last letter:</strong> every answer starts with the last letter of the one before.",
+    "<strong>To the beat:</strong> tap your thighs twice, clap twice. The answer has to fit the rhythm.",
+    "<strong>With a ball:</strong> whoever answers throws something soft to anyone they like. Nobody knows when it is their turn.",
+    "<strong>Hot bomb:</strong> pass a phone with a timer around. Whoever holds it when it rings drinks."
+  ],
+  "faq": [
+    {
+      "q": "What do you need for categories?",
+      "a": "Nothing but three people. Drinks are optional."
+    },
+    {
+      "q": "What are good categories to start with?",
+      "a": "Beer brands, fruit, car brands and capital cities in Europe. Everyone can think of something."
+    },
+    {
+      "q": "How long do you have to answer?",
+      "a": "About five seconds. In fast rounds it is three."
+    },
+    {
+      "q": "Can you repeat an answer?",
+      "a": "No. A repeated answer counts like none at all."
+    },
+    {
+      "q": "Is it the same as the 10 in King’s Cup?",
+      "a": "Yes. Whoever draws a 10 there picks a category, and then it goes round in just the same way."
+    },
+    {
+      "q": "Can you play categories with children?",
+      "a": "Yes, without alcohol. Use points instead of sips and pick easier topics."
+    }
+  ]
+}

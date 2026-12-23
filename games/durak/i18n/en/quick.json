@@ -1,0 +1,12 @@
+{
+  "h": "Durak at a glance",
+  "ruleH": "How to beat a card",
+  "rule": "A higher card of the <strong>same suit</strong> or a <strong>trump</strong>. Trumps only with a higher trump.",
+  "setup": "36 cards (6 to ace), 6 cards each. The next card shows trumps and lies face up under the stock.",
+  "play": "Attack to the left → beat it or pick everything up → add matching ranks.",
+  "throw": "Only ranks already on the table. Six attacking cards at most, and never more than the defender held.",
+  "after": "Draw back up to 6, attacker first. Beaten: the defender attacks next. Picked up: the defender misses a turn.",
+  "end": "Once the stock is empty, nobody draws. The last one holding cards is the durak.",
+  "ctaStratP": "Save trumps, attack well and survive the endgame.",
+  "ctaRulesP": "All the details, variations and FAQ."
+}

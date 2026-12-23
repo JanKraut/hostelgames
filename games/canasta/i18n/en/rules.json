@@ -1,0 +1,169 @@
+{
+  "h1": "Canasta",
+  "h1sub": "Rules",
+  "nav": {
+    "card-values": "Card values",
+    "how-to-play": "Your turn",
+    "melds": "Melds",
+    "pile": "Discard pile",
+    "scoring": "Scoring"
+  },
+  "setupLead": "Canasta needs two decks of cards. The rest is quick to set up.",
+  "setupList": [
+    "<strong>108 cards:</strong> two 52-card decks and four jokers, shuffled together.",
+    "<strong>Four people, two teams:</strong> partners sit opposite each other. Two or three can play too, see <a href=\"#variants\">variations</a>.",
+    "<strong>11 cards each.</strong> The rest goes face down in the middle. Turn the top card face up next to it; that is the discard pile.",
+    "<strong>Is the first card a 2, a joker or a red 3?</strong> Then turn another card on top of it. The pile is now frozen.",
+    "<strong>Red 3 in your hand:</strong> lay it face up in front of you at once and draw a new card.",
+    "The player to the dealer’s left starts."
+  ],
+  "valuesH": "What the cards are worth",
+  "valuesLead": "Every card has points. On the table they count for you, in your hand at the end they count against you.",
+  "vJoker": "Joker",
+  "vTwo": "Ace and 2",
+  "vHigh": "King to 8",
+  "vLow": "7 to 4",
+  "vBlack": "black 3",
+  "vRed": "red 3",
+  "valuesList": [
+    "<strong>Wild cards:</strong> jokers and all 2s. They stand in for any card from 4 to ace.",
+    "<strong>Red 3:</strong> a pure bonus card. You don’t collect it; it just lies in front of you.",
+    "<strong>Black 3:</strong> a stop card. If you discard it, the next player may not take the discard pile."
+  ],
+  "playH": "Your turn",
+  "playLead": "Every turn has three parts: get a card, meld, discard.",
+  "playS": [
+    {
+      "h": "Get a card",
+      "p": "Draw the top card of the face-down stock. Or take the whole <a href=\"#pile\">discard pile</a> if you are allowed to."
+    },
+    {
+      "h": "Meld",
+      "p": "Lay at least three cards of the same rank in front of your team; that is a meld. Or add to your melds. You don’t have to."
+    },
+    {
+      "h": "Discard",
+      "p": "Put one card face up on the discard pile. Then it is the turn of the player to your left."
+    }
+  ],
+  "meldsH": "Melds: from three cards to a canasta",
+  "meldsLead": "You only collect cards of the same rank, such as four kings. Suits don’t matter, and there are no runs like 5-6-7.",
+  "meldsList": [
+    "<strong>At least three cards,</strong> at least two of them natural.",
+    "<strong>Three wild cards at most</strong> in one meld.",
+    "<strong>One meld per rank and team:</strong> both partners add to the same meld.",
+    "<strong>Seven cards or more make a canasta.</strong> Without wild cards it is natural and worth 500 points; with wild cards it is mixed and worth 300."
+  ],
+  "firstH": "The first meld",
+  "firstP": "The first cards your team melds in a round need a minimum value. It depends on your score. You may add up several melds for it; bonus points don’t count.",
+  "firstHead": [
+    "Your score",
+    "At least"
+  ],
+  "firstRows": [
+    [
+      "below 0",
+      "15"
+    ],
+    [
+      "0 to 1,495",
+      "50"
+    ],
+    [
+      "1,500 to 2,995",
+      "90"
+    ],
+    [
+      "3,000 or more",
+      "120"
+    ]
+  ],
+  "pileH": "Taking the discard pile",
+  "pileLead": "Whoever takes the pile gets every card in it. It is the strongest move in the game, so it has rules of its own.",
+  "pileList": [
+    "<strong>You must use the top card at once:</strong> meld it with two cards of the same rank from your hand, with one of the same rank and a wild card, or add it to one of your melds. Only then do you take the rest into your hand.",
+    "<strong>The pile is frozen</strong> if there is a wild card in it or a red 3 went into it at the deal. Then you need two natural cards of the same rank in your hand.",
+    "<strong>It is also frozen for your team</strong> as long as you have not melded in this round.",
+    "<strong>Nobody may take it</strong> while a black 3 or a wild card is on top."
+  ],
+  "scoringH": "End of a round and scoring",
+  "scoringLead": "The round ends as soon as someone has no cards left. You may only go out if your team has at least one canasta.",
+  "scoringHead": [
+    "What counts",
+    "Points"
+  ],
+  "scoringRows": [
+    [
+      "Natural canasta",
+      "500"
+    ],
+    [
+      "Mixed canasta",
+      "300"
+    ],
+    [
+      "Each red 3",
+      "100"
+    ],
+    [
+      "All four red 3s",
+      "800"
+    ],
+    [
+      "Going out",
+      "100"
+    ],
+    [
+      "Going out in a single turn",
+      "200"
+    ],
+    [
+      "Cards on the table",
+      "+ card value"
+    ],
+    [
+      "Cards in hand",
+      "− card value"
+    ]
+  ],
+  "scoringP": "Add everything up and keep playing until a team has <strong>5,000 points</strong>. If both get there in the same round, the team with more points wins. If a team has melded nothing at all, its red 3s count as minus points.",
+  "varLead": "Canasta has many house rules. Settle these before the first deal:",
+  "variants": [
+    "<strong>Two players:</strong> everyone gets 15 cards, always draws two and discards one. You need two canastas to go out.",
+    "<strong>Three players:</strong> everyone gets 13 cards and always draws two. Whoever takes the discard pile first plays that round alone against the other two. You play to 7,500 points.",
+    "<strong>Always frozen:</strong> you only get the discard pile with two natural cards of the same rank in your hand. This slows fast teams down.",
+    "<strong>Two canastas to go out:</strong> rounds last longer and score more.",
+    "<strong>Modern American canasta:</strong> 13 cards, two canastas to go out, a higher first meld and 8,500 points to win.",
+    "<strong>Short evening:</strong> play to 3,000 points only, or exactly four rounds."
+  ],
+  "faq": [
+    {
+      "q": "How many cards do you need for canasta?",
+      "a": "108: two 52-card decks and four jokers. Ready-made canasta sets contain exactly that."
+    },
+    {
+      "q": "When is the discard pile frozen?",
+      "a": "As soon as there is a 2 or a joker in it, and for every team that has not melded yet. Then you need two natural cards that match the top one."
+    },
+    {
+      "q": "May I ask my partner whether to go out?",
+      "a": "Yes, once per turn: after drawing and before you meld. You have to stick to the answer."
+    },
+    {
+      "q": "How many jokers may go into a canasta?",
+      "a": "Three wild cards at most, counting jokers and 2s together."
+    },
+    {
+      "q": "What happens when the stock runs out?",
+      "a": "You keep playing as long as each player can take and meld the last discard. If that no longer works, the round ends and you score."
+    },
+    {
+      "q": "Can you meld black 3s?",
+      "a": "Only in the turn in which you go out: three or four of them, without wild cards."
+    },
+    {
+      "q": "How is it different from rummy?",
+      "a": "In rummy you also collect runs of one suit and play alone. In canasta only cards of the same rank count, and you play as a team."
+    }
+  ]
+}

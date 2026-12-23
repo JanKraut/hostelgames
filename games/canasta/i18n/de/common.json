@@ -1,0 +1,27 @@
+{
+  "h1": "Canasta",
+  "tagline": "Sieben gleiche Karten sind ein Canasta – zuerst 5.000 Punkte gewinnt",
+  "sub": "Ein Kartenspiel für lange Abende: Ihr sammelt im Team gleiche Karten und wartet auf den Moment, in dem ihr den ganzen Ablagestapel nehmen dürft.",
+  "goal": "<strong>Das Ziel:</strong> Sammelt im Team gleiche Karten, macht daraus <strong>Canastas</strong> aus sieben Karten und erreicht zuerst <strong>5.000 Punkte</strong>.",
+  "seo": {
+    "rulesT": "Canasta Regeln: Anleitung mit Punkten und Beispielen",
+    "rulesD": "Canasta einfach erklärt: Kartenwerte, erste Meldung, wann der Ablagestapel eingefroren ist, Ausmachen, Punkte, Varianten zu zweit und zu dritt, FAQ.",
+    "strategyT": "Canasta Strategie: Tipps für Stapel und Ausmachen",
+    "strategyD": "Canasta-Tipps: wann du den Stapel einfrierst, welche Karten du sicher abwirfst, wann du auslegst und wann das Team besser ausmacht.",
+    "quickT": "Canasta Kurzanleitung: Punkte und Regeln als Spickzettel",
+    "quickD": "Canasta auf einen Blick: Zug, Kartenwerte, erste Meldung, eingefrorener Stapel und Punkte auf einem Bildschirm.",
+    "moreT": "Canasta zu zweit, zu dritt & Hand and Foot",
+    "moreD": "Mehr zu Canasta: Herkunft, ein Einstieg für Neulinge, Regeln zu zweit und zu dritt, das moderne amerikanische Canasta, Hand and Foot und FAQ."
+  },
+  "info": {
+    "players1": "2–3",
+    "mode1": "jeder für sich",
+    "players2": "4",
+    "mode2": "zwei Teams, am besten",
+    "timeN": "90",
+    "similar": "Rommé, Hand and Foot, Buraco",
+    "gearN": "2 Decks mit 4 Jokern (108 Karten)",
+    "gearAlt": "Zwei Kartenspiele mit Jokern",
+    "intro": "Canasta ist mit Rommé verwandt, aber ihr spielt im Team, und Folgen gibt es nicht. Es zählt nur, wie viele gleiche Karten ihr sammelt. Rechnet mit einer halben Stunde, bis alle die Sonderregeln kennen."
+  }
+}

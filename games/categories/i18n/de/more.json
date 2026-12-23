@@ -1,0 +1,55 @@
+{
+  "h1": "Mehr zu Kategorien",
+  "h1sub": "Fassungen, Gruppen & Verwandte",
+  "sub": "Wie das Spiel in eine bunte Hostelrunde passt, was es schwerer macht und welche Spiele ähnlich funktionieren.",
+  "aboutH": "Was ist Kategorien?",
+  "aboutLead": "Kategorien ist ein Wortspiel im Kreis. Ein Thema, reihum eine Antwort, und wer stockt, verliert die Runde.",
+  "aboutItems": [
+    "<strong>Ohne Material:</strong> Es geht im Bus, am Strand und in jeder Warteschlange.",
+    "<strong>Teil von King’s Cup:</strong> Dort löst die 10 eine Runde Kategorien aus.",
+    "<strong>Mit oder ohne Trinken:</strong> Das Spiel ist dasselbe, nur die Strafe ändert sich."
+  ],
+  "hostelH": "Kategorien im Hostel",
+  "hostelLead": "In einer Runde mit vielen Sprachen achtet auf diese Punkte:",
+  "hostelItems": [
+    "<strong>Themen, die überall gelten:</strong> Länder, Essen, Tiere und Marken statt Fernsehsendungen aus der Heimat.",
+    "<strong>Jede Sprache zählt,</strong> solange jemand das Wort bestätigen kann.",
+    "<strong>„Wörter für Prost“</strong> ist der beste Einstieg. Danach kennt ihr alle Herkunftsländer am Tisch.",
+    "<strong>Zehn Sekunden statt fünf,</strong> wenn jemand die Sprache noch lernt."
+  ],
+  "advancedH": "Schwerer machen",
+  "advancedLead": "Für Runden, denen das Grundspiel zu leicht geworden ist.",
+  "advancedItems": [
+    "<strong>Zwei Themen gleichzeitig:</strong> Wer dran ist, sucht sich aus, zu welchem er antwortet. Jedes Thema läuft, bis jemand patzt.",
+    "<strong>Verbotener Buchstabe:</strong> Keine Antwort darf ein A enthalten.",
+    "<strong>Wiederholen:</strong> Jeder nennt erst alle bisherigen Antworten und hängt dann eine an."
+  ],
+  "playersH": "Kategorien zu zweit oder mit vielen",
+  "playersLead": "Das Spiel passt sich leicht an.",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> hin und her, bis jemandem nichts mehr einfällt. Wer verliert, zahlt das nächste Getränk.",
+    "<strong>Mehr als zwölf:</strong> Bildet zwei Kreise oder zwei Teams, die abwechselnd antworten.",
+    "<strong>Auf der Busfahrt:</strong> Spielt von Sitzreihe zu Sitzreihe."
+  ],
+  "namesH": "Verwandte Spiele",
+  "namesLead": "Diese Spiele funktionieren nach derselben Idee.",
+  "namesItems": [
+    "<strong>Stadt, Land, Fluss:</strong> die Fassung mit Papier und einem Buchstaben pro Runde.",
+    "<strong>Ich packe meinen Koffer:</strong> Hier musst du dir alle Antworten merken.",
+    "<strong>King’s Cup:</strong> Bei der 9 wird gereimt, bei der 10 kommen die Kategorien."
+  ],
+  "faq": [
+    {
+      "q": "Wie heißt das Spiel auf Englisch?",
+      "a": "„Categories“. Mit dem Wort versteht euch in einem Hostel fast jeder."
+    },
+    {
+      "q": "Wie viele Runden spielt man?",
+      "a": "So viele ihr wollt. Nach zehn bis fünfzehn Minuten ist ein guter Moment für ein anderes Spiel."
+    },
+    {
+      "q": "Was tun, wenn immer dieselbe Person trinkt?",
+      "a": "Gebt ihr die Wahl des Themas und mehr Zeit. Oder zählt Punkte statt Schlucke."
+    }
+  ]
+}
