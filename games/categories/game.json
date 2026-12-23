@@ -1,6 +1,7 @@
 {
   "slug": "categories",
   "name": "Categories",
+  "alternateName": ["Kategorien"],
   "category": "drinking",
   "status": "draft",
   "languages": ["en", "de"],

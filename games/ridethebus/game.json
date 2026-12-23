@@ -1,6 +1,7 @@
 {
   "slug": "ridethebus",
   "name": "Ride the Bus",
+  "alternateName": ["Busfahrer"],
   "category": "drinking",
   "status": "draft",
   "languages": ["en", "de"],
