@@ -1,0 +1,8 @@
+---
+// Sonderfälle der Strategieseite: Chancen, dass ein Gebot stimmt. Aufruf in game.json
+// ({ "figure": "odds" } in "strategySections"); gerechnet in figures.js.
+import { ScoreTable } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+---
+{name === "odds" && <div class="ld-odds"><ScoreTable {...figures.odds(t)} /></div>}

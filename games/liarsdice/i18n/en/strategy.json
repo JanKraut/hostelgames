@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "odds": "Odds",
+    "bids": "Bidding",
+    "doubt": "Challenging"
+  },
+  "h1": "Liar’s Dice Strategy",
+  "h1sub": "",
+  "sub": "You only see your own dice, but you can make a good guess about the rest. One simple rule of thumb gets you through most bids.",
+  "principle": "Count your matching dice and add a third of all the hidden ones. That is how many there are on average.",
+  "principleItems": [
+    "<strong>Why a third?</strong> Someone else’s die matches if it shows the number of the bid or a one. That is two sides out of six.",
+    "<strong>An example:</strong> four people have five dice each. You hold two that match, and of the other 15 about five match on average. So the bid is good up to “seven”.",
+    "<strong>Without wild ones</strong> only a sixth match. Then there are about half as many."
+  ],
+  "oddsH": "How safe is a bid?",
+  "oddsLead": "Take your matching dice off the bid. The table shows how often the rest is among the 10, 15 or 20 dice of the others.",
+  "oddsHead": [
+    "You need",
+    "of 10",
+    "of 15",
+    "of 20"
+  ],
+  "oddsPct": "{n}%",
+  "oddsP": "Example: the bid is “six 5s” and you hold two matching dice yourself. You need four more. If the others have 15 dice between them, the bid is right 79% of the time. Better not to challenge.",
+  "bidsH": "Bidding and bluffing",
+  "bidsLead": "A good bid is believable and puts the next person in a tight spot.",
+  "bidsItems": [
+    "<strong>Bluff early:</strong> hardly anyone challenges a low bid on a number you don’t have. Others often even join in.",
+    "<strong>Pass the pressure on:</strong> bid right up to the average. Whoever comes next has to go beyond it.",
+    "<strong>Change the number:</strong> if you always name the number you have most of, you give your cup away.",
+    "<strong>Keep your ones quiet:</strong> with two wild ones, almost every bid suits you a little. The others don’t need to know."
+  ],
+  "doubtH": "When to call “Liar!”",
+  "doubtLead": "You can only challenge or bid higher, so always compare the two.",
+  "doubtItems": [
+    "<strong>Below 50%:</strong> if the bid is more likely wrong than right, challenge it. An even higher bid would usually be worse.",
+    "<strong>Listen to the table:</strong> if several people bid on the same number, someone probably really has it.",
+    "<strong>Watch out for jumps:</strong> if someone goes from “four” straight to “seven”, they have plenty or want to scare you. Do the maths instead of guessing.",
+    "<strong>Count again:</strong> after every round there is one die less. A bid that was safe at the start is cheeky with ten dice."
+  ],
+  "mistakes": [
+    "Forgetting the ones. They make twice as many dice match.",
+    "Challenging because someone is lying. All that matters is whether the quantity is right, and it can be right even when they bluff.",
+    "Always opening with your own best number.",
+    "Bidding as high at the end as at the start, although hardly any dice are left.",
+    "Forgetting that “exactly as many” is enough."
+  ],
+  "ctaQuickP": "Higher bids, wild ones and challenges on one screen.",
+  "ctaRulesP": "Bidding, challenging, an example and the most common house rules."
+}

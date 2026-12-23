@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Liar’s Dice: umgedrehter Würfelbecher und ein Würfel mit der 1 auf gelbem Grund. Nach Änderungen: node scripts/generate-icons.js liarsdice --force -->
+  <rect width="64" height="64" rx="14" fill="#f4cf71"/>
+  <path d="M14 13L10 47Q27 55 44 47L40 13Z" fill="#a46f3c"/>
+  <path d="M32 15L40 13L44 47Q40 49 35.5 50.2Z" fill="#6e4826" opacity=".45"/>
+  <ellipse cx="27" cy="13" rx="13" ry="4" fill="#bc8752" stroke="#6e4826" stroke-width="1.2"/>
+  <path d="M10 45.5Q27 53.5 44 45.5" fill="none" stroke="#6e4826" stroke-width="3" stroke-linecap="round"/>
+  <g transform="rotate(10 46 44)">
+    <rect x="34" y="32" width="24" height="24" rx="5.5" fill="#fbfaf6" stroke="#4a3d22" stroke-opacity=".45" stroke-width="1.5"/>
+    <circle cx="46" cy="44" r="3.7" fill="#D2452F"/>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+{
+  "h1": "More on Liar’s Dice",
+  "h1sub": "Perudo, house rules & names",
+  "sub": "Which rules cause the fewest arguments in a hostel, how the game is played in South America and what to do without 30 dice.",
+  "aboutH": "What is Liar’s Dice?",
+  "aboutLead": "Liar’s Dice is a bluffing game in which you bid on dice, but only see your own.",
+  "aboutItems": [
+    "<strong>At home in South America:</strong> there the game is called Dudo or Perudo and is still popular today.",
+    "<strong>From the Incas?</strong> You will often hear that. We don’t know of any solid proof.",
+    "<strong>Known from film and video game:</strong> in “Pirates of the Caribbean: Dead Man’s Chest” Will Turner plays Davy Jones, and in “Red Dead Redemption” you can play it yourself."
+  ],
+  "hostelH": "Liar’s Dice in a hostel: one rule set for everyone",
+  "hostelLead": "Almost everyone knows a different version. Settle these points before the first round:",
+  "hostelItems": [
+    "<strong>Ones are wild.</strong> People who bring the game from South America know it that way.",
+    "<strong>Only the person whose turn it is may challenge.</strong> Everyone else stays out of it, even if that is hard.",
+    "<strong>Three dice instead of five.</strong> Then 18 dice are enough for six people, and the game is over sooner.",
+    "<strong>Show instead of talk:</strong> the quantity with your fingers, the number with a die. Everyone understands that.",
+    "<strong>No dice?</strong> Everyone opens the online dice on their own phone. You will find the link on the <a href=\"../\">rules page</a> under “What you need”."
+  ],
+  "advancedH": "Perudo rules for advanced players",
+  "advancedLead": "This is how the game is often played in South America. It is best to add the rules one at a time.",
+  "advancedItems": [
+    "<strong>Switching to ones:</strong> there are fewer of them, so you halve the quantity and round up. After “five 3s”, “three ones” is enough.",
+    "<strong>Back to another number:</strong> double the quantity and add one. After “three ones” you need at least “seven 4s”.",
+    "<strong>Don’t open with ones</strong> unless you have only one die left.",
+    "<strong>Palo fijo:</strong> when someone drops to a single die, ones are not wild in the next round. The number of the bid may then only be changed by people who have just one die themselves."
+  ],
+  "playersH": "With two or in a big group",
+  "playersLead": "The more people there are, the higher the bids get.",
+  "playersItems": [
+    "<strong>Two people:</strong> at the start you know half of all the dice. There is less guessing and more bluffing.",
+    "<strong>Final with one die each:</strong> bid on the sum of both dice instead of a number. That is more exciting.",
+    "<strong>4 to 6 people:</strong> the best size, with enough hidden dice and short waits.",
+    "<strong>7 or more:</strong> start with three dice per person or play at two tables."
+  ],
+  "namesH": "Other names and related games",
+  "namesLead": "Under these names you will find the same game or something very similar.",
+  "namesItems": [
+    "<strong>Perudo and Dudo:</strong> the South American versions, with the rules for ones from above.",
+    "<strong>Bluff and Call My Bluff:</strong> shop editions with a board. The game was Germany’s Spiel des Jahres (Game of the Year) in 1993.",
+    "<strong>Pirate’s Dice:</strong> another English name.",
+    "<strong>Mäxchen (Mia):</strong> also a bluffing game, but with two dice and one cup for everyone.",
+    "<strong>Bullshit (Cheat):</strong> the same idea with cards."
+  ],
+  "faq": [
+    {
+      "q": "Is this the dice game from “Pirates of the Caribbean”?",
+      "a": "Yes, they play Liar’s Dice in the second film. Ones are not wild there."
+    },
+    {
+      "q": "How many dice do we need?",
+      "a": "Five per person, so 20 for four people. With three per person, twelve are enough."
+    },
+    {
+      "q": "Can we play without cups?",
+      "a": "Yes. Hold a hand in front of your dice or use your phone as a cup."
+    },
+    {
+      "q": "What is the difference between Liar’s Dice and Perudo?",
+      "a": "Liar’s Dice is the name of the whole family of games. Perudo is one version of it: ones are wild, and if you bid on ones, you halve the quantity."
+    }
+  ]
+}

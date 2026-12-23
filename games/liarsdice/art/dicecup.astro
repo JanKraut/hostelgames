@@ -1,0 +1,11 @@
+---
+// Umgedrehter Würfelbecher aus Leder (Kopfbild und Steckbrief). Kein Core-Becher: der ist ein Trinkglas.
+const { extra = "" } = Astro.props;
+---
+<svg class={`ld-cup ${extra}`} viewBox="0 0 132 146" aria-hidden="true">
+  <path class="ld-cup-body" d="M24 18 L14 122 Q66 146 118 122 L108 18 Z" />
+  <path class="ld-cup-side" d="M88 24 L108 18 L118 122 Q108 127 96 130 Z" />
+  <ellipse class="ld-cup-base" cx="66" cy="18" rx="42" ry="12" />
+  <path class="ld-cup-rim" d="M13.6 118 Q66 144 118.4 118" />
+  <path class="ld-cup-seam" d="M22 42 Q66 60 110 42 M16.5 100 Q66 124 115.5 100" />
+</svg>

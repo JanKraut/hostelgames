@@ -80,6 +80,7 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 | [Jule](games/jule/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/jule/) |
 | [King’s Cup](games/kingscup/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/kingscup/) |
 | [Kniffel](games/kniffel/) | Live | https://hostelgames.com/kniffel/ |
+| [Liar’s Dice](games/liarsdice/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/liarsdice/) |
 | [Mau-Mau](games/maumau/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maumau/) |
 | [Mäxchen](games/maexchen/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maexchen/) |
 | [Mäxchen Trinkspiel](games/maexchen-trinkspiel/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maexchen-trinkspiel/) |

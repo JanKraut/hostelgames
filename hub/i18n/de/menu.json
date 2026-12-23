@@ -86,7 +86,7 @@
     "romme": "Rommé",
     "skat": "Skat",
     "maexchen": "Mäxchen",
-    "perudo": "Perudo",
+    "liarsdice": "Liar’s Dice",
     "schocken": "Schocken",
     "zehntausend": "Zehntausend",
     "busfahrer": "Busfahrer",
@@ -100,6 +100,7 @@
     "assholedrink": "Arschloch als Trinkspiel"
   },
   "soonSub": {
+    "liarsdice": "Perudo · Bluffen mit Bechern",
     "busfahrer": "Ride the Bus · mit Karten",
     "beerpong": "Mit Bechern und Ball",
     "neverhaveiever": "Never Have I Ever · ohne Material"

@@ -1,0 +1,105 @@
+{
+  "h1": "Liar’s Dice",
+  "h1sub": "Regeln",
+  "nav": {
+    "how-to-play": "Spielablauf",
+    "raise": "Höher bieten",
+    "doubt": "Anzweifeln",
+    "scoring": "Spielende"
+  },
+  "setupLead": "Die Würfel bleiben geheim, aber geboten wird auf alle, die am Tisch liegen.",
+  "setupList": [
+    "<strong>Fünf Würfel und ein Becher pro Person.</strong> Eine Tasse, durch die man nicht durchsieht, geht genauso.",
+    "<strong>Einsen sind Joker:</strong> Sie zählen als jede Zahl, auf die gerade geboten wird.",
+    "<strong>Wer anfängt:</strong> Jeder wirft einen Würfel, der höchste beginnt. Gespielt wird im Uhrzeigersinn.",
+    "<strong>Zu wenig Würfel?</strong> Nehmt eure Handys als Becher. Der Link „5 Würfel“ oben bei „Was ihr braucht“ führt zum Online-Würfel, dort siehst nur du deinen Wurf."
+  ],
+  "playH": "Spielablauf",
+  "playLead": "Eine Runde geht so lange, bis jemand ein Gebot nicht mehr glaubt.",
+  "playS": [
+    {
+      "h": "Würfeln",
+      "p": "Alle schütteln gleichzeitig und stellen den Becher umgedreht auf den Tisch. Schau heimlich darunter."
+    },
+    {
+      "h": "Bieten",
+      "p": "Wer dran ist, sagt, wie viele Würfel einer Zahl <strong>am ganzen Tisch</strong> mindestens liegen, zum Beispiel „vier 3er“. Das darf gelogen sein."
+    },
+    {
+      "h": "Höher bieten oder anzweifeln",
+      "p": "Die nächste Person bietet höher oder ruft „Lüge!“. Aussetzen geht nicht."
+    },
+    {
+      "h": "Aufdecken",
+      "p": "Nach „Lüge!“ heben alle die Becher. Wer falsch lag, verliert einen Würfel, und eine neue Runde beginnt."
+    }
+  ],
+  "raiseH": "Was ist ein höheres Gebot?",
+  "raiseLead": "Du bietest <strong>mehr Würfel</strong> mit einer beliebigen Zahl oder <strong>gleich viele Würfel</strong> mit einer höheren Zahl. Das letzte Gebot war „vier 3er“:",
+  "raises": [
+    "„fünf 3er“: mehr Würfel, gleiche Zahl",
+    "„vier 5er“: gleich viele Würfel, höhere Zahl",
+    "„fünf 2er“: mehr Würfel, dann darf die Zahl kleiner sein",
+    "„vier 2er“: gleich viele Würfel, kleinere Zahl",
+    "„drei 6er“: weniger Würfel gehen nie"
+  ],
+  "raiseOk": "erlaubt",
+  "raiseNo": "nicht erlaubt",
+  "raiseNote": "<strong>Auf Einsen bieten</strong> ist erlaubt. Dann zählen nur echte Einsen, und die 1 gilt als kleinste Zahl.",
+  "doubtH": "Anzweifeln und zählen",
+  "doubtLead": "Glaubst du das letzte Gebot nicht, ruf „Lüge!“. Dann zählt ihr alle Würfel mit dieser Zahl und alle Einsen.",
+  "dq": "Liegen mindestens so viele Würfel da wie geboten?",
+  "trueH": "Ja",
+  "trueP": "Das Gebot stimmt. <strong>Wer gezweifelt hat,</strong> verliert einen Würfel.",
+  "falseH": "Nein",
+  "falseP": "Das Gebot war zu hoch. <strong>Wer geboten hat,</strong> verliert einen Würfel.",
+  "exH": "Beispiel",
+  "exAlt": "Ana hat 4, 4, 1, 2 und 6, Ben 3, 4, 5, 5 und 2, Cleo 1, 4, 6, 3 und 3. Die 4er und die Einsen sind markiert, es sind sechs.",
+  "exNames": [
+    "Ana",
+    "Ben",
+    "Cleo"
+  ],
+  "exP": "Cleo hat „sechs 4er“ geboten, Ana ruft „Lüge!“. Auf dem Tisch liegen vier 4er und zwei Einsen, zusammen genau sechs. Das Gebot stimmt, und Ana verliert einen Würfel.",
+  "scoringH": "Würfel verlieren und gewinnen",
+  "scoringLead": "In jeder Runde verliert genau eine Person einen Würfel.",
+  "scoringList": [
+    "Legt verlorene Würfel offen in die Mitte. So sehen alle, wie viele noch im Spiel sind.",
+    "Wer den Würfel verloren hat, beginnt die nächste Runde. Ist die Person raus, beginnt die nächste links von ihr.",
+    "Ohne Würfel scheidest du aus. <strong>Wer als Letzter noch Würfel hat, gewinnt.</strong>"
+  ],
+  "varLead": "Offizielle Regeln gibt es nicht. Diese Hausregeln begegnen euch am häufigsten:",
+  "variants": [
+    "<strong>Ohne Joker:</strong> Einsen sind einfach nur Einsen. Das ist leichter zu rechnen und gut für die erste Partie.",
+    "<strong>„Genau!“ (Spot on):</strong> Statt höher zu bieten, behauptest du, dass das letzte Gebot exakt stimmt. Hast du recht, bekommst du einen verlorenen Würfel zurück. Sonst verlierst du einen.",
+    "<strong>Alle dürfen zweifeln:</strong> „Lüge!“ darf rufen, wer will, auch wenn er nicht dran ist. Rufen mehrere, zählt, wer links am nächsten beim Bieter sitzt.",
+    "<strong>Der Unterschied zählt:</strong> Wer falsch lag, verliert so viele Würfel, wie das Gebot danebenlag, mindestens aber einen. So ist die Partie schnell vorbei.",
+    "<strong>Als Trinkspiel:</strong> Wer einen Würfel verliert, nimmt einen Schluck. Wasser und Limo zählen auch."
+  ],
+  "faq": [
+    {
+      "q": "Zählen meine eigenen Würfel mit?",
+      "a": "Ja. Geboten wird auf alle Würfel am Tisch, also auch auf deine."
+    },
+    {
+      "q": "Was passiert, wenn genau so viele Würfel da liegen wie geboten?",
+      "a": "Dann stimmt das Gebot, denn gemeint ist immer „mindestens“. Wer gezweifelt hat, verliert einen Würfel."
+    },
+    {
+      "q": "Darf ich auf eine Zahl bieten, die ich gar nicht habe?",
+      "a": "Ja, darum geht es. Vielleicht haben die anderen sie, und du lagst mit deinem Bluff sogar richtig."
+    },
+    {
+      "q": "Darf ich auf Einsen bieten?",
+      "a": "Ja. Dann sind Einsen keine Joker, und es zählen nur Würfel, die wirklich eine 1 zeigen. Weil die 1 die kleinste Zahl ist, musst du mehr Würfel bieten als die Person vor dir."
+    },
+    {
+      "q": "Wie viele Leute können mitspielen?",
+      "a": "Zwei bis acht. Am meisten Spaß macht es zu viert bis sechst."
+    },
+    {
+      "q": "Ist Liar’s Dice dasselbe wie Mäxchen?",
+      "a": "Nein. Bei Mäxchen wandert ein Becher mit zwei Würfeln reihum. Bei Liar’s Dice hat jeder seine eigenen fünf Würfel, und geboten wird auf alle zusammen."
+    }
+  ]
+}

@@ -21,7 +21,7 @@ import { PAGES as HUB_REGISTER } from "../../../hub/lib/pages.js";
 export const SEARCH = true;
 
 /** Games under "Popular", in this order (slugs from games/); in German Arschloch instead of President (localGame). */
-export const POPULAR = ["shithead", "cabo", "cambio", "kingscup", "president"];
+export const POPULAR = ["shithead", "cabo", "cambio", "kingscup", "president", "liarsdice"];
 
 const I18N = new URL("../i18n/", import.meta.url);
 const load = (code) => {

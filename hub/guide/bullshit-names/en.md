@@ -38,7 +38,7 @@ date: 2026-12-12
 ## Not to be confused with
 
 - **Mogel Motte:** a commercial card game in which you make cards secretly disappear – under the table, up your sleeve. Nothing is announced or doubted.
-- **Liar’s Dice and Mäxchen (Meiern):** bluffing games too, but with dice and completely different rules.
+- **[Liar’s Dice](/liarsdice/) and [Mäxchen](/maexchen/) (Meiern):** bluffing games too, but with dice and completely different rules.
 
 ## Our tip for mixed groups
 

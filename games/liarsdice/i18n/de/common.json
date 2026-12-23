@@ -1,0 +1,27 @@
+{
+  "h1": "Liar’s Dice",
+  "tagline": "Fünf Würfel unterm Becher, und alle bieten auf Würfel, die sie nicht sehen",
+  "sub": "Jeder würfelt verdeckt, dann bietet ihr reihum: Wie viele 4er liegen am ganzen Tisch? Wer dir nicht glaubt, ruft „Lüge!“, und alle heben die Becher.",
+  "goal": "<strong>Das Ziel:</strong> gut schätzen, frech bluffen und <strong>als Letzter noch Würfel haben</strong>.",
+  "seo": {
+    "rulesT": "Liar’s Dice Regeln: das Bluff-Würfelspiel erklärt",
+    "rulesD": "Liar’s Dice (Perudo, Bluff) lernen: fünf Würfel und ein Becher pro Person, bieten, anzweifeln, Einsen als Joker. Mit Beispiel, Varianten und FAQ.",
+    "strategyT": "Liar’s Dice Strategie: Chancen, Bluffs und Zweifel",
+    "strategyD": "Wie sicher ist „sechs 5er“? Eine Faustregel, eine Tabelle mit allen Chancen und Tipps, wann du bluffst und wann du „Lüge!“ rufst.",
+    "quickT": "Liar’s Dice Spickzettel: Bieten und Anzweifeln",
+    "quickD": "Liar’s Dice auf einen Blick: Aufbau, höhere Gebote, Anzweifeln, Joker und Spielende, dazu eine Faustregel. Alles auf einem Bildschirm.",
+    "moreT": "Liar’s Dice Varianten: Perudo, Bluff & Hausregeln",
+    "moreD": "Mehr zu Liar’s Dice: ein Regelset fürs Hostel, Perudo-Regeln für Einsen, Spielen ohne Becher, zu zweit oder zu acht, andere Namen und FAQ."
+  },
+  "info": {
+    "players1": "2–3",
+    "mode1": "schnelle Duelle",
+    "players2": "4–6",
+    "mode2": "am besten",
+    "timeN": "25",
+    "similar": "Mäxchen, Mäxchen Trinkspiel, Bullshit",
+    "gearN": "[5 Würfel](dice) und 1 Becher pro Person",
+    "gearAlt": "Ein Würfelbecher und fünf Würfel",
+    "intro": "Liar’s Dice, auch Perudo oder Dudo genannt, ist ein Bluffspiel aus Südamerika. Ihr braucht kaum Worte dafür: Eine Anzahl und eine Zahl reichen für jedes Gebot. Deshalb klappt es auch, wenn am Tisch fünf Sprachen gesprochen werden."
+  }
+}

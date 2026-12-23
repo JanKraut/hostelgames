@@ -165,7 +165,8 @@ export const FILTER_LIMITS = { quickMax: QUICK_MAX, groupMin: GROUP_MIN };
  * Menu of hostelgames.com (HubNav.astro, HubMenu.astro): what each game category shows.
  *   featured  big dark tile on the right (desktop) / on top (phone): a game slug; null = none
  *   popular   a few games as rows with a small picture
- *   popularSoon / soon  games that don't exist yet, shown with "soon" (names: menu.soon.<key>)
+ *   popularSoon / soon  games the site doesn't show yet, with "soon" (names: menu.soon.<key>). An entry named like a game
+ *                       (its slug) disappears by itself as soon as the site shows that game.
  * "More games" = every other game of the category plus `soon`, sorted by name.
  */
 export const MENU = {
@@ -177,8 +178,9 @@ export const MENU = {
   dice: {
     // The big tile is the online dice (linked in HubNav.astro / HubMenu.astro).
     featured: null,
-    popular: ["kniffel", "jule"],
-    soon: ["maexchen", "perudo", "schocken", "zehntausend"],
+    popular: ["kniffel", "liarsdice", "jule"],
+    popularSoon: ["liarsdice"],
+    soon: ["maexchen", "schocken", "zehntausend"],
   },
   drinking: {
     featured: "kingscup",
@@ -198,11 +200,12 @@ export const MENU_ART = {
   asshole: [["A", "♥"], ["A", "♠"], ["A", "♣"]],
   kniffel: [5, 5],
   jule: [6, 2],
+  liarsdice: [4, 1],
 };
 
 // Footer column "Popular games": game slugs in this order; { soon } = a game that doesn't exist
 // yet (name: menu.soon.<key>, shown with "soon"). A game the site doesn't show is skipped.
-const FOOTER_POPULAR = ["shithead", "cambio", "president", "cabo", { soon: "bullshit" }, "kingscup"];
+const FOOTER_POPULAR = ["shithead", "cambio", "president", "cabo", { soon: "bullshit" }, "kingscup", "liarsdice"];
 
 // Start page: the game in the big header box (hostelgames.com/, pages/hub-home.astro); null = no box.
 const HERO = "shithead";
@@ -217,6 +220,7 @@ export function hubMenu(games, code) {
     get: (slug) => bySlug.get(localGame(slug, code)) ?? bySlug.get(slug),
     has: (slug) => shown.get(slug) !== undefined,
   };
+  const coming = (list = []) => list.filter((soon) => !bySlug.has(soon));
   const category = (key) => {
     const c = MENU[key];
     const popular = c.popular.map((slug) => shown.get(slug)).filter(Boolean);
@@ -225,10 +229,10 @@ export function hubMenu(games, code) {
       key,
       featured: c.featured ? shown.get(c.featured) ?? null : null,
       popular,
-      popularSoon: c.popularSoon ?? [],
+      popularSoon: coming(c.popularSoon),
       more: [
         ...games.filter((game) => game.category === key && !taken.has(game.slug)).map((game) => ({ game, sort: game.name })),
-        ...c.soon.map((soon) => ({ soon, sort: soon })),
+        ...coming(c.soon).map((soon) => ({ soon, sort: soon })),
       ].sort((a, b) => a.sort.localeCompare(b.sort)),
       // Games of this category with an online score sheet (entry "Online score sheet(s)" if any)
       sheets: games.filter((game) => game.category === key && game.pages.includes("scoresheet")),

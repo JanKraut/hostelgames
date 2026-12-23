@@ -1,0 +1,8 @@
+---
+// Sonderfälle der Kurzanleitung: was nach „vier 3er“ geboten werden darf. Aufruf in game.json
+// ({ "figure": "bids" } in "quickstart"); Daten in figures.js.
+import { CheatRows } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t, figures } = Astro.locals.hg;
+---
+{name === "bids" && <CheatRows items={figures.bids(t)} round />}

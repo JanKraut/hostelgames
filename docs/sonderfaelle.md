@@ -107,6 +107,11 @@ Seite hat keine Seitendatei.
 | Kniffel | Strategie | `#bonus` | `par` | eigenes HTML | [figures/strategy.astro](../games/kniffel/figures/strategy.astro) |
 | Kniffel | Strategie | `#keep` | `keep` | Core-Baustein `DiceOdds` mit Daten des Spiels | [figures/strategy.astro](../games/kniffel/figures/strategy.astro) |
 | Kniffel | Strategie | `#strike` | `strikeOrder` | eigenes HTML | [figures/strategy.astro](../games/kniffel/figures/strategy.astro) |
+| Liar’s Dice | Regeln | `#raise` | `raise` | eigenes HTML | [figures/rules.astro](../games/liarsdice/figures/rules.astro) |
+| Liar’s Dice | Regeln | `#doubt` | `decide` | Core-Baustein `DecisionTree` mit Daten des Spiels | [figures/rules.astro](../games/liarsdice/figures/rules.astro) |
+| Liar’s Dice | Regeln | `#doubt` | `example` | eigenes HTML | [figures/rules.astro](../games/liarsdice/figures/rules.astro) |
+| Liar’s Dice | Strategie | `#odds` | `odds` | eigenes HTML | [figures/strategy.astro](../games/liarsdice/figures/strategy.astro) |
+| Liar’s Dice | Kurzanleitung | – | `bids` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/liarsdice/figures/quickstart.astro) |
 | Mau-Mau | Regeln | `#setup` | `decks` | eigenes HTML | [figures/rules.astro](../games/maumau/figures/rules.astro) |
 | Mau-Mau | Regeln | `#setup` | `drawPiles` | Core-Baustein `DrawPiles` mit Daten des Spiels | [figures/rules.astro](../games/maumau/figures/rules.astro) |
 | Mau-Mau | Regeln | `#how-to-play` | `check` | Core-Baustein `TopCardCheck` mit Daten des Spiels | [figures/rules.astro](../games/maumau/figures/rules.astro) |

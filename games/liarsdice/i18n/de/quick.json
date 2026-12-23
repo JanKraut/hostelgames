@@ -1,0 +1,21 @@
+{
+  "h": "Liar’s Dice auf einen Blick",
+  "ruleH": "Einsen sind Joker",
+  "rule": "Eine 1 zählt als jede Zahl, auf die geboten wird. Nur bei Geboten auf Einsen ist sie einfach eine Eins.",
+  "setup": "Fünf Würfel und ein Becher pro Person. Alle würfeln gleichzeitig und schauen nur unter den eigenen Becher.",
+  "bidH": "Bieten",
+  "bid": "Sag, wie viele Würfel einer Zahl am ganzen Tisch mindestens liegen. Nach „vier 3er“ geht zum Beispiel:",
+  "bids": [
+    "fünf 3er oder fünf 2er",
+    "vier 5er",
+    "vier 2er oder drei 6er"
+  ],
+  "doubtH": "„Lüge!“",
+  "doubt": "Alle heben die Becher und zählen die gebotene Zahl und die Einsen. Mindestens so viele: Wer gezweifelt hat, verliert einen Würfel. Sonst verliert, wer geboten hat.",
+  "endH": "Spielende",
+  "end": "Wer einen Würfel verliert, beginnt die nächste Runde. Wer als Letzter noch Würfel hat, gewinnt.",
+  "tipH": "Faustregel",
+  "tip": "Deine passenden Würfel plus ein Drittel aller verdeckten: So viele liegen im Schnitt da.",
+  "ctaStratP": "Die Chancen für jedes Gebot und wann sich ein Bluff lohnt.",
+  "ctaRulesP": "Alle Regeln mit Beispiel, Varianten und FAQ."
+}
