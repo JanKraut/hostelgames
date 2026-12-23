@@ -1,0 +1,66 @@
+{
+  "h": "Schlägt diese Karte?",
+  "lead": "Pik (♠) ist Trumpf. Links liegt der Angriff, rechts deine Karte. Ja oder nein?",
+  "next": "Nächste Frage",
+  "questions": [
+    {
+      "q": "Schlägt deine Karte den Angriff?",
+      "a": true,
+      "why": "Gleiche Farbe und höher.",
+      "cards": [
+        "9♥",
+        "J♥"
+      ]
+    },
+    {
+      "q": "Schlägt deine Karte den Angriff?",
+      "a": true,
+      "why": "Jeder Trumpf schlägt jede Karte einer anderen Farbe, auch die 6 das Ass.",
+      "cards": [
+        "A♥",
+        "6♠"
+      ]
+    },
+    {
+      "q": "Schlägt deine Karte den Angriff?",
+      "a": false,
+      "why": "Andere Farbe und kein Trumpf. Dann hilft auch das Ass nicht.",
+      "cards": [
+        "9♥",
+        "A♣"
+      ]
+    },
+    {
+      "q": "Schlägt deine Karte den Angriff?",
+      "a": false,
+      "why": "Einen Trumpf schlägt nur ein höherer Trumpf.",
+      "cards": [
+        "10♠",
+        "7♠"
+      ]
+    },
+    {
+      "q": "Diese Karten liegen auf dem Tisch. Darfst du eine Karo 8 nachlegen?",
+      "a": true,
+      "why": "Eine 8 liegt schon da, also passt jede weitere 8.",
+      "cards": [
+        "8♣",
+        "J♣"
+      ]
+    },
+    {
+      "q": "Diese Karten liegen auf dem Tisch. Darfst du eine Dame nachlegen?",
+      "a": false,
+      "why": "Nachlegen darfst du nur 8er und Buben.",
+      "cards": [
+        "8♣",
+        "J♣"
+      ]
+    },
+    {
+      "q": "Jemand hat nur noch drei Karten. Darfst du mit vier Karten angreifen?",
+      "a": false,
+      "why": "Nie mehr Angriffskarten, als die Person zu Beginn auf der Hand hatte."
+    }
+  ]
+}

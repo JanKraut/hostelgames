@@ -1,0 +1,23 @@
+---
+// Bild des Spielleiters auf „Rucksack-Wichteln“: ein Reiserucksack, daneben zwei in Landkarten gewickelte Päckchen.
+const { label } = Astro.props;
+---
+<svg class="gm-art" viewBox="0 0 320 150" role="img" aria-label={label}>
+  <ellipse class="a-shadow" cx="160" cy="140" rx="138" ry="7"></ellipse>
+  <rect class="a-gold a-line" x="58" y="4" width="84" height="20" rx="10"></rect>
+  <path class="a-red" d="M54 42c0-14 10-22 24-22h44c14 0 24 8 24 22v86c0 6-4 10-10 10H64c-6 0-10-4-10-10z"></path>
+  <path class="a-dark" d="M54 44c0-15 10-24 24-24h44c14 0 24 9 24 24v12H54z"></path>
+  <path class="a-tape thin" d="M78 48v22M122 48v22"></path>
+  <rect class="a-dark" x="66" y="84" width="68" height="40" rx="7"></rect>
+  <path class="a-tape thin" d="M74 96h52"></path>
+  <path class="a-dark" d="M44 74c0-6 4-8 10-8v44c-6 0-10-3-10-9zM156 74c0-6-4-8-10-8v44c6 0 10-3 10-9z"></path>
+  <g transform="rotate(5 214 108)">
+    <rect class="a-paper" x="172" y="76" width="80" height="62" rx="4"></rect>
+    <path class="a-print" d="M176 94c14-10 22 8 36-2s22-8 38 4M176 116c16 8 26-8 40 0s20 6 34-2M200 78c-4 18 8 26 2 58M232 78c4 20-6 30 2 58"></path>
+    <path class="a-tape" d="M212 76v62"></path>
+  </g>
+  <g transform="rotate(-8 276 118)">
+    <rect class="a-green" x="256" y="100" width="44" height="38" rx="3"></rect>
+    <path class="a-gold" d="M274 100h8v38h-8zM256 115h44v8h-44zM278 100c-12-17-24-3-7 0zM278 100c12-17 24-3 7 0z"></path>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+{
+  "h": "Does it count?",
+  "lead": "Someone gives an answer. Does it fit the category? Yes or no?",
+  "next": "Next question",
+  "questions": [
+    {
+      "q": "Category “capital cities”: someone says “Sydney”. Does it count?",
+      "a": false,
+      "why": "The capital of Australia is Canberra."
+    },
+    {
+      "q": "Category “countries without a coast”: someone says “Bolivia”. Does it count?",
+      "a": true,
+      "why": "Bolivia lost its coast in the 19th century."
+    },
+    {
+      "q": "Category “capital cities”: someone says “Istanbul”. Does it count?",
+      "a": false,
+      "why": "The capital of Turkey is Ankara."
+    },
+    {
+      "q": "You say something that came up two turns ago. Do you drink?",
+      "a": true,
+      "why": "Repeated answers don’t count, no matter how long ago they were."
+    },
+    {
+      "q": "You doubt an answer, but it is right. Does the other player drink?",
+      "a": false,
+      "why": "Whoever doubts wrongly drinks."
+    },
+    {
+      "q": "Do you need cards for categories?",
+      "a": false,
+      "why": "No, just a few people and a topic."
+    }
+  ]
+}

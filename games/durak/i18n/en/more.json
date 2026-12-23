@@ -1,0 +1,56 @@
+{
+  "h1": "More on Durak",
+  "h1sub": "Transfer, teams & numbers",
+  "sub": "Where the name comes from, how transfer durak works and which rules suit a mixed group in a hostel.",
+  "aboutH": "What is durak?",
+  "aboutLead": "Durak is a card game from Russia. You take turns attacking each other with cards, and whoever has some left at the end loses.",
+  "aboutItems": [
+    "<strong>“Fool”:</strong> that is what the name means. It refers to the loser.",
+    "<strong>All over Eastern Europe:</strong> travellers meet the game from the Baltics to Central Asia.",
+    "<strong>Podkidnoy:</strong> that is the name of the basic version on this site, “durak with throwing in”."
+  ],
+  "hostelH": "One rule set for everyone",
+  "hostelLead": "If people from five countries share a table, everyone knows a different version. Our suggestion:",
+  "hostelItems": [
+    "<strong>36 cards, everyone for themselves.</strong>",
+    "<strong>Start with one card:</strong> more only follow once the first is beaten.",
+    "<strong>No transfers in the first round.</strong> After that, vote on whether to add them.",
+    "<strong>The durak shuffles and fetches the drinks.</strong> That is punishment enough."
+  ],
+  "advancedH": "Transfer durak: rules for experts",
+  "advancedLead": "In perevodnoy durak the player under attack may pass the attack on. It makes every round unpredictable.",
+  "advancedItems": [
+    "<strong>How it works:</strong> you are attacked with an 8 and add a second 8 next to it. Now the player to your left has to beat both.",
+    "<strong>Only before beating anything:</strong> once you have beaten a card, you can’t transfer any more.",
+    "<strong>No more than the next player holds:</strong> they need at least as many cards in hand as there are on the table.",
+    "<strong>The next player may transfer too</strong> if they have another matching card."
+  ],
+  "playersH": "Durak for two, in teams or for six",
+  "playersLead": "The game works with two to six people but feels different every time.",
+  "playersItems": [
+    "<strong>Two players:</strong> the most tactical durak. With 24 cards (9 to ace) it is even faster.",
+    "<strong>Four in teams:</strong> two against two. Your partner may not help you defend.",
+    "<strong>Six players:</strong> three against three or everyone alone, best with 52 cards."
+  ],
+  "namesH": "Other names and related games",
+  "namesLead": "If you know one of these, you will pick up durak quickly.",
+  "namesItems": [
+    "<strong>Podkidnoy and perevodnoy:</strong> the two big versions, with throwing in and with transfers.",
+    "<strong>Shithead:</strong> here too there is only one loser, who then deals.",
+    "<strong>Mau-Mau:</strong> simpler, but with the same aim of getting rid of your cards."
+  ],
+  "faq": [
+    {
+      "q": "How long does a round of durak take?",
+      "a": "Ten to twenty minutes, often less with two players."
+    },
+    {
+      "q": "Can you play durak with a 32-card pack?",
+      "a": "Yes, with the cards from 7 up. It gets tight with five or six players, so play with four at most."
+    },
+    {
+      "q": "Is durak a drinking game?",
+      "a": "No, but many people turn it into one: the durak takes a sip. Water counts too."
+    }
+  ]
+}

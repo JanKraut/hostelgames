@@ -1,0 +1,12 @@
+{
+  "h": "Canasta auf einen Blick",
+  "ruleH": "Sieben gleiche = Canasta",
+  "rule": "Mindestens <strong>zwei echte</strong> und höchstens <strong>drei wilde</strong> Karten (Joker, 2) pro Meldung. Zuerst 5.000 Punkte gewinnt.",
+  "setup": "108 Karten, zwei Teams, je 11 Karten. Rote 3 sofort hinlegen und nachziehen.",
+  "play": "Ziehen oder Ablagestapel nehmen → auslegen, wenn du willst → eine Karte abwerfen.",
+  "pile": "<strong>Normal:</strong> oberste Karte mit zwei passenden Karten auslegen oder anlegen. <strong>Eingefroren</strong> (2 oder Joker darin, oder noch nichts ausgelegt): nur mit zwei echten gleichen.",
+  "first": "Punktestand 0 bis 1.495: <strong>50</strong> · 1.500 bis 2.995: <strong>90</strong> · ab 3.000: <strong>120</strong>",
+  "end": "Nur mit mindestens einem Canasta. Echt 500, gemischt 300, rote 3 je 100, ausmachen 100. Karten auf der Hand zählen minus.",
+  "ctaStratP": "Wann du einfrierst, was du sicher abwirfst und wann ihr ausmacht.",
+  "ctaRulesP": "Alle Details, Varianten und FAQ."
+}

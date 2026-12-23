@@ -12,6 +12,16 @@ AddType application/manifest+json .webmanifest
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
+  # The search on hostelgames.com also searches this site: its index (astro/search.js) may be loaded from any domain.
+  # It only holds the text of the public pages.
+  <FilesMatch "^pagefind|\.(pagefind|pf_[a-z]+)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+  # Same name after every update of Pagefind, so browsers have to ask for the current one.
+  <FilesMatch "^(wasm\..+\.pagefind|pagefind-entry\.json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
   # Fonts and images may be cached for a week …
   <FilesMatch "\.(woff2|png|svg|ico)$">
     Header set Cache-Control "public, max-age=604800"

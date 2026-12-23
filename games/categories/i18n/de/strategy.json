@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "topics": "Themen",
+    "answers": "Antworten"
+  },
+  "h1": "Kategorien Tipps",
+  "h1sub": "",
+  "sub": "Niemand gewinnt hier mit Allgemeinwissen allein. Wer das Thema aussucht und sich zwei Antworten zurechtlegt, trinkt am wenigsten.",
+  "principle": "Du brauchst nie alle Antworten. Du brauchst nur eine mehr als die Person vor dir.",
+  "principleItems": [
+    "<strong>Immer zwei Antworten bereithalten:</strong> Eine nimmt dir garantiert jemand weg.",
+    "<strong>Zuhören:</strong> Doppelte Antworten sind der häufigste Fehler.",
+    "<strong>Schnell statt schlau:</strong> Eine langweilige Antwort zählt genauso."
+  ],
+  "topicsH": "Das richtige Thema wählen",
+  "topicsLead": "Bist du mit der Kategorie dran, bist du auch als Letzter wieder an der Reihe.",
+  "topicsItems": [
+    "<strong>Zähl die Leute:</strong> In einer Runde mit acht brauchst du beim zweiten Mal schon Antwort Nummer neun.",
+    "<strong>Nimm etwas, das du liebst:</strong> Käsesorten, Fußballvereine, Zugstrecken.",
+    "<strong>Nicht zu schwer:</strong> Wenn schon der Zweite aufgibt, macht es niemandem Spaß."
+  ],
+  "answersH": "Nie ohne Antwort",
+  "answersLead": "Mit einem System fällt dir immer etwas ein.",
+  "answersItems": [
+    "<strong>Im Kopf reisen:</strong> Bei Hauptstädten gehst du die Karte ab, von Nachbarland zu Nachbarland.",
+    "<strong>Das Alphabet durchgehen:</strong> Hilft bei Tieren, Marken und Vornamen.",
+    "<strong>Seltenes aufheben:</strong> Sag zuerst, was auch andere sagen würden. Die ausgefallene Antwort bleibt dir."
+  ],
+  "mistakes": [
+    "Beim Zuhören schon trinken und deshalb eine Antwort wiederholen.",
+    "Ein Thema wählen, zu dem nur du etwas weißt.",
+    "Lange diskutieren, ob etwas zählt. Stimmt ab und spielt weiter."
+  ],
+  "ctaQuickP": "Ablauf und Themen auf einem Bildschirm.",
+  "ctaRulesP": "Alle Regeln mit 40 Ideen, Varianten und FAQ."
+}

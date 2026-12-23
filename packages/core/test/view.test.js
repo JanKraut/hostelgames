@@ -170,6 +170,14 @@ test("page tabs: more is called navMore, variants has no tab, a language without
   const labels = (code) => pageTabs(game, t, {}, "/", "", code).map((tab) => tab.label);
   assert.deepEqual(labels("de"), ["Rules", "Strategy", "More"]);
   assert.deepEqual(labels("fr"), ["Rules", "Strategy"]);
+  assert.deepEqual(pageTabs({ pages: ["rules", "adults"] }, { pgRules: "Questions", pgAdults: "18+" }, {}, "/", "adults/").map((tab) => [tab.label, tab.current]), [["Questions", false], ["18+", true]]);
+});
+
+test("own pages: tab, section bar and structured data from their name", () => {
+  const game = { name: "Swap", pages: ["rules", "ideas"], sections: ["setup"], ideasSections: ["kitchen", "faq"] };
+  const t = { pgRules: "Play", rules: { nav: { faq: "FAQ" } }, ideas: { tab: "Gift ideas", nav: { kitchen: "Kitchen" } } };
+  assert.deepEqual(pageTabs(game, t, {}, "/de/", "ideas/").map((tab) => [tab.href, tab.label, tab.current]), [["/de/", "Play", false], ["/de/ideas/", "Gift ideas", true]]);
+  assert.deepEqual(sectionNavItems(t, game, "ideas"), [["kitchen", "Kitchen", ""], ["faq", "FAQ", ""]]);
 });
 
 test("menu categories", () => {

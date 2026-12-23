@@ -1,0 +1,46 @@
+{
+  "slug": "ridethebus",
+  "name": "Ride the Bus",
+  "alternateName": ["Busfahrer"],
+  "category": "drinking",
+  "status": "draft",
+  "languages": ["en", "de"],
+  "pages": ["rules", "strategy", "quickstart", "more"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": "setupList" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }, { "sub": "drinksH" }, { "p": "drinksP" }] },
+    { "id": "pyramid", "h": "pyrH", "lead": "pyrLead", "content": [{ "figure": "pyramid" }, { "list": "pyrList" }] },
+    { "id": "bus", "h": "busH", "lead": "busLead", "content": [{ "steps": "busS" }, { "note": "busNote" }] },
+    { "id": "safe", "h": "safeH", "lead": "safeLead", "content": [{ "list": "safeList" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "odds", "h": "oddsH", "lead": "oddsLead", "content": [{ "figure": "odds" }, { "p": "oddsP" }] },
+    { "id": "pyramid", "h": "pyrH", "lead": "pyrLead", "content": [{ "strats": "pyrItems" }] },
+    "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "?" },
+      { "block": "/rules.playH", "text": "play" },
+      { "block": "/rules.pyrH", "text": "pyr" },
+      { "block": "/rules.busH", "text": "bus" },
+      { "block": "/rules.safeH", "text": "safe" }
+    ]
+  },
+  "related": ["categories"],
+  "players": { "min": 2, "max": 8 },
+  "duration": "20–30 min",
+  "factsheet": { "scales": [["luck", "skill", 15], ["easy", "complex", 20], ["chill", "party", 85]], "people": [2, 3] }
+}

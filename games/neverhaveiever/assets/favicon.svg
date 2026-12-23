@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Zwei Spielkarten mit drei Punkten: „Ich hab noch nie …“. Nach Änderungen: node scripts/generate-icons.js neverhaveiever --force -->
+  <rect width="64" height="64" rx="14" fill="#f4cf71"/>
+  <rect x="17" y="10" width="33" height="44" rx="5" fill="#fbfaf6" stroke="#4a3d22" stroke-opacity=".35" transform="rotate(9 33 32)"/>
+  <g transform="rotate(-6 32 32)">
+    <rect x="14" y="10" width="34" height="45" rx="5" fill="#fbfaf6" stroke="#4a3d22" stroke-opacity=".35"/>
+    <circle cx="22" cy="33" r="3.6" fill="#D2452F"/><circle cx="31" cy="33" r="3.6" fill="#D2452F"/><circle cx="40" cy="33" r="3.6" fill="#D2452F"/>
+  </g>
+</svg>

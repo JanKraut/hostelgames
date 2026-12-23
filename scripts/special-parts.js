@@ -8,9 +8,9 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { readAstro, specialParts } from "../packages/core/lib/astro-source.js";
-import games, { PAGES, ROOT } from "../packages/core/lib/games.js";
+import games, { ROOT, fileOf } from "../packages/core/lib/games.js";
 import { figuresOf } from "../packages/core/lib/content.js";
-import { CONTENT_PAGES } from "../packages/core/lib/routes.js";
+import { isContentPage } from "../packages/core/lib/routes.js";
 
 const FILE = new URL("docs/sonderfaelle.md", ROOT);
 
@@ -24,18 +24,18 @@ function kinds(file) {
   }
   return found;
 }
-const PAGE_NAMES = { rules: "Regeln", strategy: "Strategie", quickstart: "Kurzanleitung", more: "Mehr", variants: "Varianten" };
+const PAGE_NAMES = { rules: "Regeln", strategy: "Strategie", quickstart: "Kurzanleitung", more: "Mehr", variants: "Varianten", adults: "Ab 18" };
 
 export function overview(list = games()) {
   const rows = [];
   const byName = new Map();
   for (const game of list) {
-    for (const page of CONTENT_PAGES.filter((p) => game.pages.includes(p))) {
-      const file = new URL(PAGES[page], game.dir);
+    for (const page of game.pages.filter(isContentPage)) {
+      const file = new URL(fileOf(page), game.dir);
       const kindOf = kinds(file);
       for (const { name, section } of figuresOf(game, page)) {
         const kind = kindOf[name] ?? "eigenes HTML";
-        rows.push(`| ${game.name} | ${PAGE_NAMES[page]} | ${section ? `\`#${section}\`` : "–"} | \`${name}\` | ${kind} | [${PAGES[page]}](../games/${game.slug}/${PAGES[page]}) |`);
+        rows.push(`| ${game.name} | ${PAGE_NAMES[page] ?? page} | ${section ? `\`#${section}\`` : "–"} | \`${name}\` | ${kind} | [${fileOf(page)}](../games/${game.slug}/${fileOf(page)}) |`);
         if (kind === "eigenes HTML") byName.set(name, [...(byName.get(name) ?? []), game.name]);
       }
     }
@@ -46,8 +46,8 @@ export function overview(list = games()) {
     "",
     "Erzeugt aus den `game.json`-Dateien (`npm run readme`, geprüft von `npm run check`), nicht von Hand ändern.",
     "",
-    "Regeln, Strategie, Kurzanleitung, Mehr und Varianten eines Spiels entstehen aus seinem Inhalt in der `game.json`",
-    "(`sections`, `strategySections`, `quickstart`, `moreSections`, `variantsSections`; Aufbau: `packages/core/lib/content.js`). Was nicht aus den",
+    "Regeln, Strategie, Kurzanleitung, Mehr, Varianten und „Ab 18“ eines Spiels entstehen aus seinem Inhalt in der `game.json`",
+    "(`sections`, `strategySections`, `quickstart`, `moreSections`, `variantsSections`, `adultsSections`, bei eigenen Seiten `<seite>Sections`; Aufbau: `packages/core/lib/content.js`). Was nicht aus den",
     "Standard-Bausteinen entsteht, ist ein Sonderfall: `{ \"figure\": \"<name>\" }` in der `game.json` zeigt den Teil",
     "`{name === \"<name>\" && …}` der Seitendatei des Spiels (`figures/<seite>.astro`). Ein Spiel ohne Sonderfälle auf einer",
     "Seite hat keine Seitendatei.",

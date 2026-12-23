@@ -1,0 +1,47 @@
+{
+  "slug": "durak",
+  "name": "Durak",
+  "category": "cards",
+  "status": "draft",
+  "languages": ["en", "de"],
+  "pages": ["rules", "strategy", "quickstart", "more"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "figure": "ranks" }, { "sub": "dealH" }, { "list": "setupList" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }, { "figure": "check" }] },
+    { "id": "throwing-in", "h": "throwH", "lead": "throwLead", "content": [{ "list": "throwList" }] },
+    { "id": "after", "h": "afterH", "lead": "afterLead", "content": [{ "list": "afterList" }] },
+    { "id": "scoring", "h": "scoringH", "lead": "scoringLead", "content": [{ "p": "scoringP" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "attack", "h": "attackH", "lead": "attackLead", "content": [{ "strats": "attackItems" }] },
+    { "id": "defence", "h": "defH", "lead": "defLead", "content": [{ "strats": "defItems" }] },
+    { "id": "endgame", "h": "endH", "lead": "endLead", "content": [{ "strats": "endItems" }] },
+    "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "♠" },
+      { "block": "/rules.setupH", "text": "setup" },
+      { "block": "/rules.playH", "text": "play" },
+      { "block": "/rules.throwH", "text": "throw" },
+      { "block": "/rules.afterH", "text": "after" },
+      { "block": "/rules.scoringH", "text": "end" }
+    ]
+  },
+  "related": [],
+  "players": { "min": 2, "max": 6 },
+  "duration": "10–20 min",
+  "factsheet": { "scales": [["luck", "skill", 60], ["easy", "complex", 35], ["kids", "adults", 45]], "people": [2, 3] }
+}

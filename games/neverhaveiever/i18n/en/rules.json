@@ -1,0 +1,96 @@
+{
+  "h1": "Never Have I Ever",
+  "h1sub": "300 questions, rules and cards to draw",
+  "nav": {
+    "how-to-play": "How to play",
+    "questions": "All questions",
+    "own": "Your own ideas",
+    "safe": "Playing fair"
+  },
+  "setupH": "Setup",
+  "setupLead": "Sit in a circle. You can start with three people, and with six or more it gets really funny.",
+  "setupP": "Everyone has something to drink, with or without alcohol. If you don’t want to drink, play with ten fingers.",
+  "playH": "How to play",
+  "playLead": "The rules fit into half a minute.",
+  "playS": [
+    {
+      "h": "Say a sentence",
+      "p": "On your turn, say something you have never done: “Never have I ever missed a flight.” If you can’t think of anything, draw a card above and read it out."
+    },
+    {
+      "h": "Be honest",
+      "p": "Everyone who <strong>has done it</strong> takes a sip. If you really never have, sit back and look around."
+    },
+    {
+      "h": "Ask and move on",
+      "p": "If exactly one person drank, they tell the story behind it. Then it’s the turn of the next person on the left."
+    }
+  ],
+  "fingersH": "With ten fingers instead of sips",
+  "fingersP": "Everyone holds up ten fingers. If you have done it, put one down. Whoever runs out of fingers first has lived the most and picks the next game. That way it works without any drinks at all.",
+  "questionsH": "300 questions by topic",
+  "questionsLead": "Read them out or pick the ones that suit your group. Every sentence starts with “Never have I ever …”.",
+  "adultsNote": "Is everyone at the table over 18? Then there are <a href=\"adults/\">80 questions for adults only</a>, half of them about travel and hostel nights.",
+  "ownH": "Finding your own ideas",
+  "ownLead": "The best questions are the ones that only fit your group. This is how you come up with them:",
+  "ownList": [
+    "<strong>Think of today:</strong> what happened to you on the way here? “Never have I ever left the hostel key in a taxi.”",
+    "<strong>Aim at one person:</strong> do you know a story about someone at the table? Phrase the sentence so that they have to drink.",
+    "<strong>Be more precise:</strong> many people have “missed a flight”. “Missed a flight while sitting at the gate” gets you the better story.",
+    "<strong>Mix easy and hard:</strong> after an embarrassing question, a harmless one feels good."
+  ],
+  "safeH": "Playing fair",
+  "safeLead": "The game only works if everyone shares things freely.",
+  "safeList": [
+    "<strong>Passing is always allowed.</strong> Nobody has to answer or tell a story.",
+    "<strong>Don’t expose anyone.</strong> What you know in confidence stays out of the game.",
+    "<strong>What is said at the table stays at the table.</strong> Phones are for drawing cards, not for filming.",
+    "<strong>Small sips, never shots.</strong> Water and soft drinks count just the same, and only adults play with alcohol.",
+    "<strong>Switch to fingers</strong> if one person drinks far more often than the others."
+  ],
+  "varLead": "A little variety after the first twenty cards:",
+  "variants": [
+    "<strong>Nobody drinks?</strong> Then whoever said the sentence does. That keeps boring sentences rare.",
+    "<strong>Lie detector:</strong> if you don’t believe someone, take a vote. If the majority is right, that person drinks twice.",
+    "<strong>Take a guess:</strong> before drinking, everyone guesses how many people are about to drink. Guess wrong and you drink too.",
+    "<strong>Two teams:</strong> each team has ten fingers. The team that runs out first loses.",
+    "<strong>With proof:</strong> if you drink and have a photo of it, you may hand out a sip.",
+    "<strong>As a rule in King’s Cup:</strong> many groups play a short round of Never Have I Ever with three fingers for one of the cards."
+  ],
+  "faq": [
+    {
+      "q": "Who drinks in Never Have I Ever?",
+      "a": "Everyone who has done it. If you never have, you don’t drink."
+    },
+    {
+      "q": "Does the sentence have to be true?",
+      "a": "It should be: you say something you really have never done. With drawn cards it doesn’t matter, you simply drink along if it applies to you."
+    },
+    {
+      "q": "How many people do you need?",
+      "a": "At least three. It works best with six to twelve."
+    },
+    {
+      "q": "Can you play it without alcohol?",
+      "a": "Yes, with water, with points or with ten fingers. Nothing about the game changes."
+    },
+    {
+      "q": "Is it “Never Have I Ever” or “I Have Never”?",
+      "a": "Both are the same game. In German it is called “Ich hab noch nie”, in Spanish “Yo nunca”."
+    },
+    {
+      "q": "Can children play too?",
+      "a": "Yes. Switch on only “Harmless”, “Epic” and “Crazy” above and play with fingers."
+    },
+    {
+      "q": "Do the cards repeat?",
+      "a": "No. A card only comes back once all the cards in your topics have been drawn."
+    }
+  ],
+  "ctaAdultsH": "Everyone over 18?",
+  "ctaAdultsP": "80 questions for adults only, many of them about travel.",
+  "ctaAdultsBtn": "To the 18+ questions",
+  "ctaMoreH": "Want more?",
+  "ctaMoreP": "Tips for hostels, big groups and related games.",
+  "ctaMoreBtn": "More on the game"
+}

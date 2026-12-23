@@ -1,0 +1,26 @@
+{
+  "tab": "Extras",
+  "h1": "Extras",
+  "h1sub": "So that you do more than swap",
+  "sub": "Pick one or two of these. All of them work with a single phone.",
+  "nav": {
+    "story": "Story",
+    "missions": "Missions",
+    "bomb": "Bomb",
+    "bingo": "Bingo",
+    "award": "Certificate"
+  },
+  "storyH": "Left-right story",
+  "storyLead": "Sit in a circle, everyone holding a present. At every “left” and “right”, all the presents move one seat in that direction.",
+  "missionsH": "Secret missions",
+  "missionsLead": "This way there is a winner after all: everyone secretly gets a goal. The phone goes round once for that.",
+  "bombH": "Ticking bomb",
+  "bombLead": "One present goes round the circle while the phone ticks faster and faster. Whoever holds it at the bang keeps it and gives up their own.",
+  "bingoH": "Junk bingo",
+  "bingoLead": "While you unwrap, tap whatever turns up. Every phone gets a different card.",
+  "awardH": "The Golden Bin Bag",
+  "awardLead": "The certificate for the worst present of the evening, as a picture for your group chat.",
+  "ctaRulesH": "Ready?",
+  "ctaRulesP": "Your phone takes over from here.",
+  "ctaRulesBtn": "To the game host"
+}

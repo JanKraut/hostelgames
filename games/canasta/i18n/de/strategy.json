@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "pile": "Stapel",
+    "going-out": "Ausmachen"
+  },
+  "h1": "Canasta Strategie",
+  "h1sub": "",
+  "sub": "Canasta gewinnt selten, wer die besten Karten zieht. Es gewinnt, wer den Ablagestapel im richtigen Moment bekommt.",
+  "principle": "Ein großer Ablagestapel bringt mehr als zehn Züge vom verdeckten Stapel. Spielt so, dass ihr ihn bekommt und die anderen nicht.",
+  "principleItems": [
+    "<strong>Behalte Paare:</strong> Mit jedem Paar auf der Hand kannst du eine weitere Karte vom Stapel nehmen.",
+    "<strong>Leg nicht alles aus:</strong> Wer viel auslegt, hat wenig auf der Hand und kommt kaum noch an den Stapel.",
+    "<strong>Zuerst die erste Meldung:</strong> Solange euer Team nichts ausgelegt hat, ist der Stapel für euch immer eingefroren."
+  ],
+  "pileH": "Der Kampf um den Stapel",
+  "pileLead": "Jede Karte, die du abwirfst, ist ein Angebot an die Person links von dir.",
+  "pileItems": [
+    "<strong>Sicher abwerfen:</strong> Gut sind Werte, die die nächste Person selbst gerade abgeworfen hat, und schwarze 3en.",
+    "<strong>Schwarze 3en aufheben:</strong> Am meisten bringen sie, wenn der Stapel groß ist.",
+    "<strong>Einfrieren, wenn ihr hinten liegt:</strong> Eine 2 im Stapel nimmt dem Team mit vielen Meldungen seinen Vorteil.",
+    "<strong>Nicht einfrieren, wenn ihr vorn liegt:</strong> Mit vielen eigenen Meldungen passt fast jede Karte zu euch."
+  ],
+  "outH": "Wann ausmachen?",
+  "outLead": "Ausmachen bringt nur 100 Punkte. Viel wichtiger ist, was die anderen noch auf der Hand haben.",
+  "outItems": [
+    "<strong>Früh ausmachen,</strong> wenn das andere Team viele Karten hält und noch kein Canasta hat.",
+    "<strong>Weiterspielen,</strong> wenn euch nur noch ein oder zwei Karten zum nächsten Canasta fehlen.",
+    "<strong>Frag deinen Partner,</strong> bevor du auslegst. Er weiß, wie viele Punkte er noch auf der Hand hat."
+  ],
+  "mistakes": [
+    "Joker in ein fast fertiges echtes Canasta legen und 200 Punkte verschenken.",
+    "Die erste Meldung mit allen wilden Karten bezahlen.",
+    "Einen großen Stapel mit einer Karte füttern, die das andere Team schon ausliegen hat.",
+    "Zu lange auf ein zweites Canasta warten, während die anderen kurz vor dem Ausmachen stehen."
+  ],
+  "ctaQuickP": "Kartenwerte, erste Meldung und Punkte auf einem Bildschirm.",
+  "ctaRulesP": "Alle Regeln mit Kartenwerten, Varianten und FAQ."
+}

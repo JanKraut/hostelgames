@@ -1,0 +1,56 @@
+{
+  "h1": "More on Ride the Bus",
+  "h1sub": "Versions, groups & names",
+  "sub": "Why everyone knows different rules, how the ride with face cards works and what to do with a big group.",
+  "aboutH": "What is Ride the Bus?",
+  "aboutLead": "Ride the Bus is a drinking game with a normal deck of cards. For two rounds you collect and give out sips; in the third, one person has to go it alone.",
+  "aboutItems": [
+    "<strong>No official rules:</strong> the game is passed on from party to party. Our version uses what most people know.",
+    "<strong>Two families:</strong> in the US the ride usually consists of questions, in Germany often of turning over face cards.",
+    "<strong>Almost pure luck:</strong> that is exactly why everyone can join in at once."
+  ],
+  "hostelH": "Ride the Bus in a hostel",
+  "hostelLead": "With people from different countries, this saves you arguing about the rules:",
+  "hostelItems": [
+    "<strong>Four questions, small pyramid, five tries.</strong> This way the game takes about 25 minutes.",
+    "<strong>Point as well as speak:</strong> thumbs up for higher and down for lower works in any language.",
+    "<strong>Give sips to people you don’t know yet.</strong> You learn the names along the way.",
+    "<strong>Change the dealer after every game.</strong>"
+  ],
+  "advancedH": "The ride with face cards",
+  "advancedLead": "Many German groups lay out a diamond of 16 cards for the ride: 1-2-3-4-3-2-1. Every face card and every ace sends you back to the start.",
+  "advancedItems": [
+    "<strong>Careful, it hardly ever works out:</strong> with 52 cards, you get 16 cards without a face or an ace in only about 1 of 1,400 rides.",
+    "<strong>Our suggestion:</strong> use only five cards. That works in about 1 of 7 rides.",
+    "<strong>Or leave them:</strong> safe cards stay where they are and only the face card is replaced.",
+    "<strong>One sip per mistake,</strong> not one for every card turned over."
+  ],
+  "playersH": "Ride the Bus with two or a crowd",
+  "playersLead": "One deck is enough for eight people. This is how to adapt the game:",
+  "playersItems": [
+    "<strong>Two players:</strong> lay out a pyramid of 15 cards, otherwise too little matches.",
+    "<strong>Nine or more:</strong> shuffle two decks together or form teams of two.",
+    "<strong>Two riders:</strong> in big groups, the two with the most cards ride and take turns answering."
+  ],
+  "namesH": "Other names and related games",
+  "namesLead": "You will find the same or something very similar under these names.",
+  "namesItems": [
+    "<strong>Busfahrer or Busfahren:</strong> the German names for the same game.",
+    "<strong>Pyramid:</strong> only the second round, often with bluffing: you claim to hold a matching card.",
+    "<strong>King’s Cup:</strong> also with one deck, but every card has a rule of its own."
+  ],
+  "faq": [
+    {
+      "q": "Where does the name Ride the Bus come from?",
+      "a": "There is no proven origin. It refers to the last round, in which one person has to “ride” alone."
+    },
+    {
+      "q": "Can you skip the pyramid?",
+      "a": "Yes. Whoever guessed wrong most often in the first round then rides the bus."
+    },
+    {
+      "q": "What if the rider has had enough?",
+      "a": "Stop. Shuffle and start another game."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "h": "Busfahrer auf einen Blick",
+  "ruleH": "Falsch = 1 Schluck",
+  "rule": "Richtig geraten: Du verteilst einen Schluck. Das Ass ist hoch, gleich zählt als falsch.",
+  "play": "Rot oder schwarz? · Höher oder tiefer? · Dazwischen oder außerhalb? · Welche Farbe?",
+  "pyr": "10 Karten, Reihen 4-3-2-1. Von unten aufdecken, passende Karten darauflegen, 1 bis 4 Schlucke verteilen. Wer die meisten Karten behält, fährt Bus.",
+  "bus": "Vier Karten, dieselben vier Fragen. Falsch: 1 Schluck und neue Karten. Ende nach vier richtigen oder nach dem fünften Fehlversuch.",
+  "safe": "Kleine Schlucke, nie Shots. Wasser zählt auch. Jeder darf jederzeit aussteigen.",
+  "ctaStratP": "Die Chancen bei jeder Frage und wann du Karten behältst.",
+  "ctaRulesP": "Alle Details, Varianten und FAQ."
+}

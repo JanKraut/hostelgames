@@ -1,0 +1,28 @@
+{
+  "h1": "White Elephant",
+  "tagline": "Wrap up old junk, steal or roll – and try not to end up with the china cat",
+  "pgRules": "Play",
+  "sub": "Phone in the middle, presents around it. It draws who goes first, says what happens and keeps track of every steal.",
+  "goal": "<strong>The goal:</strong> Get rid of your junk and take home something that is <strong>at least funny</strong>.",
+  "seo": {
+    "rulesT": "White Elephant Rules: Steal or Roll, With a Game Host",
+    "rulesD": "White Elephant rules for stealing or for dice. Your phone draws the order, counts the steals or rolls and rings a secret alarm. With variations, FAQ.",
+    "backpackT": "Backpack Swap: White Elephant for Hostels & Travel",
+    "backpackD": "Everyone gives away something they have carried around for far too long. Rules, 20 ideas and a game host on your phone, all year round.",
+    "ideasT": "White Elephant Gift Ideas: 50 Funny Things From Home",
+    "ideasD": "50 White Elephant gift ideas from the kitchen, cellar, bathroom, office and kids’ room, plus a generator and a list of what should stay at home.",
+    "extrasT": "Left Right Christmas Game, Junk Bingo & More",
+    "extrasD": "Five extras for your gift exchange: a left-right story with your names, secret missions, a ticking bomb, junk bingo and a certificate as a picture."
+  },
+  "info": {
+    "players1": "4–7",
+    "mode1": "half an hour",
+    "players2": "8–20",
+    "mode2": "loud and chaotic",
+    "timeN": "30",
+    "similar": "Yankee Swap, Dirty Santa, Secret Santa",
+    "gearN": "One wrapped piece of junk per person, plus your phone or [a die](dice)",
+    "gearAlt": "A present with a bow",
+    "intro": "You win if you are laughing at the end. You lose if you go home with the very candlestick you brought."
+  }
+}

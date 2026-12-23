@@ -1,0 +1,45 @@
+{
+  "slug": "whiteelephant",
+  "name": "White Elephant",
+  "alternateName": ["Schrottwichteln", "Yankee Swap", "Dirty Santa"],
+  "category": "dice",
+  "status": "draft",
+  "languages": ["en", "de"],
+  "pages": ["rules", "backpack", "ideas", "extras"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": "setupList" }, { "note": "backpackNote" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "figure": "ways" }] },
+    { "id": "agree", "h": "agreeH", "lead": "agreeLead", "content": [{ "list": "agreeList" }] },
+    "variants",
+    "faq"
+  ],
+  "backpackSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutList" }] },
+    { "id": "how", "h": "howH", "lead": "howLead", "content": [{ "steps": "howS" }] },
+    { "id": "pack", "h": "packH", "lead": "packLead", "content": [{ "list": "/junk.backpack.list" }] },
+    { "id": "fair", "h": "fairH", "lead": "fairLead", "content": [{ "list": "fairList" }] },
+    { "id": "host", "h": "hostH", "lead": "hostLead", "content": [{ "list": "hostList" }] },
+    "faq"
+  ],
+  "ideasSections": [
+    { "id": "kitchen", "h": "/junk.kitchen.name", "content": [{ "list": "/junk.kitchen.list" }] },
+    { "id": "cellar", "h": "/junk.cellar.name", "content": [{ "list": "/junk.cellar.list" }] },
+    { "id": "bathroom", "h": "/junk.bathroom.name", "content": [{ "list": "/junk.bathroom.list" }] },
+    { "id": "office", "h": "/junk.office.name", "content": [{ "list": "/junk.office.list" }] },
+    { "id": "kids", "h": "/junk.kids.name", "content": [{ "list": "/junk.kids.list" }, { "note": "backpackNote" }] },
+    { "id": "wrap", "h": "wrapH", "lead": "wrapLead", "content": [{ "list": "wrapList" }] },
+    { "id": "nogo", "h": "nogoH", "lead": "nogoLead", "content": [{ "list": "nogoList" }] }
+  ],
+  "extrasSections": [
+    { "id": "story", "h": "storyH", "lead": "storyLead", "content": [{ "figure": "story" }] },
+    { "id": "missions", "h": "missionsH", "lead": "missionsLead", "content": [{ "figure": "missions" }] },
+    { "id": "bomb", "h": "bombH", "lead": "bombLead", "content": [{ "figure": "bomb" }] },
+    { "id": "bingo", "h": "bingoH", "lead": "bingoLead", "content": [{ "figure": "bingo" }] },
+    { "id": "award", "h": "awardH", "lead": "awardLead", "content": [{ "figure": "award" }] }
+  ],
+  "related": [],
+  "players": { "min": 3, "max": 20 },
+  "duration": "30–60 min",
+  "dice": { "count": 1, "sum": false },
+  "factsheet": { "scales": [["luck", "skill", 15], ["easy", "complex", 5], ["kids", "adults", 45]], "people": [2, 3] }
+}

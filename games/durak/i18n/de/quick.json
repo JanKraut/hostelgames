@@ -1,0 +1,12 @@
+{
+  "h": "Durak auf einen Blick",
+  "ruleH": "So schlägst du",
+  "rule": "Höhere Karte <strong>derselben Farbe</strong> oder ein <strong>Trumpf</strong>. Trumpf nur mit höherem Trumpf.",
+  "setup": "36 Karten (6 bis Ass), je 6 Karten. Die nächste Karte zeigt den Trumpf und liegt offen unter dem Stapel.",
+  "play": "Links angreifen → schlagen oder alles aufnehmen → passende Werte nachlegen.",
+  "throw": "Nur Werte, die schon auf dem Tisch liegen. Höchstens 6 Angriffskarten und nie mehr, als die andere Person auf der Hand hatte.",
+  "after": "Auf 6 Karten nachziehen, Angreifer zuerst. Geschlagen: Verteidiger greift an. Aufgenommen: Verteidiger setzt aus.",
+  "end": "Ist der Stapel leer, wird nicht mehr gezogen. Wer als Letzter Karten hat, ist der Durak.",
+  "ctaStratP": "Trümpfe sparen, richtig angreifen und das Endspiel gewinnen.",
+  "ctaRulesP": "Alle Details, Varianten und FAQ."
+}

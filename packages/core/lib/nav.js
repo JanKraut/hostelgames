@@ -17,8 +17,8 @@ import { DEFAULT_LANGUAGE, LANGUAGES } from "./languages.js";
 import { HUB, PAGES_ORIGIN, PAGES_PREFIX } from "./site.js";
 import { PAGES as HUB_REGISTER } from "../../../hub/lib/pages.js";
 
-/** The search in the header: markup and texts are there, switched on once it works. */
-export const SEARCH = false;
+/** The search in the header (components/SearchBox.astro). false takes it off every page; its index is still built. */
+export const SEARCH = true;
 
 /** Games under "Popular", in this order (slugs from games/); in German Arschloch instead of President (localGame). */
 export const POPULAR = ["shithead", "cabo", "cambio", "kingscup", "president"];
@@ -128,8 +128,34 @@ export function createNav(site, all = visibleGames(site)) {
     return items;
   }
 
+  /**
+   * What the search of a page needs (assets/search.js), null while it is off:
+   *   index      folder of the index of this domain: a game without a domain of its own is in the hub's (astro/search.js)
+   *   others     [{ index, site }] the indexes of the other domains, site = domain shown with their results
+   *   box        their results in a box of their own (on a game's own domain) instead of in the same list (hub)
+   *   order      languages by preference: the page's, those it falls back to, English; all others come after
+   *   languages  { code: name } to name the language of a result in another one
+   */
+  function search(code) {
+    if (!SEARCH) return null;
+    const hosts = all.filter((game) => game.domain);
+    const own = !site.game || hosts.some((game) => game.slug === site.game.slug);
+    const box = own && Boolean(site.game);
+    const others = hosts
+      .filter((game) => game.slug !== site.game?.slug)
+      .map((game) => ({ index: `${gameUrl(game)}pagefind/`, site: new URL(game.domain).host }));
+    if (box) others.unshift({ index: `${hubBase}pagefind/`, site: new URL(HUB.domain).host });
+    return {
+      index: own ? site.withPrefix("/pagefind/") : `${hubBase}pagefind/`,
+      others,
+      box,
+      order: [...new Set([code, ...(LANGUAGES.find((lang) => lang.code === code)?.fallback ?? []), DEFAULT_LANGUAGE])],
+      languages: Object.fromEntries(LANGUAGES.map((lang) => [lang.code, lang.name])),
+    };
+  }
+
   return {
-    search: SEARCH,
+    search,
     t: navTexts,
     gameUrl,
     similar,

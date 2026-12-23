@@ -12,8 +12,9 @@
 //            special about the game (graphics, counts of its own lists).
 import { existsSync } from "node:fs";
 import { test as base, expect } from "@playwright/test";
-import { CONTENT_FIELDS, NAMESPACES, SECTION_PAGES } from "../lib/content.js";
-import { SUBPATHS, hasPage, pagesIn } from "../lib/routes.js";
+import { fieldOf, namespaceOf, sectionPagesOf } from "../lib/content.js";
+import { SUBPATHS, hasPage, isOwnPage, pagesIn, subpathOf } from "../lib/routes.js";
+import { LANGUAGES } from "../lib/languages.js";
 import { nextTargets } from "../lib/next.js";
 
 export { expect };
@@ -38,11 +39,29 @@ export async function open(page, lang, sub = "") {
 }
 
 // Page title of each page: lang.t.seo.<key>.
-const TITLES = { rules: "rulesT", strategy: "strategyT", quickstart: "quickT", more: "moreT", variants: "variantsT", scoresheet: "sheetT", play: "playT" };
+const TITLES = { rules: "rulesT", strategy: "strategyT", quickstart: "quickT", more: "moreT", variants: "variantsT", adults: "adultsT", scoresheet: "sheetT", play: "playT" };
 // Name of each tab: lang.t.<key> (the game against bots has its own, from the menu texts).
-const TABS = { rules: "pgRules", strategy: "pgStrategy", quickstart: "pgQuick", more: "navMore", scoresheet: "pgSheet" };
+const TABS = { rules: "pgRules", strategy: "pgStrategy", quickstart: "pgQuick", more: "navMore", adults: "pgAdults", scoresheet: "pgSheet" };
 // Text of an HTML string, as the page shows it.
 const plain = (html = "") => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&").trim();
+
+// A stand-in for the search index (Pagefind), the same for every game: seven pages with the word in the page's language, and in
+// another language the first of them again and one more. Real indexes: the hub's tests and those of a game with its own domain.
+const OTHER = LANGUAGES.find((lang) => lang.code === "fi");
+const PAGEFIND = `
+  const page = (n, lang) => ({ data: async () => ({ url: "/page-" + n + "/", content: "One word there", locations: [1], excerpt: "One <mark>word</mark>", anchors: [{ id: "there", location: 1 }], filters: { lang: [lang] }, meta: { id: "page-" + n, title: "Page " + n } }) });
+  export const options = async () => {}, init = async () => {}, mergeIndex = async () => {}, filters = async () => ({});
+  export const search = async (term, { filters }) => {
+    const [{ lang, not }, where] = filters.all;
+    if (term !== "word" || where?.any) return { results: [] }; // where.any: results of the other domains, in their box
+    if (lang && lang === document.documentElement.lang.toLowerCase()) return { results: [0, 1, 2, 3, 4, 5, 6].map((n) => page(n, lang)) };
+    return { results: not ? [page(0, "${OTHER.code}"), page(7, "${OTHER.code}")] : [] };
+  };`;
+const fakeIndex = (page) =>
+  page.route("**/pagefind/**", (route) => {
+    const headers = { "Access-Control-Allow-Origin": "*" };
+    return route.request().url().includes("pagefind.js") ? route.fulfill({ contentType: "text/javascript", headers, body: PAGEFIND }) : route.fulfill({ contentType: "application/json", headers, body: "{}" });
+  });
 
 /**
  * Pages that show the practice quiz: with assets/quiz.js or questions in the texts
@@ -84,7 +103,7 @@ const LEFTOVERS = /undefined|\[object|\{\{|\{%/;
 export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = false }) {
   const game = site.game;
   quiz ??= quizPages(game, languages);
-  const pages = game.pages.map((name) => ({ name, sub: SUBPATHS[name] }));
+  const pages = game.pages.map((name) => ({ name, sub: subpathOf(name) }));
   // The pages a language has (pageLanguages in game.json), and the languages of a page.
   const inLanguage = (lang, list) => list.filter((p) => hasPage(game, p.name, lang.code));
   const offered = (name) => languages.filter((l) => hasPage(game, name, l.code));
@@ -104,7 +123,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
         test(`${lang.code} ${name}: head, menus, texts and links`, async ({ page }) => {
           await open(page, lang, sub);
 
-          const title = lang.t.seo?.[TITLES[name]];
+          const title = lang.t.seo?.[TITLES[name] ?? `${name}T`];
           if (title) await expect(page).toHaveTitle(title);
           await expect(page.locator("html")).toHaveAttribute("lang", lang.htmlLang);
           await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", lang.url + sub);
@@ -130,7 +149,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
           // "Weiter"-Kästen: exactly the pages of lib/next.js, in this order, only once on the page.
           await expect(page.locator("#next-steps")).toHaveCount(1);
           const next = await page.locator("#next-steps .cta a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-          expect(next, `${name}: "Weiter"-Kästen`).toEqual(nextTargets(name, pagesIn(game, lang.code)).map((target) => expect.stringMatching(new RegExp(`${lang.path}${SUBPATHS[target]}$`))));
+          expect(next, `${name}: "Weiter"-Kästen`).toEqual(nextTargets(name, pagesIn(game, lang.code)).map((target) => expect.stringMatching(new RegExp(`${lang.path}${subpathOf(target)}$`))));
           if (TOOLS.includes(name)) return;
 
           // Every #link (section bar and texts) leads to an element on the page.
@@ -156,7 +175,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
       if (!target) continue;
       await open(page, lang, sub);
       await page.locator("#next-steps .cta a").first().click();
-      await expect(page, `${name} → ${target}`).toHaveURL(new RegExp(`${site.pathPrefix}${lang.path.slice(1)}${SUBPATHS[target]}$`));
+      await expect(page, `${name} → ${target}`).toHaveURL(new RegExp(`${site.pathPrefix}${lang.path.slice(1)}${subpathOf(target)}$`));
     }
   });
 
@@ -195,18 +214,18 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
             await expect(h1, name).toHaveText(plain(t.h1));
             if (t.quick?.h && (await page.locator(".cheat h2").count())) await expect(page.locator(".cheat h2").first()).toHaveText(plain(t.quick.h));
           } else {
-            const texts = t[NAMESPACES[name]] ?? {};
+            const texts = t[namespaceOf(name)] ?? {};
             await expect(h1, name).toContainText(plain(texts.h1));
-            if (SECTION_PAGES.includes(name)) {
+            if (sectionPagesOf(game).includes(name)) {
               // Section bar = "strategySections" / "moreSections" / "variantsSections" of game.json, labelled <page>.nav.<id>.
-              const sections = game[CONTENT_FIELDS[name]];
+              const sections = game[fieldOf(name)];
               const bar = page.locator('.secnav a[href^="#"]');
-              expect(await bar.evaluateAll((links) => links.map((a) => a.getAttribute("href"))), `section bar = ${CONTENT_FIELDS[name]} in game.json`).toEqual(sections.map((id) => `#${id}`));
-              await expect(bar).toHaveText(sections.map((id) => plain(texts.nav[id])));
+              expect(await bar.evaluateAll((links) => links.map((a) => a.getAttribute("href"))), `section bar = ${fieldOf(name)} in game.json`).toEqual(sections.map((id) => `#${id}`));
+              await expect(bar).toHaveText(sections.map((id) => plain(texts.nav?.[id] ?? t.rules.nav.faq)));
               for (const id of sections) expect(ids, `${name} page: section #${id}`).toContain(id);
               await expect(page.locator('.secnav a[href$="play/"]'), "section bar: no link to the game against bots").toHaveCount(0);
             }
-            if (name === "more") await expect(page.locator("#faq details"), "FAQ: one entry per more.faq").toHaveCount(texts.faq?.length ?? 0);
+            if (name === "more" || isOwnPage(name)) await expect(page.locator("#faq details"), `FAQ: one entry per ${name}.faq`).toHaveCount(texts.faq?.length ?? 0);
             if (Array.isArray(texts.mistakes) && ids.includes("mistakes")) {
               await expect(page.locator("#mistakes li"), "mistakes: one entry per text").toHaveCount(texts.mistakes.length);
             }
@@ -319,7 +338,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
         await expect(links).toHaveCount(tabs.length);
         const hrefs = await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")));
         hrefs.forEach((href, i) => expect(href, lang.code).toMatch(at(lang, tabs[i].sub)));
-        const names = tabs.filter((p) => p.name !== "play").map((p) => lang.t[TABS[p.name]]);
+        const names = tabs.filter((p) => p.name !== "play").map((p) => (isOwnPage(p.name) ? lang.t[p.name].tab : lang.t[TABS[p.name]]));
         await expect(page.locator(".pagetabs a:not(.tab-play)")).toHaveText(names);
         // No tab is cut off; the bar scrolls instead.
         const cut = await links.evaluateAll((all) => all.filter((a) => a.scrollWidth > a.clientWidth).map((a) => a.textContent));
@@ -419,6 +438,78 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
     await expect(popup).toBeHidden();
   });
 
+  test.describe("search", () => {
+    // The service worker would fetch the index past page.route (fakeIndex).
+    test.use({ serviceWorkers: "block" });
+    const lang = languages.find((l) => l.code === "de") ?? languages[0];
+
+    test("opens from the top row and the menu, lists the page's language first", async ({ page }) => {
+      await fakeIndex(page);
+      const asked = [];
+      page.on("request", (request) => request.url().includes("/pagefind/") && asked.push(request.url()));
+      await open(page, lang);
+      const popup = page.locator(".searchpop");
+      await expect(popup).toBeHidden();
+      expect(asked, "nothing of the index before the search is opened").toEqual([]);
+
+      await page.locator(".searchbtn").click();
+      await expect(popup.locator("input")).toBeFocused();
+      await popup.locator("input").fill("word");
+      const results = popup.locator("li a");
+      await expect(results).toHaveCount(6);
+      await expect(results.first()).toHaveAttribute("href", /\/page-0\/#there$/);
+      await expect(results.first().locator("mark")).toHaveText("word");
+      await expect(popup.locator("h3")).toHaveCount(0);
+      // The rest: one more in the page's language, then a page only found in another one – and none twice.
+      await popup.locator(".searchmore").click();
+      await expect(results).toHaveCount(8);
+      await expect(popup.locator("h3")).toHaveCount(1);
+      await expect(results.last().locator(".searchnote")).toHaveText(OTHER.name);
+      await expect(popup.locator(".searchmore")).toBeHidden();
+
+      await popup.locator("input").fill("nothing");
+      await expect(popup.locator(".searchnone")).toBeVisible();
+      await expect(results).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      await expect(popup).toBeHidden();
+
+      await page.locator(".navmenu summary").click();
+      await page.locator(".navsearch").click();
+      await expect(popup).toBeVisible();
+      await expect(page.locator(".navpanel")).toBeHidden();
+      await popup.locator(".searchclose").click();
+      await expect(popup).toBeHidden();
+    });
+
+    test("without network it says so and works again later", async ({ page }) => {
+      const block = (route) => route.abort();
+      await page.route("**/pagefind/**", block);
+      await open(page, lang);
+      const popup = page.locator(".searchpop");
+      await page.locator(".searchbtn").click();
+      await popup.locator("input").fill("word");
+      await expect(popup.locator(".searcherror")).toBeVisible();
+      await page.unroute("**/pagefind/**", block);
+      await fakeIndex(page);
+      await popup.locator("input").press("Enter");
+      await expect(popup.locator("li")).toHaveCount(6);
+      await expect(popup.locator(".searcherror")).toBeHidden();
+    });
+
+    if (game.domain) {
+      test("the index of the build: this game first, with the domain of the hub out of reach", async ({ page }) => {
+        await page.route(/^https:/, (route) => route.abort());
+        await open(page, lang);
+        await page.locator(".searchbtn").click();
+        const popup = page.locator(".searchpop");
+        await popup.locator("input").fill(game.name.slice(0, 4));
+        await expect(popup.locator("li a").first()).toHaveAttribute("href", `${site.pathPrefix}${lang.path.slice(1)}`);
+        await popup.locator("li a").first().click();
+        await expect(popup).toBeHidden();
+      });
+    }
+  });
+
   test.describe("header menu", () => {
     test("“All games” opens the menu, links to the hub and places the theme switch", async ({ page }, info) => {
       const lang = languages.find((l) => l.code === "de") ?? languages[0];
@@ -430,8 +521,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
       await expect(panel).toBeVisible();
       expect(await panel.locator(".navcap").count()).toBeGreaterThanOrEqual(3);
       await expect(panel.locator(".navhub")).toHaveAttribute("href", /^https:\/\/(hostelgames\.com|jankraut\.github\.io\/hostelgames)\/de\/$/);
-      await expect(panel.locator(".navsearch")).toBeHidden();
-      await expect(page.locator(".searchbtn")).toBeHidden();
+      await expect(panel.locator(".navsearch")).toBeVisible();
       const inMenu = info.project.name === "mobile";
       await expect(panel.locator(".themeswitch")).toBeVisible({ visible: inMenu });
       await expect(page.locator(".toptheme .themeswitch")).toBeVisible({ visible: !inMenu });

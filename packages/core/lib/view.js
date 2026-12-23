@@ -6,8 +6,8 @@
 // Rule of thumb for components: printing a value, an optional element ({text && …}), a loop over a list
 // from here and a class chosen by one flag stay in the component; everything else comes from here.
 
-import { CONTENT_FIELDS, NAMESPACES } from "./content.js";
-import { SUBPATHS, pagesIn } from "./routes.js";
+import { fieldOf, namespaceOf, sectionPagesOf } from "./content.js";
+import { isContentPage, isOwnPage, pagesIn, subpathOf } from "./routes.js";
 
 /** Suits shown in red (hearts, diamonds). */
 const RED = /[♥♦]/;
@@ -77,12 +77,12 @@ export function breadcrumbList(steps) {
 
 /** Name of a page of a game in the breadcrumb: its tab label (pgRules … in the game's texts, navPlay from the header). */
 const pageLabel = (t = {}, navT = {}, sub) =>
-  ({ "strategy/": t.pgStrategy, "quickstart/": t.pgQuick, "more/": t.navMore, "variants/": t.rules?.varH, "scoresheet/": t.pgSheet, "play/": navT.navPlay })[sub];
+  ({ "strategy/": t.pgStrategy, "quickstart/": t.pgQuick, "more/": t.navMore, "variants/": t.rules?.varH, "adults/": t.pgAdults, "scoresheet/": t.pgSheet, "play/": navT.navPlay })[sub] ?? t[sub.replace(/\/$/, "")]?.tab;
 
 /**
  * Structured data of a game page (schema.org, JSON-LD in layouts/Game.astro), a list:
  *   start page of every language   WebSite (name, address, language, description, publisher)
- *   rules, strategy, quick start, more, variants   Article (headline, description, language, address, image, author, publisher)
+ *   rules, strategy, quick start, more, variants, adults, own pages   Article (headline, description, language, address, image, author, publisher)
  *   every page below the start page and every page of a game below hostelgames.com   BreadcrumbList:
  *     Hostelgames (hub start page, only for games without their own domain) › game › page
  * No HowTo and no FAQPage: Google shows neither as a rich result any more.
@@ -104,7 +104,7 @@ export function gameStructuredData({ site, lang, sub = "", pageTitle, pageDescri
       publisher,
     });
   }
-  if (["", "strategy/", "quickstart/", "more/", "variants/"].includes(sub)) {
+  if (game.pages.some((page) => subpathOf(page) === sub && isContentPage(page))) {
     out.push({
       "@context": "https://schema.org",
       "@type": "Article",
@@ -131,7 +131,7 @@ export function gameStructuredData({ site, lang, sub = "", pageTitle, pageDescri
  *   jsonLd      structured data of the page (schema.org), a list: see gameStructuredData
  *   redirect    the language redirect (components/LangRedirect.astro) on the pages in English
  *   stylesheets every stylesheet of the page in order (without ?v=…)
- *   sectionNav  "rules", "strategy", "more" or "variants": the section bar under the header, else null
+ *   sectionNav  "rules", "strategy", "more" … or an own page: the section bar under the header, else null
  *  languages = the languages that offer this page (lib/routes.js gameRoutes)
  */
 export function gameHead({ site, lang, languages, subpath = "", notFound = false, pageTitle, pageDescription, navT = {}, ogImage, siteFiles, styles }) {
@@ -156,7 +156,7 @@ export function gameHead({ site, lang, languages, subpath = "", notFound = false
       "/assets/styles.css",
       ...(styles ?? []),
     ],
-    sectionNav: notFound ? null : ["rules", "strategy", "more", "variants"].find((page) => SUBPATHS[page] === sub && game[CONTENT_FIELDS[page]]) ?? null,
+    sectionNav: notFound ? null : sectionPagesOf(game).find((page) => subpathOf(page) === sub && game[fieldOf(page)]) ?? null,
   };
 }
 
@@ -189,8 +189,9 @@ export function languageLinks(languages, lang, subpath, subpaths) {
  *  The page "variants" has no tab: "more" leads to it. t = texts of the page, nt = header texts (nav.t),
  *  here = sub path of the page, code = language (pages this language does not have yet are left out). */
 export function pageTabs(game, t, nt, langPath, here = "", code) {
-  const known = { rules: ["", t.pgRules], strategy: ["strategy/", t.pgStrategy], quickstart: ["quickstart/", t.pgQuick], more: ["more/", t.navMore], scoresheet: ["scoresheet/", t.pgSheet] };
+  const known = { rules: ["", t.pgRules], strategy: ["strategy/", t.pgStrategy], quickstart: ["quickstart/", t.pgQuick], adults: ["adults/", t.pgAdults], more: ["more/", t.navMore], scoresheet: ["scoresheet/", t.pgSheet] };
   const pages = pagesIn(game, code);
+  for (const page of pages.filter(isOwnPage)) known[page] = [subpathOf(page), t[page]?.tab];
   const tabs = pages.filter((name) => known[name]).map((name) => [...known[name], false]);
   if (pages.includes("play")) tabs.push(["play/", nt.navPlay, true]);
   if (tabs.length < 2) return [];
@@ -280,11 +281,12 @@ export function secnavLinks(items) {
 }
 
 /** Section bar of a page: the anchors of game.json "sections" / "strategySections" / "moreSections" /
- *  "variantsSections" with their labels (rules.nav / strategy.nav / …), the quiz marked js-only. [[id, label, class], …] for SectionBar. */
+ *  "variantsSections" / "adultsSections" with their labels (rules.nav / strategy.nav / …), the quiz marked js-only. [[id, label, class], …] for SectionBar. */
 export function sectionNavItems(t, game, page = "rules") {
-  const ids = game[CONTENT_FIELDS[page]];
-  const labels = t[NAMESPACES[page]]?.nav;
-  return ids.map((id) => [id, labels?.[id], id === "practice" ? "js-only" : ""]);
+  const ids = game[fieldOf(page)];
+  const labels = t[namespaceOf(page)]?.nav;
+  // "FAQ" is a standard text of the rules page, an own page need not repeat it.
+  return ids.map((id) => [id, labels?.[id] ?? (id === "faq" ? t.rules?.nav?.faq : undefined), id === "practice" ? "js-only" : ""]);
 }
 
 /** Class of a special card in the cheat sheet (CheatSpecials.astro): its kind and "wide". */

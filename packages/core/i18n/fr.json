@@ -16,5 +16,11 @@
   "navPopular": "Populaires",
   "navHub": "Tous les jeux sur hostelgames.com",
   "navSearch": "Rechercher",
-  "navSearchPh": "Rechercher un jeu …"
+  "navSearchPh": "Jeux, règles, astuces …",
+  "navSearchNone": "Aucun résultat. Essaie un autre mot.",
+  "navSearchError": "La recherche ne fonctionne pas pour le moment. Es-tu hors ligne ?",
+  "navSearchMore": "Afficher plus",
+  "navSearchLangs": "Dans d’autres langues",
+  "navSearchHub": "Plus sur Hostelgames.com",
+  "navSearchCount": "Résultats : {n}"
 }

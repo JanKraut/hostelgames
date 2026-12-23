@@ -100,7 +100,7 @@ export const PAGES = [
   { key: "players", type: "games-by-players" },
   { key: "online", type: "games-with-tag", tag: "online" },
   // Games without a folder yet, shown as "coming soon" (names: menu.soon.<key>)
-  { key: "nogear", type: "games-with-tag", tag: "nogear", soon: ["neverhaveiever", "mostlikely", "paranoia"] },
+  { key: "nogear", type: "games-with-tag", tag: "nogear", soon: ["mostlikely", "paranoia"] },
   { key: "sheets", type: "games-with-scoresheet" },
   {
     key: "diceOnline",

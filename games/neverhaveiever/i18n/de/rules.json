@@ -1,0 +1,96 @@
+{
+  "h1": "Ich hab noch nie",
+  "h1sub": "300 Fragen, Regeln und Karten zum Ziehen",
+  "nav": {
+    "how-to-play": "So geht’s",
+    "questions": "Alle Fragen",
+    "own": "Eigene Ideen",
+    "safe": "Fair spielen"
+  },
+  "setupH": "Aufbau",
+  "setupLead": "Setzt euch in einen Kreis. Ab drei Leuten geht es los, mit sechs oder mehr wird es richtig lustig.",
+  "setupP": "Jeder hat etwas zu trinken, mit oder ohne Alkohol. Wer nicht trinken will, spielt mit zehn Fingern.",
+  "playH": "So geht’s",
+  "playLead": "Die Regeln passen in eine halbe Minute.",
+  "playS": [
+    {
+      "h": "Einen Satz sagen",
+      "p": "Wer dran ist, sagt etwas, das er noch nie getan hat: „Ich hab noch nie einen Flug verpasst.“ Fällt euch nichts ein, zieht ihr oben eine Karte und lest sie vor."
+    },
+    {
+      "h": "Ehrlich sein",
+      "p": "Alle, die es <strong>schon getan haben</strong>, trinken einen Schluck. Wer es wirklich noch nie getan hat, schaut sich in Ruhe um."
+    },
+    {
+      "h": "Nachfragen und weiter",
+      "p": "Hat genau eine Person getrunken, erzählt sie die Geschichte dazu. Danach ist links die nächste Person dran."
+    }
+  ],
+  "fingersH": "Mit zehn Fingern statt Schlucken",
+  "fingersP": "Alle halten zehn Finger hoch. Wer etwas schon getan hat, senkt einen. Wer zuerst keine Finger mehr hat, hat am meisten erlebt und sucht das nächste Spiel aus. So geht es auch ganz ohne Getränke.",
+  "questionsH": "300 Fragen nach Thema",
+  "questionsLead": "Lest sie vor oder sucht euch die aus, die zu eurer Runde passen. Vor jeden Satz gehört „Ich hab noch nie …“.",
+  "adultsNote": "Alle am Tisch über 18? Dann gibt es <a href=\"adults/\">80 Fragen nur für Erwachsene</a>, die Hälfte davon übers Reisen und über Nächte im Hostel.",
+  "ownH": "Eigene Ideen finden",
+  "ownLead": "Die besten Fragen sind die, die nur zu eurer Runde passen. So fallen sie euch ein:",
+  "ownList": [
+    "<strong>Denk an heute:</strong> Was ist euch auf dem Weg hierher passiert? „Ich hab noch nie den Hostelschlüssel im Taxi vergessen.“",
+    "<strong>Ziel auf eine Person:</strong> Du kennst eine Geschichte von jemandem am Tisch? Bau den Satz so, dass genau sie trinken muss.",
+    "<strong>Werde genauer:</strong> „Einen Flug verpasst“ haben viele. „Einen Flug verpasst, während ich am Gate saß“ bringt die bessere Geschichte.",
+    "<strong>Mische leicht und schwer:</strong> Nach einer peinlichen Frage tut eine harmlose gut."
+  ],
+  "safeH": "Fair spielen",
+  "safeLead": "Das Spiel lebt davon, dass alle freiwillig etwas verraten.",
+  "safeList": [
+    "<strong>Passen ist immer erlaubt.</strong> Niemand muss antworten oder eine Geschichte erzählen.",
+    "<strong>Niemanden bloßstellen.</strong> Was du im Vertrauen weißt, gehört nicht in die Runde.",
+    "<strong>Was am Tisch gesagt wird, bleibt am Tisch.</strong> Handys sind zum Kartenziehen da, nicht zum Filmen.",
+    "<strong>Kleine Schlucke, nie Shots.</strong> Wasser und Softdrinks zählen genauso, und mit Alkohol spielen nur Erwachsene.",
+    "<strong>Wechselt zu den Fingern,</strong> wenn eine Person viel öfter trinkt als die anderen."
+  ],
+  "varLead": "Ein bisschen Abwechslung nach den ersten zwanzig Karten:",
+  "variants": [
+    "<strong>Niemand trinkt?</strong> Dann trinkt, wer den Satz gesagt hat. So bleiben langweilige Sätze selten.",
+    "<strong>Lügendetektor:</strong> Glaubt ihr jemandem nicht, stimmt ihr ab. Liegt die Mehrheit richtig, trinkt die Person doppelt.",
+    "<strong>Rate mal:</strong> Vor dem Trinken tippen alle, wie viele Leute gleich trinken. Wer danebenliegt, trinkt mit.",
+    "<strong>Zwei Teams:</strong> Jedes Team hat zehn Finger. Das Team, das zuerst keine mehr hat, verliert.",
+    "<strong>Mit Beweis:</strong> Wer trinkt und ein Foto davon hat, darf einen Schluck verteilen.",
+    "<strong>Als Regel bei King’s Cup:</strong> Viele Runden spielen bei einer der Karten eine kurze Runde „Ich hab noch nie“ mit drei Fingern."
+  ],
+  "faq": [
+    {
+      "q": "Wer trinkt bei „Ich hab noch nie“?",
+      "a": "Alle, die es schon getan haben. Wer es noch nie getan hat, trinkt nicht."
+    },
+    {
+      "q": "Muss der Satz stimmen?",
+      "a": "Eigentlich ja: Du sagst etwas, das du wirklich noch nie getan hast. Bei gezogenen Karten ist es egal, dann trinkst du einfach mit, wenn es auf dich zutrifft."
+    },
+    {
+      "q": "Wie viele Leute braucht man?",
+      "a": "Mindestens drei. Am besten klappt es mit sechs bis zwölf."
+    },
+    {
+      "q": "Kann man das ohne Alkohol spielen?",
+      "a": "Ja, mit Wasser, mit Punkten oder mit zehn Fingern. Am Spiel ändert sich nichts."
+    },
+    {
+      "q": "Heißt es „Ich hab noch nie“ oder „Ich habe noch nie“?",
+      "a": "Beides ist dasselbe Spiel. Auf Englisch heißt es „Never Have I Ever“, auf Spanisch „Yo nunca“."
+    },
+    {
+      "q": "Geht das auch mit Kindern?",
+      "a": "Ja. Stellt oben nur „Harmlos“, „Episch“ und „Verrückt“ ein und spielt mit Fingern."
+    },
+    {
+      "q": "Wiederholen sich die Karten?",
+      "a": "Nein. Eine Karte kommt erst wieder, wenn alle aus euren Themen dran waren."
+    }
+  ],
+  "ctaAdultsH": "Alle über 18?",
+  "ctaAdultsP": "80 Fragen nur für Erwachsene, viele davon übers Reisen.",
+  "ctaAdultsBtn": "Zu den Fragen ab 18",
+  "ctaMoreH": "Noch mehr dazu?",
+  "ctaMoreP": "Tipps fürs Hostel, große Gruppen und verwandte Spiele.",
+  "ctaMoreBtn": "Mehr zum Spiel"
+}

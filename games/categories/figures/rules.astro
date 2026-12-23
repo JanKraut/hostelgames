@@ -1,0 +1,14 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const r = t.rules;
+---
+{/* Ideen nach Schwierigkeit: je eine Überschrift und zehn Themen. */}
+{name === "ideas" && ([[r.easyH, r.easy], [r.midH, r.mid], [r.travelH, r.travel], [r.hardH, r.hard]].map(([h, topics]) => (<>
+<h3 class="sub">{h}</h3>
+<ul class="topics" role="list">
+  {topics.map((topic) => <li>{topic}</li>)}
+</ul>
+</>)))}

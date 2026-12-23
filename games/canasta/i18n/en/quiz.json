@@ -1,0 +1,71 @@
+{
+  "h": "Is that allowed?",
+  "lead": "A quick test on melds, the pile and going out. Yes or no?",
+  "next": "Next question",
+  "questions": [
+    {
+      "q": "May you meld these three cards?",
+      "a": true,
+      "why": "Two natural eights and a wild 2: that is enough.",
+      "cards": [
+        "8♠",
+        "8♥",
+        "2♦"
+      ]
+    },
+    {
+      "q": "May you meld these three cards?",
+      "a": false,
+      "why": "A meld needs at least two natural cards. Only the king is natural here.",
+      "cards": [
+        "K♠",
+        "2♥",
+        "2♦"
+      ]
+    },
+    {
+      "q": "Is this a valid meld?",
+      "a": false,
+      "why": "Only cards of the same rank count in canasta. There are no runs.",
+      "cards": [
+        "5♠",
+        "6♠",
+        "7♠"
+      ]
+    },
+    {
+      "q": "This card is on top of the discard pile. May you take it?",
+      "a": false,
+      "why": "A black 3 blocks the pile for the next player.",
+      "cards": [
+        "3♠"
+      ]
+    },
+    {
+      "q": "Your team has 1,600 points. Is this enough for the first meld?",
+      "a": true,
+      "why": "Three aces are 60 points, three kings 30. Together exactly 90.",
+      "cards": [
+        "A♠",
+        "A♥",
+        "A♦",
+        "K♠",
+        "K♣",
+        "K♥"
+      ]
+    },
+    {
+      "q": "Your team has no canasta yet. May you go out?",
+      "a": false,
+      "why": "Your team needs at least one canasta to go out."
+    },
+    {
+      "q": "You draw this card. Do you keep it in your hand?",
+      "a": false,
+      "why": "You lay a red 3 face up at once and draw a new card.",
+      "cards": [
+        "3♥"
+      ]
+    }
+  ]
+}

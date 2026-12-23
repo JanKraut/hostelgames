@@ -1,0 +1,8 @@
+---
+// Sonderfälle der Seite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" }); Texte wie gewohnt aus t.
+import Topics from "../art/topics.astro";
+const { name } = Astro.props;
+---
+{/* Alle Fragen der Seite nach Thema. */}
+{name === "questions" && <Topics />}

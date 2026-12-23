@@ -1,0 +1,55 @@
+{
+  "nav": {
+    "odds": "Chancen",
+    "pyramid": "Pyramide"
+  },
+  "h1": "Busfahrer Tipps",
+  "h1sub": "",
+  "sub": "Busfahrer ist zum größten Teil Glück. Bei zwei der vier Fragen kannst du aber viel richtig machen.",
+  "principle": "Schau dir die Karten an, die schon offen liegen, bevor du antwortest.",
+  "principleItems": [
+    "<strong>Höher oder tiefer:</strong> Bei 2 bis 7 sagst du „höher“, bei 9 bis Ass „tiefer“. Bei der 8 ist es egal.",
+    "<strong>Dazwischen oder außerhalb:</strong> „Dazwischen“ lohnt sich erst, wenn mindestens sieben Werte zwischen deinen Karten liegen, zum Beispiel bei 3 und Bube.",
+    "<strong>Welche Farbe:</strong> Nimm die, von der am wenigsten offen liegt."
+  ],
+  "oddsH": "Deine Chancen bei jeder Frage",
+  "oddsLead": "So oft liegst du richtig, wenn du immer die bessere Antwort nimmst:",
+  "oddsHead": [
+    "Frage",
+    "Richtig"
+  ],
+  "oddsRows": [
+    [
+      "Rot oder schwarz?",
+      "50 %"
+    ],
+    [
+      "Höher oder tiefer?",
+      "72 %"
+    ],
+    [
+      "Dazwischen oder außerhalb?",
+      "78 %"
+    ],
+    [
+      "Welche Farbe?",
+      "rund 27 %"
+    ]
+  ],
+  "oddsP": "Für alle vier hintereinander bleiben nur etwa <strong>7 %</strong>. Deshalb endet die Busfahrt bei uns spätestens nach fünf Versuchen.",
+  "pyrH": "Karten legen oder behalten?",
+  "pyrLead": "In der Pyramide musst du deine Karten loswerden und willst sie trotzdem teuer verkaufen.",
+  "pyrItems": [
+    "<strong>Leg früh, wenn du viele verschiedene Werte hast.</strong> Jede übrige Karte bringt dich näher an den Bus.",
+    "<strong>Behalte höchstens eine</strong> für die oberen Reihen, und nur, wenn du sonst fast leer bist.",
+    "<strong>Zähl mit:</strong> Liegen schon drei Karten eines Werts offen, kommt höchstens noch eine."
+  ],
+  "mistakes": [
+    "Bei einem König „höher“ sagen, weil es lustig klingt.",
+    "Alle Karten für die Spitze aufheben und dann Bus fahren.",
+    "Ohne Limit fahren. Dann trinkt eine Person viel zu viel.",
+    "Mit Shots statt mit kleinen Schlucken spielen."
+  ],
+  "ctaQuickP": "Alle drei Runden auf einem Bildschirm.",
+  "ctaRulesP": "Alle Fragen, die Pyramide, die Busfahrt und Varianten."
+}

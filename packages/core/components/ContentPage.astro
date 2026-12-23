@@ -1,5 +1,5 @@
 ---
-// Rules, strategy, quick start, more and variants page of a game, built from its content in game.json (lib/content.js):
+// Rules, strategy, quick start, more, variants and adults page of a game, built from its content in game.json (lib/content.js):
 // sections and blocks with their texts; what is special to the game comes from its figures/<page>.astro as
 // a named part: { "figure": "<name>" } renders that file with name="<name>". Rendered by astro/page.astro for
 // every page built from data. <main>, header, section bar, "Weiter"-Kästen, share box and footer come from
@@ -36,7 +36,7 @@ const sections = page === "quickstart" ? [] : sectionsOf(site.game, page, t);
 </>) : (
   sections.map((sec) => sec.standard ? (
     sec.id === "variants" ? <Variants texts={t.rules} />
-    : sec.id === "faq" ? <Faq texts={page === "more" ? { faqH: t.rules.faqH, faq: t.more.faq } : t.rules} />
+    : sec.id === "faq" ? <Faq texts={page === "rules" ? t.rules : { faqH: t.rules.faqH, faq: t[page].faq }} />
     : sec.id === "mistakes" ? <Mistakes texts={t.strategy} />
     : sec.id === "practice" ? <Quiz />
     : null

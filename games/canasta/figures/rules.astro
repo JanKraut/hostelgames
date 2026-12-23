@@ -1,0 +1,20 @@
+---
+// Sonderfälle der Regelseite: Teile, die nicht aus den Standard-Bausteinen entstehen. Aufruf in game.json
+// ({ "figure": "<name>" } in "sections"); Texte wie gewohnt aus t.
+import { CardPoints, ScoreTable } from "@hostelgames/core/components";
+const { name } = Astro.props;
+const { t } = Astro.locals.hg;
+const r = t.rules;
+---
+{name === "values" && (
+<CardPoints items={[
+  { cards: [["★", "", "joker"]], value: "50", label: r.vJoker },
+  { cards: [["A", "♠"], ["2", "♥"]], value: "20", label: r.vTwo },
+  { cards: [["K", "♦"], ["8", "♣"]], value: "10", label: r.vHigh },
+  { cards: [["7", "♠"], ["4", "♦"]], value: "5", label: r.vLow },
+  { cards: [["3", "♣"]], value: "5", label: r.vBlack },
+  { cards: [["3", "♥"]], value: "100", label: r.vRed },
+]} style="boxes" />
+)}
+{name === "firstMeld" && <ScoreTable head={r.firstHead} rows={r.firstRows} />}
+{name === "scoring" && <ScoreTable head={r.scoringHead} rows={r.scoringRows} />}

@@ -14,7 +14,7 @@ z. B. `https://jankraut.github.io/hostelgames/shitheadgame/`.
 | Pfad | Inhalt |
 | --- | --- |
 | `packages/core/` | **`@hostelgames/core`**: gemeinsamer Kern aller Seiten, siehe [README](packages/core/README.md) |
-| `astro/`, `astro.config.mjs` | **Ein Astro-Projekt** für Hub und alle Spiele: `target.js` (welche Seiten ein Build enthält: alles, nur der Hub oder ein Spiel), `page.astro` (die eine Route für alle Seiten, setzt den Kontext `Astro.locals.hg` mit `withPrefix`), `assets.js` (Dateien neben den Seiten: Core-Assets, `core.css`, Sitemap, Manifest, Service Worker), `config.js` |
+| `astro/`, `astro.config.mjs` | **Ein Astro-Projekt** für Hub und alle Spiele: `target.js` (welche Seiten ein Build enthält: alles, nur der Hub oder ein Spiel), `page.astro` (die eine Route für alle Seiten, setzt den Kontext `Astro.locals.hg` mit `withPrefix`), `assets.js` (Dateien neben den Seiten: Core-Assets, `core.css`, Sitemap, Manifest, Service Worker), `search.js` (Suchindex, siehe [Suche](#suche)), `config.js` |
 | `games/<slug>/` | Ein Spiel mit `game.json`, Texten, Sonderfällen, Bildern und Tests. |
 | `hub/` | Startseite von hostelgames.com, listet automatisch alle Spiele aus `games/*/game.json` |
 | `hub/lib/pages.js` | **Seitenregister** von hostelgames.com: jede Hub-Seite einmal mit ihrem Typ (`info-page`, `games-with-tag`, `games-in-category`, `games-a-z`, `games-by-players`, `games-by-language`, `games-with-scoresheet`, `guide-overview`, `commercial-overview`; Typ = Name der Seitendatei), optional `draft: true` (nur in der Vorschau) und was der Typ braucht (Tag, Abschnitte einer Infoseite …); dazu die Menüs „Finden“ (`FIND_MENU`) und „Mehr“ (`MORE_MENU`), Footer (`FOOTER`) und Schnellfilter der Startseite. Menü, Footer, „Weitere Spiele finden“, Sitemap, Adressen und Tests ergeben sich daraus. **Neue Hub-Seite:** Eintrag hier + Texte `hub/i18n/<code>/<key>.json`, keine neue Seitendatei |
@@ -49,11 +49,11 @@ liegen nur seine eigenen Inhalte:
 | Pfad | Inhalt |
 | --- | --- |
 | `game.json` | Einzige Quelle für Name, Kategorie, Domain, Status, Sprachen, Seiten, Steckbrief, ähnliche Spiele |
-| `figures/rules.astro`, `strategy.astro`, `quickstart.astro`, `more.astro`, `variants.astro` | nur die **Sonderfälle** der Seite, eine Datei pro Seite: je Sonderfall ein Teil `{name === "<name>" && …}`, aufgerufen mit `{ "figure": "<name>" }` in der `game.json`; ohne Sonderfälle keine Datei. Den Inhalt der Seite (Abschnitte, Absätze, Listen …) baut der Core aus `sections`, `strategySections`, `quickstart`, `moreSections` und `variantsSections` der `game.json` ([Aufbau](docs/core-components.md#inhalt-der-seiten-gamejson-packagescorelibcontentjs), Übersicht: [`docs/sonderfaelle.md`](docs/sonderfaelle.md)) |
+| `figures/rules.astro`, `strategy.astro`, `quickstart.astro`, `more.astro`, `variants.astro`, `adults.astro` | nur die **Sonderfälle** der Seite, eine Datei pro Seite: je Sonderfall ein Teil `{name === "<name>" && …}`, aufgerufen mit `{ "figure": "<name>" }` in der `game.json`; ohne Sonderfälle keine Datei. Den Inhalt der Seite (Abschnitte, Absätze, Listen …) baut der Core aus `sections`, `strategySections`, `quickstart`, `moreSections` und `variantsSections` der `game.json` ([Aufbau](docs/core-components.md#inhalt-der-seiten-gamejson-packagescorelibcontentjs), Übersicht: [`docs/sonderfaelle.md`](docs/sonderfaelle.md)) |
 | `figures.js` | optional: **Daten der Sonderfälle** (welche Karten, Werte und Texte eine Grafik zeigt, z. B. Kartenwerte, Tarif-Tabellen aus nummerierten Texten). Die Seitendateien (`figures/rules.astro` usw.) rufen sie als `figures.<name>(t)` auf und geben nur aus; Helfer in `@hostelgames/core/figures` (`cardValues`, `numberedRows`, `textCards`, `oddsItems`, `escapeHtml`) |
 | `pages/scoresheet.astro`, `play.astro` | optionale Werkzeug-Seiten (ganze Seiten im Core-Layout), müssen zu `pages` in `game.json` passen |
 | `art/hero-art.astro`, `factsheet-art.astro` | eigene Grafiken für Kopfbereich und Steckbrief, die **Steckplätze** (optional: `notfound-art`, `quiz-stage`, `quiz-data`, `factsheet-players`, `factsheet-gear`; Liste in `packages/core/lib/slots.js`); andere Dateien in `art/` sind eigene Teile des Spiels |
-| `i18n/<code>/` | Texte pro Sprache, Referenz `en/`; eine Datei pro Seite: `common.json` (oberste Ebene: `h1`, `sub`, `goal`, `seo`, `info`, `nf…` …), `rules.json`, `strategy.json`, `quick.json`, `more.json`, `variants.json`, `sheet.json`, `quiz.json` (Dateiname = Key) |
+| `i18n/<code>/` | Texte pro Sprache, Referenz `en/`; eine Datei pro Seite: `common.json` (oberste Ebene: `h1`, `sub`, `goal`, `seo`, `info`, `nf…` …), `rules.json`, `strategy.json`, `quick.json`, `more.json`, `variants.json`, `adults.json`, `sheet.json`, `quiz.json` (Dateiname = Key) |
 | `assets/favicon.svg`, `styles.css` | Favicon und eigene Styles zusätzlich zu `core.css`, veröffentlicht unter `/assets/` (optional z. B. `quiz.js`, `scoresheet.js`, App-Icons, `game/`) |
 | `favicon.ico`, `.htaccess` | Dateien für die Wurzel der Seite (`.htaccess` nur auf der eigenen Domain) |
 | `tests/site.spec.js` | Playwright-Tests (`siteTests` aus dem Core + spielspezifische Checks) |
@@ -73,16 +73,22 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 | [Bridge](games/bridge/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/bridge/) |
 | [Cabo](games/cabo/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cabo/) |
 | [Cambio](games/cambio/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cambio/) |
+| [Canasta](games/canasta/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/canasta/) |
+| [Categories](games/categories/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/categories/) |
 | [Doppelkopf](games/doppelkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/doppelkopf/) |
+| [Durak](games/durak/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/durak/) |
 | [Jule](games/jule/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/jule/) |
 | [King’s Cup](games/kingscup/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/kingscup/) |
 | [Kniffel](games/kniffel/) | Live | https://hostelgames.com/kniffel/ |
 | [Mau-Mau](games/maumau/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maumau/) |
 | [Mäxchen](games/maexchen/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maexchen/) |
 | [Mäxchen Trinkspiel](games/maexchen-trinkspiel/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maexchen-trinkspiel/) |
+| [Never Have I Ever](games/neverhaveiever/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/neverhaveiever/) |
 | [President](games/president/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/president/) |
+| [Ride the Bus](games/ridethebus/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/ridethebus/) |
 | [Schafkopf](games/schafkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/schafkopf/) |
 | [Shithead](games/shithead/) | Live | https://shitheadgame.de (auch https://hostelgames.com/shitheadgame/) |
+| [White Elephant](games/whiteelephant/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/whiteelephant/) |
 <!-- games:end -->
 
 Die Tabelle entsteht aus den `game.json`-Dateien (`npm run readme`, geprüft von `npm run check`), nicht von Hand ändern.
@@ -147,6 +153,24 @@ wo eine Komponente eine Adresse in ein Attribut schreibt, setzt `withPrefix()` d
 `lib/urls.js`) – einmal, nichts schreibt das fertige HTML um. `npm run check` meldet Adressen ohne `withPrefix` und
 Links ab `/` in Texten; Links in Guide-Artikeln (Markdown) bekommen den Präfix beim Umwandeln.
 Alles auf `github.io` bekommt `noindex` und keine Sitemap.
+
+## Suche
+
+Volltextsuche auf jeder Seite (Lupe oben, Knopf im Menü „Alle Spiele“) ohne Suchserver: Der Suchindex entsteht nach jedem Build
+(`astro/search.js`, [Pagefind](https://pagefind.app)), das Suchfenster liest ihn im Browser. Im Dev-Server gibt es keinen Index, dort
+meldet die Suche einen Fehler. Ausschalten: `SEARCH = false` in `packages/core/lib/nav.js`.
+
+- **Suchfenster:** `packages/core/components/SearchBox.astro`; Script (`assets/search.js`) und Index lädt der Browser erst beim Öffnen.
+  Reihenfolge: Sprache der Seite, Englisch, übrige Sprachen; darin zuerst die Regeln eines Spiels, das so heißt. Jede Seite nur
+  einmal. Auf einer eigenen Domain (shitheadgame.de) stehen die Treffer des Hubs in einem eigenen Kasten.
+- **Ein Index pro Domain** im Ordner `pagefind/`: hostelgames.com (Hub und alle Spiele ohne eigene Domain) und jedes Spiel mit
+  eigener Domain. Damit die Suche auch den Index der anderen Domain laden kann, erlauben ihn beide `.htaccess` (CORS). Ist die andere
+  Domain nicht erreichbar, sucht sie ohne sie weiter.
+- **Ein Index für alle Sprachen.** Jeder Treffer nennt seine Sprache (Filter `lang`) und eine Kennung, die in allen Sprachen
+  gleich ist (`id`). Wortstämme gibt es nur für Englisch.
+- Durchsucht werden Kopfbereich und `<main>`, ohne Menüs, Spielelisten und Bedienelemente (`NOT_SEARCHED`).
+- **Später:** Der Index steht nur deshalb nicht in der Dateiliste des Service Workers, weil er nach ihm geschrieben wird. Ihn dort
+  ausdrücklich ausnehmen und entscheiden, ob die Suche auch offline gehen soll (bis dahin nur mit Netz).
 
 ## Neues Spiel anlegen
 
@@ -226,10 +250,11 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | `category` | `"cards"` / `"dice"` / `"drinking"` | Abschnitt auf der Startseite (Kartenspiele, Würfelspiele, Trinkspiele); Liste und Reihenfolge: `CATEGORIES` in `packages/core/lib/games.js` |
 | `status` | `"draft"` / `"live"` | `draft`: nur in der Vorschau (GitHub Pages, mit Hinweis), nicht auf hostelgames.com, kein Deploy auf die eigene Domain |
 | `languages` | `["en", "de", "fr"]` | angebotene Sprachen, `en` und `de` immer. Flagge, Name, Fallback und Reihenfolge im Menü: `packages/core/lib/languages.js` |
-| `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots, `more` = „Mehr“ (Spiel, Hostel-Regeln, Regeln für Profis, Spielerzahl, Namen, FAQ), `variants` = eigene Varianten-Seite (ohne Reiter, nur zusammen mit `more`). Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien des Spiels passen (`figures/rules.astro`, `figures/strategy.astro`, `figures/quickstart.astro`, `pages/scoresheet.astro`, `pages/play.astro`) |
+| `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots, `more` = „Mehr“ (Spiel, Hostel-Regeln, Regeln für Profis, Spielerzahl, Namen, FAQ), `adults` = Inhalte nur für Erwachsene (Reiter „Ab 18“), `variants` = eigene Varianten-Seite (ohne Reiter, nur zusammen mit `more`). Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien des Spiels passen (`figures/rules.astro`, `figures/strategy.astro`, `figures/quickstart.astro`, `pages/scoresheet.astro`, `pages/play.astro`) |
 | `sections` | `[{ "id": "setup", "h": "setupH", "content": [{ "p": "setupP" }] }, …, "variants", "faq", "practice"]` | Abschnitte der Regelseite mit ihrem Inhalt, in der Reihenfolge der Seite und der Abschnittsleiste (Beschriftung `rules.nav.<id>`) – die einzige Stelle, an der sie stehen ([Aufbau](docs/core-components.md#inhalt-der-seiten-gamejson-packagescorelibcontentjs)). Immer `setup`, `how-to-play`, `variants`, `faq`; `scoring` nach `how-to-play`; `practice` = Quiz |
 | `strategySections` | `[{ "id": "principle", "h": "principleH", "content": […] }, …, "mistakes"]` | Abschnitte der Strategieseite mit Inhalt (Beschriftung `strategy.nav.<id>`), nur mit `strategy` in `pages`, keine Mindestanzahl |
-| `moreSections`, `variantsSections` | `[{ "id": "about", "h": "aboutH", "content": […] }, …, "faq"]` | dasselbe für die Seiten `more` und `variants` (Beschriftung `more.nav.<id>` / `variants.nav.<id>`) |
+| `<seite>Sections` | `"pages": ["rules", "ideas"]`, `"ideasSections": […]` | eigene Seite eines Spiels: ein Name in `pages`, den der Core nicht kennt (nur Kleinbuchstaben). Adresse `<seite>/`, Texte in `i18n/<code>/<seite>.json` (`tab` = Name im Menü, `h1`, `sub`, `nav.<id>`, `faq` …), Titel `seo.<seite>T`, Sonderfälle in `figures/<seite>.astro` |
+| `moreSections`, `variantsSections`, `adultsSections` | `[{ "id": "about", "h": "aboutH", "content": […] }, …, "faq"]` | dasselbe für die Seiten `more`, `variants` und `adults` (Beschriftung `more.nav.<id>` / `variants.nav.<id>` / `adults.nav.<id>`) |
 | `pageLanguages` | `{ "more": ["en", "de"] }` | optional: Sprachen einer Seite, die noch nicht jede Sprache des Spiels hat (`en` und `de` immer). Die übrigen Sprachen zeigen dafür keinen Reiter und kein hreflang |
 | `quickstart` | `{ "content": [{ "rule": ["ruleH", "rule"], "icon": "4" }, …] }` | Inhalt der Kurzanleitung (Spickzettel), nur mit `quickstart` in `pages` |
 | `related` | `["president"]` | ähnliche Spiele (Slugs), optional |

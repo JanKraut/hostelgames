@@ -1,0 +1,35 @@
+{
+  "tab": "Gift ideas",
+  "h1": "Gift ideas",
+  "h1sub": "50 pieces of junk with character",
+  "sub": "You are standing in front of the cupboard and can’t decide? Let us suggest something.",
+  "nav": {
+    "kitchen": "Kitchen",
+    "cellar": "Cellar",
+    "bathroom": "Bathroom",
+    "office": "Office",
+    "kids": "Kids’ room",
+    "wrap": "Wrapping",
+    "nogo": "Better not"
+  },
+  "backpackNote": "Travelling? 20 things that hide in every backpack are listed under <a href=\"../backpack/#pack\">Backpack Swap</a>.",
+  "wrapH": "Beautifully bad wrapping",
+  "wrapLead": "The wrapping is half the fun. The less anyone can guess, the better.",
+  "wrapList": [
+    "<strong>Wrong size:</strong> the key ring goes into a shoebox, padded with newspaper.",
+    "<strong>Wrong sound:</strong> a handful of rice in a tin sounds like something valuable.",
+    "<strong>Wrong hope:</strong> the box of some expensive headphones, with an oven glove inside.",
+    "<strong>Too much tape:</strong> if it takes you ten minutes to open, you get attached to it."
+  ],
+  "nogoH": "Better not",
+  "nogoLead": "Junk means unwanted, not rubbish.",
+  "nogoList": [
+    "<strong>Broken and dirty things.</strong> They belong in the bin, not under the tree.",
+    "<strong>Opened cosmetics and food past its date.</strong>",
+    "<strong>Anything that embarrasses someone.</strong> Bathroom scales, diet books and wrinkle creams stay at home.",
+    "<strong>Anything alive.</strong> Not even a cactus that is only just hanging on."
+  ],
+  "ctaRulesH": "All wrapped up?",
+  "ctaRulesP": "Your phone takes over from here.",
+  "ctaRulesBtn": "To the game host"
+}

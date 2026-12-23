@@ -38,6 +38,7 @@ erzeugten `Logomark*.astro` nicht lesen (Logo neu: `packages/core/scripts/build-
 - **Core-Bausteine nur über die Steckplätze ersetzen** (`art/<steckplatz>.astro`, Liste in `packages/core/lib/slots.js`: `hero-art`, `factsheet-*`, `quiz-stage`, `quiz-data`, `notfound-art`); andere Dateien in `art/` sind eigene Teile und müssen vom Spiel importiert werden (`npm run check`).
 - **Eigene Styles nur in `assets/styles.css`** (Ausnahme: Bot-Spiel in `assets/game/`).
 - **Neue Seite:** in `pages` der `game.json` eintragen; Regeln, Strategie und Kurzanleitung entstehen aus `sections`, `strategySections` und `quickstart` der `game.json`, Werkzeug-Seiten brauchen ihre Datei (`pages/scoresheet.astro`, `pages/play.astro`, im Core-Layout `@hostelgames/core/layouts/Game.astro`).
+- **Eigene Seite eines Spiels:** ein Name in `pages`, den der Core nicht kennt (z. B. `ideas`), mit `ideasSections`, `ideas.json` (`tab` = Name im Menü) und `seo.ideasT/D`. Nur, wenn es keine der bekannten Seiten ist.
 - **Seitendateien (`figures/rules.astro`, `strategy.astro`, `quickstart.astro`) nur für Sonderfälle**, eine Datei pro Seite: je Sonderfall ein Teil `{name === "<name>" && …}`, aufgerufen mit `{ "figure": "<name>" }` in der `game.json` (Aufbau: `docs/core-components.md`, Übersicht `docs/sonderfaelle.md`, `npm run readme` aktualisiert sie). Absätze, Listen, Unterüberschriften, Schritte und Tipps nie als HTML, sondern als Baustein in der `game.json`.
 - **Weiter-Kästen und Teilen-Box** setzt der Core auf jeder Seite (`packages/core/lib/next.js`) – nie selbst bauen.
 - **Live gehen:** Neue Spiele bleiben `draft`, bis Jan sie freigibt (`status` in `game.json` nur auf Wunsch von Jan ändern).
@@ -49,14 +50,14 @@ erzeugten `Logomark*.astro` nicht lesen (Logo neu: `packages/core/scripts/build-
 ## Einheitliches Spiel
 - **Regelseite** mit festen Anker-IDs in dieser Reihenfolge: `setup`, `how-to-play`, spielspezifische
   Abschnitte (eigene IDs), `scoring` (falls es eine Wertung/ein Spielende gibt), `variants`, `faq`,
-  danach das Quiz (`practice`, steht bei jedem Spiel in `sections`). Abweichen nur mit gutem Grund, z. B.
+  danach das Quiz (`practice`, steht bei jedem Spiel in `sections`; Ausnahmen: `neverhaveiever`, `whiteelephant`). Abweichen nur mit gutem Grund, z. B.
   Grundlagen, ohne die man den Ablauf nicht versteht, vor `how-to-play` (Kartenwerte, Trümpfe, Reizen),
   oder was erst nach der Wertung passiert (Kartentausch vor der nächsten Runde) nach `scoring`. **Die Abschnitte stehen nur in `sections` der `game.json`** – mit ihrem Inhalt; daraus entstehen Seite und
   Abschnittsleiste (Beschriftung `rules.nav.<anker-id>`). Neuer Abschnitt: `{ "id", "h", "lead"?, "content" }` in `sections`, Text in `rules.nav`.
 - **Strategieseite** genauso: Abschnitte mit Inhalt nur in `strategySections` der `game.json` (Beschriftung
   `strategy.nav.<anker-id>`, Standard für `principle` und `mistakes`), keine Mindestanzahl.
 - **Kopfbild:** jedes Spiel hat ein eigenes (`art/hero-art.astro`).
-- **Quiz:** Block am Ende der Regelseite und der Kurzanleitung, kein eigener Reiter. Feste Fragen nur in `quiz.json`
+- **Quiz:** Block am Ende der Regelseite und der Kurzanleitung, kein eigener Reiter (nicht bei `neverhaveiever` und `whiteelephant`: Partyspiele ohne Regelwissen zum Üben). Feste Fragen nur in `quiz.json`
   (`questions`: `q`, `a` true/false, `why`, Bild `cards`/`dice`/`claim`), ohne JavaScript; nur für
   Fragen, die das Spiel selbst erzeugt, `assets/quiz.js`.
 - **Design:** keine Akzentfarbe pro Spiel oder Kategorie, keine neuen Farben – nur Core-Tokens, auch für

@@ -70,6 +70,7 @@ export { default as ScoreSheet } from "./ScoreSheet.astro";
 export { default as ScoreSheetCta } from "./ScoreSheetCta.astro";
 export { default as ScoreSheetIcon } from "./ScoreSheetIcon.astro";
 export { default as ScoreTable } from "./ScoreTable.astro";
+export { default as SearchBox } from "./SearchBox.astro";
 export { default as SectionBar } from "./SectionBar.astro";
 export { default as ShareContent } from "./ShareContent.astro";
 export { default as ShareSection } from "./ShareSection.astro";

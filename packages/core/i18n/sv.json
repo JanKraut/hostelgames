@@ -16,5 +16,11 @@
   "navPopular": "Populära",
   "navHub": "Alla spel på hostelgames.com",
   "navSearch": "Sök",
-  "navSearchPh": "Sök efter ett spel …"
+  "navSearchPh": "Spel, regler, tips …",
+  "navSearchNone": "Inga träffar. Prova ett annat ord.",
+  "navSearchError": "Sökningen fungerar inte just nu. Är du offline?",
+  "navSearchMore": "Visa fler",
+  "navSearchLangs": "På andra språk",
+  "navSearchHub": "Mer på Hostelgames.com",
+  "navSearchCount": "Träffar: {n}"
 }
