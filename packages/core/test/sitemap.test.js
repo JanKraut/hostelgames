@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { visibleGames } from "../lib/games.js";
 import { languageList } from "../lib/languages.js";
 import { createSite } from "../lib/site.js";
+import { pagesIn } from "../lib/routes.js";
 import { sitemapFiles } from "../lib/sitemap.js";
 
 const SHITHEAD = new URL("../../../games/shithead/game.json", import.meta.url);
@@ -65,7 +66,11 @@ test("live game with own domain gets its own sitemap.xml and robots.txt", () => 
   const xml = files["sitemap.xml"];
   assert.match(xml, /<loc>https:\/\/shitheadgame\.de\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/shitheadgame\.de\/de\/play\/<\/loc>/);
-  assert.equal((xml.match(/<url>/g) ?? []).length, site.game.pages.length * site.game.languages.length);
+  // Every page in every language that offers it ("more" only in the languages of pageLanguages).
+  const pages = site.game.languages.flatMap((code) => pagesIn(site.game, code));
+  assert.equal((xml.match(/<url>/g) ?? []).length, pages.length);
+  assert.match(xml, /<loc>https:\/\/shitheadgame\.de\/de\/more\/<\/loc>/);
+  assert.doesNotMatch(xml, /\/fr\/more\//);
 });
 
 test("live game without own domain (below hostelgames.com) gets neither sitemap.xml nor robots.txt", () => {
