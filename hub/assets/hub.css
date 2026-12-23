@@ -40,6 +40,18 @@
   }
 }
 
+/* Small phones: the logo gives way to the buttons next to it, the language menu shows only its flag */
+@media (max-width: 27rem) {
+  .sitelogo .logo {
+    height: min(5.6rem, 48vw - 5.9rem);
+  }
+
+  .sitehead .langcode,
+  .sitehead .langmenu summary > svg {
+    display: none;
+  }
+}
+
 .hub {
   padding-top: 2rem;
   padding-bottom: 2rem;

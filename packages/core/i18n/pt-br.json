@@ -1,4 +1,6 @@
 {
   "navSearch": "Buscar",
-  "navSearchPh": "Buscar um jogo …"
+  "navSearchNone": "Nenhum resultado. Tente outra palavra.",
+  "navSearchError": "A busca não está disponível no momento. Você está offline?",
+  "navSearchLangs": "Em outros idiomas"
 }
