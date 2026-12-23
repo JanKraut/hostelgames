@@ -150,16 +150,21 @@ Alles auf `github.io` bekommt `noindex` und keine Sitemap.
 
 ## Suche
 
-Noch ausgeschaltet (`SEARCH = false` in `packages/core/lib/nav.js`); der Suchindex entsteht aber schon bei jedem Build
-(`astro/search.js`, [Pagefind](https://pagefind.app)), nicht im Dev-Server.
+Volltextsuche auf jeder Seite (Lupe oben, Knopf im Menü „Alle Spiele“) ohne Suchserver: Der Suchindex entsteht nach jedem Build
+(`astro/search.js`, [Pagefind](https://pagefind.app)), das Suchfenster liest ihn im Browser. Im Dev-Server gibt es keinen Index, dort
+meldet die Suche einen Fehler. Ausschalten: `SEARCH = false` in `packages/core/lib/nav.js`.
 
+- **Suchfenster:** `packages/core/components/SearchBox.astro`; Script (`assets/search.js`) und Index lädt der Browser erst beim Öffnen.
+  Reihenfolge: Sprache der Seite, Englisch, übrige Sprachen; darin zuerst die Regeln eines Spiels, das so heißt. Jede Seite nur
+  einmal. Auf einer eigenen Domain (shitheadgame.de) stehen die Treffer des Hubs in einem eigenen Kasten.
 - **Ein Index pro Domain** im Ordner `pagefind/`: hostelgames.com (Hub und alle Spiele ohne eigene Domain) und jedes Spiel mit
-  eigener Domain. Damit die Suche auch den Index der anderen Domain laden kann, erlauben ihn beide `.htaccess` (CORS).
+  eigener Domain. Damit die Suche auch den Index der anderen Domain laden kann, erlauben ihn beide `.htaccess` (CORS). Ist die andere
+  Domain nicht erreichbar, sucht sie ohne sie weiter.
 - **Ein Index für alle Sprachen.** Jeder Treffer nennt seine Sprache (Filter `lang`) und eine Kennung, die in allen Sprachen
-  gleich ist (`id`), damit jede Seite nur einmal erscheint. Wortstämme gibt es nur für Englisch.
+  gleich ist (`id`). Wortstämme gibt es nur für Englisch.
 - Durchsucht werden Kopfbereich und `<main>`, ohne Menüs, Spielelisten und Bedienelemente (`NOT_SEARCHED`).
 - **Später:** Der Index steht nur deshalb nicht in der Dateiliste des Service Workers, weil er nach ihm geschrieben wird. Ihn dort
-  ausdrücklich ausnehmen und entscheiden, ob die Suche auch offline gehen soll.
+  ausdrücklich ausnehmen und entscheiden, ob die Suche auch offline gehen soll (bis dahin nur mit Netz).
 
 ## Neues Spiel anlegen
 

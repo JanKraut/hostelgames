@@ -19,6 +19,10 @@ ErrorDocument 404 /404.html
   <FilesMatch "^pagefind|\.(pagefind|pf_[a-z]+)$">
     Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
+  # Same name after every update of Pagefind, so browsers have to ask for the current one.
+  <FilesMatch "^(wasm\..+\.pagefind|pagefind-entry\.json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 
   # Fonts and images may be cached for a week …
   <FilesMatch "\.(woff2|png|svg|ico)$">

@@ -119,3 +119,26 @@ test("menu links: every hub page exists in every hub language, other languages g
   const fr = createNav(site, []).links("fr");
   assert.equal(fr.allGames, `https://hostelgames.com/${hubSlug("allGames", "en")}`);
 });
+
+test("search: the index of this domain, and those of the others", () => {
+  const live = [{ slug: "shithead", path: "shitheadgame", domain: "https://shitheadgame.de", languages: ["en", "de"] }, { slug: "kniffel", path: "kniffel", languages: ["en", "de"] }];
+  const search = (game, prefix, origin, code = "de") => withEnv({ SITE_ORIGIN: origin, SITE_PATH_PREFIX: prefix }, () => createNav(createSite(game), live).search(code));
+  const hub = search(null, "/", "https://hostelgames.com");
+  assert.equal(hub.index, "/pagefind/");
+  assert.deepEqual(hub.others, [{ index: "https://shitheadgame.de/pagefind/", site: "shitheadgame.de" }]);
+  assert.equal(hub.box, false);
+  // A game below the hub is in the hub's index.
+  const kniffel = search(KNIFFEL, "/kniffel/", "https://hostelgames.com");
+  assert.equal(kniffel.index, "https://hostelgames.com/pagefind/");
+  assert.deepEqual([kniffel.others, kniffel.box], [hub.others, false]);
+  // On its own domain: its own index, the hub's results in a box.
+  const shithead = search(GAME, "/", "https://shitheadgame.de");
+  assert.equal(shithead.index, "/pagefind/");
+  assert.deepEqual([shithead.others, shithead.box], [[{ index: "https://hostelgames.com/pagefind/", site: "hostelgames.com" }], true]);
+  // Preview: everything below /hostelgames/.
+  assert.equal(search(GAME, undefined, undefined).index, "/hostelgames/shitheadgame/pagefind/");
+  assert.equal(search(KNIFFEL, undefined, undefined).index, "https://jankraut.github.io/hostelgames/pagefind/");
+  // Languages by preference.
+  assert.deepEqual(search(null, "/", undefined, "es-419").order, ["es-419", "es", "en"]);
+  assert.deepEqual(search(null, "/", undefined, "en").order, ["en"]);
+});

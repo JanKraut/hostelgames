@@ -63,6 +63,35 @@ test.describe("every page in every language", () => {
   }
 });
 
+test("search: finds pages of the hub, with the other domains out of reach", async ({ page }) => {
+  await page.route(/^https:/, (route) => route.abort());
+  await open(page, de);
+  await page.locator(".searchbtn").click();
+  const popup = page.locator(".searchpop");
+  const results = popup.locator("li a");
+  await popup.locator("input").fill("Bonus Kniffel");
+  await expect(results.first()).toHaveAttribute("href", `${site.pathPrefix}de/guide/kniffel-wann-gibt-es-den-bonus/`);
+  // A word that no page has.
+  await popup.locator("input").fill("xyzzy");
+  await expect(popup.locator(".searchnone")).toBeVisible();
+  // Menus and lists of games are not searched: "Alle Spiele A–Z" names every game.
+  await popup.locator("input").fill("Shithead");
+  await expect(results.first()).toBeVisible();
+  for (const href of await results.evaluateAll((links) => links.map((a) => a.getAttribute("href")))) expect(href).not.toContain("/alle-spiele/");
+});
+
+test("small phones: every button of the top row is on the screen", async ({ page }) => {
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 700 });
+    await open(page, de);
+    for (const button of [".searchbtn", ".qrbtn", ".sitehead .langmenu summary", ".hm-btn"]) {
+      const box = await page.locator(button).boundingBox();
+      expect(box.x, `${button} at ${width}`).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, `${button} at ${width}`).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
 test("structured data: valid JSON, the FAQ as on the page, lists of the games they show", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "the same data on the phone");
   test.setTimeout(120_000);

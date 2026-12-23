@@ -25,11 +25,13 @@ test("one index per domain: the hub with the games below it, a game with its own
 });
 
 test("a page as Pagefind reads it: only header and main, with language, id and title", () => {
-  const html = "<html><body><header class=\"hero\"><h1>A</h1></header><main class=\"wrap\"><p>B</p></main><footer>C</footer></body></html>";
-  const page = markPage(html, { id: "hub/offline", lang: "de", title: "Karten \"&\" Würfel | Hostelgames" });
+  const html = "<html><head></head><body><header class=\"hero\"><h1>A</h1></header><main class=\"wrap\"><b>10</b><small>min</small></main><footer>C</footer></body></html>";
+  const page = markPage(html, { id: "hub/offline", lang: "de", title: "Karten \"&\" Würfel | Hostelgames", names: ["Mau-Mau"] });
+  assert.match(page, /<meta data-pagefind-filter="game\[content\]" content="Mau-Mau"><\/head>/);
   assert.match(page, /<header data-pagefind-body data-pagefind-meta="title:Karten &quot;&amp;&quot; Würfel" class="hero">/);
   assert.match(page, /<main data-pagefind-body data-pagefind-filter="lang:de" data-pagefind-meta="id:hub\/offline" class="wrap">/);
-  assert.throws(() => markPage("<main></main>", { id: "x/rules", lang: "en", title: "X" }), /x\/rules \(en\) has no <header>/);
+  assert.match(page, /<b>10<\/b> <small>min<\/small>/);
+  assert.throws(() => markPage("</head><main></main>", { id: "x/rules", lang: "en", title: "X" }), /x\/rules \(en\) has no <header/);
 });
 
 test("what is left out of the index still exists: a renamed class would let menus and lists of games in unnoticed", () => {
@@ -49,7 +51,7 @@ test("the index of a build: every page once, and not in the service worker's lis
   try {
     for (const { path, route } of sites[0].paths) {
       mkdirSync(join(out, path), { recursive: true });
-      writeFileSync(join(out, path, "index.html"), `<!DOCTYPE html><html lang="${route.lang.code}"><body><header><h1>${route.title}</h1><nav class="sitehead">Menu</nav></header><main><p>${path}</p></main></body></html>`);
+      writeFileSync(join(out, path, "index.html"), `<!DOCTYPE html><html lang="${route.lang.code}"><head></head><body><header><h1>${route.title}</h1><nav class="sitehead">Menu</nav></header><main><p>${path}</p></main></body></html>`);
     }
     await finishOutput(out, sites);
 
@@ -63,6 +65,11 @@ test("the index of a build: every page once, and not in the service worker's lis
     assert.match(strategy.meta.title, /Shithead/);
     assert.deepEqual(strategy.filters, { lang: ["de"] });
     assert.doesNotMatch(strategy.content, /Menu/);
+    const rules = fragments.find((page) => page.url === "/de/");
+    assert.ok(rules.filters.game.includes("Shithead"));
+    assert.equal(strategy.filters.game, undefined);
+    // Only what the search window needs, not Pagefind's own windows.
+    assert.deepEqual(readdirSync(join(out, "pagefind")).filter((file) => /ui|highlight/.test(file)), []);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
