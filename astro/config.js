@@ -8,6 +8,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join, sep } from "node:path";
 import { devAssets, finishSites } from "./assets.js";
+import { writeSearchIndexes } from "./search.js";
 import { ROOT, forgetTargets, target } from "./target.js";
 
 // Plain JavaScript of the repo (lib/, data/, figures.js, astro/*.js …) is imported by Node from where it lies instead of
@@ -97,7 +98,10 @@ function hostelgames(build) {
         server.watcher.on("add", (file) => part(file) && reload());
         server.watcher.on("unlink", (file) => part(file) && reload());
       },
-      "astro:build:done": () => finishSites(build.outDir, build.sites),
+      "astro:build:done": async () => {
+        finishSites(build.outDir, build.sites);
+        await writeSearchIndexes(build.outDir, build.sites); // last: not in the service worker's list of files
+      },
     },
   };
 }
