@@ -249,17 +249,28 @@ export function gearParts(text = "", { game, home, hub }) {
     dice: game?.dice && game?.slug ? `${hub.dice}?game=${game.slug}` : hub.dice,
     sheet: game?.pages?.includes("scoresheet") ? `${home}scoresheet/` : hub.sheets,
   };
+  return textParts(text, (key) => {
+    if (!GEAR_LINKS.includes(key)) throw new Error(`info.gearN: unknown link "(${key})" in "${text}" (${GEAR_LINKS.join(", ")})`);
+    return href[key];
+  });
+}
+
+/** Splits a text with [text](key) into [{ text, href }], href from hrefOf(key), null for the text between. */
+function textParts(text, hrefOf) {
   const parts = [];
   let last = 0;
-  for (const m of text.matchAll(/\[([^\]]+)\]\(([a-z]+)\)/g)) {
-    if (!GEAR_LINKS.includes(m[2])) throw new Error(`info.gearN: unknown link "(${m[2]})" in "${text}" (${GEAR_LINKS.join(", ")})`);
+  for (const m of text.matchAll(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g)) {
     if (m.index > last) parts.push({ text: text.slice(last, m.index), href: null });
-    parts.push({ text: m[1], href: href[m[2]] });
+    parts.push({ text: m[1], href: hrefOf(m[2]) });
     last = m.index + m[0].length;
   }
   if (last < text.length) parts.push({ text: text.slice(last), href: null });
   return parts;
 }
+
+/** The text of a hint to another game (GameNote.astro) as parts [{ text, href }]: [text](slug) becomes a link if the site
+ *  shows that game (hrefOf(slug)), otherwise only its text stays – so a hint never leads to a page that isn't live. */
+export const gameNoteParts = (text = "", hrefOf) => textParts(text, (slug) => hrefOf(slug) ?? null);
 
 // ---------- Blocks ----------
 

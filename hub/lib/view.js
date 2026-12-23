@@ -110,7 +110,7 @@ export function gameLink(game, lang, t, site, langCode = "") {
 /** Players of a commercial game; without max (the publisher names none) "2+ players". */
 const commercialPlayers = (game, t) => (game.players.max ? playersText(game, t) : fill(t.commercial.playersFrom, { n: game.players.min }));
 
-export function hubView({ site, languages, games, categories, filters, filterLimits, hubpages, menu, guide = { articles: [] }, commercial = { games: [] }, combos = { list: [], routes: [] } }) {
+export function hubView({ site, languages, games, categories, filters, filterLimits, hubpages, menus, guide = { articles: [] }, commercial = { games: [] }, combos = { list: [], routes: [] } }) {
   const url = (key, lang) => hubpages.url(key, lang);
   /** Label of an entry of the "Find" menu (menu.findItems.<key>.label). */
   const findLabel = (m, key) => m.findItems[key]?.label ?? "";
@@ -426,6 +426,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
 
     /** Menu of the hub (HubNav.astro on wide screens, HubMenu.astro on phones). */
     menu(lang) {
+      const menu = menus[lang.code];
       const t = lang.t;
       const m = t.menu;
       const tile = (game) => ({
@@ -471,6 +472,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
 
     /** Footer of the hub (HubFooter.astro): the four columns as [{ label, url, soon }]. */
     footer(lang) {
+      const menu = menus[lang.code];
       const t = lang.t;
       const m = t.menu;
       const link = (label, href = "", soon = false) => ({ label, url: href, soon });
@@ -504,6 +506,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
 
     /** Start page (pages/hub-home.astro): the big game, quick filters, popular games, the categories with their games. */
     hubHome(lang) {
+      const menu = menus[lang.code];
       const t = lang.t;
       const hero = menu.hero;
       return {
@@ -676,7 +679,7 @@ export function hubView({ site, languages, games, categories, filters, filterLim
       const t = lang.t;
       const f = t.filter;
       const filter = gameFilter(lang, { cat: route.tag });
-      const menuCat = menu.categories.find((c) => c.key === route.key);
+      const menuCat = menus[lang.code].categories.find((c) => c.key === route.key);
       const coming = menuCat ? [...menuCat.popularSoon, ...menuCat.more.filter((e) => e.soon).map((e) => e.soon)] : [];
       const p = t[route.key];
       // Subcategory "brand-name games": only where the site builds their pages (not yet on hostelgames.com)

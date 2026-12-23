@@ -8,7 +8,7 @@
 // Where each part is shown: the page components in hub/pages/ and hub/components/, through the
 // functions of hub/lib/view.js (Astro.locals.hg.views).
 import { readFileSync } from "node:fs";
-import allGames, { CATEGORIES, GROUP_MIN, QUICK_MAX, gameTags, gameTitle, minutesOf, visibleGames } from "@hostelgames/core/games";
+import allGames, { CATEGORIES, GROUP_MIN, QUICK_MAX, gameTags, gameTitle, localGame, minutesOf, visibleGames } from "@hostelgames/core/games";
 import { LANGUAGES, LANGUAGE_CODES, createLanguages } from "@hostelgames/core/languages";
 import { hubRoutes, translatedSubpaths } from "@hostelgames/core/routes";
 import { comboRoutes, shownCombos } from "./combos.js";
@@ -171,7 +171,7 @@ export const FILTER_LIMITS = { quickMax: QUICK_MAX, groupMin: GROUP_MIN };
 export const MENU = {
   cards: {
     featured: "shithead",
-    popular: ["cabo", "cambio", "president"],
+    popular: ["cabo", "cambio", "president"], // in German Arschloch instead of President (localGame)
     soon: ["bullshit", "poker", "romme", "skat"],
   },
   dice: {
@@ -195,6 +195,7 @@ export const MENU_ART = {
   cabo: [["K", "♥"], ["7", "♣"]],
   cambio: [["J", "♦"], ["Q", "♠"]],
   president: [["2", "♥"], ["2", "♠"], ["2", "♣"]],
+  asshole: [["A", "♥"], ["A", "♠"], ["A", "♣"]],
   kniffel: [5, 5],
   jule: [6, 2],
 };
@@ -208,17 +209,22 @@ const HERO = "shithead";
 
 /**
  * The menu from the games the site may show (live only on hostelgames.com, all in the preview);
- * a game listed in MENU that is not shown is skipped.
+ * a game listed in MENU that is not shown is skipped. `code`: language – some games change places (localGame).
  */
-export function hubMenu(games) {
-  const shown = new Map(games.map((game) => [game.slug, game]));
+export function hubMenu(games, code) {
+  const bySlug = new Map(games.map((game) => [game.slug, game]));
+  const shown = {
+    get: (slug) => bySlug.get(localGame(slug, code)) ?? bySlug.get(slug),
+    has: (slug) => shown.get(slug) !== undefined,
+  };
   const category = (key) => {
     const c = MENU[key];
-    const taken = new Set([c.featured, ...c.popular]);
+    const popular = c.popular.map((slug) => shown.get(slug)).filter(Boolean);
+    const taken = new Set([c.featured, ...popular.map((game) => game.slug)]);
     return {
       key,
       featured: c.featured ? shown.get(c.featured) ?? null : null,
-      popular: c.popular.map((slug) => shown.get(slug)).filter(Boolean),
+      popular,
       popularSoon: c.popularSoon ?? [],
       more: [
         ...games.filter((game) => game.category === key && !taken.has(game.slug)).map((game) => ({ game, sort: game.name })),
@@ -275,7 +281,7 @@ export function hubData(site) {
       filters: hubFilters({ site, languages, games: all }),
       filterLimits: FILTER_LIMITS,
       hubpages,
-      menu: hubMenu(games),
+      menus: Object.fromEntries(languages.map((lang) => [lang.code, hubMenu(games, lang.code)])),
       routes,
       guide,
       commercial,

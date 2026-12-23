@@ -1,7 +1,7 @@
 ---
 slug: juegos-para-beber-sin-alcohol
 title: "Juegos para beber sin alcohol: qué poner en el vaso en su lugar"
-description: "Cualquier juego para beber funciona sin alcohol. Qué bebidas, pequeños retos y puntos pueden sustituir al sorbo, con ideas para King’s Cup, Asshole, Shithead y más."
+description: "Cualquier juego para beber funciona sin alcohol. Qué bebidas, pequeños retos y puntos pueden sustituir al sorbo, con ideas para King’s Cup, President, Shithead y más."
 ---
 Cualquier juego para beber funciona sin alcohol si tratas el sorbo como una unidad del juego y lo cambias por otra cosa. Lo que importa no es lo que hay en el vaso, sino que perder siga siendo un momento pequeño y divertido.
 
@@ -79,7 +79,7 @@ Cuenta cada punto con una ficha, una moneda o una marca en un papel. Quien tenga
 | [King’s Cup](/kingscup/es/) | Quien saca el cuarto Rey bebe la King’s Cup del centro. | Todos echan un poco de su bebida en el vaso; la mezcla de zumo, cola y refresco es una sorpresa divertida. O bien: el último Rey impone una tarea grande. |
 | King’s Cup: Cascada | Todos beben hasta que deja de beber la persona anterior. | Funciona con cualquier bebida. Sin bebida: todos mantienen una plancha o tararean una nota. |
 | King’s Cup: Compañero | Tu compañero bebe cada vez que bebes tú. | Tu compañero recibe todos los puntos que recibas tú. |
-| [Asshole](/asshole/) / [President](/president/) | El Asshole bebe y rellena los vasos de todos los demás. | El Asshole baraja, trae aperitivos y hace las tareas que le encargue el President. |
+| [President](/president/) / [Asshole](/asshole/) | El Scum bebe y rellena los vasos de todos los demás. | El Scum baraja, trae aperitivos y hace las tareas que le encargue el President. |
 | Bullshit / Cheat | Quien recoge el montón bebe un sorbo por cada 5 cartas. | Un punto por cada 5 cartas del montón. |
 | [Shithead](/shitheadgame/es/) | El Shithead bebe. | El Shithead baraja la siguiente ronda y lleva una nota o un sombrero de «Shithead» hasta entonces. |
 | [Mau-Mau](/maumau/) | Quien olvida decir «Mau» bebe. | Quien olvida decir «Mau» roba dos cartas (la regla normal) y hace una tarea pequeña. |

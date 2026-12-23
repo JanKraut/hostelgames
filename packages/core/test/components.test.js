@@ -250,3 +250,10 @@ test("DiceRolls: a roll with a target shows need, one die and the result", async
   assert.match(html, /<span class="roll-need">needs 3<\/span><span class="die sm held" data-n="3">/);
   assert.match(html, /<div class="roll"><p class="roll-n">1st<\/p><span class="dicerow">/);
 });
+
+test("ContentBlock game: note with a link to the other game, plain text if the site doesn't show it", async () => {
+  const locals = (href) => ({ hg: { lang: { code: "de" }, withPrefix: (address) => address, nav: { similar: () => [{ name: "asshole", href }] } } });
+  const b = { type: "game", text: "Lies die [Regeln für Arschloch](asshole)." };
+  assert.equal(await render("ContentBlock", { b }, { locals: locals("https://x/asshole/de/") }), '<p class="note">Lies die <a href="https://x/asshole/de/">Regeln für Arschloch</a>.</p>');
+  assert.equal(await render("ContentBlock", { b }, { locals: locals(null) }), '<p class="note">Lies die Regeln für Arschloch.</p>');
+});

@@ -6,7 +6,7 @@
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart", "more"],
   "sections": [
-    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "sub": "rankH" }, { "p": "rankLead" }, { "figure": "ranks" }, { "sub": "dealH" }, { "p": "dealP" }] },
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "game": "siblingP" }, { "sub": "rankH" }, { "p": "rankLead" }, { "figure": "ranks" }, { "sub": "dealH" }, { "p": "dealP" }] },
     { "id": "how-to-play", "h": "playH", "content": [{ "sub": "leadH" }, { "p": "leadP" }, { "figure": "combos" }, { "sub": "beatH" }, { "p": "beatLead" }, { "steps": "playS" }, { "figure": "check" }, { "sub": "trickH" }, { "p": "trickP" }] },
     { "id": "scoring", "h": "endH", "lead": "endLead", "content": [{ "figure": "rankLadder" }, { "p": "ladderNote" }, { "sub": "seatH" }, { "p": "seatP" }] },
     { "id": "swap", "h": "swH", "lead": "swLead", "content": [{ "figure": "swap" }, { "steps": "swapS" }, { "p": "swWhy" }] },

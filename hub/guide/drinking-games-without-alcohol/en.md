@@ -1,9 +1,9 @@
 ---
 slug: drinking-games-without-alcohol
 title: "Drinking Games Without Alcohol: What Goes in the Glass Instead"
-description: "Every drinking game works without alcohol. Which drinks, small challenges and points can replace the sip – with ideas for King’s Cup, Asshole, Shithead and more."
+description: "Every drinking game works without alcohol. Which drinks, small challenges and points can replace the sip – with ideas for King’s Cup, President, Shithead and more."
 date: 2026-12-13
-games: [kingscup, asshole, president, shithead, maumau, kniffel]
+games: [kingscup, president, asshole, shithead, maumau, kniffel]
 ---
 Every drinking game works without alcohol if you treat the sip as a unit of the game and swap it for something else. What matters isn’t what’s in the glass – it’s that losing stays a small, funny moment.
 
@@ -81,7 +81,7 @@ Count every point with a chip, a coin or a tally mark on paper. Whoever has the 
 | [King’s Cup](/kingscup/) | Whoever draws the fourth King drinks the King’s Cup in the middle. | Everyone pours a bit of their drink into the cup; the mix of juice, cola and soda is a fun surprise. Or: the last King sets a big task. |
 | King’s Cup: Waterfall | Everyone drinks until the person before them stops. | Works with any drink. Without a drink: everyone holds a plank or hums a note. |
 | King’s Cup: Mate | Your mate drinks every time you do. | Your mate gets every point you get. |
-| [Asshole](/asshole/) / [President](/president/) | The Asshole drinks and refills everyone else’s glass. | The Asshole shuffles, fetches snacks and does the tasks the President calls out. |
+| [President](/president/) / [Asshole](/asshole/) | The Scum drinks and refills everyone else’s glass. | The Scum shuffles, fetches snacks and does the tasks the President calls out. |
 | Bullshit / Cheat | Whoever picks up the pile drinks one sip per 5 cards. | One point per 5 cards in the pile. |
 | [Shithead](/shitheadgame/) | The Shithead drinks. | The Shithead shuffles the next round and wears a “Shithead” note or hat until then. |
 | [Mau-Mau](/maumau/) | Whoever forgets to say “Mau” drinks. | Whoever forgets “Mau” draws two cards (the normal rule) and does a small task. |

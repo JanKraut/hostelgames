@@ -71,6 +71,19 @@ test("menu and start page sections from the games", () => {
   assert.deepEqual(hubCategories([kniffel, shithead]).map((c) => [c.key, c.games.length]), [["cards", 1], ["dice", 1], ["drinking", 0]]);
 });
 
+test("menu: Arschloch in German, President in every other language", () => {
+  const game = (slug) => ({ ...shithead, slug, name: slug });
+  const games = [shithead, game("asshole"), game("president")];
+  const cards = (code) => hubMenu(games, code).categories.find((c) => c.key === "cards");
+  assert.deepEqual(cards("de").popular.map((g) => g.slug), ["asshole"]);
+  assert.deepEqual(cards("en").popular.map((g) => g.slug), ["president"]);
+  // The other one stays in the menu, further down
+  assert.ok(cards("de").more.some((e) => e.game?.slug === "president"));
+  assert.ok(cards("en").more.some((e) => e.game?.slug === "asshole"));
+  assert.ok(hubMenu(games, "de").footerPopular.some((e) => e.game?.slug === "asshole"));
+  assert.deepEqual(hubMenu([shithead, game("president")], "de").categories[0].popular.map((g) => g.slug), ["president"]);
+});
+
 test("all data of the hub from the repo", () => {
   const data = hubData(createSite(null));
   assert.equal(hubData(data.site), data, "worked out once per site");

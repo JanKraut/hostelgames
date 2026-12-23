@@ -3,6 +3,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { contentKeys, contentProblems, figuresOf, fromData, quickOf, sectionsOf, splitContent, textOf } from "../lib/content.js";
+import games from "../lib/games.js";
+import { readTexts } from "../lib/texts.js";
 
 const game = () =>
   splitContent({
@@ -67,4 +69,20 @@ test("figures and problems", () => {
   const problems = contentProblems(bad, "rules");
   assert.equal(problems.length, 3);
   assert.match(problems.join("\n"), /"swap" needs/);
+});
+
+test("hints to other games ({ game: key }) name another game that exists, in German and English", () => {
+  const all = games();
+  const slugs = all.map((g) => g.slug);
+  for (const g of all) {
+    const keys = Object.values(g.content).flatMap((page) => (Array.isArray(page) ? page : [])).flatMap((entry) => entry.content ?? []).filter((block) => block.game).map((block) => block.game);
+    for (const code of keys.length ? ["en", "de"] : []) {
+      for (const key of keys) {
+        const text = textOf(readTexts(new URL("i18n/", g.dir), code), "rules", key);
+        const linked = [...text.matchAll(/\]\(([^)]*)\)/g)].map((m) => m[1]);
+        assert.ok(linked.length, `${g.slug} ${code}: no link in "${text}"`);
+        for (const slug of linked) assert.ok(slug !== g.slug && slugs.includes(slug), `${g.slug} ${code}: (${slug})`);
+      }
+    }
+  }
 });

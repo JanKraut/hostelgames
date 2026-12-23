@@ -40,6 +40,16 @@ test("every game under Popular exists", () => {
   for (const slug of POPULAR) assert.ok(slugs.includes(slug), slug);
 });
 
+test("popular: Arschloch in German, President in every other language", () => {
+  const site = withEnv({ SITE_ORIGIN: undefined, SITE_PATH_PREFIX: undefined }, () => createSite(KNIFFEL));
+  const names = (code) => createNav(site).links(code).popular.map((game) => game.name);
+  assert.ok(names("de").includes("Arschloch") && !names("de").includes("President"), names("de").join());
+  for (const code of ["en", "es"]) assert.ok(names(code).includes("President") && !names(code).includes("Asshole"), names(code).join());
+  // Only one of the two can be shown: it takes the place in every language
+  const president = { slug: "president", name: "President", path: "president", languages: ["en", "de"], pages: ["rules"] };
+  assert.deepEqual(createNav(site, [president]).links("de").popular.map((game) => game.name), ["President"]);
+});
+
 test("own domain: links to other live games and to hostelgames.com, drafts left out", () => {
   const site = withEnv({ SITE_ORIGIN: "https://shitheadgame.de", SITE_PATH_PREFIX: "/" }, () => createSite(GAME));
   const all = [

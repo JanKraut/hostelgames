@@ -1,7 +1,7 @@
 ---
 slug: kartenspiele-mit-normalem-kartendeck
 title: "Welche Kartenspiele kann man mit einem normalen Kartendeck spielen?"
-description: "Ein ganz normales Deck mit 52 Karten reicht für einen ganzen Abend: von Shithead und President über Cabo und King’s Cup bis Bridge. Dazu die Spiele für 32 Karten – einfach die 2er bis 6er rausnehmen."
+description: "Ein ganz normales Deck mit 52 Karten reicht für einen ganzen Abend: von Shithead über Cabo und King’s Cup bis Bridge. Dazu Arschloch, Mau-Mau und andere Spiele mit 32 Karten: einfach die 2er bis 6er rausnehmen."
 ---
 **Kurz gesagt:** Mit einem normalen **Deck mit 52 Karten** spielt ihr Shithead, President, Cabo, King’s Cup, Bridge und Bullshit; mit den zwei Jokern dazu auch Cambio. Nehmt ihr die Karten von 2 bis 6 heraus, habt ihr ein **Blatt mit 32 Karten** für Arschloch, Mau-Mau und Schafkopf. Ein spezielles Spiel kaufen müsst ihr für keins davon.
 
