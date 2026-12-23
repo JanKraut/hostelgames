@@ -16,5 +16,11 @@
   "navPopular": "Suositut",
   "navHub": "Kaikki pelit – hostelgames.com",
   "navSearch": "Hae",
-  "navSearchPh": "Etsi peliä …"
+  "navSearchPh": "Pelit, säännöt, vinkit …",
+  "navSearchNone": "Ei tuloksia. Kokeile toista sanaa.",
+  "navSearchError": "Haku ei toimi juuri nyt. Oletko offline-tilassa?",
+  "navSearchMore": "Näytä lisää",
+  "navSearchLangs": "Muilla kielillä",
+  "navSearchHub": "Lisää sivustolla Hostelgames.com",
+  "navSearchCount": "Tuloksia: {n}"
 }

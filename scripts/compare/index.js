@@ -22,7 +22,8 @@
 //
 // Normalised before comparing, because these change with every build without visitors noticing:
 // the asset version (?v=…), the service worker version, and whitespace a browser does not show (next to
-// block elements). Files that differ only in whitespace between inline elements get their own list.
+// block elements). Files that differ only in whitespace between inline elements get their own list. The search
+// index (pagefind/, astro/search.js) is left out: it is made from the pages, its file names change with every text.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -83,6 +84,7 @@ function listFiles(dir) {
   return readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => relative(dir, join(entry.parentPath, entry.name)).split("\\").join("/"))
+    .filter((file) => !/(^|\/)pagefind\//.test(file))
     .sort();
 }
 
