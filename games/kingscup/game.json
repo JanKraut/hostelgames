@@ -4,7 +4,8 @@
   "category": "drinking",
   "status": "draft",
   "languages": ["en", "cs", "da", "de", "es", "es-419", "fr", "it", "nl", "nb", "pl", "pt", "pt-br", "fi", "sv"],
-  "pages": ["rules", "strategy", "quickstart"],
+  "pages": ["rules", "strategy", "quickstart", "more"],
+  "pageLanguages": { "more": ["en", "de"] },
   "sections": [
     { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": ["setup1", "setup2", "setup3", "setup4"] }, { "p": "setupP" }] },
     { "id": "how-to-play", "h": "turnH", "lead": "turnLead", "content": [{ "steps": "playS" }, { "sub": "breakH" }, { "p": "breakP" }] },
@@ -22,6 +23,14 @@
     { "id": "kings", "h": "kingsH", "lead": "kingsLead", "content": [{ "strats": "kingsItems" }] },
     { "id": "pace", "h": "paceH", "lead": "paceLead", "content": [{ "strats": "paceItems" }, { "figure": "notup" }] },
     "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
   ],
   "quickstart": {
     "two": false,

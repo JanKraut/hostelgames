@@ -1,0 +1,60 @@
+{
+  "h1": "More on Blackjack",
+  "h1sub": "Variations, 17 and 4 & house rules",
+  "sub": "What happens if the dealer has a blackjack? What is insurance? And how is the German game 17 and 4 different? Here is what goes beyond the basic rules.",
+  "aboutH": "What is blackjack?",
+  "aboutLead": "Blackjack is the best-known casino game with cards. Everyone plays against the dealer and tries to get closer to 21.",
+  "aboutItems": [
+    "<strong>Roots in France:</strong> its forerunner is called vingt-et-un, which means twenty-one. Many countries have related games.",
+    "<strong>At the table without a casino:</strong> with matches or buttons as stakes it is a quick game for in between.",
+    "<strong>Hardly any secrets:</strong> the dealer follows fixed rules. That is why the best decision can be calculated."
+  ],
+  "hostelH": "Blackjack in a hostel: one rule set for everyone",
+  "hostelLead": "Play without money and it stays a game. Settle these four points first.",
+  "hostelItems": [
+    "<strong>Matches instead of coins:</strong> everyone starts with 20. If you run out, you take over as the dealer.",
+    "<strong>Set a maximum bet:</strong> no more than five matches per round. That way nobody is out after two rounds.",
+    "<strong>Dealer stands on 17:</strong> always, even with an ace. It is the easiest to remember.",
+    "<strong>The dealer’s seat moves:</strong> to the left every five rounds, because the dealer has the edge in the long run."
+  ],
+  "advancedH": "Casino rules that often go missing",
+  "advancedLead": "Many short guides leave these rules out, yet they regularly raise questions at the table.",
+  "advancedItems": [
+    "<strong>Dealer blackjack:</strong> if the dealer shows a 10, a face card or an ace, they check their hidden card at once. With a blackjack, everyone without one loses right away.",
+    "<strong>Both have blackjack:</strong> that is a push, and you keep your bet.",
+    "<strong>Insurance:</strong> if the dealer shows an ace, you may bet up to half your stake that they have blackjack. It pays 2 to 1 but loses in the long run.",
+    "<strong>European version:</strong> the dealer only takes a second card once everyone is done. Doubling and splitting become riskier."
+  ],
+  "playersH": "Blackjack with two or a crowd",
+  "playersLead": "Everyone only plays against the dealer, so the number of people hardly matters.",
+  "playersItems": [
+    "<strong>Two players:</strong> one person deals, the other plays two hands at once. It makes things more exciting.",
+    "<strong>3 to 7 players:</strong> one deck is enough. Shuffle again when about a quarter of the cards is left.",
+    "<strong>8 or more:</strong> use two decks and two dealers at two tables, or the waiting gets long."
+  ],
+  "namesH": "17 and 4, Pontoon and other relatives",
+  "namesLead": "The idea is always the same: close to 21, but not over.",
+  "namesItems": [
+    "<strong>17 and 4:</strong> the German version with 32 cards. Jack, queen and king count 2, 3 and 4, the ace counts 11. Two aces are called “Feuer” (fire) and win despite their 22 points.",
+    "<strong>Pontoon:</strong> the British version with terms of its own such as “twist” and “stick”.",
+    "<strong>Baccarat:</strong> a different casino game. The target is 9, and you hardly make any decisions."
+  ],
+  "faq": [
+    {
+      "q": "Can you play blackjack without money?",
+      "a": "Yes, and that is the idea here. Matches, buttons or points on paper are enough."
+    },
+    {
+      "q": "Does the dealer really have an edge?",
+      "a": "Yes. If you bust, you lose at once, even if the dealer busts afterwards. That is why the seat should move."
+    },
+    {
+      "q": "May the dealer split or double?",
+      "a": "No. They only draw by their fixed rule."
+    },
+    {
+      "q": "Does card counting help at a hostel table?",
+      "a": "Hardly, because the cards are shuffled often. It is enough to notice whether many tens and face cards are already gone."
+    }
+  ]
+}

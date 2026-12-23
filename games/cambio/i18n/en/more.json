@@ -1,0 +1,62 @@
+{
+  "h1": "More on Cambio",
+  "h1sub": "House rules, variations & names",
+  "sub": "Cambio is passed on almost entirely by word of mouth. That is why the red king is worth −1, −2 or 0 depending on the table. Here is what changes and how to agree fast.",
+  "aboutH": "What is Cambio?",
+  "aboutLead": "Cambio is a game of memory and reactions with regular cards. It mixes calm remembering with fast hands.",
+  "aboutItems": [
+    "<strong>Carried around by travellers:</strong> there is no publisher and no official rulebook. You learn it at the table and take the rules of the last group with you.",
+    "<strong>You play even when it is not your turn:</strong> stacking matching cards keeps everyone alert.",
+    "<strong>Hardly any language needed:</strong> after one open practice round everyone gets it."
+  ],
+  "hostelH": "Cambio in a hostel: one rule set for everyone",
+  "hostelLead": "Ask who already knows the game before you deal. Then settle these four points.",
+  "hostelItems": [
+    "<strong>Card values:</strong> joker 0, red king −1, ace 1, jack, queen and black king 10. Everything else counts its number.",
+    "<strong>Powers:</strong> 7 and 8 your own card, 9 and 10 someone else’s, jack and queen blind swap, black king look and swap. More in our <a href=\"https://hostelgames.com/guide/cambio-special-cards/\">article on the special cards</a>.",
+    "<strong>Stack with one hand only:</strong> it prevents scuffles and shows who was faster.",
+    "<strong>First round open:</strong> play once with all cards face up. It explains more than any rule card."
+  ],
+  "advancedH": "Variations with more tactics",
+  "advancedLead": "With these rules it pays more to wait for the right moment.",
+  "advancedItems": [
+    "<strong>Penalty for the caller:</strong> call “Cambio” without the lowest total and you get 10 extra points. Calling early becomes risky.",
+    "<strong>Bonus for the caller:</strong> if you are right, 5 points are taken off your score. That pays over several rounds.",
+    "<strong>Red king −2, face cards 11 to 13:</strong> the gaps get bigger, and a good swap counts for more.",
+    "<strong>No stacking of other people’s cards:</strong> it gets calmer, and your own memory decides."
+  ],
+  "playersH": "Cambio with two or a big group",
+  "playersLead": "With 3 to 6 people the balance of memory and speed is best.",
+  "playersItems": [
+    "<strong>Two players:</strong> deal 6 cards in two rows and look at three of them.",
+    "<strong>7 or more:</strong> add a second deck. Matching cards come up more often, and it gets a lot more hectic.",
+    "<strong>With beginners:</strong> leave out the powers in the first round and add them afterwards.",
+    "<strong>Little space:</strong> lay the four cards in a row instead of a square. The order still stays fixed."
+  ],
+  "namesH": "Other names and related games",
+  "namesLead": "If someone asks for one of these games, they nearly always mean a version of Cambio.",
+  "namesItems": [
+    "<strong>Cabo:</strong> the calmer sister without stacking. The comparison is in <a href=\"https://hostelgames.com/guide/cabo-vs-cambio/\">Cabo or Cambio?</a>",
+    "<strong>Kabul and Kaboo:</strong> names with almost the same powers but different points.",
+    "<strong>Cactus and Pablo:</strong> also well-known names for this idea.",
+    "<strong>Kille:</strong> an old Scandinavian game is sometimes called Cambio too, but it has nothing to do with this one."
+  ],
+  "faq": [
+    {
+      "q": "Are there official Cambio rules?",
+      "a": "No. Most people agree on four face-down cards, two looks and the powers from 7 to 10. The rest is up to the table."
+    },
+    {
+      "q": "How much is the red king worth?",
+      "a": "−1 in our rules. −2 or 0 are common too. If it counts 0, the joker is often worth −1."
+    },
+    {
+      "q": "What if two people stack at the same time?",
+      "a": "The card that landed first counts, so the lower one. The other card goes back without a penalty."
+    },
+    {
+      "q": "Can you play Cambio without jokers?",
+      "a": "Yes. You only lose two good cards, nothing else changes."
+    }
+  ]
+}

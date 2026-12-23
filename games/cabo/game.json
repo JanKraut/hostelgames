@@ -4,7 +4,7 @@
   "category": "cards",
   "status": "draft",
   "languages": ["en", "de"],
-  "pages": ["rules", "strategy", "quickstart", "scoresheet"],
+  "pages": ["rules", "strategy", "quickstart", "scoresheet", "more"],
   "sections": [
     { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "sub": "dealH" }, { "p": "dealP" }, { "figure": "setup" }, { "p": "setupP" }] },
     { "id": "values", "h": "valH", "lead": "valLead", "content": [{ "figure": "values" }, { "p": "valP" }] },
@@ -24,6 +24,14 @@
     { "id": "multiswap", "h": "multiH", "lead": "multiLead", "content": [{ "strats": "multiItems" }] },
     { "id": "calling", "h": "callH", "lead": "callLead", "content": [{ "strats": "callItems" }] },
     "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
   ],
   "quickstart": {
     "content": [

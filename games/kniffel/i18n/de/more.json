@@ -1,0 +1,63 @@
+{
+  "h1": "Mehr zu Kniffel",
+  "h1sub": "Varianten, zweiter Kniffel & Namen",
+  "sub": "Was zählt ein zweiter Kniffel? Wie spielt man zu zehnt? Und was machen Yahtzee und Yatzy anders? Hier steht alles, was über die 13 Felder hinausgeht.",
+  "aboutH": "Was ist Kniffel?",
+  "aboutLead": "Kniffel ist die deutsche Ausgabe des Würfelspiels Yahtzee: fünf Würfel, bis zu drei Würfe und ein Block mit 13 Feldern.",
+  "aboutItems": [
+    "<strong>Herkunft:</strong> Yahtzee kam 1956 in den USA auf den Markt. Seit 1972 verkauft Schmidt Spiele das Spiel in Deutschland als Kniffel.",
+    "<strong>Glück und Planung:</strong> Der Wurf ist Zufall. Welche Würfel liegen bleiben und welches Feld du füllst, entscheidest du.",
+    "<strong>Reicht für einen Zettel:</strong> Wer keinen Block hat, zeichnet die 13 Felder auf ein Blatt oder nimmt den <a href=\"../scoresheet/\">Online-Block</a>."
+  ],
+  "hostelH": "Kniffel im Hostel: ein Regelset für alle",
+  "hostelLead": "Fast jeder kennt das Spiel, aber nicht jeder dieselbe Schachtel. Klärt vorher diese vier Punkte.",
+  "hostelItems": [
+    "<strong>Zweiter Kniffel:</strong> Entweder 50 Zusatzpunkte oder gar nichts extra. Hauptsache, alle wissen es vor dem ersten Wurf.",
+    "<strong>Wer Yatzy kennt:</strong> Dort zählen Straßen und Bonus anders. Einigt euch auf die 13 Kniffel-Felder. Die Unterschiede stehen in <a href=\"https://hostelgames.com/de/guide/kniffel-oder-yahtzee/\">Kniffel oder Yahtzee?</a>",
+    "<strong>Zeitlimit:</strong> Wer nach dem dritten Wurf länger als eine Minute überlegt, muss eintragen. In großen Runden spart das viel Zeit.",
+    "<strong>Leise würfeln:</strong> Ein Handtuch oder ein Buch unter den Würfeln hilft, wenn nebenan geschlafen wird."
+  ],
+  "advancedH": "Zweiter Kniffel, Joker und mehr Taktik",
+  "advancedLead": "Nach der aktuellen Anleitung von Schmidt Spiele ist ein weiterer Kniffel richtig viel wert. So funktioniert es:",
+  "advancedItems": [
+    "<strong>50 Zusatzpunkte:</strong> Jeder weitere Kniffel bringt 50 Punkte extra. Notiert sie auf der Rückseite des Blocks oder neben der Endsumme.",
+    "<strong>Joker im oberen Teil:</strong> Zusätzlich füllst du ein freies Feld mit der höchsten Punktzahl, die dort möglich ist, zum Beispiel 25 bei den Fünfern.",
+    "<strong>Joker im unteren Teil:</strong> Oder du nimmst ein freies Feld unten, zum Beispiel die Große Straße mit 40 Punkten.",
+    "<strong>Dreifach-Kniffel:</strong> Jeder füllt drei Spalten, die einfach, doppelt und dreifach zählen. Gute Würfe gehören in die dritte Spalte, schwache in die erste.",
+    "<strong>Mit Ansage:</strong> Einmal pro Partie darfst du ein Feld vor dem ersten Wurf ansagen. Klappt es, zählt es doppelt."
+  ],
+  "playersH": "Kniffel allein, im Team oder mit vielen",
+  "playersLead": "Schmidt Spiele empfiehlt 2 bis 8 Leute. Mit kleinen Anpassungen geht mehr.",
+  "playersItems": [
+    "<strong>Allein:</strong> Spiel auf deinen eigenen Rekord. Ab 250 Punkten warst du richtig gut.",
+    "<strong>Zu zweit:</strong> Spielt drei Partien und zählt die Summe. Das gleicht Glück aus.",
+    "<strong>Teams:</strong> Zwei Leute teilen sich einen Block und würfeln abwechselnd. Beraten ist erlaubt.",
+    "<strong>Ab 6 Leuten:</strong> Nehmt zwei Würfelsätze, die gleichzeitig herumgehen. Jeder würfelt, während die andere Seite einträgt."
+  ],
+  "namesH": "Yahtzee, Yatzy und andere Verwandte",
+  "namesLead": "Wer mit Leuten aus anderen Ländern spielt, hört einen dieser Namen:",
+  "namesItems": [
+    "<strong>Yahtzee:</strong> das Original aus den USA. Jeder weitere Yahtzee bringt dort 100 statt 50 Zusatzpunkte.",
+    "<strong>Yatzy:</strong> die skandinavische Fassung mit Feldern für ein Paar und zwei Paare. Für die Straßen gibt es nur 15 und 20 Punkte.",
+    "<strong>Generala:</strong> das Gegenstück aus Lateinamerika mit weniger Feldern.",
+    "<strong>Kniffel Extreme:</strong> eine Kaufversion von Schmidt Spiele mit einem zusätzlichen zehnseitigen Würfel und mehr Feldern."
+  ],
+  "faq": [
+    {
+      "q": "Was passiert bei einem zweiten Kniffel, wenn das Kniffel-Feld gestrichen ist?",
+      "a": "Die Anleitung von Schmidt regelt das nicht ausdrücklich. Üblich ist: keine Zusatzpunkte, aber du darfst den Wurf in ein passendes freies Feld eintragen."
+    },
+    {
+      "q": "Wie viele Leute können mitspielen?",
+      "a": "Schmidt Spiele nennt 2 bis 8. Allein geht es auch, dann spielst du auf Rekord."
+    },
+    {
+      "q": "Wie wahrscheinlich ist ein Kniffel?",
+      "a": "Spielst du alle drei Würfe nur darauf, klappt es in knapp 5 von 100 Zügen."
+    },
+    {
+      "q": "Muss ich den Block kaufen?",
+      "a": "Nein. Einen Kniffelblock im Format A5 gibt es bei uns kostenlos <a href=\"https://hostelgames.com/de/zum-ausdrucken/\">zum Ausdrucken</a>."
+    }
+  ]
+}

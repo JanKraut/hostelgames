@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Open quick start",
     "ctaRulesP": "Read all rules, examples and variants first."
   },
+  "more": {
+    "nav": {
+      "about": "About",
+      "hostel": "Hostel rules",
+      "advanced": "Advanced",
+      "players": "Players",
+      "names": "Names",
+      "faq": "FAQ"
+    }
+  },
   "quick": {
     "ctaStratH": "Play better",
     "ctaStratBtn": "Go to the strategy",

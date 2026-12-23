@@ -105,7 +105,7 @@ test("dice: optional preset for Online Dice (count 1–6, optional hold, rolls, 
 
 test("languages: codes from game.json, menu order and flags from the core, texts with fallback", () => {
   const file = gameDir({ ...BASE, languages: ["de", "en", "es-419"] }, [], {
-    en: { title: "Rules", more: "More" },
+    en: { title: "Rules", extra: "Extra" },
     de: { title: "Regeln" },
     "es-419": { title: "Reglas" },
   });
@@ -114,7 +114,7 @@ test("languages: codes from game.json, menu order and flags from the core, texts
   assert.deepEqual(langs.map((l) => l.code), ["en", "de", "es-419"]); // core order, English first
   assert.equal(langs[1].flag, "🇩🇪");
   assert.equal(langs[1].t.title, "Regeln");
-  assert.equal(langs[1].t.more, "More"); // missing text → English
+  assert.equal(langs[1].t.extra, "Extra"); // missing text → English
   assert.deepEqual(langs[2].fallback, []); // es is not offered, so English fills the gap
   assert.equal(langs[2].htmlLang, "es-419");
   assert.equal(langs[1].url, "https://example.com/de/");
@@ -176,4 +176,21 @@ test("filter tags come from game.json", async () => {
 test("files in art/ of every game are slots or its own parts (lib/slots.js)", async () => {
   const { slotProblems } = await import("../lib/slots.js");
   for (const game of games()) assert.deepEqual(slotProblems(new URL(".", game.dir).pathname), [], game.slug);
+});
+
+test("pages more and variants: sections of their own, variants only with more, languages of a page", () => {
+  const more = { pages: ["rules", "more"], moreSections: sec(["about", "faq"]) };
+  const variants = { pages: ["rules", "more", "variants"], moreSections: sec(["about", "faq"]), variantsSections: sec(["order"]) };
+  const read = (change) => readGame(gameDir({ ...BASE, languages: ["en", "de", "fr"], ...change }));
+  assert.deepEqual(read(more).moreSections, ["about", "faq"]);
+  assert.deepEqual(read(variants).variantsSections, ["order"]);
+  assert.throws(() => read({ pages: ["rules", "more"] }), /moreSections/);
+  assert.throws(() => read({ moreSections: sec(["about"]) }), /without the page "more"/);
+  assert.throws(() => read({ pages: ["rules", "variants"], variantsSections: sec(["order"]) }), /needs the page "more"/);
+
+  assert.deepEqual(read({ ...more, pageLanguages: { more: ["en", "de"] } }).pageLanguages, { more: ["en", "de"] });
+  assert.throws(() => read({ ...more, pageLanguages: { more: ["en"] } }), /with en and de/);
+  assert.throws(() => read({ ...more, pageLanguages: { more: ["en", "de", "it"] } }), /no language "it"/);
+  assert.throws(() => read({ ...more, pageLanguages: { strategy: ["en", "de"] } }), /pageLanguages\.strategy/);
+  assert.throws(() => read({ ...more, pageLanguages: { rules: ["en", "de"] } }), /pageLanguages\.rules/);
 });

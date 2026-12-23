@@ -1,0 +1,62 @@
+{
+  "h1": "Mehr zu Bridge",
+  "h1sub": "Einstieg, Varianten & Namen",
+  "sub": "Bridge muss kein Hobby fürs Leben sein. Mit Mini-Bridge spielt ihr schon am ersten Abend. Hier stehen der leichteste Einstieg, kurze Fassungen und die Verwandten.",
+  "aboutH": "Was ist Bridge?",
+  "aboutLead": "Bridge ist ein Stichspiel für zwei feste Paare. Vor jedem Spiel handeln die Paare aus, wie viele Stiche sie schaffen, danach wird es ausgespielt.",
+  "aboutItems": [
+    "<strong>Aus Whist entstanden:</strong> Die heutige Form, Kontraktbridge, setzte sich in den 1920er-Jahren durch.",
+    "<strong>Ein Spiel zu viert:</strong> Es braucht genau zwei Paare. Dafür zählt hier Zusammenarbeit so viel wie in kaum einem anderen Kartenspiel.",
+    "<strong>Auch ein Sport:</strong> Bridge wird in Vereinen und bei Weltmeisterschaften gespielt."
+  ],
+  "hostelH": "Bridge im Hostel: so klappt der erste Abend",
+  "hostelLead": "Mit Neulingen lasst ihr das Reizen erst einmal weg. Dieser Ablauf hat sich bewährt:",
+  "hostelItems": [
+    "<strong>Erst nur Stiche:</strong> Spielt eine Runde ohne Trumpf und ohne Punkte. Danach kennt jeder Bedienen und Stechen.",
+    "<strong>Dann Mini-Bridge:</strong> Alle sagen ihre Figurenpunkte an. Das stärkere Paar wählt den Kontrakt und spielt.",
+    "<strong>Reizen am zweiten Abend:</strong> Beginnt mit einer einzigen Regel: Mit 12 Punkten oder mehr wird eröffnet. Warum das reicht, steht in <a href=\"https://hostelgames.com/de/guide/ist-bridge-schwer-zu-lernen/\">Ist Bridge schwer zu lernen?</a>",
+    "<strong>Partner nach jedem Spiel wechseln:</strong> So lernen alle gleich schnell, und niemand fühlt sich allein gelassen."
+  ],
+  "advancedH": "Mini-Bridge und Chicago im Detail",
+  "advancedLead": "Beide Fassungen nehmen eine Hürde weg: die eine das Reizen, die andere die Länge.",
+  "advancedItems": [
+    "<strong>Mini-Bridge, Schritt 1:</strong> Jeder zählt Ass 4, König 3, Dame 2, Bube 1 und sagt die Summe laut. Zusammen sind es immer 40 Punkte.",
+    "<strong>Mini-Bridge, Schritt 2:</strong> Im Paar mit mehr Punkten wird die stärkere Hand Alleinspieler. Der Partner legt seine Karten offen hin.",
+    "<strong>Mini-Bridge, Schritt 3:</strong> Der Alleinspieler sieht beide Hände und wählt Trumpf sowie Teilkontrakt oder Vollspiel. Dann wird normal gespielt.",
+    "<strong>Chicago:</strong> Genau vier Spiele, jeder teilt einmal aus. Die Gefahrenlage steht vorher fest, und ein Vollspiel bringt sofort 300 oder 500 Punkte.",
+    "<strong>Teilkontrakte bei Chicago:</strong> Hier gibt es zwei Fassungen. Entweder wandern sie ins nächste Spiel mit, oder jeder erfüllte Teilkontrakt bringt gleich 50 Punkte."
+  ],
+  "playersH": "Bridge zu dritt, zu fünft oder mit vielen",
+  "playersLead": "Eigentlich braucht es genau vier. Diese Lösungen helfen trotzdem.",
+  "playersItems": [
+    "<strong>Zu dritt:</strong> Eine Hand wird offen als Dummy hingelegt, und reihum spielt jeder einmal mit ihr zusammen.",
+    "<strong>Zu fünft oder sechst:</strong> Ein oder zwei Leute setzen aus und steigen nach vier Spielen wieder ein.",
+    "<strong>Zu acht:</strong> Zwei Tische spielen dieselben Karten nacheinander. So zählt Können mehr als Kartenglück."
+  ],
+  "namesH": "Verwandte Spiele",
+  "namesLead": "Kennst du eines davon, kannst du Bridge schon zur Hälfte.",
+  "namesItems": [
+    "<strong>Whist:</strong> der Vorläufer ohne Reizen. Ein guter erster Schritt für Neulinge.",
+    "<strong>Spades:</strong> ein amerikanischer Verwandter, bei dem Pik immer Trumpf ist.",
+    "<strong>Skat, Schafkopf, Doppelkopf:</strong> deutsche Stichspiele mit eigenen Trumpfregeln.",
+    "<strong>Rubber-Bridge und Turnierbridge:</strong> dasselbe Spiel mit unterschiedlicher Wertung."
+  ],
+  "faq": [
+    {
+      "q": "Wie lange dauert es, Bridge zu lernen?",
+      "a": "Die Spielregeln lernst du an einem Abend. Das Reizen braucht ein paar Abende mehr."
+    },
+    {
+      "q": "Kann man Bridge zu zweit spielen?",
+      "a": "Nicht richtig. Es gibt Fassungen für zwei Personen, aber der Reiz des Partnerspiels fehlt."
+    },
+    {
+      "q": "Brauche ich besondere Karten?",
+      "a": "Nein, ein normales Deck mit 52 Karten genügt. Im Verein kommen Boards und Bietkarten dazu."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen Rubber und Chicago?",
+      "a": "Ein Rubber endet, wenn ein Paar zwei Vollspiele gewonnen hat. Chicago endet immer nach vier Spielen."
+    }
+  ]
+}

@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Ouvrir l’aide-mémoire",
     "ctaRulesP": "Lis d’abord toutes les règles, les exemples et les variantes."
   },
+  "more": {
+    "nav": {
+      "about": "À propos",
+      "hostel": "Règles d’auberge",
+      "advanced": "Avancé",
+      "players": "Joueurs",
+      "names": "Noms",
+      "faq": "FAQ"
+    }
+  },
   "quick": {
     "ctaStratH": "Mieux jouer",
     "ctaStratBtn": "Voir la stratégie",

@@ -1,0 +1,62 @@
+{
+  "h1": "Mehr zu Cambio",
+  "h1sub": "Hausregeln, Varianten & Namen",
+  "sub": "Cambio wird fast nur mündlich weitergegeben. Deshalb zählt der rote König mal −1, mal −2 und mal 0. Hier steht, was sich unterscheidet und wie ihr euch schnell einigt.",
+  "aboutH": "Was ist Cambio?",
+  "aboutLead": "Cambio ist ein Gedächtnis- und Reaktionsspiel mit normalen Karten. Es verbindet ruhiges Merken mit schnellen Händen.",
+  "aboutItems": [
+    "<strong>Von Reisenden weitergetragen:</strong> Es gibt keinen Verlag und keine offizielle Anleitung. Man lernt es am Tisch und nimmt die Regeln der letzten Runde mit.",
+    "<strong>Auch wer nicht dran ist, spielt mit:</strong> Durch das Abwerfen gleicher Karten bleibt jeder aufmerksam.",
+    "<strong>Kaum Sprache nötig:</strong> Nach einer offenen Proberunde haben es alle verstanden."
+  ],
+  "hostelH": "Cambio im Hostel: ein Regelset für alle",
+  "hostelLead": "Fragt vor dem Austeilen, wer das Spiel schon kennt. Dann klärt diese vier Punkte.",
+  "hostelItems": [
+    "<strong>Kartenwerte:</strong> Joker 0, roter König −1, Ass 1, Bube, Dame und schwarzer König 10. Alles andere zählt seinen Wert.",
+    "<strong>Fähigkeiten:</strong> 7 und 8 eigene Karte, 9 und 10 fremde Karte, Bube und Dame blind tauschen, schwarzer König ansehen und tauschen. Mehr im <a href=\"https://hostelgames.com/de/guide/cambio-sonderkarten/\">Artikel zu den Sonderkarten</a>.",
+    "<strong>Abwerfen nur mit einer Hand:</strong> Das verhindert Gerangel, und man sieht, wer schneller war.",
+    "<strong>Erste Runde offen:</strong> Spielt einmal mit aufgedeckten Karten. Das erklärt mehr als jede Regelkarte."
+  ],
+  "advancedH": "Varianten mit mehr Taktik",
+  "advancedLead": "Mit diesen Regeln lohnt es sich stärker, den richtigen Moment abzuwarten.",
+  "advancedItems": [
+    "<strong>Strafe für den Ansager:</strong> Wer „Cambio“ ruft und nicht die niedrigste Summe hat, bekommt 10 Punkte extra. Frühes Rufen wird dadurch riskant.",
+    "<strong>Bonus für den Ansager:</strong> Liegst du richtig, werden dir 5 Punkte abgezogen. Das lohnt sich über mehrere Runden.",
+    "<strong>Roter König −2, Bildkarten 11 bis 13:</strong> Die Abstände werden größer, und ein guter Tausch zählt mehr.",
+    "<strong>Kein Abwerfen fremder Karten:</strong> Es wird ruhiger, und dein eigenes Gedächtnis entscheidet."
+  ],
+  "playersH": "Cambio zu zweit oder in großer Runde",
+  "playersLead": "Mit 3 bis 6 Leuten ist das Verhältnis von Merken und Reagieren am besten.",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> Gebt 6 Karten in zwei Reihen und schaut euch drei davon an.",
+    "<strong>Ab 7 Leuten:</strong> Mischt ein zweites Deck dazu. Gleiche Karten kommen dann häufiger, und es wird deutlich hektischer.",
+    "<strong>Mit Neulingen:</strong> Lasst in der ersten Runde die Fähigkeiten weg und nehmt sie danach dazu.",
+    "<strong>Wenig Platz:</strong> Legt die vier Karten in eine Reihe statt ins Quadrat. Die Reihenfolge bleibt trotzdem fest."
+  ],
+  "namesH": "Andere Namen und verwandte Spiele",
+  "namesLead": "Fragt jemand nach einem dieser Spiele, ist fast immer eine Fassung von Cambio gemeint.",
+  "namesItems": [
+    "<strong>Cabo:</strong> die ruhigere Schwester ohne Abwerfen. Der Vergleich steht in <a href=\"https://hostelgames.com/de/guide/cabo-oder-cambio/\">Cabo oder Cambio?</a>",
+    "<strong>Kabul und Kaboo:</strong> Namen mit fast denselben Fähigkeiten, aber anderen Punkten.",
+    "<strong>Cactus und Pablo:</strong> ebenfalls bekannte Namen für diese Spielidee.",
+    "<strong>Kille:</strong> Ein altes skandinavisches Spiel heißt manchmal auch Cambio, hat aber nichts mit diesem hier zu tun."
+  ],
+  "faq": [
+    {
+      "q": "Gibt es offizielle Cambio-Regeln?",
+      "a": "Nein. Einig sind sich die meisten bei vier verdeckten Karten, zwei erlaubten Blicken und den Fähigkeiten von 7 bis 10. Der Rest ist Absprache."
+    },
+    {
+      "q": "Wie viel zählt der rote König?",
+      "a": "Bei uns −1. Verbreitet sind auch −2 oder 0. Zählt er 0, bekommt der Joker oft −1."
+    },
+    {
+      "q": "Was ist, wenn zwei gleichzeitig abwerfen?",
+      "a": "Es zählt die Karte, die zuerst liegt, also die untere. Die andere Karte geht ohne Strafe zurück."
+    },
+    {
+      "q": "Kann man Cambio ohne Joker spielen?",
+      "a": "Ja. Es fehlen dann nur zwei gute Karten, sonst ändert sich nichts."
+    }
+  ]
+}

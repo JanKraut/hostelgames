@@ -1,0 +1,63 @@
+{
+  "h1": "Mehr zu King’s Cup",
+  "h1sub": "Kartenvarianten, Hausregeln & Namen",
+  "sub": "Kings, Ring of Fire oder Circle of Death: Jede Runde spielt andere Kartenregeln. Hier siehst du, welche Karten strittig sind und wie ihr euch in einer Minute einigt.",
+  "aboutH": "Was ist King’s Cup?",
+  "aboutLead": "King’s Cup ist ein Partyspiel mit einem normalen Kartendeck. Jede Karte löst eine kleine Regel aus, und in der Mitte steht ein Becher, den am Ende eine Person bekommt.",
+  "aboutItems": [
+    "<strong>Kein Können nötig:</strong> Wer mitspielt, muss nur ziehen und zuhören. Deshalb klappt es auch mit Leuten, die sich gerade erst kennengelernt haben.",
+    "<strong>Ein Eisbrecher:</strong> Karten wie Partner, Kategorien und Fragemeister bringen alle ins Gespräch.",
+    "<strong>Funktioniert mit jedem Getränk:</strong> Schlucke sind nur die Währung. Wasser und Limo zählen genauso."
+  ],
+  "hostelH": "King’s Cup im Hostel: ein Regelset für alle",
+  "hostelLead": "Lest vor der ersten Karte diese vier Punkte vor, dann gibt es später keine Diskussion.",
+  "hostelItems": [
+    "<strong>5 und 6 gelten für alle:</strong> Statt Jungs und Mädels spielt ihr bei der 5 Daumenmeister und bei der 6 „Ich hab noch nie“. So ist jeder gemeint.",
+    "<strong>Kategorien ohne Sprachhürde:</strong> Länder, Städte, Tiere oder Essen gehen in jeder Runde. Antworten in jeder Sprache sind erlaubt.",
+    "<strong>Ring gerissen:</strong> ein Schluck, mehr nicht. Die strenge Fassung erklärt der <a href=\"https://hostelgames.com/de/guide/kings-cup-was-passiert-wenn-der-ring-reisst/\">Artikel zum gerissenen Ring</a>.",
+    "<strong>Leise ab der Nachtruhe:</strong> Ersetzt Wasserfall und Reim durch ruhige Karten, wenn nebenan geschlafen wird."
+  ],
+  "advancedH": "Welche Karten werden unterschiedlich gespielt?",
+  "advancedLead": "Bei 2, 3, 4, 7 und 8 sind sich die meisten einig. Diese Karten solltet ihr vorher klären:",
+  "advancedItems": [
+    "<strong>Bube:</strong> Bei uns erfindest du eine Regel. In vielen englischsprachigen Runden steht der Bube für „Never have I ever“.",
+    "<strong>Dame:</strong> Entweder bist du Fragemeister bis zur nächsten Dame, oder es folgt ein Fragenduell: Jede Frage muss mit einer neuen Frage beantwortet werden.",
+    "<strong>König:</strong> Manche Runden lassen bei den ersten drei Königen zusätzlich eine neue Regel erfinden.",
+    "<strong>5:</strong> Statt „Jungs“ ist auch der Daumenmeister verbreitet: Du legst irgendwann den Daumen auf den Tisch, und wer es als Letztes bemerkt, trinkt.",
+    "<strong>Dose statt Becher:</strong> Gezogene Karten werden unter den Verschluss einer geschlossenen Dose geschoben. Wer sie zum Zischen bringt, trinkt daraus."
+  ],
+  "playersH": "King’s Cup zu dritt oder in großer Runde",
+  "playersLead": "Mit 5 bis 10 Leuten läuft es am besten.",
+  "playersItems": [
+    "<strong>3 bis 4 Leute:</strong> Lasst Karten weg, die viele Mitspieler brauchen, und spielt mit dem halben Deck. Achtet darauf, dass alle vier Könige dabei sind.",
+    "<strong>Ab 12 Leuten:</strong> Legt zwei Ringe an zwei Tischen, sonst wartet jeder zu lange.",
+    "<strong>Zwei Decks in einem Ring:</strong> Dann gibt es acht Könige. Vereinbart, dass erst der achte den Becher bekommt.",
+    "<strong>Kurz vor dem Aufbruch:</strong> Nehmt nur die Hälfte der Karten. So dauert eine Runde etwa 15 bis 20 Minuten."
+  ],
+  "namesH": "Andere Namen",
+  "namesLead": "Hinter diesen Namen steckt dasselbe Spiel. Nur einzelne Kartenregeln unterscheiden sich.",
+  "namesItems": [
+    "<strong>Ring of Fire:</strong> der Name, den man vor allem in Großbritannien hört.",
+    "<strong>Circle of Death:</strong> ein weiterer englischer Name, benannt nach dem Kartenkreis.",
+    "<strong>Kings:</strong> die Kurzform, vor allem in den USA.",
+    "<strong>Kings Cup:</strong> derselbe Name ohne Apostroph, zum Beispiel in Apps und auf Regelkarten."
+  ],
+  "faq": [
+    {
+      "q": "Was passiert, wenn der vierte König nie kommt?",
+      "a": "Er kommt immer, solange alle 52 Karten im Ring liegen. Fehlen Karten, zählt vor dem Start die Könige."
+    },
+    {
+      "q": "Muss man eine Regel befolgen, die einem unangenehm ist?",
+      "a": "Nein. Jeder darf eine Karte auslassen oder durch eine andere kleine Aufgabe ersetzen."
+    },
+    {
+      "q": "Was spielt man, wenn jemand nicht trinkt?",
+      "a": "Dasselbe Spiel. Ein Schluck Wasser zählt genauso, oder ihr sammelt Punkte. Ideen stehen im <a href=\"https://hostelgames.com/de/guide/trinkspiele-ohne-alkohol/\">Artikel zu Trinkspielen ohne Alkohol</a>."
+    },
+    {
+      "q": "Darf man die Karten vor dem Ziehen ansehen?",
+      "a": "Nein. Sie liegen verdeckt, und du entscheidest dich für eine, ohne sie zu kennen."
+    }
+  ]
+}

@@ -26,6 +26,11 @@
 //   strategySections  anchors of the strategy page in the order of its section bar, e.g.
 //              ["principle", "swap", "endgame", "mistakes"] (label strategy.nav.<id>; standard texts for
 //              principle and mistakes). Only with "strategy" in pages; no minimum number of sections.
+//   moreSections, variantsSections  the same for the pages "more" (about the game, hostel rules, advanced rules,
+//              other numbers of players, names, questions; label more.nav.<id>) and "variants" (label variants.nav.<id>;
+//              only if the variants fill a page of their own – it has no tab, the page "more" leads to it).
+//   pageLanguages  languages of a page that not every language of the game has yet, e.g. { "more": ["en", "de"] }
+//              (optional; en and de always). The other languages show no tab, menu entry or hreflang for it.
 //   related    slugs of similar games, e.g. ["president"] for Arschloch (optional)
 //   players    { "min": 3, "max": 6 } (optional)
 //   tags       filter tags that can't be derived, e.g. ["nogear"] (optional, see MANUAL_TAGS)
@@ -37,7 +42,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES } from "./languages.js";
 import { COMMON, textFiles } from "./texts.js";
-import { CONTENT_FIELDS, contentProblems, fromData, splitContent } from "./content.js";
+import { CONTENT_FIELDS, SECTION_PAGES, contentProblems, fromData, splitContent } from "./content.js";
+import { CONTENT_PAGES } from "./routes.js";
 
 export const ROOT = new URL("../../../", import.meta.url);
 export const GAMES_DIR = new URL("games/", ROOT);
@@ -60,12 +66,14 @@ export function folderOf(domain, file = "") {
   return folder;
 }
 
-/** Each page a game can have and its file in the game's folder: rules, strategy and quick start are built
- *  from game.json, their file only holds the special parts (optional); the tools are pages of their own. */
+/** Each page a game can have and its file in the game's folder: the content pages (rules, strategy, quick start,
+ *  more, variants) are built from game.json, their file only holds the special parts (optional); the tools are pages of their own. */
 export const PAGES = {
   rules: "figures/rules.astro",
   strategy: "figures/strategy.astro",
   quickstart: "figures/quickstart.astro",
+  more: "figures/more.astro",
+  variants: "figures/variants.astro",
   play: "pages/play.astro",
   scoresheet: "pages/scoresheet.astro",
 };
@@ -106,10 +114,10 @@ export function readGame(file) {
   if (!game.pages.includes("rules")) fail(`"pages" must contain "rules"`);
   // pages and the files of the game must agree, so "pages" can be relied on (hub, monitoring).
   const folder = new URL("./", file instanceof URL ? file : pathToFileURL(file));
-  // Rules, strategy and quick start come from game.json (lib/content.js); their file (figures/<page>.astro)
+  // The content pages come from game.json (lib/content.js); their file (figures/<page>.astro)
   // only holds special parts and may be missing. The tools (scoresheet, play) are pages (pages/<page>.astro).
   splitContent(game);
-  for (const page of ["rules", "strategy", "quickstart"]) {
+  for (const page of CONTENT_PAGES) {
     if (game.pages.includes(page) && !fromData(game, page)) fail(`"${CONTENT_FIELDS[page]}": the content of the page "${page}" (sections with "id", "h", "content" – docs/core-components.md)`);
     for (const problem of contentProblems(game, page)) fail(problem);
   }
@@ -129,13 +137,27 @@ export function readGame(file) {
   const flow = ["setup", "how-to-play", "scoring"].map((id) => game.sections.indexOf(id)).filter((i) => i >= 0);
   if (flow.some((i, n) => n && i < flow[n - 1])) fail(`"sections": setup, how-to-play and scoring in this order`);
 
-  if (game.pages.includes("strategy")) {
-    if (!list(game.strategySections)) fail(`"strategySections" must list the anchors of the strategy page, e.g. ["principle", "tips", "mistakes"]`);
-    for (const id of game.strategySections) {
-      if (!/^[a-z][a-z0-9-]*$/.test(id)) fail(`strategy section "${id}": lowercase letters, digits and dashes`);
+  for (const page of SECTION_PAGES.filter((p) => p !== "rules")) {
+    const field = CONTENT_FIELDS[page];
+    if (game.pages.includes(page)) {
+      if (!list(game[field])) fail(`"${field}" must list the anchors of the ${page} page, e.g. ["principle", "tips", "mistakes"]`);
+      for (const id of game[field]) {
+        if (!/^[a-z][a-z0-9-]*$/.test(id)) fail(`${page} section "${id}": lowercase letters, digits and dashes`);
+      }
+      if (new Set(game[field]).size !== game[field].length) fail(`"${field}" lists an anchor twice`);
+    } else if (game[field] !== undefined) fail(`"${field}" without the page "${page}" in "pages"`);
+  }
+  if (game.pages.includes("variants") && !game.pages.includes("more")) fail(`the page "variants" needs the page "more", which leads to it`);
+
+  if (game.pageLanguages !== undefined) {
+    const value = game.pageLanguages;
+    if (!value || typeof value !== "object" || Array.isArray(value)) fail(`"pageLanguages" must be an object like { "more": ["en", "de"] }`);
+    for (const [page, codes] of Object.entries(value)) {
+      if (!game.pages.includes(page) || page === "rules") fail(`"pageLanguages.${page}": must be a page in "pages" other than "rules"`);
+      if (!list(codes) || !REQUIRED_LANGUAGES.every((code) => codes.includes(code))) fail(`"pageLanguages.${page}" must be a list of codes with ${REQUIRED_LANGUAGES.join(" and ")}`);
+      for (const code of codes) if (!game.languages.includes(code)) fail(`"pageLanguages.${page}": the game has no language "${code}"`);
     }
-    if (new Set(game.strategySections).size !== game.strategySections.length) fail(`"strategySections" lists an anchor twice`);
-  } else if (game.strategySections !== undefined) fail(`"strategySections" without the page "strategy" in "pages"`);
+  }
 
   game.related ??= [];
   if (!list(game.related)) fail(`"related" must be a list of game slugs`);

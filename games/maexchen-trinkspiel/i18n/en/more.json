@@ -1,0 +1,60 @@
+{
+  "h1": "More on the Mäxchen Drinking Game",
+  "h1sub": "House rules, variations & names",
+  "sub": "Who drinks when someone really rolls a Mäxchen? Every group has its own answer. Here are the most common ones, plus a rule set that keeps it fun for everyone until the end.",
+  "aboutH": "What is the Mäxchen drinking game?",
+  "aboutLead": "It is Mäxchen with a different penalty: instead of losing a life, you take a small sip.",
+  "aboutItems": [
+    "<strong>Nobody is knocked out:</strong> there are no lives and no fixed end. If you want a break, just sit out.",
+    "<strong>Bluffing is what counts:</strong> the drinking is a side note. The game works just as well with water or soft drinks.",
+    "<strong>Good for loud places:</strong> it needs little space and no long explanations."
+  ],
+  "hostelH": "The Mäxchen drinking game in a hostel: one rule set",
+  "hostelLead": "These four points keep it fair and pleasant.",
+  "hostelItems": [
+    "<strong>One mistake, one small sip:</strong> doubting a real Mäxchen costs two. It never gets more than that.",
+    "<strong>Everyone picks their own drink:</strong> nobody has to explain what is in their glass.",
+    "<strong>Water is on the table:</strong> take a break every half hour.",
+    "<strong>Points instead of sips:</strong> works at any time, even for single players. More ideas are in our <a href=\"https://hostelgames.com/guide/drinking-games-without-alcohol/\">article on drinking games without alcohol</a>."
+  ],
+  "advancedH": "What happens with a real Mäxchen?",
+  "advancedLead": "This is where groups differ the most. Pick one of these rules:",
+  "advancedItems": [
+    "<strong>Everyone drinks:</strong> the Mäxchen is shown at once and everyone else takes a sip.",
+    "<strong>Make up a rule:</strong> whoever rolls it invents a rule, such as drinking with the left hand only. It lasts until the next Mäxchen.",
+    "<strong>Give away a sip:</strong> you choose one person to drink. This is the fastest.",
+    "<strong>Change direction:</strong> the cup goes the other way afterwards. Your neighbour gets the lies back."
+  ],
+  "playersH": "With a small or a big group",
+  "playersLead": "With 4 to 8 people everyone gets enough turns without drinking all the time.",
+  "playersItems": [
+    "<strong>3 players:</strong> the cup is back quickly. Play for points or take very small sips.",
+    "<strong>4 to 8 players:</strong> the best size.",
+    "<strong>9 or more:</strong> send two cups around in two groups, or the waiting gets long."
+  ],
+  "namesH": "Other names and games that fit",
+  "namesLead": "At parties the game goes by several names.",
+  "namesItems": [
+    "<strong>Meiern and Lügenmax:</strong> the same rules under German names.",
+    "<strong>Mia or Mexican:</strong> names that people from other countries know.",
+    "<strong>More drinking games:</strong> King’s Cup and others are listed under <a href=\"https://hostelgames.com/drinking-games/\">drinking games</a>."
+  ],
+  "faq": [
+    {
+      "q": "How does the game end?",
+      "a": "Whenever you like. Set a time beforehand, so nobody has to be the first to stop."
+    },
+    {
+      "q": "Can I sit out halfway through?",
+      "a": "Yes, at any time and without a reason. The cup simply goes to the next person."
+    },
+    {
+      "q": "What is the difference from normal Mäxchen?",
+      "a": "Only the penalty. Ranking, announcements and lifting the cup are the same."
+    },
+    {
+      "q": "Do I drink if I got a rule wrong?",
+      "a": "No. The first round is for practice, and questions about the rules never cost a sip."
+    }
+  ]
+}

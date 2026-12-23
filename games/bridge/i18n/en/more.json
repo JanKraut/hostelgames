@@ -1,0 +1,62 @@
+{
+  "h1": "More on Bridge",
+  "h1sub": "Getting started, variations & names",
+  "sub": "Bridge does not have to be a lifelong hobby. With Mini-Bridge you can play on the first evening. Here is the easiest start, the short versions and the relatives.",
+  "aboutH": "What is bridge?",
+  "aboutLead": "Bridge is a trick-taking game for two fixed pairs. Before each deal the pairs settle how many tricks they will take, then they play it out.",
+  "aboutItems": [
+    "<strong>Grown out of whist:</strong> today’s form, contract bridge, took over in the 1920s.",
+    "<strong>A game for four:</strong> it needs exactly two pairs. In return, teamwork counts for more than in almost any other card game.",
+    "<strong>A sport too:</strong> bridge is played in clubs and at world championships."
+  ],
+  "hostelH": "Bridge in a hostel: how the first evening works",
+  "hostelLead": "With beginners, leave out the bidding at first. This order works well:",
+  "hostelItems": [
+    "<strong>Tricks only at first:</strong> play one round without trumps or points. After that everyone knows how to follow suit and win a trick.",
+    "<strong>Then Mini-Bridge:</strong> everyone announces their high card points. The stronger pair picks the contract and plays.",
+    "<strong>Bidding on the second evening:</strong> start with a single rule: open with 12 points or more. Why that is enough is explained in <a href=\"https://hostelgames.com/guide/is-bridge-hard-to-learn/\">Is bridge hard to learn?</a>",
+    "<strong>Change partners after every deal:</strong> everyone learns at the same pace, and nobody feels left alone."
+  ],
+  "advancedH": "Mini-Bridge and Chicago in detail",
+  "advancedLead": "Each version removes one hurdle: the first takes out the bidding, the second the length.",
+  "advancedItems": [
+    "<strong>Mini-Bridge, step 1:</strong> everyone counts ace 4, king 3, queen 2, jack 1 and says the total out loud. Together it is always 40 points.",
+    "<strong>Mini-Bridge, step 2:</strong> in the pair with more points, the stronger hand becomes declarer. Their partner lays their cards face up.",
+    "<strong>Mini-Bridge, step 3:</strong> declarer sees both hands and picks trumps and either a part-score or a game. Then you play as usual.",
+    "<strong>Chicago:</strong> exactly four deals, everyone deals once. Vulnerability is set in advance, and a game earns 300 or 500 points at once.",
+    "<strong>Part-scores in Chicago:</strong> there are two versions. Either they carry over to the next deal, or every part-score you make earns 50 points right away."
+  ],
+  "playersH": "Bridge with three, five or a crowd",
+  "playersLead": "It really needs exactly four. These workarounds still help.",
+  "playersItems": [
+    "<strong>Three players:</strong> one hand is laid out face up as the dummy, and everyone takes a turn playing with it.",
+    "<strong>Five or six players:</strong> one or two people sit out and join again after four deals.",
+    "<strong>Eight players:</strong> two tables play the same cards one after the other. Skill then counts for more than luck."
+  ],
+  "namesH": "Related games",
+  "namesLead": "If you know one of these, you already know half of bridge.",
+  "namesItems": [
+    "<strong>Whist:</strong> the forerunner without bidding. A good first step for beginners.",
+    "<strong>Spades:</strong> an American relative in which spades are always trumps.",
+    "<strong>Skat, Schafkopf, Doppelkopf:</strong> German trick-taking games with trump rules of their own.",
+    "<strong>Rubber and duplicate bridge:</strong> the same game with different scoring."
+  ],
+  "faq": [
+    {
+      "q": "How long does it take to learn bridge?",
+      "a": "You learn the rules of play in one evening. The bidding takes a few more."
+    },
+    {
+      "q": "Can two people play bridge?",
+      "a": "Not properly. There are versions for two, but they lack the appeal of playing with a partner."
+    },
+    {
+      "q": "Do I need special cards?",
+      "a": "No, a normal 52-card deck is enough. Clubs add boards and bidding cards."
+    },
+    {
+      "q": "What is the difference between rubber and Chicago?",
+      "a": "A rubber ends when one pair has won two games. Chicago always ends after four deals."
+    }
+  ]
+}

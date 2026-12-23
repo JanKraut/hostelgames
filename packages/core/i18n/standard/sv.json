@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Öppna fusklappen",
     "ctaRulesP": "Läs först alla regler, exempel och varianter."
   },
+  "more": {
+    "nav": {
+      "about": "Om spelet",
+      "hostel": "Hostelregler",
+      "advanced": "För avancerade",
+      "players": "Spelare",
+      "names": "Namn",
+      "faq": "FAQ"
+    }
+  },
   "quick": {
     "ctaStratH": "Spela bättre",
     "ctaStratBtn": "Till strategin",

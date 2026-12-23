@@ -31,6 +31,8 @@ if (s.kind === "game") {
   const art = Object.fromEntries(Object.entries(parts.art).map(([slot, mod]) => [slot, mod.default]));
   Astro.locals.hg = {
     ...base,
+    offered: route.offered ?? s.languages,
+    subpaths: route.subpaths,
     game: s.site.game,
     page: route.page,
     head: route.head,

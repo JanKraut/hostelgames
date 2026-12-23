@@ -1,0 +1,63 @@
+{
+  "h1": "More on Mau-Mau",
+  "h1sub": "House rules, variations & names",
+  "sub": "Got the basics down? Here is what people at the table really argue about: one rule set for mixed groups, house rules with more tactics and what the game is called elsewhere.",
+  "aboutH": "What is Mau-Mau?",
+  "aboutLead": "Mau-Mau is a shedding game from Germany: match the suit or the rank, get rid of your cards and speak up at the right moment.",
+  "aboutItems": [
+    "<strong>No official rules:</strong> there is no federation and no binding rulebook. The table decides what each card does, so take a minute to agree first.",
+    "<strong>Quick to learn:</strong> if you know Uno or Crazy Eights, you are in after two minutes. That helps when three languages are spoken at the table.",
+    "<strong>Light to pack:</strong> 32 cards are enough. From a 52-card deck, just take out the 2s to 6s."
+  ],
+  "hostelH": "Mau-Mau in a hostel: one rule set for everyone",
+  "hostelLead": "If everyone knows a different version, agree on these four points. That is all you need to settle before you deal.",
+  "hostelItems": [
+    "<strong>Three special cards and no more:</strong> a 7 means draw two, an 8 means skip, a jack picks a suit. Aces and 9s are normal cards.",
+    "<strong>Stacking 7s is allowed:</strong> play a 7 of your own and you pass the penalty on.",
+    "<strong>No jack on a jack:</strong> that way nobody dodges a wish. The case for both readings is in our <a href=\"https://hostelgames.com/guide/mau-mau-can-you-play-a-jack-on-a-jack/\">article on jack on jack</a>.",
+    "<strong>“Mau” counts in any accent:</strong> what matters is that everyone hears it. Forget it and you draw a card."
+  ],
+  "advancedH": "House rules with more tactics",
+  "advancedLead": "Add two of these per evening at most, or the tactics turn back into luck.",
+  "advancedItems": [
+    "<strong>Ace plays again:</strong> after an ace you must play a second matching card at once or draw one. It is no good as a last card, so use it earlier.",
+    "<strong>10 with no way out:</strong> after a 10 only the same suit or another 10 counts, and even a jack does not help. Long suits become valuable.",
+    "<strong>Jack at the end counts double:</strong> go out with a jack and everyone else’s penalty points double. The brave keep one, the careful throw it away.",
+    "<strong>To 100 instead of one round:</strong> over several rounds it pays to lose expensive cards early. There is a score pad for any game <a href=\"https://hostelgames.com/printables/\">to print</a>."
+  ],
+  "playersH": "Mau-Mau with two or with a crowd",
+  "playersLead": "The number of players changes the game more than you might expect.",
+  "playersItems": [
+    "<strong>Two players:</strong> the 8 becomes the strongest card because you go again right away. Deal 6 or 7 cards each for a longer round.",
+    "<strong>3 to 5 players:</strong> a 32-card pack is enough, 5 cards each.",
+    "<strong>6 or more:</strong> shuffle two packs together or use a full 52-card deck.",
+    "<strong>Extra rule for two packs:</strong> every card exists twice. If you hold exactly the card that was just played, you may throw it in out of turn. Play goes on to your left."
+  ],
+  "namesH": "Other names and related games",
+  "namesLead": "Nearly every country has its own version. The idea stays the same, the special cards change.",
+  "namesItems": [
+    "<strong>Tschau Sepp:</strong> the best-known version in Switzerland.",
+    "<strong>Crazy Eights:</strong> the English-speaking relative with 52 cards. The wild card is the 8 instead of the jack.",
+    "<strong>Prší:</strong> the Czech version. Everyone gets four cards, and the ace skips a player.",
+    "<strong>Pesten:</strong> what the game is called in the Netherlands.",
+    "<strong>Uno:</strong> the best-known shop version of the idea, with its own cards and colours."
+  ],
+  "faq": [
+    {
+      "q": "Are there official Mau-Mau rules?",
+      "a": "No. Most guides only agree on the 7 (draw two) and the jack (pick a suit). For the skip, some use the 8 and others the ace."
+    },
+    {
+      "q": "How many points is a king worth?",
+      "a": "Usually 4, as in the German game Skat. Some groups count queens and kings as 10 each. Settle it before the first scoring."
+    },
+    {
+      "q": "Can I still play after drawing for a 7?",
+      "a": "Not in our rules: drawing is your whole turn. Some groups allow it, which makes the 7 a lot weaker."
+    },
+    {
+      "q": "Which version works for kids?",
+      "a": "Leave out the points and only use the 7, 8 and jack. If someone forgets to say “Mau”, give one reminder before the penalty card."
+    }
+  ]
+}

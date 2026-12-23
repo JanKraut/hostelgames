@@ -1,0 +1,63 @@
+{
+  "h1": "Mehr zu President",
+  "h1sub": "Hausregeln, Varianten & Namen",
+  "sub": "Scum, Arschloch, Daifugō: President hat viele Namen und noch mehr Hausregeln. Hier findest du ein Regelset für gemischte Runden, Varianten mit mehr Taktik und Tipps für kleine und große Gruppen.",
+  "aboutH": "Was ist President?",
+  "aboutLead": "President ist ein Ablegespiel mit Rangordnung: Wer zuerst keine Karten mehr hat, steht oben und startet mit einem Vorteil in die nächste Runde.",
+  "aboutItems": [
+    "<strong>Der Reiz liegt in der Ungerechtigkeit:</strong> Der Letzte gibt seine besten Karten nach oben ab. Wer sich trotzdem hocharbeitet, hat es sich verdient.",
+    "<strong>Viele Runden statt einer:</strong> Eine einzelne Runde sagt wenig aus. Richtig gut wird das Spiel ab der dritten oder vierten.",
+    "<strong>Gut für wechselnde Runden:</strong> Wer später dazukommt, steigt in der nächsten Runde als Letzter ein. Niemand muss lange warten."
+  ],
+  "hostelH": "President im Hostel: ein Regelset für alle",
+  "hostelLead": "In einer gemischten Runde kennt fast jeder andere Regeln. Mit diesen vier Punkten könnt ihr sofort losspielen.",
+  "hostelItems": [
+    "<strong>Die 2 ist die höchste Karte:</strong> Danach kommen Ass und König, ganz unten steht die 3. Mehr dazu im <a href=\"https://hostelgames.com/de/guide/president-ist-die-2-die-hoechste-karte/\">Artikel zur 2</a>.",
+    "<strong>Zwei Karten für den Präsidenten, eine für den Vize:</strong> Getauscht wird erst ab der zweiten Runde.",
+    "<strong>Wer passt, darf wieder einsteigen:</strong> Das hält alle im Spiel und ist leichter zu erklären als Ausnahmen.",
+    "<strong>Eine Hausregel, nicht fünf:</strong> Nehmt am ersten Abend nur die Revolution dazu. Sie sorgt für die meisten Überraschungen."
+  ],
+  "advancedH": "Varianten mit mehr Taktik",
+  "advancedLead": "Diese Regeln belohnen Leute, die mitzählen und ihre Kombinationen planen.",
+  "advancedItems": [
+    "<strong>Revolution im Detail:</strong> Vier Gleiche drehen die Rangfolge um, bis jemand wieder vier Gleiche legt. Klärt vorher, ob das nur für diese Runde gilt und ob Joker die vier vervollständigen dürfen.",
+    "<strong>Straßen:</strong> Drei oder mehr Karten in Folge dürfen zusammen ausgespielt werden, zum Beispiel 5, 6, 7. Überboten wird mit einer gleich langen, höheren Straße.",
+    "<strong>Nur ein Umlauf:</strong> Jeder hat pro Stich genau eine Chance, zu legen oder zu passen. Der höchste Zug gewinnt. Das ist schnell und bestraft Zögern.",
+    "<strong>Punkte über mehrere Runden:</strong> 2 Punkte für den Präsidenten, 1 für den Vizepräsidenten. Wer zuerst 11 hat, gewinnt."
+  ],
+  "playersH": "President zu dritt, zu siebt oder mit zwei Decks",
+  "playersLead": "Am besten läuft es mit 4 bis 7 Leuten. So passt ihr es an.",
+  "playersItems": [
+    "<strong>Zu dritt:</strong> Es gibt nur Präsident, Bürger und Bettler. Der Bürger tauscht nicht.",
+    "<strong>Zu viert:</strong> Alle haben eine Rolle: Präsident, Vizepräsident, Vize-Bettler und Bettler.",
+    "<strong>Ab 8 Leuten:</strong> Mischt zwei Decks zusammen. Dann sind auch fünf oder mehr gleiche Karten möglich.",
+    "<strong>Zwei Decks und Revolution:</strong> Vier Gleiche kommen jetzt viel öfter vor. Hebt die Grenze auf sechs Gleiche an, sonst dreht sich die Reihenfolge ständig."
+  ],
+  "namesH": "Andere Namen und verwandte Spiele",
+  "namesLead": "Dieselbe Idee läuft auf der ganzen Welt unter anderen Namen.",
+  "namesItems": [
+    "<strong>Scum, Asshole, Capitalism:</strong> gängige englische Namen. Gemeint ist fast immer dasselbe Grundspiel.",
+    "<strong>Arschloch:</strong> die deutsche Fassung, meist mit 32 Karten und dem Ass als höchster Karte.",
+    "<strong>Trou du cul:</strong> der französische Name.",
+    "<strong>Daifugō:</strong> das japanische Gegenstück mit eigenen Sonderkarten.",
+    "<strong>Big Two:</strong> ein Verwandter aus Asien, bei dem auch Pokerkombinationen gespielt werden."
+  ],
+  "faq": [
+    {
+      "q": "Wer spielt in der ersten Runde aus?",
+      "a": "Bei uns die Person mit der Kreuz 3. Ebenso verbreitet ist, dass einfach links vom Geber begonnen wird."
+    },
+    {
+      "q": "Fängt später der Präsident oder der Bettler an?",
+      "a": "Nach unseren Regeln der Präsident. Manche Runden lassen den Bettler beginnen, damit er sofort niedrige Karten loswird."
+    },
+    {
+      "q": "Darf man vier Gleiche auf eine einzelne Karte legen?",
+      "a": "Im Grundspiel nicht, denn die Anzahl muss stimmen. Manche Runden machen daraus eine Bombe, die jeden Stich gewinnt."
+    },
+    {
+      "q": "Kann jemand mitten im Spiel einsteigen?",
+      "a": "Ja, zwischen zwei Runden. Die neue Person beginnt als Bettler, und alle anderen rücken einen Rang nach oben."
+    }
+  ]
+}

@@ -8,32 +8,45 @@
 //   path     root-relative address without the site's path prefix (lang.path + subpath)
 
 /** Folder of each page of a game below a language folder; the same in every language. */
-export const SUBPATHS = { rules: "", strategy: "strategy/", quickstart: "quickstart/", play: "play/", scoresheet: "scoresheet/" };
+export const SUBPATHS = { rules: "", strategy: "strategy/", quickstart: "quickstart/", more: "more/", variants: "variants/", play: "play/", scoresheet: "scoresheet/" };
 
 /** Pages with the big header (hero), sections and share box; the tools (scoresheet, play) have their own frame. */
-export const CONTENT_PAGES = ["rules", "strategy", "quickstart"];
+export const CONTENT_PAGES = ["rules", "strategy", "quickstart", "more", "variants"];
 
 /** What the header of each page shows below the header row (components/Head<Kind>.astro):
  *  hero = title, intro, picture, goal (and the fact sheet on the rules page); sheet / play = small header of the tool. */
-export const HEADS = { rules: "hero", strategy: "hero", quickstart: "hero", scoresheet: "sheet", play: "play" };
+export const HEADS = { rules: "hero", strategy: "hero", quickstart: "hero", more: "hero", variants: "hero", scoresheet: "sheet", play: "play" };
 
 /** Title and description of each page of a game: seo.<key>T and seo.<key>D in its texts. */
-export const PAGE_SEO = { rules: "rules", strategy: "strategy", quickstart: "quick", scoresheet: "sheet", play: "play" };
+export const PAGE_SEO = { rules: "rules", strategy: "strategy", quickstart: "quick", more: "more", variants: "variants", scoresheet: "sheet", play: "play" };
 
-/** Pages of a game (game.pages) in every language, in the order of game.pages, then languages. */
+/** Whether a game offers a page in a language: every page in "pages", unless "pageLanguages" in game.json
+ *  names the languages of that page, e.g. { "more": ["en", "de"] } while the other languages have no texts yet. */
+export const hasPage = (game, page, code) => game.pages.includes(page) && (game.pageLanguages?.[page]?.includes(code) ?? true);
+
+/** The pages of a game in one language, in the order of "pages" (all of them without a code). */
+export const pagesIn = (game, code) => (code ? game.pages.filter((page) => hasPage(game, page, code)) : game.pages);
+
+/** Pages of a game (game.pages) in every language that offers them, in the order of game.pages, then languages.
+ *  offered    the languages that offer the page (hreflang, language redirect)
+ *  subpaths   only if a language lacks the page: { code: folder }, there the language menu leads to the rules ("") */
 export function gameRoutes(game, languages) {
-  return game.pages.flatMap((page) =>
-    languages.map((lang) => ({
+  return game.pages.flatMap((page) => {
+    const offered = languages.filter((lang) => hasPage(game, page, lang.code));
+    const subpaths = offered.length < languages.length ? Object.fromEntries(languages.map((lang) => [lang.code, offered.includes(lang) ? SUBPATHS[page] : ""])) : undefined;
+    return offered.map((lang) => ({
       page,
       lang,
+      offered,
+      ...(subpaths ? { subpaths } : {}),
       subpath: SUBPATHS[page],
       path: lang.path + SUBPATHS[page],
       title: lang.t.seo?.[`${PAGE_SEO[page]}T`],
       description: lang.t.seo?.[`${PAGE_SEO[page]}D`],
       hero: CONTENT_PAGES.includes(page),
       head: HEADS[page],
-    })),
-  );
+    }));
+  });
 }
 
 /** Folder of a page with a translated address in every language: <key>.slug in the texts,

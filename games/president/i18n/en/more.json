@@ -1,0 +1,63 @@
+{
+  "h1": "More on President",
+  "h1sub": "House rules, variations & names",
+  "sub": "Scum, Asshole, Daifugō: President has many names and even more house rules. Here is one rule set for mixed groups, variations with more tactics and tips for small and large tables.",
+  "aboutH": "What is President?",
+  "aboutLead": "President is a shedding game with a pecking order: whoever runs out of cards first is on top and starts the next round with an advantage.",
+  "aboutItems": [
+    "<strong>The fun is in the unfairness:</strong> last place hands their best cards to the top. If you climb up anyway, you have earned it.",
+    "<strong>Many rounds, not one:</strong> a single round says little. The game gets really good from the third or fourth.",
+    "<strong>Good for changing groups:</strong> latecomers join the next round in last place. Nobody has to wait long."
+  ],
+  "hostelH": "President in a hostel: one rule set for everyone",
+  "hostelLead": "In a mixed group almost everyone knows different rules. These four points get you playing right away.",
+  "hostelItems": [
+    "<strong>The 2 is the highest card:</strong> then come ace and king, with the 3 at the bottom. More in our <a href=\"https://hostelgames.com/guide/president-is-2-the-highest-card/\">article on the 2</a>.",
+    "<strong>Two cards for the President, one for the Vice:</strong> swapping only starts in round two.",
+    "<strong>Passing does not lock you out:</strong> it keeps everyone in the game and is easier to explain than exceptions.",
+    "<strong>One house rule, not five:</strong> on the first evening only add the revolution. It causes the most surprises."
+  ],
+  "advancedH": "Variations with more tactics",
+  "advancedLead": "These rules reward people who count cards and plan their combinations.",
+  "advancedItems": [
+    "<strong>Revolution in detail:</strong> four of a kind turns the ranking upside down until someone plays four of a kind again. Agree first whether it only lasts for this round and whether jokers may complete the four.",
+    "<strong>Runs:</strong> three or more cards in a row may be led together, such as 5, 6, 7. You beat them with a higher run of the same length.",
+    "<strong>Once around:</strong> everyone gets exactly one chance per trick to play or pass. The highest play wins. It is fast and punishes hesitation.",
+    "<strong>Points over several rounds:</strong> 2 points for the President, 1 for the Vice-President. First to 11 wins."
+  ],
+  "playersH": "President with three, seven or two decks",
+  "playersLead": "It works best with 4 to 7 people. Here is how to adjust it.",
+  "playersItems": [
+    "<strong>Three players:</strong> there is only a President, a Citizen and a Scum. The Citizen does not swap.",
+    "<strong>Four players:</strong> everyone has a role: President, Vice-President, Vice-Scum and Scum.",
+    "<strong>8 or more:</strong> shuffle two decks together. Five or more of a kind become possible.",
+    "<strong>Two decks and revolution:</strong> four of a kind now turns up much more often. Raise the limit to six of a kind, or the order keeps flipping."
+  ],
+  "namesH": "Other names and related games",
+  "namesLead": "The same idea is played all over the world under different names.",
+  "namesItems": [
+    "<strong>Scum, Asshole, Capitalism:</strong> common English names. They nearly always mean the same basic game.",
+    "<strong>Arschloch:</strong> the German version, usually with 32 cards and the ace on top.",
+    "<strong>Trou du cul:</strong> the French name.",
+    "<strong>Daifugō:</strong> the Japanese counterpart with special cards of its own.",
+    "<strong>Big Two:</strong> a relative from Asia that also uses poker combinations."
+  ],
+  "faq": [
+    {
+      "q": "Who leads in the first round?",
+      "a": "In our rules the person with the 3 of clubs. It is just as common to start with the player to the dealer’s left."
+    },
+    {
+      "q": "Does the President or the Scum lead later on?",
+      "a": "The President in our rules. Some groups let the Scum start so they can lose low cards at once."
+    },
+    {
+      "q": "Can you play four of a kind on a single card?",
+      "a": "Not in the basic game, because the number of cards must match. Some groups turn it into a bomb that wins any trick."
+    },
+    {
+      "q": "Can someone join halfway through?",
+      "a": "Yes, between two rounds. The new person starts as the Scum and everyone else moves up one rank."
+    }
+  ]
+}

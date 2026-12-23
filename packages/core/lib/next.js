@@ -6,10 +6,12 @@
 //   rules       strategy, score sheet – or the game against bots if there is no score sheet, quick start
 //   strategy    rules, score sheet – or the game against bots if there is no score sheet, quick start
 //   quickstart  rules, score sheet, strategy
+//   more        variants, rules, strategy
+//   variants    rules, more
 //   scoresheet  rules, quick start
 //   play        rules, quick start
 //
-// Texts: cta<Target>H / …P / …Btn (Target: Rules, Strat, Quick, Sheet, Play). Looked up in the texts of
+// Texts: cta<Target>H / …P / …Btn (Target: Rules, Strat, Quick, Sheet, Play, More, Variants). Looked up in the texts of
 // the page itself first (rules, strategy, quick, sheet, game), then in the standard texts under "next"
 // (score sheet and game against bots), then in strategy, quick, rules, sheet, game – so a game writes a
 // text once and every page uses it.
@@ -20,12 +22,14 @@ const ORDER = {
   rules: ["strategy", "tool", "quickstart"],
   strategy: ["rules", "tool", "quickstart"],
   quickstart: ["rules", "scoresheet", "strategy"],
+  more: ["variants", "rules", "strategy"],
+  variants: ["rules", "more"],
   scoresheet: ["rules", "quickstart"],
   play: ["rules", "quickstart"],
 };
 
-const TARGET = { rules: "Rules", strategy: "Strat", quickstart: "Quick", scoresheet: "Sheet", play: "Play" };
-const NAMESPACE = { rules: "rules", strategy: "strategy", quickstart: "quick", scoresheet: "sheet", play: "game" };
+const TARGET = { rules: "Rules", strategy: "Strat", quickstart: "Quick", scoresheet: "Sheet", play: "Play", more: "More", variants: "Variants" };
+const NAMESPACE = { rules: "rules", strategy: "strategy", quickstart: "quick", scoresheet: "sheet", play: "game", more: "more", variants: "variants" };
 
 /** Page name ("rules", "strategy" …) of a sub path ("", "strategy/" …). */
 export const pageOfSub = (sub) => Object.keys(SUBPATHS).find((page) => SUBPATHS[page] === (sub || ""));
@@ -51,7 +55,8 @@ export function nextText(t, page, target, part) {
   throw new Error(`next steps: no text "${key}" for ${target} on the page ${page}`);
 }
 
-/** [[heading, text, href, button], …] for NextSteps.astro; `path` = language folder, e.g. "/de/". */
+/** [[heading, text, href, button], …] for NextSteps.astro; `path` = language folder, e.g. "/de/",
+ *  `pages` = the pages the game has in this language (lib/routes.js pagesIn). */
 export function nextStepItems(t, path, sub, pages) {
   const page = pageOfSub(sub);
   return nextTargets(page, pages).map((target) => [

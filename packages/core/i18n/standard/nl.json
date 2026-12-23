@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Naar de spiekbrief",
     "ctaRulesP": "Lees eerst alle regels, voorbeelden en varianten."
   },
+  "more": {
+    "nav": {
+      "about": "Over het spel",
+      "hostel": "Hostelregels",
+      "advanced": "Gevorderd",
+      "players": "Spelers",
+      "names": "Namen",
+      "faq": "FAQ"
+    }
+  },
   "quick": {
     "ctaStratH": "Beter spelen",
     "ctaStratBtn": "Naar de strategie",

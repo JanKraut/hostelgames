@@ -1,0 +1,61 @@
+{
+  "h1": "More on Jule",
+  "h1sub": "Variations, Silent Jule & names",
+  "sub": "One die, six numbers and a surprising number of ways to play. Find the version that suits your group and learn why a very different game is called Jule in parts of Germany.",
+  "aboutH": "What is Jule?",
+  "aboutLead": "Jule is a dice game for all ages: roll the numbers 1 to 6 in order, then go all the way back.",
+  "aboutItems": [
+    "<strong>A games compendium classic:</strong> you find it in many German collections, often together with Silent Jule.",
+    "<strong>No prior knowledge:</strong> if you can count to six, you can play. You do not need a common language.",
+    "<strong>Hardly any gear:</strong> one die, a piece of paper and a pen. It fits in any pocket."
+  ],
+  "hostelH": "Jule in a hostel: one rule set for everyone",
+  "hostelLead": "This turns a children’s game into a fun round for the common room.",
+  "hostelItems": [
+    "<strong>Keep rolling when you hit:</strong> a hit lets you roll again right away. Every round gets faster, and people can catch up.",
+    "<strong>Silent Jule as the second game:</strong> start with the normal version, then switch. By then everyone knows the rules and nobody has to ask.",
+    "<strong>Gentle penalty:</strong> a sound only costs your last number. With the strict rule the game can take very long.",
+    "<strong>No pen:</strong> show your progress with your fingers or lay out coins in a row."
+  ],
+  "advancedH": "Comparing the variations",
+  "advancedLead": "How fast a game ends depends almost entirely on the number of rolls.",
+  "advancedItems": [
+    "<strong>One roll per turn:</strong> on average each person needs about 72 turns there and back. That is relaxed with four people and long with eight.",
+    "<strong>Up to three rolls per turn:</strong> the chance of a hit rises from 17 to 42 percent. About 28 turns are enough on average.",
+    "<strong>Keep rolling:</strong> in some printed collections this is the basic rule. With a bit of luck you get several numbers in one turn.",
+    "<strong>Joker six:</strong> if you roll a 6 on the way there before you need it, you may roll again once per game."
+  ],
+  "playersH": "Jule with two, in teams or with a crowd",
+  "playersLead": "There is no upper limit, only the waiting time grows.",
+  "playersItems": [
+    "<strong>Two players:</strong> play first to two wins. A single game is pure luck.",
+    "<strong>Teams:</strong> two people share a sheet and take turns rolling.",
+    "<strong>6 or more:</strong> use several dice and let two groups play at once. The two winners then face each other.",
+    "<strong>Silent Jule with a referee:</strong> from 5 people on, one person sits out and listens for every sound. That avoids arguments."
+  ],
+  "namesH": "Jule, Schocken and other games",
+  "namesLead": "The name Jule does not mean the same game everywhere.",
+  "namesItems": [
+    "<strong>Schocken:</strong> a German pub game with three dice and penalty chips. In the state of Hesse it is also called Jule.",
+    "<strong>Silent Jule:</strong> the same rules as Jule, but without a word.",
+    "<strong>More dice games:</strong> Kniffel and Mäxchen are the next step if Jule is too much luck for you. Find them all under <a href=\"https://hostelgames.com/dice-games/\">dice games</a>."
+  ],
+  "faq": [
+    {
+      "q": "May I keep rolling after a hit?",
+      "a": "Not in our basic rules, but as a variation. In some printed guides it is even the standard. Agree first."
+    },
+    {
+      "q": "Is Jule pure luck?",
+      "a": "Almost. You make no decisions. Only in Silent Jule does it matter who can keep a straight face."
+    },
+    {
+      "q": "From what age can you play Jule?",
+      "a": "As soon as a child knows the numbers 1 to 6. For the youngest, leave out the way back."
+    },
+    {
+      "q": "How many dice do I need?",
+      "a": "One. With two dice and the numbers 2 to 12 it takes much longer. More in our <a href=\"https://hostelgames.com/guide/jule-how-many-players-and-dice/\">article on players and dice</a>."
+    }
+  ]
+}

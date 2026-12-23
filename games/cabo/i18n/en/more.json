@@ -1,0 +1,62 @@
+{
+  "h1": "More on Cabo",
+  "h1sub": "Original game, variations & names",
+  "sub": "You can buy Cabo as a game of its own or play it with regular cards. Here are the differences, a rule set for mixed groups and variations with more tactics.",
+  "aboutH": "What is Cabo?",
+  "aboutLead": "Cabo is a memory game with cards: you only know part of your layout and try to end up with the lowest total.",
+  "aboutItems": [
+    "<strong>Where it comes from:</strong> the shop version by Melissa Limes and Mandy Henning came out in 2010. Bézier Games published the second edition in 2019.",
+    "<strong>Why regular cards are enough:</strong> the original has cards from 0 to 13. A 52-card deck matches that exactly if red kings count 0 and black kings 13.",
+    "<strong>Good for quiet evenings:</strong> it is about memory and watching, not volume. A round only takes a few minutes."
+  ],
+  "hostelH": "Cabo in a hostel: one rule set for everyone",
+  "hostelLead": "Many people know one of the related versions. Settle these four points before you deal.",
+  "hostelItems": [
+    "<strong>Card values:</strong> ace 1, jack 11, queen 12, black king 13, red king 0.",
+    "<strong>Powers:</strong> 7 and 8 your own card, 9 and 10 someone else’s, jack and queen swap. There is an overview in our <a href=\"https://hostelgames.com/guide/cabo-special-cards/\">article on the special cards</a>.",
+    "<strong>No throwing in out of turn:</strong> that belongs to Cambio. Leave it out while there are beginners at the table.",
+    "<strong>Five rounds instead of 100 points:</strong> you know when it ends, and nobody has to add up for long."
+  ],
+  "advancedH": "Rules from the original and variations with more tactics",
+  "advancedLead": "The second edition of the shop version differs from our rules in a few points. You can adopt them one by one:",
+  "advancedItems": [
+    "<strong>Face up stays face up:</strong> in the original, a card from the discard pile stays open in your layout. Everyone sees it, and you do not have to remember it.",
+    "<strong>Only swap with others:</strong> in the original, the swap always trades one of your cards for someone else’s. You cannot switch two cards of other players.",
+    "<strong>Stricter multi-swap:</strong> if the cards do not match, they stay face up and the drawn card is added.",
+    "<strong>Kamikaze:</strong> end the round with two queens and two black kings and you score 0 while everyone else gets 50. Only worth it if you already have three of them."
+  ],
+  "playersH": "Cabo with two or more than five players",
+  "playersLead": "The original is meant for 2 to 4 people. With regular cards you can be more.",
+  "playersItems": [
+    "<strong>Two players:</strong> very tactical, because you can follow exactly what the other person picks up.",
+    "<strong>3 to 4 players:</strong> the best size. Enough happens, and nobody waits long.",
+    "<strong>6 or more:</strong> add a second deck. There are four red kings then, and totals get lower.",
+    "<strong>Make it harder:</strong> look at only one card at the start instead of two."
+  ],
+  "namesH": "Other names and related games",
+  "namesLead": "The principle is older than the shop version and known by many names.",
+  "namesItems": [
+    "<strong>Cambio:</strong> the fast sister with stacking. All differences are in <a href=\"https://hostelgames.com/guide/cabo-vs-cambio/\">Cabo or Cambio?</a>",
+    "<strong>Pablo and Cactus:</strong> other names for very similar rules.",
+    "<strong>Four-card golf:</strong> an older card game with the same basic idea.",
+    "<strong>Skyjo:</strong> a shop game with a similar goal but twelve cards per person."
+  ],
+  "faq": [
+    {
+      "q": "Do I need to buy Cabo?",
+      "a": "No. A 52-card deck gives you the same idea. The cards of the shop version show value and power, which makes it easier to get started."
+    },
+    {
+      "q": "Which two cards may I look at in the beginning?",
+      "a": "In our rules the two closest to you. In the original you choose any two."
+    },
+    {
+      "q": "Are my cards safe after I say “Cabo”?",
+      "a": "Not in our rules: people can still swap and spy in the last round. In Cambio they are locked."
+    },
+    {
+      "q": "What happens in a tie?",
+      "a": "The caller still scores 0. They only need the lowest total, not to be the only one with it."
+    }
+  ]
+}

@@ -19,7 +19,7 @@ const lt = t.legal;
 const nt = nav.t(lang.code);
 const game = site.game;
 const links = nav.links(lang.code);
-const tabs = game ? pageTabs(game, t, nt, lang.path, subpath || "") : [];
+const tabs = game ? pageTabs(game, t, nt, lang.path, subpath || "", lang.code) : [];
 const againH = footerHeading(t, game);
 ---
 <footer class="gamefoot">

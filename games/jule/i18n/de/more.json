@@ -1,0 +1,61 @@
+{
+  "h1": "Mehr zu Jule",
+  "h1sub": "Varianten, Stumme Jule & Namen",
+  "sub": "Ein Würfel, sechs Zahlen und erstaunlich viele Spielweisen. Hier findest du heraus, welche Fassung zu eurer Runde passt und warum in Hessen ein ganz anderes Spiel Jule heißt.",
+  "aboutH": "Was ist Jule?",
+  "aboutLead": "Jule ist ein Würfelspiel für jedes Alter: erst die Zahlen von 1 bis 6 der Reihe nach würfeln, dann wieder zurück.",
+  "aboutItems": [
+    "<strong>Ein Klassiker der Spielesammlung:</strong> Das Spiel steht in vielen deutschen Sammlungen, oft zusammen mit der Stummen Jule.",
+    "<strong>Kein Vorwissen nötig:</strong> Wer bis sechs zählen kann, spielt mit. Eine gemeinsame Sprache braucht ihr nicht.",
+    "<strong>Kaum Material:</strong> ein Würfel, ein Zettel, ein Stift. Das passt in jede Hosentasche."
+  ],
+  "hostelH": "Jule im Hostel: ein Regelset für alle",
+  "hostelLead": "So wird aus dem Kinderspiel eine lustige Runde für den Gemeinschaftsraum.",
+  "hostelItems": [
+    "<strong>Weiterwürfeln bei Treffer:</strong> Wer trifft, darf sofort noch einmal. Das macht jede Runde schneller und sorgt für Aufholjagden.",
+    "<strong>Stumme Jule als zweites Spiel:</strong> Beginnt normal und wechselt dann. Bis dahin kennt jeder die Regeln, und niemand muss etwas fragen.",
+    "<strong>Milde Strafe:</strong> Ein Laut kostet nur die letzte Zahl. Mit der strengen Regel dauert das Spiel sonst sehr lange.",
+    "<strong>Ohne Stift:</strong> Zeigt euren Stand mit den Fingern oder legt Münzen in eine Reihe."
+  ],
+  "advancedH": "Varianten im Vergleich",
+  "advancedLead": "Wie schnell eine Partie vorbei ist, hängt fast nur von der Zahl der Würfe ab.",
+  "advancedItems": [
+    "<strong>Ein Wurf pro Zug:</strong> Im Schnitt braucht jeder rund 72 Züge für Hin- und Rückweg. Zu viert ist das gemütlich, zu acht lang.",
+    "<strong>Bis zu drei Würfe pro Zug:</strong> Die Chance auf einen Treffer steigt von 17 auf 42 Prozent. Damit reichen im Schnitt rund 28 Züge.",
+    "<strong>Weiterwürfeln:</strong> In manchen Spielesammlungen ist das die Grundregel. Mit etwas Glück schaffst du mehrere Zahlen in einem Zug.",
+    "<strong>Joker-Sechs:</strong> Wer auf dem Hinweg eine 6 würfelt, die er noch nicht braucht, darf einmal pro Partie noch einmal würfeln."
+  ],
+  "playersH": "Jule zu zweit, im Team oder mit vielen",
+  "playersLead": "Nach oben gibt es keine Grenze, nur die Wartezeit wächst.",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> Spielt um zwei Gewinnrunden. Eine einzelne Partie ist reines Glück.",
+    "<strong>Teams:</strong> Zwei Leute teilen sich einen Zettel und würfeln abwechselnd.",
+    "<strong>Ab 6 Leuten:</strong> Nehmt mehrere Würfel und lasst zwei Gruppen gleichzeitig spielen. Die beiden Sieger treten danach gegeneinander an.",
+    "<strong>Stumme Jule mit Schiedsrichter:</strong> Ab 5 Leuten setzt eine Person aus und achtet auf jeden Laut. So gibt es keinen Streit."
+  ],
+  "namesH": "Jule, Schocken und andere Spiele",
+  "namesLead": "Der Name Jule steht nicht überall für dasselbe Spiel.",
+  "namesItems": [
+    "<strong>Schocken:</strong> ein Kneipenspiel mit drei Würfeln und Strafsteinen. In Hessen wird es auch Jule genannt.",
+    "<strong>Stumme Jule:</strong> dieselben Regeln wie Jule, aber ohne ein Wort.",
+    "<strong>Mehr Würfelspiele:</strong> Kniffel und Mäxchen sind die nächsten Schritte, wenn euch Jule zu viel Glück ist. Alle stehen unter <a href=\"https://hostelgames.com/de/wuerfelspiele/\">Würfelspiele</a>."
+  ],
+  "faq": [
+    {
+      "q": "Darf ich nach einem Treffer weiterwürfeln?",
+      "a": "Nach unseren Grundregeln nicht, als Variante schon. In manchen gedruckten Anleitungen ist es sogar der Normalfall. Einigt euch vorher."
+    },
+    {
+      "q": "Ist Jule reines Glück?",
+      "a": "Fast. Du triffst keine Entscheidungen. Nur bei der Stummen Jule zählt, wer ernst bleiben kann."
+    },
+    {
+      "q": "Ab welchem Alter geht Jule?",
+      "a": "Sobald ein Kind die Zahlen von 1 bis 6 kennt. Für die Kleinsten lasst ihr den Rückweg weg."
+    },
+    {
+      "q": "Wie viele Würfel brauche ich?",
+      "a": "Einen. Mit zwei Würfeln und den Zahlen 2 bis 12 dauert es viel länger. Mehr dazu im <a href=\"https://hostelgames.com/de/guide/jule-wie-viele-spieler-und-wuerfel/\">Artikel zu Spielern und Würfeln</a>."
+    }
+  ]
+}

@@ -1,14 +1,18 @@
-// Content of the rules, strategy and quick start pages as data (game.json), independent of the
+// Content of the rules, strategy, quick start, more and variants pages as data (game.json), independent of the
 // static site generator. A core component (components/ContentPage.astro) builds each page from it; what
 // is special to one game stands in the game's page file (figures/rules.astro, strategy.astro,
 // quickstart.astro) as a named part ({name === "<name>" && …}), called by { "figure": "<name>" }.
 //
 // Rules page    game.json "sections":         [{ id, h, lead?, content: [block …] }, "variants", "faq", "practice"]
 // Strategy page game.json "strategySections": [{ id, h, lead?, content: [block …] }, "mistakes"]
+// More page     game.json "moreSections":     [{ id, h, lead?, content: [block …] }, "faq"] – about the game, house rules
+//                                             for the hostel, advanced rules, other numbers of players, names, more questions
+// Variants page game.json "variantsSections": [{ id, h, lead?, content: [block …] }] – only for games whose variants fill
+//                                             a page of their own (Schafkopf, Doppelkopf)
 // Quick start   game.json "quickstart":       { two?: false, content: [quick block …] }
 //
 // A section is an object with its anchor (id), heading (h) and optional lead text, or the anchor of a
-// standard section as a plain string (rules: variants, faq, practice = quiz; strategy: mistakes).
+// standard section as a plain string (rules: variants, faq, practice = quiz; strategy: mistakes; more: faq).
 //
 // Blocks of a section, in the order they stand on the page:
 //   { "p": key }        paragraph                      { "lead": key }   lead paragraph
@@ -22,16 +26,18 @@
 //   { "block": h, "text"?: key, "content"?: [{ "p" | "note" | "figure" } …] }   block with heading (chBlock)
 //   { "figure": name }
 //
-// Keys are paths in the texts of the page (rules → t.rules, strategy → t.strategy, quick start →
-// t.quick), e.g. "setupP" or "phases.0.h". A key starting with "/" starts at the top of the texts:
+// Keys are paths in the texts of the page (rules → t.rules, strategy → t.strategy, more → t.more, variants →
+// t.variants, quick start → t.quick), e.g. "setupP" or "phases.0.h". A key starting with "/" starts at the top of the texts:
 // "/rules.winH", "/goal". Only text keys and block names stand in the data – no conditions, no
 // classes, no HTML: anything else is a figure.
 /** Field of game.json with the content of each page. */
-export const CONTENT_FIELDS = { rules: "sections", strategy: "strategySections", quickstart: "quickstart" };
+export const CONTENT_FIELDS = { rules: "sections", strategy: "strategySections", more: "moreSections", variants: "variantsSections", quickstart: "quickstart" };
+/** Pages made of sections with a section bar (all but the quick start). */
+export const SECTION_PAGES = ["rules", "strategy", "more", "variants"];
 /** Texts of each page (lang.t.<namespace>). */
-export const NAMESPACES = { rules: "rules", strategy: "strategy", quickstart: "quick" };
+export const NAMESPACES = { rules: "rules", strategy: "strategy", more: "more", variants: "variants", quickstart: "quick" };
 /** Standard sections, written as a plain anchor. */
-export const STANDARD_SECTIONS = { rules: ["variants", "faq", "practice"], strategy: ["mistakes"] };
+export const STANDARD_SECTIONS = { rules: ["variants", "faq", "practice"], strategy: ["mistakes"], more: ["faq"], variants: [] };
 
 const SECTION_BLOCKS = ["p", "lead", "note", "warn", "sub", "list", "steps", "strats", "figure"];
 const QUICK_BLOCKS = ["rule", "block", "figure"];
@@ -41,10 +47,10 @@ const QUICK_INNER = ["p", "note", "figure"];
 export const sectionId = (entry) => (typeof entry === "string" ? entry : entry?.id);
 
 /** Takes the content out of a game.json (lib/games.js readGame): game.content.<page> keeps the
- *  sections with their content, game.sections / game.strategySections stay plain lists of anchors. */
+ *  sections with their content, game.sections / game.strategySections / … stay plain lists of anchors. */
 export function splitContent(game) {
   game.content = {};
-  for (const page of ["rules", "strategy"]) {
+  for (const page of SECTION_PAGES) {
     const value = game[CONTENT_FIELDS[page]];
     if (Array.isArray(value) && value.some((entry) => entry && typeof entry === "object")) {
       game.content[page] = value;
@@ -137,13 +143,13 @@ function resolveBlocks(blocks, t, page, allowed, lead) {
     else if (type === "block") Object.assign(out, { h: textOf(t, page, key), text: block.text ? textOf(t, page, block.text) : "", content: resolveBlocks(block.content, t, page, QUICK_INNER) });
     else out.text = textOf(t, page, key);
     // Opening sub heading sits closer (h3.sub.first): on the rules page only without a lead, on the
-    // strategy page always (as the pages were built by hand).
-    if (type === "sub") out.first = i === 0 && (!lead || page === "strategy");
+    // other pages always (as the strategy pages were built by hand).
+    if (type === "sub") out.first = i === 0 && (!lead || page !== "rules");
     return out;
   });
 }
 
-/** Sections of the rules or strategy page with their texts:
+/** Sections of a page made of sections (SECTION_PAGES) with their texts:
  *  [{ id, standard: true } | { id, h, lead, blocks: [resolved block …] }]. */
 export function sectionsOf(game, page, t) {
   return game.content[page].map((entry) => {

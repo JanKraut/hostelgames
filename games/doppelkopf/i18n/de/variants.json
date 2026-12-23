@@ -1,0 +1,55 @@
+{
+  "h1": "Doppelkopf-Varianten",
+  "h1sub": "Sonderregeln & Hausregeln",
+  "sub": "Zwei Runden spielen selten dasselbe Doppelkopf. Hier stehen die verbreiteten Sonderregeln, was sie verändern und was ihr vor dem ersten Geben klären solltet.",
+  "nav": {
+    "deck": "Karten",
+    "trumps": "Trümpfe",
+    "hands": "Vorbehalte",
+    "points": "Punkte",
+    "agree": "Absprache"
+  },
+  "deckH": "Mit oder ohne Neunen",
+  "deckLead": "Die Zahl der Karten verändert das Spiel am stärksten.",
+  "deckItems": [
+    "<strong>Mit Neunen (48 Karten):</strong> die offizielle Fassung. Jeder bekommt 12 Karten.",
+    "<strong>Ohne Neunen (40 Karten):</strong> Jeder bekommt 10 Karten. Es bleiben 240 Augen, aber weniger Luschen. Das Spiel wird schneller und schärfer.",
+    "<strong>Ansagen anpassen:</strong> Ohne Neunen verschieben sich die Fristen um zwei Karten. Re und Kontra sind dann mit 9 Karten auf der Hand möglich, „keine 90“ mit 8."
+  ],
+  "trumpsH": "Andere Trümpfe",
+  "trumpsLead": "Diese Regeln drehen an der Spitze der Trumpfreihe.",
+  "trumpsItems": [
+    "<strong>Zweite Dulle sticht die erste:</strong> Fallen beide Herz-10 in einen Stich, gewinnt die zweite. Viele Runden nehmen den letzten Stich davon aus.",
+    "<strong>Schweinchen:</strong> Hat jemand beide Karo-Asse, werden sie zu den höchsten Trümpfen. Klärt, ob das vor dem Spiel oder erst beim Ausspielen angesagt wird.",
+    "<strong>Superschweinchen:</strong> In manchen Runden stechen danach auch beide Karo-Neunen in einer Hand, sogar die Schweinchen.",
+    "<strong>Ohne Dullen:</strong> Die Herz-10 ist eine normale Herz-Karte. Damit wird das Spiel leichter zu lernen."
+  ],
+  "handsH": "Schlechte Karten: Armut, Hochzeit und Schmeißen",
+  "handsLead": "Mit schwachen Karten muss niemand hilflos zusehen.",
+  "handsItems": [
+    "<strong>Armut:</strong> Mit höchstens drei Trümpfen darfst du sie verdeckt anbieten. Wer sie nimmt, wird dein Partner und gibt gleich viele Karten zurück.",
+    "<strong>Armut lehnt jeder ab:</strong> Dann wird neu gegeben.",
+    "<strong>Hochzeit mit Bedingung:</strong> Statt des ersten fremden Stichs könnt ihr vereinbaren, dass nur ein Stich in einer Fehlfarbe zählt.",
+    "<strong>Schmeißen:</strong> Mit fünf oder mehr Neunen darf neu gegeben werden. Manche Runden erlauben das auch bei fünf Königen."
+  ],
+  "pointsH": "Sonderpunkte, Bock und Solo",
+  "pointsLead": "Hier geht es nur um die Abrechnung.",
+  "pointsItems": [
+    "<strong>Karlchen gefangen:</strong> Sticht jemand den Kreuz-Buben im letzten Stich, bekommt seine Partei den Punkt.",
+    "<strong>Fuchs am Ende:</strong> Gewinnt das Karo-Ass selbst den letzten Stich, gibt es dafür einen Punkt.",
+    "<strong>Bockrunde:</strong> Nach bestimmten Ereignissen zählen die nächsten vier Spiele doppelt, zum Beispiel nach 120 zu 120.",
+    "<strong>Pflichtsolo:</strong> Jeder muss im Lauf des Abends ein Solo spielen. Bei Turnieren ist das eines in 24 Spielen."
+  ],
+  "agreeH": "Vor dem ersten Geben klären",
+  "agreeLead": "Mit diesen Fragen seid ihr in einer Minute durch.",
+  "agreeItems": [
+    "Mit oder ohne Neunen?",
+    "Welche Dulle sticht?",
+    "Gibt es Schweinchen, und wann werden sie angesagt?",
+    "Sind Armut und Schmeißen erlaubt?",
+    "Spielt ihr Bockrunden, und was löst sie aus?"
+  ],
+  "ctaMoreH": "Begriffe und Einstieg",
+  "ctaMoreP": "Was die Wörter am Tisch bedeuten und wie Neulinge reinkommen.",
+  "ctaMoreBtn": "Mehr zu Doppelkopf"
+}

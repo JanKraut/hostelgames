@@ -1,0 +1,62 @@
+{
+  "h1": "More on Asshole",
+  "h1sub": "House rules, variations & names",
+  "sub": "Hardly any card game is played in so many ways. Here is a rule set every group can agree on, plus variations with more tactics and tips for other numbers of players.",
+  "aboutH": "What is the Asshole card game?",
+  "aboutLead": "This is the German version of President: get rid of your cards, become king and make last place hand over their best cards.",
+  "aboutItems": [
+    "<strong>A game over several rounds:</strong> the card swap between rounds creates the pecking order that everything revolves around.",
+    "<strong>Faster with 32 cards:</strong> there are only eight ranks. Pairs and triples come up all the time, and counting cards pays off.",
+    "<strong>The name says it all:</strong> last place shuffles, deals and puts up with the jokes. For something nicer, say king and beggar."
+  ],
+  "hostelH": "Asshole in a hostel: one rule set for everyone",
+  "hostelLead": "With people from several countries at the table, settle these four points. After that anyone can join.",
+  "hostelItems": [
+    "<strong>Which deck?</strong> Up to 5 people use 32 cards (7 to ace), from 6 people all 52. Say which card is on top.",
+    "<strong>Passing does not lock you out:</strong> that way nobody sits around for long.",
+    "<strong>The asshole hands over two cards, the vice asshole one:</strong> they must be the highest. The steps are in our <a href=\"https://hostelgames.com/guide/asshole-which-cards-to-give-away/\">article on the swap</a>.",
+    "<strong>One extra rule at most:</strong> the bomb is the quickest to explain, because four of a kind wins any trick."
+  ],
+  "advancedH": "Variations with more tactics",
+  "advancedLead": "With these rules good planning counts for more than good cards.",
+  "advancedItems": [
+    "<strong>10 high:</strong> the order becomes 7, 8, 9, jack, queen, king, 10, ace. People who know Skat or Schafkopf have an edge here.",
+    "<strong>Equal cards skip:</strong> play the same rank and the next person is skipped. Pairs become a tool against the leader.",
+    "<strong>No ace at the end:</strong> go out with an ace and you are the asshole. You have to use your highest cards in time.",
+    "<strong>Keep revolution and bomb apart:</strong> decide whether four of a kind only wins the trick or also flips the order. Both together make for a very wild round."
+  ],
+  "playersH": "Asshole with three or with a crowd",
+  "playersLead": "It is most fun with four to six people.",
+  "playersItems": [
+    "<strong>Three players:</strong> there is a king, a citizen and an asshole. Agree whether one or two cards are swapped. One card keeps it more even.",
+    "<strong>Four players:</strong> everyone has a rank, there are no citizens.",
+    "<strong>6 to 8 players:</strong> use all 52 cards, otherwise everyone only gets four to six.",
+    "<strong>Two players:</strong> it does not work well because the ranks are missing. Try Mau-Mau or Cabo instead."
+  ],
+  "namesH": "Other names and related games",
+  "namesLead": "If someone knows the game from another country, they probably call it one of these:",
+  "namesItems": [
+    "<strong>President, Scum, Capitalism:</strong> English names, usually with 52 cards and the 2 on top.",
+    "<strong>Trou du cul:</strong> the name in France.",
+    "<strong>Einer ist immer der Arsch:</strong> another German name for the same idea.",
+    "<strong>The Great Dalmuti:</strong> a shop version with its own deck."
+  ],
+  "faq": [
+    {
+      "q": "Is Asshole the same as President?",
+      "a": "At heart, yes. In Germany it is mostly played with 32 cards and the ace on top, internationally with 52 cards and the 2 on top."
+    },
+    {
+      "q": "Who leads in the second round?",
+      "a": "The asshole in our rules. They can lose low cards before things get serious. In President it is usually the President."
+    },
+    {
+      "q": "Can you play Asshole as a drinking game?",
+      "a": "Yes. Usually the king hands out sips and the asshole pours. Stick to small sips, and nobody has to drink alcohol."
+    },
+    {
+      "q": "What do you call it when kids play?",
+      "a": "“King and beggar” works well. The rules stay the same, only the names of the ranks change."
+    }
+  ]
+}

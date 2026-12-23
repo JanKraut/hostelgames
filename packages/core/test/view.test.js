@@ -163,6 +163,14 @@ test("page tabs follow pages in game.json, play last, none with one page", () =>
   assert.deepEqual(pageTabs({ pages: ["rules"] }, t, {}, "/", ""), []);
 });
 
+test("page tabs: more is called navMore, variants has no tab, a language without the page shows none", () => {
+  const t = { pgRules: "Rules", pgStrategy: "Strategy", navMore: "More" };
+  const game = { pages: ["rules", "strategy", "more", "variants"], pageLanguages: { more: ["en", "de"], variants: ["en", "de"] } };
+  const labels = (code) => pageTabs(game, t, {}, "/", "", code).map((tab) => tab.label);
+  assert.deepEqual(labels("de"), ["Rules", "Strategy", "More"]);
+  assert.deepEqual(labels("fr"), ["Rules", "Strategy"]);
+});
+
 test("menu categories", () => {
   const cats = menuCategories([{ key: "dice", href: "/dice/" }], { navDice: "Dice games" });
   assert.deepEqual(cats, [{ href: "/dice/", emoji: "🎲", label: "Dice games" }]);

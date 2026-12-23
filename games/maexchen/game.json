@@ -4,7 +4,7 @@
   "category": "dice",
   "status": "draft",
   "languages": ["en", "de"],
-  "pages": ["rules", "strategy", "quickstart"],
+  "pages": ["rules", "strategy", "quickstart", "more"],
   "sections": [
     { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": "setupList" }] },
     { "id": "values", "h": "valuesH", "lead": "valuesLead", "content": [
@@ -25,6 +25,14 @@
     { "id": "announce", "h": "announceH", "lead": "announceLead", "content": [{ "strats": "announceItems" }] },
     { "id": "doubt", "h": "doubtH", "lead": "doubtLead", "content": [{ "strats": "doubtItems" }] },
     "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
   ],
   "quickstart": {
     "content": [

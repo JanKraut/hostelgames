@@ -20,7 +20,7 @@ const t = lang.t;
 const nt = nav.t(lang.code);
 const game = site.game;
 const here = subpath || "";
-const tabs = game ? pageTabs(game, t, nt, lang.path, here) : [];
+const tabs = game ? pageTabs(game, t, nt, lang.path, here, lang.code) : [];
 const links = game ? nav.links(lang.code) : null;
 const chevron = `<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 ---

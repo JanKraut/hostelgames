@@ -1,0 +1,63 @@
+{
+  "h1": "Mehr zu Mäxchen",
+  "h1sub": "Meiern, Varianten & Namen",
+  "sub": "Meiern, Lügenmax oder Mia: Das Bluffspiel mit zwei Würfeln heißt überall anders. Hier stehen ein Regelset für gemischte Runden und Varianten, die mehr Nerven kosten.",
+  "aboutH": "Was ist Mäxchen?",
+  "aboutLead": "Mäxchen ist ein Bluffspiel mit zwei Würfeln und einem Becher. Du sagst an, was angeblich darunter liegt, und die nächste Person glaubt dir oder nicht.",
+  "aboutItems": [
+    "<strong>Lügen gehört dazu:</strong> Früher oder später musst du bluffen, weil jede Ansage höher sein muss als die vorige.",
+    "<strong>Die Rangfolge ist der Trick:</strong> Ausgerechnet 2 und 1 bilden den höchsten Wurf. Das überrascht jeden, der es zum ersten Mal spielt.",
+    "<strong>Schnell aufgebaut:</strong> Becher, zwei Würfel, ein Bierdeckel. Mehr braucht ihr nicht."
+  ],
+  "hostelH": "Mäxchen im Hostel: ein Regelset für alle",
+  "hostelLead": "Zahlen in einer fremden Sprache anzusagen ist der halbe Spaß. Einigt euch vorher auf diese vier Punkte.",
+  "hostelItems": [
+    "<strong>Ziffern einzeln ansagen:</strong> „Fünf, drei“ statt „dreiundfünfzig“. Im Deutschen drehen sich die Zahlen sonst um, und das verwirrt alle anderen.",
+    "<strong>Drei Leben statt sechs:</strong> So ist eine Partie in 10 Minuten vorbei, und Neue können bald einsteigen.",
+    "<strong>Ein geglaubtes Mäxchen kostet ein Leben:</strong> Wer nicht aufdeckt, gibt nach und startet die nächste Runde.",
+    "<strong>Rangfolge auf den Tisch:</strong> Legt die <a href=\"../quickstart/\">Kurzanleitung</a> auf einem Handy in die Mitte, bis alle sie kennen."
+  ],
+  "advancedH": "Varianten mit mehr Taktik",
+  "advancedLead": "Mit diesen Regeln wird aus reinem Glück ein echtes Pokergesicht-Spiel.",
+  "advancedItems": [
+    "<strong>Weitergeben ohne Würfeln:</strong> Du sagst nur etwas Höheres an und lässt die Würfel liegen. Wer aufdeckt, sieht den Wurf, der schon mehrere Hände durchlaufen hat.",
+    "<strong>Bis zu drei Würfe:</strong> Du darfst heimlich neu würfeln, musst aber sagen, wie oft. Wer dreimal würfelt, macht sich verdächtig.",
+    "<strong>Ein Mäxchen offen zeigen:</strong> Wer es wirklich würfelt, darf den Becher heben und ist für diese Runde fertig.",
+    "<strong>Strafen sammeln statt Leben verlieren:</strong> Jeder Fehler bringt ein Streichholz. Wer zuerst fünf hat, verliert die Partie."
+  ],
+  "playersH": "Mäxchen zu zweit oder in großer Runde",
+  "playersLead": "Das Spiel lebt davon, dass die Ansagen steigen, bevor der Becher zurückkommt.",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> Jede Lüge kommt sofort zu dir zurück. Spielt mit mehr Leben, zum Beispiel zehn.",
+    "<strong>4 bis 8 Leute:</strong> die beste Größe. Bis der Becher wieder da ist, sind die Ansagen schon hoch.",
+    "<strong>Ab 9 Leuten:</strong> Bildet zwei Runden. Die jeweils Letzten mit Leben spielen am Ende das Finale.",
+    "<strong>Ohne Becher:</strong> Eine blickdichte Tasse oder die hohle Hand geht auch, solange niemand die Würfel sieht."
+  ],
+  "namesH": "Andere Namen und verwandte Spiele",
+  "namesLead": "Kaum ein Würfelspiel hat so viele Namen.",
+  "namesItems": [
+    "<strong>Meiern, Mäxle, Meier:</strong> regionale Namen in Deutschland, Österreich und der Schweiz.",
+    "<strong>Lügenmax, Lügenmäxchen, Schummelmax:</strong> Namen, die das Bluffen schon verraten.",
+    "<strong>Meyer und Mia:</strong> die dänische Fassung und der international gebräuchliche Name.",
+    "<strong>Schocken:</strong> ein eigenes Spiel mit drei Würfeln. In der Region Aachen heißt es verwirrenderweise ebenfalls Meiern.",
+    "<strong>Liar’s Dice:</strong> ein Verwandter, bei dem jeder fünf eigene Würfel hat."
+  ],
+  "faq": [
+    {
+      "q": "Warum ist 21 der höchste Wurf?",
+      "a": "Dafür gibt es keine belegte Erklärung. Die Ausnahme macht das Spiel aus: Sie gibt zwei der kleinsten Zahlen die größte Macht."
+    },
+    {
+      "q": "Darf ich weniger ansagen, als ich gewürfelt habe?",
+      "a": "Ja, solange die Ansage höher ist als die vorige. Wer aufdeckt, verliert trotzdem, weil dein Wurf mindestens so hoch ist."
+    },
+    {
+      "q": "Wie wahrscheinlich ist ein Mäxchen?",
+      "a": "2 von 36 Würfen, also knapp 6 Prozent. Jeder Pasch kommt nur halb so oft vor."
+    },
+    {
+      "q": "Wo stehen die Trinkregeln?",
+      "a": "Mäxchen als Trinkspiel hat bei uns eine eigene Seite. Die Würfelregeln sind dieselben, nur die Strafe ist eine andere."
+    }
+  ]
+}

@@ -41,13 +41,16 @@ test("hub on hostelgames.com includes its own pages and live games without own d
   assert.match(xml, /<loc>https:\/\/hostelgames\.com\/kniffel\/de\/scoresheet\/<\/loc>/);
   assert.match(xml, /<xhtml:link rel="alternate" hreflang="pt-BR" href="https:\/\/hostelgames\.com\/kniffel\/pt-br\/strategy\/"\/>/);
   assert.match(xml, /<xhtml:link rel="alternate" hreflang="x-default" href="https:\/\/hostelgames\.com\/kniffel\/scoresheet\/"\/>/);
+  // "Mehr" page of Kniffel only in the languages from "pageLanguages"
+  assert.match(xml, /<loc>https:\/\/hostelgames\.com\/kniffel\/de\/more\/<\/loc>/);
+  assert.doesNotMatch(xml, /kniffel\/fr\/more\//);
   // Games with their own domain or still draft must not be in the hub sitemap
   assert.doesNotMatch(xml, /shithead/);
   assert.doesNotMatch(xml, /kingscup/);
   assert.doesNotMatch(xml, /maumau/);
   assert.doesNotMatch(xml, /asshole/);
 
-  const expectedCount = languages.length + hostedGames.reduce((sum, g) => sum + g.pages.length * g.languages.length, 0);
+  const expectedCount = languages.length + hostedGames.reduce((sum, g) => sum + g.pages.reduce((n, page) => n + (g.pageLanguages?.[page] ?? g.languages).length, 0), 0);
   assert.equal((xml.match(/<url>/g) ?? []).length, expectedCount);
 });
 

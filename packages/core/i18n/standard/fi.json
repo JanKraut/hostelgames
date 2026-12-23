@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Avaa lunttilappu",
     "ctaRulesP": "Lue ensin kaikki säännöt, esimerkit ja muunnelmat."
   },
+  "more": {
+    "nav": {
+      "about": "Pelistä",
+      "hostel": "Hostellisäännöt",
+      "advanced": "Edistyneille",
+      "players": "Pelaajat",
+      "names": "Nimet",
+      "faq": "UKK"
+    }
+  },
   "quick": {
     "ctaStratH": "Pelaa paremmin",
     "ctaStratBtn": "Strategiaan",

@@ -2,7 +2,8 @@
 // Language menu: plain links to the same page in every language. The button shows the flag and the
 // short code (DE, EN …), the list the full names. Part of the top row (SiteHead.astro).
 // Folder of the page: subpath (the same in every language), or subpaths = { code: folder } for pages
-// whose folder is translated (hub pages, e.g. "wer-faengt-an/").
+// whose folder is translated (hub pages, e.g. "wer-faengt-an/") and for game pages some languages don't have
+// yet ("" = their rules page, lib/routes.js gameRoutes).
 import Flag from "./Flag.astro";
 import { languageLinks } from "../lib/view.js";
 const { languages, lang, subpath, subpaths, withPrefix } = Astro.locals.hg;

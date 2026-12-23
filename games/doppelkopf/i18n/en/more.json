@@ -1,0 +1,65 @@
+{
+  "h1": "More on Doppelkopf",
+  "h1sub": "First steps, terms & relatives",
+  "sub": "Every card twice, secret partners and plenty of words nobody explains: here is a way in for beginners, the key terms and solutions for other numbers of players.",
+  "aboutH": "What is Doppelkopf?",
+  "aboutLead": "Doppelkopf is a trick-taking game for four people with a double set of cards. It is two against two, but at first nobody knows who belongs together.",
+  "aboutItems": [
+    "<strong>Related to Schafkopf:</strong> queens and jacks are trumps here too. The double set of cards and the secret partners are new.",
+    "<strong>Official rules since the 1980s:</strong> the German Doppelkopf Association was founded in 1982 and publishes the tournament rules.",
+    "<strong>Different in every group:</strong> hardly anyone plays by the exact tournament rules at home. House rules are part of it."
+  ],
+  "hostelH": "Doppelkopf in a hostel: how beginners learn it",
+  "hostelLead": "Pick a quiet evening and leave out everything extra at first.",
+  "hostelItems": [
+    "<strong>No announcements or solos at first:</strong> only play normal games until the trumps have sunk in.",
+    "<strong>Remember the trumps:</strong> 10 of hearts, queens, jacks, then diamonds. Among queens and jacks it goes clubs, spades, hearts, diamonds.",
+    "<strong>The first two games face up:</strong> after each trick, say who won it and why.",
+    "<strong>Cards from two decks:</strong> take out everything from 2 to 8 from two normal decks. Exactly 48 cards are left."
+  ],
+  "advancedH": "Terms you hear at the table",
+  "advancedLead": "These words get you through any round.",
+  "advancedItems": [
+    "<strong>Fuchs (fox):</strong> the ace of diamonds. Lose it to the opponents and they get an extra point.",
+    "<strong>Karlchen:</strong> the jack of clubs when it wins the last trick.",
+    "<strong>Gegen die Alten:</strong> an extra point for Kontra, because Re should have the edge with the queens of clubs.",
+    "<strong>Skipping levels:</strong> you may say “no 60” straight away if “Re” and “no 90” would still be allowed at that moment. All levels then count.",
+    "<strong>Compulsory and voluntary solo:</strong> in tournaments everyone plays one compulsory solo and leads to it themselves. In every other solo the player to the dealer’s left leads as usual."
+  ],
+  "playersH": "Doppelkopf with three, five or more",
+  "playersLead": "Four is the right number. This is how it works anyway:",
+  "playersItems": [
+    "<strong>Three players:</strong> better play Skat. Doppelkopf lives off its secret partners, and with three there are none.",
+    "<strong>Five players:</strong> the dealer sits out and keeps score.",
+    "<strong>Six or seven players:</strong> two or three people take turns sitting out, or you split up into Doppelkopf and another game.",
+    "<strong>More house rules:</strong> Schweinchen, Armut, Bock rounds and the others are listed under <a href=\"../variants/\">Doppelkopf variants</a>."
+  ],
+  "namesH": "Related games",
+  "namesLead": "These games share card points, trumps or both with Doppelkopf.",
+  "namesItems": [
+    "<strong>Schafkopf:</strong> the Bavarian counterpart with 32 cards and a called partner.",
+    "<strong>Skat:</strong> three players, one against two.",
+    "<strong>Doko:</strong> simply the short form of Doppelkopf."
+  ],
+  "faq": [
+    {
+      "q": "Do you play Doppelkopf with or without nines?",
+      "a": "Officially with them, so with 48 cards. Many private groups leave out the nines and play with 40."
+    },
+    {
+      "q": "Who wins at 120 to 120?",
+      "a": "Kontra. Re needs 121 points. If only Kontra was announced, it is the other way round."
+    },
+    {
+      "q": "Do I have to announce a Hochzeit?",
+      "a": "No. If you keep quiet with both queens of clubs, you play alone against three. That is called a silent solo."
+    },
+    {
+      "q": "How long does a game take?",
+      "a": "A single game takes about five minutes. A tournament round has 24 games."
+    }
+  ],
+  "ctaVariantsH": "All special rules",
+  "ctaVariantsP": "Schweinchen, Armut, Bock rounds and more, sorted and explained.",
+  "ctaVariantsBtn": "Go to the variants"
+}

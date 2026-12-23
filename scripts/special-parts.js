@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { readAstro, specialParts } from "../packages/core/lib/astro-source.js";
 import games, { PAGES, ROOT } from "../packages/core/lib/games.js";
 import { figuresOf } from "../packages/core/lib/content.js";
+import { CONTENT_PAGES } from "../packages/core/lib/routes.js";
 
 const FILE = new URL("docs/sonderfaelle.md", ROOT);
 
@@ -23,8 +24,7 @@ function kinds(file) {
   }
   return found;
 }
-const CONTENT_PAGES = ["rules", "strategy", "quickstart"];
-const PAGE_NAMES = { rules: "Regeln", strategy: "Strategie", quickstart: "Kurzanleitung" };
+const PAGE_NAMES = { rules: "Regeln", strategy: "Strategie", quickstart: "Kurzanleitung", more: "Mehr", variants: "Varianten" };
 
 export function overview(list = games()) {
   const rows = [];
@@ -46,8 +46,8 @@ export function overview(list = games()) {
     "",
     "Erzeugt aus den `game.json`-Dateien (`npm run readme`, geprüft von `npm run check`), nicht von Hand ändern.",
     "",
-    "Regeln, Strategie und Kurzanleitung eines Spiels entstehen aus seinem Inhalt in der `game.json`",
-    "(`sections`, `strategySections`, `quickstart`; Aufbau: `packages/core/lib/content.js`). Was nicht aus den",
+    "Regeln, Strategie, Kurzanleitung, Mehr und Varianten eines Spiels entstehen aus seinem Inhalt in der `game.json`",
+    "(`sections`, `strategySections`, `quickstart`, `moreSections`, `variantsSections`; Aufbau: `packages/core/lib/content.js`). Was nicht aus den",
     "Standard-Bausteinen entsteht, ist ein Sonderfall: `{ \"figure\": \"<name>\" }` in der `game.json` zeigt den Teil",
     "`{name === \"<name>\" && …}` der Seitendatei des Spiels (`figures/<seite>.astro`). Ein Spiel ohne Sonderfälle auf einer",
     "Seite hat keine Seitendatei.",

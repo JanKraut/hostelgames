@@ -26,6 +26,12 @@ test("quick start: rules, then score sheet or strategy; tools: rules and quick s
   assert.deepEqual(nextTargets("play", [...ALL, "play"]), ["rules", "quickstart"]);
 });
 
+test("more: variants first, then rules and strategy; variants: rules, then more", () => {
+  assert.deepEqual(nextTargets("more", [...ALL, "more"]), ["rules", "strategy"]);
+  assert.deepEqual(nextTargets("more", [...ALL, "more", "variants"]), ["variants", "rules"]);
+  assert.deepEqual(nextTargets("variants", [...ALL, "more", "variants"]), ["rules", "more"]);
+});
+
 test("texts: the page's own first, then the standard texts, then the other pages; missing text = error", () => {
   const t = {
     strategy: { ctaRulesH: "Strategy: rules", ctaQuickP: "Quick from the strategy page" },
