@@ -66,6 +66,13 @@ export function folderOf(domain, file = "") {
   return folder;
 }
 
+/** President and Arschloch are the same idea with a different deck. In German people look for Arschloch, everywhere else
+ *  for President – so wherever only one of them has a place (menus, footer), each language shows its own. */
+const LOCAL_GAMES = { de: { president: "asshole" } };
+
+/** The game a language shows in the place of `slug` in a hand-picked list ("Popular"): find(localGame("president", "de")). */
+export const localGame = (slug, code) => LOCAL_GAMES[code]?.[slug] ?? slug;
+
 /** Each page a game can have and its file in the game's folder: the content pages (rules, strategy, quick start,
  *  more, variants) are built from game.json, their file only holds the special parts (optional); the tools are pages of their own. */
 export const PAGES = {

@@ -3,11 +3,11 @@
   "tagline": "Als Erster alle Karten loswerden, President werden – und den Bettler seine besten Karten abgeben lassen",
   "sub": "Der Hostel-Klassiker: Werde deine Karten schnell los, steig ganz nach oben – und lass den Bettler seine besten Karten abgeben.",
   "seo": {
-    "rulesT": "President – Kartenspiel-Regeln und Anleitung",
-    "rulesD": "So spielt man President (Scum): Austeilen, Einzelkarten und Paare, die Ränge vom Präsidenten bis zum Bettler, der Kartentausch und beliebte Hausregeln.",
+    "rulesT": "President Regeln: internationale Version, 52 Karten",
+    "rulesD": "So spielt man President (Scum), die internationale Version von Arschloch: 52 Karten, die 2 ist am höchsten, dazu Ränge, Kartentausch und Hausregeln.",
     "strategyT": "President Strategie: Tipps, um Präsident zu werden",
     "strategyD": "Der President-Strategie-Guide: richtig tauschen, das Ausspiel kontrollieren, Paare und 2er klug einsetzen und aus dem Bettler-Rang aufsteigen.",
-    "quickT": "President Quickstart – Spickzettel und Kartenfolge",
+    "quickT": "President Spickzettel: Kartenfolge, Ränge und Tausch",
     "quickD": "President auf einen Blick: Überbieten, Kartenfolge von 3 bis 2, Ränge und Kartentausch zwischen Präsident und Bettler auf einem Bildschirm.",
     "moreT": "President: Hausregeln, Varianten & Namen (Scum)",
     "moreD": "President für Fortgeschrittene: ein Regelset fürs Hostel, Revolution und andere Hausregeln, Spielen zu dritt oder mit zwei Decks, Namen wie Scum und FAQ."
@@ -21,7 +21,7 @@
     "similar": "Arschloch, Shithead, Big Two",
     "gearN": "52 Karten (ohne Joker)",
     "gearAlt": "Ein normales Kartenspiel mit 52 Karten",
-    "intro": "President ist das internationale Stich- und Ablegespiel aus Hostels und WGs weltweit: Wer zuerst alle Karten ablegt, wird Präsident – der Bettler gibt in der nächsten Runde seine stärksten Karten ab. Einfache Regeln, große Comebacks."
+    "intro": "President ist die internationale Version von Arschloch und wird in Hostels und WGs auf der ganzen Welt gespielt: Wer zuerst alle Karten ablegt, wird Präsident – der Bettler gibt in der nächsten Runde seine stärksten Karten ab. Einfache Regeln, große Comebacks."
   },
   "goal": "<strong>Ziel:</strong> Spiel als Erster alle deine Karten aus. Wer zuerst fertig ist, wird in der nächsten Runde Präsident – wer zuletzt noch Karten hat, wird Bettler."
 }

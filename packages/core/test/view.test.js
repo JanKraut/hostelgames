@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   CORE_FONTS,
+  gameNoteParts,
   gearParts,
   alternateLinks,
   breadcrumbList,
@@ -253,4 +254,14 @@ test("gearParts: [text](dice) to the hub, [text](sheet) to the own score sheet o
   ]);
   assert.deepEqual(gearParts("52 cards", { game: { pages: ["rules"] }, home, hub }), [{ text: "52 cards", href: null }]);
   assert.throws(() => gearParts("[cup](drinks)", { game: {}, home, hub }), /unknown link/);
+});
+
+test("gameNoteParts: a link only to a game the site shows", () => {
+  const hrefOf = (slug) => (slug === "president" ? "https://hostelgames.com/president/" : undefined);
+  assert.deepEqual(gameNoteParts("Read the [President rules](president).", hrefOf), [
+    { text: "Read the ", href: null },
+    { text: "President rules", href: "https://hostelgames.com/president/" },
+    { text: ".", href: null },
+  ]);
+  assert.deepEqual(gameNoteParts("[Mäxchen](maexchen-trinkspiel)", hrefOf), [{ text: "Mäxchen", href: null }]);
 });

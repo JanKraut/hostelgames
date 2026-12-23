@@ -46,6 +46,7 @@ export { default as Finesse } from "./Finesse.astro";
 export { default as Flag } from "./Flag.astro";
 export { default as GameFooter } from "./GameFooter.astro";
 export { default as GameHeadNotFound } from "./GameHeadNotFound.astro";
+export { default as GameNote } from "./GameNote.astro";
 export { default as GameLogo } from "./GameLogo.astro";
 export { default as GameSectionBar } from "./GameSectionBar.astro";
 export { default as HandPoints } from "./HandPoints.astro";

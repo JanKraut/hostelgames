@@ -6,7 +6,7 @@
   "languages": ["en", "de"],
   "pages": ["rules", "strategy", "quickstart", "more"],
   "sections": [
-    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "figure": "decks" }, { "sub": "rankH" }, { "lead": "rankLead" }, { "figure": "ranks" }, { "p": "rankP" }, { "sub": "dealH" }, { "p": "dealP" }] },
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "game": "siblingP" }, { "figure": "decks" }, { "sub": "rankH" }, { "lead": "rankLead" }, { "figure": "ranks" }, { "p": "rankP" }, { "sub": "dealH" }, { "p": "dealP" }] },
     { "id": "how-to-play", "h": "playH", "content": [{ "sub": "startH" }, { "p": "startP" }, { "sub": "turnH" }, { "steps": "playS" }, { "figure": "check" }, { "sub": "trickH" }, { "p": "trickP" }, { "figure": "trick" }, { "sub": "outH" }, { "p": "outP" }] },
     { "id": "scoring", "h": "ranksH", "lead": "ranksLead", "content": [{ "figure": "rankLadder" }, { "p": "ranksP" }, { "sub": "endH" }, { "p": "endP" }, { "sub": "gameH" }, { "p": "gameP" }] },
     { "id": "swap", "h": "swH", "lead": "swLead", "content": [{ "figure": "swapCards" }, { "steps": "swapS" }, { "p": "swWhy" }] },

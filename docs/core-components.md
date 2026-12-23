@@ -20,7 +20,7 @@ Sonderfälle: `docs/sonderfaelle.md`.
 ```
 
 - Abschnitt: `id` (Anker), `h` (Überschrift), optional `lead`; Standardabschnitte als Text: `variants`, `faq`, `practice` (Quiz), `mistakes` (Strategie).
-- Bausteine: `p`, `lead`, `note` (`p.note`), `warn` (`p.notup`), `sub` (`h3.sub`), `list` (`ul.rules`: Key einer Textliste wie `"setupList"`, oder Liste einzelner Keys), `steps`, `strats`, `figure`.
+- Bausteine: `p`, `lead`, `note` (`p.note`), `warn` (`p.notup`), `game` (Hinweis auf ein anderes Spiel, `GameNote`: `[Text](slug)` im Text wird nur zum Link, wenn die Seite das Spiel zeigt), `sub` (`h3.sub`), `list` (`ul.rules`: Key einer Textliste wie `"setupList"`, oder Liste einzelner Keys), `steps`, `strats`, `figure`.
 - Kurzanleitung: `rule` (`[überschrift, text]` + `icon`), `block` (Überschrift, optional `text`, `content` mit `p`, `note`, `figure`), `figure`; `"two": false` = eine Spalte.
 - Keys gelten in den Texten der Seite (`rules`, `strategy`, `quick`, `more`, `variants`), auch mit Punkten (`phases.0.h`); `/` am Anfang = ab oberster Ebene (`/rules.winH`, `/goal`).
 - Im JSON nur Text-Keys und Bausteinnamen – keine Bedingungen, Klassen oder HTML. Alles andere ist ein Sonderfall.

@@ -1,9 +1,11 @@
 ---
 slug: asshole-que-cartas-hay-que-entregar
-title: "Asshole: ¿qué cartas hay que entregar?"
-description: "El Asshole entrega al King sus dos cartas más altas, el Vice Asshole entrega al Vice King la más alta, y a cambio reciben cartas que elige el otro. Cómo funciona el intercambio con 3, 4 o más jugadores."
+title: "President y Asshole: ¿qué cartas hay que entregar?"
+description: "El último entrega al primero sus dos cartas más altas y recibe dos cualesquiera. Así funciona el intercambio en President, Scum y Asshole con 3, 4 o más jugadores."
 ---
 **Respuesta corta:** Al empezar cada nueva ronda, el **Asshole entrega al King sus 2 cartas más altas** y el **Vice Asshole entrega al Vice King su carta más alta**. A cambio, el King devuelve 2 cartas y el Vice King 1 carta, las que quieran, normalmente las más bajas. Los Citizens no intercambian.
+
+En **President** el intercambio es igual, solo cambian los nombres: el **Scum entrega 2 cartas al President** y el **Vice-Scum entrega 1 al Vice-President**. Esta página usa los nombres de Asshole, la versión alemana.
 
 ## El intercambio paso a paso
 
@@ -32,4 +34,4 @@ El intercambio es lo que hace de Asshole algo más que un simple juego de cartas
 - **El King elige:** en lugar de recibir las cartas más altas, el King nombra un valor («¿Tienes un as?») y lo recibe si el Asshole lo tiene.
 - **Nuevos asientos:** después de cada ronda todos se sientan por orden de rango.
 
-Poneos de acuerdo antes del primer reparto. Todas las reglas están en la [página de reglas de Asshole](/asshole/). En **President** el intercambio funciona igual: el Scum entrega dos cartas al President y el Vice-Scum una al Vice-President: [reglas de President](/president/).
+Poneos de acuerdo antes del primer reparto. Todas las reglas están en nuestras páginas de [President](/president/), con 52 cartas, y de [Asshole](/asshole/), la versión alemana con 32 cartas.

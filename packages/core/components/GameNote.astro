@@ -1,0 +1,9 @@
+---
+// Hint to another game in a text of the page: "… lies die [President-Regeln](president)." – [text](slug) is a link if the
+// site shows that game, otherwise plain text (lib/view.js gameNoteParts).
+import { gameNoteParts } from "../lib/view.js";
+const { text } = Astro.props;
+const { lang, nav, withPrefix } = Astro.locals.hg;
+const parts = gameNoteParts(text, (slug) => nav.similar(lang.code, slug)[0]?.href);
+---
+<p class="note">{parts.map((p) => p.href ? <a href={withPrefix(p.href)}>{p.text}</a> : p.text)}</p>

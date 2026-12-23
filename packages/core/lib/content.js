@@ -17,6 +17,7 @@
 // Blocks of a section, in the order they stand on the page:
 //   { "p": key }        paragraph                      { "lead": key }   lead paragraph
 //   { "note": key }     small note (p.note)            { "warn": key }   highlighted note (p.notup)
+//   { "game": key }     note that leads to another game: "… [Arschloch-Regeln](asshole)." (GameNote.astro)
 //   { "sub": key }      sub heading (h3.sub; closer when it opens a section, see resolveBlocks)
 //   { "list": key }     list (ul.rules) of a list of texts, or { "list": [key …] } of single texts
 //   { "steps": key }    numbered steps (list of { h, p })
@@ -39,7 +40,7 @@ export const NAMESPACES = { rules: "rules", strategy: "strategy", more: "more", 
 /** Standard sections, written as a plain anchor. */
 export const STANDARD_SECTIONS = { rules: ["variants", "faq", "practice"], strategy: ["mistakes"], more: ["faq"], variants: [] };
 
-const SECTION_BLOCKS = ["p", "lead", "note", "warn", "sub", "list", "steps", "strats", "figure"];
+const SECTION_BLOCKS = ["p", "lead", "note", "warn", "game", "sub", "list", "steps", "strats", "figure"];
 const QUICK_BLOCKS = ["rule", "block", "figure"];
 const QUICK_INNER = ["p", "note", "figure"];
 

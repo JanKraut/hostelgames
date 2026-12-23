@@ -6,6 +6,7 @@
     "swap": "Card swap"
   },
   "setupLead": "You need one ordinary pack of cards, no jokers, and 3 to 8 players. Four to six is the most fun. In Germany the game is usually played with a 32-card Skat pack.",
+  "siblingP": "This is the German version, usually played with 32 cards. In most other countries the game is played with 52 cards, the 2 is the highest card, and it is called President or Scum. If that is the game you know, read the [President rules](president).",
   "deck1n": "3–5 players",
   "deck1": "32 cards (7 to ace)",
   "deck2n": "6–8 players",

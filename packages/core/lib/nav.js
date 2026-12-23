@@ -11,7 +11,7 @@
 // yet and points to the hub start page. Links to other games only name games the site may show: in the preview (GitHub Pages)
 // all of them, live only those with status "live" (see visibleGames).
 import { readFileSync } from "node:fs";
-import { CATEGORIES, ROOT, visibleGames } from "./games.js";
+import { CATEGORIES, ROOT, gameTitle, localGame, visibleGames } from "./games.js";
 import { readTexts } from "./texts.js";
 import { DEFAULT_LANGUAGE, LANGUAGES } from "./languages.js";
 import { HUB, PAGES_ORIGIN, PAGES_PREFIX } from "./site.js";
@@ -20,7 +20,7 @@ import { PAGES as HUB_REGISTER } from "../../../hub/lib/pages.js";
 /** The search in the header: markup and texts are there, switched on once it works. */
 export const SEARCH = false;
 
-/** Games under "Popular", in this order (slugs from games/). */
+/** Games under "Popular", in this order (slugs from games/); in German Arschloch instead of President (localGame). */
 export const POPULAR = ["shithead", "cabo", "cambio", "kingscup", "president"];
 
 const I18N = new URL("../i18n/", import.meta.url);
@@ -80,6 +80,9 @@ export function createNav(site, all = visibleGames(site)) {
 
   const normalize = (s) => s.trim().toLowerCase();
 
+  /** Name of a game in a language (Asshole / Arschloch); games without a folder (tests) keep their name. */
+  const nameOf = (game, code) => (game.dir ? gameTitle(game, code).name : game.name);
+
   /** Localized titles of a game (slug, name, alternateName, and h1 / name from its i18n files). */
   function aliasesOf(game, code) {
     const names = [game.slug, game.name, ...(game.alternateName ?? [])];
@@ -120,7 +123,7 @@ export function createNav(site, all = visibleGames(site)) {
     for (const slug of site.game?.related ?? []) {
       if (matchedSlugs.has(slug)) continue;
       const game = others.find((g) => g.slug === slug);
-      if (game) items.push({ name: game.name, href: gameUrl(game, code) });
+      if (game) items.push({ name: nameOf(game, code), href: gameUrl(game, code) });
     }
     return items;
   }
@@ -143,9 +146,9 @@ export function createNav(site, all = visibleGames(site)) {
         print: page("print") + printAnchor(site.game?.slug),
         random: others.map((game) => gameUrl(game, code)),
         categories: CATEGORIES.map((key) => ({ key, href: page(key) })),
-        popular: POPULAR.map((slug) => all.find((game) => game.slug === slug))
+        popular: POPULAR.map((slug) => all.find((game) => game.slug === localGame(slug, code)) ?? all.find((game) => game.slug === slug))
           .filter(Boolean)
-          .map((game) => ({ name: game.name, href: gameUrl(game, code), current: game.slug === site.game?.slug })),
+          .map((game) => ({ name: nameOf(game, code), href: gameUrl(game, code), current: game.slug === site.game?.slug })),
       };
     },
   };

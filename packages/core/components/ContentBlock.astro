@@ -1,6 +1,7 @@
 ---
 // One block of a section or of the cheat sheet (lib/content.js resolveBlocks). A figure renders the game's
 // figures/<page>.astro with its name (astro/page.astro puts that file in Astro.locals.hg.special).
+import GameNote from "./GameNote.astro";
 import Steps from "./Steps.astro";
 import StrategyTips from "./StrategyTips.astro";
 const { b } = Astro.props;
@@ -10,6 +11,7 @@ const Special = Astro.locals.hg.special;
 : b.type === "lead" ? <p class="lead"><Fragment set:html={b.text} /></p>
 : b.type === "note" ? <p class="note"><Fragment set:html={b.text} /></p>
 : b.type === "warn" ? <p class="notup"><Fragment set:html={b.text} /></p>
+: b.type === "game" ? <GameNote text={b.text} />
 : b.type === "sub" ? <h3 class={b.first ? "sub first" : "sub"}>{b.text}</h3>
 : b.type === "list" ? (
 <ul class="rules">

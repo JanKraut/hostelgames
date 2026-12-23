@@ -1,11 +1,13 @@
 ---
 slug: asshole-which-cards-to-give-away
-title: "Asshole: Which Cards Do You Have to Give Away?"
-description: "The Asshole hands the King their two highest cards, the Vice Asshole gives the Vice King their highest one – and gets cards of the other’s choice back. How the swap works with 3, 4 or more players."
+title: "President and Asshole: Which Cards Do You Give Away?"
+description: "Last place gives first place their two highest cards and gets any two back. How the card swap in President, Scum and Asshole works with 3, 4 or more players."
 date: 2026-12-12
 games: [asshole, president]
 ---
 **Short answer:** At the start of every new round the **Asshole gives the King their 2 highest cards**, and the **Vice Asshole gives the Vice King their 1 highest card**. In return the King gives back 2 cards and the Vice King 1 card – any cards they like, usually their lowest. Citizens don’t swap.
+
+In **President** the swap is the same, only the names differ: the **Scum gives the President 2 cards**, the **Vice-Scum gives the Vice-President 1**. This page uses the names from Asshole, the German version.
 
 ## The swap step by step
 
@@ -34,4 +36,4 @@ The swap is what makes Asshole more than a simple card game. The King gets two a
 - **The King picks:** instead of getting the highest cards, the King names a rank (“Do you have an ace?”) and gets it if the Asshole has one.
 - **New seats:** after every round everyone sits down in order of rank.
 
-Agree on these before the first deal. All the rules are on the [Asshole rules page](/asshole/). In **President** the swap works the same way: the Scum gives the President two cards, the Vice-Scum gives the Vice-President one – [President rules](/president/).
+Agree on these before the first deal. All the rules are on our pages for [President](/president/) with 52 cards and [Asshole](/asshole/), the German version with 32 cards.
