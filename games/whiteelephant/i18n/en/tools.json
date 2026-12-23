@@ -276,6 +276,12 @@
     "whatPh": "Elephant trousers",
     "endP": "One more thing, the <strong>Golden Backpack</strong>: who had the best story about their thing? On three, everyone points at one person."
   },
+  "alarm": {
+    "tap": "Your round is still going. Tap here once and you will hear the alarm on this page too.",
+    "run": "Your round is still going. The alarm rings here too.",
+    "rang": "The alarm has gone off! Everyone keeps what they have.",
+    "back": "To the game"
+  },
   "bomb": {
     "start": "Light the bomb",
     "stop": "Defuse it",
