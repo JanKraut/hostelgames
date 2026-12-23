@@ -6,7 +6,8 @@
   "category": "cards",
   "status": "live",
   "languages": ["en", "cs", "da", "de", "es", "es-419", "fr", "it", "nl", "nb", "pl", "pt", "pt-br", "fi", "sv"],
-  "pages": ["rules", "strategy", "quickstart", "play"],
+  "pages": ["rules", "strategy", "quickstart", "more", "play"],
+  "pageLanguages": { "more": ["en", "de"] },
   "sections": [
     { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "sub": "rankH" }, { "lead": "rankLead" }, { "figure": "ranks" }, { "p": "rankP" }, { "sub": "dealH" }, { "p": "dealP" }, { "figure": "setup" }, { "p": "setupP" }] },
     { "id": "swap", "h": "swH", "lead": "swLead", "content": [{ "figure": "swap" }, { "steps": "swapS" }, { "p": "swWhy" }] },
@@ -25,6 +26,16 @@
     { "id": "endgame", "h": "phases.2.h", "content": [{ "strats": "phases.2.items" }] },
     { "id": "using-special-cards", "h": "spH", "lead": "spLead", "content": [{ "figure": "usingSpecialCards" }] },
     "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "jokers", "h": "jokersH", "lead": "jokersLead", "content": [{ "list": "jokersItems" }] },
+    { "id": "penalties", "h": "penaltiesH", "lead": "penaltiesLead", "content": [{ "list": "penaltiesItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
   ],
   "quickstart": {
     "content": [
