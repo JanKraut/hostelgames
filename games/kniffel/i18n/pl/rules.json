@@ -84,7 +84,8 @@
     "<strong>W ciemno:</strong> Przed pierwszym rzutem ogłaszasz, o jakie pole grasz. Nie wyszło? Wpisujesz tam 0.",
     "<strong>Potrójny Kniffel:</strong> Każdy ma trzy kolumny; druga liczy się podwójnie, trzecia potrójnie. 39 rund – na długie wieczory.",
     "<strong>Oszczędzanie rzutów:</strong> Niewykorzystane rzuty możesz zachować na późniejszą turę (maksymalnie 3 łącznie).",
-    "<strong>Zasady Yatzy:</strong> Skandynawska odmiana ma dodatkowo Parę i Dwie pary, Mały strit to tylko 1‑2‑3‑4‑5 (15 punktów), Duży tylko 2‑3‑4‑5‑6 (20), a górny bonus wynosi 50."
+    "<strong>Zasady Yatzy:</strong> Skandynawska odmiana ma dodatkowo Parę i Dwie pary, Mały strit to tylko 1‑2‑3‑4‑5 (15 punktów), Duży tylko 2‑3‑4‑5‑6 (20), a górny bonus wynosi 50.",
+    "<strong>Kniffel Extreme:</strong> Wydanie Schmidt Spiele z sześcioma kośćmi, z których jedna ma dziesięć ścian, i 22 polami zamiast 13 – potrzebny jest do niego osobny bloczek."
   ],
   "faq": [
     {
@@ -114,6 +115,10 @@
     {
       "q": "Czy Kniffel to to samo co Yahtzee?",
       "a": "Prawie. Yahtzee to nazwa amerykańska, Yatzy skandynawska; pola są w zasadzie takie same, ale bonusy i strity nieco się różnią (zobacz <a href=\"#variants\">Warianty</a>). Kniffel i Yahtzee to także znaki towarowe komercyjnych gier w kości; ta strona wyjaśnia grę pięcioma zwykłymi kostkami."
+    },
+    {
+      "q": "Co się dzieje, gdy wyrzucę drugiego Kniffela?",
+      "a": "Według podstawowych zasad nie daje dodatkowych punktów: wpisujesz go w inne wolne pole, do którego pasuje – pole jego liczby, Trzy jednakowe, Cztery jednakowe lub Szansa. Z wariantami <strong>Dodatkowe Kniffele</strong> i <strong>Zasada jokera</strong> (zobacz <a href=\"#variants\">Warianty</a>) jest wart więcej."
     },
     {
       "q": "Jak grać lepiej w Kniffela?",

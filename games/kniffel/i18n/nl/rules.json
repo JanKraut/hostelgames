@@ -84,7 +84,8 @@
     "<strong>Blind:</strong> Voor je eerste worp zeg je voor welk vakje je speelt. Lukt het niet? Dan schrijf je daar een 0 op.",
     "<strong>Driedubbel Kniffel:</strong> Iedereen heeft drie kolommen; de tweede telt dubbel, de derde driedubbel. 39 rondes – voor lange avonden.",
     "<strong>Worpen opsparen:</strong> Worpen die je niet gebruikt, mag je bewaren voor een latere beurt (maximaal 3 in totaal).",
-    "<strong>Yatzy-regels:</strong> De Scandinavische versie heeft ook Eén paar en Twee paar, de Kleine straat is alleen 1‑2‑3‑4‑5 (15 punten), de Grote alleen 2‑3‑4‑5‑6 (20) en de bovenbonus is 50."
+    "<strong>Yatzy-regels:</strong> De Scandinavische versie heeft ook Eén paar en Twee paar, de Kleine straat is alleen 1‑2‑3‑4‑5 (15 punten), de Grote alleen 2‑3‑4‑5‑6 (20) en de bovenbonus is 50.",
+    "<strong>Kniffel Extreme:</strong> Een uitgave van Schmidt Spiele met zes dobbelstenen, waarvan één met tien zijden, en 22 vakken in plaats van 13 – daarvoor heb je een eigen scoreblok nodig."
   ],
   "faq": [
     {
@@ -114,6 +115,10 @@
     {
       "q": "Is Kniffel hetzelfde als Yahtzee?",
       "a": "Bijna. Yahtzee is de Amerikaanse naam, Yatzy de Scandinavische; de vakjes zijn in de basis gelijk, maar bonussen en straten verschillen een beetje (zie <a href=\"#variants\">Varianten</a>). Kniffel en Yahtzee zijn ook merknamen van commerciële dobbelspellen; deze pagina legt uit hoe je met vijf gewone dobbelstenen speelt."
+    },
+    {
+      "q": "Wat gebeurt er als ik een tweede Kniffel gooi?",
+      "a": "Volgens de basisregels levert hij geen extra punten op: je vult hem in een ander open vak in waar hij past – het vak van zijn getal, Drie gelijke, Vier gelijke of Kans. Met de varianten <strong>Extra Kniffels</strong> en <strong>Jokerregel</strong> (zie <a href=\"#variants\">Varianten</a>) is hij meer waard."
     },
     {
       "q": "Hoe word ik beter in Kniffel?",

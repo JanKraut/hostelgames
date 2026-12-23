@@ -84,7 +84,8 @@
     "<strong>À l’aveugle :</strong> avant ton premier lancer, annonce la case que tu vises. Raté ? Tu inscris 0 dedans.",
     "<strong>Triple Kniffel :</strong> chaque joueur a trois colonnes ; la deuxième compte double, la troisième triple. 39 tours – pour les longues soirées.",
     "<strong>Lancers économisés :</strong> les lancers non utilisés peuvent être gardés pour un tour suivant (3 au maximum au total).",
-    "<strong>Règles du Yatzy :</strong> la version scandinave ajoute Une paire et Deux paires, la Petite suite est uniquement 1‑2‑3‑4‑5 (15 points), la Grande uniquement 2‑3‑4‑5‑6 (20), et le bonus du haut vaut 50."
+    "<strong>Règles du Yatzy :</strong> la version scandinave ajoute Une paire et Deux paires, la Petite suite est uniquement 1‑2‑3‑4‑5 (15 points), la Grande uniquement 2‑3‑4‑5‑6 (20), et le bonus du haut vaut 50.",
+    "<strong>Kniffel Extreme :</strong> une édition de Schmidt Spiele avec six dés, dont un à dix faces, et 22 cases au lieu de 13 – il faut sa propre feuille de score."
   ],
   "faq": [
     {
@@ -114,6 +115,10 @@
     {
       "q": "Le Kniffel est-il identique au Yahtzee ?",
       "a": "Presque. Yahtzee est le nom américain, Yatzy le nom scandinave (et on connaît aussi le Yams en français) ; les cases sont quasiment les mêmes, mais les bonus et les suites diffèrent un peu (voir <a href=\"#variants\">Variantes</a>). Kniffel et Yahtzee sont aussi des marques commerciales de jeux de dés ; cette page explique comment jouer avec cinq dés ordinaires."
+    },
+    {
+      "q": "Que se passe-t-il si je fais un deuxième Kniffel ?",
+      "a": "Selon les règles de base, il ne rapporte pas de points en plus : tu l’inscris dans une autre case libre où il convient – la case de son chiffre, Brelan, Carré ou Chance. Avec les variantes <strong>Kniffel supplémentaires</strong> et <strong>Règle du joker</strong> (voir <a href=\"#variants\">Variantes</a>), il rapporte davantage."
     },
     {
       "q": "Comment devenir meilleur au Kniffel ?",

@@ -85,7 +85,8 @@
     "<strong>Blind:</strong> Vor dem ersten Wurf sagst du an, auf welches Feld du spielst. Klappt es nicht, steht dort eine 0.",
     "<strong>Dreifach-Kniffel:</strong> Jeder hat drei Spalten; die zweite zählt doppelt, die dritte dreifach. 39 Runden – für lange Abende.",
     "<strong>Würfe sparen:</strong> Nicht genutzte Würfe dürfen für einen späteren Zug aufgehoben werden (höchstens 3 insgesamt).",
-    "<strong>Yatzy-Regeln:</strong> Die skandinavische Fassung kennt zusätzlich Ein Paar und Zwei Paare, die Kleine Straße ist nur 1‑2‑3‑4‑5 (15 Punkte), die Große nur 2‑3‑4‑5‑6 (20), und der Bonus oben beträgt 50."
+    "<strong>Yatzy-Regeln:</strong> Die skandinavische Fassung kennt zusätzlich Ein Paar und Zwei Paare, die Kleine Straße ist nur 1‑2‑3‑4‑5 (15 Punkte), die Große nur 2‑3‑4‑5‑6 (20), und der Bonus oben beträgt 50.",
+    "<strong>Kniffel Extreme:</strong> Eine Ausgabe von Schmidt Spiele mit sechs Würfeln, davon einer zehnseitig, und 22 statt 13 Feldern – dafür braucht ihr einen eigenen Spielblock."
   ],
   "faq": [
     {
@@ -115,6 +116,10 @@
     {
       "q": "Ist Kniffel dasselbe wie Yahtzee?",
       "a": "Fast. Yahtzee ist der amerikanische Name, Yatzy der skandinavische; die Felder sind im Kern gleich, aber Bonus und Straßen unterscheiden sich etwas (siehe <a href=\"#variants\">Varianten</a>). Kniffel und Yahtzee sind außerdem Marken kommerzieller Würfelspiele; diese Seite erklärt das Spiel mit fünf normalen Würfeln."
+    },
+    {
+      "q": "Was passiert, wenn ich einen zweiten Kniffel würfle?",
+      "a": "Nach den Grundregeln gibt es keine Zusatzpunkte: Du trägst ihn in ein anderes offenes Feld ein, in das er passt – das Feld seiner Zahl, Dreierpasch, Viererpasch oder Chance. Mit den Varianten <strong>Weitere Kniffel</strong> und <strong>Joker-Regel</strong> (siehe <a href=\"#variants\">Varianten</a>) bringt er mehr."
     },
     {
       "q": "Wie werde ich besser im Kniffel?",
