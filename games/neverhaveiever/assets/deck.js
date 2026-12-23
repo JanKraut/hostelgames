@@ -1,6 +1,6 @@
 // The card deck of "Never Have I Ever" (art/hero-art.astro): draws the questions of the chosen topics in random
 // order, every card once before any comes back. Topics, sips or fingers and the players' own cards are kept
-// on this device only (localStorage). Questions and texts come from #deck-data (figures.js deck), own cards are only ever
+// on this device only (localStorage); own cards written on "18+" never turn up on the page for everyone. Questions and texts come from #deck-data (figures.js deck), own cards are only ever
 // written as text. The buttons in the lists (art/topics.astro) switch to a single topic.
 import { readJson, writeJson } from "./core/browser.js";
 import { randomInt, reducedMotion } from "./core/dice.js";
@@ -26,14 +26,18 @@ function init(root, { page, on, topics, t }) {
   const $ = (selector) => root.querySelector(selector);
   const saved = readJson(STORE, {});
   const known = new Set(topics.map((topic) => topic.id));
-  const own = Array.isArray(saved.own) ? saved.own.filter((text) => typeof text === "string").slice(0, OWN_MAX) : [];
+  const cardsIn = (key) => (Array.isArray(saved[key]) ? saved[key].filter((text) => typeof text === "string").slice(0, OWN_MAX) : []);
+  // Own cards belong to the page they were written on. "18+" also shows those of the page for everyone, never the other way round.
+  const ownKey = page === "rules" ? "own" : `own-${page}`;
+  const own = cardsIn(ownKey);
+  let shared = page === "rules" ? [] : cardsIn("own");
   let mode = saved.mode === "finger" ? "finger" : "sip";
   let active = (Array.isArray(saved[page]) ? saved[page] : on).filter((id) => known.has(id));
   if (!active.length) active = on;
   let cards = [];
   let at = 0;
 
-  const save = () => writeJson(STORE, { ...readJson(STORE, {}), own, mode, [page]: active });
+  const save = (change) => writeJson(STORE, { ...readJson(STORE, {}), ...change, [ownKey]: own, mode, [page]: active });
 
   const card = $(".deck-card");
   const boxes = $(".deck-topics");
@@ -41,7 +45,7 @@ function init(root, { page, on, topics, t }) {
   /** All cards of the chosen topics and the players' own ones, in a new order. */
   function mix() {
     const last = cards[at]?.text;
-    cards = shuffle([...topics.filter((topic) => active.includes(topic.id)).flatMap((topic) => topic.list.map((text) => ({ topic: topic.name, text }))), ...own.map((text) => ({ topic: t.ownName, text }))]);
+    cards = shuffle([...topics.filter((topic) => active.includes(topic.id)).flatMap((topic) => topic.list.map((text) => ({ topic: topic.name, text }))), ...[...shared, ...own].map((text) => ({ topic: t.ownName, text }))]);
     at = 0;
     // Never the same card twice in a row, also when a new round starts.
     if (cards.length > 1 && cards[0].text === last) cards.push(cards.shift());
@@ -66,7 +70,7 @@ function init(root, { page, on, topics, t }) {
     const one = topics.find((topic) => topic.id === active[0]);
     const which = all ? t.sumAll : active.length === 1 ? t.sumOne.replace("{name}", one.name) : t.sumSome.replace("{n}", active.length).replace("{total}", topics.length);
     $(".deck-sum").textContent = which + (mode === "sip" ? t.sumSip : t.sumFinger);
-    $(".deck-clear").hidden = own.length === 0;
+    $(".deck-clear").hidden = own.length + shared.length === 0;
   }
 
   function next() {
@@ -136,6 +140,8 @@ function init(root, { page, on, topics, t }) {
   });
   $(".deck-clear").addEventListener("click", () => {
     own.length = 0;
+    shared = [];
+    save({ own: [] });
     $(".deck-msg").textContent = "";
     choose(active);
   });

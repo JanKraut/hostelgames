@@ -86,6 +86,45 @@ test("settings and own cards stay after a reload, own cards are plain text", asy
   await expect(page.locator(".deck-count")).toHaveText(lang.t.deck.count.replace("{n}", "1").replace("{total}", String(total - 1)));
 });
 
+test("own cards written on the adults page stay there, those of the page for everyone show on both", async ({ page }) => {
+  const lang = languages[0];
+  const write = async (text) => {
+    await page.locator(".deck-opts summary").click();
+    await page.locator("#deck-own").fill(text);
+    await page.locator('.deck-own button[type="submit"]').click();
+  };
+  // Every card of the deck, seen by drawing to the end.
+  const drawAll = () =>
+    page.evaluate(() => {
+      const texts = [];
+      do {
+        texts.push(document.querySelector(".deck-text b").textContent);
+        document.querySelector(".deck-next").click();
+      } while (!document.querySelector(".deck-back").disabled);
+      return texts;
+    });
+  await open(page, lang, "adults/");
+  await write("written after midnight");
+  await open(page, lang);
+  await expect(page.locator(".deck-clear")).toBeHidden();
+  await write("written at dinner");
+  const everyone = await drawAll();
+  expect(everyone).toContain("written at dinner.");
+  expect(everyone).not.toContain("written after midnight.");
+
+  await open(page, lang, "adults/");
+  const adults = await drawAll();
+  expect(adults).toContain("written at dinner.");
+  expect(adults).toContain("written after midnight.");
+  // Deleting there deletes every own card that page shows.
+  await page.locator(".deck-opts summary").click();
+  await page.locator(".deck-clear").click();
+  await page.reload();
+  await expect(page.locator(".deck-clear")).toBeHidden();
+  await open(page, lang);
+  expect(await drawAll()).not.toContain("written at dinner.");
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("one card, no buttons, every question in the lists", async ({ page }) => {
