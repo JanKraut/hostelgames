@@ -1,0 +1,48 @@
+---
+// Picture in the big header (core components/HeadHero.astro), between the intro and the goal.
+// Der Kartenstapel zum Ziehen: Karte, Knöpfe, Themen und Regeln, eigene Karten. Funktion: assets/deck.js.
+// Ohne JavaScript steht nur die erste Karte da. Auf „Mehr“ gibt es keinen Stapel.
+import { scriptJson } from "@hostelgames/core/view";
+const { t, page, figures, withPrefix, assetVersion } = Astro.locals.hg;
+const deck = figures.deck(t, page);
+const d = t.deck;
+---
+{deck && (
+<div class="deck" id="deck" role="region" aria-label={d.label}>
+  <div class="deck-stack">
+    <div class="deck-card">
+      <div class="deck-top"><span class="deck-topic">{deck.first.topic}</span><span class="deck-count js-only"></span></div>
+      <p class="deck-text" aria-live="polite"><span>{d.start}</span><b>{deck.first.text}.</b></p>
+      <p class="deck-hint">{d.sip}</p>
+    </div>
+  </div>
+  <div class="deck-btns js-only">
+    <button type="button" class="deck-back" aria-label={d.back}>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"></path></svg>
+    </button>
+    <button type="button" class="deck-next">{d.next}</button>
+  </div>
+  <details class="deck-opts js-only">
+    <summary><span>{d.optsH}</span><small class="deck-sum"></small></summary>
+    <div class="deck-panel">
+      <fieldset><legend>{d.topicsH}</legend><div class="choices deck-topics"></div></fieldset>
+      <fieldset>
+        <legend>{d.modeH}</legend>
+        <div class="choices deck-mode">
+          <label><input type="radio" name="deck-mode" value="sip" checked><span>{d.modeSip}</span></label>
+          <label><input type="radio" name="deck-mode" value="finger"><span>{d.modeFinger}</span></label>
+        </div>
+      </fieldset>
+      <form class="deck-own">
+        <h3>{d.ownH}</h3>
+        <label for="deck-own">{d.start}</label>
+        <div><input id="deck-own" type="text" maxlength="120" placeholder={d.ownPh} autocomplete="off"><button type="submit">{d.ownBtn}</button></div>
+        <p class="deck-msg" role="status"></p>
+        <button type="button" class="deck-clear" hidden>{d.ownClear}</button>
+      </form>
+    </div>
+  </details>
+  <script type="application/json" id="deck-data" is:inline set:html={scriptJson(deck.data)}></script>
+  <script type="module" is:inline src={withPrefix(`/assets/deck.js?v=${assetVersion}`)}></script>
+</div>
+)}

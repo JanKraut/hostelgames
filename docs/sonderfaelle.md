@@ -2,8 +2,8 @@
 
 Erzeugt aus den `game.json`-Dateien (`npm run readme`, geprüft von `npm run check`), nicht von Hand ändern.
 
-Regeln, Strategie, Kurzanleitung, Mehr und Varianten eines Spiels entstehen aus seinem Inhalt in der `game.json`
-(`sections`, `strategySections`, `quickstart`, `moreSections`, `variantsSections`; Aufbau: `packages/core/lib/content.js`). Was nicht aus den
+Regeln, Strategie, Kurzanleitung, Mehr, Varianten und „Ab 18“ eines Spiels entstehen aus seinem Inhalt in der `game.json`
+(`sections`, `strategySections`, `quickstart`, `moreSections`, `variantsSections`, `adultsSections`; Aufbau: `packages/core/lib/content.js`). Was nicht aus den
 Standard-Bausteinen entsteht, ist ein Sonderfall: `{ "figure": "<name>" }` in der `game.json` zeigt den Teil
 `{name === "<name>" && …}` der Seitendatei des Spiels (`figures/<seite>.astro`). Ein Spiel ohne Sonderfälle auf einer
 Seite hat keine Seitendatei.
@@ -133,6 +133,8 @@ Seite hat keine Seitendatei.
 | Mäxchen Trinkspiel | Regeln | `#safe` | `safe` | eigenes HTML | [figures/rules.astro](../games/maexchen-trinkspiel/figures/rules.astro) |
 | Mäxchen Trinkspiel | Strategie | `#odds` | `odds` | Core-Baustein `DiceOdds` mit Daten des Spiels | [figures/strategy.astro](../games/maexchen-trinkspiel/figures/strategy.astro) |
 | Mäxchen Trinkspiel | Kurzanleitung | – | `order` | eigenes HTML | [figures/quickstart.astro](../games/maexchen-trinkspiel/figures/quickstart.astro) |
+| Never Have I Ever | Regeln | `#questions` | `questions` | eigenes HTML | [figures/rules.astro](../games/neverhaveiever/figures/rules.astro) |
+| Never Have I Ever | Ab 18 | `#questions` | `questions` | eigenes HTML | [figures/adults.astro](../games/neverhaveiever/figures/adults.astro) |
 | President | Regeln | `#setup` | `ranks` | eigenes HTML | [figures/rules.astro](../games/president/figures/rules.astro) |
 | President | Regeln | `#how-to-play` | `combos` | eigenes HTML | [figures/rules.astro](../games/president/figures/rules.astro) |
 | President | Regeln | `#how-to-play` | `check` | Core-Baustein `TopCardCheck` mit Daten des Spiels | [figures/rules.astro](../games/president/figures/rules.astro) |

@@ -184,6 +184,8 @@ test("pages more and variants: sections of their own, variants only with more, l
   const read = (change) => readGame(gameDir({ ...BASE, languages: ["en", "de", "fr"], ...change }));
   assert.deepEqual(read(more).moreSections, ["about", "faq"]);
   assert.deepEqual(read(variants).variantsSections, ["order"]);
+  assert.deepEqual(read({ pages: ["rules", "adults"], adultsSections: sec(["agree"]) }).adultsSections, ["agree"]);
+  assert.throws(() => read({ pages: ["rules", "adults"] }), /adultsSections/);
   assert.throws(() => read({ pages: ["rules", "more"] }), /moreSections/);
   assert.throws(() => read({ moreSections: sec(["about"]) }), /without the page "more"/);
   assert.throws(() => read({ pages: ["rules", "variants"], variantsSections: sec(["order"]) }), /needs the page "more"/);

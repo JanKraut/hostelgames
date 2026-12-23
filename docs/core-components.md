@@ -6,7 +6,7 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 
 Regeln, Strategie und Kurzanleitung entstehen aus der `game.json`; die Core-Komponente `ContentPage.astro` baut sie.
 Nur was nicht aus diesen Bausteinen entsteht, ist ein **Sonderfall**: ein Teil der Seitendatei `figures/rules.astro` /
-`strategy.astro` / `quickstart.astro` / `more.astro` / `variants.astro` (eine Datei pro Seite), aufgerufen mit `{ "figure": "<name>" }`. Übersicht aller
+`strategy.astro` / `quickstart.astro` / `more.astro` / `variants.astro` / `adults.astro` (eine Datei pro Seite), aufgerufen mit `{ "figure": "<name>" }`. Übersicht aller
 Sonderfälle: `docs/sonderfaelle.md`.
 
 ```json
@@ -22,7 +22,7 @@ Sonderfälle: `docs/sonderfaelle.md`.
 - Abschnitt: `id` (Anker), `h` (Überschrift), optional `lead`; Standardabschnitte als Text: `variants`, `faq`, `practice` (Quiz), `mistakes` (Strategie).
 - Bausteine: `p`, `lead`, `note` (`p.note`), `warn` (`p.notup`), `sub` (`h3.sub`), `list` (`ul.rules`: Key einer Textliste wie `"setupList"`, oder Liste einzelner Keys), `steps`, `strats`, `figure`.
 - Kurzanleitung: `rule` (`[überschrift, text]` + `icon`), `block` (Überschrift, optional `text`, `content` mit `p`, `note`, `figure`), `figure`; `"two": false` = eine Spalte.
-- Keys gelten in den Texten der Seite (`rules`, `strategy`, `quick`, `more`, `variants`), auch mit Punkten (`phases.0.h`); `/` am Anfang = ab oberster Ebene (`/rules.winH`, `/goal`).
+- Keys gelten in den Texten der Seite (`rules`, `strategy`, `quick`, `more`, `variants`, `adults`), auch mit Punkten (`phases.0.h`); `/` am Anfang = ab oberster Ebene (`/rules.winH`, `/goal`).
 - Im JSON nur Text-Keys und Bausteinnamen – keine Bedingungen, Klassen oder HTML. Alles andere ist ein Sonderfall.
 - Sonderfall: ein Teil `{name === "<name>" && (…)}` in der Seitendatei. Aufbau einer Seitendatei:
 
@@ -61,7 +61,7 @@ import { AnyCard, Card, CardBack, CardRow, CardStack, CheatCard, Cup, Dice, Dice
 
 Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML gibt der Baustein selbst ungeprüft aus.
 
-- Abschnittsleisten setzt das Layout: Regelseite aus `sections`, Strategieseite aus `strategySections`, „Mehr“ aus `moreSections`, Varianten aus `variantsSections` der `game.json` (Beschriftung `rules.nav.<id>` / `strategy.nav.<id>` / `more.nav.<id>` / `variants.nav.<id>`) – nicht selbst einbauen. `<SectionBar label={t.navLabel} more={t.navMore} items={[…]} />` nur noch für den Hub. Was nicht in eine Zeile passt, wandert ins Menü „Mehr“ (`core.js`); das Bot-Spiel steht nicht in der Leiste, nur in den Seiten-Links im Kopf.
+- Abschnittsleisten setzt das Layout: Regelseite aus `sections`, Strategieseite aus `strategySections`, „Mehr“ aus `moreSections`, Varianten aus `variantsSections`, „Ab 18“ aus `adultsSections` der `game.json` (Beschriftung `rules.nav.<id>` / `strategy.nav.<id>` / `more.nav.<id>` / `variants.nav.<id>` / `adults.nav.<id>`) – nicht selbst einbauen. `<SectionBar label={t.navLabel} more={t.navMore} items={[…]} />` nur noch für den Hub. Was nicht in eine Zeile passt, wandert ins Menü „Mehr“ (`core.js`); das Bot-Spiel steht nicht in der Leiste, nur in den Seiten-Links im Kopf.
 - `<ContentSection id="swap" heading={r.swapH} lead={r.swapLead}>…</ContentSection>` – Abschnitt mit `h2` und optionalem `.lead`; auf Regel- und Strategieseite setzt ihn der Core aus `sections` (siehe oben).
 - `<DecisionTree d={{ q, sub?, branches: [{ h, kind?: "yes"|"no", p?, steps?, note? }], next? }} />` – Entscheidung auf Filz (`.decide`, z. B. „passt die Karte?“); `note` = gestrichelter Hinweis am Ende des Zweigs.
 - `<Steps items={r.playS} />` – nummerierte Liste aus dem Array `[{ h, p }, …]`; Name **immer** `<abschnitt>S` (`setupS`, `playS` für `how-to-play`, `swapS` …). In der `game.json`: `{ "steps": "playS" }`.

@@ -40,7 +40,7 @@
       { "block": "/rules.safeH", "text": "safe" }
     ]
   },
-  "related": ["ridethebus"],
+  "related": ["ridethebus", "neverhaveiever"],
   "players": { "min": 3, "max": 12 },
   "duration": "10–20 min",
   "tags": ["nogear"],

@@ -49,14 +49,14 @@ erzeugten `Logomark*.astro` nicht lesen (Logo neu: `packages/core/scripts/build-
 ## Einheitliches Spiel
 - **Regelseite** mit festen Anker-IDs in dieser Reihenfolge: `setup`, `how-to-play`, spielspezifische
   Abschnitte (eigene IDs), `scoring` (falls es eine Wertung/ein Spielende gibt), `variants`, `faq`,
-  danach das Quiz (`practice`, steht bei jedem Spiel in `sections`). Abweichen nur mit gutem Grund, z. B.
+  danach das Quiz (`practice`, steht bei jedem Spiel in `sections`; Ausnahme: `neverhaveiever`). Abweichen nur mit gutem Grund, z. B.
   Grundlagen, ohne die man den Ablauf nicht versteht, vor `how-to-play` (Kartenwerte, Trümpfe, Reizen),
   oder was erst nach der Wertung passiert (Kartentausch vor der nächsten Runde) nach `scoring`. **Die Abschnitte stehen nur in `sections` der `game.json`** – mit ihrem Inhalt; daraus entstehen Seite und
   Abschnittsleiste (Beschriftung `rules.nav.<anker-id>`). Neuer Abschnitt: `{ "id", "h", "lead"?, "content" }` in `sections`, Text in `rules.nav`.
 - **Strategieseite** genauso: Abschnitte mit Inhalt nur in `strategySections` der `game.json` (Beschriftung
   `strategy.nav.<anker-id>`, Standard für `principle` und `mistakes`), keine Mindestanzahl.
 - **Kopfbild:** jedes Spiel hat ein eigenes (`art/hero-art.astro`).
-- **Quiz:** Block am Ende der Regelseite und der Kurzanleitung, kein eigener Reiter. Feste Fragen nur in `quiz.json`
+- **Quiz:** Block am Ende der Regelseite und der Kurzanleitung, kein eigener Reiter (nicht bei `neverhaveiever`: dort wird nach Fragen gesucht, nicht nach Regeln). Feste Fragen nur in `quiz.json`
   (`questions`: `q`, `a` true/false, `why`, Bild `cards`/`dice`/`claim`), ohne JavaScript; nur für
   Fragen, die das Spiel selbst erzeugt, `assets/quiz.js`.
 - **Design:** keine Akzentfarbe pro Spiel oder Kategorie, keine neuen Farben – nur Core-Tokens, auch für

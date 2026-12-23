@@ -1,0 +1,25 @@
+---
+// Alle Fragen einer Seite nach Thema: Sprungmarken, je Thema die ersten zehn und der Rest zum Aufklappen.
+// Genutzt von figures/rules.astro und figures/adults.astro; die Knöpfe bedient assets/deck.js.
+const { t, page, figures, withPrefix } = Astro.locals.hg;
+const topics = figures.topics(t, page);
+---
+<ul class="topics" role="list">
+  {topics.map((q) => <li><a href={withPrefix(`#${q.id}`)}>{q.name}</a></li>)}
+</ul>
+{topics.map((q) => (
+<div class="qcat" id={q.id}>
+  <h3 class="sub">{q.name} <small>{q.count}</small></h3>
+  <p>{q.lead}</p>
+  <ul class="qs" role="list">
+    {q.first.map((text) => <li>{text}</li>)}
+  </ul>
+  <details class="qmore">
+    <summary><span class="qm-all">{q.showAll}</span><span class="qm-less">{t.deck.showLess}</span></summary>
+    <ul class="qs" role="list">
+      {q.rest.map((text) => <li>{text}</li>)}
+    </ul>
+  </details>
+  <button type="button" class="qdraw js-only" data-topic={q.topic}>{q.draw}</button>
+</div>
+))}

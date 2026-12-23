@@ -169,6 +169,7 @@ test("page tabs: more is called navMore, variants has no tab, a language without
   const labels = (code) => pageTabs(game, t, {}, "/", "", code).map((tab) => tab.label);
   assert.deepEqual(labels("de"), ["Rules", "Strategy", "More"]);
   assert.deepEqual(labels("fr"), ["Rules", "Strategy"]);
+  assert.deepEqual(pageTabs({ pages: ["rules", "adults"] }, { pgRules: "Questions", pgAdults: "18+" }, {}, "/", "adults/").map((tab) => [tab.label, tab.current]), [["Questions", false], ["18+", true]]);
 });
 
 test("menu categories", () => {

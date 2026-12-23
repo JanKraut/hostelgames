@@ -1,0 +1,22 @@
+{
+  "h1": "Ab 18",
+  "h1sub": "Ich hab noch nie: 80 Fragen für Erwachsene",
+  "sub": "Diese Karten sind frech, aber nicht derb. Spielt sie nur, wenn alle am Tisch volljährig sind und Lust darauf haben.",
+  "nav": {
+    "agree": "Vorher klären",
+    "questions": "Alle Fragen"
+  },
+  "agreeH": "Vorher klären",
+  "agreeLead": "Eine Minute Absprache, dann bleibt es lustig.",
+  "agreeList": [
+    "<strong>Alle sind über 18</strong> und sagen einmal laut Ja.",
+    "<strong>Passen kostet nichts.</strong> Wer nicht antworten will, sagt „weiter“, und niemand fragt nach.",
+    "<strong>Keine Namen von Leuten, die nicht dabei sind.</strong> Auch nicht, wenn sie im Bett darüber schlafen.",
+    "<strong>Nach drei heißen Karten eine harmlose.</strong> Schaltet dafür oben andere Themen dazu."
+  ],
+  "questionsH": "80 Fragen ab 18",
+  "questionsLead": "Vor jeden Satz gehört „Ich hab noch nie …“.",
+  "ctaRulesH": "Lieber jugendfrei?",
+  "ctaRulesP": "300 Fragen in zehn Themen, von harmlos bis episch.",
+  "ctaRulesBtn": "Zu allen Fragen"
+}
