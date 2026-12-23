@@ -49,9 +49,9 @@ import { standardTexts } from "../lib/languages.js";
 import { COMMON, readTexts, textFiles, textLanguages } from "../lib/texts.js";
 import { slotProblems } from "../lib/slots.js";
 import { addresses, elements, readAstro, sectionIds as idsOf, specialParts } from "../lib/astro-source.js";
-import { CONTENT_FIELDS, NAMESPACES, SECTION_PAGES, contentKeys, figuresOf } from "../lib/content.js";
-import { PAGES } from "../lib/games.js";
-import { CONTENT_PAGES, PAGE_SEO, hasPage } from "../lib/routes.js";
+import { contentKeys, fieldOf, figuresOf, namespaceOf, sectionPagesOf } from "../lib/content.js";
+import { fileOf } from "../lib/games.js";
+import { hasPage, isContentPage, isOwnPage, seoKeyOf } from "../lib/routes.js";
 
 const { values: args } = parseArgs({
   options: {
@@ -109,7 +109,7 @@ for (const code of files) {
   const common = textFiles(DIR, code).find((f) => f.name === COMMON);
   if (!common || !common.url.pathname.endsWith(`/${COMMON}.json`)) continue;
   const keys = Object.keys(JSON.parse(readFileSync(common.url, "utf8")));
-  for (const key of PAGE_KEYS.filter((k) => keys.includes(k))) report(code, key, `move to ${args.dir}/${code}/${key}.json (one file per page)`);
+  for (const key of [...PAGE_KEYS, ...(GAME?.pages ?? []).filter(isOwnPage)].filter((k) => keys.includes(k))) report(code, key, `move to ${args.dir}/${code}/${key}.json (one file per page)`);
 }
 
 /** Flattens {a: "x", quiz: {b: "y"}} to {"a": "x", "quiz.b": "y"}. */
@@ -139,7 +139,7 @@ function unbalanced(text) {
 // The quiz block (components/Quiz.astro) is the section #practice. Read with Astro's parser (lib/astro-source.js).
 const sectionIds = new Set(TEMPLATES.flatMap((file) => idsOf(readAstro(file))));
 // Pages built from data (lib/content.js): their sections are those in game.json.
-for (const page of SECTION_PAGES) for (const id of GAME?.[CONTENT_FIELDS[page]] ?? []) sectionIds.add(id);
+for (const page of GAME ? sectionPagesOf(GAME) : []) for (const id of GAME[fieldOf(page)] ?? []) sectionIds.add(id);
 
 // ---------- languages file and JSON files match ----------
 
@@ -159,7 +159,7 @@ const englishOnly = (key) => /^nf[A-Z]/.test(key);
 // Texts of a page the language does not offer yet (pageLanguages in game.json): the page doesn't exist there.
 const notOffered = (code, key) =>
   Object.keys(GAME?.pageLanguages ?? {}).some(
-    (page) => !hasPage(GAME, page, code) && (key.startsWith(`${NAMESPACES[page]}.`) || key === `seo.${PAGE_SEO[page]}T` || key === `seo.${PAGE_SEO[page]}D`),
+    (page) => !hasPage(GAME, page, code) && (key.startsWith(`${namespaceOf(page)}.`) || key === `seo.${seoKeyOf(page)}T` || key === `seo.${seoKeyOf(page)}D`),
   );
 
 const english = { ...flatten(standardTexts(DEFAULT)), ...flatten(texts[DEFAULT] ?? {}) };
@@ -266,12 +266,16 @@ for (const file of [...templatePaths, ...astroFiles(new URL("../layouts", import
 // ---------- sections of the pages made of sections (game.json, lib/content.js) ----------
 
 if (GAME) {
-  for (const page of SECTION_PAGES) {
-    for (const id of GAME[CONTENT_FIELDS[page]] ?? []) if (!english[`${page}.nav.${id}`]) report(DEFAULT, `${page}.nav.${id}`, `missing: label of section "${id}" in the section bar of the page "${page}"`);
+  for (const page of sectionPagesOf(GAME)) {
+    for (const id of GAME[fieldOf(page)] ?? []) if (!english[`${page}.nav.${id}`] && !(id === "faq" && english["rules.nav.faq"])) report(DEFAULT, `${page}.nav.${id}`, `missing: label of section "${id}" in the section bar of the page "${page}"`);
   }
   for (const key of Object.keys(flatten(texts[DEFAULT] ?? {}))) {
-    const [, page, id] = key.match(/^(rules|strategy|more|variants)\.nav\.(.+)$/) ?? [];
-    if (id && !(GAME[CONTENT_FIELDS[page]] ?? []).includes(id)) report(DEFAULT, key, `"${id}" is not in "${CONTENT_FIELDS[page]}" of game.json`);
+    const [, page, id] = key.match(/^([a-z]+)\.nav\.(.+)$/) ?? [];
+    if (id && !(GAME[fieldOf(page)] ?? []).includes(id)) report(DEFAULT, key, `"${id}" is not in "${fieldOf(page)}" of game.json`);
+  }
+  // A page of the game's own brings what the core has for its own pages: its name in the menu, title and description.
+  for (const page of GAME.pages.filter(isOwnPage)) {
+    for (const key of [`${page}.tab`, `${page}.h1`, `seo.${page}T`, `seo.${page}D`]) if (!english[key]) report(DEFAULT, key, `missing: needed by the page "${page}"`);
   }
   // Step lists: named after the anchor of the section + "S" (playS for how-to-play, swapS …).
   for (const entry of GAME.content.rules ?? []) {
@@ -287,8 +291,8 @@ if (GAME) {
 // ---------- pages built from data: texts and special parts (lib/content.js) ----------
 
 if (GAME) {
-  for (const page of CONTENT_PAGES.filter((p) => GAME.pages.includes(p))) {
-    const file = PAGES[page];
+  for (const page of GAME.pages.filter(isContentPage)) {
+    const file = fileOf(page);
     const special = existsSync(resolve(file));
     // Each part of the page file: {name === "<name>" && …} (or a test like ["a", "b"].includes(name)).
     const defined = special ? [...new Set(specialParts(readAstro(resolve(file))).flatMap((part) => part.names))] : [];
@@ -298,7 +302,7 @@ if (GAME) {
     if (special && !defined.length) report(file, null, "page file without special parts – remove it");
     // Every text key of the content exists in the default language.
     for (const key of contentKeys(GAME, page)) {
-      const path = key.startsWith("/") ? key.slice(1) : `${NAMESPACES[page]}.${key}`;
+      const path = key.startsWith("/") ? key.slice(1) : `${namespaceOf(page)}.${key}`;
       if (!(path in english) && !Object.keys(english).some((k) => k.startsWith(`${path}.`))) report(DEFAULT, path, `missing: used in "${page}" of game.json`);
     }
   }

@@ -12,7 +12,7 @@
 // repository, or for a page whose sources are not known, the entry has no <lastmod>.
 import { gameSources, gitDates, latestChange } from "./lastmod.js";
 import { languageList } from "./languages.js";
-import { SUBPATHS, hasPage } from "./routes.js";
+import { SUBPATHS, hasPage, isOwnPage, subpathOf } from "./routes.js";
 
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
@@ -22,9 +22,8 @@ const folderOf = (game) => (game.dir ? String(game.dir.pathname ?? game.dir).rep
 function urlEntries(game, languages, dates) {
   const folder = folderOf(game);
   // Page by page: a page some languages don't have yet (pageLanguages) is only listed in those that do.
-  return Object.entries(SUBPATHS)
-    .filter(([page]) => game.pages.includes(page))
-    .flatMap(([page, sub]) => subEntries([sub], languages.filter((l) => hasPage(game, page, l.code)), dates, (code) => gameSources(folder, code)));
+  return [...Object.keys(SUBPATHS).filter((page) => game.pages.includes(page)), ...game.pages.filter(isOwnPage)]
+    .flatMap((page) => subEntries([subpathOf(page)], languages.filter((l) => hasPage(game, page, l.code)), dates, (code) => gameSources(folder, code)));
 }
 
 /** <url> entries of folders below each language folder, e.g. ["", "offline/"]. A folder may also be

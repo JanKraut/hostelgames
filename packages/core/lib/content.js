@@ -11,6 +11,8 @@
 //                                             a page of their own (Schafkopf, Doppelkopf)
 // Adults page   game.json "adultsSections":   [{ id, h, lead?, content: [block …] }] – questions or tasks only for adults (party
 //                                             games), kept off the other pages so they stay family friendly
+// Own pages     game.json "<page>Sections":   [{ id, h, lead?, content: [block …] }, "faq"] – pages only this game has, named in
+//                                             "pages", e.g. "ideas" → "ideasSections" (lib/routes.js isOwnPage)
 // Quick start   game.json "quickstart":       { two?: false, content: [quick block …] }
 //
 // A section is an object with its anchor (id), heading (h) and optional lead text, or the anchor of a
@@ -29,9 +31,11 @@
 //   { "figure": name }
 //
 // Keys are paths in the texts of the page (rules → t.rules, strategy → t.strategy, more → t.more, variants →
-// t.variants, adults → t.adults, quick start → t.quick), e.g. "setupP" or "phases.0.h". A key starting with "/" starts at the top of the texts:
+// t.variants, adults → t.adults, an own page → t.<page>, quick start → t.quick), e.g. "setupP" or "phases.0.h". A key starting with "/" starts at the top of the texts:
 // "/rules.winH", "/goal". Only text keys and block names stand in the data – no conditions, no
 // classes, no HTML: anything else is a figure.
+import { isContentPage, isOwnPage } from "./routes.js";
+
 /** Field of game.json with the content of each page. */
 export const CONTENT_FIELDS = { rules: "sections", strategy: "strategySections", more: "moreSections", variants: "variantsSections", adults: "adultsSections", quickstart: "quickstart" };
 /** Pages made of sections with a section bar (all but the quick start). */
@@ -40,6 +44,13 @@ export const SECTION_PAGES = ["rules", "strategy", "more", "variants", "adults"]
 export const NAMESPACES = { rules: "rules", strategy: "strategy", more: "more", variants: "variants", adults: "adults", quickstart: "quick" };
 /** Standard sections, written as a plain anchor. */
 export const STANDARD_SECTIONS = { rules: ["variants", "faq", "practice"], strategy: ["mistakes"], more: ["faq"], variants: [], adults: [] };
+
+/** The same for any page, the game's own included ("ideas" → "ideasSections", t.ideas, standard section faq). */
+export const fieldOf = (page) => CONTENT_FIELDS[page] ?? `${page}Sections`;
+export const namespaceOf = (page) => NAMESPACES[page] ?? page;
+const standardSectionsOf = (page) => STANDARD_SECTIONS[page] ?? ["faq"];
+/** Pages of a game made of sections with a section bar, in the order of "pages". */
+export const sectionPagesOf = (game) => (game.pages ?? []).filter((page) => page !== "quickstart" && isContentPage(page));
 
 const SECTION_BLOCKS = ["p", "lead", "note", "warn", "sub", "list", "steps", "strats", "figure"];
 const QUICK_BLOCKS = ["rule", "block", "figure"];
@@ -52,11 +63,11 @@ export const sectionId = (entry) => (typeof entry === "string" ? entry : entry?.
  *  sections with their content, game.sections / game.strategySections / … stay plain lists of anchors. */
 export function splitContent(game) {
   game.content = {};
-  for (const page of SECTION_PAGES) {
-    const value = game[CONTENT_FIELDS[page]];
+  for (const page of [...SECTION_PAGES, ...(Array.isArray(game.pages) ? game.pages.filter(isOwnPage) : [])]) {
+    const value = game[fieldOf(page)];
     if (Array.isArray(value) && value.some((entry) => entry && typeof entry === "object")) {
       game.content[page] = value;
-      game[CONTENT_FIELDS[page]] = value.map(sectionId);
+      game[fieldOf(page)] = value.map(sectionId);
     }
   }
   if (game.quickstart !== undefined) {
@@ -71,7 +82,7 @@ export const fromData = (game, page) => Boolean(game.content?.[page]);
 
 /** Text of a key on a page (see top). */
 export function textOf(t, page, key) {
-  const path = key.startsWith("/") ? key.slice(1).split(".") : [NAMESPACES[page], ...key.split(".")];
+  const path = key.startsWith("/") ? key.slice(1).split(".") : [namespaceOf(page), ...key.split(".")];
   return path.reduce((value, part) => value?.[part], t);
 }
 
@@ -84,7 +95,7 @@ const kindOf = (block, allowed) => {
 export function contentProblems(game, page) {
   const problems = [];
   const value = game.content?.[page];
-  const where = CONTENT_FIELDS[page];
+  const where = fieldOf(page);
   const checkBlocks = (blocks, allowed, at) => {
     if (!Array.isArray(blocks)) return problems.push(`${at}: "content" must be a list of blocks`);
     blocks.forEach((block, i) => {
@@ -100,7 +111,7 @@ export function contentProblems(game, page) {
   if (!fromData(game, page)) return problems;
   value.forEach((entry, i) => {
     if (typeof entry === "string") {
-      if (!STANDARD_SECTIONS[page].includes(entry)) problems.push(`${where}[${i}]: "${entry}" needs { "id", "h", "content" } (standard sections: ${STANDARD_SECTIONS[page].join(", ")})`);
+      if (!standardSectionsOf(page).includes(entry)) problems.push(`${where}[${i}]: "${entry}" needs { "id", "h", "content" } (standard sections: ${standardSectionsOf(page).join(", ")})`);
       return;
     }
     if (!entry.id || !entry.h) problems.push(`${where}[${i}]: "id" and "h" are needed`);

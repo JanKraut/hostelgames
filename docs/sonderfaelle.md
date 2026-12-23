@@ -3,7 +3,7 @@
 Erzeugt aus den `game.json`-Dateien (`npm run readme`, geprüft von `npm run check`), nicht von Hand ändern.
 
 Regeln, Strategie, Kurzanleitung, Mehr, Varianten und „Ab 18“ eines Spiels entstehen aus seinem Inhalt in der `game.json`
-(`sections`, `strategySections`, `quickstart`, `moreSections`, `variantsSections`, `adultsSections`; Aufbau: `packages/core/lib/content.js`). Was nicht aus den
+(`sections`, `strategySections`, `quickstart`, `moreSections`, `variantsSections`, `adultsSections`, bei eigenen Seiten `<seite>Sections`; Aufbau: `packages/core/lib/content.js`). Was nicht aus den
 Standard-Bausteinen entsteht, ist ein Sonderfall: `{ "figure": "<name>" }` in der `game.json` zeigt den Teil
 `{name === "<name>" && …}` der Seitendatei des Spiels (`figures/<seite>.astro`). Ein Spiel ohne Sonderfälle auf einer
 Seite hat keine Seitendatei.
@@ -102,11 +102,11 @@ Seite hat keine Seitendatei.
 | Kniffel | Regeln | `#upper` | `bonus` | eigenes HTML | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
 | Kniffel | Regeln | `#lower` | `boxes` | eigenes HTML | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
 | Kniffel | Regeln | `#scoring` | `sum` | eigenes HTML | [figures/rules.astro](../games/kniffel/figures/rules.astro) |
+| Kniffel | Kurzanleitung | – | `chUpper` | eigenes HTML | [figures/quickstart.astro](../games/kniffel/figures/quickstart.astro) |
+| Kniffel | Kurzanleitung | – | `chLower` | eigenes HTML | [figures/quickstart.astro](../games/kniffel/figures/quickstart.astro) |
 | Kniffel | Strategie | `#bonus` | `par` | eigenes HTML | [figures/strategy.astro](../games/kniffel/figures/strategy.astro) |
 | Kniffel | Strategie | `#keep` | `keep` | Core-Baustein `DiceOdds` mit Daten des Spiels | [figures/strategy.astro](../games/kniffel/figures/strategy.astro) |
 | Kniffel | Strategie | `#strike` | `strikeOrder` | eigenes HTML | [figures/strategy.astro](../games/kniffel/figures/strategy.astro) |
-| Kniffel | Kurzanleitung | – | `chUpper` | eigenes HTML | [figures/quickstart.astro](../games/kniffel/figures/quickstart.astro) |
-| Kniffel | Kurzanleitung | – | `chLower` | eigenes HTML | [figures/quickstart.astro](../games/kniffel/figures/quickstart.astro) |
 | Mau-Mau | Regeln | `#setup` | `decks` | eigenes HTML | [figures/rules.astro](../games/maumau/figures/rules.astro) |
 | Mau-Mau | Regeln | `#setup` | `drawPiles` | Core-Baustein `DrawPiles` mit Daten des Spiels | [figures/rules.astro](../games/maumau/figures/rules.astro) |
 | Mau-Mau | Regeln | `#how-to-play` | `check` | Core-Baustein `TopCardCheck` mit Daten des Spiels | [figures/rules.astro](../games/maumau/figures/rules.astro) |
