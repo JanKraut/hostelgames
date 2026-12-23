@@ -1,0 +1,87 @@
+{
+  "tab": "Rucksack-Wichteln",
+  "h1": "Rucksack-Wichteln",
+  "h1sub": "Das Tauschspiel fürs Hostel",
+  "sub": "Jeder verschenkt etwas, das er schon viel zu lange mitschleppt. Danach sind alle Rucksäcke leichter und die Geschichten besser.",
+  "nav": {
+    "about": "Die Idee",
+    "how": "So geht’s",
+    "pack": "20 Ideen",
+    "fair": "Regeln",
+    "host": "Für Hostels"
+  },
+  "aboutH": "Die Idee",
+  "aboutLead": "In jedem Rucksack steckt etwas, das niemand mehr braucht. Bei jemand anderem fängt es ein neues Leben an.",
+  "aboutList": [
+    "<strong>Es kostet nichts:</strong> Niemand kauft etwas. Verschenkt wird, was schon da ist.",
+    "<strong>Das ganze Jahr:</strong> Dafür braucht es kein Weihnachten, nur einen Abend, an dem niemand mehr weggeht.",
+    "<strong>Eisbrecher:</strong> Zu jedem Ding gehört eine Geschichte. Nach einer Runde wisst ihr, wer wo war."
+  ],
+  "howH": "So geht’s",
+  "howLead": "Der Spielleiter oben führt euch durch den Abend. Ohne Handy läuft es genauso:",
+  "howS": [
+    {
+      "h": "Aussuchen und einpacken",
+      "p": "Nehmt etwas aus dem Rucksack, das in eine Hand passt. Als Papier taugen alte Stadtpläne, Zeitungen und Brötchentüten."
+    },
+    {
+      "h": "Ziehen",
+      "p": "Alles kommt in die Mitte. Reihum nimmt sich jeder ein Päckchen, nur nicht das eigene."
+    },
+    {
+      "h": "Auspacken und erzählen",
+      "p": "Wer auspackt, hält das Ding hoch. Wer es mitgebracht hat, erzählt, woher es stammt und warum es noch da ist."
+    },
+    {
+      "h": "Tauschen",
+      "p": "Würfelt oder klaut wie beim <a href=\"../#how-to-play\">Schrottwichteln</a>, bis der Wecker klingelt."
+    },
+    {
+      "h": "Weiterreisen",
+      "p": "Jeder nimmt mit, was vor ihm liegt. Was niemand will, kommt in die Tauschkiste des Hostels."
+    }
+  ],
+  "packH": "20 Dinge aus dem Rucksack",
+  "packLead": "Schaut ganz unten nach. Dort liegt es seit drei Ländern.",
+  "fairH": "Regeln für unterwegs",
+  "fairLead": "Schließlich trägt es am Ende jemand weiter.",
+  "fairList": [
+    "<strong>Eine Hand groß, leichter als ein Buch.</strong> Größeres nur, wenn es jemand vorher will.",
+    "<strong>Sauber und heil.</strong> Getragene Unterwäsche und halbvolle Duschgels zählen nicht.",
+    "<strong>Nichts, was am Flughafen Ärger macht:</strong> keine Messer, keine Medikamente, keine Pflanzen, keine Souvenirs aus geschützten Tieren.",
+    "<strong>Nein sagen ist erlaubt.</strong> Wer mit Handgepäck fliegt, darf ablehnen und tauscht einfach weiter."
+  ],
+  "hostH": "Für Hostels: ein Abend, der von selbst läuft",
+  "hostLead": "Ihr arbeitet an der Rezeption und sucht etwas für den Gemeinschaftsraum?",
+  "hostList": [
+    "<strong>Aushang am Morgen:</strong> „Heute um acht: Rucksack-Wichteln. Bring etwas mit, das du loswerden willst.“",
+    "<strong>Altpapier und Klebeband</strong> an die Rezeption legen, dann packen die Leute gleich beim Vorbeigehen ein.",
+    "<strong>Zwei Päckchen in Reserve</strong> aus der Fundkiste, für alle, die spontan dazukommen.",
+    "<strong>Eine Tauschkiste</strong> für das, was übrig bleibt. Sie ist der Grundstock für die nächste Runde.",
+    "<strong>QR-Code dieser Seite</strong> auf den Tisch, zu finden unten bei „Teilen“. Jeder liest die Regeln auf dem eigenen Handy."
+  ],
+  "faq": [
+    {
+      "q": "Was, wenn ich nichts dabeihabe, das ich hergeben will?",
+      "a": "Münzen aus dem letzten Land, ein ausgelesenes Buch oder ein Busticket mit guter Geschichte reichen völlig."
+    },
+    {
+      "q": "Muss ich mitnehmen, was ich bekomme?",
+      "a": "Nein. Tausche weiter oder leg es in die Tauschkiste."
+    },
+    {
+      "q": "Klappt das ohne gemeinsame Sprache?",
+      "a": "Ja. Auspacken, Zeigen und Tauschen versteht jeder, und die Regeln gibt es auch auf Englisch."
+    },
+    {
+      "q": "Wie viele Leute braucht ihr?",
+      "a": "Ab drei. Mit sechs bis zwölf passt es genau in einen Abend."
+    }
+  ],
+  "ctaRulesH": "Lieber die Fassung für zu Hause?",
+  "ctaRulesP": "Die Regeln fürs Schrottwichteln, mit Würfel oder mit Klauen.",
+  "ctaRulesBtn": "Zum Schrottwichteln",
+  "ctaIdeasH": "Wieder zu Hause?",
+  "ctaIdeasP": "50 Ideen aus Küche, Keller und Büro.",
+  "ctaIdeasBtn": "Zu den Geschenkideen"
+}

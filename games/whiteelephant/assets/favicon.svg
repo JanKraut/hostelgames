@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Geschenk mit Schleife. Nach Änderungen: node scripts/generate-icons.js whiteelephant --force -->
+  <rect width="64" height="64" rx="14" fill="#f4cf71"/>
+  <g transform="rotate(-6 32 36)">
+    <rect x="12" y="24" width="40" height="30" rx="4" fill="#D2452F"/>
+    <path d="M27.500 24h9v30h-9zM12 34h40v8H12z" fill="#fbfaf6"/>
+    <path d="M32 24C20 5 7 18 24 24zM32 24c12-19 25-6 8 0z" fill="#fbfaf6" stroke="#4a3d22" stroke-opacity=".35"/>
+  </g>
+</svg>

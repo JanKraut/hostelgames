@@ -1,0 +1,24 @@
+---
+// Der Ideen-Generator im Kopfbereich von „Geschenkideen“ (assets/generator.js). Ohne JavaScript steht nur eine Idee da.
+import { scriptJson } from "@hostelgames/core/view";
+const { t, figures, withPrefix, assetVersion } = Astro.locals.hg;
+const rooms = figures.generator(t);
+const g = t.tools.gen;
+---
+<div class="gm gen" id="generator" role="region" aria-label={g.label}>
+  <div aria-live="polite">
+    <p class="gm-who gen-room">{rooms[0].name}</p>
+    <p class="gen-idea">{rooms[0].list[0]}</p>
+  </div>
+  <div class="js-only">
+    <fieldset>
+      <legend>{g.where}</legend>
+      <div class="choices">
+        {rooms.map((room) => <label><input type="checkbox" value={room.id}><span>{room.name}</span></label>)}
+      </div>
+    </fieldset>
+    <button type="button" class="gm-btn">{g.btn}</button>
+  </div>
+  <script type="application/json" id="generator-data" is:inline set:html={scriptJson(rooms)}></script>
+  <script type="module" is:inline src={withPrefix(`/assets/generator.js?v=${assetVersion}`)}></script>
+</div>

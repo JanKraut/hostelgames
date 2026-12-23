@@ -1,0 +1,26 @@
+{
+  "tab": "Extras",
+  "h1": "Extras",
+  "h1sub": "Damit die Runde nicht nur würfelt",
+  "sub": "Sucht euch eins oder zwei davon aus. Alle funktionieren mit einem einzigen Handy.",
+  "nav": {
+    "story": "Geschichte",
+    "missions": "Geheimaufträge",
+    "bomb": "Bombe",
+    "bingo": "Bingo",
+    "award": "Urkunde"
+  },
+  "storyH": "Links-rechts-Geschichte",
+  "storyLead": "Setzt euch in den Kreis, jeder hält ein Geschenk. Bei jedem „links“ und „rechts“ wandern alle Geschenke einen Platz in diese Richtung.",
+  "missionsH": "Geheimaufträge",
+  "missionsLead": "So gibt es doch einen Sieger: Jeder bekommt heimlich ein Ziel. Das Handy geht dafür einmal herum.",
+  "bombH": "Tickende Bombe",
+  "bombLead": "Ein Geschenk wandert im Kreis, das Handy tickt immer schneller. Wer es beim Knall in der Hand hält, behält es und gibt sein eigenes dafür her.",
+  "bingoH": "Schrott-Bingo",
+  "bingoLead": "Tippt beim Auspacken an, was auftaucht. Jedes Handy bekommt eine andere Karte.",
+  "awardH": "Goldener Müllsack",
+  "awardLead": "Die Urkunde für das schlimmste Geschenk des Abends, als Bild für die Gruppe.",
+  "ctaRulesH": "Bereit?",
+  "ctaRulesP": "Das Handy übernimmt ab hier.",
+  "ctaRulesBtn": "Zum Spielleiter"
+}

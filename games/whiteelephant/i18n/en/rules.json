@@ -1,0 +1,124 @@
+{
+  "h1": "White Elephant",
+  "h1sub": "Rules, dice and a game host on your phone",
+  "nav": {
+    "setup": "Setup",
+    "how-to-play": "How to play",
+    "agree": "Agree first"
+  },
+  "setupH": "Setup",
+  "setupLead": "Everyone brings something odd from home. Nothing is bought.",
+  "setupList": [
+    "<strong>Wrap it well:</strong> no name on it, and so that nobody can guess what is inside. Newspaper will do.",
+    "<strong>Sit in a circle:</strong> all the presents go in the middle.",
+    "<strong>Decide who starts:</strong> the game host above draws lots or asks a question like “Who is wearing the ugliest jumper today?”."
+  ],
+  "backpackNote": "On the road and without a cellar? Then play the <a href=\"backpack/\">Backpack Swap</a>, the version for hostels.",
+  "playH": "How to play",
+  "playLead": "There is no official rulebook. Almost everyone knows one of two versions, and the game host above can run both.",
+  "diceH": "With a die",
+  "diceP": "The usual version in Germany: luck passes the presents around until the alarm rings.",
+  "diceS": [
+    {
+      "h": "Hand out",
+      "p": "One after another, everyone takes a present from the middle, just not their own."
+    },
+    {
+      "h": "Unwrap",
+      "p": "One by one, you unwrap and show your find. Laughing is compulsory, moaning is allowed."
+    },
+    {
+      "h": "Roll and swap",
+      "p": "Set an alarm for ten to fifteen minutes that nobody can see. Until it rings, you take turns rolling, and every number does something."
+    },
+    {
+      "h": "Stop",
+      "p": "When the alarm rings, everyone keeps what is in front of them."
+    }
+  ],
+  "numbersH": "What the numbers mean",
+  "numbers": [
+    "<strong>All to the left:</strong> every present moves one seat on.",
+    "<strong>All to the right:</strong> the same in the other direction.",
+    "<strong>Across:</strong> you swap with the person sitting opposite you.",
+    "<strong>Nothing happens.</strong> Say something nice about your present.",
+    "<strong>Play fate:</strong> two others swap, and you decide who.",
+    "<strong>Help yourself:</strong> take whatever you want and give yours in return."
+  ],
+  "stealH": "With stealing",
+  "stealP": "The classic White Elephant from North America, also called Yankee Swap: less luck, more mischief.",
+  "stealS": [
+    {
+      "h": "Draw numbers",
+      "p": "Draw lots for the order. Number 1 unwraps a present first and shows it."
+    },
+    {
+      "h": "Unwrap or steal",
+      "p": "On your turn, unwrap something new or steal an unwrapped present from someone."
+    },
+    {
+      "h": "Robbed?",
+      "p": "Then you may unwrap or steal right away, just not the same present back. The turn ends as soon as somebody unwraps something new."
+    },
+    {
+      "h": "Safe after three",
+      "p": "Once a present has been stolen three times, it is locked and stays where it is."
+    },
+    {
+      "h": "Final swap",
+      "p": "Whoever went first had nothing to choose from. In return, that person may swap once at the very end."
+    }
+  ],
+  "agreeH": "Agree first",
+  "agreeLead": "One minute of agreeing saves you the row about the fondue set.",
+  "agreeList": [
+    "<strong>What counts as junk?</strong> Unwanted, yes. Broken or dirty, no.",
+    "<strong>Take it home or not?</strong> Either everyone keeps their find, or there is a box for the flea market at the end.",
+    "<strong>Nothing from the group:</strong> if it was once a present from someone at the table, it stays at home.",
+    "<strong>Don’t embarrass anyone:</strong> bathroom scales are not a joke when the wrong person gets them."
+  ],
+  "varLead": "Same idea, different mischief:",
+  "variants": [
+    "<strong>Nice presents:</strong> the same rules with small, lovely gifts instead of junk. Agree on a price limit.",
+    "<strong>Swap it wrapped:</strong> roll and swap first, unwrap afterwards. That way only the wrapping counts.",
+    "<strong>Left-right story:</strong> instead of rolling, you listen. At every “left” and “right” the presents move on. <a href=\"extras/#story\">To the story</a>",
+    "<strong>Secret missions:</strong> everyone secretly gets a goal, so there is a winner after all. <a href=\"extras/#missions\">Hand out missions</a>",
+    "<strong>Two presents each:</strong> for small groups of three or four."
+  ],
+  "faq": [
+    {
+      "q": "How many people do you need for White Elephant?",
+      "a": "At least three, and it gets funny from four. It works best with eight to twelve."
+    },
+    {
+      "q": "How long does the game take?",
+      "a": "About half an hour with six people, closer to an hour with twelve. The alarm makes sure that it ends at some point."
+    },
+    {
+      "q": "What is the difference between Secret Santa and White Elephant?",
+      "a": "In Secret Santa, everyone draws a name and buys something small for that person. In White Elephant nobody buys anything, and the game decides who gets what."
+    },
+    {
+      "q": "Is Yankee Swap or Dirty Santa the same game?",
+      "a": "Yes, those are other names for it. In Germany it is called Schrottwichteln, roughly “junk Secret Santa”, and is usually played with a die."
+    },
+    {
+      "q": "What if someone forgot to bring a present?",
+      "a": "Wrap up something from around the house that nobody will miss. Or give that person the job of reading everything out."
+    },
+    {
+      "q": "Can you play it on a video call?",
+      "a": "Yes. Everyone holds their piece up to the camera, one phone runs the game for all, and at the end you post the parcels or just a photo of them."
+    },
+    {
+      "q": "Does the game host work without internet?",
+      "a": "Yes. Once you have opened the page, it runs in a mountain hut without a signal too."
+    }
+  ],
+  "ctaBackpackH": "On the road?",
+  "ctaBackpackP": "In a hostel, you give away what you have carried around for far too long.",
+  "ctaBackpackBtn": "To the Backpack Swap",
+  "ctaIdeasH": "Nothing wrapped yet?",
+  "ctaIdeasP": "50 ideas and a generator for the finest junk.",
+  "ctaIdeasBtn": "To the gift ideas"
+}

@@ -170,6 +170,12 @@ Seite hat keine Seitendatei.
 | Shithead | Strategie | `#using-special-cards` | `usingSpecialCards` | Core-Baustein `SpecialCards` mit Daten des Spiels | [figures/strategy.astro](../games/shithead/figures/strategy.astro) |
 | Shithead | Kurzanleitung | – | `chSpecials` | eigenes HTML | [figures/quickstart.astro](../games/shithead/figures/quickstart.astro) |
 | Shithead | Kurzanleitung | – | `chRanks` | eigenes HTML | [figures/quickstart.astro](../games/shithead/figures/quickstart.astro) |
+| White Elephant | Regeln | `#how-to-play` | `ways` | eigenes HTML | [figures/rules.astro](../games/whiteelephant/figures/rules.astro) |
+| White Elephant | extras | `#story` | `story` | eigenes HTML | [figures/extras.astro](../games/whiteelephant/figures/extras.astro) |
+| White Elephant | extras | `#missions` | `missions` | eigenes HTML | [figures/extras.astro](../games/whiteelephant/figures/extras.astro) |
+| White Elephant | extras | `#bomb` | `bomb` | eigenes HTML | [figures/extras.astro](../games/whiteelephant/figures/extras.astro) |
+| White Elephant | extras | `#bingo` | `bingo` | eigenes HTML | [figures/extras.astro](../games/whiteelephant/figures/extras.astro) |
+| White Elephant | extras | `#award` | `award` | eigenes HTML | [figures/extras.astro](../games/whiteelephant/figures/extras.astro) |
 
 ## Eigenes HTML mit gleichem Namen in mehreren Spielen
 

@@ -1,0 +1,102 @@
+{
+  "kitchen": {
+    "name": "Küche",
+    "list": [
+      "Eierschneider, der noch nie ein Ei gesehen hat",
+      "Fondue-Set mit fünf von sechs Gabeln",
+      "Tasse von einer Firma, die es nicht mehr gibt",
+      "Kochbuch nur mit Rezepten für die Mikrowelle",
+      "Keksdose voller Nähzeug",
+      "Sektglas mit fremden Hochzeitsdaten",
+      "Kühlschrankmagnet aus einem Ort, in dem niemand war",
+      "Salzstreuer ohne passenden Pfefferstreuer",
+      "Topflappen, die jemand mit viel Liebe gehäkelt hat",
+      "Eiswürfelform in einer Form, die niemand erkennt"
+    ]
+  },
+  "cellar": {
+    "name": "Keller & Regal",
+    "list": [
+      "Kerzenständer für eine Kerzengröße, die es nicht gibt",
+      "Porzellankatze mit geklebtem Ohr",
+      "Puzzle mit 999 Teilen",
+      "Vase, in die genau eine Blume passt",
+      "Wanduhr, die zweimal am Tag stimmt",
+      "Bilderrahmen, in dem noch das Musterfoto steckt",
+      "DVD von einem Film, den es überall zum Streamen gibt",
+      "Straßenatlas von 2009",
+      "Pokal aus einem Sportverein, dem ihr nie angehört habt",
+      "Singender Plastikfisch"
+    ]
+  },
+  "bathroom": {
+    "name": "Bad & Schrank",
+    "list": [
+      "Badesalz vom vorletzten Weihnachten, noch versiegelt",
+      "Krawatte mit Rentieren",
+      "Mütze, die niemandem steht",
+      "Handtuch mit fremden Initialen",
+      "Hausschuhe in der falschen Größe",
+      "Sonnenbrille aus dem Freizeitpark",
+      "Regenschirm mit Werbung für eine Bank",
+      "Schal in einer Farbe ohne Namen",
+      "Duftkerze „Frisch gewaschene Bergwiese“",
+      "Fächer vom letzten Straßenfest"
+    ]
+  },
+  "office": {
+    "name": "Büro & Technik",
+    "list": [
+      "Ladekabel für ein Handy von 2006",
+      "Kalender vom letzten Jahr",
+      "Kugelschreiber mit eingebauter Taschenlampe",
+      "Mauspad mit Sonnenuntergang",
+      "USB-Stick mit 128 Megabyte",
+      "Taschenrechner in Übergröße",
+      "Briefbeschwerer für jemanden ohne Briefe",
+      "Namensschild von einer Messe",
+      "Fernbedienung ohne Gerät",
+      "Lochverstärker, volle Packung"
+    ]
+  },
+  "kids": {
+    "name": "Kinderzimmer & Hobby",
+    "list": [
+      "Brettspiel, dem genau eine Figur fehlt",
+      "Blockflöte aus der dritten Klasse",
+      "Jo-Jo mit Knoten",
+      "Malen nach Zahlen, halb fertig",
+      "Sammelkarten, alle doppelt",
+      "Plüschtier vom Jahrmarkt",
+      "Zauberkasten ohne Anleitung",
+      "Seifenblasen mit einem letzten Rest",
+      "Kopfkissenbezug mit einem Star von früher",
+      "Makramee-Set, nie geöffnet"
+    ]
+  },
+  "backpack": {
+    "name": "Rucksack",
+    "list": [
+      "Adapter für ein Land, aus dem du längst abgereist bist",
+      "Hostelhandtuch in Briefmarkengröße",
+      "Münzen aus vier Ländern, zusammen drei Euro wert",
+      "Reiseführer, dem die wichtigste Seite fehlt",
+      "Vorhängeschloss, sofern du die Kombination noch weißt",
+      "Elefantenhose, einmal zu heiß gewaschen",
+      "Ohrstöpsel, ungeöffnet",
+      "Buch, das schon fünf Leute im Hostel gelassen haben",
+      "Armbänder, die dir jemand am Strand verkauft hat",
+      "Aufblasbares Nackenkissen, das langsam Luft verliert",
+      "Stadtplan mit fremden Notizen",
+      "SIM-Karte aus dem vorletzten Land",
+      "Magnet, den du für jemanden gekauft und nie verschenkt hast",
+      "Sonnenhut, der jedes Mal wegfliegt",
+      "Kartenspiel mit 51 Karten",
+      "Wäscheleine, nie gespannt",
+      "Regenponcho aus dem Souvenirladen",
+      "Einzelne Socke mit schönem Muster",
+      "Karabinerhaken, von dem niemand weiß, wozu",
+      "Postkarte, die du nie abgeschickt hast"
+    ]
+  }
+}

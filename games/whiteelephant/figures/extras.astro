@@ -1,0 +1,63 @@
+---
+// Sonderfälle der Seite „Extras“: fünf Werkzeuge für die Runde. Aufruf in game.json ({ "figure": "<name>" } in
+// "extrasSections"); die Funktionen dazu in assets/extras.js.
+import { scriptJson } from "@hostelgames/core/view";
+const { name } = Astro.props;
+const { t, figures, withPrefix, assetVersion } = Astro.locals.hg;
+const { noJs, story, bingo, award } = t.tools;
+---
+{/* Links-rechts-Geschichte: Satz für Satz, auf Wunsch vorgelesen. Lädt auch die Daten und das Skript der Seite. */}
+{name === "story" && (<>
+<noscript><p class="note">{noJs}</p></noscript>
+<div class="box js-only" id="tool-story">
+  <fieldset>
+    <legend>{story.pick}</legend>
+    <div class="choices">
+      {["junk", "backpack"].map((id, i) => <label><input type="radio" name="story" value={id} checked={i === 0}><span>{story.titles[i]}</span></label>)}
+    </div>
+  </fieldset>
+  <p class="tale" aria-live="polite"></p>
+  <button type="button" class="tool-btn story-next"></button>
+  <label class="tick story-voice" hidden><input type="checkbox"><span>{story.voice}</span></label>
+  <p class="hint story-hint">{story.hint}</p>
+</div>
+<script type="application/json" id="extras-data" is:inline set:html={scriptJson(figures.extras(t))}></script>
+<script type="module" is:inline src={withPrefix(`/assets/extras.js?v=${assetVersion}`)}></script>
+</>)}
+{/* Geheimaufträge: das Handy geht herum, am Ende werden sie aufgelöst. */}
+{name === "missions" && <div class="box js-only" id="tool-missions"></div>}
+{/* Tickende Bombe. */}
+{name === "bomb" && <div class="box js-only" id="tool-bomb"></div>}
+{/* Schrott-Bingo: neun Felder zum Antippen. */}
+{name === "bingo" && (
+<div class="js-only" id="tool-bingo">
+  <div class="bingo"></div>
+  <p class="bingo-win" role="status"></p>
+  <button type="button" class="tool-btn second">{bingo.new}</button>
+</div>
+)}
+{/* Urkunde als Bild. */}
+{name === "award" && (
+<form class="box award js-only" id="tool-award">
+  <fieldset>
+    <legend>{award.which}</legend>
+    <div class="choices">
+      {["bag", "pack"].map((id, i) => <label><input type="radio" name="prize" value={id} checked={i === 0}><span>{award[id]}</span></label>)}
+    </div>
+  </fieldset>
+  <label for="award-who">{award.who}</label>
+  <input id="award-who" type="text" maxlength="24" placeholder={award.whoPh} autocomplete="off">
+  <label for="award-what">{award.what}</label>
+  <input id="award-what" type="text" maxlength="48" placeholder={award.whatPh} autocomplete="off">
+  {[["ugly", 80], ["use", 90], ["dust", 60]].map(([id, value]) => (<>
+  <label for={`award-${id}`}>{award[id]}</label>
+  <input id={`award-${id}`} type="range" min="0" max="100" value={value}>
+  </>))}
+  <button type="submit" class="tool-btn">{award.btn}</button>
+  <div class="award-out" hidden>
+    <img alt="">
+    <button type="button" class="tool-btn award-share" hidden>{award.share}</button>
+    <a class="tool-btn award-save" download="award.png">{award.save}</a>
+  </div>
+</form>
+)}

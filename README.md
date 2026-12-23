@@ -88,6 +88,7 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 | [Ride the Bus](games/ridethebus/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/ridethebus/) |
 | [Schafkopf](games/schafkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/schafkopf/) |
 | [Shithead](games/shithead/) | Live | https://shitheadgame.de (auch https://hostelgames.com/shitheadgame/) |
+| [White Elephant](games/whiteelephant/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/whiteelephant/) |
 <!-- games:end -->
 
 Die Tabelle entsteht aus den `game.json`-Dateien (`npm run readme`, geprüft von `npm run check`), nicht von Hand ändern.

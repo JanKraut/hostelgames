@@ -1,0 +1,102 @@
+{
+  "kitchen": {
+    "name": "Kitchen",
+    "list": [
+      "Egg slicer that has never seen an egg",
+      "Fondue set with five of its six forks",
+      "Mug from a company that no longer exists",
+      "Cookbook with nothing but microwave recipes",
+      "Biscuit tin full of sewing things",
+      "Champagne glass with a stranger’s wedding date",
+      "Fridge magnet from a place nobody has been to",
+      "Salt shaker without its pepper shaker",
+      "Oven gloves that someone crocheted with great love",
+      "Ice cube tray in a shape nobody recognises"
+    ]
+  },
+  "cellar": {
+    "name": "Cellar & shelf",
+    "list": [
+      "Candlestick for a size of candle that doesn’t exist",
+      "China cat with a glued ear",
+      "Jigsaw puzzle with 999 pieces",
+      "Vase that holds exactly one flower",
+      "Wall clock that is right twice a day",
+      "Picture frame that still has the sample photo in it",
+      "DVD of a film you can stream anywhere",
+      "Road atlas from 2009",
+      "Trophy from a sports club you never belonged to",
+      "Singing plastic fish"
+    ]
+  },
+  "bathroom": {
+    "name": "Bathroom & wardrobe",
+    "list": [
+      "Bath salts from the Christmas before last, still sealed",
+      "Tie with reindeer on it",
+      "Hat that suits nobody",
+      "Towel with someone else’s initials",
+      "Slippers in the wrong size",
+      "Sunglasses from a theme park",
+      "Umbrella advertising a bank",
+      "Scarf in a colour without a name",
+      "Scented candle called “Freshly Washed Meadow”",
+      "Hand fan from the last street festival"
+    ]
+  },
+  "office": {
+    "name": "Office & tech",
+    "list": [
+      "Charger for a phone from 2006",
+      "Last year’s calendar",
+      "Pen with a built-in torch",
+      "Mouse mat with a sunset",
+      "USB stick with 128 megabytes",
+      "Oversized calculator",
+      "Paperweight for someone without any paper",
+      "Name badge from a trade fair",
+      "Remote control without its device",
+      "Hole reinforcement rings, full pack"
+    ]
+  },
+  "kids": {
+    "name": "Kids’ room & hobbies",
+    "list": [
+      "Board game with exactly one piece missing",
+      "Recorder from third grade",
+      "Yo-yo with a knot in it",
+      "Paint by numbers, half finished",
+      "Trading cards, all of them doubles",
+      "Soft toy from a funfair",
+      "Magic set without instructions",
+      "Bubble mixture with one last drop",
+      "Pillowcase with a star from way back",
+      "Macramé kit, never opened"
+    ]
+  },
+  "backpack": {
+    "name": "Backpack",
+    "list": [
+      "Adapter for a country you left long ago",
+      "Hostel towel the size of a stamp",
+      "Coins from four countries, worth three euros in total",
+      "Guidebook with the most important page missing",
+      "Padlock, as long as you still know the combination",
+      "Elephant trousers, washed too hot once",
+      "Earplugs, unopened",
+      "Book that five people have already left in a hostel",
+      "Bracelets that someone sold you on the beach",
+      "Inflatable neck pillow that slowly loses air",
+      "City map with a stranger’s notes",
+      "SIM card from the country before last",
+      "Magnet you bought for someone and never gave them",
+      "Sun hat that blows away every time",
+      "Pack of cards with 51 cards",
+      "Washing line, never put up",
+      "Rain poncho from a souvenir shop",
+      "Single sock with a nice pattern",
+      "Carabiner that nobody knows the purpose of",
+      "Postcard you never sent"
+    ]
+  }
+}
