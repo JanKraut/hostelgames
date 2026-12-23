@@ -276,6 +276,12 @@
     "whatPh": "Elefantenhose",
     "endP": "Jetzt noch der <strong>Goldene Rucksack</strong>: Wer hatte die beste Geschichte zu seinem Ding? Auf drei zeigen alle auf eine Person."
   },
+  "alarm": {
+    "tap": "Eure Runde läuft noch. Tippt einmal hierhin, dann hört ihr den Wecker auch auf dieser Seite.",
+    "run": "Eure Runde läuft noch. Der Wecker klingelt auch hier.",
+    "rang": "Der Wecker hat geklingelt! Jeder behält, was er hat.",
+    "back": "Zum Spiel"
+  },
   "bomb": {
     "start": "Bombe zünden",
     "stop": "Entschärfen",

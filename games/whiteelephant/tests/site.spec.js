@@ -177,6 +177,89 @@ test("a reload goes on where the game was, one step back undoes the last one", a
   const { first } = de.t.tools.backpack;
   const question = await host(page).locator(".gm-say p").innerText();
   expect(first.some((text) => question.includes(text)), question).toBe(true);
+  // … and a round of its own: the one on "Play" is still there, and so is this one.
+  await open(page, de);
+  await expect(host(page).locator(".gm-who")).toHaveText(fill(m.openWho, { name: "Ana" }));
+  await open(page, de, "backpack/");
+  await expect(host(page).locator(".gm-say p")).toHaveText(question);
+});
+
+/** A round with dice in the middle of the swapping, its alarm after `seconds`. */
+const round = (now, seconds, change = {}) => ({
+  way: "dice", mood: "normal", clock: "long", limit: 3, names: ["Ana", "Ben", "Chris"], step: "swap", question: 0,
+  at: 0, end: now + seconds * 1000, roll: null, gifts: [], chooser: 0, blocked: null, saved: now, ...change,
+});
+/** Puts a round into the storage of this device; the page has to be loaded again. */
+async function store(page, theme, seconds, change) {
+  const game = round(await page.evaluate(() => Date.now()), seconds, change);
+  await page.evaluate(([key, value]) => localStorage.setItem("hg-whiteelephant", JSON.stringify({ names: value.names, games: { [key]: value } })), [theme, game]);
+}
+/** Counts the sounds: notes (ticks, alarm) and bangs. */
+const listen = (page) =>
+  page.addInitScript(() => {
+    window.sounds = { notes: 0, bangs: 0 };
+    for (const [name, key] of [["createOscillator", "notes"], ["createBufferSource", "bangs"]]) {
+      const make = AudioContext.prototype[name];
+      AudioContext.prototype[name] = function () {
+        window.sounds[key] += 1;
+        return make.call(this);
+      };
+    }
+  });
+
+test("a lit bomb goes out with its turn", async ({ page }) => {
+  await page.clock.install();
+  await listen(page);
+  const m = de.t.tools.master;
+  await open(page, de);
+  await store(page, "junk", 600, { roll: { n: 3, event: EVENT_KINDS.indexOf("bomb") } });
+  await page.reload();
+  await tap(page, de.t.tools.bomb.start);
+  await page.clock.runFor(2000);
+  expect((await page.evaluate(() => window.sounds)).notes).toBeGreaterThan(1);
+  await tap(page, fill(m.nextName, { name: "Ben" }));
+  const before = await page.evaluate(() => window.sounds.notes);
+  await page.clock.runFor(50000);
+  expect(await page.evaluate(() => window.sounds)).toEqual({ notes: before, bangs: 0 });
+  await expect(host(page).locator("h2")).toHaveText(m.turnH);
+});
+
+test("the alarm also rings on the other pages and leads back to the end of the round", async ({ page }) => {
+  await page.clock.install();
+  await listen(page);
+  const { alarm, master } = de.t.tools;
+  const bar = page.locator("#alarm");
+  await open(page, de);
+  await store(page, "junk", 60);
+  await page.reload();
+  await expect(bar, "not on the page of the round itself").toBeHidden();
+  for (const sub of ["backpack/", "ideas/", "extras/"]) {
+    await open(page, de, sub);
+    await expect(bar, sub).toBeVisible();
+    await expect(bar.locator("p:visible")).toHaveText(alarm.tap);
+  }
+  await bar.locator("p:visible").click();
+  await page.clock.runFor(70000);
+  await expect(bar.locator("p:visible")).toHaveText(alarm.rang);
+  expect(await page.evaluate(() => window.sounds.notes)).toBe(8);
+  await bar.getByRole("link", { name: alarm.back }).click();
+  await expect(host(page).locator("h2")).toHaveText(master.endH);
+  expect(await page.evaluate(() => window.sounds.notes), "not a second time").toBe(0);
+  await open(page, de, "extras/");
+  await expect(bar).toBeHidden();
+});
+
+test("a broken save starts a new round instead of an empty screen", async ({ page }) => {
+  const m = de.t.tools.master;
+  await open(page, de);
+  for (const change of [{ step: "gone" }, { names: ["Ana"] }, { at: 7 }, { roll: { n: 9 } }, { gifts: [null] }, { step: "final", way: "steal" }]) {
+    await store(page, "junk", 600, change);
+    await page.reload();
+    await expect(host(page).getByRole("button", { name: m.go, exact: true }), JSON.stringify(change)).toBeVisible();
+  }
+  await store(page, "junk", 600);
+  await page.reload();
+  await expect(host(page).locator("h2")).toHaveText(m.turnH);
 });
 
 // ---------- Steal ----------

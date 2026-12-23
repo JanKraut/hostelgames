@@ -1,4 +1,4 @@
-// What the tools of White Elephant share (assets/master.js, generator.js, extras.js): storage on this device, building
+// What the tools of White Elephant share (assets/master.js, generator.js, extras.js, alarm.js): storage on this device, building
 // elements (names are only ever written as text), the list of names, sounds and the ticking bomb.
 import { readJson, writeJson } from "./core/browser.js";
 import { randomInt } from "./core/dice.js";
@@ -7,7 +7,7 @@ const STORE = "hg-whiteelephant";
 export const PLAYERS_MIN = 3;
 export const PLAYERS_MAX = 20;
 
-/** Everything kept on this device: { names, mood, clock, way, limit, game, missions, bingo, award }. */
+/** Everything kept on this device: { names, mood, clock, way, limit, games, missions, bingo, award }. */
 export function load() {
   const saved = readJson(STORE, {});
   return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
@@ -19,6 +19,18 @@ export const savedNames = () => {
   const { names } = load();
   return Array.isArray(names) ? names.filter((name) => typeof name === "string" && name).slice(0, PLAYERS_MAX) : [];
 };
+
+/** The round of a game host, one each for "junk" (Play) and "backpack" (Backpack Swap): neither overwrites the other. */
+export const savedGame = (theme) => load().games?.[theme] ?? null;
+export const saveGame = (theme, game) => save({ games: { ...load().games, [theme]: game } });
+
+export const STALE = 3 * 60 * 60 * 1000; // an alarm that rang hours ago: the evening is over
+
+/** The round of a game host if its secret alarm is still to come (or was missed not long ago), else null. */
+export function alarmOf(theme) {
+  const game = savedGame(theme);
+  return game?.way === "dice" && game.step === "swap" && Date.now() - game.end < STALE ? game : null;
+}
 
 export const pick = (list) => list[randomInt(list.length)];
 
@@ -105,8 +117,12 @@ const buzz = (pattern) => {
   }
 };
 
+/** Whether sounds can be heard now, i.e. there was a tap on this page. */
+export const audible = () => audio?.state === "running";
+
 /** The alarm: two notes, `times` times. */
 export function ring(times = 4) {
+  audio?.resume(); // a phone may have paused it in the meantime
   for (let i = 0; i < times; i++) {
     tone(880, i * 0.5, 0.4, 0.35);
     tone(1175, i * 0.5 + 0.2, 0.4, 0.35);
@@ -158,7 +174,7 @@ const FUSE_MIN = 15000;
 const FUSE_MORE = 30001; // up to 45 seconds
 
 /** The ticking bomb: starts by tap, ticks faster and faster, goes off after 15 to 45 seconds nobody knows.
- *  onChange(true) while it ticks. */
+ *  onChange(true) while it ticks. stop() on the element puts it out: whoever takes it off the page has to call it. */
 export function bomb(t, { onChange = () => {} } = {}) {
   const word = el("p", { class: "bomb-word", role: "status" }, t.ready);
   const ball = el("div", { class: "bomb-ball", "aria-hidden": "true" });
@@ -205,6 +221,7 @@ export function bomb(t, { onChange = () => {} } = {}) {
     };
     step();
   }
+  box.stop = stop;
   return box;
 }
 

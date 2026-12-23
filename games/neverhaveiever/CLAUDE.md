@@ -11,6 +11,7 @@
   hinter „Ich hab noch nie …“ weiter, ohne Punkt am Ende, und steht in jeder Sprache an derselben Stelle.
 - Die Zahlen 300 und 80 stehen auch in den Texten (`h1sub`, `seo` …). `tests/site.spec.js` vergleicht sie.
 - **Fragen für Erwachsene (`nights`, `adults`) nur auf der Seite „Ab 18“,** nie im Stapel oder in den Listen der Seite für alle.
+  Das gilt auch für eigene Karten, die jemand dort schreibt (`own-adults` im Speicher).
   Frech, aber nicht derb, nichts über Minderjährige und nichts ohne Einverständnis.
 
 ## Begriffe

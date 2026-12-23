@@ -1,8 +1,10 @@
 ---
 // Picture in the big header (core components/HeadHero.astro), between the intro and the goal.
-// Statt eines Bildes steht hier das Werkzeug der Seite: der Spielleiter oder der Ideen-Generator.
+// Statt eines Bildes steht hier das Werkzeug der Seite: der Spielleiter oder der Ideen-Generator, dazu die Leiste mit dem Wecker.
 import Master from "./master.astro";
 import Generator from "./generator.astro";
+import Alarm from "./alarm.astro";
 const { page } = Astro.locals.hg;
 ---
 {["rules", "backpack"].includes(page) ? <Master /> : page === "ideas" ? <Generator /> : null}
+<Alarm />
