@@ -1,0 +1,106 @@
+{
+  "h1": "Durak",
+  "h1sub": "Rules",
+  "nav": {
+    "how-to-play": "Attack",
+    "throwing-in": "Throwing in",
+    "after": "Afterwards",
+    "scoring": "The end"
+  },
+  "setupLead": "Durak is played with 36 cards. Take all the 2s to 5s out of a normal deck.",
+  "rankAlt": "Card order from 6 (lowest) to ace (highest)",
+  "rankLow": "low",
+  "rankHigh": "high",
+  "dealH": "Dealing and trumps",
+  "setupList": [
+    "<strong>2 to 6 people,</strong> everyone gets 6 cards.",
+    "<strong>Trumps:</strong> turn over the next card and leave it face up. Its suit is trumps.",
+    "<strong>Stock:</strong> the rest goes face down across it so that you can still see the trump card. It is the last one to be drawn.",
+    "<strong>With six players</strong> no stock is left. Trumps are the suit of the last card the dealer deals to themselves.",
+    "<strong>First round:</strong> whoever holds the lowest trump starts. After that, the player to the dealer’s left starts."
+  ],
+  "playH": "Attacking and beating",
+  "playLead": "One player attacks, the player to their left defends.",
+  "playS": [
+    {
+      "h": "Attack",
+      "p": "Put any card face up in front of the player to your left."
+    },
+    {
+      "h": "Beat it",
+      "p": "They cover it with a higher card of the same suit or with a trump. A trump is only beaten by a higher trump."
+    },
+    {
+      "h": "Throw in",
+      "p": "Once the card is beaten, more attacking cards may be added. Each of them has to be beaten too."
+    },
+    {
+      "h": "Finish",
+      "p": "If everything is beaten and nobody adds more, the cards leave the game. If the defender can’t or won’t beat a card, they pick up all of them."
+    }
+  ],
+  "ckQ": "Spades are trumps. What beats the 9 of hearts?",
+  "ckTop": "attacks",
+  "ckYes1": "same suit, higher",
+  "ckYes2": "a trump beats any other suit",
+  "ckNo1": "same suit, but too low",
+  "ckNo2": "other suit, not a trump",
+  "throwH": "Throwing in: who, what, how many?",
+  "throwLead": "You may only add ranks that are already on the table. If there is a 9 and a king, more 9s and kings fit.",
+  "throwList": [
+    "<strong>Who?</strong> Everyone except the defender. Whoever started the attack goes first. With five or six players, usually only the two neighbours add cards.",
+    "<strong>How many?</strong> Six attacking cards per attack at most.",
+    "<strong>Few cards in hand?</strong> There may never be more attacking cards than the defender held when the attack began.",
+    "<strong>Picking up:</strong> before the defender picks up, you may still add matching cards until the limit is reached."
+  ],
+  "afterH": "After the attack",
+  "afterLead": "First you draw, then the next attack begins.",
+  "afterList": [
+    "<strong>Drawing:</strong> everyone fills up to six cards. The attacker draws first, then the others clockwise, the defender last.",
+    "<strong>Everything beaten?</strong> The defender is the next to attack.",
+    "<strong>Cards picked up?</strong> The defender misses a turn. The player to their left attacks next.",
+    "<strong>Stock empty?</strong> Nobody draws any more. Whoever gets rid of all their cards now is out and safe."
+  ],
+  "scoringH": "The end: the durak",
+  "scoringLead": "You play until only one person has cards left.",
+  "scoringP": "That person is the durak and deals the next round. If the last two finish in the same attack, it is a draw. You don’t need points. If you like, keep count of who has lost how often.",
+  "varLead": "Almost every family plays durak a little differently. Settle this before you deal:",
+  "variants": [
+    "<strong>Transfer (perevodnoy):</strong> as long as you haven’t beaten anything, you may add a card of the same rank. The whole attack then moves on to the next player.",
+    "<strong>Swapping the 6 of trumps:</strong> whoever is dealt or draws the 6 of trumps may swap it for the face-up trump card.",
+    "<strong>In teams:</strong> two against two, partners sit opposite each other. The team that still has cards at the end loses.",
+    "<strong>With 52 cards:</strong> good for five or six players, because a stock is left.",
+    "<strong>Faster for two:</strong> only 24 cards, from 9 to ace.",
+    "<strong>Gentle start:</strong> the very first attack may have five cards at most."
+  ],
+  "faq": [
+    {
+      "q": "What does durak mean?",
+      "a": "“Durak” is Russian for “fool”. It is what you call the person who still has cards at the end."
+    },
+    {
+      "q": "How many cards do you need?",
+      "a": "36, so a normal deck without the cards from 2 to 5. Everyone gets six of them."
+    },
+    {
+      "q": "Do I have to beat a card if I can?",
+      "a": "No. You may always pick up instead, for example to save a high trump."
+    },
+    {
+      "q": "Does a 6 of trumps beat an ace?",
+      "a": "Yes, any ace that is not a trump itself. Trumps always beat the other suits."
+    },
+    {
+      "q": "May I attack with several cards?",
+      "a": "Many groups let you start with two or more cards of the same rank. Agree on it first."
+    },
+    {
+      "q": "Who defends when someone is already out?",
+      "a": "The next player to the left who still has cards."
+    },
+    {
+      "q": "Is there a winner in durak?",
+      "a": "No, only a loser. Whoever finishes first may still be pleased."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "h": "Does this card beat it?",
+  "lead": "Spades (♠) are trumps. The attack is on the left, your card on the right. Yes or no?",
+  "next": "Next question",
+  "questions": [
+    {
+      "q": "Does your card beat the attack?",
+      "a": true,
+      "why": "Same suit and higher.",
+      "cards": [
+        "9♥",
+        "J♥"
+      ]
+    },
+    {
+      "q": "Does your card beat the attack?",
+      "a": true,
+      "why": "Any trump beats any card of another suit, even a 6 beats an ace.",
+      "cards": [
+        "A♥",
+        "6♠"
+      ]
+    },
+    {
+      "q": "Does your card beat the attack?",
+      "a": false,
+      "why": "Another suit and not a trump. Even an ace doesn’t help.",
+      "cards": [
+        "9♥",
+        "A♣"
+      ]
+    },
+    {
+      "q": "Does your card beat the attack?",
+      "a": false,
+      "why": "A trump is only beaten by a higher trump.",
+      "cards": [
+        "10♠",
+        "7♠"
+      ]
+    },
+    {
+      "q": "These cards are on the table. May you add the 8 of diamonds?",
+      "a": true,
+      "why": "There is already an 8, so any other 8 fits.",
+      "cards": [
+        "8♣",
+        "J♣"
+      ]
+    },
+    {
+      "q": "These cards are on the table. May you add a queen?",
+      "a": false,
+      "why": "You may only add 8s and jacks.",
+      "cards": [
+        "8♣",
+        "J♣"
+      ]
+    },
+    {
+      "q": "Someone has only three cards left. May they be attacked with four cards?",
+      "a": false,
+      "why": "Never more attacking cards than the defender held at the start."
+    }
+  ]
+}

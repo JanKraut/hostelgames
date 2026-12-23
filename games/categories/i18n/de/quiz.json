@@ -1,0 +1,37 @@
+{
+  "h": "Zählt das?",
+  "lead": "Jemand nennt eine Antwort. Passt sie zur Kategorie? Ja oder nein?",
+  "next": "Nächste Frage",
+  "questions": [
+    {
+      "q": "Kategorie „Hauptstädte“: Jemand sagt „Sydney“. Zählt das?",
+      "a": false,
+      "why": "Die Hauptstadt von Australien ist Canberra."
+    },
+    {
+      "q": "Kategorie „Länder ohne Meer“: Jemand sagt „Bolivien“. Zählt das?",
+      "a": true,
+      "why": "Bolivien hat seine Küste im 19. Jahrhundert verloren."
+    },
+    {
+      "q": "Kategorie „Hauptstädte“: Jemand sagt „Istanbul“. Zählt das?",
+      "a": false,
+      "why": "Die Hauptstadt der Türkei ist Ankara."
+    },
+    {
+      "q": "Du sagst etwas, das vor zwei Runden schon dran war. Trinkst du?",
+      "a": true,
+      "why": "Doppelte Antworten zählen nicht, egal wie lange sie her sind."
+    },
+    {
+      "q": "Du zweifelst eine Antwort an, aber sie stimmt. Trinkt die andere Person?",
+      "a": false,
+      "why": "Wer falsch anzweifelt, trinkt selbst."
+    },
+    {
+      "q": "Braucht man für Kategorien Karten?",
+      "a": false,
+      "why": "Nein, nur ein paar Leute und ein Thema."
+    }
+  ]
+}

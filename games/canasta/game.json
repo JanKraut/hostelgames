@@ -1,0 +1,47 @@
+{
+  "slug": "canasta",
+  "name": "Canasta",
+  "category": "cards",
+  "status": "draft",
+  "languages": ["en", "de"],
+  "pages": ["rules", "strategy", "quickstart", "more"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": "setupList" }] },
+    { "id": "card-values", "h": "valuesH", "lead": "valuesLead", "content": [{ "figure": "values" }, { "list": "valuesList" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }] },
+    { "id": "melds", "h": "meldsH", "lead": "meldsLead", "content": [{ "list": "meldsList" }, { "sub": "firstH" }, { "p": "firstP" }, { "figure": "firstMeld" }] },
+    { "id": "pile", "h": "pileH", "lead": "pileLead", "content": [{ "list": "pileList" }] },
+    { "id": "scoring", "h": "scoringH", "lead": "scoringLead", "content": [{ "figure": "scoring" }, { "p": "scoringP" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "pile", "h": "pileH", "lead": "pileLead", "content": [{ "strats": "pileItems" }] },
+    { "id": "going-out", "h": "outH", "lead": "outLead", "content": [{ "strats": "outItems" }] },
+    "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "7" },
+      { "block": "/rules.setupH", "text": "setup" },
+      { "block": "/rules.playH", "text": "play" },
+      { "block": "/rules.pileH", "text": "pile" },
+      { "block": "/rules.firstH", "text": "first" },
+      { "block": "/rules.scoringH", "text": "end" }
+    ]
+  },
+  "related": [],
+  "players": { "min": 2, "max": 4 },
+  "duration": "60–120 min",
+  "factsheet": { "scales": [["luck", "skill", 55], ["easy", "complex", 60], ["kids", "adults", 60]], "people": [2, 3] }
+}

@@ -1,0 +1,55 @@
+{
+  "nav": {
+    "odds": "Odds",
+    "pyramid": "Pyramid"
+  },
+  "h1": "Ride the Bus Tips",
+  "h1sub": "",
+  "sub": "Ride the Bus is mostly luck. But on two of the four questions you can do a lot right.",
+  "principle": "Look at the cards that are already face up before you answer.",
+  "principleItems": [
+    "<strong>Higher or lower:</strong> with 2 to 7 say “higher”, with 9 to ace say “lower”. With an 8 it makes no difference.",
+    "<strong>Inside or outside:</strong> “inside” only pays if there are at least seven ranks between your cards, for example with a 3 and a jack.",
+    "<strong>Which suit:</strong> pick the one with the fewest cards showing."
+  ],
+  "oddsH": "Your odds on every question",
+  "oddsLead": "This is how often you are right if you always pick the better answer:",
+  "oddsHead": [
+    "Question",
+    "Right"
+  ],
+  "oddsRows": [
+    [
+      "Red or black?",
+      "50%"
+    ],
+    [
+      "Higher or lower?",
+      "72%"
+    ],
+    [
+      "Inside or outside?",
+      "78%"
+    ],
+    [
+      "Which suit?",
+      "about 27%"
+    ]
+  ],
+  "oddsP": "For all four in a row that leaves only about <strong>7%</strong>. That is why our bus ride ends after five tries at the latest.",
+  "pyrH": "Play a card or keep it?",
+  "pyrLead": "In the pyramid you have to get rid of your cards but still want a good price for them.",
+  "pyrItems": [
+    "<strong>Play early if you hold many different ranks.</strong> Every card left brings you closer to the bus.",
+    "<strong>Keep one at most</strong> for the upper rows, and only if you are almost out of cards.",
+    "<strong>Keep count:</strong> if three cards of a rank are already showing, only one more can come."
+  ],
+  "mistakes": [
+    "Saying “higher” on a king because it sounds funny.",
+    "Saving all your cards for the peak and then riding the bus.",
+    "Riding without a limit. One person then drinks far too much.",
+    "Playing with shots instead of small sips."
+  ],
+  "ctaQuickP": "All three rounds on one screen.",
+  "ctaRulesP": "All the questions, the pyramid, the bus ride and variations."
+}

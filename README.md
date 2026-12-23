@@ -73,7 +73,10 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 | [Bridge](games/bridge/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/bridge/) |
 | [Cabo](games/cabo/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cabo/) |
 | [Cambio](games/cambio/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/cambio/) |
+| [Canasta](games/canasta/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/canasta/) |
+| [Categories](games/categories/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/categories/) |
 | [Doppelkopf](games/doppelkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/doppelkopf/) |
+| [Durak](games/durak/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/durak/) |
 | [Jule](games/jule/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/jule/) |
 | [King’s Cup](games/kingscup/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/kingscup/) |
 | [Kniffel](games/kniffel/) | Live | https://hostelgames.com/kniffel/ |
@@ -81,6 +84,7 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 | [Mäxchen](games/maexchen/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maexchen/) |
 | [Mäxchen Trinkspiel](games/maexchen-trinkspiel/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/maexchen-trinkspiel/) |
 | [President](games/president/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/president/) |
+| [Ride the Bus](games/ridethebus/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/ridethebus/) |
 | [Schafkopf](games/schafkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/schafkopf/) |
 | [Shithead](games/shithead/) | Live | https://shitheadgame.de (auch https://hostelgames.com/shitheadgame/) |
 <!-- games:end -->

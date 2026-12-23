@@ -1,0 +1,106 @@
+{
+  "h1": "Durak",
+  "h1sub": "Regeln",
+  "nav": {
+    "how-to-play": "Angriff",
+    "throwing-in": "Nachlegen",
+    "after": "Danach",
+    "scoring": "Ende"
+  },
+  "setupLead": "Durak spielt ihr mit 36 Karten. Nehmt aus einem normalen Deck alle 2er bis 5er heraus.",
+  "rankAlt": "Kartenreihenfolge von 6 (niedrigste) bis Ass (höchste)",
+  "rankLow": "niedrig",
+  "rankHigh": "hoch",
+  "dealH": "Austeilen und Trumpf",
+  "setupList": [
+    "<strong>2 bis 6 Leute,</strong> jeder bekommt 6 Karten.",
+    "<strong>Trumpf:</strong> Deckt die nächste Karte auf und legt sie offen hin. Ihre Farbe ist Trumpf.",
+    "<strong>Stapel:</strong> Der Rest kommt verdeckt quer darüber, sodass ihr die Trumpfkarte noch seht. Sie wird als Letzte gezogen.",
+    "<strong>Zu sechst</strong> bleibt kein Stapel übrig. Trumpf ist die Farbe der letzten Karte, die der Geber sich selbst gibt.",
+    "<strong>Erste Runde:</strong> Es beginnt, wer den niedrigsten Trumpf hat. Danach beginnt, wer links vom Geber sitzt."
+  ],
+  "playH": "Angreifen und schlagen",
+  "playLead": "Eine Person greift an, die Person links von ihr verteidigt sich.",
+  "playS": [
+    {
+      "h": "Angreifen",
+      "p": "Leg eine beliebige Karte offen vor die Person links von dir."
+    },
+    {
+      "h": "Schlagen",
+      "p": "Sie legt eine höhere Karte derselben Farbe darauf oder einen Trumpf. Einen Trumpf schlägt nur ein höherer Trumpf."
+    },
+    {
+      "h": "Nachlegen",
+      "p": "Ist die Karte geschlagen, dürfen weitere Angriffskarten dazu. Jede muss auch wieder geschlagen werden."
+    },
+    {
+      "h": "Auflösen",
+      "p": "Ist alles geschlagen und niemand legt mehr nach, kommen die Karten aus dem Spiel. Schafft oder will die Person es nicht, nimmt sie alle Karten auf die Hand."
+    }
+  ],
+  "ckQ": "Pik ist Trumpf. Womit schlägst du die Herz 9?",
+  "ckTop": "greift an",
+  "ckYes1": "gleiche Farbe, höher",
+  "ckYes2": "Trumpf schlägt jede andere Farbe",
+  "ckNo1": "gleiche Farbe, aber zu niedrig",
+  "ckNo2": "andere Farbe, kein Trumpf",
+  "throwH": "Nachlegen: wer, was, wie viel?",
+  "throwLead": "Nachgelegt werden darf nur, was als Wert schon auf dem Tisch liegt. Liegen dort eine 9 und ein König, passen weitere 9er und Könige.",
+  "throwList": [
+    "<strong>Wer?</strong> Alle außer der Person, die verteidigt. Wer den Angriff begonnen hat, darf zuerst. Zu fünft und zu sechst legen meist nur die beiden Nachbarn nach.",
+    "<strong>Wie viele?</strong> Höchstens sechs Angriffskarten pro Angriff.",
+    "<strong>Wenige Karten auf der Hand?</strong> Es dürfen nie mehr Angriffskarten sein, als die verteidigende Person zu Beginn des Angriffs hatte.",
+    "<strong>Aufnehmen:</strong> Bevor jemand die Karten aufnimmt, dürft ihr noch passende Karten dazulegen, bis die Grenze erreicht ist."
+  ],
+  "afterH": "Nach dem Angriff",
+  "afterLead": "Zuerst zieht ihr nach, dann beginnt der nächste Angriff.",
+  "afterList": [
+    "<strong>Nachziehen:</strong> Jeder füllt auf sechs Karten auf. Zuerst zieht, wer angegriffen hat, dann die anderen im Uhrzeigersinn, zuletzt, wer verteidigt hat.",
+    "<strong>Alles geschlagen?</strong> Wer verteidigt hat, greift jetzt selbst an.",
+    "<strong>Karten aufgenommen?</strong> Wer verteidigt hat, setzt aus. Links von dieser Person geht es weiter.",
+    "<strong>Stapel leer?</strong> Niemand zieht mehr nach. Wer jetzt alle Karten los ist, ist raus und hat es geschafft."
+  ],
+  "scoringH": "Spielende: der Durak",
+  "scoringLead": "Gespielt wird, bis nur noch eine Person Karten hat.",
+  "scoringP": "Diese Person ist der Durak und teilt die nächste Runde aus. Werden die letzten beiden im selben Angriff fertig, ist es unentschieden. Punkte braucht ihr nicht. Wer mag, zählt mit, wer wie oft verloren hat.",
+  "varLead": "Fast jede Familie spielt Durak ein bisschen anders. Klärt das vor dem Austeilen:",
+  "variants": [
+    "<strong>Schieben (Perewodnoi):</strong> Hast du noch nichts geschlagen, darfst du eine Karte mit demselben Wert dazulegen. Der ganze Angriff geht dann an die nächste Person.",
+    "<strong>Trumpf-6 tauschen:</strong> Wer die 6 der Trumpffarbe austeilt bekommt oder zieht, darf sie gegen die offene Trumpfkarte tauschen.",
+    "<strong>Im Team:</strong> zwei gegen zwei, Partner sitzen sich gegenüber. Es verliert das Team, das zuletzt noch Karten hat.",
+    "<strong>Mit 52 Karten:</strong> gut zu fünft und zu sechst, weil dann ein Stapel übrig bleibt.",
+    "<strong>Schneller zu zweit:</strong> nur 24 Karten, von der 9 bis zum Ass.",
+    "<strong>Sanfter Start:</strong> Der allererste Angriff darf höchstens fünf Karten haben."
+  ],
+  "faq": [
+    {
+      "q": "Was bedeutet Durak?",
+      "a": "„Durak“ ist russisch und heißt „Dummkopf“. So nennt man die Person, die am Ende noch Karten hat."
+    },
+    {
+      "q": "Wie viele Karten braucht man?",
+      "a": "36, also ein normales Deck ohne die Karten von 2 bis 5. Jeder bekommt sechs davon."
+    },
+    {
+      "q": "Muss ich schlagen, wenn ich kann?",
+      "a": "Nein. Du darfst immer aufnehmen, zum Beispiel um einen hohen Trumpf zu sparen."
+    },
+    {
+      "q": "Schlägt eine Trumpf-6 ein Ass?",
+      "a": "Ja, jedes Ass, das nicht selbst Trumpf ist. Trumpf schlägt immer die anderen Farben."
+    },
+    {
+      "q": "Darf ich mit mehreren Karten angreifen?",
+      "a": "Viele Runden erlauben es, mit zwei oder mehr gleichen Karten zu beginnen. Klärt es vorher."
+    },
+    {
+      "q": "Wer verteidigt, wenn jemand schon raus ist?",
+      "a": "Die nächste Person links, die noch Karten hat."
+    },
+    {
+      "q": "Gibt es bei Durak einen Gewinner?",
+      "a": "Nein, nur einen Verlierer. Wer zuerst fertig ist, darf sich trotzdem freuen."
+    }
+  ]
+}

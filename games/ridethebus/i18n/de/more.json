@@ -1,0 +1,56 @@
+{
+  "h1": "Mehr zu Busfahrer",
+  "h1sub": "Fassungen, Gruppen & Namen",
+  "sub": "Warum jeder andere Regeln kennt, wie die Busfahrt mit Bildkarten geht und was ihr mit einer großen Gruppe macht.",
+  "aboutH": "Was ist Busfahrer?",
+  "aboutLead": "Busfahrer ist ein Trinkspiel mit einem normalen Kartendeck. Zwei Runden lang sammelt und verteilt ihr Schlucke, in der dritten muss eine Person allein ran.",
+  "aboutItems": [
+    "<strong>Keine offiziellen Regeln:</strong> Das Spiel wird von Party zu Party weitergegeben. Unsere Fassung nimmt, was die meisten kennen.",
+    "<strong>Zwei Familien:</strong> In den USA besteht die Busfahrt meist aus Fragen, in Deutschland oft aus dem Aufdecken von Bildkarten.",
+    "<strong>Fast nur Glück:</strong> Genau deshalb können alle sofort mitspielen."
+  ],
+  "hostelH": "Busfahrer im Hostel",
+  "hostelLead": "Mit Leuten aus verschiedenen Ländern spart ihr euch so den Streit um die Regeln:",
+  "hostelItems": [
+    "<strong>Vier Fragen, kleine Pyramide, fünf Versuche.</strong> So dauert das Spiel rund 25 Minuten.",
+    "<strong>Fragen auf Englisch rufen:</strong> „Red or black?“ versteht jeder.",
+    "<strong>Schlucke an Leute verteilen, die ihr noch nicht kennt.</strong> Dabei lernt ihr ganz nebenbei die Namen.",
+    "<strong>Nach jedem Spiel wechselt der Geber.</strong>"
+  ],
+  "advancedH": "Die Busfahrt mit Bildkarten",
+  "advancedLead": "Viele deutsche Runden legen für die Busfahrt eine Raute aus 16 Karten: 1-2-3-4-3-2-1. Bei jeder Bildkarte und jedem Ass geht es von vorn los.",
+  "advancedItems": [
+    "<strong>Vorsicht, das geht kaum auf:</strong> Mit 52 Karten schafft man 16 Karten ohne Bild oder Ass nur in etwa 1 von 1.400 Fahrten.",
+    "<strong>Unser Vorschlag:</strong> Nehmt nur fünf Karten. Das klappt in etwa 1 von 7 Fahrten.",
+    "<strong>Oder stehen lassen:</strong> Richtig aufgedeckte Karten bleiben liegen, nur die Bildkarte wird ersetzt.",
+    "<strong>Ein Schluck pro Fehler,</strong> nicht einer pro aufgedeckter Karte."
+  ],
+  "playersH": "Busfahrer zu zweit oder mit vielen",
+  "playersLead": "Ein Deck reicht für acht Leute. So passt ihr das Spiel an:",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> Legt eine Pyramide mit 15 Karten, sonst passt zu selten etwas.",
+    "<strong>Neun oder mehr:</strong> Mischt zwei Decks zusammen oder bildet Zweierteams.",
+    "<strong>Zwei Busfahrer:</strong> Bei großen Gruppen fahren die beiden mit den meisten Karten und antworten abwechselnd."
+  ],
+  "namesH": "Andere Namen und verwandte Spiele",
+  "namesLead": "Unter diesen Namen findet ihr dasselbe oder etwas sehr Ähnliches.",
+  "namesItems": [
+    "<strong>Busfahren und Ride the Bus:</strong> derselbe Ablauf auf Deutsch und Englisch.",
+    "<strong>Pyramide:</strong> nur die zweite Runde, oft mit Bluffen: Du behauptest, eine passende Karte zu haben.",
+    "<strong>King’s Cup:</strong> auch mit einem Deck, aber jede Karte hat eine eigene Regel."
+  ],
+  "faq": [
+    {
+      "q": "Woher kommt der Name Busfahrer?",
+      "a": "Das ist nicht sicher belegt. Gemeint ist die letzte Runde, in der eine Person allein „fahren“ muss."
+    },
+    {
+      "q": "Kann man die Pyramide weglassen?",
+      "a": "Ja. Dann fährt Bus, wer in der ersten Runde am häufigsten falsch geraten hat."
+    },
+    {
+      "q": "Was tun, wenn der Busfahrer nicht mehr mag?",
+      "a": "Aufhören. Mischt neu und startet ein anderes Spiel."
+    }
+  ]
+}

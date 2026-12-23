@@ -1,0 +1,63 @@
+{
+  "h": "Trinkst du?",
+  "lead": "Kurzer Test zu den vier Fragen. Ja oder nein?",
+  "next": "Nächste Frage",
+  "questions": [
+    {
+      "q": "Du hast „höher“ gesagt, die zweite Karte liegt rechts. Trinkst du?",
+      "a": false,
+      "why": "Der König ist höher als die 5. Du darfst einen Schluck verteilen.",
+      "cards": [
+        "5♠",
+        "K♥"
+      ]
+    },
+    {
+      "q": "Du hast „tiefer“ gesagt. Trinkst du?",
+      "a": true,
+      "why": "Gleich ist weder höher noch tiefer. Das zählt als falsch.",
+      "cards": [
+        "9♠",
+        "9♦"
+      ]
+    },
+    {
+      "q": "Deine ersten zwei Karten sind links, die dritte rechts. Liegt sie dazwischen?",
+      "a": true,
+      "why": "Die 8 liegt zwischen der 4 und der Dame.",
+      "cards": [
+        "4♣",
+        "Q♥",
+        "8♦"
+      ]
+    },
+    {
+      "q": "Deine ersten zwei Karten sind links, die dritte rechts. Liegt sie dazwischen?",
+      "a": false,
+      "why": "Gleich mit einer der beiden zählt als außerhalb.",
+      "cards": [
+        "4♣",
+        "Q♥",
+        "Q♠"
+      ]
+    },
+    {
+      "q": "Du hast eine 7. Ist „höher“ die bessere Antwort?",
+      "a": true,
+      "why": "Über der 7 gibt es sieben Werte, darunter nur fünf.",
+      "cards": [
+        "7♦"
+      ]
+    },
+    {
+      "q": "In der Pyramide passt deine Karte. Musst du sie sofort legen?",
+      "a": false,
+      "why": "Du darfst warten. Weiter oben ist sie mehr wert, aber vielleicht passt sie nie wieder."
+    },
+    {
+      "q": "Muss man Alkohol trinken?",
+      "a": false,
+      "why": "Wasser und Softdrinks zählen genauso."
+    }
+  ]
+}

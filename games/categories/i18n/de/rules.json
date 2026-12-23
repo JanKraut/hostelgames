@@ -1,0 +1,143 @@
+{
+  "h1": "Kategorien",
+  "h1sub": "Regeln und 40 Ideen",
+  "nav": {
+    "how-to-play": "Ablauf",
+    "ideas": "Ideen",
+    "disputes": "Streitfälle",
+    "safe": "Sicher spielen"
+  },
+  "setupLead": "Setzt oder stellt euch im Kreis auf. Mehr Aufbau gibt es nicht.",
+  "setupList": [
+    "<strong>Ab 3 Leuten,</strong> am besten 5 bis 10.",
+    "<strong>Ein Getränk für alle,</strong> mit oder ohne Alkohol.",
+    "<strong>Es beginnt,</strong> wer zuletzt gereist ist. Oder wer gerade eine Idee hat."
+  ],
+  "playH": "So geht’s",
+  "playLead": "Eine Runde dauert oft nur eine Minute.",
+  "playS": [
+    {
+      "h": "Kategorie nennen",
+      "p": "Sag ein Thema und gleich die erste Antwort dazu, zum Beispiel „Biermarken: Augustiner“."
+    },
+    {
+      "h": "Reihum antworten",
+      "p": "Im Uhrzeigersinn nennt jeder etwas Passendes, das noch nicht gesagt wurde."
+    },
+    {
+      "h": "Nicht zögern",
+      "p": "Du hast etwa fünf Sekunden. Zählt die Gruppe laut von fünf herunter, wird es ernst."
+    },
+    {
+      "h": "Wer patzt, trinkt",
+      "p": "Keine Antwort, eine falsche oder eine doppelte kostet einen Schluck. Danach nennst du die nächste Kategorie."
+    }
+  ],
+  "ideasH": "40 Ideen für Kategorien",
+  "ideasLead": "Fangt leicht an. Mit jeder Runde darf es schwerer werden.",
+  "easyH": "Leicht",
+  "easy": [
+    "Biermarken",
+    "Tiere auf dem Bauernhof",
+    "Obst",
+    "Hauptstädte in Europa",
+    "Automarken",
+    "Dinge im Bad",
+    "Eissorten",
+    "Sportarten mit Ball",
+    "Pizzabeläge",
+    "Farben"
+  ],
+  "midH": "Mittel",
+  "mid": [
+    "Länder mit fünf Buchstaben",
+    "Cocktails",
+    "Käsesorten",
+    "Filme mit einer Zahl im Titel",
+    "Inseln",
+    "Bands mit „The“",
+    "Gründe, zu spät zu kommen",
+    "Berufe mit Uniform",
+    "Flüsse",
+    "Dinge, die man falten kann"
+  ],
+  "travelH": "Für Reisende",
+  "travel": [
+    "Wörter für „Prost“",
+    "Dinge in deinem Rucksack",
+    "Streetfood",
+    "Flughäfen",
+    "Währungen",
+    "Geräusche nachts im Schlafsaal",
+    "Länder, in denen du schon warst",
+    "Wörter, die ihr heute gelernt habt",
+    "Dinge, die man im Hostel vergisst",
+    "Fluggesellschaften"
+  ],
+  "hardH": "Schwer",
+  "hard": [
+    "Länder ohne Meer",
+    "Wörter ohne E",
+    "Tiere mit sechs Buchstaben",
+    "Hauptstädte in Afrika",
+    "Vornamen mit Y",
+    "Präsidenten der USA",
+    "Nudelsorten",
+    "Städte am Meer mit M",
+    "Chemische Elemente",
+    "Spiele ohne Karten und Würfel"
+  ],
+  "dispH": "Wenn ihr euch nicht einig seid",
+  "dispLead": "Zählt „Tomate“ als Obst? Diese Regeln beenden den Streit schnell.",
+  "dispList": [
+    "<strong>Abstimmen:</strong> Daumen hoch oder runter. Bei Gleichstand zählt die Antwort.",
+    "<strong>Handys bleiben weg.</strong> Nachgeschaut wird erst nach der Runde.",
+    "<strong>Falsch angezweifelt?</strong> Dann trinkt, wer gezweifelt hat.",
+    "<strong>Andere Sprachen zählen,</strong> solange jemand am Tisch das Wort versteht."
+  ],
+  "scoringH": "Spielende",
+  "scoringLead": "Kategorien hat kein festes Ende. Hört auf, solange es noch lustig ist.",
+  "scoringP": "Wer einen Sieger will, gibt jedem drei Leben. Jeder Patzer kostet eins, und wer zuletzt übrig ist, gewinnt.",
+  "safeH": "Verantwortungsvoll spielen",
+  "safeLead": "Die Runden sind kurz, da kommt schnell etwas zusammen.",
+  "safeList": [
+    "<strong>Nur für Erwachsene,</strong> die im jeweiligen Land Alkohol trinken dürfen. Ohne Alkohol ist es ein Spiel für jedes Alter.",
+    "<strong>Kleine Schlucke, nie Shots.</strong>",
+    "<strong>Niemand muss Alkohol trinken.</strong> Wasser und Softdrinks zählen genauso.",
+    "<strong>Nehmt Themen, bei denen alle mitkommen.</strong> Wer die Sprache noch lernt, bekommt mehr Zeit."
+  ],
+  "varLead": "Das Grundspiel ist simpel. So wird es schneller, schwerer oder lauter:",
+  "variants": [
+    "<strong>Alphabet:</strong> Die erste Antwort beginnt mit A, die zweite mit B und so weiter.",
+    "<strong>Letzter Buchstabe:</strong> Jede Antwort beginnt mit dem letzten Buchstaben der vorigen.",
+    "<strong>Im Takt:</strong> Klatscht zweimal auf die Oberschenkel und zweimal in die Hände. Die Antwort muss in den Takt passen.",
+    "<strong>Mit Ball:</strong> Wer antwortet, wirft einer beliebigen Person etwas Weiches zu. So weiß niemand, wann er dran ist.",
+    "<strong>Heiße Bombe:</strong> Ein Handy mit Wecker geht herum. Bei wem es klingelt, der trinkt."
+  ],
+  "faq": [
+    {
+      "q": "Was braucht man für Kategorien?",
+      "a": "Nichts außer drei Leuten. Getränke sind freiwillig."
+    },
+    {
+      "q": "Was sind gute Kategorien für den Anfang?",
+      "a": "Biermarken, Obst, Automarken und Hauptstädte in Europa. Dazu fällt jedem etwas ein."
+    },
+    {
+      "q": "Wie viel Zeit hat man für eine Antwort?",
+      "a": "Etwa fünf Sekunden. In schnellen Runden sind es drei."
+    },
+    {
+      "q": "Darf man eine Antwort wiederholen?",
+      "a": "Nein. Eine doppelte Antwort zählt wie keine."
+    },
+    {
+      "q": "Ist das dasselbe wie die 10 bei King’s Cup?",
+      "a": "Ja. Wer dort eine 10 zieht, wählt eine Kategorie, und dann geht es genauso reihum."
+    },
+    {
+      "q": "Kann man Kategorien mit Kindern spielen?",
+      "a": "Ja, ohne Alkohol. Statt Schlucken gibt es Punkte, und die Themen wählt ihr einfacher."
+    }
+  ]
+}

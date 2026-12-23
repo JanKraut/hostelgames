@@ -1,0 +1,56 @@
+{
+  "h1": "Mehr zu Canasta",
+  "h1sub": "Zu zweit, zu dritt & Verwandte",
+  "sub": "Woher das Spiel kommt, wie ihr es Neulingen beibringt und was ihr macht, wenn ihr nicht zu viert seid.",
+  "aboutH": "Was ist Canasta?",
+  "aboutLead": "Canasta ist ein Kartenspiel für zwei Teams, bei dem ihr möglichst viele Karten mit demselben Wert sammelt.",
+  "aboutItems": [
+    "<strong>Aus Uruguay:</strong> Das Spiel entstand um 1940 in Montevideo.",
+    "<strong>Der Name:</strong> „Canasta“ ist spanisch und heißt „Korb“.",
+    "<strong>Weltweit bekannt:</strong> Anfang der 1950er-Jahre spielte man es in Amerika und Europa überall. Die Regeln auf dieser Seite sind diese klassische Fassung."
+  ],
+  "hostelH": "Canasta mit Neulingen: der leichte Einstieg",
+  "hostelLead": "Das ist unser Vorschlag für den ersten Abend. Lasst weg, was am Anfang nur verwirrt.",
+  "hostelItems": [
+    "<strong>Eine Proberunde ohne Punkte:</strong> Alle spielen mit offenen Karten.",
+    "<strong>Erste Meldung immer 50:</strong> egal, wie viele Punkte ein Team schon hat.",
+    "<strong>Bis 3.000 Punkte:</strong> So dauert das Spiel etwa eine Stunde.",
+    "<strong>Zwei gleiche Decks:</strong> Kauft unterwegs zwei gleiche Kartenspiele. Verschiedene Rückseiten verraten, was jemand auf der Hand hat."
+  ],
+  "advancedH": "Für mehr Taktik",
+  "advancedLead": "Kennt ihr die Grundregeln, machen diese Regeln das Spiel schärfer.",
+  "advancedItems": [
+    "<strong>Zwei Canastas zum Ausmachen:</strong> Schnelles Ausmachen lohnt sich nicht mehr.",
+    "<strong>Stapel immer eingefroren:</strong> Paare auf der Hand werden viel wertvoller.",
+    "<strong>Modernes amerikanisches Canasta:</strong> Die erste Meldung liegt dort bei 125, 155 oder 180 Punkten, gewonnen wird mit 8.500."
+  ],
+  "playersH": "Canasta zu zweit, zu dritt oder zu sechst",
+  "playersLead": "Zu viert ist es am besten. So geht es mit anderen Zahlen:",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> je 15 Karten, immer zwei ziehen, eine abwerfen, zwei Canastas zum Ausmachen.",
+    "<strong>Zu dritt:</strong> je 13 Karten. Wer zuerst den Ablagestapel nimmt, spielt allein gegen zwei. Bis 7.500 Punkte.",
+    "<strong>Zu sechst:</strong> Nehmt ein drittes Deck mit zwei Jokern dazu und spielt drei Teams zu zweit. Das ist eine Hausregel."
+  ],
+  "namesH": "Verwandte Spiele",
+  "namesLead": "Diese Spiele bauen auf derselben Idee auf.",
+  "namesItems": [
+    "<strong>Hand and Foot:</strong> Jeder bekommt zwei Sätze Karten, erst die „Hand“, dann den „Fuß“. In Nordamerika sehr beliebt.",
+    "<strong>Samba:</strong> mit drei Decks, und Folgen in einer Farbe sind erlaubt.",
+    "<strong>Buraco:</strong> eine verwandte Fassung, die man in Brasilien und Italien spielt.",
+    "<strong>Rommé:</strong> der gemeinsame Vorfahr, bei dem jeder für sich spielt."
+  ],
+  "faq": [
+    {
+      "q": "Wie lange dauert Canasta?",
+      "a": "Ein ganzes Spiel bis 5.000 Punkte dauert meist eineinhalb bis zwei Stunden. Mit 3.000 Punkten geht es schneller."
+    },
+    {
+      "q": "Kann man Canasta mit einem Deck spielen?",
+      "a": "Nein. Mit nur vier Karten pro Wert wird fast nie ein Canasta fertig. Ihr braucht zwei Decks."
+    },
+    {
+      "q": "Ist Canasta Glück oder Können?",
+      "a": "Beides. Die Karten sind Glück. Was du abwirfst und wann du den Stapel nimmst, ist Können."
+    }
+  ]
+}

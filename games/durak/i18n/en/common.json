@@ -1,0 +1,27 @@
+{
+  "h1": "Durak",
+  "tagline": "Attack, beat, shed your cards – the last one holding any is the durak",
+  "sub": "The card game almost everyone in Eastern Europe knows. There is no winner, only a loser: the durak, Russian for “fool”.",
+  "goal": "<strong>The goal:</strong> Get rid of all your cards. Whoever is the <strong>last</strong> to hold any is the durak.",
+  "seo": {
+    "rulesT": "Durak Rules: How to Play the Russian Card Game",
+    "rulesD": "Learn durak: 36 cards, trumps, attacking, beating, throwing in, picking up and drawing. With an example, variations like transfer durak, and FAQ.",
+    "strategyT": "Durak Strategy: Tips for Attacks and Trumps",
+    "strategyD": "Durak tips: what to attack with, when it is better to pick up, how to save trumps and what matters once the stock is empty.",
+    "quickT": "Durak Cheat Sheet: The Rules at a Glance",
+    "quickD": "Durak at a glance: dealing, attacking, beating, throwing in, picking up and drawing on one screen.",
+    "moreT": "Durak Variations: Transfer, Teams & 2 Players",
+    "moreD": "More on durak: what the name means, transfer durak (perevodnoy), playing in teams, with two players or 52 cards, a hostel rule set and FAQ."
+  },
+  "info": {
+    "players1": "2–3",
+    "mode1": "quick duel",
+    "players2": "4–6",
+    "mode2": "everyone against one",
+    "timeN": "20",
+    "similar": "Shithead, Mau-Mau",
+    "gearN": "36 cards (6 to ace)",
+    "gearAlt": "A deck of 36 cards",
+    "intro": "In durak you attack or you get attacked, with little in between. The rules sink in after one round. All you need is a normal deck without the 2s to 5s."
+  }
+}

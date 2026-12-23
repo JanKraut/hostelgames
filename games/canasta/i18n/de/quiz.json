@@ -1,0 +1,71 @@
+{
+  "h": "Darf das auf den Tisch?",
+  "lead": "Kurzer Test zu Meldungen, Stapel und Ausmachen. Ja oder nein?",
+  "next": "Nächste Frage",
+  "questions": [
+    {
+      "q": "Darfst du diese drei Karten auslegen?",
+      "a": true,
+      "why": "Zwei echte Achten und eine wilde 2: Das reicht.",
+      "cards": [
+        "8♠",
+        "8♥",
+        "2♦"
+      ]
+    },
+    {
+      "q": "Darfst du diese drei Karten auslegen?",
+      "a": false,
+      "why": "Eine Meldung braucht mindestens zwei echte Karten. Hier ist nur der König echt.",
+      "cards": [
+        "K♠",
+        "2♥",
+        "2♦"
+      ]
+    },
+    {
+      "q": "Ist das eine gültige Meldung?",
+      "a": false,
+      "why": "Bei Canasta zählen nur gleiche Werte. Folgen gibt es nicht.",
+      "cards": [
+        "5♠",
+        "6♠",
+        "7♠"
+      ]
+    },
+    {
+      "q": "Diese Karte liegt oben auf dem Ablagestapel. Darfst du ihn nehmen?",
+      "a": false,
+      "why": "Eine schwarze 3 sperrt den Stapel für die nächste Person.",
+      "cards": [
+        "3♠"
+      ]
+    },
+    {
+      "q": "Euer Team hat 1.600 Punkte. Reicht das als erste Meldung?",
+      "a": true,
+      "why": "Drei Asse sind 60 Punkte, drei Könige 30. Zusammen genau 90.",
+      "cards": [
+        "A♠",
+        "A♥",
+        "A♦",
+        "K♠",
+        "K♣",
+        "K♥"
+      ]
+    },
+    {
+      "q": "Dein Team hat noch kein Canasta. Darfst du ausmachen?",
+      "a": false,
+      "why": "Zum Ausmachen braucht dein Team mindestens ein Canasta."
+    },
+    {
+      "q": "Du ziehst diese Karte. Behältst du sie auf der Hand?",
+      "a": false,
+      "why": "Eine rote 3 legst du sofort offen hin und ziehst eine neue Karte.",
+      "cards": [
+        "3♥"
+      ]
+    }
+  ]
+}

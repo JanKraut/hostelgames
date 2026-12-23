@@ -1,0 +1,48 @@
+{
+  "slug": "categories",
+  "name": "Categories",
+  "alternateName": ["Kategorien"],
+  "category": "drinking",
+  "status": "draft",
+  "languages": ["en", "de"],
+  "pages": ["rules", "strategy", "quickstart", "more"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": "setupList" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }] },
+    { "id": "ideas", "h": "ideasH", "lead": "ideasLead", "content": [{ "figure": "ideas" }] },
+    { "id": "disputes", "h": "dispH", "lead": "dispLead", "content": [{ "list": "dispList" }, { "sub": "scoringH" }, { "lead": "scoringLead" }, { "p": "scoringP" }] },
+    { "id": "safe", "h": "safeH", "lead": "safeLead", "content": [{ "list": "safeList" }] },
+    "variants",
+    "faq",
+    "practice"
+  ],
+  "strategySections": [
+    { "id": "principle", "h": "principleH", "lead": "principle", "content": [{ "strats": "principleItems" }] },
+    { "id": "topics", "h": "topicsH", "lead": "topicsLead", "content": [{ "strats": "topicsItems" }] },
+    { "id": "answers", "h": "answersH", "lead": "answersLead", "content": [{ "strats": "answersItems" }] },
+    "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
+  ],
+  "quickstart": {
+    "content": [
+      { "rule": ["ruleH", "rule"], "icon": "5" },
+      { "block": "/rules.playH", "text": "play" },
+      { "block": "/rules.easyH", "text": "easyT" },
+      { "block": "/rules.hardH", "text": "hardT" },
+      { "block": "/rules.dispH", "text": "disp" },
+      { "block": "/rules.safeH", "text": "safe" }
+    ]
+  },
+  "related": ["ridethebus"],
+  "players": { "min": 3, "max": 12 },
+  "duration": "10–20 min",
+  "tags": ["nogear"],
+  "factsheet": { "scales": [["luck", "skill", 60], ["easy", "complex", 5], ["chill", "party", 75]], "people": [2, 3] }
+}

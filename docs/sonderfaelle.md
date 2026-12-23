@@ -60,6 +60,10 @@ Seite hat keine Seitendatei.
 | Cambio | Kurzanleitung | – | `chVals` | Core-Baustein `CheatVals` mit Daten des Spiels | [figures/quickstart.astro](../games/cambio/figures/quickstart.astro) |
 | Cambio | Kurzanleitung | – | `chPowers` | Core-Baustein `CheatPowers` mit Daten des Spiels | [figures/quickstart.astro](../games/cambio/figures/quickstart.astro) |
 | Cambio | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/cambio/figures/quickstart.astro) |
+| Canasta | Regeln | `#card-values` | `values` | Core-Baustein `CardPoints` mit Daten des Spiels | [figures/rules.astro](../games/canasta/figures/rules.astro) |
+| Canasta | Regeln | `#melds` | `firstMeld` | Core-Baustein `ScoreTable` mit Daten des Spiels | [figures/rules.astro](../games/canasta/figures/rules.astro) |
+| Canasta | Regeln | `#scoring` | `scoring` | Core-Baustein `ScoreTable` mit Daten des Spiels | [figures/rules.astro](../games/canasta/figures/rules.astro) |
+| Categories | Regeln | `#ideas` | `ideas` | eigenes HTML | [figures/rules.astro](../games/categories/figures/rules.astro) |
 | Doppelkopf | Regeln | `#setup` | `ranks` | eigenes HTML | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
 | Doppelkopf | Regeln | `#trumps` | `trumpRows` | eigenes HTML | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
 | Doppelkopf | Regeln | `#trumps` | `plain` | eigenes HTML | [figures/rules.astro](../games/doppelkopf/figures/rules.astro) |
@@ -76,6 +80,8 @@ Seite hat keine Seitendatei.
 | Doppelkopf | Kurzanleitung | – | `chVals` | Core-Baustein `CheatVals` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
 | Doppelkopf | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
 | Doppelkopf | Kurzanleitung | – | `chRows2` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/doppelkopf/figures/quickstart.astro) |
+| Durak | Regeln | `#setup` | `ranks` | eigenes HTML | [figures/rules.astro](../games/durak/figures/rules.astro) |
+| Durak | Regeln | `#how-to-play` | `check` | Core-Baustein `TopCardCheck` mit Daten des Spiels | [figures/rules.astro](../games/durak/figures/rules.astro) |
 | Jule | Regeln | `#how-to-play` | `rolls` | Core-Baustein `DiceRolls` mit Daten des Spiels | [figures/rules.astro](../games/jule/figures/rules.astro) |
 | Jule | Regeln | `#back` | `jsheet` | eigenes HTML | [figures/rules.astro](../games/jule/figures/rules.astro) |
 | Jule | Regeln | `#silent` | `silent` | eigenes HTML | [figures/rules.astro](../games/jule/figures/rules.astro) |
@@ -136,6 +142,8 @@ Seite hat keine Seitendatei.
 | President | Strategie | `#key-cards` | `keyCards` | Core-Baustein `SpecialCards` mit Daten des Spiels | [figures/strategy.astro](../games/president/figures/strategy.astro) |
 | President | Kurzanleitung | – | `chRanks` | eigenes HTML | [figures/quickstart.astro](../games/president/figures/quickstart.astro) |
 | President | Kurzanleitung | – | `chRows` | Core-Baustein `CheatRows` mit Daten des Spiels | [figures/quickstart.astro](../games/president/figures/quickstart.astro) |
+| Ride the Bus | Regeln | `#pyramid` | `pyramid` | eigenes HTML | [figures/rules.astro](../games/ridethebus/figures/rules.astro) |
+| Ride the Bus | Strategie | `#odds` | `odds` | Core-Baustein `ScoreTable` mit Daten des Spiels | [figures/strategy.astro](../games/ridethebus/figures/strategy.astro) |
 | Schafkopf | Regeln | `#setup` | `suits` | eigenes HTML | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
 | Schafkopf | Regeln | `#trumps` | `trumpRows` | eigenes HTML | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
 | Schafkopf | Regeln | `#trumps` | `ranks` | eigenes HTML | [figures/rules.astro](../games/schafkopf/figures/rules.astro) |
@@ -167,7 +175,7 @@ Hinweis auf Teile, die vielleicht ein gemeinsamer Core-Baustein werden könnten 
 Sonderfälle der Art „Core-Baustein mit Daten des Spiels“ sind schon gemeinsam; nur ihre Daten gehören dem Spiel.
 
 - `decks`: Asshole, Mau-Mau
-- `ranks`: Asshole, Bridge, Doppelkopf, President, Schafkopf, Shithead
+- `ranks`: Asshole, Bridge, Doppelkopf, Durak, President, Schafkopf, Shithead
 - `trick`: Asshole, Bridge, Doppelkopf, Schafkopf
 - `swap`: Asshole, President, Shithead
 - `chRanks`: Asshole, Bridge, President, Shithead

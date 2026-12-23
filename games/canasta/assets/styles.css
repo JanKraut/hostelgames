@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Canasta: only what this game needs on top of @hostelgames/core (core.css).
+   ========================================================================== */
+
+/* ---------- Joker: star instead of a suit (same as in Cambio) ---------- */
+
+.card.joker {
+  color: var(--card-green);
+}
+
+.card.joker .c {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--w) * 0.55);
+}

@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "topics": "Topics",
+    "answers": "Answers"
+  },
+  "h1": "Categories Tips",
+  "h1sub": "",
+  "sub": "General knowledge alone won’t win this. If you pick the topic and line up two answers, you drink the least.",
+  "principle": "You never need all the answers. You just need one more than the player before you.",
+  "principleItems": [
+    "<strong>Always keep two answers ready:</strong> someone is sure to take one of them.",
+    "<strong>Listen:</strong> repeated answers are the most common mistake.",
+    "<strong>Fast beats clever:</strong> a boring answer counts just as much."
+  ],
+  "topicsH": "Picking the right topic",
+  "topicsLead": "If you name the category, you are also the last to have a second turn.",
+  "topicsItems": [
+    "<strong>Count the people:</strong> in a circle of eight, your second turn is already answer number nine.",
+    "<strong>Pick something you love:</strong> types of cheese, football clubs, train routes.",
+    "<strong>Not too hard:</strong> if the second player gives up already, nobody enjoys it."
+  ],
+  "answersH": "Never without an answer",
+  "answersLead": "With a system you will always think of something.",
+  "answersItems": [
+    "<strong>Travel in your head:</strong> for capital cities, walk across the map from one country to the next.",
+    "<strong>Go through the alphabet:</strong> it helps with animals, brands and first names.",
+    "<strong>Save the rare ones:</strong> first say what others would say too. The unusual answer will still be yours later."
+  ],
+  "mistakes": [
+    "Drinking while you should be listening, and then repeating an answer.",
+    "Picking a topic only you know anything about.",
+    "Arguing for ages about whether something counts. Vote and play on."
+  ],
+  "ctaQuickP": "How it works and topics on one screen.",
+  "ctaRulesP": "All the rules with 40 ideas, variations and FAQ."
+}

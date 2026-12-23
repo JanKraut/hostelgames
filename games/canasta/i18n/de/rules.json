@@ -1,0 +1,169 @@
+{
+  "h1": "Canasta",
+  "h1sub": "Regeln",
+  "nav": {
+    "card-values": "Kartenwerte",
+    "how-to-play": "Dein Zug",
+    "melds": "Auslegen",
+    "pile": "Ablagestapel",
+    "scoring": "Wertung"
+  },
+  "setupLead": "Canasta braucht zwei Kartenspiele. Der Rest ist schnell aufgebaut.",
+  "setupList": [
+    "<strong>108 Karten:</strong> zwei Decks mit je 52 Karten und vier Joker, alles zusammengemischt.",
+    "<strong>Vier Leute, zwei Teams:</strong> Partner sitzen sich gegenüber. Zu zweit und zu dritt geht es auch, siehe <a href=\"#variants\">Varianten</a>.",
+    "<strong>11 Karten für jeden.</strong> Der Rest kommt verdeckt in die Mitte. Die oberste Karte legt ihr offen daneben, das ist der Ablagestapel.",
+    "<strong>Startkarte ist eine 2, ein Joker oder eine rote 3?</strong> Dann legt ihr noch eine Karte darauf. Der Stapel ist jetzt eingefroren.",
+    "<strong>Rote 3 auf der Hand:</strong> Leg sie sofort offen vor dich und zieh eine neue Karte.",
+    "Es beginnt, wer links vom Geber sitzt."
+  ],
+  "valuesH": "Was die Karten wert sind",
+  "valuesLead": "Jede Karte hat Punkte. Ausgelegt zählen sie für euch, auf der Hand am Ende gegen euch.",
+  "vJoker": "Joker",
+  "vTwo": "Ass und 2",
+  "vHigh": "König bis 8",
+  "vLow": "7 bis 4",
+  "vBlack": "schwarze 3",
+  "vRed": "rote 3",
+  "valuesList": [
+    "<strong>Wilde Karten:</strong> Joker und alle 2en. Sie ersetzen jede Karte von 4 bis Ass.",
+    "<strong>Rote 3:</strong> eine reine Bonuskarte. Du sammelst sie nicht, sie liegt nur vor dir.",
+    "<strong>Schwarze 3:</strong> eine Sperrkarte. Wirfst du sie ab, darf die nächste Person den Ablagestapel nicht nehmen."
+  ],
+  "playH": "Dein Zug",
+  "playLead": "Jeder Zug hat drei Teile: Karte holen, auslegen, abwerfen.",
+  "playS": [
+    {
+      "h": "Karte holen",
+      "p": "Zieh die oberste Karte vom verdeckten Stapel. Oder nimm den ganzen <a href=\"#pile\">Ablagestapel</a>, wenn du darfst."
+    },
+    {
+      "h": "Auslegen",
+      "p": "Leg mindestens drei gleiche Karten vor dein Team, das heißt Meldung. Oder leg an eure Meldungen an. Du musst nicht."
+    },
+    {
+      "h": "Abwerfen",
+      "p": "Leg eine Karte offen auf den Ablagestapel. Dann ist links von dir die nächste Person dran."
+    }
+  ],
+  "meldsH": "Auslegen: von drei Karten zum Canasta",
+  "meldsLead": "Ihr sammelt nur gleiche Werte, zum Beispiel vier Könige. Farben sind egal, und Folgen wie 5-6-7 gibt es nicht.",
+  "meldsList": [
+    "<strong>Mindestens drei Karten,</strong> davon mindestens zwei echte.",
+    "<strong>Höchstens drei wilde Karten</strong> in einer Meldung.",
+    "<strong>Eine Meldung pro Wert und Team:</strong> Beide Partner legen an derselben Meldung an.",
+    "<strong>Ab sieben Karten ist es ein Canasta.</strong> Ohne wilde Karten ist es echt und zählt 500 Punkte, mit wilden Karten ist es gemischt und zählt 300."
+  ],
+  "firstH": "Die erste Meldung",
+  "firstP": "Was euer Team in einer Runde als Erstes auslegt, braucht einen Mindestwert. Er hängt von eurem Punktestand ab. Ihr dürft dafür mehrere Meldungen zusammenzählen, Bonuspunkte zählen nicht.",
+  "firstHead": [
+    "Euer Punktestand",
+    "Mindestens"
+  ],
+  "firstRows": [
+    [
+      "unter 0",
+      "15"
+    ],
+    [
+      "0 bis 1.495",
+      "50"
+    ],
+    [
+      "1.500 bis 2.995",
+      "90"
+    ],
+    [
+      "ab 3.000",
+      "120"
+    ]
+  ],
+  "pileH": "Den Ablagestapel nehmen",
+  "pileLead": "Wer den Stapel nimmt, bekommt alle Karten darin. Das ist der stärkste Zug im Spiel, deshalb hat er eigene Regeln.",
+  "pileList": [
+    "<strong>Du brauchst die oberste Karte sofort:</strong> Leg sie mit zwei gleichen aus deiner Hand aus, mit einer gleichen und einer wilden, oder leg sie an eine eurer Meldungen an. Erst danach nimmst du den Rest auf die Hand.",
+    "<strong>Der Stapel ist eingefroren,</strong> wenn eine wilde Karte darin liegt oder beim Austeilen eine rote 3 hineinkam. Dann brauchst du zwei echte gleiche Karten auf der Hand.",
+    "<strong>Für dein Team ist er auch eingefroren,</strong> solange ihr in dieser Runde noch nichts ausgelegt habt.",
+    "<strong>Niemand darf ihn nehmen,</strong> wenn oben eine schwarze 3 oder eine wilde Karte liegt."
+  ],
+  "scoringH": "Rundenende und Punkte",
+  "scoringLead": "Die Runde endet, sobald jemand keine Karten mehr hat. Ausmachen darfst du nur, wenn dein Team mindestens ein Canasta hat.",
+  "scoringHead": [
+    "Das zählt",
+    "Punkte"
+  ],
+  "scoringRows": [
+    [
+      "Echtes Canasta",
+      "500"
+    ],
+    [
+      "Gemischtes Canasta",
+      "300"
+    ],
+    [
+      "Rote 3, je Stück",
+      "100"
+    ],
+    [
+      "Alle vier roten 3",
+      "800"
+    ],
+    [
+      "Ausmachen",
+      "100"
+    ],
+    [
+      "Ausmachen in einem einzigen Zug",
+      "200"
+    ],
+    [
+      "Ausgelegte Karten",
+      "+ Kartenwert"
+    ],
+    [
+      "Karten auf der Hand",
+      "− Kartenwert"
+    ]
+  ],
+  "scoringP": "Zählt alles zusammen und spielt weiter, bis ein Team <strong>5.000 Punkte</strong> hat. Schaffen es beide in derselben Runde, gewinnt das Team mit mehr Punkten. Hat ein Team gar nichts ausgelegt, zählen seine roten 3 als Minuspunkte.",
+  "varLead": "Canasta hat viele Hausregeln. Klärt diese vor dem ersten Austeilen:",
+  "variants": [
+    "<strong>Zu zweit:</strong> Jeder bekommt 15 Karten, zieht immer zwei und wirft eine ab. Zum Ausmachen brauchst du zwei Canastas.",
+    "<strong>Zu dritt:</strong> Jeder bekommt 13 Karten und zieht immer zwei. Wer als Erstes den Ablagestapel nimmt, spielt in dieser Runde allein gegen die beiden anderen. Gespielt wird bis 7.500 Punkte.",
+    "<strong>Immer eingefroren:</strong> Der Ablagestapel geht nur mit zwei echten gleichen Karten auf der Hand an dich. Das bremst schnelle Teams.",
+    "<strong>Zwei Canastas zum Ausmachen:</strong> Runden dauern länger und bringen mehr Punkte.",
+    "<strong>Modernes amerikanisches Canasta:</strong> 13 Karten, zwei Canastas zum Ausmachen, eine höhere erste Meldung und 8.500 Punkte zum Sieg.",
+    "<strong>Kurzer Abend:</strong> Spielt nur bis 3.000 Punkte oder genau vier Runden."
+  ],
+  "faq": [
+    {
+      "q": "Wie viele Karten braucht man für Canasta?",
+      "a": "108: zwei Decks mit je 52 Karten und vier Joker. Fertige Canasta-Sets enthalten genau das."
+    },
+    {
+      "q": "Wann ist der Ablagestapel eingefroren?",
+      "a": "Sobald eine 2 oder ein Joker darin liegt, und für jedes Team, das noch nichts ausgelegt hat. Dann brauchst du zwei echte Karten, die zur obersten passen."
+    },
+    {
+      "q": "Darf ich meinen Partner fragen, ob ich ausmachen soll?",
+      "a": "Ja, einmal pro Zug: nach dem Ziehen und bevor du auslegst. An die Antwort musst du dich halten."
+    },
+    {
+      "q": "Wie viele Joker dürfen in ein Canasta?",
+      "a": "Höchstens drei wilde Karten, also Joker und 2en zusammen."
+    },
+    {
+      "q": "Was passiert, wenn der Stapel leer ist?",
+      "a": "Ihr spielt weiter, solange jeder die zuletzt abgeworfene Karte nehmen und auslegen kann. Geht das nicht mehr, endet die Runde und ihr zählt."
+    },
+    {
+      "q": "Darf man schwarze 3en auslegen?",
+      "a": "Nur in dem Zug, in dem du ausmachst: drei oder vier Stück, ohne wilde Karten."
+    },
+    {
+      "q": "Was ist der Unterschied zu Rommé?",
+      "a": "Bei Rommé sammelst du auch Folgen in einer Farbe und spielst allein. Bei Canasta zählen nur gleiche Werte, und du spielst im Team."
+    }
+  ]
+}

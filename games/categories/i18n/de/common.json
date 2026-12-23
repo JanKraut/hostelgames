@@ -1,0 +1,27 @@
+{
+  "h1": "Kategorien",
+  "tagline": "Ein Thema, reihum eine Antwort – wem nichts einfällt, der trinkt",
+  "sub": "Jemand nennt ein Thema, dann geht es im Kreis: Jeder sagt etwas, das dazu passt. Ihr braucht keine Karten, keine Würfel und keine Erklärung, die länger dauert als dieser Satz.",
+  "goal": "<strong>Das Ziel:</strong> Sag schnell etwas Passendes, das noch niemand gesagt hat. Wem nichts einfällt, der nimmt <strong>einen Schluck</strong>.",
+  "seo": {
+    "rulesT": "Kategorien Spiel: Regeln & 40 Ideen (Trinkspiel)",
+    "rulesD": "Kategorien ohne Karten und Würfel: So geht das Trinkspiel, dazu 40 Themen von leicht bis schwer, Regeln für Streitfälle, Varianten und FAQ.",
+    "strategyT": "Kategorien Tipps: So geht dir nie etwas aus",
+    "strategyD": "Tipps für das Spiel Kategorien: welche Themen du wählst, wie du dir Antworten zurechtlegst und warum die einfachen Antworten warten können.",
+    "quickT": "Kategorien Kurzanleitung: Regeln und Themen",
+    "quickD": "Kategorien auf einen Blick: Ablauf, wer trinkt und Themen für die ersten Runden auf einem Bildschirm.",
+    "moreT": "Kategorien: Varianten, Hostel-Themen & Namen",
+    "moreD": "Mehr zu Kategorien: Themen für Reisende, schwierigere Fassungen mit Alphabet und Rhythmus, große Gruppen, Spielen ohne Alkohol und FAQ."
+  },
+  "info": {
+    "players1": "3–5",
+    "mode1": "du bist oft dran",
+    "players2": "6–12",
+    "mode2": "am lustigsten",
+    "timeN": "15",
+    "similar": "King’s Cup, Busfahrer",
+    "gearN": "Nichts, nur Getränke",
+    "gearAlt": "Ein Becher",
+    "intro": "Bekannt ist das Spiel als Regel der 10 bei King’s Cup. Es klappt aber auch allein, im Bus, am Strand oder in der Schlange vor dem Club."
+  }
+}

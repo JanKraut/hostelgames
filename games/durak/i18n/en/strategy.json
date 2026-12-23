@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "attack": "Attack",
+    "defence": "Defence",
+    "endgame": "Endgame"
+  },
+  "h1": "Durak Strategy",
+  "h1sub": "",
+  "sub": "At the start you want to collect good cards, at the end you want none. When you switch decides who becomes the durak.",
+  "principle": "As long as the stock is full, picking up hardly hurts. Once it is empty, every single card counts.",
+  "principleItems": [
+    "<strong>Save trumps:</strong> don’t spend a high trump early just to beat a 7.",
+    "<strong>Low cards first:</strong> you only get rid of 6s and 7s by attacking; they beat almost nothing.",
+    "<strong>Remember the trump card:</strong> it is drawn last. Everyone knows who gets it."
+  ],
+  "attackH": "What to attack with?",
+  "attackLead": "A good attack gets rid of your bad cards and costs the other player good ones.",
+  "attackItems": [
+    "<strong>Start with pairs:</strong> if you hold two 7s, attack with one. You can safely add the second one later.",
+    "<strong>Use what you know:</strong> if someone has picked up cards, you know them. Attack with a suit that player doesn’t hold.",
+    "<strong>Don’t always throw in:</strong> if someone is going to pick up, don’t give them trumps or aces as a present."
+  ],
+  "defH": "Beat or pick up?",
+  "defLead": "Picking up is not a mistake as long as there are many cards in the stock.",
+  "defItems": [
+    "<strong>Pick up early</strong> if you would otherwise need a high trump and there are only two weak cards on the table.",
+    "<strong>Beat with ranks already there:</strong> every new rank on the table opens the door for more cards. If a king is already out, beat a 9 with a king.",
+    "<strong>Beat narrowly:</strong> if the jack is enough, save the ace."
+  ],
+  "endH": "When the stock is empty",
+  "endLead": "From now on nobody draws. Whoever has been counting has the edge.",
+  "endItems": [
+    "<strong>Count the trumps:</strong> there are nine. How many have left the game?",
+    "<strong>With two players left</strong> you know the other hand exactly: it is every card you don’t hold and that hasn’t gone.",
+    "<strong>Save an attack:</strong> a single low card at the end is the most common way to lose."
+  ],
+  "mistakes": [
+    "Spending the ace of trumps in the very first attack.",
+    "Bringing new ranks to the table when you beat a card, without need.",
+    "Giving good cards to someone who is picking up anyway.",
+    "Not remembering which cards someone picked up."
+  ],
+  "ctaQuickP": "Attacking, beating, throwing in and drawing on one screen.",
+  "ctaRulesP": "All the rules with an example, variations and FAQ."
+}

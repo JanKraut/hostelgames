@@ -1,0 +1,56 @@
+{
+  "h1": "More on Canasta",
+  "h1sub": "Two or three players & relatives",
+  "sub": "Where the game comes from, how to teach it to beginners and what to do if you are not four.",
+  "aboutH": "What is canasta?",
+  "aboutLead": "Canasta is a card game for two teams in which you collect as many cards of the same rank as possible.",
+  "aboutItems": [
+    "<strong>From Uruguay:</strong> the game was created around 1940 in Montevideo.",
+    "<strong>The name:</strong> “canasta” is Spanish for “basket”.",
+    "<strong>Known all over the world:</strong> in the early 1950s it was played everywhere in America and Europe. The rules on this site are that classic version."
+  ],
+  "hostelH": "Canasta with beginners: the easy start",
+  "hostelLead": "This is our suggestion for the first evening. Leave out what only confuses people at first.",
+  "hostelItems": [
+    "<strong>One practice round without points:</strong> everyone plays with open cards.",
+    "<strong>First meld always 50:</strong> no matter how many points a team already has.",
+    "<strong>To 3,000 points:</strong> this way the game takes about an hour.",
+    "<strong>Two matching decks:</strong> buy two identical decks on the road. Different backs give away what someone is holding."
+  ],
+  "advancedH": "For more tactics",
+  "advancedLead": "Once you know the basics, these rules make the game sharper.",
+  "advancedItems": [
+    "<strong>Two canastas to go out:</strong> going out fast no longer pays.",
+    "<strong>Pile always frozen:</strong> pairs in your hand become much more valuable.",
+    "<strong>Modern American canasta:</strong> the first meld there is 125, 155 or 180 points, and you win with 8,500."
+  ],
+  "playersH": "Canasta for two, three or six",
+  "playersLead": "Four is best. This is how it works with other numbers:",
+  "playersItems": [
+    "<strong>Two players:</strong> 15 cards each, always draw two, discard one, two canastas to go out.",
+    "<strong>Three players:</strong> 13 cards each. Whoever takes the discard pile first plays alone against two. To 7,500 points.",
+    "<strong>Six players:</strong> add a third deck with two jokers and play three teams of two. This is a house rule."
+  ],
+  "namesH": "Related games",
+  "namesLead": "These games build on the same idea.",
+  "namesItems": [
+    "<strong>Hand and Foot:</strong> everyone gets two sets of cards, first the “hand”, then the “foot”. Very popular in North America.",
+    "<strong>Samba:</strong> with three decks, and runs of one suit are allowed.",
+    "<strong>Buraco:</strong> a related version played in Brazil and Italy.",
+    "<strong>Rummy:</strong> the common ancestor in which everyone plays alone."
+  ],
+  "faq": [
+    {
+      "q": "How long does canasta take?",
+      "a": "A full game to 5,000 points usually takes one and a half to two hours. With 3,000 points it is quicker."
+    },
+    {
+      "q": "Can you play canasta with one deck?",
+      "a": "No. With only four cards of each rank you would hardly ever complete a canasta. You need two decks."
+    },
+    {
+      "q": "Is canasta luck or skill?",
+      "a": "Both. The cards are luck. What you discard and when you take the pile is skill."
+    }
+  ]
+}

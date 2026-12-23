@@ -1,0 +1,27 @@
+{
+  "h1": "Categories",
+  "tagline": "One topic, one answer each – run out of ideas and you drink",
+  "sub": "Someone names a topic, then it goes round the circle: everyone says something that fits. You need no cards, no dice and no explanation longer than this sentence.",
+  "goal": "<strong>The goal:</strong> Quickly say something that fits and that nobody has said yet. Run out of ideas and you take <strong>one sip</strong>.",
+  "seo": {
+    "rulesT": "Categories Drinking Game: Rules & 40 Ideas",
+    "rulesD": "Categories needs no cards or dice: how the drinking game works, 40 topics from easy to hard, how to settle arguments, variations and FAQ.",
+    "strategyT": "Categories Game Tips: Never Run Out of Answers",
+    "strategyD": "Tips for the categories game: which topics to pick, how to line up your answers and why the easy ones can wait.",
+    "quickT": "Categories Cheat Sheet: Rules and Topics",
+    "quickD": "Categories at a glance: how it works, who drinks and topics for the first rounds on one screen.",
+    "moreT": "Categories Game: Variations, Travel Topics & Names",
+    "moreD": "More on categories: topics for travellers, harder versions with the alphabet and a rhythm, big groups, playing without alcohol, and FAQ."
+  },
+  "info": {
+    "players1": "3–5",
+    "mode1": "your turn comes often",
+    "players2": "6–12",
+    "mode2": "most fun",
+    "timeN": "15",
+    "similar": "King’s Cup, Ride the Bus",
+    "gearN": "Nothing but drinks",
+    "gearAlt": "A cup",
+    "intro": "You may know this as the rule for the 10 in King’s Cup. But it also works on its own: on the bus, at the beach or in the queue for a club."
+  }
+}

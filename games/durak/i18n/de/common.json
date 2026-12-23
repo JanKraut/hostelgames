@@ -1,0 +1,27 @@
+{
+  "h1": "Durak",
+  "tagline": "Angreifen, schlagen, loswerden – wer zuletzt Karten hat, ist der Durak",
+  "sub": "Das Kartenspiel, das in Osteuropa fast jeder kennt. Es gibt keinen Sieger, nur einen Verlierer: den Durak, auf Deutsch „Dummkopf“.",
+  "goal": "<strong>Das Ziel:</strong> Werde alle Karten los. Wer am Ende als <strong>Letzter</strong> noch Karten hat, ist der Durak.",
+  "seo": {
+    "rulesT": "Durak Regeln: Kartenspiel einfach erklärt",
+    "rulesD": "Durak lernen: 36 Karten, Trumpf, angreifen, schlagen, nachlegen, aufnehmen und nachziehen. Mit Beispiel, Varianten wie Schiebe-Durak und FAQ.",
+    "strategyT": "Durak Strategie: Tipps für Angriff und Trümpfe",
+    "strategyD": "Durak-Tipps: womit du angreifst, wann du besser aufnimmst, wie du Trümpfe sparst und worauf es ankommt, wenn der Stapel leer ist.",
+    "quickT": "Durak Kurzanleitung: Regeln auf einen Blick",
+    "quickD": "Durak auf einen Blick: austeilen, angreifen, schlagen, nachlegen, aufnehmen und nachziehen auf einem Bildschirm.",
+    "moreT": "Durak Varianten: Schieben, im Team & zu zweit",
+    "moreD": "Mehr zu Durak: Bedeutung des Namens, Schiebe-Durak (Perewodnoi), Spielen im Team, zu zweit oder mit 52 Karten, ein Hostel-Regelset und FAQ."
+  },
+  "info": {
+    "players1": "2–3",
+    "mode1": "schnelles Duell",
+    "players2": "4–6",
+    "mode2": "alle gegen einen",
+    "timeN": "20",
+    "similar": "Mau-Mau, Shithead",
+    "gearN": "36 Karten (6 bis Ass)",
+    "gearAlt": "Ein Kartenspiel mit 36 Karten",
+    "intro": "Bei Durak greifst du an oder wirst angegriffen, dazwischen gibt es wenig. Die Regeln sitzen nach einer Runde. Ihr braucht nur ein normales Kartendeck ohne die 2er bis 5er."
+  }
+}
