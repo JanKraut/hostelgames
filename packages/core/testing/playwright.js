@@ -39,9 +39,9 @@ export async function open(page, lang, sub = "") {
 }
 
 // Page title of each page: lang.t.seo.<key>.
-const TITLES = { rules: "rulesT", strategy: "strategyT", quickstart: "quickT", more: "moreT", variants: "variantsT", scoresheet: "sheetT", play: "playT" };
+const TITLES = { rules: "rulesT", strategy: "strategyT", quickstart: "quickT", more: "moreT", variants: "variantsT", adults: "adultsT", scoresheet: "sheetT", play: "playT" };
 // Name of each tab: lang.t.<key> (the game against bots has its own, from the menu texts).
-const TABS = { rules: "pgRules", strategy: "pgStrategy", quickstart: "pgQuick", more: "navMore", scoresheet: "pgSheet" };
+const TABS = { rules: "pgRules", strategy: "pgStrategy", quickstart: "pgQuick", more: "navMore", adults: "pgAdults", scoresheet: "pgSheet" };
 // Text of an HTML string, as the page shows it.
 const plain = (html = "") => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&").trim();
 

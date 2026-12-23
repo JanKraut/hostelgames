@@ -32,6 +32,14 @@ test("more: variants first, then rules and strategy; variants: rules, then more"
   assert.deepEqual(nextTargets("variants", [...ALL, "more", "variants"]), ["rules", "more"]);
 });
 
+test("adults: a game without strategy and quick start still has two boxes on every page", () => {
+  const pages = ["rules", "adults", "more"];
+  assert.deepEqual(nextTargets("rules", pages), ["adults", "more"]);
+  assert.deepEqual(nextTargets("adults", pages), ["rules", "more"]);
+  assert.deepEqual(nextTargets("more", pages), ["rules", "adults"]);
+  assert.deepEqual(nextTargets("rules", [...ALL, ...pages.slice(1)]), nextTargets("rules", ALL));
+});
+
 test("texts: the page's own first, then the standard texts, then the other pages; missing text = error", () => {
   const t = {
     strategy: { ctaRulesH: "Strategy: rules", ctaQuickP: "Quick from the strategy page" },

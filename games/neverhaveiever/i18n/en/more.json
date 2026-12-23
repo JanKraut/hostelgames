@@ -1,0 +1,59 @@
+{
+  "h1": "More on Never Have I Ever",
+  "h1sub": "Hostels, groups & relatives",
+  "sub": "What makes the game so popular, how it works with people from all over the world and what you can play afterwards.",
+  "nav": {
+    "hostel": "In a hostel"
+  },
+  "aboutH": "What is Never Have I Ever?",
+  "aboutLead": "A conversation game in which you take turns naming something you have never done. Whoever has done it owns up.",
+  "aboutItems": [
+    "<strong>No equipment:</strong> it works at the beach, on a night bus and on a rooftop.",
+    "<strong>No winner:</strong> the stories are the point, not the score.",
+    "<strong>With or without drinking:</strong> the game stays the same, only the sign changes."
+  ],
+  "hostelH": "Never Have I Ever in a hostel",
+  "hostelLead": "Our suggestion for a group in which nobody knows each other yet:",
+  "hostelItems": [
+    "<strong>Start with “Harmless”, “Travel” and “Hostel”.</strong> Everyone has a story for those.",
+    "<strong>First your name, then the sentence:</strong> that way you learn who is who.",
+    "<strong>Read slowly:</strong> not everyone speaks the language equally well. Hold the phone so that others can read along.",
+    "<strong>Save the embarrassing ones until after twenty cards.</strong>"
+  ],
+  "playersH": "With two, with three or with many",
+  "playersLead": "The game adapts easily.",
+  "playersItems": [
+    "<strong>With two:</strong> take turns drawing cards and tell the story for each one that makes somebody drink. Good for long bus rides.",
+    "<strong>With three to five:</strong> use three fingers instead of ten, and a round only takes a few minutes.",
+    "<strong>More than twelve:</strong> stand up instead of drinking. Whoever has done it takes a step into the middle."
+  ],
+  "namesH": "Other names and related games",
+  "namesLead": "This is what the game is called elsewhere.",
+  "namesItems": [
+    "<strong>I Have Never:</strong> another English name for exactly the same game.",
+    "<strong>Yo nunca:</strong> in Spanish. In French it is <strong>Je n’ai jamais</strong>, in German “Ich hab noch nie”.",
+    "<strong>Ten Fingers:</strong> what the version with fingers is often called.",
+    "<strong>Most Likely To …</strong> Everyone points at one person at the same time. A good one to play next."
+  ],
+  "faq": [
+    {
+      "q": "How long does the game take?",
+      "a": "As long as you like. With ten fingers, a round is over after about twenty minutes."
+    },
+    {
+      "q": "What if nobody drinks?",
+      "a": "Next card. Or you play with the rule that whoever said the sentence drinks."
+    },
+    {
+      "q": "Can you buy the game?",
+      "a": "Yes, there are several card games based on it. You don’t need them, our cards are free."
+    },
+    {
+      "q": "Do the cards work without internet?",
+      "a": "Yes. Once you have opened the page, drawing cards works on a bus without a signal too."
+    }
+  ],
+  "ctaRulesH": "Ready to go?",
+  "ctaRulesP": "300 questions, right here as cards.",
+  "ctaRulesBtn": "Draw cards"
+}

@@ -29,6 +29,8 @@
 //   moreSections, variantsSections  the same for the pages "more" (about the game, hostel rules, advanced rules,
 //              other numbers of players, names, questions; label more.nav.<id>) and "variants" (label variants.nav.<id>;
 //              only if the variants fill a page of their own – it has no tab, the page "more" leads to it).
+//   adultsSections  the same for the page "adults" (tab "18+", label adults.nav.<id>): content only for adults, e.g. of a
+//              party game (Never Have I Ever).
 //   pageLanguages  languages of a page that not every language of the game has yet, e.g. { "more": ["en", "de"] }
 //              (optional; en and de always). The other languages show no tab, menu entry or hreflang for it.
 //   related    slugs of similar games, e.g. ["president"] for Arschloch (optional)
@@ -67,13 +69,14 @@ export function folderOf(domain, file = "") {
 }
 
 /** Each page a game can have and its file in the game's folder: the content pages (rules, strategy, quick start,
- *  more, variants) are built from game.json, their file only holds the special parts (optional); the tools are pages of their own. */
+ *  more, variants, adults) are built from game.json, their file only holds the special parts (optional); the tools are pages of their own. */
 export const PAGES = {
   rules: "figures/rules.astro",
   strategy: "figures/strategy.astro",
   quickstart: "figures/quickstart.astro",
   more: "figures/more.astro",
   variants: "figures/variants.astro",
+  adults: "figures/adults.astro",
   play: "pages/play.astro",
   scoresheet: "pages/scoresheet.astro",
 };

@@ -8,17 +8,17 @@
 //   path     root-relative address without the site's path prefix (lang.path + subpath)
 
 /** Folder of each page of a game below a language folder; the same in every language. */
-export const SUBPATHS = { rules: "", strategy: "strategy/", quickstart: "quickstart/", more: "more/", variants: "variants/", play: "play/", scoresheet: "scoresheet/" };
+export const SUBPATHS = { rules: "", strategy: "strategy/", quickstart: "quickstart/", more: "more/", variants: "variants/", adults: "adults/", play: "play/", scoresheet: "scoresheet/" };
 
 /** Pages with the big header (hero), sections and share box; the tools (scoresheet, play) have their own frame. */
-export const CONTENT_PAGES = ["rules", "strategy", "quickstart", "more", "variants"];
+export const CONTENT_PAGES = ["rules", "strategy", "quickstart", "more", "variants", "adults"];
 
 /** What the header of each page shows below the header row (components/Head<Kind>.astro):
  *  hero = title, intro, picture, goal (and the fact sheet on the rules page); sheet / play = small header of the tool. */
-export const HEADS = { rules: "hero", strategy: "hero", quickstart: "hero", more: "hero", variants: "hero", scoresheet: "sheet", play: "play" };
+export const HEADS = { rules: "hero", strategy: "hero", quickstart: "hero", more: "hero", variants: "hero", adults: "hero", scoresheet: "sheet", play: "play" };
 
 /** Title and description of each page of a game: seo.<key>T and seo.<key>D in its texts. */
-export const PAGE_SEO = { rules: "rules", strategy: "strategy", quickstart: "quick", more: "more", variants: "variants", scoresheet: "sheet", play: "play" };
+export const PAGE_SEO = { rules: "rules", strategy: "strategy", quickstart: "quick", more: "more", variants: "variants", adults: "adults", scoresheet: "sheet", play: "play" };
 
 /** Whether a game offers a page in a language: every page in "pages", unless "pageLanguages" in game.json
  *  names the languages of that page, e.g. { "more": ["en", "de"] } while the other languages have no texts yet. */

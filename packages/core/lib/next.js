@@ -3,15 +3,16 @@
 // (npm run check fails on nextSteps( in a game page, siteTests checks the links of every page).
 //
 // Which pages, in this order, the first two that the game has (game.json "pages"):
-//   rules       strategy, score sheet – or the game against bots if there is no score sheet, quick start
+//   rules       strategy, score sheet – or the game against bots if there is no score sheet, quick start, adults, more
 //   strategy    rules, score sheet – or the game against bots if there is no score sheet, quick start
 //   quickstart  rules, score sheet, strategy
-//   more        variants, rules, strategy
+//   more        variants, rules, strategy, adults
 //   variants    rules, more
+//   adults      rules, more
 //   scoresheet  rules, quick start
 //   play        rules, quick start
 //
-// Texts: cta<Target>H / …P / …Btn (Target: Rules, Strat, Quick, Sheet, Play, More, Variants). Looked up in the texts of
+// Texts: cta<Target>H / …P / …Btn (Target: Rules, Strat, Quick, Sheet, Play, More, Variants, Adults). Looked up in the texts of
 // the page itself first (rules, strategy, quick, sheet, game), then in the standard texts under "next"
 // (score sheet and game against bots), then in strategy, quick, rules, sheet, game – so a game writes a
 // text once and every page uses it.
@@ -19,17 +20,18 @@
 import { SUBPATHS } from "./routes.js";
 
 const ORDER = {
-  rules: ["strategy", "tool", "quickstart"],
+  rules: ["strategy", "tool", "quickstart", "adults", "more"],
   strategy: ["rules", "tool", "quickstart"],
   quickstart: ["rules", "scoresheet", "strategy"],
-  more: ["variants", "rules", "strategy"],
+  more: ["variants", "rules", "strategy", "adults"],
   variants: ["rules", "more"],
+  adults: ["rules", "more"],
   scoresheet: ["rules", "quickstart"],
   play: ["rules", "quickstart"],
 };
 
-const TARGET = { rules: "Rules", strategy: "Strat", quickstart: "Quick", scoresheet: "Sheet", play: "Play", more: "More", variants: "Variants" };
-const NAMESPACE = { rules: "rules", strategy: "strategy", quickstart: "quick", scoresheet: "sheet", play: "game", more: "more", variants: "variants" };
+const TARGET = { rules: "Rules", strategy: "Strat", quickstart: "Quick", scoresheet: "Sheet", play: "Play", more: "More", variants: "Variants", adults: "Adults" };
+const NAMESPACE = { rules: "rules", strategy: "strategy", quickstart: "quick", scoresheet: "sheet", play: "game", more: "more", variants: "variants", adults: "adults" };
 
 /** Page name ("rules", "strategy" …) of a sub path ("", "strategy/" …). */
 export const pageOfSub = (sub) => Object.keys(SUBPATHS).find((page) => SUBPATHS[page] === (sub || ""));

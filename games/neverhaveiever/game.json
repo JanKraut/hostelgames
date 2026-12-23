@@ -1,0 +1,34 @@
+{
+  "slug": "neverhaveiever",
+  "name": "Never Have I Ever",
+  "alternateName": ["Ich hab noch nie", "I Have Never", "Yo nunca"],
+  "category": "drinking",
+  "status": "draft",
+  "languages": ["en", "de"],
+  "pages": ["rules", "adults", "more"],
+  "sections": [
+    { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "p": "setupP" }] },
+    { "id": "how-to-play", "h": "playH", "lead": "playLead", "content": [{ "steps": "playS" }, { "sub": "fingersH" }, { "p": "fingersP" }] },
+    { "id": "questions", "h": "questionsH", "lead": "questionsLead", "content": [{ "figure": "questions" }, { "note": "adultsNote" }] },
+    { "id": "own", "h": "ownH", "lead": "ownLead", "content": [{ "list": "ownList" }] },
+    { "id": "safe", "h": "safeH", "lead": "safeLead", "content": [{ "list": "safeList" }] },
+    "variants",
+    "faq"
+  ],
+  "adultsSections": [
+    { "id": "agree", "h": "agreeH", "lead": "agreeLead", "content": [{ "list": "agreeList" }] },
+    { "id": "questions", "h": "questionsH", "lead": "questionsLead", "content": [{ "figure": "questions" }] }
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
+  ],
+  "related": ["categories"],
+  "players": { "min": 3, "max": 15 },
+  "duration": "20 min",
+  "tags": ["nogear"],
+  "factsheet": { "scales": [["luck", "skill", 50], ["easy", "complex", 3], ["chill", "party", 80]], "people": [2, 3] }
+}

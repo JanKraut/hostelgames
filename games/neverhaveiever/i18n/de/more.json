@@ -1,0 +1,59 @@
+{
+  "h1": "Mehr zu „Ich hab noch nie“",
+  "h1sub": "Hostel, Gruppen & Verwandte",
+  "sub": "Was das Spiel so beliebt macht, wie es mit Leuten aus aller Welt klappt und was ihr danach spielen könnt.",
+  "nav": {
+    "hostel": "Im Hostel"
+  },
+  "aboutH": "Was ist „Ich hab noch nie“?",
+  "aboutLead": "Ein Gesprächsspiel, bei dem ihr reihum etwas nennt, das ihr noch nie getan habt. Wer es schon getan hat, gibt sich zu erkennen.",
+  "aboutItems": [
+    "<strong>Ohne Material:</strong> Es geht am Strand, im Nachtbus und auf der Dachterrasse.",
+    "<strong>Ohne Sieger:</strong> Der Reiz sind die Geschichten, nicht die Punkte.",
+    "<strong>Mit oder ohne Trinken:</strong> Das Spiel bleibt dasselbe, nur das Zeichen ändert sich."
+  ],
+  "hostelH": "„Ich hab noch nie“ im Hostel",
+  "hostelLead": "Unser Vorschlag für eine Runde, in der sich noch niemand kennt:",
+  "hostelItems": [
+    "<strong>Fangt mit „Harmlos“, „Reisen“ und „Hostel“ an.</strong> Dazu hat jeder etwas zu erzählen.",
+    "<strong>Zuerst den Namen, dann den Satz:</strong> So merkt ihr euch die Leute gleich mit.",
+    "<strong>Langsam vorlesen:</strong> Nicht alle sprechen dieselbe Sprache gleich gut. Haltet das Handy so, dass man mitlesen kann.",
+    "<strong>Peinlich wird es erst nach zwanzig Karten.</strong>"
+  ],
+  "playersH": "Zu zweit, zu dritt oder mit vielen",
+  "playersLead": "Das Spiel passt sich leicht an.",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> Zieht abwechselnd Karten und erzählt zu jeder, bei der jemand trinkt, die Geschichte. Gut für lange Busfahrten.",
+    "<strong>Zu dritt bis fünft:</strong> Nehmt drei Finger statt zehn, dann dauert eine Runde nur ein paar Minuten.",
+    "<strong>Mehr als zwölf:</strong> Steht auf, statt zu trinken. Wer es schon getan hat, macht einen Schritt in die Mitte."
+  ],
+  "namesH": "Andere Namen und verwandte Spiele",
+  "namesLead": "Unter diesen Namen kennt man das Spiel anderswo.",
+  "namesItems": [
+    "<strong>Never Have I Ever:</strong> der englische Name, den im Hostel fast alle kennen.",
+    "<strong>Yo nunca:</strong> auf Spanisch. Auf Französisch heißt es <strong>Je n’ai jamais</strong>.",
+    "<strong>Ten Fingers:</strong> So heißt auf Englisch oft die Fassung mit den Fingern.",
+    "<strong>Wer würde am ehesten …?</strong> Alle zeigen gleichzeitig auf eine Person. Passt gut für danach."
+  ],
+  "faq": [
+    {
+      "q": "Wie lange dauert das Spiel?",
+      "a": "So lange ihr wollt. Mit zehn Fingern ist eine Runde nach etwa zwanzig Minuten vorbei."
+    },
+    {
+      "q": "Was tun, wenn niemand trinkt?",
+      "a": "Nächste Karte. Oder ihr spielt mit der Regel, dass dann trinkt, wer den Satz gesagt hat."
+    },
+    {
+      "q": "Gibt es das Spiel zu kaufen?",
+      "a": "Ja, es gibt mehrere Kartenspiele dazu. Ihr braucht sie nicht, unsere Karten sind kostenlos."
+    },
+    {
+      "q": "Funktionieren die Karten ohne Internet?",
+      "a": "Ja. Wart ihr einmal auf der Seite, klappt das Ziehen auch im Bus ohne Netz."
+    }
+  ],
+  "ctaRulesH": "Los geht’s?",
+  "ctaRulesP": "300 Fragen, direkt als Karten.",
+  "ctaRulesBtn": "Karten ziehen"
+}

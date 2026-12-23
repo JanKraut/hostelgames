@@ -9,6 +9,8 @@
 //                                             for the hostel, advanced rules, other numbers of players, names, more questions
 // Variants page game.json "variantsSections": [{ id, h, lead?, content: [block …] }] – only for games whose variants fill
 //                                             a page of their own (Schafkopf, Doppelkopf)
+// Adults page   game.json "adultsSections":   [{ id, h, lead?, content: [block …] }] – questions or tasks only for adults (party
+//                                             games), kept off the other pages so they stay family friendly
 // Quick start   game.json "quickstart":       { two?: false, content: [quick block …] }
 //
 // A section is an object with its anchor (id), heading (h) and optional lead text, or the anchor of a
@@ -27,17 +29,17 @@
 //   { "figure": name }
 //
 // Keys are paths in the texts of the page (rules → t.rules, strategy → t.strategy, more → t.more, variants →
-// t.variants, quick start → t.quick), e.g. "setupP" or "phases.0.h". A key starting with "/" starts at the top of the texts:
+// t.variants, adults → t.adults, quick start → t.quick), e.g. "setupP" or "phases.0.h". A key starting with "/" starts at the top of the texts:
 // "/rules.winH", "/goal". Only text keys and block names stand in the data – no conditions, no
 // classes, no HTML: anything else is a figure.
 /** Field of game.json with the content of each page. */
-export const CONTENT_FIELDS = { rules: "sections", strategy: "strategySections", more: "moreSections", variants: "variantsSections", quickstart: "quickstart" };
+export const CONTENT_FIELDS = { rules: "sections", strategy: "strategySections", more: "moreSections", variants: "variantsSections", adults: "adultsSections", quickstart: "quickstart" };
 /** Pages made of sections with a section bar (all but the quick start). */
-export const SECTION_PAGES = ["rules", "strategy", "more", "variants"];
+export const SECTION_PAGES = ["rules", "strategy", "more", "variants", "adults"];
 /** Texts of each page (lang.t.<namespace>). */
-export const NAMESPACES = { rules: "rules", strategy: "strategy", more: "more", variants: "variants", quickstart: "quick" };
+export const NAMESPACES = { rules: "rules", strategy: "strategy", more: "more", variants: "variants", adults: "adults", quickstart: "quick" };
 /** Standard sections, written as a plain anchor. */
-export const STANDARD_SECTIONS = { rules: ["variants", "faq", "practice"], strategy: ["mistakes"], more: ["faq"], variants: [] };
+export const STANDARD_SECTIONS = { rules: ["variants", "faq", "practice"], strategy: ["mistakes"], more: ["faq"], variants: [], adults: [] };
 
 const SECTION_BLOCKS = ["p", "lead", "note", "warn", "sub", "list", "steps", "strats", "figure"];
 const QUICK_BLOCKS = ["rule", "block", "figure"];

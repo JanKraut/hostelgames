@@ -1,0 +1,22 @@
+{
+  "h1": "Adults only",
+  "h1sub": "Never Have I Ever: 80 questions for 18+",
+  "sub": "These cards are cheeky, but not crude. Only play them if everyone at the table is of age and up for it.",
+  "nav": {
+    "agree": "Agree first",
+    "questions": "All questions"
+  },
+  "agreeH": "Agree first",
+  "agreeLead": "One minute of agreeing keeps it funny.",
+  "agreeList": [
+    "<strong>Everyone is over 18</strong> and says yes out loud once.",
+    "<strong>Passing costs nothing.</strong> If you don’t want to answer, say “next”, and nobody asks why.",
+    "<strong>No names of people who aren’t here.</strong> Not even if they are asleep in the bunk above.",
+    "<strong>After three hot cards, a harmless one.</strong> Switch on other topics above for that."
+  ],
+  "questionsH": "80 questions for adults",
+  "questionsLead": "Every sentence starts with “Never have I ever …”.",
+  "ctaRulesH": "Rather family friendly?",
+  "ctaRulesP": "300 questions in ten topics, from harmless to epic.",
+  "ctaRulesBtn": "To all questions"
+}

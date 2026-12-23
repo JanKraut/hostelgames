@@ -29,7 +29,7 @@
 //   - HTML tags are balanced and the same tags as in the default language are used;
 //   - links to #sections point to sections of the pages (game.json) or of the --templates.
 // The content pages come from game.json (lib/content.js): every section has its label
-// rules.nav.<id> / strategy.nav.<id> / more.nav.<id> / variants.nav.<id> (lib/games.js checks the standard anchors and their order), every
+// rules.nav.<id> / strategy.nav.<id> / more.nav.<id> / variants.nav.<id> / adults.nav.<id> (lib/games.js checks the standard anchors and their order), every
 // text key of the content exists, every special part ({ "figure": … }) is a part of the page file
 // (figures/<page>.astro: {name === "<name>" && …}) and every part there is used. Step lists are named
 // <section>S (setupS, playS for how-to-play …).
@@ -104,7 +104,7 @@ for (const code of files) {
   }
 }
 // Page texts get their own file, so a text change only opens that page's file.
-const PAGE_KEYS = ["rules", "strategy", "quick", "more", "variants", "sheet", "quiz"];
+const PAGE_KEYS = ["rules", "strategy", "quick", "more", "variants", "adults", "sheet", "quiz"];
 for (const code of files) {
   const common = textFiles(DIR, code).find((f) => f.name === COMMON);
   if (!common || !common.url.pathname.endsWith(`/${COMMON}.json`)) continue;
