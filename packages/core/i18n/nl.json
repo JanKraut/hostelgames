@@ -16,5 +16,11 @@
   "navPopular": "Populair",
   "navHub": "Alle spellen op hostelgames.com",
   "navSearch": "Zoeken",
-  "navSearchPh": "Zoek een spel …"
+  "navSearchPh": "Spellen, regels, tips …",
+  "navSearchNone": "Geen resultaten. Probeer een ander woord.",
+  "navSearchError": "Zoeken werkt nu even niet. Ben je offline?",
+  "navSearchMore": "Meer tonen",
+  "navSearchLangs": "In andere talen",
+  "navSearchHub": "Meer op Hostelgames.com",
+  "navSearchCount": "Resultaten: {n}"
 }

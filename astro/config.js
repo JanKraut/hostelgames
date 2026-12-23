@@ -7,7 +7,7 @@
 // by Astro), so every site works on its own domain and offline (service worker).
 import { existsSync, readdirSync } from "node:fs";
 import { join, sep } from "node:path";
-import { devAssets, finishSites } from "./assets.js";
+import { devAssets, finishOutput } from "./assets.js";
 import { ROOT, forgetTargets, target } from "./target.js";
 
 // Plain JavaScript of the repo (lib/, data/, figures.js, astro/*.js …) is imported by Node from where it lies instead of
@@ -97,7 +97,7 @@ function hostelgames(build) {
         server.watcher.on("add", (file) => part(file) && reload());
         server.watcher.on("unlink", (file) => part(file) && reload());
       },
-      "astro:build:done": () => finishSites(build.outDir, build.sites),
+      "astro:build:done": () => finishOutput(build.outDir, build.sites),
     },
   };
 }

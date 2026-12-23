@@ -16,5 +16,11 @@
   "navPopular": "Oblíbené",
   "navHub": "Všechny hry na hostelgames.com",
   "navSearch": "Hledat",
-  "navSearchPh": "Hledat hru …"
+  "navSearchPh": "Hry, pravidla, tipy …",
+  "navSearchNone": "Nic nenalezeno. Zkus jiné slovo.",
+  "navSearchError": "Hledání teď nefunguje. Jsi offline?",
+  "navSearchMore": "Zobrazit další",
+  "navSearchLangs": "V jiných jazycích",
+  "navSearchHub": "Více na Hostelgames.com",
+  "navSearchCount": "Výsledky: {n}"
 }

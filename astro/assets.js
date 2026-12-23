@@ -3,6 +3,7 @@
 import { cpSync, createReadStream, existsSync, mkdirSync, renameSync, rmSync, statSync } from "node:fs";
 import { dirname, extname, join, resolve, sep } from "node:path";
 import { copiedFiles, finishBuild, writtenFiles } from "../packages/core/lib/output.js";
+import { writeSearchIndexes } from "./search.js";
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json", ".xml": "application/xml", ".txt": "text/plain; charset=utf-8", ".pdf": "application/pdf" };
 
@@ -15,8 +16,8 @@ export function moveNotFound(out) {
   rmSync(join(out, "404"), { recursive: true });
 }
 
-/** After the build: files of every site into its folder, its 404 page as 404.html, then sitemap, manifest and
- *  service worker (finishBuild has to run last: the service worker lists every file of the site). */
+/** Files of every site into its folder, its 404 page as 404.html, then sitemap, manifest and service worker
+ *  (finishBuild has to come after the others: the service worker lists every file that is there by then). */
 export function finishSites(outDir, sites) {
   for (const s of sites) {
     const out = join(outDir, s.folder);
@@ -29,6 +30,13 @@ export function finishSites(outDir, sites) {
   for (const s of sites) {
     finishBuild(join(outDir, s.folder), s.site, s.languages ?? s.sitemap?.languages, { dirs: s.dirs, sitemap: s.sitemap, sw: s.serviceWorker, cacheName: s.cacheName });
   }
+}
+
+/** Everything after Astro has written the pages. The search index comes after the service worker, so it is not in its list
+ *  of files: otherwise each visitor would download the whole index on the first visit. */
+export async function finishOutput(outDir, sites) {
+  finishSites(outDir, sites);
+  await writeSearchIndexes(outDir, sites);
 }
 
 /** The file the dev server sends for an address of the build (decoded path, e.g. "/hostelgames/jule/assets/styles.css"),
