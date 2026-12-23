@@ -9,7 +9,9 @@
     "strategyT": "Bridge strategy – hand evaluation, bidding, declarer play and defense",
     "strategyD": "Bridge strategy guide: counting High Card Points, finding an 8-card fit, opening bids, making a declarer plan, the finesse and basic defense.",
     "quickT": "Bridge quick rules – cheat sheet for the table",
-    "quickD": "Bridge at a glance: auction and play flow, suit order and trick points, High Card Points, Rubber scoring and card order – fits on one phone screen."
+    "quickD": "Bridge at a glance: auction and play flow, suit order and trick points, High Card Points, Rubber scoring and card order – fits on one phone screen.",
+    "moreT": "Bridge for Beginners: Mini-Bridge, Chicago & Names",
+    "moreD": "More on bridge: the easiest start with Mini-Bridge, Chicago with four deals, how it compares to whist and spades, bridge on the road and common questions."
   },
   "info": {
     "players1": "4",

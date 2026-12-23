@@ -1,0 +1,55 @@
+{
+  "h1": "Doppelkopf variants",
+  "h1sub": "Special rules & house rules",
+  "sub": "Two groups rarely play the same Doppelkopf. Here are the common special rules, what they change and what you should settle before the first deal.",
+  "nav": {
+    "deck": "Cards",
+    "trumps": "Trumps",
+    "hands": "Weak hands",
+    "points": "Points",
+    "agree": "Agree first"
+  },
+  "deckH": "With or without nines",
+  "deckLead": "The number of cards changes the game the most.",
+  "deckItems": [
+    "<strong>With nines (48 cards):</strong> the official version. Everyone gets 12 cards.",
+    "<strong>Without nines (40 cards):</strong> everyone gets 10 cards. There are still 240 points but fewer blanks. The game gets faster and sharper.",
+    "<strong>Adjust the announcements:</strong> without nines the deadlines shift by two cards. Re and Kontra are then possible with 9 cards in hand, “no 90” with 8."
+  ],
+  "trumpsH": "Other trumps",
+  "trumpsLead": "These rules change the top of the trump order.",
+  "trumpsItems": [
+    "<strong>Second Dulle beats the first:</strong> if both 10s of hearts fall in one trick, the second one wins. Many groups exclude the last trick.",
+    "<strong>Schweinchen:</strong> if someone holds both aces of diamonds, they become the highest trumps. Agree whether this is announced before the game or when the first one is played.",
+    "<strong>Superschweinchen:</strong> in some groups, both nines of diamonds in one hand then beat even the Schweinchen.",
+    "<strong>Without Dullen:</strong> the 10 of hearts is a normal heart. This makes the game easier to learn."
+  ],
+  "handsH": "Weak cards: Armut, Hochzeit and throwing in",
+  "handsLead": "Nobody has to watch helplessly with a weak hand.",
+  "handsItems": [
+    "<strong>Armut (poverty):</strong> with three trumps at most you may offer them face down. Whoever takes them becomes your partner and gives back the same number of cards.",
+    "<strong>Nobody takes the Armut:</strong> then the cards are dealt again.",
+    "<strong>Hochzeit with a condition:</strong> instead of the first trick won by someone else, you can agree that only a trick in a plain suit counts.",
+    "<strong>Throwing in:</strong> with five or more nines you may ask for a new deal. Some groups also allow it with five kings."
+  ],
+  "pointsH": "Extra points, Bock and solo",
+  "pointsLead": "This is only about the scoring.",
+  "pointsItems": [
+    "<strong>Karlchen caught:</strong> if someone beats the jack of clubs in the last trick, their side gets the point.",
+    "<strong>Fuchs at the end:</strong> if the ace of diamonds itself wins the last trick, it earns a point.",
+    "<strong>Bock round:</strong> after certain events the next four games count double, for example after 120 to 120.",
+    "<strong>Compulsory solo:</strong> everyone has to play one solo in the course of the evening. In tournaments it is one in 24 games."
+  ],
+  "agreeH": "Settle this before the first deal",
+  "agreeLead": "These questions take you one minute.",
+  "agreeItems": [
+    "With or without nines?",
+    "Which Dulle wins?",
+    "Do you play with Schweinchen, and when are they announced?",
+    "Are Armut and throwing in allowed?",
+    "Do you play Bock rounds, and what starts them?"
+  ],
+  "ctaMoreH": "Terms and first steps",
+  "ctaMoreP": "What the words at the table mean and how beginners get into the game.",
+  "ctaMoreBtn": "More on Doppelkopf"
+}

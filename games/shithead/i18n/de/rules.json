@@ -7,12 +7,12 @@
   "variants": [
     "<strong>4 Spieler:</strong> Dies ist die optimale Spieleranzahl für die beste Dynamik, Strategie und das nötige Glück.",
     "<strong>6 Spieler:</strong> Hier wird nur mit zwei verdeckten/offenen Karten statt drei gespielt, damit das Deck ausreicht.",
-    "<strong>7+ Spieler:</strong> Zeit für ein zweites Kartendeck! Die Regeln bleiben gleich, auch die „Four-of-a-kind“-Regel gilt weiterhin über beide Decks hinweg."
+    "<strong>7+ Spieler:</strong> Zeit für ein zweites Kartendeck! Die Regeln bleiben gleich, auch die „Four of a Kind“-Regel gilt weiterhin über beide Decks hinweg."
   ],
   "faq": [
     {
       "q": "Kann ich mehrere Karten gleichzeitig ausspielen?",
-      "a": "Ja! Wenn du zwei, drei oder sogar vier gleiche Karten hast (z. B. drei Damen), kannst du sie alle in einem einzigen Zug ausspielen. Das eignet sich hervorragend, um einen Four-of-a-Kind Burn zu vervollständigen."
+      "a": "Ja! Wenn du zwei, drei oder sogar vier gleiche Karten hast (z. B. drei Damen), kannst du sie alle in einem einzigen Zug ausspielen. Das eignet sich hervorragend, um einen Four of a Kind Burn zu vervollständigen."
     },
     {
       "q": "Was passiert, wenn ich den Stapel aufnehme?",
@@ -32,7 +32,7 @@
     },
     {
       "q": "Wenn ein Spieler keine Karten mehr hat, wird dann weitergespielt?",
-      "a": "Ja! Es geht nicht ums Gewinnen, sondern darum, nicht zu verlieren. Don’t be the shithead!"
+      "a": "Ja! Es geht nicht ums Gewinnen, sondern darum, nicht zu verlieren. Don’t be the Shithead!"
     },
     {
       "q": "Wie lange dauert eine Partie?",
@@ -108,9 +108,9 @@
   "sp8h": "Skip",
   "sp8p": "Der nächste Spieler muss eine Runde aussetzen.",
   "sp10h": "Burn",
-  "sp10p": "Die mächtigste Karte im Deck. Der gesamte Stapel wird aus dem Spiel entfernt. Du darfst danach direkt nochmal ausspielen. Kann auf jede Karte gespielt werden.",
+  "sp10p": "Die mächtigste Karte im Deck. Der gesamte Stapel wird aus dem Spiel entfernt. Du darfst danach direkt noch mal ausspielen. Kann auf jede Karte gespielt werden.",
   "sp4h": "Four of a Kind Burn",
-  "sp4p": "Liegen oben vier gleiche Karten (auch von verschiedenen Leuten), wird der Stapel automatisch geburned.",
+  "sp4p": "Liegen oben vier gleiche Karten (auch von verschiedenen Leuten), wird der Stapel automatisch geburnt.",
   "endH": "Später im Spiel",
   "e1h": "Der Nachziehstapel ist leer",
   "e1p": "Dann zieht niemand mehr nach. Du spielst ganz normal weiter, nur wird deine Hand jetzt mit jedem Zug kleiner. Musst du den Ablagestapel aufnehmen, hast du natürlich wieder mehr Karten.",

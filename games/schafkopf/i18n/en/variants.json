@@ -1,0 +1,57 @@
+{
+  "h1": "Schafkopf variants",
+  "h1sub": "Games, Ramsch & house rules",
+  "sub": "Every Bavarian pub plays a little differently. Here are the games in order of rank and the extra rules you should settle before the first deal.",
+  "nav": {
+    "order": "Ranking",
+    "solo": "Solo games",
+    "pass": "Nobody plays",
+    "double": "Doubling",
+    "agree": "Agree first"
+  },
+  "orderH": "Which game beats which?",
+  "orderLead": "If several people announce something, the higher game wins. With all extra games, a common order from top to bottom is:",
+  "orderItems": [
+    "<strong>Sie:</strong> all four Ober and all four Unter in one hand. The highest game, and the rarest.",
+    "<strong>Tout:</strong> a Solo or Wenz in which you announce that you will take every trick.",
+    "<strong>Solo, then Wenz:</strong> the two solo games from the basic rules.",
+    "<strong>Farbwenz, Geier, Farbgeier, Bettel:</strong> only if you agreed on them beforehand.",
+    "<strong>Sauspiel:</strong> the lowest game."
+  ],
+  "soloH": "Solo games: one against three",
+  "soloLead": "The games only differ in what counts as trumps.",
+  "soloItems": [
+    "<strong>Wenz:</strong> only the four Unter are trumps. The Ober rank between king and 9.",
+    "<strong>Farbwenz:</strong> the four Unter plus a suit of your choice.",
+    "<strong>Geier:</strong> only the four Ober are trumps. The official rules do not include it, so tournaments usually do not allow it.",
+    "<strong>Farbgeier:</strong> the four Ober plus a suit of your choice.",
+    "<strong>Bettel:</strong> there are no trumps, and you must not take a single trick. The 10 ranks below the Unter here."
+  ],
+  "passH": "When nobody wants to play",
+  "passLead": "Everyone has passed? Instead of dealing again, you can agree on one of these rules.",
+  "passItems": [
+    "<strong>Ramsch:</strong> everyone plays for themselves with the trumps of the Sauspiel. Whoever has the most points loses. Whoever takes every trick wins.",
+    "<strong>Jungfrau in Ramsch:</strong> if someone takes no trick at all, the loser pays double.",
+    "<strong>Forced game:</strong> whoever holds the Eichel-Ober has to announce a Sauspiel.",
+    "<strong>Hochzeit:</strong> if you hold only one trump, you offer it face down. Whoever takes it gives back a card that is not a trump, and the two of you play together."
+  ],
+  "doubleH": "Klopfen, Kontra and stakes",
+  "doubleLead": "These rules do not change the game, only its price.",
+  "doubleItems": [
+    "<strong>Klopfen:</strong> after the first four cards, anyone may knock. Every knock doubles the value of the game.",
+    "<strong>Kontra (Stoß):</strong> an opponent thinks the game will be lost and doubles. With “Re” the player’s side doubles back. Agree up to which card this is possible.",
+    "<strong>Usual stakes:</strong> Sauspiel 10, Hochzeit and Ramsch 20, Bettel 30, Solo, Wenz and Geier 50. Schneider, Schwarz and every Laufende cost 10 extra each."
+  ],
+  "agreeH": "Settle this before the first deal",
+  "agreeLead": "Read this list out loud once and there will be no arguments later.",
+  "agreeItems": [
+    "Which solo games are allowed?",
+    "What happens if everyone passes?",
+    "From how many Laufende do you pay? Three is common, two for the Wenz.",
+    "Do you play with Klopfen, and until when is Kontra possible?",
+    "Do you play with 32 cards or the short game with 24?"
+  ],
+  "ctaMoreH": "Terms and first steps",
+  "ctaMoreP": "What the words at the table mean and how beginners get into the game.",
+  "ctaMoreBtn": "More on Schafkopf"
+}

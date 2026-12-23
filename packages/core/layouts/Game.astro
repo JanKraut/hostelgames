@@ -4,7 +4,7 @@
 // (head: Head<Kind>.astro below the header row, lib/routes.js HEADS), share (the "Weiter"-Kästen and the share
 // box at the end of <main>, qrcode.js loaded right away) and notFound (404 page). Every page gets the footer.
 // The layout writes <main> around the page's content (attributes per page: lib/view.js mainAttributes), then the
-// "Weiter"-Kästen and the share box – content pages, ScoreSheet.astro and BotGame.astro only fill it; a page without
+// "Weiter"-Kästen and the share box (offered: the languages that have this page) – content pages, ScoreSheet.astro and BotGame.astro only fill it; a page without
 // content (404) has no <main>. A tool page of a game (pages/scoresheet.astro, pages/play.astro) puts its content
 // in here and may pass styles, classicScripts and scripts (ES modules) as lists of /assets/… paths.
 // The game's own /assets/styles.css is always loaded after core.css (and sheet.css on the page scoresheet/,
@@ -25,12 +25,13 @@ import ConsentBanner from "../components/ConsentBanner.astro";
 import TrackingHead from "../components/TrackingHead.astro";
 import { CORE_FONTS, gameHead, headerClass, mainAttributes, scriptJson } from "../lib/view.js";
 import { nextStepItems } from "../lib/next.js";
+import { pagesIn } from "../lib/routes.js";
 const { styles, scripts = [], classicScripts = [], ogImage } = Astro.props;
-const { site, lang, languages, subpath, notFound, pageTitle, pageDescription, siteFiles, assetVersion, head, share, page, withPrefix, nav } = Astro.locals.hg;
+const { site, lang, languages, offered = languages, subpath, notFound, pageTitle, pageDescription, siteFiles, assetVersion, head, share, page, withPrefix, nav } = Astro.locals.hg;
 const sub = subpath || "";
 const game = site.game;
 // What depends on the page (noindex, addresses, og:image, JSON-LD, stylesheets, section bar): lib/view.js gameHead.
-const h = gameHead({ site, lang, languages, subpath: sub, notFound, pageTitle, pageDescription, navT: nav?.t(lang.code), ogImage, siteFiles, styles });
+const h = gameHead({ site, lang, languages: offered, subpath: sub, notFound, pageTitle, pageDescription, navT: nav?.t(lang.code), ogImage, siteFiles, styles });
 const Head = { hero: HeadHero, sheet: HeadScoreSheet, play: HeadBotGame, notfound: GameHeadNotFound }[head];
 const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 ---
@@ -97,7 +98,7 @@ const main = Astro.slots.has("default") ? mainAttributes(page) : null;
 <main {...main}>
   <slot />
   {share && (<>
-  <NextSteps items={nextStepItems(lang.t, lang.path, sub, game.pages)} />
+  <NextSteps items={nextStepItems(lang.t, lang.path, sub, pagesIn(game, lang.code))} />
   <ShareSection />
   </>)}
 </main>

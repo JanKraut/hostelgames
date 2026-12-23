@@ -1,0 +1,63 @@
+{
+  "h1": "More on Mäxchen",
+  "h1sub": "Mia, variations & names",
+  "sub": "Mia, Meyer or Mäxchen: the bluffing game with two dice has a different name everywhere. Here is a rule set for mixed groups and variations that take more nerve.",
+  "aboutH": "What is Mäxchen?",
+  "aboutLead": "Mäxchen is a bluffing game with two dice and a cup. You announce what is supposedly under it, and the next person believes you or not.",
+  "aboutItems": [
+    "<strong>Lying is part of it:</strong> sooner or later you have to bluff, because every announcement must be higher than the last.",
+    "<strong>The ranking is the twist:</strong> of all things, 2 and 1 make the highest roll. It surprises everyone who plays for the first time.",
+    "<strong>Quick to set up:</strong> a cup, two dice and a coaster. That is all you need."
+  ],
+  "hostelH": "Mäxchen in a hostel: one rule set for everyone",
+  "hostelLead": "Announcing numbers in a foreign language is half the fun. Agree on these four points first.",
+  "hostelItems": [
+    "<strong>Say the digits one by one:</strong> “five, three” instead of “fifty-three”. German speakers say such numbers the other way round, which confuses everyone.",
+    "<strong>Three lives instead of six:</strong> a game is over in 10 minutes, and new people can join soon.",
+    "<strong>Believing a Mäxchen costs a life:</strong> if you do not lift the cup, you give in and start the next round.",
+    "<strong>Ranking on the table:</strong> put the <a href=\"../quickstart/\">quick start</a> on a phone in the middle until everyone knows it."
+  ],
+  "advancedH": "Variations with more tactics",
+  "advancedLead": "These rules turn pure luck into a real poker-face game.",
+  "advancedItems": [
+    "<strong>Passing without rolling:</strong> you only announce something higher and leave the dice alone. Whoever lifts the cup sees a roll that has been through several hands.",
+    "<strong>Up to three rolls:</strong> you may secretly roll again but must say how often. Roll three times and you look suspicious.",
+    "<strong>Showing a real Mäxchen:</strong> if you really roll it, you may lift the cup and are done for this round.",
+    "<strong>Collect penalties instead of losing lives:</strong> every mistake earns a match. The first to five loses the game."
+  ],
+  "playersH": "Mäxchen with two or a big group",
+  "playersLead": "The game thrives on announcements climbing before the cup comes back.",
+  "playersItems": [
+    "<strong>Two players:</strong> every lie comes straight back to you. Play with more lives, for example ten.",
+    "<strong>4 to 8 players:</strong> the best size. By the time the cup returns, the announcements are high.",
+    "<strong>9 or more:</strong> form two groups. The last ones with lives in each play the final.",
+    "<strong>No dice cup:</strong> a mug you cannot see through or a cupped hand works too, as long as nobody sees the dice."
+  ],
+  "namesH": "Other names and related games",
+  "namesLead": "Hardly any dice game has so many names.",
+  "namesItems": [
+    "<strong>Meiern, Mäxle, Meier:</strong> regional names in Germany, Austria and Switzerland.",
+    "<strong>Lügenmax, Lügenmäxchen, Schummelmax:</strong> German names that give away the bluffing.",
+    "<strong>Meyer and Mia:</strong> the Danish version and the name used internationally.",
+    "<strong>Schocken:</strong> a different game with three dice. Around Aachen it is confusingly called Meiern too.",
+    "<strong>Liar’s Dice:</strong> a relative in which everyone has five dice of their own."
+  ],
+  "faq": [
+    {
+      "q": "Why is 21 the highest roll?",
+      "a": "There is no proven explanation. The exception makes the game: it gives two of the smallest numbers the most power."
+    },
+    {
+      "q": "May I announce less than I rolled?",
+      "a": "Yes, as long as it is higher than the last announcement. Whoever lifts the cup still loses, because your roll is at least that high."
+    },
+    {
+      "q": "How likely is a Mäxchen?",
+      "a": "2 out of 36 rolls, so just under 6 percent. Each double comes up only half as often."
+    },
+    {
+      "q": "Where are the drinking rules?",
+      "a": "Mäxchen as a drinking game has its own page here. The dice rules are the same, only the penalty is different."
+    }
+  ]
+}

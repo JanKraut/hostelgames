@@ -6,6 +6,9 @@
 // Rule of thumb for components: printing a value, an optional element ({text && …}), a loop over a list
 // from here and a class chosen by one flag stay in the component; everything else comes from here.
 
+import { CONTENT_FIELDS, NAMESPACES } from "./content.js";
+import { SUBPATHS, pagesIn } from "./routes.js";
+
 /** Suits shown in red (hearts, diamonds). */
 const RED = /[♥♦]/;
 
@@ -74,12 +77,12 @@ export function breadcrumbList(steps) {
 
 /** Name of a page of a game in the breadcrumb: its tab label (pgRules … in the game's texts, navPlay from the header). */
 const pageLabel = (t = {}, navT = {}, sub) =>
-  ({ "strategy/": t.pgStrategy, "quickstart/": t.pgQuick, "scoresheet/": t.pgSheet, "play/": navT.navPlay })[sub];
+  ({ "strategy/": t.pgStrategy, "quickstart/": t.pgQuick, "more/": t.navMore, "variants/": t.rules?.varH, "scoresheet/": t.pgSheet, "play/": navT.navPlay })[sub];
 
 /**
  * Structured data of a game page (schema.org, JSON-LD in layouts/Game.astro), a list:
  *   start page of every language   WebSite (name, address, language, description, publisher)
- *   rules, strategy, quick start   Article (headline, description, language, address, image, author, publisher)
+ *   rules, strategy, quick start, more, variants   Article (headline, description, language, address, image, author, publisher)
  *   every page below the start page and every page of a game below hostelgames.com   BreadcrumbList:
  *     Hostelgames (hub start page, only for games without their own domain) › game › page
  * No HowTo and no FAQPage: Google shows neither as a rich result any more.
@@ -101,7 +104,7 @@ export function gameStructuredData({ site, lang, sub = "", pageTitle, pageDescri
       publisher,
     });
   }
-  if (["", "strategy/", "quickstart/"].includes(sub)) {
+  if (["", "strategy/", "quickstart/", "more/", "variants/"].includes(sub)) {
     out.push({
       "@context": "https://schema.org",
       "@type": "Article",
@@ -128,7 +131,8 @@ export function gameStructuredData({ site, lang, sub = "", pageTitle, pageDescri
  *   jsonLd      structured data of the page (schema.org), a list: see gameStructuredData
  *   redirect    the language redirect (components/LangRedirect.astro) on the pages in English
  *   stylesheets every stylesheet of the page in order (without ?v=…)
- *   sectionNav  "rules" / "strategy": the section bar under the header, else null
+ *   sectionNav  "rules", "strategy", "more" or "variants": the section bar under the header, else null
+ *  languages = the languages that offer this page (lib/routes.js gameRoutes)
  */
 export function gameHead({ site, lang, languages, subpath = "", notFound = false, pageTitle, pageDescription, navT = {}, ogImage, siteFiles, styles }) {
   const game = site.game;
@@ -152,7 +156,7 @@ export function gameHead({ site, lang, languages, subpath = "", notFound = false
       "/assets/styles.css",
       ...(styles ?? []),
     ],
-    sectionNav: sub === "" && game.sections && !notFound ? "rules" : sub === "strategy/" && game.strategySections ? "strategy" : null,
+    sectionNav: notFound ? null : ["rules", "strategy", "more", "variants"].find((page) => SUBPATHS[page] === sub && game[CONTENT_FIELDS[page]]) ?? null,
   };
 }
 
@@ -182,11 +186,13 @@ export function languageLinks(languages, lang, subpath, subpaths) {
 
 /** Links to the pages of a game (SiteHead.astro), in the order of "pages" in game.json, the game
  *  against bots last as "Play online": [{ href, label, current, play }]; empty with only one page.
- *  t = texts of the page, nt = header texts (nav.t), here = sub path of the page. */
-export function pageTabs(game, t, nt, langPath, here = "") {
-  const known = { rules: ["", t.pgRules], strategy: ["strategy/", t.pgStrategy], quickstart: ["quickstart/", t.pgQuick], scoresheet: ["scoresheet/", t.pgSheet] };
-  const tabs = game.pages.filter((name) => known[name]).map((name) => [...known[name], false]);
-  if (game.pages.includes("play")) tabs.push(["play/", nt.navPlay, true]);
+ *  The page "variants" has no tab: "more" leads to it. t = texts of the page, nt = header texts (nav.t),
+ *  here = sub path of the page, code = language (pages this language does not have yet are left out). */
+export function pageTabs(game, t, nt, langPath, here = "", code) {
+  const known = { rules: ["", t.pgRules], strategy: ["strategy/", t.pgStrategy], quickstart: ["quickstart/", t.pgQuick], more: ["more/", t.navMore], scoresheet: ["scoresheet/", t.pgSheet] };
+  const pages = pagesIn(game, code);
+  const tabs = pages.filter((name) => known[name]).map((name) => [...known[name], false]);
+  if (pages.includes("play")) tabs.push(["play/", nt.navPlay, true]);
   if (tabs.length < 2) return [];
   return tabs.map(([sub, label, play]) => ({ href: langPath + sub, label, current: sub === (here || ""), play }));
 }
@@ -262,11 +268,11 @@ export function secnavLinks(items) {
   return items.map(([target, label, cls]) => ({ href: target[0] === "/" || target[0] === "#" ? target : `#${target}`, label, cls }));
 }
 
-/** Section bar of the rules or strategy page: the anchors of game.json "sections" / "strategySections"
- *  with their labels (rules.nav / strategy.nav), the quiz marked js-only. [[id, label, class], …] for SectionBar. */
+/** Section bar of a page: the anchors of game.json "sections" / "strategySections" / "moreSections" /
+ *  "variantsSections" with their labels (rules.nav / strategy.nav / …), the quiz marked js-only. [[id, label, class], …] for SectionBar. */
 export function sectionNavItems(t, game, page = "rules") {
-  const ids = page === "strategy" ? game.strategySections : game.sections;
-  const labels = page === "strategy" ? t.strategy?.nav : t.rules?.nav;
+  const ids = game[CONTENT_FIELDS[page]];
+  const labels = t[NAMESPACES[page]]?.nav;
   return ids.map((id) => [id, labels?.[id], id === "practice" ? "js-only" : ""]);
 }
 

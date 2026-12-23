@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Otwórz ściągę",
     "ctaRulesP": "Przeczytaj najpierw wszystkie zasady, przykłady i warianty."
   },
+  "more": {
+    "nav": {
+      "about": "O grze",
+      "hostel": "Zasady hostelowe",
+      "advanced": "Dla zaawansowanych",
+      "players": "Gracze",
+      "names": "Nazwy",
+      "faq": "FAQ"
+    }
+  },
   "quick": {
     "ctaStratH": "Graj lepiej",
     "ctaStratBtn": "Do strategii",

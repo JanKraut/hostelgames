@@ -4,7 +4,7 @@
   "category": "dice",
   "status": "draft",
   "languages": ["en", "de"],
-  "pages": ["rules", "strategy", "quickstart", "play"],
+  "pages": ["rules", "strategy", "quickstart", "play", "more"],
   "sections": [
     { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": ["setup1", "setup2", "setup3"] }, { "p": "setupP" }] },
     { "id": "how-to-play", "h": "turnH", "lead": "turnLead", "content": [{ "steps": "playS" }, { "sub": "exH" }, { "figure": "rolls" }, { "p": "exP" }] },
@@ -21,6 +21,14 @@
     { "id": "silent-tactics", "h": "silentH", "lead": "silentLead", "content": [{ "strats": "silentItems" }, { "warn": "silentWarn" }] },
     { "id": "variants-guide", "h": "varH", "lead": "varLead", "content": [{ "strats": "varItems" }] },
     "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
   ],
   "quickstart": {
     "content": [

@@ -6,7 +6,7 @@ Kompakte Übersicht aller Bausteine, die ein Spiel direkt aus dem Core nutzen ka
 
 Regeln, Strategie und Kurzanleitung entstehen aus der `game.json`; die Core-Komponente `ContentPage.astro` baut sie.
 Nur was nicht aus diesen Bausteinen entsteht, ist ein **Sonderfall**: ein Teil der Seitendatei `figures/rules.astro` /
-`strategy.astro` / `quickstart.astro` (eine Datei pro Seite), aufgerufen mit `{ "figure": "<name>" }`. Übersicht aller
+`strategy.astro` / `quickstart.astro` / `more.astro` / `variants.astro` (eine Datei pro Seite), aufgerufen mit `{ "figure": "<name>" }`. Übersicht aller
 Sonderfälle: `docs/sonderfaelle.md`.
 
 ```json
@@ -22,7 +22,7 @@ Sonderfälle: `docs/sonderfaelle.md`.
 - Abschnitt: `id` (Anker), `h` (Überschrift), optional `lead`; Standardabschnitte als Text: `variants`, `faq`, `practice` (Quiz), `mistakes` (Strategie).
 - Bausteine: `p`, `lead`, `note` (`p.note`), `warn` (`p.notup`), `sub` (`h3.sub`), `list` (`ul.rules`: Key einer Textliste wie `"setupList"`, oder Liste einzelner Keys), `steps`, `strats`, `figure`.
 - Kurzanleitung: `rule` (`[überschrift, text]` + `icon`), `block` (Überschrift, optional `text`, `content` mit `p`, `note`, `figure`), `figure`; `"two": false` = eine Spalte.
-- Keys gelten in den Texten der Seite (`rules`, `strategy`, `quick`), auch mit Punkten (`phases.0.h`); `/` am Anfang = ab oberster Ebene (`/rules.winH`, `/goal`).
+- Keys gelten in den Texten der Seite (`rules`, `strategy`, `quick`, `more`, `variants`), auch mit Punkten (`phases.0.h`); `/` am Anfang = ab oberster Ebene (`/rules.winH`, `/goal`).
 - Im JSON nur Text-Keys und Bausteinnamen – keine Bedingungen, Klassen oder HTML. Alles andere ist ein Sonderfall.
 - Sonderfall: ein Teil `{name === "<name>" && (…)}` in der Seitendatei. Aufbau einer Seitendatei:
 
@@ -61,7 +61,7 @@ import { AnyCard, Card, CardBack, CardRow, CardStack, CheatCard, Cup, Dice, Dice
 
 Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML gibt der Baustein selbst ungeprüft aus.
 
-- Abschnittsleisten setzt das Layout: Regelseite aus `sections`, Strategieseite aus `strategySections` der `game.json` (Beschriftung `rules.nav.<id>` / `strategy.nav.<id>`) – nicht selbst einbauen. `<SectionBar label={t.navLabel} more={t.navMore} items={[…]} />` nur noch für den Hub. Was nicht in eine Zeile passt, wandert ins Menü „Mehr“ (`core.js`); das Bot-Spiel steht nicht in der Leiste, nur in den Seiten-Links im Kopf.
+- Abschnittsleisten setzt das Layout: Regelseite aus `sections`, Strategieseite aus `strategySections`, „Mehr“ aus `moreSections`, Varianten aus `variantsSections` der `game.json` (Beschriftung `rules.nav.<id>` / `strategy.nav.<id>` / `more.nav.<id>` / `variants.nav.<id>`) – nicht selbst einbauen. `<SectionBar label={t.navLabel} more={t.navMore} items={[…]} />` nur noch für den Hub. Was nicht in eine Zeile passt, wandert ins Menü „Mehr“ (`core.js`); das Bot-Spiel steht nicht in der Leiste, nur in den Seiten-Links im Kopf.
 - `<ContentSection id="swap" heading={r.swapH} lead={r.swapLead}>…</ContentSection>` – Abschnitt mit `h2` und optionalem `.lead`; auf Regel- und Strategieseite setzt ihn der Core aus `sections` (siehe oben).
 - `<DecisionTree d={{ q, sub?, branches: [{ h, kind?: "yes"|"no", p?, steps?, note? }], next? }} />` – Entscheidung auf Filz (`.decide`, z. B. „passt die Karte?“); `note` = gestrichelter Hinweis am Ende des Zweigs.
 - `<Steps items={r.playS} />` – nummerierte Liste aus dem Array `[{ h, p }, …]`; Name **immer** `<abschnitt>S` (`setupS`, `playS` für `how-to-play`, `swapS` …). In der `game.json`: `{ "steps": "playS" }`.
@@ -72,7 +72,7 @@ Alle Werte als Props, Inhalt (wo vorgesehen) zwischen den Tags; Texte mit HTML g
 - **Weiter-Kästen** setzt immer das Layout, auf jeder Seite (Regeln, Strategie, Quickstart, Online-Block, Spielen) zwei Stück; ein Spiel baut nie eigene (`npm run check` bricht sonst ab, `siteTests` prüft die Links jeder Seite). Ziele (`packages/core/lib/next.js`):
   Regeln → Strategie + Online-Block (sonst Spielen, sonst Quickstart); Strategie → Regeln + Online-Block (sonst Spielen, sonst Quickstart);
   Quickstart → Regeln + Online-Block (sonst Strategie); Online-Block und Spielen → Regeln + Quickstart.
-  Texte `cta<Ziel>H/P/Btn` (Ziel `Rules`, `Strat`, `Quick`, `Sheet`, `Play`): zuerst die Texte der Seite selbst (`rules`, `strategy`, `quick`, `sheet`, `game`), dann Standard `next.*`, dann die anderen Seiten – jeder Text wird also nur einmal geschrieben.
+  Texte `cta<Ziel>H/P/Btn` (Ziel `Rules`, `Strat`, `Quick`, `Sheet`, `Play`, `More`, `Variants`): zuerst die Texte der Seite selbst (`rules`, `strategy`, `quick`, `sheet`, `game`), dann Standard `next.*`, dann die anderen Seiten – jeder Text wird also nur einmal geschrieben.
 - `<div class="bonus">Bild<p>…</p></div>` – Kasten mit Bild links und Text rechts (Kniffel-Bonus, vierter König).
 - `<ScoreSheetCta href={lang.path + "scoresheet/"} text={r.sheetCta} btn={r.sheetCtaBtn} />` – Inline-Hinweis auf `scoresheet/`.
 - Spickzettel der Kurzanleitung: `<CheatSheet heading two>` (Rahmen), `<CheatRule icon heading text extra="" />`, `<CheatBlock heading text="" extra="">…</CheatBlock>`, `<CheatRows items={[[badge, text, klasse?], …]} round={false} />` (Zeilen mit Abzeichen) – Rahmen, `CheatRule`, `CheatBlock`, `CheatNote` setzt der Core aus `quickstart`; die anderen in Sonderfällen.
@@ -152,6 +152,7 @@ Müssen im Spiel **nicht** angelegt werden (nur bei Abweichung überschreiben):
 
 **Links in „Was ihr braucht“ (`info.gearN`):** Teile als `[Text](dice)` oder `[Text](sheet)` schreiben, in jeder Sprache gleich, z. B. `"[5 Würfel](dice), [Block & Stift](sheet)"`. `dice` → Hub-Seite „Würfel online“ (mit `?game=<slug>`, wenn `game.json` ein Feld `dice` hat), `sheet` → eigener Online-Block (wenn `pages` `scoresheet` enthält), sonst Hub-Seite „Online-Spielblöcke“. Immer volle Adressen (`gearParts` in `packages/core/lib/view.js`); Karten, Becher usw. ohne Link.
 - **`rules.*`:** `nav.setup`, `nav.how-to-play`, `nav.scoring`, `nav.variants`, `nav.faq`, `nav.practice`, `setupH`, `dealH`, `varH`, `faqH`, `sheetCtaBtn`.
+- **`more.*`:** `nav.about`, `nav.hostel`, `nav.advanced`, `nav.players`, `nav.names`, `nav.faq` (Überschrift und Vorspann schreibt das Spiel: `aboutH`, `aboutLead`, `aboutItems` …).
 - **`strategy.*`:** `nav.principle`, `principleH`, `nav.mistakes`, `mistakesH`, `ctaRulesH`, `ctaRulesP`, `ctaRulesBtn`, `ctaQuickH`, `ctaQuickBtn`.
 - **`quick.*`:** `ctaStratH`, `ctaStratBtn`, `ctaRulesH`, `ctaRulesBtn`.
 - **`next.*` (Weiter-Kästen zum Online-Block und zum Spiel gegen Bots):** `ctaSheetH`, `ctaSheetP`, `ctaSheetBtn`, `ctaPlayH`, `ctaPlayP`, `ctaPlayBtn`.

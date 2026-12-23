@@ -1,0 +1,65 @@
+{
+  "h1": "Mehr zu Doppelkopf",
+  "h1sub": "Einstieg, Begriffe & Verwandte",
+  "sub": "Jede Karte doppelt, Partner geheim und lauter Wörter, die niemand erklärt: Hier stehen ein Einstieg für Neulinge, die wichtigsten Begriffe und Lösungen für andere Spielerzahlen.",
+  "aboutH": "Was ist Doppelkopf?",
+  "aboutLead": "Doppelkopf ist ein Stichspiel für vier Leute mit doppeltem Kartensatz. Zwei spielen gegen zwei, aber am Anfang weiß niemand, wer zusammengehört.",
+  "aboutItems": [
+    "<strong>Verwandt mit Schafkopf:</strong> Damen und Buben sind auch hier Trumpf. Der doppelte Kartensatz und die geheimen Partner sind neu dazugekommen.",
+    "<strong>Offizielle Regeln seit den 1980ern:</strong> Der Deutsche Doppelkopf-Verband wurde 1982 gegründet und gibt die Turnierregeln heraus.",
+    "<strong>In jeder Runde anders:</strong> Kaum jemand spielt zu Hause genau nach Turnierregeln. Hausregeln gehören dazu."
+  ],
+  "hostelH": "Doppelkopf im Hostel: so lernen es Neulinge",
+  "hostelLead": "Nehmt euch einen ruhigen Abend und lasst am Anfang alles Zusätzliche weg.",
+  "hostelItems": [
+    "<strong>Zuerst ohne Ansagen und Solos:</strong> Spielt nur Normalspiele, bis die Trümpfe sitzen.",
+    "<strong>Merksatz für die Trümpfe:</strong> Herz-10, Damen, Buben, dann Karo. Innerhalb der Damen und Buben gilt Kreuz, Pik, Herz, Karo.",
+    "<strong>Die ersten zwei Spiele offen:</strong> Legt nach jedem Stich fest, wer ihn gewonnen hat und warum.",
+    "<strong>Karten aus zwei Decks:</strong> Aus zwei normalen Decks nehmt ihr alles von 2 bis 8 heraus. Übrig bleiben genau 48 Karten."
+  ],
+  "advancedH": "Begriffe, die am Tisch fallen",
+  "advancedLead": "Mit diesen Wörtern kommst du durch jede Runde.",
+  "advancedItems": [
+    "<strong>Fuchs:</strong> das Karo-Ass. Verlierst du es an die Gegner, bekommen sie einen Sonderpunkt.",
+    "<strong>Karlchen:</strong> der Kreuz-Bube, wenn er den letzten Stich gewinnt.",
+    "<strong>Gegen die Alten:</strong> ein Zusatzpunkt für Kontra, weil Re mit den Kreuz-Damen eigentlich im Vorteil ist.",
+    "<strong>Stufen überspringen:</strong> Du darfst direkt „keine 60“ sagen, wenn „Re“ und „keine 90“ zu diesem Zeitpunkt noch erlaubt wären. Alle Stufen zählen dann mit.",
+    "<strong>Pflichtsolo und Lustsolo:</strong> Bei Turnieren spielt jeder einmal ein Pflichtsolo und kommt dabei selbst heraus. Bei jedem weiteren Solo beginnt wie immer die Person links vom Geber."
+  ],
+  "playersH": "Doppelkopf zu dritt, zu fünft oder mit mehr Leuten",
+  "playersLead": "Vier ist die richtige Zahl. So geht es trotzdem:",
+  "playersItems": [
+    "<strong>Zu dritt:</strong> Spielt lieber Skat. Doppelkopf lebt von den geheimen Partnern, und die gibt es zu dritt nicht.",
+    "<strong>Zu fünft:</strong> Der Geber setzt aus und schreibt mit.",
+    "<strong>Zu sechst oder siebt:</strong> Zwei oder drei Leute setzen reihum aus, oder ihr teilt euch auf Doppelkopf und ein anderes Spiel auf.",
+    "<strong>Mehr Hausregeln:</strong> Schweinchen, Armut, Bockrunden und die anderen stehen unter <a href=\"../variants/\">Doppelkopf-Varianten</a>."
+  ],
+  "namesH": "Verwandte Spiele",
+  "namesLead": "Diese Spiele teilen sich mit Doppelkopf Augen, Trümpfe oder beides.",
+  "namesItems": [
+    "<strong>Schafkopf:</strong> das bayerische Gegenstück mit 32 Karten und gerufenem Partner.",
+    "<strong>Skat:</strong> drei Leute, einer gegen zwei.",
+    "<strong>Doko:</strong> einfach die Kurzform von Doppelkopf."
+  ],
+  "faq": [
+    {
+      "q": "Spielt man Doppelkopf mit oder ohne Neunen?",
+      "a": "Offiziell mit, also mit 48 Karten. Viele private Runden lassen die Neunen weg und spielen mit 40."
+    },
+    {
+      "q": "Wer gewinnt bei 120 zu 120?",
+      "a": "Kontra. Re braucht 121 Augen. Hat nur Kontra angesagt, ist es umgekehrt."
+    },
+    {
+      "q": "Muss ich eine Hochzeit ansagen?",
+      "a": "Nein. Schweigst du mit beiden Kreuz-Damen, spielst du allein gegen drei. Das heißt stilles Solo."
+    },
+    {
+      "q": "Wie lange dauert ein Spiel?",
+      "a": "Ein einzelnes Spiel etwa fünf Minuten. Eine Turnierrunde hat 24 Spiele."
+    }
+  ],
+  "ctaVariantsH": "Alle Sonderregeln",
+  "ctaVariantsP": "Schweinchen, Armut, Bockrunden und mehr, sortiert und erklärt.",
+  "ctaVariantsBtn": "Zu den Varianten"
+}

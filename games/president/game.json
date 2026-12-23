@@ -4,7 +4,7 @@
   "category": "cards",
   "status": "draft",
   "languages": ["en", "de"],
-  "pages": ["rules", "strategy", "quickstart"],
+  "pages": ["rules", "strategy", "quickstart", "more"],
   "sections": [
     { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "sub": "rankH" }, { "p": "rankLead" }, { "figure": "ranks" }, { "sub": "dealH" }, { "p": "dealP" }] },
     { "id": "how-to-play", "h": "playH", "content": [{ "sub": "leadH" }, { "p": "leadP" }, { "figure": "combos" }, { "sub": "beatH" }, { "p": "beatLead" }, { "steps": "playS" }, { "figure": "check" }, { "sub": "trickH" }, { "p": "trickP" }] },
@@ -22,6 +22,14 @@
     { "id": "endgame", "h": "phases.2.h", "content": [{ "strats": "phases.2.items" }] },
     { "id": "key-cards", "h": "cardsH", "lead": "cardsLead", "content": [{ "figure": "keyCards" }] },
     "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
   ],
   "quickstart": {
     "content": [

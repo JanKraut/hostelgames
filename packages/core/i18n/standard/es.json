@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Abrir la guía rápida",
     "ctaRulesP": "Lee primero todas las reglas, ejemplos y variantes."
   },
+  "more": {
+    "nav": {
+      "about": "Sobre el juego",
+      "hostel": "Reglas de hostel",
+      "advanced": "Avanzado",
+      "players": "Jugadores",
+      "names": "Nombres",
+      "faq": "FAQ"
+    }
+  },
   "quick": {
     "ctaStratH": "Juega mejor",
     "ctaStratBtn": "Ir a la estrategia",

@@ -1,0 +1,62 @@
+{
+  "h1": "Mehr zu Arschloch",
+  "h1sub": "Hausregeln, Varianten & Namen",
+  "sub": "Kaum ein Kartenspiel wird so unterschiedlich gespielt. Hier findest du ein Regelset, auf das sich jede Runde einigen kann, dazu Varianten mit mehr Taktik und Tipps für andere Spielerzahlen.",
+  "aboutH": "Was ist das Arschloch-Kartenspiel?",
+  "aboutLead": "Arschloch ist die deutsche Fassung von President: Karten loswerden, König werden und den Letzten seine besten Karten abgeben lassen.",
+  "aboutItems": [
+    "<strong>Ein Spiel über mehrere Runden:</strong> Erst durch das Drücken zwischen den Runden entsteht die Rangordnung, um die sich alles dreht.",
+    "<strong>Mit 32 Karten schneller:</strong> Es gibt nur acht Werte. Paare und Drillinge kommen ständig vor, und Mitzählen lohnt sich.",
+    "<strong>Der Name ist Programm:</strong> Der Letzte mischt, teilt aus und muss sich Sprüche anhören. Wer es netter mag, sagt König und Bettler."
+  ],
+  "hostelH": "Arschloch im Hostel: ein Regelset für alle",
+  "hostelLead": "Sitzen Leute aus mehreren Ländern am Tisch, klärt diese vier Punkte. Danach kann jeder mitspielen.",
+  "hostelItems": [
+    "<strong>Welches Deck?</strong> Bis 5 Leute 32 Karten (7 bis Ass), ab 6 Leuten alle 52. Sagt dazu, welche Karte ganz oben steht.",
+    "<strong>Wer passt, darf wieder einsteigen:</strong> So bleibt niemand lange ohne Aufgabe.",
+    "<strong>Das Arschloch gibt zwei Karten ab, das Vize-Arschloch eine:</strong> Es müssen die höchsten sein. Die Schritte stehen im <a href=\"https://hostelgames.com/de/guide/arschloch-welche-karten-muss-man-abgeben/\">Artikel zum Drücken</a>.",
+    "<strong>Höchstens eine Zusatzregel:</strong> Die Bombe ist am schnellsten erklärt, denn vier Gleiche gewinnen jeden Stich."
+  ],
+  "advancedH": "Varianten mit mehr Taktik",
+  "advancedLead": "Mit diesen Regeln zählt gutes Planen mehr als gute Karten.",
+  "advancedItems": [
+    "<strong>10 hoch:</strong> Die Reihenfolge lautet dann 7, 8, 9, Bube, Dame, König, 10, Ass. Wer Skat oder Schafkopf kennt, ist hier im Vorteil.",
+    "<strong>Gleiche Karten setzen aus:</strong> Wer denselben Wert legt, überspringt die nächste Person. Paare werden so zu einem Werkzeug gegen den Führenden.",
+    "<strong>Kein Ass zum Schluss:</strong> Wer mit einem Ass rausgeht, wird Arschloch. Du musst deine höchsten Karten also rechtzeitig einsetzen.",
+    "<strong>Revolution und Bombe trennen:</strong> Entscheidet, ob vier Gleiche nur den Stich gewinnen oder auch die Reihenfolge umdrehen. Beides zusammen macht die Runde sehr wild."
+  ],
+  "playersH": "Arschloch zu dritt oder mit vielen",
+  "playersLead": "Am meisten Spaß macht es zu viert bis zu sechst.",
+  "playersItems": [
+    "<strong>Zu dritt:</strong> Es gibt König, Bürger und Arschloch. Einigt euch, ob eine oder zwei Karten getauscht werden. Mit einer Karte bleibt es ausgeglichener.",
+    "<strong>Zu viert:</strong> Jeder hat einen Rang, Bürger gibt es keine.",
+    "<strong>6 bis 8 Leute:</strong> Nehmt das ganze Deck mit 52 Karten, sonst hat jeder nur vier bis sechs Karten.",
+    "<strong>Zwei Leute:</strong> Das funktioniert nicht gut, weil die Ränge fehlen. Nehmt lieber Mau-Mau oder Cabo."
+  ],
+  "namesH": "Andere Namen und verwandte Spiele",
+  "namesLead": "Wer das Spiel aus einem anderen Land kennt, nennt es wahrscheinlich so:",
+  "namesItems": [
+    "<strong>President, Scum, Capitalism:</strong> englische Namen, meist mit 52 Karten und der 2 als höchster Karte.",
+    "<strong>Trou du cul:</strong> der Name in Frankreich.",
+    "<strong>Einer ist immer der Arsch:</strong> ein weiterer deutscher Name für dieselbe Idee.",
+    "<strong>Der große Dalmuti:</strong> eine Kaufversion mit eigenem Kartensatz."
+  ],
+  "faq": [
+    {
+      "q": "Ist Arschloch dasselbe wie President?",
+      "a": "Im Kern ja. In Deutschland spielt man meist mit 32 Karten und dem Ass ganz oben, international mit 52 Karten und der 2 ganz oben."
+    },
+    {
+      "q": "Wer fängt in der zweiten Runde an?",
+      "a": "Bei uns das Arschloch. So kann es niedrige Karten loswerden, bevor es ernst wird. Bei President beginnt meist der Präsident."
+    },
+    {
+      "q": "Kann man Arschloch als Trinkspiel spielen?",
+      "a": "Ja. Üblich ist, dass der König Schlucke verteilen darf und das Arschloch nachschenkt. Bleibt bei kleinen Schlucken, und niemand muss Alkohol trinken."
+    },
+    {
+      "q": "Wie nennt man es, wenn Kinder mitspielen?",
+      "a": "„König und Bettler“ passt gut. Die Regeln bleiben gleich, nur die Rangnamen ändern sich."
+    }
+  ]
+}

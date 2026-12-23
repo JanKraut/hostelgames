@@ -28,8 +28,8 @@
     "noFit": "Nichts passt – nimm den Stapel.",
     "notThis": "{cards} passt hier nicht.",
     "played": "{name}: {cards}",
-    "burn": "Der Stapel brennt! {name} ist nochmal dran.",
-    "youBurn": "Der Stapel brennt! Du bist nochmal dran.",
+    "burn": "Der Stapel brennt! {name} ist noch mal dran.",
+    "youBurn": "Der Stapel brennt! Du bist noch mal dran.",
     "burnOut": "Der Stapel brennt!",
     "pickedUp": "{name} nimmt den Stapel ({n}).",
     "youPickedUp": "Du nimmst den Stapel ({n}).",
@@ -69,6 +69,8 @@
     "quickT": "Shithead Kurzregeln – Spickzettel fürs Handy",
     "quickD": "Alle wichtigen Shithead-Regeln auf einen Blick: Grundregel, Sonderkarten und Reihenfolge – passt auf einen Handybildschirm, ideal neben dem Spiel.",
     "playT": "Shithead online spielen – kostenlos gegen Bots",
-    "playD": "Spiele Shithead kostenlos im Browser gegen 1–4 Computer-Gegner. Ohne Anmeldung, funktioniert auch offline."
+    "playD": "Spiele Shithead kostenlos im Browser gegen 1–4 Computergegner. Ohne Anmeldung, funktioniert auch offline.",
+    "moreT": "Shithead Hausregeln: Profi-Regeln, Joker & zwei Decks",
+    "moreD": "Mehr zu Shithead: Hausregeln und Profi-Regeln, Spielen mit Jokern, Strafen, zwei Decks für 7 bis 10 Leute, Namen wie Palace und Karma, dazu FAQ."
   }
 }

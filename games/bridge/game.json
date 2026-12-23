@@ -4,7 +4,7 @@
   "category": "cards",
   "status": "draft",
   "languages": ["en", "de"],
-  "pages": ["rules", "strategy", "quickstart"],
+  "pages": ["rules", "strategy", "quickstart", "more"],
   "sections": [
     { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "figure": "compass" }, { "sub": "rankH" }, { "p": "rankLead" }, { "figure": "ranks" }, { "sub": "dealH" }, { "p": "dealP" }] },
     { "id": "bidding", "h": "bidH", "lead": "bidLead", "content": [{ "figure": "suits" }, { "sub": "lvlH" }, { "p": "lvlP" }, { "steps": "biddingS" }, { "sub": "aucH" }, { "figure": "auctionWrap" }] },
@@ -21,6 +21,14 @@
     { "id": "declarer-play", "h": "decH", "lead": "decLead", "content": [{ "strats": "decItems" }, { "figure": "finesse" }] },
     { "id": "defense", "h": "defH", "lead": "defLead", "content": [{ "strats": "defItems" }] },
     "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
   ],
   "quickstart": {
     "content": [

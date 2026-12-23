@@ -1,0 +1,63 @@
+{
+  "h1": "Mehr zu Mau-Mau",
+  "h1sub": "Hausregeln, Varianten & Namen",
+  "sub": "Die Grundregeln sitzen? Hier steht, worüber am Tisch wirklich diskutiert wird: ein Regelset für gemischte Runden, Hausregeln mit mehr Taktik und wie das Spiel anderswo heißt.",
+  "aboutH": "Was ist Mau-Mau?",
+  "aboutLead": "Mau-Mau ist ein Ablegespiel aus Deutschland: Farbe oder Wert bedienen, Karten loswerden und im richtigen Moment den Mund aufmachen.",
+  "aboutItems": [
+    "<strong>Keine offiziellen Regeln:</strong> Es gibt keinen Verband und kein verbindliches Regelheft. Welche Karte was kann, entscheidet der Tisch – eine Minute Absprache lohnt sich.",
+    "<strong>Schnell gelernt:</strong> Wer Uno oder Crazy Eights kennt, spielt nach zwei Minuten mit. Das hilft, wenn am Tisch drei Sprachen gesprochen werden.",
+    "<strong>Wenig Gepäck:</strong> Ein Blatt mit 32 Karten reicht. Aus einem 52er-Deck nehmt ihr einfach die Karten von 2 bis 6 heraus."
+  ],
+  "hostelH": "Mau-Mau im Hostel: ein Regelset für alle",
+  "hostelLead": "Kennt jeder eine andere Fassung, einigt euch auf diese vier Punkte. Mehr müsst ihr vor dem Austeilen nicht klären.",
+  "hostelItems": [
+    "<strong>Drei Sonderkarten, sonst keine:</strong> 7 heißt zwei ziehen, 8 heißt aussetzen, der Bube wünscht eine Farbe. Ass und 9 sind normale Karten.",
+    "<strong>7er stapeln ist erlaubt:</strong> Wer selbst eine 7 legt, gibt die Strafe weiter.",
+    "<strong>Kein Bube auf Bube:</strong> So kommt niemand um einen Wunsch herum. Was für beide Lesarten spricht, steht im <a href=\"https://hostelgames.com/de/guide/mau-mau-darf-man-bube-auf-bube-legen/\">Artikel zu Bube auf Bube</a>.",
+    "<strong>„Mau“ gilt in jeder Aussprache:</strong> Hauptsache, alle hören es. Wer es vergisst, zieht eine Karte."
+  ],
+  "advancedH": "Hausregeln mit mehr Taktik",
+  "advancedLead": "Nehmt pro Abend höchstens zwei davon dazu, sonst wird aus Taktik wieder Glück.",
+  "advancedItems": [
+    "<strong>Ass legt nach:</strong> Auf ein Ass musst du sofort eine zweite passende Karte legen oder eine ziehen. Als letzte Karte taugt es also nicht – plant es früher ein.",
+    "<strong>10 ohne Ausweg:</strong> Nach einer 10 zählt nur dieselbe Farbe oder eine andere 10, auch der Bube hilft nicht. Lange Farben werden dadurch wertvoll.",
+    "<strong>Bube zum Schluss zählt doppelt:</strong> Wer mit einem Buben rausgeht, verdoppelt die Minuspunkte aller anderen. Mutige heben ihn auf, Vorsichtige werfen ihn ab.",
+    "<strong>Bis 100 statt nur eine Runde:</strong> Über mehrere Runden lohnt es sich, teure Karten früh loszuwerden. Einen Punkteblock für jedes Spiel gibt es <a href=\"https://hostelgames.com/de/zum-ausdrucken/\">zum Ausdrucken</a>."
+  ],
+  "playersH": "Mau-Mau zu zweit oder mit vielen",
+  "playersLead": "Das Spiel verändert sich mit der Zahl der Leute stärker, als man denkt.",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> Die 8 wird zur stärksten Karte, weil du sofort noch einmal dran bist. Mit 6 oder 7 Karten pro Person dauert die Runde länger.",
+    "<strong>3 bis 5 Leute:</strong> Ein 32er-Blatt reicht, jeder bekommt 5 Karten.",
+    "<strong>Ab 6 Leuten:</strong> Mischt zwei Blätter zusammen oder nehmt ein ganzes 52er-Deck.",
+    "<strong>Extraregel für zwei Blätter:</strong> Jede Karte gibt es doppelt. Wer genau die Karte hat, die gerade gelegt wurde, darf sie außer der Reihe einwerfen. Danach geht es links von ihm weiter."
+  ],
+  "namesH": "Andere Namen und verwandte Spiele",
+  "namesLead": "Fast jedes Land hat seine eigene Fassung. Die Idee bleibt gleich, die Sonderkarten wechseln.",
+  "namesItems": [
+    "<strong>Tschau Sepp:</strong> die bekannteste Fassung in der Schweiz.",
+    "<strong>Crazy Eights:</strong> der englischsprachige Verwandte mit 52 Karten. Wunschkarte ist die 8 statt des Buben.",
+    "<strong>Prší:</strong> die tschechische Fassung. Jeder bekommt vier Karten, und das Ass lässt aussetzen.",
+    "<strong>Pesten:</strong> so heißt das Spiel in den Niederlanden.",
+    "<strong>Uno:</strong> die bekannteste Kaufversion der Idee, mit eigenen Karten und Farben."
+  ],
+  "faq": [
+    {
+      "q": "Gibt es offizielle Mau-Mau-Regeln?",
+      "a": "Nein. Einig sind sich die meisten Anleitungen nur bei der 7 (zwei ziehen) und beim Buben (Farbe wünschen). Zum Aussetzen nehmen manche die 8, andere das Ass."
+    },
+    {
+      "q": "Wie viele Punkte zählt der König?",
+      "a": "Meist 4 Punkte, wie beim Skat. Manche Runden zählen Dame und König mit je 10 Punkten. Legt das vor der ersten Abrechnung fest."
+    },
+    {
+      "q": "Darf ich noch legen, nachdem ich für eine 7 gezogen habe?",
+      "a": "Nach unseren Regeln nicht: Das Ziehen ist dein ganzer Zug. Manche Runden erlauben es, dann ist die 7 deutlich schwächer."
+    },
+    {
+      "q": "Welche Variante passt für Kinder?",
+      "a": "Lasst die Punkte weg und spielt nur mit 7, 8 und Bube. Wer „Mau“ vergisst, wird einmal erinnert, bevor es eine Strafkarte gibt."
+    }
+  ]
+}

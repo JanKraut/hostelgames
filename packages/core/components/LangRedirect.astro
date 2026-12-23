@@ -1,9 +1,10 @@
 ---
 // Only on English pages: send visitors who picked a language in the menu to the same page in that
-// language. Everyone else stays on English, whatever their browser language is.
+// language. Everyone else stays on English, whatever their browser language is – also when their language
+// does not have this page yet (offered = the languages that do).
 import { redirectTargets } from "../lib/view.js";
-const { languages, site, subpath, subpaths } = Astro.locals.hg;
-const targets = redirectTargets(languages, site, subpath, subpaths);
+const { languages, offered = languages, site, subpath, subpaths } = Astro.locals.hg;
+const targets = redirectTargets(offered, site, subpath, subpaths);
 const map = (key) => targets.map((l) => `"${l.code}": "${l[key]}"`).join(", ");
 const script = `(function () {
   var paths = {${map("path")}};

@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Åbn snydearket",
     "ctaRulesP": "Læs først alle regler, eksempler og varianter."
   },
+  "more": {
+    "nav": {
+      "about": "Om spillet",
+      "hostel": "Hostelregler",
+      "advanced": "For øvede",
+      "players": "Antal spillere",
+      "names": "Navne",
+      "faq": "FAQ"
+    }
+  },
   "quick": {
     "ctaStratH": "Spil bedre",
     "ctaStratBtn": "Til strategien",

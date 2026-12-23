@@ -1,0 +1,63 @@
+{
+  "h1": "More on King’s Cup",
+  "h1sub": "Card variations, house rules & names",
+  "sub": "Kings, Ring of Fire or Circle of Death: every group plays different card rules. See which cards people argue about and how to agree in a minute.",
+  "aboutH": "What is King’s Cup?",
+  "aboutLead": "King’s Cup is a party game with a normal deck of cards. Every card triggers a small rule, and in the middle stands a cup that one person gets at the end.",
+  "aboutItems": [
+    "<strong>No skill needed:</strong> you only have to draw and listen. That is why it works with people who have just met.",
+    "<strong>An icebreaker:</strong> cards like Mate, Categories and Question Master get everyone talking.",
+    "<strong>Works with any drink:</strong> sips are only the currency. Water and soft drinks count just the same."
+  ],
+  "hostelH": "King’s Cup in a hostel: one rule set for everyone",
+  "hostelLead": "Read these four points out before the first card and there will be no arguments later.",
+  "hostelItems": [
+    "<strong>5 and 6 are for everyone:</strong> instead of guys and girls, play Thumb Master on the 5 and Never Have I Ever on the 6. That way everyone is included.",
+    "<strong>Categories without a language barrier:</strong> countries, cities, animals or food work in any group. Answers in any language are fine.",
+    "<strong>Broken ring:</strong> one sip, no more. The strict version is explained in our <a href=\"https://hostelgames.com/guide/kings-cup-what-happens-if-you-break-the-circle/\">article on breaking the circle</a>.",
+    "<strong>Quiet after hours:</strong> swap Waterfall and Rhyme for calm cards when people are asleep next door."
+  ],
+  "advancedH": "Which cards are played differently?",
+  "advancedLead": "Most people agree on 2, 3, 4, 7 and 8. Settle these cards first:",
+  "advancedItems": [
+    "<strong>Jack:</strong> in our rules you make up a rule. In many English-speaking groups the jack stands for Never Have I Ever.",
+    "<strong>Queen:</strong> either you are Question Master until the next queen, or a question duel follows: every question must be answered with a new question.",
+    "<strong>King:</strong> some groups also let you make up a new rule on each of the first three kings.",
+    "<strong>5:</strong> Thumb Master is common instead of “Guys”: put your thumb on the table at any moment, and whoever notices last drinks.",
+    "<strong>Can instead of cup:</strong> drawn cards are pushed under the tab of a closed can. Whoever makes it pop drinks from it."
+  ],
+  "playersH": "King’s Cup with three or a big group",
+  "playersLead": "It runs best with 5 to 10 people.",
+  "playersItems": [
+    "<strong>3 to 4 players:</strong> leave out cards that need a crowd and play with half the deck. Make sure all four kings are in it.",
+    "<strong>12 or more:</strong> lay two rings on two tables, or everyone waits too long.",
+    "<strong>Two decks in one ring:</strong> that means eight kings. Agree that only the eighth gets the cup.",
+    "<strong>Just before heading out:</strong> use only half the cards. A round then takes about 15 to 20 minutes."
+  ],
+  "namesH": "Other names",
+  "namesLead": "The same game hides behind these names. Only the rules of single cards differ.",
+  "namesItems": [
+    "<strong>Ring of Fire:</strong> the name you hear mostly in Britain.",
+    "<strong>Circle of Death:</strong> another English name, after the circle of cards.",
+    "<strong>Kings:</strong> the short form, mostly in the US.",
+    "<strong>Kings Cup:</strong> the same name without the apostrophe, for example in apps and on rule cards."
+  ],
+  "faq": [
+    {
+      "q": "What if the fourth king never comes?",
+      "a": "It always does as long as all 52 cards are in the ring. If cards are missing, count the kings before you start."
+    },
+    {
+      "q": "Do I have to follow a rule I am not comfortable with?",
+      "a": "No. Anyone may skip a card or swap it for another small task."
+    },
+    {
+      "q": "What do we play if someone does not drink?",
+      "a": "The same game. A sip of water counts just the same, or you collect points. Ideas are in our <a href=\"https://hostelgames.com/guide/drinking-games-without-alcohol/\">article on drinking games without alcohol</a>."
+    },
+    {
+      "q": "May I look at the cards before drawing?",
+      "a": "No. They lie face down, and you pick one without knowing it."
+    }
+  ]
+}

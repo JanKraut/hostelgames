@@ -1,0 +1,66 @@
+{
+  "h1": "Mehr zu Schafkopf",
+  "h1sub": "Einstieg, Begriffe & Verwandte",
+  "sub": "Schafkopf klingt am Anfang wie eine Fremdsprache. Hier stehen die Begriffe, die am Tisch fallen, ein Einstieg für Neulinge und was ihr macht, wenn ihr nicht genau zu viert seid.",
+  "aboutH": "Was ist Schafkopf?",
+  "aboutLead": "Schafkopf ist ein Stichspiel aus Bayern für vier Leute. Ober und Unter sind immer Trumpf, und wer mit wem spielt, wechselt von Spiel zu Spiel.",
+  "aboutItems": [
+    "<strong>Alt, aber spät geregelt:</strong> Offizielle Regeln für den bayerischen Schafkopf wurden erst 1989 im Münchner Hofbräuhaus festgelegt.",
+    "<strong>Mehr als ein Kneipenspiel:</strong> Es gibt Vereine, Kurse und Turniere. Trotzdem lernen es die meisten am Küchentisch.",
+    "<strong>Verwandt mit Skat und Doppelkopf:</strong> Alle drei zählen Augen, und in allen dreien ist die 10 mehr wert als der König."
+  ],
+  "hostelH": "Schafkopf im Hostel: so lernen es Neulinge",
+  "hostelLead": "Mit vier Leuten und einer Stunde Zeit klappt der Einstieg in dieser Reihenfolge.",
+  "hostelItems": [
+    "<strong>Nur Sauspiele:</strong> Lasst Wenz und Solo am ersten Abend weg. Es gibt genug zu lernen.",
+    "<strong>Trümpfe offen hinlegen:</strong> Die 14 Trümpfe kann sich niemand sofort merken. Zeigt die Übersicht aus <a href=\"https://hostelgames.com/de/guide/schafkopf-welche-karten-sind-trumpf/\">Welche Karten sind Trumpf?</a> auf einem Handy.",
+    "<strong>Die ersten drei Spiele offen:</strong> Alle spielen mit aufgedeckten Karten und reden über jeden Stich.",
+    "<strong>Punkte statt Geld:</strong> Schreibt mit dem <a href=\"../scoresheet/\">Online-Block</a> mit. Um Geld zu spielen ist bei Neulingen unfair."
+  ],
+  "advancedH": "Begriffe, die am Tisch fallen",
+  "advancedLead": "Wer diese Wörter kennt, versteht jede Runde im Wirtshaus.",
+  "advancedItems": [
+    "<strong>Schmieren:</strong> dem eigenen Partner viele Augen in den Stich legen, zum Beispiel eine Sau.",
+    "<strong>Spatz:</strong> eine Karte ohne Augen, also 7, 8 oder 9.",
+    "<strong>Davonlaufen:</strong> die gerufene Farbe spielen, ohne die Sau zu zeigen. Das geht nur mit mindestens vier Karten dieser Farbe.",
+    "<strong>Laufende:</strong> die höchsten Trümpfe ohne Lücke auf einer Seite. Sie machen das Spiel teurer.",
+    "<strong>Schneider frei:</strong> Die Verlierer haben genug Augen, um den Zuschlag zu vermeiden. Als Spielerpartei sind das 31, als Gegenpartei 30."
+  ],
+  "playersH": "Schafkopf zu dritt, zu viert oder zu fünft",
+  "playersLead": "Das volle Spiel braucht vier Leute. So kommt ihr auch sonst zum Spielen.",
+  "playersItems": [
+    "<strong>Zu dritt:</strong> Nehmt 24 Karten ohne 7 und 8, jeder bekommt acht. Gespielt werden nur Solo und Wenz, einer gegen zwei.",
+    "<strong>Zu viert, aber kurz:</strong> Mit denselben 24 Karten bekommt jeder sechs. Die Spiele werden schneller und trumpfreicher.",
+    "<strong>Zu fünft:</strong> Der Geber setzt aus. Nach jedem Spiel wandert der Platz weiter.",
+    "<strong>Mehr Spielarten:</strong> Geier, Bettel, Ramsch und die anderen stehen unter <a href=\"../variants/\">Schafkopf-Varianten</a>."
+  ],
+  "namesH": "Verwandte Spiele",
+  "namesLead": "Schafkopf gehört zu einer großen Familie.",
+  "namesItems": [
+    "<strong>Doppelkopf:</strong> doppelte Karten, geheime Partner und noch mehr Sonderregeln.",
+    "<strong>Skat:</strong> drei Leute, dieselben 32 Karten und ein ausführliches Reizen.",
+    "<strong>Sheepshead:</strong> die amerikanische Fassung, mit deutschen Auswanderern vor allem nach Wisconsin gekommen.",
+    "<strong>Watten:</strong> das zweite große Kartenspiel in Bayern, schneller und mit viel Bluff."
+  ],
+  "faq": [
+    {
+      "q": "Kann man Schafkopf ohne bayerische Karten spielen?",
+      "a": "Ja, mit einem Skatblatt. Die Damen sind die Ober, die Buben die Unter, Kreuz ist Eichel und Pik ist Gras."
+    },
+    {
+      "q": "Warum hat man mit 60 Augen verloren?",
+      "a": "Die Spielerpartei braucht mehr als die Hälfte der 120 Augen. Bei 60 zu 60 gewinnen deshalb die Gegner."
+    },
+    {
+      "q": "Muss man um Geld spielen?",
+      "a": "Nein. Es hat Tradition, aber Punkte auf einem Zettel funktionieren genauso."
+    },
+    {
+      "q": "Wie lange dauert es, Schafkopf zu lernen?",
+      "a": "Ein Sauspiel verstehst du nach einem Abend. Bis du sicher ansagst, dauert es ein paar Runden länger."
+    }
+  ],
+  "ctaVariantsH": "Alle Spielarten",
+  "ctaVariantsP": "Wenz, Geier, Bettel, Ramsch und Hochzeit mit Rangfolge und Tarif.",
+  "ctaVariantsBtn": "Zu den Varianten"
+}

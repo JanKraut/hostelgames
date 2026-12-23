@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Otevřít tahák",
     "ctaRulesP": "Nejdřív si přečti všechna pravidla, příklady a varianty."
   },
+  "more": {
+    "nav": {
+      "about": "O hře",
+      "hostel": "Pravidla do hostelu",
+      "advanced": "Pro pokročilé",
+      "players": "Počet hráčů",
+      "names": "Názvy",
+      "faq": "FAQ"
+    }
+  },
   "quick": {
     "ctaStratH": "Hraj líp",
     "ctaStratBtn": "Na strategii",

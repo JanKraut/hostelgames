@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Zum Quickstart",
     "ctaRulesP": "Lies zuerst alle Regeln, Beispiele und Varianten."
   },
+  "more": {
+    "nav": {
+      "about": "Über das Spiel",
+      "hostel": "Hostel-Regeln",
+      "advanced": "Für Profis",
+      "players": "Spielerzahl",
+      "names": "Namen",
+      "faq": "FAQ"
+    }
+  },
   "quick": {
     "ctaStratH": "Besser spielen",
     "ctaStratBtn": "Zur Strategie",

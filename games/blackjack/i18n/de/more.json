@@ -1,0 +1,60 @@
+{
+  "h1": "Mehr zu Blackjack",
+  "h1sub": "Varianten, 17 und 4 & Hausregeln",
+  "sub": "Was passiert, wenn der Dealer selbst einen Blackjack hat? Was ist die Versicherung? Und wie unterscheidet sich 17 und 4? Hier steht, was über die Grundregeln hinausgeht.",
+  "aboutH": "Was ist Blackjack?",
+  "aboutLead": "Blackjack ist das bekannteste Casinospiel mit Karten. Alle spielen gegen den Dealer und versuchen, näher an 21 zu kommen.",
+  "aboutItems": [
+    "<strong>Wurzeln in Frankreich:</strong> Der Vorläufer heißt Vingt-et-un, also einundzwanzig. Verwandte Spiele gibt es in vielen Ländern.",
+    "<strong>Am Tisch ohne Casino:</strong> Mit Streichhölzern oder Knöpfen als Einsatz ist es ein schnelles Spiel für zwischendurch.",
+    "<strong>Fast ohne Geheimnisse:</strong> Der Dealer folgt festen Regeln. Deshalb lässt sich die beste Entscheidung ausrechnen."
+  ],
+  "hostelH": "Blackjack im Hostel: ein Regelset für alle",
+  "hostelLead": "Spielt ohne Geld, dann bleibt es ein Spiel. Diese vier Punkte solltet ihr vorher klären.",
+  "hostelItems": [
+    "<strong>Streichhölzer statt Münzen:</strong> Jeder startet mit 20 Stück. Wer nichts mehr hat, übernimmt als Dealer.",
+    "<strong>Höchsteinsatz festlegen:</strong> Mehr als fünf Streichhölzer pro Runde sind nicht erlaubt. So ist niemand nach zwei Runden raus.",
+    "<strong>Dealer steht bei 17:</strong> immer, auch wenn ein Ass dabei ist. Das ist am leichtesten zu merken.",
+    "<strong>Dealer-Platz wandert:</strong> alle fünf Runden nach links, denn der Dealer ist auf Dauer im Vorteil."
+  ],
+  "advancedH": "Regeln aus dem Casino, die oft fehlen",
+  "advancedLead": "Diese Regeln stehen in vielen Kurzanleitungen nicht, führen am Tisch aber regelmäßig zu Fragen.",
+  "advancedItems": [
+    "<strong>Blackjack des Dealers:</strong> Zeigt der Dealer eine 10, ein Bild oder ein Ass, sieht er sofort seine verdeckte Karte an. Hat er Blackjack, verlieren alle ohne eigenen Blackjack direkt.",
+    "<strong>Beide haben Blackjack:</strong> Das ist ein Unentschieden, und du behältst deinen Einsatz.",
+    "<strong>Versicherung:</strong> Zeigt der Dealer ein Ass, darfst du bis zur Hälfte deines Einsatzes darauf wetten, dass er Blackjack hat. Sie zahlt 2 zu 1, lohnt sich auf Dauer aber nicht.",
+    "<strong>Europäische Fassung:</strong> Der Dealer nimmt seine zweite Karte erst, wenn alle fertig sind. Verdoppeln und Teilen werden dadurch riskanter."
+  ],
+  "playersH": "Blackjack zu zweit oder mit vielen",
+  "playersLead": "Weil alle nur gegen den Dealer spielen, ist die Zahl der Leute fast egal.",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> Eine Person ist Dealer, die andere spielt zwei Hände gleichzeitig. So wird es spannender.",
+    "<strong>3 bis 7 Leute:</strong> Ein Deck reicht. Mischt neu, sobald etwa ein Viertel der Karten übrig ist.",
+    "<strong>Ab 8 Leuten:</strong> Nehmt zwei Decks und zwei Dealer an zwei Tischen, sonst wird das Warten lang."
+  ],
+  "namesH": "17 und 4, Pontoon und andere Verwandte",
+  "namesLead": "Die Idee ist immer dieselbe: nah an 21, aber nicht darüber.",
+  "namesItems": [
+    "<strong>17 und 4:</strong> die deutsche Fassung mit 32 Karten. Bube, Dame und König zählen 2, 3 und 4, das Ass zählt 11. Zwei Asse gelten als „Feuer“ und gewinnen trotz 22 Punkten.",
+    "<strong>Pontoon:</strong> die britische Fassung mit eigenen Begriffen wie „twist“ und „stick“.",
+    "<strong>Baccara:</strong> ein anderes Casinospiel. Dort ist 9 das Ziel, und du triffst kaum Entscheidungen."
+  ],
+  "faq": [
+    {
+      "q": "Kann man Blackjack ohne Geld spielen?",
+      "a": "Ja, und so ist es hier gedacht. Streichhölzer, Knöpfe oder Punkte auf Papier reichen aus."
+    },
+    {
+      "q": "Hat der Dealer wirklich einen Vorteil?",
+      "a": "Ja. Wer sich überkauft, verliert sofort, auch wenn sich der Dealer danach ebenfalls überkauft. Deshalb sollte der Platz wechseln."
+    },
+    {
+      "q": "Darf der Dealer teilen oder verdoppeln?",
+      "a": "Nein. Er zieht nur nach seiner festen Regel."
+    },
+    {
+      "q": "Hilft Kartenzählen am Hosteltisch?",
+      "a": "Kaum, weil oft neu gemischt wird. Es reicht, wenn du dir merkst, ob schon viele Zehner und Bilder gefallen sind."
+    }
+  ]
+}

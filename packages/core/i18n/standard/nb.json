@@ -125,6 +125,16 @@
     "ctaQuickBtn": "Åpne juksearket",
     "ctaRulesP": "Les først alle regler, eksempler og varianter."
   },
+  "more": {
+    "nav": {
+      "about": "Om spillet",
+      "hostel": "Hostellregler",
+      "advanced": "For viderekomne",
+      "players": "Antall spillere",
+      "names": "Navn",
+      "faq": "FAQ"
+    }
+  },
   "quick": {
     "ctaStratH": "Spill bedre",
     "ctaStratBtn": "Til strategien",

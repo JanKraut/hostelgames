@@ -1,0 +1,62 @@
+{
+  "h1": "Mehr zu Cabo",
+  "h1sub": "Original, Varianten & Namen",
+  "sub": "Cabo gibt es als eigenes Spiel zu kaufen und als Hausregel mit normalen Karten. Hier stehen die Unterschiede, ein Regelset für gemischte Runden und Varianten mit mehr Taktik.",
+  "aboutH": "Was ist Cabo?",
+  "aboutLead": "Cabo ist ein Gedächtnisspiel mit Karten: Du kennst nur einen Teil deiner Auslage und versuchst, am Ende die niedrigste Summe zu haben.",
+  "aboutItems": [
+    "<strong>Herkunft:</strong> Das Kaufspiel stammt von Melissa Limes und Mandy Henning und erschien 2010. Die zweite Ausgabe kam 2019 bei Bézier Games heraus.",
+    "<strong>Warum normale Karten reichen:</strong> Das Original hat Karten von 0 bis 13. Ein 52er-Deck bildet das genau ab, wenn die roten Könige 0 und die schwarzen 13 zählen.",
+    "<strong>Gut für ruhige Abende:</strong> Es geht ums Merken und Beobachten, nicht um Lautstärke. Eine Runde dauert nur ein paar Minuten."
+  ],
+  "hostelH": "Cabo im Hostel: ein Regelset für alle",
+  "hostelLead": "Viele kennen eine der verwandten Fassungen. Klärt diese vier Punkte, bevor ihr austeilt.",
+  "hostelItems": [
+    "<strong>Kartenwerte:</strong> Ass 1, Bube 11, Dame 12, schwarzer König 13, roter König 0.",
+    "<strong>Fähigkeiten:</strong> 7 und 8 eigene Karte, 9 und 10 fremde Karte, Bube und Dame tauschen. Eine Übersicht gibt es im <a href=\"https://hostelgames.com/de/guide/cabo-sonderkarten/\">Artikel zu den Sonderkarten</a>.",
+    "<strong>Kein Abwerfen außer der Reihe:</strong> Das gehört zu Cambio. Lasst es weg, solange Neulinge am Tisch sitzen.",
+    "<strong>Fünf Runden statt 100 Punkte:</strong> So wisst ihr, wann Schluss ist, und niemand muss lange rechnen."
+  ],
+  "advancedH": "Regeln aus dem Original und Varianten mit mehr Taktik",
+  "advancedLead": "Die zweite Ausgabe des Kaufspiels weicht in einigen Punkten von unseren Regeln ab. Diese Regeln könnt ihr einzeln übernehmen:",
+  "advancedItems": [
+    "<strong>Offen bleibt offen:</strong> Eine Karte vom Ablagestapel liegt im Original offen in deiner Auslage. Alle sehen sie, und du musst sie dir nicht merken.",
+    "<strong>Nur mit anderen tauschen:</strong> Bube und Dame tauschen im Original immer eine deiner Karten gegen eine fremde. Zwei fremde Karten zu vertauschen geht dann nicht.",
+    "<strong>Strenger Multi-Tausch:</strong> Passen die Karten nicht zusammen, bleiben sie offen liegen, und die gezogene Karte kommt dazu.",
+    "<strong>Kamikaze:</strong> Wer die Runde mit zwei Damen und zwei schwarzen Königen beendet, bekommt 0 Punkte, alle anderen 50. Das lohnt sich nur, wenn du drei davon schon hast."
+  ],
+  "playersH": "Cabo zu zweit oder mit mehr als fünf Leuten",
+  "playersLead": "Das Original ist für 2 bis 4 Leute gedacht, mit normalen Karten gehen auch mehr.",
+  "playersItems": [
+    "<strong>Zu zweit:</strong> Sehr taktisch, weil du genau verfolgen kannst, was die andere Person aufnimmt.",
+    "<strong>3 bis 4 Leute:</strong> die beste Größe. Es passiert genug, und niemand wartet lange.",
+    "<strong>Ab 6 Leuten:</strong> Mischt ein zweites Deck dazu. Dann gibt es vier rote Könige, und die Summen werden niedriger.",
+    "<strong>Schwerer machen:</strong> Schaut euch am Anfang nur eine Karte an statt zwei."
+  ],
+  "namesH": "Andere Namen und verwandte Spiele",
+  "namesLead": "Das Prinzip ist älter als das Kaufspiel und unter vielen Namen bekannt.",
+  "namesItems": [
+    "<strong>Cambio:</strong> die schnelle Schwester mit Abwerfen. Alle Unterschiede stehen in <a href=\"https://hostelgames.com/de/guide/cabo-oder-cambio/\">Cabo oder Cambio?</a>",
+    "<strong>Pablo und Cactus:</strong> andere Namen für sehr ähnliche Regeln.",
+    "<strong>Golf mit vier Karten:</strong> ein älteres Kartenspiel mit derselben Grundidee.",
+    "<strong>Skyjo:</strong> ein Kaufspiel mit ähnlichem Ziel, aber zwölf Karten pro Person."
+  ],
+  "faq": [
+    {
+      "q": "Brauche ich das gekaufte Cabo?",
+      "a": "Nein. Mit einem 52er-Deck spielst du dieselbe Idee. Das Kaufspiel hat Karten, auf denen Wert und Fähigkeit stehen, das erleichtert den Einstieg."
+    },
+    {
+      "q": "Welche zwei Karten darf ich am Anfang ansehen?",
+      "a": "Bei uns die beiden, die dir am nächsten liegen. Im Original wählst du zwei beliebige aus."
+    },
+    {
+      "q": "Sind meine Karten nach „Cabo“ geschützt?",
+      "a": "Nach unseren Regeln nicht: In der letzten Runde darf noch getauscht und spioniert werden. Bei Cambio sind sie dagegen gesperrt."
+    },
+    {
+      "q": "Was passiert bei Gleichstand?",
+      "a": "Der Ansager bekommt trotzdem 0 Punkte. Er braucht nur die niedrigste Summe, nicht allein die niedrigste."
+    }
+  ]
+}

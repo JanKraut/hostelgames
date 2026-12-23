@@ -1,0 +1,57 @@
+{
+  "h1": "Schafkopf-Varianten",
+  "h1sub": "Spielarten, Ramsch & Hausregeln",
+  "sub": "Jedes Wirtshaus spielt ein bisschen anders. Hier stehen die Spielarten mit ihrer Rangfolge und die Zusatzregeln, die ihr vor dem ersten Geben klären solltet.",
+  "nav": {
+    "order": "Rangfolge",
+    "solo": "Alleinspiele",
+    "pass": "Keiner spielt",
+    "double": "Verdoppeln",
+    "agree": "Absprache"
+  },
+  "orderH": "Welches Spiel sticht welches?",
+  "orderLead": "Sagen mehrere etwas an, gewinnt das höhere Spiel. Mit allen Zusatzspielen lautet eine übliche Reihenfolge von oben nach unten:",
+  "orderItems": [
+    "<strong>Sie:</strong> alle vier Ober und alle vier Unter auf einer Hand. Das höchste Spiel, und das seltenste.",
+    "<strong>Tout:</strong> ein Solo oder Wenz, bei dem du alle Stiche ansagst.",
+    "<strong>Solo, dann Wenz:</strong> die beiden Alleinspiele aus den Grundregeln.",
+    "<strong>Farbwenz, Geier, Farbgeier, Bettel:</strong> nur, wenn ihr sie vorher vereinbart habt.",
+    "<strong>Sauspiel:</strong> das niedrigste Spiel."
+  ],
+  "soloH": "Alleinspiele: einer gegen drei",
+  "soloLead": "Die Spielarten unterscheiden sich nur darin, was Trumpf ist.",
+  "soloItems": [
+    "<strong>Wenz:</strong> Nur die vier Unter sind Trumpf. Die Ober ordnen sich zwischen König und 9 ein.",
+    "<strong>Farbwenz:</strong> die vier Unter und dazu eine Farbe deiner Wahl.",
+    "<strong>Geier:</strong> Nur die vier Ober sind Trumpf. Die offiziellen Regeln kennen ihn nicht, auf Turnieren ist er deshalb meist verboten.",
+    "<strong>Farbgeier:</strong> die vier Ober und dazu eine Farbe deiner Wahl.",
+    "<strong>Bettel:</strong> Es gibt keinen Trumpf, und du darfst keinen einzigen Stich machen. Die 10 steht hier unter dem Unter."
+  ],
+  "passH": "Wenn keiner spielen will",
+  "passLead": "Alle haben „weiter“ gesagt? Statt neu zu geben, könnt ihr eine dieser Regeln vereinbaren.",
+  "passItems": [
+    "<strong>Ramsch:</strong> Jeder spielt für sich, Trumpf ist wie im Sauspiel. Wer die meisten Augen hat, verliert. Wer alle Stiche macht, gewinnt.",
+    "<strong>Jungfrau im Ramsch:</strong> Bleibt jemand ganz ohne Stich, zahlt der Verlierer doppelt.",
+    "<strong>Muss-Spiel:</strong> Wer den Eichel-Ober hat, muss ein Sauspiel ansagen.",
+    "<strong>Hochzeit:</strong> Wer nur einen einzigen Trumpf hat, bietet ihn verdeckt an. Wer ihn nimmt, gibt eine Karte ohne Trumpf zurück, und die beiden spielen zusammen."
+  ],
+  "doubleH": "Klopfen, Kontra und Tarif",
+  "doubleLead": "Diese Regeln ändern nicht das Spiel, aber den Preis.",
+  "doubleItems": [
+    "<strong>Klopfen:</strong> Nach den ersten vier Karten darf jeder klopfen. Jeder Klopfer verdoppelt den Spielwert.",
+    "<strong>Kontra (Stoß):</strong> Ein Gegner hält das Spiel für verloren und verdoppelt. Mit „Re“ verdoppelt die Spielerpartei zurück. Klärt, bis zu welcher Karte das geht.",
+    "<strong>Üblicher Tarif:</strong> Sauspiel 10, Hochzeit und Ramsch 20, Bettel 30, Solo, Wenz und Geier 50. Schneider, Schwarz und jeder Laufende kosten je 10 extra."
+  ],
+  "agreeH": "Vor dem ersten Geben klären",
+  "agreeLead": "Lest diese Liste einmal laut vor, dann gibt es später keinen Streit.",
+  "agreeItems": [
+    "Welche Alleinspiele sind erlaubt?",
+    "Was passiert, wenn alle „weiter“ sagen?",
+    "Ab wie vielen Laufenden wird gezahlt? Üblich sind drei, beim Wenz zwei.",
+    "Wird geklopft, und bis wann darf man Kontra geben?",
+    "Spielt ihr mit 32 Karten oder kurz mit 24?"
+  ],
+  "ctaMoreH": "Begriffe und Einstieg",
+  "ctaMoreP": "Was die Wörter am Tisch bedeuten und wie Neulinge reinkommen.",
+  "ctaMoreBtn": "Mehr zu Schafkopf"
+}

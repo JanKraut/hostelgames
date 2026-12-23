@@ -1,0 +1,63 @@
+{
+  "h1": "More on Kniffel",
+  "h1sub": "Variations, second Kniffel & names",
+  "sub": "What does a second Kniffel score? How do ten people play? And what do Yahtzee and Yatzy do differently? Here is everything beyond the 13 boxes.",
+  "aboutH": "What is Kniffel?",
+  "aboutLead": "Kniffel is the German edition of the dice game Yahtzee: five dice, up to three rolls and a score sheet with 13 boxes.",
+  "aboutItems": [
+    "<strong>Where it comes from:</strong> Yahtzee came out in the US in 1956. Schmidt Spiele has sold the game in Germany as Kniffel since 1972.",
+    "<strong>Luck and planning:</strong> the roll is chance. Which dice you keep and which box you fill is up to you.",
+    "<strong>A scrap of paper will do:</strong> without a pad, draw the 13 boxes on a sheet or use the <a href=\"../scoresheet/\">online score sheet</a>."
+  ],
+  "hostelH": "Kniffel in a hostel: one rule set for everyone",
+  "hostelLead": "Almost everyone knows the game, but not everyone grew up with the same box. Settle these four points first.",
+  "hostelItems": [
+    "<strong>Second Kniffel:</strong> either 50 bonus points or nothing extra. What matters is that everyone knows before the first roll.",
+    "<strong>For Yatzy players:</strong> straights and bonus count differently there. Agree on the 13 Kniffel boxes. The differences are in <a href=\"https://hostelgames.com/guide/kniffel-vs-yahtzee/\">Kniffel vs Yahtzee</a>.",
+    "<strong>Time limit:</strong> if you think for more than a minute after the third roll, you have to fill in a box. It saves a lot of time in big groups.",
+    "<strong>Quiet dice:</strong> a towel or a book under the dice helps when people are asleep next door."
+  ],
+  "advancedH": "Second Kniffel, joker and more tactics",
+  "advancedLead": "Under the current Schmidt Spiele rules another Kniffel is worth a lot. This is how it works:",
+  "advancedItems": [
+    "<strong>50 bonus points:</strong> every further Kniffel earns 50 extra points. Note them on the back of the sheet or next to the total.",
+    "<strong>Joker in the upper section:</strong> you also fill a free box with the highest score possible there, such as 25 for the fives.",
+    "<strong>Joker in the lower section:</strong> or you take a free box below, such as the Large straight for 40 points.",
+    "<strong>Triple Kniffel:</strong> everyone fills three columns that count once, twice and three times. Good rolls belong in the third column, weak ones in the first.",
+    "<strong>Calling a box:</strong> once per game you may name a box before your first roll. If it works, it counts double."
+  ],
+  "playersH": "Kniffel alone, in teams or with a crowd",
+  "playersLead": "Schmidt Spiele recommends 2 to 8 people. With small changes you can be more.",
+  "playersItems": [
+    "<strong>Alone:</strong> play for your own record. Anything above 250 points is a really good game.",
+    "<strong>Two players:</strong> play three games and add up the totals. It evens out the luck.",
+    "<strong>Teams:</strong> two people share a sheet and take turns rolling. Discussing is allowed.",
+    "<strong>6 or more:</strong> use two sets of dice that go around at the same time. One side rolls while the other fills in."
+  ],
+  "namesH": "Yahtzee, Yatzy and other relatives",
+  "namesLead": "Play with people from other countries and you will hear one of these names:",
+  "namesItems": [
+    "<strong>Yahtzee:</strong> the original from the US. Every further Yahtzee earns 100 bonus points there instead of 50.",
+    "<strong>Yatzy:</strong> the Scandinavian version with boxes for one pair and two pairs. Straights only score 15 and 20 points.",
+    "<strong>Generala:</strong> the Latin American counterpart with fewer boxes.",
+    "<strong>Kniffel Extreme:</strong> a shop version by Schmidt Spiele with an extra ten-sided die and more boxes."
+  ],
+  "faq": [
+    {
+      "q": "What if I roll a second Kniffel but have crossed out the Kniffel box?",
+      "a": "The Schmidt rules do not cover this. Usually there are no bonus points, but you may enter the roll in a free box that fits."
+    },
+    {
+      "q": "How many people can play?",
+      "a": "Schmidt Spiele says 2 to 8. You can also play alone for a record."
+    },
+    {
+      "q": "How likely is a Kniffel?",
+      "a": "If you go for it with all three rolls, it works in just under 5 out of 100 turns."
+    },
+    {
+      "q": "Do I have to buy the score pad?",
+      "a": "No. We have a free Kniffel score sheet in A5 <a href=\"https://hostelgames.com/printables/\">to print</a>."
+    }
+  ]
+}

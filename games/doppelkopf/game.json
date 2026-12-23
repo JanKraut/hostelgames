@@ -4,7 +4,7 @@
   "category": "cards",
   "status": "draft",
   "languages": ["en", "de"],
-  "pages": ["rules", "strategy", "quickstart"],
+  "pages": ["rules", "strategy", "quickstart", "more", "variants"],
   "sections": [
     { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "figure": "ranks" }, { "p": "setupP" }, { "sub": "dealH" }, { "p": "dealP" }] },
     { "id": "trumps", "h": "trH", "lead": "trLead", "content": [{ "figure": "trumpRows" }, { "p": "trP" }, { "sub": "suitH" }, { "p": "suitP" }, { "figure": "plain" }] },
@@ -28,6 +28,21 @@
     { "id": "points", "h": "ptsH", "lead": "ptsLead", "content": [{ "strats": "ptsItems" }] },
     { "id": "solo", "h": "soloH", "lead": "soloLead", "content": [{ "figure": "solo" }] },
     "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
+  ],
+  "variantsSections": [
+    { "id": "deck", "h": "deckH", "lead": "deckLead", "content": [{ "list": "deckItems" }] },
+    { "id": "trumps", "h": "trumpsH", "lead": "trumpsLead", "content": [{ "list": "trumpsItems" }] },
+    { "id": "hands", "h": "handsH", "lead": "handsLead", "content": [{ "list": "handsItems" }] },
+    { "id": "points", "h": "pointsH", "lead": "pointsLead", "content": [{ "list": "pointsItems" }] },
+    { "id": "agree", "h": "agreeH", "lead": "agreeLead", "content": [{ "list": "agreeItems" }] }
   ],
   "quickstart": {
     "two": false,

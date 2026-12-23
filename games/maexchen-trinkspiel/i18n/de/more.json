@@ -1,0 +1,60 @@
+{
+  "h1": "Mehr zum Mäxchen Trinkspiel",
+  "h1sub": "Hausregeln, Varianten & Namen",
+  "sub": "Wer trinkt, wenn jemand wirklich ein Mäxchen würfelt? Darauf hat jede Runde ihre eigene Antwort. Hier stehen die gängigsten, dazu ein Regelset, mit dem alle bis zum Schluss Spaß haben.",
+  "aboutH": "Was ist das Mäxchen Trinkspiel?",
+  "aboutLead": "Es ist Mäxchen mit einer anderen Strafe: Statt ein Leben zu verlieren, nimmst du einen kleinen Schluck.",
+  "aboutItems": [
+    "<strong>Niemand scheidet aus:</strong> Es gibt keine Leben und kein festes Ende. Wer eine Pause will, setzt einfach aus.",
+    "<strong>Bluffen steht im Mittelpunkt:</strong> Das Trinken ist nur Beiwerk. Mit Wasser oder Limo funktioniert das Spiel genauso.",
+    "<strong>Gut für laute Orte:</strong> Es braucht wenig Platz und keine langen Erklärungen."
+  ],
+  "hostelH": "Mäxchen als Trinkspiel im Hostel: ein Regelset für alle",
+  "hostelLead": "Mit diesen vier Punkten bleibt es fair und angenehm.",
+  "hostelItems": [
+    "<strong>Ein Fehler, ein kleiner Schluck:</strong> Ein angezweifeltes echtes Mäxchen kostet zwei. Mehr wird es nie.",
+    "<strong>Jeder wählt sein Getränk selbst:</strong> Niemand muss erklären, was im Glas ist.",
+    "<strong>Wasser steht auf dem Tisch:</strong> Macht nach jeder halben Stunde eine Pause.",
+    "<strong>Punkte statt Schlucke:</strong> Geht jederzeit, auch nur für einzelne Leute. Weitere Ideen gibt es im <a href=\"https://hostelgames.com/de/guide/trinkspiele-ohne-alkohol/\">Artikel zu Trinkspielen ohne Alkohol</a>."
+  ],
+  "advancedH": "Was passiert bei einem echten Mäxchen?",
+  "advancedLead": "Hier unterscheiden sich die Runden am stärksten. Wählt eine dieser Regeln aus:",
+  "advancedItems": [
+    "<strong>Alle trinken:</strong> Das Mäxchen wird sofort gezeigt, und alle anderen nehmen einen Schluck.",
+    "<strong>Regel erfinden:</strong> Wer es würfelt, denkt sich eine Regel aus, zum Beispiel nur mit links zu trinken. Sie gilt bis zum nächsten Mäxchen.",
+    "<strong>Schluck verschenken:</strong> Du bestimmst eine Person, die trinkt. Das geht am schnellsten.",
+    "<strong>Richtungswechsel:</strong> Der Becher geht danach andersherum. So bekommt dein Nachbar die Lügen zurück."
+  ],
+  "playersH": "In kleiner oder großer Runde",
+  "playersLead": "Mit 4 bis 8 Leuten kommt jeder oft genug dran, ohne ständig zu trinken.",
+  "playersItems": [
+    "<strong>3 Leute:</strong> Der Becher ist schnell wieder bei dir. Spielt mit Punkten oder sehr kleinen Schlucken.",
+    "<strong>4 bis 8 Leute:</strong> die beste Größe.",
+    "<strong>Ab 9 Leuten:</strong> Lasst zwei Becher in zwei Runden kreisen, sonst wird das Warten lang."
+  ],
+  "namesH": "Andere Namen und passende Spiele",
+  "namesLead": "Auf Partys läuft das Spiel unter mehreren Namen.",
+  "namesItems": [
+    "<strong>Meiern und Lügenmax:</strong> dieselben Regeln, andere Namen.",
+    "<strong>Mia oder Mexican:</strong> Namen, die Leute aus anderen Ländern kennen.",
+    "<strong>Weitere Trinkspiele:</strong> King’s Cup und mehr stehen unter <a href=\"https://hostelgames.com/de/trinkspiele/\">Trinkspiele</a>."
+  ],
+  "faq": [
+    {
+      "q": "Wie endet das Spiel?",
+      "a": "Wann ihr wollt. Legt vorher eine Uhrzeit fest, dann muss niemand als Erster aufhören."
+    },
+    {
+      "q": "Kann ich mitten im Spiel aussetzen?",
+      "a": "Ja, jederzeit und ohne Begründung. Der Becher geht einfach an die nächste Person."
+    },
+    {
+      "q": "Was ist der Unterschied zum normalen Mäxchen?",
+      "a": "Nur die Strafe. Rangfolge, Ansagen und Aufdecken sind gleich."
+    },
+    {
+      "q": "Muss ich trinken, wenn ich die Regel falsch verstanden habe?",
+      "a": "Nein. Die erste Runde ist eine Proberunde, und Regelfragen kosten nie einen Schluck."
+    }
+  ]
+}

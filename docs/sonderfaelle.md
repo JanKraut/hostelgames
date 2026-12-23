@@ -2,8 +2,8 @@
 
 Erzeugt aus den `game.json`-Dateien (`npm run readme`, geprüft von `npm run check`), nicht von Hand ändern.
 
-Regeln, Strategie und Kurzanleitung eines Spiels entstehen aus seinem Inhalt in der `game.json`
-(`sections`, `strategySections`, `quickstart`; Aufbau: `packages/core/lib/content.js`). Was nicht aus den
+Regeln, Strategie, Kurzanleitung, Mehr und Varianten eines Spiels entstehen aus seinem Inhalt in der `game.json`
+(`sections`, `strategySections`, `quickstart`, `moreSections`, `variantsSections`; Aufbau: `packages/core/lib/content.js`). Was nicht aus den
 Standard-Bausteinen entsteht, ist ein Sonderfall: `{ "figure": "<name>" }` in der `game.json` zeigt den Teil
 `{name === "<name>" && …}` der Seitendatei des Spiels (`figures/<seite>.astro`). Ein Spiel ohne Sonderfälle auf einer
 Seite hat keine Seitendatei.

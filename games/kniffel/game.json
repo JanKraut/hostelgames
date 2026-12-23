@@ -4,7 +4,8 @@
   "category": "dice",
   "status": "live",
   "languages": ["en", "cs", "da", "de", "es", "es-419", "fr", "it", "nl", "nb", "pl", "pt", "pt-br", "fi", "sv"],
-  "pages": ["rules", "quickstart", "scoresheet", "strategy"],
+  "pages": ["rules", "quickstart", "scoresheet", "strategy", "more"],
+  "pageLanguages": { "more": ["en", "de"] },
   "sections": [
     { "id": "setup", "h": "setupH", "lead": "setupLead", "content": [{ "list": ["setup1", "setup2", "setup3"] }, { "p": "setupP" }, { "figure": "sheetCta" }] },
     { "id": "how-to-play", "h": "turnH", "lead": "turnLead", "content": [{ "steps": "playS" }, { "sub": "exH" }, { "figure": "rolls" }, { "p": "exP" }, { "sub": "strikeH" }, { "p": "strikeP" }] },
@@ -23,6 +24,14 @@
     { "id": "strike", "h": "strikeH", "lead": "strikeLead", "content": [{ "figure": "strikeOrder" }, { "warn": "strikeNever" }] },
     { "id": "endgame", "h": "endH", "content": [{ "strats": "end" }] },
     "mistakes"
+  ],
+  "moreSections": [
+    { "id": "about", "h": "aboutH", "lead": "aboutLead", "content": [{ "list": "aboutItems" }] },
+    { "id": "hostel", "h": "hostelH", "lead": "hostelLead", "content": [{ "list": "hostelItems" }] },
+    { "id": "advanced", "h": "advancedH", "lead": "advancedLead", "content": [{ "list": "advancedItems" }] },
+    { "id": "players", "h": "playersH", "lead": "playersLead", "content": [{ "list": "playersItems" }] },
+    { "id": "names", "h": "namesH", "lead": "namesLead", "content": [{ "list": "namesItems" }] },
+    "faq"
   ],
   "quickstart": {
     "content": [

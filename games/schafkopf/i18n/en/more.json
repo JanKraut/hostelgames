@@ -1,0 +1,66 @@
+{
+  "h1": "More on Schafkopf",
+  "h1sub": "First steps, terms & relatives",
+  "sub": "At first Schafkopf sounds like a foreign language. Here are the terms you hear at the table, a way in for beginners and what to do if you are not exactly four.",
+  "aboutH": "What is Schafkopf?",
+  "aboutLead": "Schafkopf is a trick-taking game from Bavaria for four people. The Ober and Unter are always trumps, and who plays with whom changes from game to game.",
+  "aboutItems": [
+    "<strong>Old, but settled late:</strong> official rules for Bavarian Schafkopf were only agreed in 1989, at the Hofbräuhaus in Munich.",
+    "<strong>More than a pub game:</strong> there are clubs, courses and tournaments. Still, most people learn it at the kitchen table.",
+    "<strong>Related to Skat and Doppelkopf:</strong> all three count card points, and in all three the 10 is worth more than the king."
+  ],
+  "hostelH": "Schafkopf in a hostel: how beginners learn it",
+  "hostelLead": "With four people and an hour to spare, this order gets you started.",
+  "hostelItems": [
+    "<strong>Only Sauspiele:</strong> leave out Wenz and Solo on the first evening. There is enough to learn.",
+    "<strong>Trumps on display:</strong> nobody remembers all 14 trumps at once. Show the overview from <a href=\"https://hostelgames.com/guide/schafkopf-which-cards-are-trumps/\">Which cards are trumps?</a> on a phone.",
+    "<strong>The first three games face up:</strong> everyone plays with open cards and talks about every trick.",
+    "<strong>Points instead of money:</strong> keep score with the <a href=\"../scoresheet/\">online score sheet</a>. Playing beginners for money is unfair."
+  ],
+  "advancedH": "Terms you hear at the table",
+  "advancedLead": "Know these words and you can follow any round in a Bavarian pub.",
+  "advancedItems": [
+    "<strong>Schmieren:</strong> putting many card points into your own partner’s trick, for example an ace (Sau).",
+    "<strong>Spatz:</strong> a card without points, so a 7, 8 or 9.",
+    "<strong>Davonlaufen:</strong> leading the called suit without showing the ace. You need at least four cards of that suit.",
+    "<strong>Laufende:</strong> the highest trumps without a gap on one side. They make the game more expensive.",
+    "<strong>Schneider frei:</strong> the losers have enough points to avoid the surcharge. That is 31 for the player’s side and 30 for the opponents."
+  ],
+  "playersH": "Schafkopf with three, four or five",
+  "playersLead": "The full game needs four people. This is how you can play otherwise.",
+  "playersItems": [
+    "<strong>Three players:</strong> use 24 cards without 7s and 8s, eight each. Only Solo and Wenz are played, one against two.",
+    "<strong>Four players, short version:</strong> with the same 24 cards everyone gets six. Games are faster and full of trumps.",
+    "<strong>Five players:</strong> the dealer sits out. The seat moves on after every game.",
+    "<strong>More games:</strong> Geier, Bettel, Ramsch and the others are listed under <a href=\"../variants/\">Schafkopf variants</a>."
+  ],
+  "namesH": "Related games",
+  "namesLead": "Schafkopf belongs to a large family.",
+  "namesItems": [
+    "<strong>Doppelkopf:</strong> double cards, secret partners and even more special rules.",
+    "<strong>Skat:</strong> three players, the same 32 cards and a detailed auction.",
+    "<strong>Sheepshead:</strong> the American version, brought mainly to Wisconsin by German emigrants.",
+    "<strong>Watten:</strong> the other big card game in Bavaria, faster and with a lot of bluffing."
+  ],
+  "faq": [
+    {
+      "q": "Can you play Schafkopf without Bavarian cards?",
+      "a": "Yes, with a 32-card French deck. Queens are the Ober, jacks the Unter, clubs are Eichel and spades are Gras."
+    },
+    {
+      "q": "Why do you lose with 60 points?",
+      "a": "The player’s side needs more than half of the 120 points. At 60 to 60 the opponents win."
+    },
+    {
+      "q": "Do you have to play for money?",
+      "a": "No. It is a tradition, but points on paper work just as well."
+    },
+    {
+      "q": "How long does it take to learn Schafkopf?",
+      "a": "You understand a Sauspiel after one evening. Bidding with confidence takes a few more rounds."
+    }
+  ],
+  "ctaVariantsH": "All games",
+  "ctaVariantsP": "Wenz, Geier, Bettel, Ramsch and Hochzeit with ranking and stakes.",
+  "ctaVariantsBtn": "Go to the variants"
+}
