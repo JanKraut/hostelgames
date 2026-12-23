@@ -1,5 +1,5 @@
-// Search index of the finished pages (Pagefind), written after the build into <site>/pagefind/. Nothing on the pages
-// uses it yet: the search in the header is still off (SEARCH in packages/core/lib/nav.js).
+// Search index of the finished pages (Pagefind), written after the build into <site>/pagefind/. The search window of every
+// page reads it: packages/core/components/SearchBox.astro, assets/search.js, addresses from lib/nav.js (search).
 //
 // One index per domain, in the folder of the site that has it:
 //   hostelgames.com    pagefind/                the hub and every game of the build without a domain of its own
@@ -11,8 +11,9 @@
 //
 // Each result has: filter "lang" (code of its language), meta "title" (title of the page without the site's name) and
 // meta "id" – the same for a page in every language ("shithead/strategy", "hub/offline", "hub/guideArticle/cabo-vs-cambio"),
-// to show it once.
-import { readFileSync } from "node:fs";
+// to show it once. The rules of a game also have every name of the game as filter "game", so the search can put the
+// game itself first when someone types its name ("Arschloch" → Asshole).
+import { readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import * as pagefind from "pagefind";
 
@@ -20,7 +21,7 @@ import * as pagefind from "pagefind";
  *  find every list of games, and results would quote buttons. */
 export const NOT_SEARCHED = [
   // menus and boxes to other pages
-  ".sitehead", ".backlink", ".qrpop", ".sharebox", "#next-steps", ".flinks",
+  ".sitehead", ".backlink", ".qrpop", ".searchpop", ".sharebox", "#next-steps", ".flinks",
   // tiles and filters of the games
   ".hub-hero", ".gfilter", ".games", ".glinks", ".refine-h",
   // pictures with text in them
@@ -46,16 +47,26 @@ function idOf(s, route) {
 
 const attribute = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
-/** The page as Pagefind reads it: only <header> and <main>, with language, id and title. The published page stays as it is. */
-export function markPage(html, { id, lang, title }) {
+/** Every name of a game in a language, for its rules page; none for all other pages. */
+function namesOf(s, route) {
+  if (s.kind !== "game" || route.page !== "rules") return [];
+  const { game } = s.site;
+  const { h1, name } = route.lang.t;
+  return [...new Set([game.name, name ?? h1, ...(game.alternateName ?? [])])];
+}
+
+/** The page as Pagefind reads it: only <header> and <main>, with language, id, title and names. The published page stays as it is. */
+export function markPage(html, { id, lang, title, names = [] }) {
+  const filters = names.map((name) => `<meta data-pagefind-filter="game[content]" content="${attribute(name)}">`).join("");
   const marks = {
-    "<header": `data-pagefind-body data-pagefind-meta="title:${attribute(title.replace(/ \| Hostelgames$/, ""))}"`,
-    "<main": `data-pagefind-body data-pagefind-filter="lang:${lang}" data-pagefind-meta="id:${id}"`,
+    "</head>": `${filters}</head>`,
+    "<header": `<header data-pagefind-body data-pagefind-meta="title:${attribute(title.replace(/ \| Hostelgames$/, ""))}"`,
+    "<main": `<main data-pagefind-body data-pagefind-filter="lang:${lang}" data-pagefind-meta="id:${id}"`,
   };
-  return Object.entries(marks).reduce((page, [tag, attributes]) => {
-    if (!page.includes(tag)) throw new Error(`search index: ${id} (${lang}) has no ${tag}>`);
-    return page.replace(tag, () => `${tag} ${attributes}`);
-  }, html);
+  return Object.entries(marks).reduce((page, [tag, marked]) => {
+    if (!page.includes(tag)) throw new Error(`search index: ${id} (${lang}) has no ${tag}`);
+    return page.replace(tag, () => marked);
+  }, html.replaceAll("><", "> <")); // <b>10</b><small>min</small> are two words
 }
 
 /** Pagefind reports errors as a list instead of throwing. */
@@ -75,10 +86,14 @@ export async function writeSearchIndexes(outDir, sites) {
           if (route.notFound || (route.article ?? route.commercial)?.langs[route.lang.code].own === false) continue;
           const below = s.folder.slice(folder.length) + route.path.slice(1);
           const html = readFileSync(join(outDir, folder, below, "index.html"), "utf8");
-          checked(await index.addHTMLFile({ url: `/${below}`, content: markPage(html, { id: idOf(s, route), lang: route.lang.code, title: route.title }) }));
+          const content = markPage(html, { id: idOf(s, route), lang: route.lang.code, title: route.title, names: namesOf(s, route) });
+          checked(await index.addHTMLFile({ url: `/${below}`, content }));
         }
       }
-      checked(await index.writeFiles({ outputPath: join(outDir, folder, "pagefind") }));
+      const out = join(outDir, folder, "pagefind");
+      checked(await index.writeFiles({ outputPath: out }));
+      // Pagefind's own search windows: the site has its own.
+      for (const file of readdirSync(out)) if (/^pagefind-(.*ui|highlight)\./.test(file)) rmSync(join(out, file));
     }
   } finally {
     await pagefind.close();

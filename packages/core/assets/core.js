@@ -1,7 +1,7 @@
 // @hostelgames/core – loaded on every page of every game. Progressive enhancement:
 // everything works without it. Light / dark switch, the menus of the top row ("All games" and
 // the language menu: close on outside click or Escape, the language is remembered), consent banner,
-// page links and the service worker that makes the site work offline.
+// opens the search, page links and the service worker that makes the site work offline.
 
 // ---------- Offline ----------
 
@@ -109,6 +109,28 @@ for (const link of document.querySelectorAll(".js-random")) {
     if (!games.length) return;
     event.preventDefault();
     location.href = games[Math.floor(Math.random() * games.length)];
+  });
+}
+
+// ---------- Search ----------
+// The window (components/SearchBox.astro) opens at once, so the keyboard of a phone comes up; search.js and the index
+// follow. Buttons: the magnifier in the top row and the search in the menu "All games".
+
+const searchPopup = document.querySelector(".searchpop");
+
+if (searchPopup) {
+  for (const button of document.querySelectorAll("[data-search-open]")) {
+    button.addEventListener("click", () => {
+      for (const menu of menus) menu.open = false;
+      searchPopup.showModal();
+      searchPopup.querySelector("input").select();
+      import("./search.js").catch(() => (searchPopup.querySelector(".searcherror").hidden = false));
+    });
+  }
+  searchPopup.querySelector(".searchclose").addEventListener("click", () => searchPopup.close());
+  // A click on the dark area around the window closes it; Escape closes it natively.
+  searchPopup.addEventListener("click", (event) => {
+    if (event.target === searchPopup) searchPopup.close();
   });
 }
 
