@@ -1,0 +1,23 @@
+---
+// Search window of every page (games and hub), opened by the magnifier in the top row and the search button of the menu
+// "All games" (SiteHead.astro). core.js opens and closes it; assets/search.js, loaded on first use, fills the list.
+// type="text", as Escape only empties a field of type "search" in some browsers instead of closing the window.
+// Props: search (where to look and in which languages, nav.search() in lib/nav.js).
+const { search } = Astro.props;
+const { lang, nav } = Astro.locals.hg;
+const nt = nav.t(lang.code);
+const texts = { more: nt.navSearchMore, langs: nt.navSearchLangs, box: nt.navSearchHub, count: nt.navSearchCount };
+---
+<dialog class="searchpop" aria-label={nt.navSearch} data-search={JSON.stringify({ ...search, texts })}>
+  <form class="searchbar" role="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="text" placeholder={nt.navSearchPh} aria-label={nt.navSearch} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus>
+    <button type="button" class="searchclose" aria-label={lang.t.shClose} title={lang.t.shClose}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </form>
+  <div class="searchhits"></div>
+  <p class="searchmsg searchnone" hidden>{nt.navSearchNone}</p>
+  <p class="searchmsg searcherror" hidden>{nt.navSearchError}</p>
+  <p class="searchstatus" role="status"></p>
+</dialog>

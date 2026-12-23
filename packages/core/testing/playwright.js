@@ -14,6 +14,7 @@ import { existsSync } from "node:fs";
 import { test as base, expect } from "@playwright/test";
 import { CONTENT_FIELDS, NAMESPACES, SECTION_PAGES } from "../lib/content.js";
 import { SUBPATHS, hasPage, pagesIn } from "../lib/routes.js";
+import { LANGUAGES } from "../lib/languages.js";
 import { nextTargets } from "../lib/next.js";
 
 export { expect };
@@ -43,6 +44,24 @@ const TITLES = { rules: "rulesT", strategy: "strategyT", quickstart: "quickT", m
 const TABS = { rules: "pgRules", strategy: "pgStrategy", quickstart: "pgQuick", more: "navMore", scoresheet: "pgSheet" };
 // Text of an HTML string, as the page shows it.
 const plain = (html = "") => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&").trim();
+
+// A stand-in for the search index (Pagefind), the same for every game: seven pages with the word in the page's language, and in
+// another language the first of them again and one more. Real indexes: the hub's tests and those of a game with its own domain.
+const OTHER = LANGUAGES.find((lang) => lang.code === "fi");
+const PAGEFIND = `
+  const page = (n, lang) => ({ data: async () => ({ url: "/page-" + n + "/", content: "One word there", locations: [1], excerpt: "One <mark>word</mark>", anchors: [{ id: "there", location: 1 }], filters: { lang: [lang] }, meta: { id: "page-" + n, title: "Page " + n } }) });
+  export const options = async () => {}, init = async () => {}, mergeIndex = async () => {}, filters = async () => ({});
+  export const search = async (term, { filters }) => {
+    const [{ lang, not }, where] = filters.all;
+    if (term !== "word" || where?.any) return { results: [] }; // where.any: results of the other domains, in their box
+    if (lang && lang === document.documentElement.lang.toLowerCase()) return { results: [0, 1, 2, 3, 4, 5, 6].map((n) => page(n, lang)) };
+    return { results: not ? [page(0, "${OTHER.code}"), page(7, "${OTHER.code}")] : [] };
+  };`;
+const fakeIndex = (page) =>
+  page.route("**/pagefind/**", (route) => {
+    const headers = { "Access-Control-Allow-Origin": "*" };
+    return route.request().url().includes("pagefind.js") ? route.fulfill({ contentType: "text/javascript", headers, body: PAGEFIND }) : route.fulfill({ contentType: "application/json", headers, body: "{}" });
+  });
 
 /**
  * Pages that show the practice quiz: with assets/quiz.js or questions in the texts
@@ -419,6 +438,78 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
     await expect(popup).toBeHidden();
   });
 
+  test.describe("search", () => {
+    // The service worker would fetch the index past page.route (fakeIndex).
+    test.use({ serviceWorkers: "block" });
+    const lang = languages.find((l) => l.code === "de") ?? languages[0];
+
+    test("opens from the top row and the menu, lists the page's language first", async ({ page }) => {
+      await fakeIndex(page);
+      const asked = [];
+      page.on("request", (request) => request.url().includes("/pagefind/") && asked.push(request.url()));
+      await open(page, lang);
+      const popup = page.locator(".searchpop");
+      await expect(popup).toBeHidden();
+      expect(asked, "nothing of the index before the search is opened").toEqual([]);
+
+      await page.locator(".searchbtn").click();
+      await expect(popup.locator("input")).toBeFocused();
+      await popup.locator("input").fill("word");
+      const results = popup.locator("li a");
+      await expect(results).toHaveCount(6);
+      await expect(results.first()).toHaveAttribute("href", /\/page-0\/#there$/);
+      await expect(results.first().locator("mark")).toHaveText("word");
+      await expect(popup.locator("h3")).toHaveCount(0);
+      // The rest: one more in the page's language, then a page only found in another one – and none twice.
+      await popup.locator(".searchmore").click();
+      await expect(results).toHaveCount(8);
+      await expect(popup.locator("h3")).toHaveCount(1);
+      await expect(results.last().locator(".searchnote")).toHaveText(OTHER.name);
+      await expect(popup.locator(".searchmore")).toBeHidden();
+
+      await popup.locator("input").fill("nothing");
+      await expect(popup.locator(".searchnone")).toBeVisible();
+      await expect(results).toHaveCount(0);
+      await page.keyboard.press("Escape");
+      await expect(popup).toBeHidden();
+
+      await page.locator(".navmenu summary").click();
+      await page.locator(".navsearch").click();
+      await expect(popup).toBeVisible();
+      await expect(page.locator(".navpanel")).toBeHidden();
+      await popup.locator(".searchclose").click();
+      await expect(popup).toBeHidden();
+    });
+
+    test("without network it says so and works again later", async ({ page }) => {
+      const block = (route) => route.abort();
+      await page.route("**/pagefind/**", block);
+      await open(page, lang);
+      const popup = page.locator(".searchpop");
+      await page.locator(".searchbtn").click();
+      await popup.locator("input").fill("word");
+      await expect(popup.locator(".searcherror")).toBeVisible();
+      await page.unroute("**/pagefind/**", block);
+      await fakeIndex(page);
+      await popup.locator("input").press("Enter");
+      await expect(popup.locator("li")).toHaveCount(6);
+      await expect(popup.locator(".searcherror")).toBeHidden();
+    });
+
+    if (game.domain) {
+      test("the index of the build: this game first, with the domain of the hub out of reach", async ({ page }) => {
+        await page.route(/^https:/, (route) => route.abort());
+        await open(page, lang);
+        await page.locator(".searchbtn").click();
+        const popup = page.locator(".searchpop");
+        await popup.locator("input").fill(game.name.slice(0, 4));
+        await expect(popup.locator("li a").first()).toHaveAttribute("href", `${site.pathPrefix}${lang.path.slice(1)}`);
+        await popup.locator("li a").first().click();
+        await expect(popup).toBeHidden();
+      });
+    }
+  });
+
   test.describe("header menu", () => {
     test("“All games” opens the menu, links to the hub and places the theme switch", async ({ page }, info) => {
       const lang = languages.find((l) => l.code === "de") ?? languages[0];
@@ -430,8 +521,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
       await expect(panel).toBeVisible();
       expect(await panel.locator(".navcap").count()).toBeGreaterThanOrEqual(3);
       await expect(panel.locator(".navhub")).toHaveAttribute("href", /^https:\/\/(hostelgames\.com|jankraut\.github\.io\/hostelgames)\/de\/$/);
-      await expect(panel.locator(".navsearch")).toBeHidden();
-      await expect(page.locator(".searchbtn")).toBeHidden();
+      await expect(panel.locator(".navsearch")).toBeVisible();
       const inMenu = info.project.name === "mobile";
       await expect(panel.locator(".themeswitch")).toBeVisible({ visible: inMenu });
       await expect(page.locator(".toptheme .themeswitch")).toBeVisible({ visible: !inMenu });
