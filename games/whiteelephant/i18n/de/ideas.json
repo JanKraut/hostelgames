@@ -1,0 +1,35 @@
+{
+  "tab": "Ideen",
+  "h1": "Geschenkideen",
+  "h1sub": "50-mal Schrott mit Charakter",
+  "sub": "Du stehst vor dem Schrank und weißt nicht, was? Lass dir etwas vorschlagen.",
+  "nav": {
+    "kitchen": "Küche",
+    "cellar": "Keller",
+    "bathroom": "Bad",
+    "office": "Büro",
+    "kids": "Kinderzimmer",
+    "wrap": "Einpacken",
+    "nogo": "Besser nicht"
+  },
+  "backpackNote": "Unterwegs? 20 Dinge, die in jedem Rucksack stecken, stehen beim <a href=\"../backpack/#pack\">Rucksack-Wichteln</a>.",
+  "wrapH": "Schön schlecht einpacken",
+  "wrapLead": "Die Verpackung ist der halbe Spaß. Je weniger man errät, desto besser.",
+  "wrapList": [
+    "<strong>Falsche Größe:</strong> Der Schlüsselanhänger kommt in den Schuhkarton, gepolstert mit Zeitung.",
+    "<strong>Falsches Geräusch:</strong> Eine Handvoll Reis in einer Dose klingt nach etwas Wertvollem.",
+    "<strong>Falsche Hoffnung:</strong> Der Karton vom teuren Kopfhörer, darin ein Topflappen.",
+    "<strong>Zu viel Klebeband:</strong> Wer zehn Minuten braucht, um es zu öffnen, hängt daran."
+  ],
+  "nogoH": "Besser nicht",
+  "nogoLead": "Schrott heißt überflüssig, nicht Müll.",
+  "nogoList": [
+    "<strong>Kaputtes und Schmutziges.</strong> Das gehört in die Tonne, nicht unter den Baum.",
+    "<strong>Geöffnete Kosmetik und abgelaufenes Essen.</strong>",
+    "<strong>Alles, was jemanden bloßstellt.</strong> Personenwaage, Diätbuch und Faltencreme bleiben zu Hause.",
+    "<strong>Lebendiges.</strong> Auch kein Kaktus, der gerade noch so durchhält."
+  ],
+  "ctaRulesH": "Alles eingepackt?",
+  "ctaRulesP": "Das Handy übernimmt ab hier.",
+  "ctaRulesBtn": "Zum Spielleiter"
+}

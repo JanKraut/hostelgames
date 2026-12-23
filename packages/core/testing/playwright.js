@@ -12,8 +12,8 @@
 //            special about the game (graphics, counts of its own lists).
 import { existsSync } from "node:fs";
 import { test as base, expect } from "@playwright/test";
-import { CONTENT_FIELDS, NAMESPACES, SECTION_PAGES } from "../lib/content.js";
-import { SUBPATHS, hasPage, pagesIn } from "../lib/routes.js";
+import { fieldOf, namespaceOf, sectionPagesOf } from "../lib/content.js";
+import { SUBPATHS, hasPage, isOwnPage, pagesIn, subpathOf } from "../lib/routes.js";
 import { LANGUAGES } from "../lib/languages.js";
 import { nextTargets } from "../lib/next.js";
 
@@ -103,7 +103,7 @@ const LEFTOVERS = /undefined|\[object|\{\{|\{%/;
 export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = false }) {
   const game = site.game;
   quiz ??= quizPages(game, languages);
-  const pages = game.pages.map((name) => ({ name, sub: SUBPATHS[name] }));
+  const pages = game.pages.map((name) => ({ name, sub: subpathOf(name) }));
   // The pages a language has (pageLanguages in game.json), and the languages of a page.
   const inLanguage = (lang, list) => list.filter((p) => hasPage(game, p.name, lang.code));
   const offered = (name) => languages.filter((l) => hasPage(game, name, l.code));
@@ -123,7 +123,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
         test(`${lang.code} ${name}: head, menus, texts and links`, async ({ page }) => {
           await open(page, lang, sub);
 
-          const title = lang.t.seo?.[TITLES[name]];
+          const title = lang.t.seo?.[TITLES[name] ?? `${name}T`];
           if (title) await expect(page).toHaveTitle(title);
           await expect(page.locator("html")).toHaveAttribute("lang", lang.htmlLang);
           await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", lang.url + sub);
@@ -149,7 +149,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
           // "Weiter"-Kästen: exactly the pages of lib/next.js, in this order, only once on the page.
           await expect(page.locator("#next-steps")).toHaveCount(1);
           const next = await page.locator("#next-steps .cta a").evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-          expect(next, `${name}: "Weiter"-Kästen`).toEqual(nextTargets(name, pagesIn(game, lang.code)).map((target) => expect.stringMatching(new RegExp(`${lang.path}${SUBPATHS[target]}$`))));
+          expect(next, `${name}: "Weiter"-Kästen`).toEqual(nextTargets(name, pagesIn(game, lang.code)).map((target) => expect.stringMatching(new RegExp(`${lang.path}${subpathOf(target)}$`))));
           if (TOOLS.includes(name)) return;
 
           // Every #link (section bar and texts) leads to an element on the page.
@@ -175,7 +175,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
       if (!target) continue;
       await open(page, lang, sub);
       await page.locator("#next-steps .cta a").first().click();
-      await expect(page, `${name} → ${target}`).toHaveURL(new RegExp(`${site.pathPrefix}${lang.path.slice(1)}${SUBPATHS[target]}$`));
+      await expect(page, `${name} → ${target}`).toHaveURL(new RegExp(`${site.pathPrefix}${lang.path.slice(1)}${subpathOf(target)}$`));
     }
   });
 
@@ -214,18 +214,18 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
             await expect(h1, name).toHaveText(plain(t.h1));
             if (t.quick?.h && (await page.locator(".cheat h2").count())) await expect(page.locator(".cheat h2").first()).toHaveText(plain(t.quick.h));
           } else {
-            const texts = t[NAMESPACES[name]] ?? {};
+            const texts = t[namespaceOf(name)] ?? {};
             await expect(h1, name).toContainText(plain(texts.h1));
-            if (SECTION_PAGES.includes(name)) {
+            if (sectionPagesOf(game).includes(name)) {
               // Section bar = "strategySections" / "moreSections" / "variantsSections" of game.json, labelled <page>.nav.<id>.
-              const sections = game[CONTENT_FIELDS[name]];
+              const sections = game[fieldOf(name)];
               const bar = page.locator('.secnav a[href^="#"]');
-              expect(await bar.evaluateAll((links) => links.map((a) => a.getAttribute("href"))), `section bar = ${CONTENT_FIELDS[name]} in game.json`).toEqual(sections.map((id) => `#${id}`));
-              await expect(bar).toHaveText(sections.map((id) => plain(texts.nav[id])));
+              expect(await bar.evaluateAll((links) => links.map((a) => a.getAttribute("href"))), `section bar = ${fieldOf(name)} in game.json`).toEqual(sections.map((id) => `#${id}`));
+              await expect(bar).toHaveText(sections.map((id) => plain(texts.nav?.[id] ?? t.rules.nav.faq)));
               for (const id of sections) expect(ids, `${name} page: section #${id}`).toContain(id);
               await expect(page.locator('.secnav a[href$="play/"]'), "section bar: no link to the game against bots").toHaveCount(0);
             }
-            if (name === "more") await expect(page.locator("#faq details"), "FAQ: one entry per more.faq").toHaveCount(texts.faq?.length ?? 0);
+            if (name === "more" || isOwnPage(name)) await expect(page.locator("#faq details"), `FAQ: one entry per ${name}.faq`).toHaveCount(texts.faq?.length ?? 0);
             if (Array.isArray(texts.mistakes) && ids.includes("mistakes")) {
               await expect(page.locator("#mistakes li"), "mistakes: one entry per text").toHaveCount(texts.mistakes.length);
             }
@@ -338,7 +338,7 @@ export function siteTests({ languages, site, quiz, redirects, cheatSheetFits = f
         await expect(links).toHaveCount(tabs.length);
         const hrefs = await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")));
         hrefs.forEach((href, i) => expect(href, lang.code).toMatch(at(lang, tabs[i].sub)));
-        const names = tabs.filter((p) => p.name !== "play").map((p) => lang.t[TABS[p.name]]);
+        const names = tabs.filter((p) => p.name !== "play").map((p) => (isOwnPage(p.name) ? lang.t[p.name].tab : lang.t[TABS[p.name]]));
         await expect(page.locator(".pagetabs a:not(.tab-play)")).toHaveText(names);
         // No tab is cut off; the bar scrolls instead.
         const cut = await links.evaluateAll((all) => all.filter((a) => a.scrollWidth > a.clientWidth).map((a) => a.textContent));

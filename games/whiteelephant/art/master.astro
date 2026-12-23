@@ -1,0 +1,17 @@
+---
+// Der Spielleiter im Kopfbereich von „Spielen“ und „Rucksack-Wichteln“: lost aus, würfelt oder zählt das Klauen mit und
+// klingelt zu einer geheimen Zeit. Alle Schritte baut assets/master.js in .gm-screen.
+import { scriptJson } from "@hostelgames/core/view";
+import Presents from "./presents.astro";
+import Backpack from "./backpack.astro";
+const { t, lang, page, figures, withPrefix, assetVersion } = Astro.locals.hg;
+const data = figures.master(t, page);
+const m = data.t;
+---
+<div class="gm" id="master" role="region" aria-label={m.label} data-award={withPrefix(`${lang.path}extras/#award`)}>
+  {page === "backpack" ? <Backpack label={m.artBackpack} /> : <Presents label={m.art} />}
+  <div class="gm-screen js-only"></div>
+  <noscript><p>{t.tools.noJs}</p></noscript>
+  <script type="application/json" id="master-data" is:inline set:html={scriptJson(data)}></script>
+  <script type="module" is:inline src={withPrefix(`/assets/master.js?v=${assetVersion}`)}></script>
+</div>

@@ -1,0 +1,124 @@
+{
+  "h1": "Schrottwichteln",
+  "h1sub": "Regeln, Würfel und Spielleiter fürs Handy",
+  "nav": {
+    "setup": "Vorbereitung",
+    "how-to-play": "So geht’s",
+    "agree": "Vorher klären"
+  },
+  "setupH": "Vorbereitung",
+  "setupLead": "Jeder bringt etwas Kurioses von zu Hause mit. Gekauft wird nichts.",
+  "setupList": [
+    "<strong>Gut einpacken:</strong> ohne Namen und so, dass niemand errät, was drin ist. Zeitung reicht.",
+    "<strong>In den Kreis setzen:</strong> Alle Geschenke kommen in die Mitte.",
+    "<strong>Auslosen, wer anfängt:</strong> Der Spielleiter oben zieht einen Namen oder stellt eine Frage wie „Wer trägt heute den hässlichsten Pulli?“."
+  ],
+  "backpackNote": "Ihr seid unterwegs und habt keinen Keller? Dann spielt <a href=\"backpack/\">Rucksack-Wichteln</a>, die Fassung fürs Hostel.",
+  "playH": "So geht’s",
+  "playLead": "Eine feste Anleitung gibt es nicht. Zwei Fassungen kennen fast alle, und der Spielleiter oben kann beide.",
+  "diceH": "Mit Würfel",
+  "diceP": "Die übliche Fassung in Deutschland: Das Glück verteilt um, bis der Wecker klingelt.",
+  "diceS": [
+    {
+      "h": "Verteilen",
+      "p": "Reihum nimmt sich jeder ein Geschenk aus der Mitte, nur nicht das eigene."
+    },
+    {
+      "h": "Auspacken",
+      "p": "Einer nach dem anderen packt aus und zeigt sein Fundstück. Lachen ist Pflicht, Jammern erlaubt."
+    },
+    {
+      "h": "Würfeln und tauschen",
+      "p": "Stellt einen Wecker auf zehn bis fünfzehn Minuten, den niemand sieht. Bis er klingelt, würfelt ihr reihum, und jede Zahl löst etwas aus."
+    },
+    {
+      "h": "Schluss",
+      "p": "Klingelt der Wecker, behält jeder, was vor ihm liegt."
+    }
+  ],
+  "numbersH": "Was die Zahlen bedeuten",
+  "numbers": [
+    "<strong>Alle nach links:</strong> Jedes Geschenk wandert einen Platz weiter.",
+    "<strong>Alle nach rechts:</strong> dasselbe in die andere Richtung.",
+    "<strong>Gegenüber:</strong> Du tauschst mit der Person, die dir gegenübersitzt.",
+    "<strong>Nichts passiert.</strong> Sag etwas Nettes über dein Geschenk.",
+    "<strong>Schicksal spielen:</strong> Zwei andere tauschen, und du bestimmst, wer.",
+    "<strong>Zugreifen:</strong> Nimm dir, was du willst, und gib deins dafür her."
+  ],
+  "stealH": "Mit Klauen",
+  "stealP": "So spielt man „White Elephant“ in Nordamerika: weniger Zufall, mehr Gemeinheit.",
+  "stealS": [
+    {
+      "h": "Nummern ziehen",
+      "p": "Lost die Reihenfolge aus. Wer die 1 hat, packt als Erstes ein Geschenk aus und zeigt es."
+    },
+    {
+      "h": "Auspacken oder klauen",
+      "p": "Wer dran ist, packt etwas Neues aus oder klaut jemandem ein ausgepacktes Geschenk."
+    },
+    {
+      "h": "Beklaut?",
+      "p": "Dann darfst du sofort selbst auspacken oder klauen, nur nicht dasselbe Geschenk zurück. Der Zug endet, sobald jemand etwas Neues auspackt."
+    },
+    {
+      "h": "Sicher nach dreimal",
+      "p": "Wurde ein Geschenk dreimal geklaut, ist es gesperrt und bleibt, wo es ist."
+    },
+    {
+      "h": "Letzter Tausch",
+      "p": "Wer angefangen hat, hatte keine Auswahl. Dafür darf diese Person ganz am Ende einmal tauschen."
+    }
+  ],
+  "agreeH": "Vorher klären",
+  "agreeLead": "Eine Minute Absprache spart euch den Streit um den Fondue-Topf.",
+  "agreeList": [
+    "<strong>Was gilt als Schrott?</strong> Überflüssig ja, kaputt oder schmutzig nein.",
+    "<strong>Mitnehmen oder nicht?</strong> Entweder nimmt jeder sein Fundstück mit, oder am Ende steht eine Kiste für den Flohmarkt bereit.",
+    "<strong>Nichts aus der Runde:</strong> Was einmal ein Geschenk von jemandem am Tisch war, bleibt zu Hause.",
+    "<strong>Niemanden bloßstellen:</strong> Die Personenwaage ist kein Witz, wenn sie bei der falschen Person landet."
+  ],
+  "varLead": "Dasselbe Prinzip, andere Gemeinheiten:",
+  "variants": [
+    "<strong>Würfelwichteln:</strong> dieselben Regeln mit kleinen, schönen Geschenken statt mit Schrott.",
+    "<strong>Verpackt tauschen:</strong> Erst würfeln und tauschen, dann auspacken. So zählt nur, wie gut jemand eingepackt hat.",
+    "<strong>Links-rechts-Geschichte:</strong> Statt zu würfeln, hört ihr zu. Bei jedem „links“ und „rechts“ wandern die Geschenke. <a href=\"extras/#story\">Zur Geschichte</a>",
+    "<strong>Geheimaufträge:</strong> Jeder bekommt heimlich ein Ziel. So gibt es doch einen Sieger. <a href=\"extras/#missions\">Aufträge verteilen</a>",
+    "<strong>Zwei Geschenke pro Person:</strong> für kleine Runden mit drei oder vier Leuten."
+  ],
+  "faq": [
+    {
+      "q": "Wie viele Leute braucht man fürs Schrottwichteln?",
+      "a": "Mindestens drei, ab vier wird es lustig. Am besten klappt es mit acht bis zwölf."
+    },
+    {
+      "q": "Wie lange dauert das Spiel?",
+      "a": "Zu sechst etwa eine halbe Stunde, zu zwölft eher eine ganze. Der Wecker sorgt dafür, dass irgendwann Schluss ist."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen Wichteln und Schrottwichteln?",
+      "a": "Beim Wichteln zieht jeder einen Namen und kauft dieser Person etwas Kleines. Beim Schrottwichteln kauft niemand etwas, und wer was bekommt, entscheidet das Spiel."
+    },
+    {
+      "q": "Ist White Elephant dasselbe?",
+      "a": "Fast. White Elephant heißt das Spiel auf Englisch, auch Yankee Swap oder Dirty Santa. Dort wird meist geklaut statt gewürfelt."
+    },
+    {
+      "q": "Was, wenn jemand kein Geschenk dabei hat?",
+      "a": "Packt zusammen etwas aus der Wohnung ein, das niemand vermisst. Oder die Person bekommt den Job, alles vorzulesen."
+    },
+    {
+      "q": "Geht das auch per Videoanruf?",
+      "a": "Ja. Jeder hält sein Stück in die Kamera, ein Handy würfelt für alle, und am Ende verschickt ihr die Päckchen oder nur ein Foto davon."
+    },
+    {
+      "q": "Funktioniert der Spielleiter ohne Internet?",
+      "a": "Ja. Wart ihr einmal auf der Seite, läuft er auch auf der Berghütte ohne Netz."
+    }
+  ],
+  "ctaBackpackH": "Gerade unterwegs?",
+  "ctaBackpackP": "Im Hostel verschenkt ihr, was ihr schon viel zu lange mitschleppt.",
+  "ctaBackpackBtn": "Zum Rucksack-Wichteln",
+  "ctaIdeasH": "Noch nichts eingepackt?",
+  "ctaIdeasP": "50 Ideen und ein Generator für den besten Schrott.",
+  "ctaIdeasBtn": "Zu den Geschenkideen"
+}

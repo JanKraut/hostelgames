@@ -88,6 +88,7 @@ Stand der `game.json`-Dateien. Entwürfe (`draft`) gibt es nur in der Vorschau a
 | [Ride the Bus](games/ridethebus/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/ridethebus/) |
 | [Schafkopf](games/schafkopf/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/schafkopf/) |
 | [Shithead](games/shithead/) | Live | https://shitheadgame.de (auch https://hostelgames.com/shitheadgame/) |
+| [White Elephant](games/whiteelephant/) | Entwurf | [Vorschau](https://jankraut.github.io/hostelgames/whiteelephant/) |
 <!-- games:end -->
 
 Die Tabelle entsteht aus den `game.json`-Dateien (`npm run readme`, geprüft von `npm run check`), nicht von Hand ändern.
@@ -252,6 +253,7 @@ Beschreibt das Spiel und ist die einzige Stelle für diese Angaben. Geprüft wir
 | `pages` | `["rules", "strategy", "quickstart", "play"]` | vorhandene Seiten, `rules` immer, `scoresheet` = Online-Spielblock, `play` = Spiel gegen Bots, `more` = „Mehr“ (Spiel, Hostel-Regeln, Regeln für Profis, Spielerzahl, Namen, FAQ), `adults` = Inhalte nur für Erwachsene (Reiter „Ab 18“), `variants` = eigene Varianten-Seite (ohne Reiter, nur zusammen mit `more`). Die Reihenfolge ist auch die der Reiter oben auf der Seite. Muss zu den Dateien des Spiels passen (`figures/rules.astro`, `figures/strategy.astro`, `figures/quickstart.astro`, `pages/scoresheet.astro`, `pages/play.astro`) |
 | `sections` | `[{ "id": "setup", "h": "setupH", "content": [{ "p": "setupP" }] }, …, "variants", "faq", "practice"]` | Abschnitte der Regelseite mit ihrem Inhalt, in der Reihenfolge der Seite und der Abschnittsleiste (Beschriftung `rules.nav.<id>`) – die einzige Stelle, an der sie stehen ([Aufbau](docs/core-components.md#inhalt-der-seiten-gamejson-packagescorelibcontentjs)). Immer `setup`, `how-to-play`, `variants`, `faq`; `scoring` nach `how-to-play`; `practice` = Quiz |
 | `strategySections` | `[{ "id": "principle", "h": "principleH", "content": […] }, …, "mistakes"]` | Abschnitte der Strategieseite mit Inhalt (Beschriftung `strategy.nav.<id>`), nur mit `strategy` in `pages`, keine Mindestanzahl |
+| `<seite>Sections` | `"pages": ["rules", "ideas"]`, `"ideasSections": […]` | eigene Seite eines Spiels: ein Name in `pages`, den der Core nicht kennt (nur Kleinbuchstaben). Adresse `<seite>/`, Texte in `i18n/<code>/<seite>.json` (`tab` = Name im Menü, `h1`, `sub`, `nav.<id>`, `faq` …), Titel `seo.<seite>T`, Sonderfälle in `figures/<seite>.astro` |
 | `moreSections`, `variantsSections`, `adultsSections` | `[{ "id": "about", "h": "aboutH", "content": […] }, …, "faq"]` | dasselbe für die Seiten `more`, `variants` und `adults` (Beschriftung `more.nav.<id>` / `variants.nav.<id>` / `adults.nav.<id>`) |
 | `pageLanguages` | `{ "more": ["en", "de"] }` | optional: Sprachen einer Seite, die noch nicht jede Sprache des Spiels hat (`en` und `de` immer). Die übrigen Sprachen zeigen dafür keinen Reiter und kein hreflang |
 | `quickstart` | `{ "content": [{ "rule": ["ruleH", "rule"], "icon": "4" }, …] }` | Inhalt der Kurzanleitung (Spickzettel), nur mit `quickstart` in `pages` |

@@ -1,0 +1,426 @@
+{
+  "names": {
+    "label": "Wer spielt mit?",
+    "ph": "Name",
+    "add": "Dazu",
+    "remove": "{name} entfernen",
+    "without": "Ohne Namen spielen",
+    "how": "Wie viele seid ihr?",
+    "less": "Eine Person weniger",
+    "more": "Eine Person mehr",
+    "ok": "Übernehmen",
+    "person": "Person {n}",
+    "few": "Tragt mindestens drei Namen ein oder spielt ohne Namen.",
+    "full": "Mehr als 20 passen nicht in den Kreis.",
+    "clear": "Alle Namen löschen"
+  },
+  "noJs": "Für diese Funktion braucht die Seite JavaScript. Die Regeln weiter unten gelten auch ohne.",
+  "master": {
+    "label": "Spielleiter",
+    "way": "dice",
+    "art": "Schief eingepackte Geschenke, aus einem schaut ein Lampenschirm",
+    "artBackpack": "Ein Reiserucksack, daneben zwei in Landkarten gewickelte Päckchen",
+    "startP": "Setzt euch in den Kreis, die Geschenke kommen in die Mitte.",
+    "go": "Los geht’s",
+    "back": "Einen Schritt zurück",
+    "restart": "Neu anfangen",
+    "wayH": "Wie wollt ihr tauschen?",
+    "wayDice": "Würfeln",
+    "waySteal": "Klauen",
+    "wayDiceP": "Das Handy würfelt und sagt an. Ein geheimer Wecker beendet das Spiel.",
+    "wayStealP": "Auspacken oder klauen, wie bei „White Elephant“. Das Handy zählt mit und sperrt ein Geschenk, wenn es oft genug geklaut wurde.",
+    "moodH": "Wie gemein wird es?",
+    "moodNice": "Brav",
+    "moodNormal": "Normal",
+    "moodMean": "Fies",
+    "clockH": "Wann klingelt der Wecker?",
+    "clockShort": "in 5 bis 8 Minuten",
+    "clockLong": "in 10 bis 15 Minuten",
+    "limitH": "Wann ist ein Geschenk sicher?",
+    "limit2": "nach 2-mal Klauen",
+    "limit3": "nach 3-mal Klauen",
+    "firstH": "Wer fängt an?",
+    "firstP": "Es beginnt, {who}. Tippt auf den Namen.",
+    "firstNew": "Andere Frage",
+    "firstDraw": "Auslosen",
+    "first": [
+      "wer heute den hässlichsten Pulli trägt",
+      "wer zuletzt etwas weggeworfen hat",
+      "wer heute die weiteste Anreise hatte",
+      "wer das älteste Handy besitzt",
+      "wer die meisten ungelesenen Nachrichten hat",
+      "wer gerade die kältesten Hände hat",
+      "wer sein Geschenk am schlechtesten eingepackt hat",
+      "wer am längsten auf einem Ton summen kann"
+    ],
+    "takeH": "Nehmt euch ein Geschenk",
+    "takeP": "Reihum in dieser Reihenfolge, nur nicht das eigene. Noch nicht auspacken!",
+    "takeBtn": "Alle haben eins",
+    "openWho": "{name} packt aus",
+    "open": [
+      "Rate zuerst, was drin ist. Schütteln ist erlaubt.",
+      "Sag, wo es bei dir zu Hause stehen wird.",
+      "Erfinde, wem es früher gehört hat.",
+      "Bedank dich, als hättest du es dir genau so gewünscht.",
+      "Nenne drei Dinge, für die man es noch benutzen kann.",
+      "Beschreib es, als stünde es im Museum."
+    ],
+    "nextName": "Weiter zu {name}",
+    "swapBtn": "Tauschen beginnt",
+    "clockP": "Der Wecker läuft. Wann er klingelt, weiß niemand.",
+    "turnH": "Du bist dran",
+    "roll": "Würfeln",
+    "stop": "Schon jetzt Schluss machen",
+    "nice": [
+      {
+        "h": "Alle nach links",
+        "p": "Alle Geschenke wandern einen Platz nach links."
+      },
+      {
+        "h": "Alle nach rechts",
+        "p": "Alle Geschenke wandern einen Platz nach rechts."
+      },
+      {
+        "h": "Gegenüber",
+        "p": "Tausche mit der Person, die dir gegenübersitzt."
+      },
+      {
+        "h": "Nichts passiert",
+        "p": "Schau dein Geschenk lange an und sag etwas Nettes darüber."
+      },
+      {
+        "h": "Wer will?",
+        "p": "Frag in die Runde, wer freiwillig mit dir tauscht. Nein sagen ist erlaubt."
+      },
+      {
+        "h": "Wunschtausch",
+        "p": "Such dir ein Geschenk aus und mach ein gutes Angebot."
+      }
+    ],
+    "normal": [
+      {
+        "h": "Alle nach links",
+        "p": "Alle Geschenke wandern einen Platz nach links."
+      },
+      {
+        "h": "Alle nach rechts",
+        "p": "Alle Geschenke wandern einen Platz nach rechts."
+      },
+      {
+        "h": "Gegenüber",
+        "p": "Tausche mit der Person, die dir gegenübersitzt."
+      },
+      {
+        "h": "Nichts passiert",
+        "p": "Schau dein Geschenk lange an und sag etwas Nettes darüber."
+      },
+      {
+        "h": "Schicksal spielen",
+        "p": "Zwei andere tauschen ihre Geschenke. Du bestimmst, wer."
+      },
+      {
+        "h": "Zugreifen",
+        "p": "Nimm dir das Geschenk, das du willst. Dafür gibst du deins ab."
+      }
+    ],
+    "mean": [
+      {
+        "h": "Zwei nach links",
+        "p": "Alle Geschenke wandern zwei Plätze nach links."
+      },
+      {
+        "h": "Zwei nach rechts",
+        "p": "Alle Geschenke wandern zwei Plätze nach rechts."
+      },
+      {
+        "h": "Zwangstausch",
+        "p": "Wer links von dir sitzt, tauscht mit dir. Ihr werdet nicht gefragt."
+      },
+      {
+        "h": "Schicksal spielen",
+        "p": "Zwei andere tauschen ihre Geschenke. Du bestimmst, wer."
+      },
+      {
+        "h": "Doppelt",
+        "p": "Tausche zweimal hintereinander mit zwei verschiedenen Leuten."
+      },
+      {
+        "h": "Zugreifen",
+        "p": "Nimm dir das Geschenk, das du willst. Dafür gibst du deins ab."
+      }
+    ],
+    "event": "Ereignis!",
+    "events": [
+      {
+        "h": "Stromausfall",
+        "p": "Alle Geschenke in die Mitte. Licht aus! Nach zehn Sekunden greift sich jeder eins."
+      },
+      {
+        "h": "Teleshopping",
+        "p": "Verkaufe dein Geschenk in 30 Sekunden. {task} Wer es danach haben will, tauscht mit dir."
+      },
+      {
+        "h": "Zollkontrolle",
+        "p": "Zeig dein Geschenk vor. Wer rechts von dir sitzt, darf es beschlagnahmen und gibt dir dafür das eigene."
+      },
+      {
+        "h": "Versicherung",
+        "p": "Dein Geschenk ist sicher, bis du wieder dran bist. Niemand darf es dir wegnehmen."
+      },
+      {
+        "h": "Duell",
+        "p": "Schere, Stein, Papier gegen die Person links von dir. Wer gewinnt, sucht sich eins der beiden Geschenke aus."
+      },
+      {
+        "h": "Wanderpokal",
+        "p": "Alle zeigen auf das hässlichste Geschenk. Du tauschst dagegen, ob du willst oder nicht."
+      },
+      {
+        "h": "Tickende Bombe",
+        "p": "Gib dein Geschenk nach links weiter, immer im Kreis. Wer es beim Knall in der Hand hält, tauscht mit dir."
+      }
+    ],
+    "shop": [
+      "Sag mindestens dreimal: „Aber das ist noch nicht alles!“",
+      "Erkläre, warum jeder Haushalt zwei davon braucht.",
+      "Verkaufe es als seltene Antiquität.",
+      "Verkaufe es, ohne zu verraten, was es ist.",
+      "Flüstere, als wäre es verboten.",
+      "Verkaufe es jemandem, der noch nie auf der Erde war."
+    ],
+    "dark": "Licht aus",
+    "darkP": "Greif dir ein Geschenk!",
+    "shopBtn": "30 Sekunden starten",
+    "left": "Noch {n} Sekunden",
+    "timeUp": "Die Zeit ist um!",
+    "stealFirstH": "Pack ein Geschenk aus",
+    "stealFirstP": "Du bist die Nummer 1. Zeig allen, was drin ist.",
+    "unwrapped": "Ausgepackt",
+    "stealH": "Auspacken oder klauen?",
+    "stealP": "Noch {n} eingepackt.",
+    "robbedH": "{name}, du wurdest beklaut!",
+    "robbedP": "Pack etwas Neues aus oder klau selbst. Nur nicht dasselbe zurück.",
+    "unwrap": "Neues Geschenk auspacken",
+    "stealFrom": "Klauen:",
+    "owner": "liegt bei {name}",
+    "stolen0": "noch nie geklaut",
+    "stolen1": "einmal geklaut",
+    "stolenN": "{n}-mal geklaut",
+    "safe": "sicher",
+    "justNow": "gerade weg, nicht sofort zurück",
+    "whatH": "Was ist es?",
+    "whatP": "Ein Wort reicht, dann findet ihr es in der Liste wieder.",
+    "whatPh": "Fondue-Set",
+    "whatBtn": "Weiter",
+    "gift": "Geschenk {n}",
+    "finalH": "Letzter Tausch",
+    "finalP": "{name} hatte am Anfang keine Auswahl und darf deshalb jetzt einmal tauschen.",
+    "keep": "Ich behalte meins",
+    "endWho": "Der Wecker klingelt",
+    "endH": "Schluss! Jeder behält, was vor ihm liegt.",
+    "endStealWho": "Geschafft",
+    "endP": "Jetzt noch der <strong>Goldene Müllsack</strong>: Auf drei zeigen alle auf das schlimmste Geschenk. Wer hat gewonnen?",
+    "again": "Neue Runde",
+    "listH": "Das nehmt ihr mit"
+  },
+  "backpack": {
+    "startP": "Setzt euch in den Kreis, die Päckchen kommen in die Mitte.",
+    "first": [
+      "wer heute am weitesten gereist ist",
+      "wer am längsten unterwegs ist",
+      "wer zuletzt im falschen Bus saß",
+      "wer die meisten Stempel im Pass hat",
+      "wer heute zuletzt aufgestanden ist",
+      "wessen Rucksack am schwersten ist",
+      "wer das obere Bett hat",
+      "wer am längsten nicht zu Hause angerufen hat"
+    ],
+    "open": [
+      "Wer hat es mitgebracht? Erzähl, wo du es herhast.",
+      "Wer hat es mitgebracht? Verrate, wie viele Länder es schon gesehen hat.",
+      "Rate zuerst, wem in der Runde es gehört hat.",
+      "Wer hat es mitgebracht? Gesteh, warum du es so lange behalten hast.",
+      "Sag, wohin es mit dir als Nächstes reist.",
+      "Erfinde, was dieses Ding im letzten Hostel erlebt hat."
+    ],
+    "events": [
+      {
+        "h": "Stromausfall im Schlafsaal",
+        "p": "Alle Päckchen in die Mitte. Licht aus! Nach zehn Sekunden greift sich jeder eins."
+      },
+      {
+        "h": "Strandverkauf",
+        "p": "Verkaufe dein Ding 30 Sekunden lang wie jemand am Strand. {task} Wer es danach haben will, tauscht mit dir."
+      },
+      {
+        "h": "Grenzkontrolle",
+        "p": "Zeig vor, was du dabeihast. Wer rechts von dir sitzt, darf es beschlagnahmen und gibt dir dafür das eigene."
+      },
+      {
+        "h": "Reiseversicherung",
+        "p": "Dein Ding ist sicher, bis du wieder dran bist. Niemand darf es dir wegnehmen."
+      },
+      {
+        "h": "Überbucht",
+        "p": "Schere, Stein, Papier gegen die Person links von dir. Wer gewinnt, sucht sich eins der beiden Dinge aus."
+      },
+      {
+        "h": "Nachtbus",
+        "p": "Alle stehen auf und rücken zwei Plätze nach rechts. Die Dinge bleiben liegen."
+      },
+      {
+        "h": "Letzter Aufruf",
+        "p": "Gib dein Ding nach links weiter, immer im Kreis. Wer es beim Knall in der Hand hält, tauscht mit dir."
+      }
+    ],
+    "whatPh": "Elefantenhose",
+    "endP": "Jetzt noch der <strong>Goldene Rucksack</strong>: Wer hatte die beste Geschichte zu seinem Ding? Auf drei zeigen alle auf eine Person."
+  },
+  "alarm": {
+    "tap": "Eure Runde läuft noch. Tippt einmal hierhin, dann hört ihr den Wecker auch auf dieser Seite.",
+    "run": "Eure Runde läuft noch. Der Wecker klingelt auch hier.",
+    "rang": "Der Wecker hat geklingelt! Jeder behält, was er hat.",
+    "back": "Zum Spiel"
+  },
+  "bomb": {
+    "start": "Bombe zünden",
+    "stop": "Entschärfen",
+    "ready": "Bereit?",
+    "tick": "Weitergeben!",
+    "boom": "Bumm!",
+    "boomP": "Wer das Geschenk hält, behält es.",
+    "again": "Noch einmal",
+    "note": "Sie geht nach 15 bis 45 Sekunden hoch. Macht den Ton an."
+  },
+  "story": {
+    "pick": "Welche Geschichte?",
+    "next": "Weiter ({n} von {total})",
+    "done": "Von vorn",
+    "voice": "Handy liest vor",
+    "hint": "Mit euren Namen wird es lustiger. Tragt sie beim Spielleiter oder unten bei den Geheimaufträgen ein.",
+    "names": [
+      "Ana",
+      "Ben",
+      "Chris"
+    ],
+    "end": "Ende! Jeder packt aus, was er in der Hand hält.",
+    "titles": [
+      "Heiligabend im Keller",
+      "Eine Nacht im Hostel"
+    ],
+    "junk": [
+      "Am 24. Dezember suchte {a} ganz [l:links] im Keller nach einem Geschenk.",
+      "[r:Rechts] neben der Waschmaschine stand etwas unter einer Decke.",
+      "{b} rief von oben: „Nicht das [l:linke] Regal, nimm das [r:rechte]!“",
+      "Also schob {a} erst die Kiste nach [l:links] und dann den Schlitten nach [r:rechts].",
+      "Da fiel von [r:rechts] ein Fondue-Set herunter und rollte nach [l:links].",
+      "{c} kam die Treppe herunter und trat mit dem [l:linken] Fuß in einen Karton voller Kabel.",
+      "„Das passiert mir jedes Jahr“, sagte {c} und hielt sich [r:rechts] am Geländer fest.",
+      "Im Karton lag, gleich [l:links] neben den Kabeln, ein singender Plastikfisch.",
+      "Er sang. Niemand fand den Ausschalter, weder [l:links] noch [r:rechts].",
+      "{a} klopfte [r:rechts] auf den Fisch, {b} klopfte [l:links], und der Fisch sang lauter.",
+      "Sie wickelten ihn in Zeitung, banden die Schleife [l:links] und stellten ihn [r:rechts] auf den Stapel.",
+      "Um Mitternacht lag er unter dem Baum, ganz [r:rechts], und summte leise. Frohe Weihnachten!"
+    ],
+    "backpack": [
+      "{a} kam nachts im Hostel an. Das Zimmer war am Ende des Gangs [l:links].",
+      "Es war stockdunkel, und der Lichtschalter war nicht [r:rechts], wo er hingehörte.",
+      "{a} tastete sich am [l:linken] Bett entlang und stieß [r:rechts] gegen einen Rucksack.",
+      "„Mein Fuß!“, rief {b} von [r:rechts] oben.",
+      "{a} entschuldigte sich nach [r:rechts] und drehte sich dabei nach [l:links].",
+      "Dort hing das Handtuch von {c}, noch nass, genau [l:links] vor der Nase.",
+      "{c} wachte auf und leuchtete mit der Taschenlampe erst nach [l:links], dann nach [r:rechts].",
+      "Im Licht lag [r:rechts] auf dem Boden eine Tüte Chips, und jemand trat mit [l:links] hinein.",
+      "Jetzt waren alle wach. {b} teilte die Reste nach [l:links] und {c} nach [r:rechts] aus.",
+      "Um drei Uhr spielten sie Karten, immer [l:links] herum.",
+      "Am Morgen stand {a} auf der [r:rechten] Seite auf und merkte: Es war das falsche Zimmer.",
+      "Das richtige lag gegenüber, gleich [r:rechts]. {a} blieb trotzdem."
+    ]
+  },
+  "missions": {
+    "deal": "Aufträge verteilen",
+    "give": "Handy an {name} geben",
+    "show": "Ich bin {name}, zeigen",
+    "hide": "Gemerkt, verdecken",
+    "doneP": "Alle haben einen Auftrag. Spielt jetzt eure Runde und löst am Ende hier auf.",
+    "reveal": "Aufträge auflösen",
+    "revealP": "Wer hat es geschafft? Bei Gleichstand gewinnt, wer die längste Geschichte dazu erzählt.",
+    "again": "Neu verteilen",
+    "list": [
+      "Am Ende liegt etwas Rundes vor dir.",
+      "Am Ende hast du das zurück, was du selbst mitgebracht hast.",
+      "Am Ende liegt etwas vor dir, das Strom braucht.",
+      "Bring jemanden dazu, „Das ist ja praktisch“ zu sagen.",
+      "Überrede jemanden, freiwillig mit dir zu tauschen.",
+      "Das schwerste Geschenk der Runde gehört am Ende dir.",
+      "Das kleinste Geschenk der Runde gehört am Ende dir.",
+      "Erfinde eine berühmte Vorbesitzerin, und jemand glaubt dir.",
+      "Am Ende liegt etwas Rotes vor dir.",
+      "Lobe dreimal dasselbe Geschenk, ohne dass es auffällt.",
+      "Am Ende hast du etwas, das man in der Küche benutzt.",
+      "Hatte dein Geschenk mindestens drei verschiedene Besitzer? Dann hast du gewonnen.",
+      "Bring die Person rechts von dir dazu, dein Geschenk anzufassen.",
+      "Am Ende liegt etwas aus Stoff vor dir.",
+      "Sag viermal „interessant“, und niemand fragt nach."
+    ]
+  },
+  "bingo": {
+    "new": "Neue Karte",
+    "win": "Bingo! Du darfst einmal mit jemandem tauschen.",
+    "list": [
+      "Duftkerze",
+      "Firmentasse",
+      "Fondue-Set",
+      "Kerzen­ständer",
+      "Buch mit Widmung",
+      "Kabel ohne Gerät",
+      "Porzellan­tier",
+      "Kochbuch",
+      "DVD",
+      "Weihnachts­deko",
+      "Leerer Bilder­rahmen",
+      "Schlüssel­anhänger",
+      "Vase",
+      "Küchen­helfer für eine Aufgabe",
+      "Spiel, dem Teile fehlen",
+      "Urlaubs­souvenir",
+      "Kuscheltier",
+      "Badesalz",
+      "Werbe­geschenk",
+      "Selbst gebastelt",
+      "Etwas mit Katzen",
+      "Schal",
+      "Alter Kalender",
+      "Teelicht­halter"
+    ]
+  },
+  "award": {
+    "which": "Welcher Preis?",
+    "bag": "Goldener Müllsack",
+    "pack": "Goldener Rucksack",
+    "who": "Wer hat gewonnen?",
+    "whoPh": "Ana",
+    "what": "Mit welchem Prachtstück?",
+    "whatPh": "singender Plastikfisch",
+    "ugly": "Wie hässlich?",
+    "use": "Wie nutzlos?",
+    "dust": "Wie verstaubt?",
+    "btn": "Urkunde ausstellen",
+    "share": "Teilen",
+    "save": "Bild speichern",
+    "title": "Urkunde",
+    "line": "hat sich dieses Prachtstück gesichert:",
+    "value": "amtlicher Schrottwert",
+    "nobody": "Unbekannt",
+    "nothing": "Ding ohne Namen",
+    "alt": "Urkunde für {who}: {what}, Schrottwert {n} Prozent",
+    "top": "Sondermüll mit Charakter",
+    "mid": "Findet garantiert ein neues Zuhause",
+    "low": "Fast zu schade zum Wichteln"
+  },
+  "gen": {
+    "label": "Ideen-Generator",
+    "where": "Wo suchst du?",
+    "btn": "Noch eine Idee"
+  }
+}

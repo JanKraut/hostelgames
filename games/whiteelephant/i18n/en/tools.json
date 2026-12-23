@@ -1,0 +1,426 @@
+{
+  "names": {
+    "label": "Who is playing?",
+    "ph": "Name",
+    "add": "Add",
+    "remove": "Remove {name}",
+    "without": "Play without names",
+    "how": "How many are you?",
+    "less": "One person fewer",
+    "more": "One person more",
+    "ok": "Use this",
+    "person": "Person {n}",
+    "few": "Enter at least three names or play without names.",
+    "full": "No more than 20 people fit into the circle.",
+    "clear": "Delete all names"
+  },
+  "noJs": "This feature needs JavaScript. The rules further down work without it.",
+  "master": {
+    "label": "Game host",
+    "way": "steal",
+    "art": "Badly wrapped presents, with a lampshade sticking out of one of them",
+    "artBackpack": "A travel backpack next to two parcels wrapped in maps",
+    "startP": "Sit in a circle, the presents go in the middle.",
+    "go": "Let’s go",
+    "back": "One step back",
+    "restart": "Start again",
+    "wayH": "How do you want to swap?",
+    "wayDice": "Roll a die",
+    "waySteal": "Steal",
+    "wayDiceP": "Your phone rolls and says what happens. A secret alarm ends the game.",
+    "wayStealP": "Unwrap or steal, the classic White Elephant. Your phone keeps count and locks a present once it has been stolen often enough.",
+    "moodH": "How mean will it get?",
+    "moodNice": "Nice",
+    "moodNormal": "Normal",
+    "moodMean": "Mean",
+    "clockH": "When does the alarm ring?",
+    "clockShort": "in 5 to 8 minutes",
+    "clockLong": "in 10 to 15 minutes",
+    "limitH": "When is a present safe?",
+    "limit2": "after 2 steals",
+    "limit3": "after 3 steals",
+    "firstH": "Who goes first?",
+    "firstP": "The first player is {who}. Tap the name.",
+    "firstNew": "Another question",
+    "firstDraw": "Draw lots",
+    "first": [
+      "whoever is wearing the ugliest jumper today",
+      "whoever threw something away most recently",
+      "whoever travelled the furthest today",
+      "whoever owns the oldest phone",
+      "whoever has the most unread messages",
+      "whoever has the coldest hands right now",
+      "whoever did the worst wrapping job",
+      "whoever can hum one note for the longest"
+    ],
+    "takeH": "Take a present each",
+    "takeP": "One after another in this order, just not your own. Don’t unwrap yet!",
+    "takeBtn": "Everyone has one",
+    "openWho": "{name} unwraps",
+    "open": [
+      "First guess what is inside. Shaking is allowed.",
+      "Say where it will stand in your home.",
+      "Make up who it used to belong to.",
+      "Say thank you as if it were exactly what you wanted.",
+      "Name three things you could still use it for.",
+      "Describe it as if it were in a museum."
+    ],
+    "nextName": "On to {name}",
+    "swapBtn": "Start swapping",
+    "clockP": "The alarm is running. Nobody knows when it will ring.",
+    "turnH": "It’s your turn",
+    "roll": "Roll",
+    "stop": "Stop the round now",
+    "nice": [
+      {
+        "h": "All to the left",
+        "p": "All the presents move one seat to the left."
+      },
+      {
+        "h": "All to the right",
+        "p": "All the presents move one seat to the right."
+      },
+      {
+        "h": "Across",
+        "p": "Swap with the person sitting opposite you."
+      },
+      {
+        "h": "Nothing happens",
+        "p": "Take a long look at your present and say something nice about it."
+      },
+      {
+        "h": "Any takers?",
+        "p": "Ask the group who would like to swap with you. Saying no is allowed."
+      },
+      {
+        "h": "Dream swap",
+        "p": "Pick a present and make a good offer."
+      }
+    ],
+    "normal": [
+      {
+        "h": "All to the left",
+        "p": "All the presents move one seat to the left."
+      },
+      {
+        "h": "All to the right",
+        "p": "All the presents move one seat to the right."
+      },
+      {
+        "h": "Across",
+        "p": "Swap with the person sitting opposite you."
+      },
+      {
+        "h": "Nothing happens",
+        "p": "Take a long look at your present and say something nice about it."
+      },
+      {
+        "h": "Play fate",
+        "p": "Two others swap their presents. You decide who."
+      },
+      {
+        "h": "Help yourself",
+        "p": "Take the present you want. You give yours in return."
+      }
+    ],
+    "mean": [
+      {
+        "h": "Two to the left",
+        "p": "All the presents move two seats to the left."
+      },
+      {
+        "h": "Two to the right",
+        "p": "All the presents move two seats to the right."
+      },
+      {
+        "h": "Forced swap",
+        "p": "Whoever sits on your left swaps with you. Nobody asks you."
+      },
+      {
+        "h": "Play fate",
+        "p": "Two others swap their presents. You decide who."
+      },
+      {
+        "h": "Double",
+        "p": "Swap twice in a row with two different people."
+      },
+      {
+        "h": "Help yourself",
+        "p": "Take the present you want. You give yours in return."
+      }
+    ],
+    "event": "Event!",
+    "events": [
+      {
+        "h": "Power cut",
+        "p": "All the presents go in the middle. Lights out! After ten seconds, everyone grabs one."
+      },
+      {
+        "h": "Shopping channel",
+        "p": "Sell your present in 30 seconds. {task} Whoever wants it afterwards swaps with you."
+      },
+      {
+        "h": "Customs check",
+        "p": "Show your present. Whoever sits on your right may confiscate it and gives you theirs in return."
+      },
+      {
+        "h": "Insurance",
+        "p": "Your present is safe until your next turn. Nobody may take it from you."
+      },
+      {
+        "h": "Duel",
+        "p": "Rock, paper, scissors against the person on your left. The winner picks one of your two presents."
+      },
+      {
+        "h": "Challenge cup",
+        "p": "Everyone points at the ugliest present. You swap yours for it, like it or not."
+      },
+      {
+        "h": "Ticking bomb",
+        "p": "Pass your present to the left, round and round. Whoever holds it at the bang swaps with you."
+      }
+    ],
+    "shop": [
+      "Say “But wait, there’s more!” at least three times.",
+      "Explain why every household needs two of them.",
+      "Sell it as a rare antique.",
+      "Sell it without saying what it is.",
+      "Whisper as if it were forbidden.",
+      "Sell it to someone who has never been to Earth."
+    ],
+    "dark": "Lights out",
+    "darkP": "Grab a present!",
+    "shopBtn": "Start 30 seconds",
+    "left": "{n} seconds left",
+    "timeUp": "Time is up!",
+    "stealFirstH": "Unwrap a present",
+    "stealFirstP": "You are number 1. Show everyone what is inside.",
+    "unwrapped": "Unwrapped",
+    "stealH": "Unwrap or steal?",
+    "stealP": "{n} still wrapped.",
+    "robbedH": "{name}, you have been robbed!",
+    "robbedP": "Unwrap something new or steal from someone else. Just not the same one back.",
+    "unwrap": "Unwrap a new present",
+    "stealFrom": "Steal:",
+    "owner": "held by {name}",
+    "stolen0": "never stolen",
+    "stolen1": "stolen once",
+    "stolenN": "stolen {n} times",
+    "safe": "safe",
+    "justNow": "just taken, not back right away",
+    "whatH": "What is it?",
+    "whatP": "One word is enough, so that you can find it in the list.",
+    "whatPh": "Fondue set",
+    "whatBtn": "Next",
+    "gift": "Present {n}",
+    "finalH": "Final swap",
+    "finalP": "{name} had nothing to choose from at the start and may therefore swap once now.",
+    "keep": "I’ll keep mine",
+    "endWho": "The alarm is ringing",
+    "endH": "Stop! Everyone keeps what is in front of them.",
+    "endStealWho": "All done",
+    "endP": "One more thing, the <strong>Golden Bin Bag</strong>: on three, everyone points at the worst present. Who won?",
+    "again": "New round",
+    "listH": "This is what you take home"
+  },
+  "backpack": {
+    "startP": "Sit in a circle, the parcels go in the middle.",
+    "first": [
+      "whoever travelled the furthest today",
+      "whoever has been on the road the longest",
+      "whoever was last on the wrong bus",
+      "whoever has the most stamps in their passport",
+      "whoever got up last today",
+      "whoever has the heaviest backpack",
+      "whoever has the top bunk",
+      "whoever hasn’t called home for the longest"
+    ],
+    "open": [
+      "Who brought it? Tell us where you got it.",
+      "Who brought it? Reveal how many countries it has seen.",
+      "First guess who in the group it belonged to.",
+      "Who brought it? Confess why you kept it for so long.",
+      "Say where it will travel with you next.",
+      "Make up what this thing went through in its last hostel."
+    ],
+    "events": [
+      {
+        "h": "Power cut in the dorm",
+        "p": "All the parcels go in the middle. Lights out! After ten seconds, everyone grabs one."
+      },
+      {
+        "h": "Beach vendor",
+        "p": "Sell your thing for 30 seconds like someone on a beach. {task} Whoever wants it afterwards swaps with you."
+      },
+      {
+        "h": "Border control",
+        "p": "Show what you are carrying. Whoever sits on your right may confiscate it and gives you theirs in return."
+      },
+      {
+        "h": "Travel insurance",
+        "p": "Your thing is safe until your next turn. Nobody may take it from you."
+      },
+      {
+        "h": "Overbooked",
+        "p": "Rock, paper, scissors against the person on your left. The winner picks one of your two things."
+      },
+      {
+        "h": "Night bus",
+        "p": "Everyone gets up and moves two seats to the right. The things stay where they are."
+      },
+      {
+        "h": "Last call",
+        "p": "Pass your thing to the left, round and round. Whoever holds it at the bang swaps with you."
+      }
+    ],
+    "whatPh": "Elephant trousers",
+    "endP": "One more thing, the <strong>Golden Backpack</strong>: who had the best story about their thing? On three, everyone points at one person."
+  },
+  "alarm": {
+    "tap": "Your round is still going. Tap here once and you will hear the alarm on this page too.",
+    "run": "Your round is still going. The alarm rings here too.",
+    "rang": "The alarm has gone off! Everyone keeps what they have.",
+    "back": "To the game"
+  },
+  "bomb": {
+    "start": "Light the bomb",
+    "stop": "Defuse it",
+    "ready": "Ready?",
+    "tick": "Pass it on!",
+    "boom": "Boom!",
+    "boomP": "Whoever holds the present keeps it.",
+    "again": "Once more",
+    "note": "It goes off after 15 to 45 seconds. Turn your sound on."
+  },
+  "story": {
+    "pick": "Which story?",
+    "next": "Next ({n} of {total})",
+    "done": "From the start",
+    "voice": "Phone reads aloud",
+    "hint": "It is funnier with your own names. Enter them in the game host or below under secret missions.",
+    "names": [
+      "Ana",
+      "Ben",
+      "Chris"
+    ],
+    "end": "The end! Everyone unwraps what they are holding.",
+    "titles": [
+      "Christmas Eve in the cellar",
+      "A night at the hostel"
+    ],
+    "junk": [
+      "On Christmas Eve, {a} went looking for a present in the [l:left] corner of the cellar.",
+      "Something was standing under a blanket, [r:right] next to the washing machine.",
+      "{b} shouted from upstairs: “Not the [l:left] shelf, take the [r:right] one!”",
+      "So {a} pushed the box to the [l:left] and then the sledge to the [r:right].",
+      "A fondue set fell down from the [r:right] and rolled off to the [l:left].",
+      "{c} came down the stairs and put a [l:left] foot into a box full of cables.",
+      "“This happens to me every year,” said {c} and held on to the rail on the [r:right].",
+      "In the box, just [l:left] of the cables, lay a singing plastic fish.",
+      "It sang. Nobody found the switch, neither on the [l:left] nor on the [r:right].",
+      "{a} tapped the fish on the [r:right], {b} tapped it on the [l:left], and the fish sang louder.",
+      "They wrapped it in newspaper, tied the bow on the [l:left] and put it [r:right] on top of the pile.",
+      "At midnight it lay under the tree, on the far [r:right], humming quietly. Merry Christmas!"
+    ],
+    "backpack": [
+      "{a} got to the hostel at night. The room was at the end of the hall on the [l:left].",
+      "It was pitch dark, and the light switch was not on the [r:right], where it belonged.",
+      "{a} felt the way along the [l:left] bed and bumped into a backpack on the [r:right].",
+      "“My foot!” shouted {b} from the top bunk on the [r:right].",
+      "{a} said sorry to the [r:right] while turning to the [l:left].",
+      "The towel of {c} was hanging there, still wet, on the [l:left].",
+      "{c} woke up and pointed a torch first to the [l:left], then to the [r:right].",
+      "On the floor on the [r:right] was a bag of crisps, and somebody’s [l:left] foot went into it.",
+      "Now everyone was awake. {b} handed out the crumbs to the [l:left] and {c} to the [r:right].",
+      "At three in the morning they were playing cards, always going round to the [l:left].",
+      "In the morning, {a} got up on the [r:right] side of the bed and noticed: it was the wrong room.",
+      "The correct one was across the hall, just on the [r:right]. {a} stayed anyway."
+    ]
+  },
+  "missions": {
+    "deal": "Hand out missions",
+    "give": "Pass the phone to {name}",
+    "show": "I am {name}, show me",
+    "hide": "Got it, hide it",
+    "doneP": "Everyone has a mission. Now play your round and come back here at the end.",
+    "reveal": "Reveal the missions",
+    "revealP": "Who did it? If there is a tie, the longest story about it wins.",
+    "again": "Hand out again",
+    "list": [
+      "At the end, something round is in front of you.",
+      "At the end, you have back what you brought yourself.",
+      "At the end, something that needs electricity is in front of you.",
+      "Get someone to say “That’s actually quite handy”.",
+      "Persuade someone to swap with you of their own free will.",
+      "The heaviest present of the round is yours at the end.",
+      "The smallest present of the round is yours at the end.",
+      "Make up a famous previous owner, and someone believes you.",
+      "At the end, something red is in front of you.",
+      "Praise the same present three times without anyone noticing.",
+      "At the end, you have something that is used in a kitchen.",
+      "Did your present have at least three different owners? Then you have won.",
+      "Get the person on your right to touch your present.",
+      "At the end, something made of fabric is in front of you.",
+      "Say “interesting” four times, and nobody asks why."
+    ]
+  },
+  "bingo": {
+    "new": "New card",
+    "win": "Bingo! You may swap with someone once.",
+    "list": [
+      "Scented candle",
+      "Company mug",
+      "Fondue set",
+      "Candle­stick",
+      "Signed book",
+      "Cable without a device",
+      "China animal",
+      "Cookbook",
+      "DVD",
+      "Christmas decoration",
+      "Empty picture frame",
+      "Key ring",
+      "Vase",
+      "Gadget for one single job",
+      "Game with missing pieces",
+      "Holiday souvenir",
+      "Soft toy",
+      "Bath salts",
+      "Freebie",
+      "Home-made",
+      "Something with cats",
+      "Scarf",
+      "Old calendar",
+      "Tea light holder"
+    ]
+  },
+  "award": {
+    "which": "Which prize?",
+    "bag": "The Golden Bin Bag",
+    "pack": "The Golden Backpack",
+    "who": "Who won?",
+    "whoPh": "Ana",
+    "what": "With which masterpiece?",
+    "whatPh": "singing plastic fish",
+    "ugly": "How ugly?",
+    "use": "How useless?",
+    "dust": "How dusty?",
+    "btn": "Issue the certificate",
+    "share": "Share",
+    "save": "Save picture",
+    "title": "Certificate",
+    "line": "has secured this masterpiece:",
+    "value": "official junk value",
+    "nobody": "Unknown",
+    "nothing": "Thing without a name",
+    "alt": "Certificate for {who}: {what}, junk value {n} percent",
+    "top": "Hazardous waste with character",
+    "mid": "Guaranteed to find a new home",
+    "low": "Almost too good for this game"
+  },
+  "gen": {
+    "label": "Idea generator",
+    "where": "Where are you looking?",
+    "btn": "Another idea"
+  }
+}

@@ -7,11 +7,24 @@
 //   subpath  folder of the page below the language folder ("", "strategy/", "wer-faengt-an/")
 //   path     root-relative address without the site's path prefix (lang.path + subpath)
 
-/** Folder of each page of a game below a language folder; the same in every language. */
+/** Folder of each page of a game below a language folder; the same in every language. A name that is not listed here
+ *  is a page of the game's own (isOwnPage), e.g. "ideas" → ideas/. */
 export const SUBPATHS = { rules: "", strategy: "strategy/", quickstart: "quickstart/", more: "more/", variants: "variants/", adults: "adults/", play: "play/", scoresheet: "scoresheet/" };
+
+/** Whether a page is the game's own: a content page the core has no name for, e.g. "ideas" and "extras" of White
+ *  Elephant. Everything about it follows from its name: folder <page>/, content "<page>Sections" in game.json, texts
+ *  i18n/<code>/<page>.json (tab = name in the menu, h1, h1sub, sub, nav.<id> …), title seo.<page>T, special parts
+ *  figures/<page>.astro. */
+export const isOwnPage = (page) => !(page in SUBPATHS);
+
+/** Folder of a page below a language folder ("" for the rules). */
+export const subpathOf = (page) => SUBPATHS[page] ?? `${page}/`;
 
 /** Pages with the big header (hero), sections and share box; the tools (scoresheet, play) have their own frame. */
 export const CONTENT_PAGES = ["rules", "strategy", "quickstart", "more", "variants", "adults"];
+
+/** Whether a page is made of content from game.json (all but the tools), the game's own pages included. */
+export const isContentPage = (page) => isOwnPage(page) || CONTENT_PAGES.includes(page);
 
 /** What the header of each page shows below the header row (components/Head<Kind>.astro):
  *  hero = title, intro, picture, goal (and the fact sheet on the rules page); sheet / play = small header of the tool. */
@@ -19,6 +32,9 @@ export const HEADS = { rules: "hero", strategy: "hero", quickstart: "hero", more
 
 /** Title and description of each page of a game: seo.<key>T and seo.<key>D in its texts. */
 export const PAGE_SEO = { rules: "rules", strategy: "strategy", quickstart: "quick", more: "more", variants: "variants", adults: "adults", scoresheet: "sheet", play: "play" };
+
+/** Key of a page in the texts seo.<key>T / seo.<key>D. */
+export const seoKeyOf = (page) => PAGE_SEO[page] ?? page;
 
 /** Whether a game offers a page in a language: every page in "pages", unless "pageLanguages" in game.json
  *  names the languages of that page, e.g. { "more": ["en", "de"] } while the other languages have no texts yet. */
@@ -33,18 +49,18 @@ export const pagesIn = (game, code) => (code ? game.pages.filter((page) => hasPa
 export function gameRoutes(game, languages) {
   return game.pages.flatMap((page) => {
     const offered = languages.filter((lang) => hasPage(game, page, lang.code));
-    const subpaths = offered.length < languages.length ? Object.fromEntries(languages.map((lang) => [lang.code, offered.includes(lang) ? SUBPATHS[page] : ""])) : undefined;
+    const subpaths = offered.length < languages.length ? Object.fromEntries(languages.map((lang) => [lang.code, offered.includes(lang) ? subpathOf(page) : ""])) : undefined;
     return offered.map((lang) => ({
       page,
       lang,
       offered,
       ...(subpaths ? { subpaths } : {}),
-      subpath: SUBPATHS[page],
-      path: lang.path + SUBPATHS[page],
-      title: lang.t.seo?.[`${PAGE_SEO[page]}T`],
-      description: lang.t.seo?.[`${PAGE_SEO[page]}D`],
-      hero: CONTENT_PAGES.includes(page),
-      head: HEADS[page],
+      subpath: subpathOf(page),
+      path: lang.path + subpathOf(page),
+      title: lang.t.seo?.[`${seoKeyOf(page)}T`],
+      description: lang.t.seo?.[`${seoKeyOf(page)}D`],
+      hero: isContentPage(page),
+      head: HEADS[page] ?? "hero",
     }));
   });
 }

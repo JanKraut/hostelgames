@@ -1,0 +1,28 @@
+{
+  "h1": "Schrottwichteln",
+  "tagline": "Alten Kram einpacken, würfeln, tauschen – und bloß nicht mit der Porzellankatze enden",
+  "pgRules": "Spielen",
+  "sub": "Handy in die Mitte, Geschenke dazu. Es lost aus, wer anfängt, sagt an, was passiert, und klingelt, wenn Schluss ist.",
+  "goal": "<strong>Das Ziel:</strong> Werde deinen Schrott los und nimm etwas mit, das <strong>wenigstens lustig</strong> ist.",
+  "seo": {
+    "rulesT": "Schrottwichteln: Regeln, Würfel & Spielleiter fürs Handy",
+    "rulesD": "Schrottwichteln mit Würfel oder mit Klauen: Das Handy lost aus, würfelt und klingelt zu einer geheimen Zeit. Mit Regeln, Varianten und FAQ.",
+    "backpackT": "Rucksack-Wichteln: das Tauschspiel fürs Hostel",
+    "backpackD": "Jeder verschenkt etwas, das er schon viel zu lange im Rucksack mitschleppt. Regeln, 20 Ideen und ein Spielleiter fürs Handy, das ganze Jahr.",
+    "ideasT": "Schrottwichteln Ideen: 50 Geschenke mit Charakter",
+    "ideasD": "50 Ideen fürs Schrottwichteln aus Küche, Keller, Bad, Büro und Kinderzimmer, dazu ein Generator und Tipps, was besser zu Hause bleibt.",
+    "extrasT": "Wichtelspiele: Links-rechts-Geschichte, Bingo & mehr",
+    "extrasD": "Fünf Extras fürs Wichteln: eine Geschichte mit euren Namen, Geheimaufträge, eine tickende Bombe, Schrott-Bingo und eine Urkunde als Bild."
+  },
+  "info": {
+    "players1": "4–7",
+    "mode1": "eine halbe Stunde",
+    "players2": "8–20",
+    "mode2": "laut und chaotisch",
+    "timeN": "30",
+    "similar": "Würfelwichteln, White Elephant, Julklapp",
+    "gearN": "Pro Person ein eingepacktes Stück Schrott, dazu das Handy oder [ein Würfel](dice)",
+    "gearAlt": "Ein Geschenk mit Schleife",
+    "intro": "Gewonnen hat, wer am Ende lacht. Verloren hat, wer den Kerzenständer wieder mit nach Hause nimmt, den er selbst mitgebracht hat."
+  }
+}

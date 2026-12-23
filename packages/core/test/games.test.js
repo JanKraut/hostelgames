@@ -178,6 +178,17 @@ test("files in art/ of every game are slots or its own parts (lib/slots.js)", as
   for (const game of games()) assert.deepEqual(slotProblems(new URL(".", game.dir).pathname), [], game.slug);
 });
 
+test("own pages: any name with its sections, needs both sides", () => {
+  const own = { pages: ["rules", "ideas"], ideasSections: sec(["kitchen", "faq"]) };
+  const read = (change) => readGame(gameDir({ ...BASE, ...change }));
+  assert.deepEqual(read(own).ideasSections, ["kitchen", "faq"]);
+  assert.deepEqual(read(own).content.ideas.length, 2);
+  assert.throws(() => read({ pages: ["rules", "ideas"] }), /needs "ideasSections"/);
+  assert.throws(() => read({ ideasSections: sec(["kitchen"]) }), /without the page "ideas"/);
+  assert.throws(() => read({ pages: ["rules", "gift-ideas"], "gift-ideasSections": sec(["kitchen"]) }), /only lowercase letters/);
+  assert.throws(() => read({ ...own, ideasSections: ["variants"] }), /ideasSections/);
+});
+
 test("pages more and variants: sections of their own, variants only with more, languages of a page", () => {
   const more = { pages: ["rules", "more"], moreSections: sec(["about", "faq"]) };
   const variants = { pages: ["rules", "more", "variants"], moreSections: sec(["about", "faq"]), variantsSections: sec(["order"]) };

@@ -12,7 +12,7 @@
 // and commercial-game. games-combo is the type of the pages of hub/lib/combos.js.
 import ContentPage from "../packages/core/components/ContentPage.astro";
 import Game from "../packages/core/layouts/Game.astro";
-import { CONTENT_PAGES } from "../packages/core/lib/routes.js";
+import { isContentPage } from "../packages/core/lib/routes.js";
 import { relative } from "node:path";
 import { ROOT, staticPaths } from "./target.js";
 // The .astro parts and figures.js of the sites in this build only (astro/config.js): a broken draft never stops a live build.
@@ -44,7 +44,7 @@ if (s.kind === "game") {
     figures: parts.figures,
     special: parts.special[route.page]?.default,
   };
-  if (!route.notFound && !CONTENT_PAGES.includes(route.page)) {
+  if (!route.notFound && !isContentPage(route.page)) {
     Page = parts.tools[route.page]?.default;
     if (!Page) throw new Error(`${relative(ROOT, s.dir)}/pages/${route.page}.astro is missing ("${route.page}" in pages of game.json)`);
   }
@@ -58,6 +58,6 @@ if (s.kind === "game") {
 }
 // Read-only for the components: the context is complete before anything renders (no hand-over during rendering).
 Object.freeze(Astro.locals.hg);
-const content = s.kind === "game" && !route.notFound && CONTENT_PAGES.includes(route.page);
+const content = s.kind === "game" && !route.notFound && isContentPage(route.page);
 ---
 {Page ? <Page /> : content ? <Game><ContentPage /></Game> : <Game />}

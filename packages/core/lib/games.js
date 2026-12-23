@@ -31,6 +31,8 @@
 //              only if the variants fill a page of their own – it has no tab, the page "more" leads to it).
 //   adultsSections  the same for the page "adults" (tab "18+", label adults.nav.<id>): content only for adults, e.g. of a
 //              party game (Never Have I Ever).
+//   <page>Sections  the content of a page of the game's own: a name in "pages" that the core does not know, e.g. "ideas" →
+//              "ideasSections" (lowercase letters; texts <page>.json with "tab" for the menu; lib/routes.js isOwnPage).
 //   pageLanguages  languages of a page that not every language of the game has yet, e.g. { "more": ["en", "de"] }
 //              (optional; en and de always). The other languages show no tab, menu entry or hreflang for it.
 //   related    slugs of similar games, e.g. ["president"] for Arschloch (optional)
@@ -44,8 +46,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { DEFAULT_LANGUAGE, LANGUAGES, LANGUAGE_CODES } from "./languages.js";
 import { COMMON, textFiles } from "./texts.js";
-import { CONTENT_FIELDS, SECTION_PAGES, contentProblems, fromData, splitContent } from "./content.js";
-import { CONTENT_PAGES } from "./routes.js";
+import { CONTENT_FIELDS, SECTION_PAGES, contentProblems, fieldOf, fromData, splitContent } from "./content.js";
+import { CONTENT_PAGES, isOwnPage } from "./routes.js";
 
 export const ROOT = new URL("../../../", import.meta.url);
 export const GAMES_DIR = new URL("games/", ROOT);
@@ -80,6 +82,9 @@ export const PAGES = {
   play: "pages/play.astro",
   scoresheet: "pages/scoresheet.astro",
 };
+
+/** File with the special parts of a content page (optional), or of a tool page (needed). */
+export const fileOf = (page) => PAGES[page] ?? `figures/${page}.astro`;
 export const STATUSES = ["draft", "live"];
 // Sections of the hub page, in this order. Names and intros: categories.<key> in the hub's i18n.
 export const CATEGORIES = ["cards", "dice", "drinking"];
@@ -113,15 +118,24 @@ export function readGame(file) {
   if (new Set(game.languages).size !== game.languages.length) fail(`"languages" lists a code twice`);
 
   if (!list(game.pages)) fail(`"pages" must be a list, e.g. ["rules", "strategy", "quickstart"]`);
-  for (const page of game.pages) if (!(page in PAGES)) fail(`unknown page "${page}" – known: ${Object.keys(PAGES).join(", ")}`);
+  for (const page of game.pages) {
+    if (page in PAGES) continue;
+    // A page of the game's own (lib/routes.js isOwnPage): its name and its content.
+    if (!/^[a-z]{3,20}$/.test(page)) fail(`page "${page}": known pages are ${Object.keys(PAGES).join(", ")}; the name of an own page has only lowercase letters`);
+    if (game[fieldOf(page)] === undefined) fail(`unknown page "${page}" – known: ${Object.keys(PAGES).join(", ")}; a page of the game's own needs "${fieldOf(page)}"`);
+  }
+  for (const field of Object.keys(game).filter((key) => key.endsWith("Sections") && !Object.values(CONTENT_FIELDS).includes(key))) {
+    if (!game.pages.includes(field.slice(0, -"Sections".length))) fail(`"${field}" without the page "${field.slice(0, -"Sections".length)}" in "pages"`);
+  }
   if (!game.pages.includes("rules")) fail(`"pages" must contain "rules"`);
   // pages and the files of the game must agree, so "pages" can be relied on (hub, monitoring).
   const folder = new URL("./", file instanceof URL ? file : pathToFileURL(file));
   // The content pages come from game.json (lib/content.js); their file (figures/<page>.astro)
   // only holds special parts and may be missing. The tools (scoresheet, play) are pages (pages/<page>.astro).
   splitContent(game);
-  for (const page of CONTENT_PAGES) {
-    if (game.pages.includes(page) && !fromData(game, page)) fail(`"${CONTENT_FIELDS[page]}": the content of the page "${page}" (sections with "id", "h", "content" – docs/core-components.md)`);
+  const own = game.pages.filter(isOwnPage);
+  for (const page of [...CONTENT_PAGES, ...own]) {
+    if (game.pages.includes(page) && !fromData(game, page)) fail(`"${fieldOf(page)}": the content of the page "${page}" (sections with "id", "h", "content" – docs/core-components.md)`);
     for (const problem of contentProblems(game, page)) fail(problem);
   }
   for (const [page, template] of Object.entries(PAGES)) {
@@ -140,8 +154,8 @@ export function readGame(file) {
   const flow = ["setup", "how-to-play", "scoring"].map((id) => game.sections.indexOf(id)).filter((i) => i >= 0);
   if (flow.some((i, n) => n && i < flow[n - 1])) fail(`"sections": setup, how-to-play and scoring in this order`);
 
-  for (const page of SECTION_PAGES.filter((p) => p !== "rules")) {
-    const field = CONTENT_FIELDS[page];
+  for (const page of [...SECTION_PAGES.filter((p) => p !== "rules"), ...own]) {
+    const field = fieldOf(page);
     if (game.pages.includes(page)) {
       if (!list(game[field])) fail(`"${field}" must list the anchors of the ${page} page, e.g. ["principle", "tips", "mistakes"]`);
       for (const id of game[field]) {

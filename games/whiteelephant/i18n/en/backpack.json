@@ -1,0 +1,87 @@
+{
+  "tab": "Backpack Swap",
+  "h1": "Backpack Swap",
+  "h1sub": "White Elephant for hostels",
+  "sub": "Everyone gives away something they have carried around for far too long. Afterwards all the backpacks are lighter and the stories better.",
+  "nav": {
+    "about": "The idea",
+    "how": "How to play",
+    "pack": "20 ideas",
+    "fair": "Rules",
+    "host": "For hostels"
+  },
+  "aboutH": "The idea",
+  "aboutLead": "In every backpack there is something nobody needs any more. With someone else, it starts a new life.",
+  "aboutList": [
+    "<strong>It costs nothing:</strong> nobody buys anything. You give away what is already there.",
+    "<strong>All year round:</strong> you don’t need Christmas for it, just an evening when nobody feels like going out.",
+    "<strong>An icebreaker:</strong> every thing comes with a story. After one round you know who has been where."
+  ],
+  "howH": "How to play",
+  "howLead": "The game host above takes you through the evening. Without a phone it works just the same:",
+  "howS": [
+    {
+      "h": "Choose and wrap",
+      "p": "Take something out of your backpack that fits in one hand. Old city maps, newspapers and bread bags make good paper."
+    },
+    {
+      "h": "Draw",
+      "p": "Everything goes in the middle. One after another, everyone takes a parcel, just not their own."
+    },
+    {
+      "h": "Unwrap and tell",
+      "p": "Whoever unwraps holds the thing up. Whoever brought it tells where it comes from and why it is still around."
+    },
+    {
+      "h": "Swap",
+      "p": "Roll or steal as in <a href=\"../#how-to-play\">White Elephant</a> until the alarm rings."
+    },
+    {
+      "h": "Travel on",
+      "p": "Everyone takes what is in front of them. What nobody wants goes into the hostel’s swap box."
+    }
+  ],
+  "packH": "20 things from your backpack",
+  "packLead": "Look right at the bottom. It has been there for three countries.",
+  "fairH": "Rules for the road",
+  "fairLead": "After all, someone has to carry it from here.",
+  "fairList": [
+    "<strong>The size of a hand, lighter than a book.</strong> Anything bigger only if someone wants it beforehand.",
+    "<strong>Clean and in one piece.</strong> Worn underwear and half-empty shower gels don’t count.",
+    "<strong>Nothing that causes trouble at the airport:</strong> no knives, no medicine, no plants, no souvenirs made from protected animals.",
+    "<strong>You may say no.</strong> If you fly with hand luggage only, turn it down and simply keep swapping."
+  ],
+  "hostH": "For hostels: an evening that runs itself",
+  "hostLead": "You work at reception and need something for the common room?",
+  "hostList": [
+    "<strong>A note in the morning:</strong> “Tonight at eight: Backpack Swap. Bring something you want to get rid of.”",
+    "<strong>Waste paper and tape</strong> at reception, so that people wrap things up as they walk past.",
+    "<strong>Two parcels in reserve</strong> from the lost property box, for everyone who joins in at short notice.",
+    "<strong>A swap box</strong> for whatever is left over. It is the starting stock for the next round.",
+    "<strong>The QR code of this page</strong> on the table, you will find it below under “Share”. Everyone reads the rules on their own phone."
+  ],
+  "faq": [
+    {
+      "q": "What if I have nothing that I want to give away?",
+      "a": "Coins from the last country, a book you have finished or a bus ticket with a good story are plenty."
+    },
+    {
+      "q": "Do I have to keep what I get?",
+      "a": "No. Swap it on or put it into the swap box."
+    },
+    {
+      "q": "Does it work without a common language?",
+      "a": "Yes. Everyone understands unwrapping, showing and swapping, and the rules are available in German too."
+    },
+    {
+      "q": "How many people do you need?",
+      "a": "Three or more. With six to twelve, it fits nicely into one evening."
+    }
+  ],
+  "ctaRulesH": "Rather the version for home?",
+  "ctaRulesP": "The White Elephant rules, with stealing or with a die.",
+  "ctaRulesBtn": "To White Elephant",
+  "ctaIdeasH": "Back home again?",
+  "ctaIdeasP": "50 ideas from kitchen, cellar and office.",
+  "ctaIdeasBtn": "To the gift ideas"
+}
