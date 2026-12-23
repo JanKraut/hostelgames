@@ -6,9 +6,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { gunzipSync } from "node:zlib";
-import { finishSites } from "../assets.js";
-import { indexesOf, markPage, writeSearchIndexes } from "../search.js";
-import { target } from "../target.js";
+import { finishOutput } from "../assets.js";
+import { NOT_SEARCHED, indexesOf, markPage } from "../search.js";
+import { ROOT, target } from "../target.js";
 
 const all = await target({});
 const names = (sites) => indexesOf(sites).map(({ folder, sites: parts }) => [folder, parts.map((s) => s.name)]);
@@ -32,6 +32,17 @@ test("a page as Pagefind reads it: only header and main, with language, id and t
   assert.throws(() => markPage("<main></main>", { id: "x/rules", lang: "en", title: "X" }), /x\/rules \(en\) has no <header>/);
 });
 
+test("what is left out of the index still exists: a renamed class would let menus and lists of games in unnoticed", () => {
+  const sources = ["packages/core/components", "packages/core/layouts", "hub", "games"].flatMap((dir) =>
+    readdirSync(join(ROOT, dir), { recursive: true }).filter((file) => file.endsWith(".astro")).map((file) => readFileSync(join(ROOT, dir, file), "utf8")));
+  const missing = NOT_SEARCHED.filter((selector) => {
+    const attribute = selector[0] === "#" ? "id" : "class(?::list)?";
+    const used = new RegExp(`\\s${attribute}\\s*=\\s*(?:"[^"]*|\\{[^>]*)(?<![\\w-])${selector.slice(1)}(?![\\w-])`);
+    return !sources.some((source) => used.test(source));
+  });
+  assert.deepEqual(missing, []);
+});
+
 test("the index of a build: every page once, and not in the service worker's list of files", async () => {
   const { sites } = await target({ HG_SITES: "shithead" });
   const out = mkdtempSync(join(tmpdir(), "search-"));
@@ -40,9 +51,7 @@ test("the index of a build: every page once, and not in the service worker's lis
       mkdirSync(join(out, path), { recursive: true });
       writeFileSync(join(out, path, "index.html"), `<!DOCTYPE html><html lang="${route.lang.code}"><body><header><h1>${route.title}</h1><nav class="sitehead">Menu</nav></header><main><p>${path}</p></main></body></html>`);
     }
-    // The same order as after a build (astro/config.js).
-    finishSites(out, sites);
-    await writeSearchIndexes(out, sites);
+    await finishOutput(out, sites);
 
     assert.ok(existsSync(join(out, "pagefind/pagefind.js")));
     assert.doesNotMatch(readFileSync(join(out, "sw.js"), "utf8"), /pagefind/);

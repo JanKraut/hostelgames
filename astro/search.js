@@ -22,7 +22,7 @@ export const NOT_SEARCHED = [
   // menus and boxes to other pages
   ".sitehead", ".backlink", ".qrpop", ".sharebox", "#next-steps", ".flinks",
   // tiles and filters of the games
-  ".hub-hero", ".gfilter", ".games", ".glinks", ".refine-h", ".fcount",
+  ".hub-hero", ".gfilter", ".games", ".glinks", ".refine-h",
   // pictures with text in them
   ".fan", ".goal-icon", ".card", ".fs-scales",
   // controls of the tools, the quiz
@@ -64,8 +64,7 @@ function checked(result) {
   return result;
 }
 
-/** Writes pagefind/ for every index of the build. Has to run after finishSites (astro/assets.js): the service worker lists
- *  every file that is there when it is written, and each visitor would download the whole index. */
+/** Writes pagefind/ for every index of the build, from its finished pages (last step of finishOutput, astro/assets.js). */
 export async function writeSearchIndexes(outDir, sites) {
   try {
     for (const { folder, sites: parts } of indexesOf(sites)) {
