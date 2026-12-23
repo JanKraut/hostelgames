@@ -8,16 +8,16 @@ description: "Juegos para Navidad con una baraja o unos dados: para la familia, 
 
 ## ¿Qué juego va con vuestro grupo?
 
-| Juego | Personas | Necesitáis | Va bien si … |
-|---|---|---|---|
-| [Kniffel (Yahtzee)](/kniffel/es/) | 1–6 | 5 dados, hoja de puntuación | hay varias generaciones en la mesa |
-| [Mau-Mau](/maumau/) | 2–6 | 32 cartas | juegan niños |
-| [Cabo](/cabo/) | 2–5 | 52 cartas | queréis aprender algo nuevo |
-| [Jule](/jule/) | 2–10 | 1 dado, papel | solo queda un cuarto de hora |
-| Intercambio con dados | 4–12 | dados, regalos | aún no habéis abierto los regalos |
-| [Mäxchen](/maexchen/) | 2–10 | 2 dados, un vaso | se puede mentir |
-| [Asshole](/asshole/) | 3–8 | 32 cartas | solo quedan los adultos |
-| [Doppelkopf](/doppelkopf/) | 4–5 | 48 cartas | tenéis toda la noche |
+| Juego (personas) | Necesitáis | Va bien si … |
+|---|---|---|
+| [Kniffel (Yahtzee)](/kniffel/es/) (1–6) | 5 dados, hoja de puntuación | hay varias generaciones en la mesa |
+| [Mau-Mau](/maumau/) (2–6) | 32 cartas | juegan niños |
+| [Cabo](/cabo/) (2–5) | 52 cartas | queréis aprender algo nuevo |
+| [Jule](/jule/) (2–10) | 1 dado, papel | solo queda un cuarto de hora |
+| Intercambio con dados (4–12) | dados, regalos | aún no habéis abierto los regalos |
+| [Mäxchen](/maexchen/) (2–10) | 2 dados, un vaso | se puede mentir |
+| [Asshole](/asshole/) (3–8) | 32 cartas | solo quedan los adultos |
+| [Doppelkopf](/doppelkopf/) (4–5) | 48 cartas | tenéis toda la noche |
 
 ## Para toda la familia
 

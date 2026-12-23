@@ -8,16 +8,16 @@ description: "Spiele für Weihnachten, für die ein Kartendeck oder ein paar Wü
 
 ## Welches Spiel passt zu eurer Runde?
 
-| Spiel | Leute | Ihr braucht | Passt, wenn … |
-|---|---|---|---|
-| [Kniffel](/kniffel/de/) | 1–6 | 5 Würfel, Block | mehrere Generationen am Tisch sitzen |
-| [Mau-Mau](/maumau/de/) | 2–6 | 32 Karten | Kinder mitspielen |
-| [Cabo](/cabo/de/) | 2–5 | 52 Karten | ihr etwas Neues lernen wollt |
-| [Jule](/jule/de/) | 2–10 | 1 Würfel, Zettel | nur noch eine Viertelstunde bleibt |
-| Würfelwichteln | 4–12 | Würfel, Geschenke | ihr noch nicht ausgepackt habt |
-| [Mäxchen](/maexchen/de/) | 2–10 | 2 Würfel, Becher | gelogen werden darf |
-| [Arschloch](/asshole/de/) | 3–8 | 32 Karten | die Erwachsenen unter sich sind |
-| [Doppelkopf](/doppelkopf/de/) | 4–5 | 48 Karten | der ganze Abend frei ist |
+| Spiel (Leute) | Ihr braucht | Passt, wenn … |
+|---|---|---|
+| [Kniffel](/kniffel/de/) (1–6) | 5 Würfel, Block | mehrere Generationen am Tisch sitzen |
+| [Mau-Mau](/maumau/de/) (2–6) | 32 Karten | Kinder mitspielen |
+| [Cabo](/cabo/de/) (2–5) | 52 Karten | ihr etwas Neues lernen wollt |
+| [Jule](/jule/de/) (2–10) | 1 Würfel, Zettel | nur noch eine Viertelstunde bleibt |
+| Würfelwichteln (4–12) | Würfel, Geschenke | ihr noch nicht ausgepackt habt |
+| [Mäxchen](/maexchen/de/) (2–10) | 2 Würfel, Becher | gelogen werden darf |
+| [Arschloch](/asshole/de/) (3–8) | 32 Karten | die Erwachsenen unter sich sind |
+| [Doppelkopf](/doppelkopf/de/) (4–5) | 48 Karten | der ganze Abend frei ist |
 
 ## Für die ganze Familie
 

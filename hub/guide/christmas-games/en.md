@@ -11,16 +11,16 @@ draft: true
 
 ## Which game suits your group?
 
-| Game | People | You need | Good if … |
-|---|---|---|---|
-| [Kniffel (Yahtzee)](/kniffel/) | 1–6 | 5 dice, score sheet | several generations share a table |
-| [Mau-Mau](/maumau/) | 2–6 | 32 cards | children join in |
-| [Cabo](/cabo/) | 2–5 | 52 cards | you want to learn something new |
-| [Jule](/jule/) | 2–10 | 1 die, paper | you only have a quarter of an hour left |
-| Dice gift exchange | 4–12 | dice, presents | you have not unwrapped yet |
-| [Mia](/maexchen/) | 2–10 | 2 dice, a cup | lying is allowed |
-| [Asshole](/asshole/) | 3–8 | 32 cards | the adults are among themselves |
-| [Doppelkopf](/doppelkopf/) | 4–5 | 48 cards | you have the whole evening |
+| Game (people) | You need | Good if … |
+|---|---|---|
+| [Kniffel (Yahtzee)](/kniffel/) (1–6) | 5 dice, score sheet | several generations share a table |
+| [Mau-Mau](/maumau/) (2–6) | 32 cards | children join in |
+| [Cabo](/cabo/) (2–5) | 52 cards | you want to learn something new |
+| [Jule](/jule/) (2–10) | 1 die, paper | you only have a quarter of an hour left |
+| Dice gift exchange (4–12) | dice, presents | you have not unwrapped yet |
+| [Mia](/maexchen/) (2–10) | 2 dice, a cup | lying is allowed |
+| [Asshole](/asshole/) (3–8) | 32 cards | the adults are among themselves |
+| [Doppelkopf](/doppelkopf/) (4–5) | 48 cards | you have the whole evening |
 
 ## For the whole family
 
